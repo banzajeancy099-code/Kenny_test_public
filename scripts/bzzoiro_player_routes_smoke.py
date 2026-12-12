@@ -19,7 +19,7 @@ class SmokeError(RuntimeError):
 
 
 def get_json(path: str, params: dict | None = None) -> dict:
-    key = os.getenv("BZZOIRO_API_KEY_5", "").strip() or os.getenv("BZZOIRO_API_KEY", "").strip()
+    key = os.getenv("BZZOIRO_API_KEY", "").strip()
     if not key:
         raise SmokeError("missing_bzzoiro_secret")
     url = f"{BASE}/{path.lstrip('/')}"
@@ -63,6 +63,7 @@ def main() -> int:
         "training": False,
         "odds": False,
         "search_name": SEARCH_NAME,
+        "credential_selected": "BZZOIRO_API_KEY (second key only)",
         "routes": {},
     }
     try:
