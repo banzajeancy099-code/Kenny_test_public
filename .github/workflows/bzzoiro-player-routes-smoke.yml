@@ -22,7 +22,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
-      BZZOIRO_API_KEY_5: ${{ secrets.BZZOIRO_API_KEY_5 }}
       BZZOIRO_API_KEY: ${{ secrets.BZZOIRO_API_KEY }}
       BZZOIRO_SMOKE_PLAYER_NAME: "Lionel Messi"
     steps:
