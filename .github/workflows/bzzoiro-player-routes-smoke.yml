@@ -1,0 +1,36 @@
+name: Bzzoiro Player Routes Smoke Test
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/bzzoiro-player-routes-smoke.yml"
+      - "scripts/bzzoiro_player_routes_smoke.py"
+      - "docs/BZZOIRO_PLAYER_DATA.md"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bzzoiro-player-routes-smoke
+  cancel-in-progress: false
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      BZZOIRO_API_KEY_5: ${{ secrets.BZZOIRO_API_KEY_5 }}
+      BZZOIRO_API_KEY: ${{ secrets.BZZOIRO_API_KEY }}
+      BZZOIRO_SMOKE_PLAYER_NAME: "Lionel Messi"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile smoke test
+        run: python -m py_compile scripts/bzzoiro_player_routes_smoke.py
+      - name: Test Bzzoiro player search, profile, transfers and stats routes
+        run: python scripts/bzzoiro_player_routes_smoke.py
