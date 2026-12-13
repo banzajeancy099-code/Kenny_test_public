@@ -18,7 +18,7 @@ concurrency:
 jobs:
   pilot:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     env:
       BZZOIRO_API_KEY: ${{ secrets.BZZOIRO_API_KEY }}
     steps:
@@ -29,4 +29,12 @@ jobs:
       - name: Compile pilot
         run: python -m py_compile scripts/bzzoiro_four_leagues_player_pilot.py
       - name: Test four competition samples with second key only
-        run: python scripts/bzzoiro_four_leagues_player_pilot.py
+        run: python scripts/bzzoiro_four_leagues_player_pilot.py | tee bzzoiro_four_leagues_pilot_report.json
+      - name: Upload structured pilot report
+        if: always() && hashFiles('bzzoiro_four_leagues_pilot_report.json') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: bzzoiro-four-leagues-pilot-report
+          path: bzzoiro_four_leagues_pilot_report.json
+          if-no-files-found: error
+          retention-days: 14
