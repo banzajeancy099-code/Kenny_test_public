@@ -9,12 +9,11 @@ BASE = "https://sports.bzzoiro.com/api/v2"
 HOST = urlparse(BASE).netloc
 PAUSE = 0.7
 CANDIDATES = [
-    {"competition":"Greece Super League 1","season":"2024/25","tm_player_id":"487834","name":"Lorenzo Pirola","date_of_birth":"2002-02-20","nationalities":["Italy"],"position":"Centre-Back","club":"Olympiacos Piraeus"},
-    {"competition":"Italy Serie A","season":"2024/25","tm_player_id":"182906","name":"Mike Maignan","date_of_birth":"1995-07-03","nationalities":["France","French Guiana"],"position":"Goalkeeper","club":"AC Milan"},
-    {"competition":"Japan J1 League","season":"2024/25","tm_player_id":"108650","name":"Yuya Osako","date_of_birth":"1990-05-18","nationalities":["Japan"],"position":"Centre-Forward","club":"Vissel Kobe"},
-    {"competition":"Türkiye 1. Lig","season":"2024/25","tm_player_id":"76176","name":"Mustafa Yumlu","date_of_birth":"1987-09-25","nationalities":["Türkiye"],"position":"Centre-Back","club":"Erzurumspor FK"},
+    {"competition":"Greece Super League 1","season":"2024/25","tm_player_id":"222209","name":"Thomas Strakosha","date_of_birth":"1995-03-19","nationalities":["Albania","Greece"],"position":"Goalkeeper","club":"AEK Athens","tm_joined":"2024-07-08"},
+    {"competition":"Italy Serie A","season":"2024/25","tm_player_id":"521964","name":"Malick Thiaw","date_of_birth":"2001-08-08","nationalities":["Germany","Finland"],"position":"Centre-Back","club":"AC Milan","tm_joined":"2022-08-29"},
+    {"competition":"Japan J1 League","season":"2024/25","tm_player_id":"165781","name":"Fumiya Hayakawa","date_of_birth":"1994-01-12","nationalities":["Japan"],"position":"Centre-Back","club":"Albirex Niigata","tm_joined":"2018-11-12"},
+    {"competition":"Türkiye 1. Lig","season":"2024/25","tm_player_id":"727077","name":"Jankat Yılmaz","date_of_birth":"2004-08-16","nationalities":["Türkiye"],"position":"Goalkeeper","club":"Adanaspor","tm_joined":"2024-07-29"},
 ]
-
 def norm(v):
     s=unicodedata.normalize("NFKD",str(v or ""))
     s="".join(c for c in s if not unicodedata.combining(c)).lower()
@@ -62,7 +61,7 @@ def main():
             "matching_policy":"Exact normalized name + exact DOB + nationality overlap + compatible position; otherwise manual review.",
             "results":[]}
     for tm in CANDIDATES:
-        row={"competition":tm["competition"],"season":tm["season"],"tm_player_id":tm["tm_player_id"],"tm_name":tm["name"]}
+        row={"competition":tm["competition"],"season":tm["season"],"tm_player_id":tm["tm_player_id"],"tm_name":tm["name"],"tm_club":tm["club"],"tm_joined":tm["tm_joined"]}
         try:
             search=api("players/",{"name":tm["name"]})
             hits=search.get("results") or search.get("players") or []
@@ -114,6 +113,9 @@ def main():
                     "AC Milan":["AC Milan"],
                     "Vissel Kobe":["Vissel Kobe"],
                     "Erzurumspor FK":["Erzurumspor FK"],
+                    "AEK Athens":["AEK Athens"],
+                    "Albirex Niigata":["Albirex Niigata"],
+                    "Adanaspor":["Adanaspor"],
                 }.get(tm["club"],[tm["club"]])
                 target_names={norm(x) for x in club_aliases}
                 arrivals=[]
@@ -138,6 +140,8 @@ def main():
                 else:
                     row["arrival_date_status"]="NULL_no_matching_club_transfer_found"
                 row["arrival_date_match_count"]=len(dates)
+                row["transfermarkt_joined_date"]=tm["tm_joined"]
+                row["arrival_date_matches_transfermarkt"]=(row["arrival_date"]==tm["tm_joined"]) if row["arrival_date"] else False
             if name_ok and dob_ok and nat_ok and pos_ok:
                 row["decision"]="AUTO_MATCH_STRONG"
                 row["reason"]="all_identity_checks_passed"
