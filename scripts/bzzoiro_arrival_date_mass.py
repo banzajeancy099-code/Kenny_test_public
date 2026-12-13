@@ -39,7 +39,7 @@ def family(v):
  return "UNKNOWN"
 def natset(v):
  if isinstance(v,str):v=[v]
- return {"turkiye":"turkey","turkish":"turkey"}.get(norm(x),norm(x)) for x in (v or [])}
+ return {{"turkiye":"turkey","turkish":"turkey"}.get(norm(x),norm(x)) for x in (v or [])}
 def unwrap(d):return d.get("data") if isinstance(d.get("data"),dict) else d
 def list_results(d):
  d=unwrap(d)
