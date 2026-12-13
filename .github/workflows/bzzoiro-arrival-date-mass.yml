@@ -1,0 +1,44 @@
+name: Bzzoiro Mass Arrival Date Collection
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/bzzoiro-arrival-date-mass.yml
+      - scripts/bzzoiro_arrival_date_mass.py
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bzzoiro-arrival-date-mass
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    env:
+      BZZOIRO_API_KEY: ${{ secrets.BZZOIRO_API_KEY }}
+      BZZOIRO_PAUSE_SECONDS: "0.65"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile collector
+        run: python -m py_compile scripts/bzzoiro_arrival_date_mass.py
+      - name: Collect all four league rosters from Bzzoiro
+        run: python scripts/bzzoiro_arrival_date_mass.py | tee bzzoiro_arrival_date_mass_stdout.json
+      - name: Upload mass collection audit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bzzoiro-arrival-date-mass-report
+          path: |
+            bzzoiro_arrival_date_mass_report.json
+            bzzoiro_arrival_mass_checkpoint.jsonl
+            bzzoiro_arrival_date_mass_stdout.json
+          if-no-files-found: warn
+          retention-days: 30
