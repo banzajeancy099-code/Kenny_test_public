@@ -1,0 +1,59 @@
+name: Kenny 2023-24 First Season Exploratory Training
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kenny-2023-24-exploratory
+  cancel-in-progress: false
+
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - lot: greece
+            input: data/training/2023-24/greece/training_dataset_model.csv
+            summary: data/training/2023-24/greece/training_dataset_summary.json
+          - lot: italy
+            input: data/training/2023-24/italy/training_dataset_model.csv
+            summary: data/training/2023-24/italy/training_dataset_summary.json
+          - lot: turkey
+            input: data/training/2023-24/turkey/training_dataset_model.csv
+            summary: data/training/2023-24/turkey/training_dataset_summary.json
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Verify public-repository dataset inputs
+        run: |
+          test -s "${{ matrix.input }}" || { echo "::error::Missing dataset ${{ matrix.input }} in Kenny_test_public"; exit 1; }
+          test -s "${{ matrix.summary }}" || { echo "::error::Missing summary ${{ matrix.summary }} in Kenny_test_public"; exit 1; }
+      - name: Install isolated model dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install "numpy==2.4.6" "pandas==2.3.3" "scikit-learn==1.9.1" "joblib==1.6.0" "scipy==1.17.1" "threadpoolctl==3.8.0"
+      - name: Train one independent model for this league
+        run: |
+          python scripts/train_first_season_exploratory.py \
+            --lot "${{ matrix.lot }}" \
+            --input "${{ matrix.input }}" \
+            --summary "${{ matrix.summary }}" \
+            --output-dir output
+      - name: Save model and non-certification report
+        uses: actions/upload-artifact@v4
+        with:
+          name: kenny-${{ matrix.lot }}-2023-24-exploratory-baseline
+          path: output/
+          if-no-files-found: error
+          retention-days: 90
+
+# No Bzzoiro/API calls, no odds, no Neon access or writes, no deployment.
+# Results are exploratory only; temporal availability remains uncertified.
