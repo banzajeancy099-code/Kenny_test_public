@@ -1,4 +1,4 @@
-name: Bzzoiro Mass Arrival Date Collection
+name: Bzzoiro 2023-24 Arrival Date Resume (Second Key)
 
 on:
   workflow_dispatch:
@@ -10,9 +10,10 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
-  group: bzzoiro-arrival-date-mass
+  group: bzzoiro-2023-24-second-key-resume
   cancel-in-progress: false
 
 jobs:
@@ -20,8 +21,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 360
     env:
-      BZZOIRO_API_KEY: ${{ secrets.BZZOIRO_API_KEY }}
+      BZZOIRO_API_KEY_5: ${{ secrets.BZZOIRO_API_KEY_5 }}
       BZZOIRO_PAUSE_SECONDS: "0.65"
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -29,16 +31,18 @@ jobs:
           python-version: "3.12"
       - name: Compile collector
         run: python -m py_compile scripts/bzzoiro_arrival_date_mass.py
-      - name: Collect all four league rosters from Bzzoiro
-        run: python scripts/bzzoiro_arrival_date_mass.py | tee bzzoiro_arrival_date_mass_stdout.json
-      - name: Upload mass collection audit
+      - name: Collect only unprocessed 2023/24 rows using second key
+        run: |
+          set -o pipefail
+          python scripts/bzzoiro_arrival_date_mass.py | tee bzzoiro_arrival_2023_24_stdout.json
+      - name: Upload resumable audit report
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: bzzoiro-arrival-date-mass-report
+          name: bzzoiro-2023-24-second-key-resume
           path: |
-            bzzoiro_arrival_date_mass_report.json
-            bzzoiro_arrival_mass_checkpoint.jsonl
-            bzzoiro_arrival_date_mass_stdout.json
+            bzzoiro_arrival_2023_24_resume_report.json
+            bzzoiro_arrival_2023_24_checkpoint.jsonl
+            bzzoiro_arrival_2023_24_stdout.json
           if-no-files-found: warn
           retention-days: 30
