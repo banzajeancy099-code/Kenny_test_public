@@ -71,8 +71,8 @@ def read_zip_json(raw,filename):
   names=[n for n in z.namelist() if n.endswith(filename)]
   if not names:raise RuntimeError("artifact_missing_"+filename)
   return json.loads(z.read(names[0]))
-def load_missing_rows(token):
- source=artifact_zip(SOURCE_REPO,SOURCE_ARTIFACT,token)
+def load_missing_rows(source_token,token):
+ source=artifact_zip(SOURCE_REPO,SOURCE_ARTIFACT,source_token)
  prior=artifact_zip(PRIOR_REPO,PRIOR_ARTIFACT,token)
  prior_report=read_zip_json(prior,"bzzoiro_arrival_date_mass_report.json")
  done={(str(x.get("tm_player_id")),x.get("competition"),x.get("season"),x.get("club"))
@@ -130,7 +130,9 @@ def main():
  key=os.getenv("BZZOIRO_API_KEY_5","").strip()
  if not key:print(json.dumps({"fatal":"missing_BZZOIRO_API_KEY_5"}));return 2
  token=os.getenv("GITHUB_TOKEN","")
- rows,previous=load_missing_rows(token)
+ source_token=os.getenv("KENNY_SOURCE_REPO_TOKEN","").strip()
+ if not source_token:print(json.dumps({"fatal":"missing_KENNY_SOURCE_REPO_TOKEN"}));return 2
+ rows,previous=load_missing_rows(source_token,token)
  byid={}
  for r in rows:byid.setdefault(r["tm_player_id"],[]).append(r)
  c=Collector(key);out=[];identity=Counter();api_errors=Counter()
