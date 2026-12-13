@@ -14,7 +14,7 @@ PAUSE = 0.8
 SAMPLES = [
     {"competition": "Greece Super League 1", "player": "Lorenzo Pirola", "club_hint": "Olympiacos"},
     {"competition": "Italy Serie A", "player": "Mike Maignan", "club_hint": "AC Milan"},
-    {"competition": "Japan J1 League", "player": "Thomas Deng", "club_hint": "Yokohama"},
+    {"competition": "Japan J1 League", "players": ["Yuya Osako", "Anderson Lopes", "Yuki Soma"], "club_hint": "J1 League"},
     {"competition": "Türkiye 1. Lig", "player": "Mustafa Yumlu", "club_hint": "Erzurumspor"},
 ]
 
@@ -61,24 +61,34 @@ def main():
         "samples": []
     }
     for sample in SAMPLES:
-        item = {"competition": sample["competition"], "requested_player": sample["player"]}
+        player_names = sample.get("players") or [sample["player"]]
+        item = {"competition": sample["competition"], "candidate_names_tested": []}
         try:
-            search = request_json("players/", {"name": sample["player"]})
-            candidates = get_list(search, ("results", "players", "data"))
-            if not candidates and isinstance(search.get("data"), dict):
-                candidates = get_list(search["data"], ("results", "players"))
-            item["search"] = {"status": "http_ok", "count": len(candidates),
-                              "response_fields": sorted(search.keys())}
+            candidates = []
+            player = None
+            for candidate_name in player_names:
+                item["candidate_names_tested"].append(candidate_name)
+                search = request_json("players/", {"name": candidate_name})
+                found = get_list(search, ("results", "players", "data"))
+                if not found and isinstance(search.get("data"), dict):
+                    found = get_list(search["data"], ("results", "players"))
+                item["last_search"] = {"status": "http_ok", "count": len(found),
+                                       "response_fields": sorted(search.keys())}
+                if found:
+                    wanted = norm(candidate_name)
+                    exact = [p for p in found if norm(p.get("name") or p.get("full_name")) == wanted]
+                    player = exact[0] if exact else found[0]
+                    item["requested_player"] = candidate_name
+                    item["match_quality"] = "exact_name" if exact else "first_search_result"
+                    candidates = found
+                    break
+                time.sleep(PAUSE)
             if not candidates:
-                item["status"] = "no_search_match"
+                item["status"] = "no_search_match_for_candidates"
                 report["samples"].append(item); time.sleep(PAUSE); continue
-            wanted = norm(sample["player"])
-            exact = [p for p in candidates if norm(p.get("name") or p.get("full_name")) == wanted]
-            player = exact[0] if exact else candidates[0]
             pid = player.get("id") or player.get("player_id")
             item["matched_name"] = player.get("name") or player.get("full_name")
             item["matched_team"] = player.get("current_team") or player.get("team")
-            item["match_quality"] = "exact_name" if exact else "first_search_result"
             if not pid:
                 item["status"] = "candidate_missing_id"
                 report["samples"].append(item); time.sleep(PAUSE); continue
