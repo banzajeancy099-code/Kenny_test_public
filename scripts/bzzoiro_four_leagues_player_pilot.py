@@ -1,16 +1,18 @@
 #!/usr/bin/env python3
-"""Read-only Bzzoiro route/data-shape pilot for four target competitions.
-Uses BZZOIRO_API_KEY only. No DB writes, training, odds, or full collection.
+"""Read-only Bzzoiro player-data pilot for four competitions.
+Uses BZZOIRO_API_KEY only. No DB writes, training, odds, or bulk collection.
 """
 from __future__ import annotations
-import json, os, re, sys, time, unicodedata
-from urllib.parse import urlencode
+import json, os, re, time, unicodedata
+from urllib.parse import urlencode, urlparse, parse_qsl
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
 
 BASE = "https://sports.bzzoiro.com/api/v2"
+BASE_HOST = urlparse(BASE).netloc
 TIMEOUT = 20
-PAUSE = 0.8
+PAUSE = 0.65
+MAX_PAGES = 100
 SAMPLES = [
     {"competition": "Greece Super League 1", "player": "Lorenzo Pirola", "club_hint": "Olympiacos"},
     {"competition": "Italy Serie A", "player": "Mike Maignan", "club_hint": "AC Milan"},
@@ -23,29 +25,35 @@ def norm(value):
     value = "".join(c for c in value if not unicodedata.combining(c))
     return re.sub(r"[^a-z0-9]+", " ", value.lower()).strip()
 
-def request_json(path, params=None):
+def request_json(path_or_url, params=None):
     key = os.getenv("BZZOIRO_API_KEY", "").strip()
     if not key:
         raise RuntimeError("missing_BZZOIRO_API_KEY")
-    url = f"{BASE}/{path.lstrip('/')}"
-    if params:
-        url += "?" + urlencode(params)
+    if str(path_or_url).startswith("https://"):
+        parsed = urlparse(path_or_url)
+        if parsed.netloc != BASE_HOST or not parsed.path.startswith("/api/v2/"):
+            raise RuntimeError("pagination_next_url_outside_api_origin")
+        url = path_or_url
+    else:
+        url = f"{BASE}/{str(path_or_url).lstrip('/')}"
+        if params:
+            url += "?" + urlencode(params)
     req = Request(url, headers={
         "Authorization": f"Token {key}",
         "Accept": "application/json",
-        "User-Agent": "Kenny-Football-Four-Leagues-Pilot/1.0",
+        "User-Agent": "Kenny-Football-Four-Leagues-Pilot/1.1",
     })
     try:
         with urlopen(req, timeout=TIMEOUT) as response:
             data = json.loads(response.read().decode("utf-8"))
             if not isinstance(data, dict):
-                raise RuntimeError(f"unexpected_json_type:{path}")
+                raise RuntimeError("unexpected_json_type")
             return data
     except HTTPError as exc:
         retry_after = exc.headers.get("Retry-After")
-        raise RuntimeError(f"http_{exc.code}:{path}:retry_after={retry_after or 'none'}") from None
+        raise RuntimeError(f"http_{exc.code}:retry_after={retry_after or 'none'}") from None
     except (URLError, TimeoutError, json.JSONDecodeError) as exc:
-        raise RuntimeError(f"request_failed:{path}:{type(exc).__name__}") from None
+        raise RuntimeError(f"request_failed:{type(exc).__name__}") from None
 
 def get_list(payload, keys):
     for key in keys:
@@ -53,6 +61,29 @@ def get_list(payload, keys):
         if isinstance(value, list):
             return [x for x in value if isinstance(x, dict)]
     return []
+
+def collect_pages(first_payload, path, keys):
+    """Follow API-provided next links only on the Bzzoiro API origin."""
+    rows = get_list(first_payload, keys)
+    page_count = 1
+    next_url = first_payload.get("next")
+    seen = set()
+    while next_url and page_count < MAX_PAGES:
+        if next_url in seen:
+            raise RuntimeError(f"pagination_loop:{path}")
+        seen.add(next_url)
+        time.sleep(PAUSE)
+        payload = request_json(next_url)
+        page_rows = get_list(payload, keys)
+        rows.extend(page_rows)
+        page_count += 1
+        next_url = payload.get("next")
+    return rows, {
+        "pages_read": page_count,
+        "page_limit": MAX_PAGES,
+        "truncated_by_page_limit": bool(next_url),
+        "next_page_remaining": bool(next_url),
+    }
 
 def main():
     report = {
@@ -64,7 +95,6 @@ def main():
         player_names = sample.get("players") or [sample["player"]]
         item = {"competition": sample["competition"], "candidate_names_tested": []}
         try:
-            candidates = []
             player = None
             for candidate_name in player_names:
                 item["candidate_names_tested"].append(candidate_name)
@@ -80,10 +110,9 @@ def main():
                     player = exact[0] if exact else found[0]
                     item["requested_player"] = candidate_name
                     item["match_quality"] = "exact_name" if exact else "first_search_result"
-                    candidates = found
                     break
                 time.sleep(PAUSE)
-            if not candidates:
+            if not player:
                 item["status"] = "no_search_match_for_candidates"
                 report["samples"].append(item); time.sleep(PAUSE); continue
             pid = player.get("id") or player.get("player_id")
@@ -97,25 +126,33 @@ def main():
             profile = request_json(f"players/{pid}/")
             item["profile"] = {"status":"http_ok", "fields":sorted(profile.keys())}
             time.sleep(PAUSE)
-            transfers = request_json(f"players/{pid}/transfers/")
-            transfer_rows = get_list(transfers, ("transfers","results","data"))
+            transfers_first = request_json(f"players/{pid}/transfers/")
+            transfer_rows, transfer_pages = collect_pages(
+                transfers_first, f"players/{pid}/transfers/", ("transfers","results","data"))
+            transfer_types = {}
+            for row in transfer_rows:
+                key = str(row.get("transfer_type")) if row.get("transfer_type") is not None else "NULL"
+                transfer_types[key] = transfer_types.get(key, 0) + 1
+            dates = [str(r.get("transfer_date")) for r in transfer_rows if r.get("transfer_date")]
             item["transfers"] = {
-                "status":"http_ok", "top_level_fields":sorted(transfers.keys()),
-                "count": transfers.get("count", len(transfer_rows)),
-                "row_count":len(transfer_rows),
+                "status":"http_ok", "top_level_fields":sorted(transfers_first.keys()),
+                "reported_count":transfers_first.get("count"),
+                "collected_row_count":len(transfer_rows), "pagination":transfer_pages,
                 "row_fields":sorted(transfer_rows[0].keys()) if transfer_rows else [],
-                "date_like_fields":[k for k in (sorted(transfer_rows[0].keys()) if transfer_rows else [])
-                                    if "date" in k.lower() or k.lower() in ("joined","effective_date","start_date")],
-                "transfer_date_examples":[r.get("transfer_date") for r in transfer_rows[:3]],
-                "transfer_type_examples":[r.get("transfer_type") for r in transfer_rows[:3]]
+                "transfer_type_code_counts":transfer_types,
+                "transfer_date_examples":dates[:12],
+                "first_of_month_dates":sum(1 for d in dates if re.match(r"^\\d{4}-\\d{2}-01",d)),
+                "date_count":len(dates),
             }
             time.sleep(PAUSE)
-            stats = request_json(f"players/{pid}/stats/")
-            stat_rows = get_list(stats, ("results","stats","data"))
+            stats_first = request_json(f"players/{pid}/stats/")
+            stat_rows, stats_pages = collect_pages(
+                stats_first, f"players/{pid}/stats/", ("results","stats","data"))
             item["stats"] = {
-                "status":"http_ok", "top_level_fields":sorted(stats.keys()),
-                "count":stats.get("count",len(stat_rows)), "page_row_count":len(stat_rows),
-                "has_next_page":bool(stats.get("next")), "row_fields":sorted(stat_rows[0].keys()) if stat_rows else []
+                "status":"http_ok", "top_level_fields":sorted(stats_first.keys()),
+                "reported_count":stats_first.get("count"),
+                "collected_row_count":len(stat_rows), "pagination":stats_pages,
+                "row_fields":sorted(stat_rows[0].keys()) if stat_rows else [],
             }
             item["status"] = "all_routes_http_ok"
         except RuntimeError as exc:
