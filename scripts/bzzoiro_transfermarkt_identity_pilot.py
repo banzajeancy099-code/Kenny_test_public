@@ -1,0 +1,119 @@
+#!/usr/bin/env python3
+"""Strict, read-only Transfermarkt <-> Bzzoiro identity reconciliation pilot."""
+import json, os, re, time, unicodedata
+from urllib.parse import urlencode, urlparse
+from urllib.request import Request, urlopen
+from urllib.error import HTTPError, URLError
+
+BASE = "https://sports.bzzoiro.com/api/v2"
+HOST = urlparse(BASE).netloc
+PAUSE = 0.7
+CANDIDATES = [
+    {"competition":"Greece Super League 1","season":"2024/25","tm_player_id":"487834","name":"Lorenzo Pirola","date_of_birth":"2002-02-20","nationalities":["Italy"],"position":"Centre-Back","club":"Olympiacos Piraeus"},
+    {"competition":"Italy Serie A","season":"2024/25","tm_player_id":"182906","name":"Mike Maignan","date_of_birth":"1995-07-03","nationalities":["France","French Guiana"],"position":"Goalkeeper","club":"AC Milan"},
+    {"competition":"Japan J1 League","season":"2024/25","tm_player_id":"108650","name":"Yuya Osako","date_of_birth":"1990-05-18","nationalities":["Japan"],"position":"Centre-Forward","club":"Vissel Kobe"},
+    {"competition":"Türkiye 1. Lig","season":"2024/25","tm_player_id":"76176","name":"Mustafa Yumlu","date_of_birth":"1987-09-25","nationalities":["Türkiye"],"position":"Centre-Back","club":"Erzurumspor FK"},
+]
+
+def norm(v):
+    s=unicodedata.normalize("NFKD",str(v or ""))
+    s="".join(c for c in s if not unicodedata.combining(c)).lower()
+    return re.sub(r"[^a-z0-9]+"," ",s).strip()
+
+ALIASES={"turkiye":"turkey","turkish":"turkey","italian":"italy","french":"france","japanese":"japan"}
+def natset(values):
+    out=set()
+    for v in values or []:
+        n=norm(v)
+        out.add(ALIASES.get(n,n))
+    return out
+
+def family(v):
+    n=norm(v)
+    if any(x in n for x in ["goalkeeper","keeper"]): return "GK"
+    if any(x in n for x in ["back","defender","defence","defense","sweeper"]): return "DEF"
+    if any(x in n for x in ["midfielder","midfield"]): return "MID"
+    if any(x in n for x in ["forward","striker","winger","attacker"]): return "FWD"
+    return "UNKNOWN"
+
+def api(path, params=None):
+    key=os.getenv("BZZOIRO_API_KEY","").strip()
+    if not key: raise RuntimeError("missing_BZZOIRO_API_KEY")
+    url=f"{BASE}/{path.lstrip('/')}"
+    if params: url += "?"+urlencode(params)
+    req=Request(url,headers={"Authorization":f"Token {key}","Accept":"application/json","User-Agent":"Kenny-Identity-Reconciliation-Pilot/1.0"})
+    try:
+        with urlopen(req,timeout=20) as r:
+            d=json.loads(r.read().decode("utf-8"))
+            if not isinstance(d,dict): raise RuntimeError("unexpected_json_type")
+            return d
+    except HTTPError as e: raise RuntimeError(f"http_{e.code}") from None
+    except (URLError,TimeoutError,json.JSONDecodeError) as e: raise RuntimeError(f"request_failed:{type(e).__name__}") from None
+
+def unwrap(d):
+    if isinstance(d.get("data"),dict): return d["data"]
+    return d
+
+def main():
+    report={"read_only":True,"database_writes":False,"training":False,"odds":False,
+            "matching_policy":"Exact normalized name + exact DOB + nationality overlap + compatible position; otherwise manual review.",
+            "results":[]}
+    for tm in CANDIDATES:
+        row={"competition":tm["competition"],"season":tm["season"],"tm_player_id":tm["tm_player_id"],"tm_name":tm["name"]}
+        try:
+            search=api("players/",{"name":tm["name"]})
+            hits=search.get("results") or search.get("players") or []
+            if not hits and isinstance(search.get("data"),dict):
+                hits=search["data"].get("results") or search["data"].get("players") or []
+            exact=[p for p in hits if norm(p.get("name") or p.get("full_name"))==norm(tm["name"])]
+            row["search_result_count"]=len(hits)
+            row["exact_name_candidates"]=len(exact)
+            if len(exact)!=1:
+                row["decision"]="MANUAL_REVIEW"
+                row["reason"]="no_exact_candidate" if not exact else "multiple_exact_name_candidates"
+                report["results"].append(row); time.sleep(PAUSE); continue
+            p=exact[0]
+            pid=p.get("id") or p.get("player_id")
+            if not pid:
+                row["decision"]="MANUAL_REVIEW"; row["reason"]="bzzoiro_player_id_missing"
+                report["results"].append(row); time.sleep(PAUSE); continue
+            row["bzzoiro_player_id"]=pid
+            time.sleep(PAUSE)
+            profile=unwrap(api(f"players/{pid}/"))
+            bname=profile.get("name") or profile.get("full_name") or p.get("name")
+            bdob=str(profile.get("date_of_birth") or "")
+            bnat=profile.get("nationality")
+            if isinstance(bnat,str): bnat=[bnat]
+            elif not isinstance(bnat,list): bnat=[]
+            bpos=profile.get("position") or profile.get("specific_position") or ""
+            bteam=profile.get("current_team") or profile.get("team") or ""
+            if isinstance(bteam,dict): bteam=bteam.get("name") or ""
+            name_ok=norm(bname)==norm(tm["name"])
+            dob_ok=bool(bdob) and bdob==tm["date_of_birth"]
+            nat_ok=bool(natset(tm["nationalities"]) & natset(bnat))
+            tf,bf=family(tm["position"]),family(bpos)
+            pos_ok=(tf!="UNKNOWN" and bf!="UNKNOWN" and tf==bf)
+            row["checks"]={"exact_name":name_ok,"exact_date_of_birth":dob_ok,
+                           "nationality_overlap":nat_ok,"compatible_position":pos_ok,
+                           "tm_position_family":tf,"bzzoiro_position_family":bf}
+            row["bzzoiro_profile_evidence"]={"name":bname,"date_of_birth":bdob or None,
+                 "nationality":bnat,"position":bpos,"current_team":bteam}
+            if name_ok and dob_ok and nat_ok and pos_ok:
+                row["decision"]="AUTO_MATCH_STRONG"
+                row["reason"]="all_identity_checks_passed"
+            else:
+                row["decision"]="MANUAL_REVIEW"
+                failed=[k for k,v in row["checks"].items() if k in ("exact_name","exact_date_of_birth","nationality_overlap","compatible_position") and not v]
+                row["reason"]="failed_or_missing_identity_checks:"+",".join(failed)
+        except RuntimeError as e:
+            row["decision"]="UNVERIFIED"; row["reason"]=str(e)
+        report["results"].append(row)
+        time.sleep(PAUSE)
+    report["summary"]={"strong_matches":sum(x["decision"]=="AUTO_MATCH_STRONG" for x in report["results"]),
+        "manual_review":sum(x["decision"]=="MANUAL_REVIEW" for x in report["results"]),
+        "unverified":sum(x["decision"]=="UNVERIFIED" for x in report["results"])}
+    report["overall_status"]="identity_pilot_completed"
+    print(json.dumps(report,ensure_ascii=False,indent=2))
+    return 0 if report["summary"]["unverified"]==0 else 1
+
+if __name__=="__main__": raise SystemExit(main())
