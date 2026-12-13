@@ -165,6 +165,9 @@ def main():
     else:
      profile_ok=True; base["identity_status"]="IDENTITY_CONFIRMED"
      rows,pages,complete=c.transfers(pid)
+     for tr in rows:
+      code=str(tr.get("transfer_type")) if tr.get("transfer_type") is not None else "MISSING"
+      c.type_counts[code]+=1
      base["transfer_pages"]=pages; base["transfer_history_complete"]=complete
      # Aggregate only date evidence for the target club. Prior clubs and fees are discarded.
      for rr in rosters:
@@ -174,7 +177,6 @@ def main():
        date=str(tr.get("transfer_date") or "")[:10]
        to_name=norm(tr.get("to_team_name") or "")
        code=str(tr.get("transfer_type")) if tr.get("transfer_type") is not None else "MISSING"
-       if code: c.type_counts[code]+=1
        if to_name in aliases and re.fullmatch(r"\d{4}-\d{2}-\d{2}",date):
         matching.append((date,code))
       uniq=sorted({d for d,_ in matching})
@@ -189,10 +191,16 @@ def main():
       for code in hit: c.type_on_candidate[code]+=1
       report["results"].append({"tm_player_id":tmid,"competition":rr["competition"],"season":rr["season"],
           "club":rr["club"],"arrival_date":arrival,"status":status,"candidate_transfer_type_codes":sorted(set(hit))})
+   except RuntimeError as e:
+    base["identity_status"]="UNVERIFIED_"+str(e)
+    profile_ok=False
+    base["error"]=str(e)
   if not profile_ok:
    for rr in rosters:
     report["results"].append({"tm_player_id":tmid,"competition":rr["competition"],"season":rr["season"],
       "club":rr["club"],"arrival_date":None,"status":base.get("identity_status")})
+  if base.get("error","").startswith("rate_limit_circuit_breaker"):
+   break
   if idx%CHECKPOINT_EVERY==0:
    with open(checkpoint,"a") as f: f.write(json.dumps({"processed_unique_players":idx,"results_so_far":len(report["results"]),"api_calls":c.calls})+"\n")
    print(json.dumps({"progress":idx,"total":len(players),"roster_rows_processed":len(report["results"]),"api_calls":c.calls}),flush=True)
