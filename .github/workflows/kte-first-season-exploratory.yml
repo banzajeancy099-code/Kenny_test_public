@@ -29,6 +29,26 @@ jobs:
             summary: data/training/2023-24/turkey/training_dataset_summary.json
     steps:
       - uses: actions/checkout@v4
+      - name: Extract curated 2023-24 datasets
+        run: |
+          archive="data/training/2023-24/kte_2023_24_curated_no_h2h.zip"
+          test -s "$archive" || { echo "::error::Missing curated dataset archive: $archive"; exit 1; }
+          unzip -oq "$archive" -d data/training/2023-24/
+          python - <<'PY'
+          import json, pathlib
+          root = pathlib.Path("data/training/2023-24")
+          manifest = json.loads((root / "manifest.json").read_text())
+          assert manifest["status"] == "EXPLORATORY_NOT_CERTIFIED"
+          assert manifest["h2h_columns_removed"] is True
+          assert manifest["odds_used"] is False
+          assert manifest["database_written"] is False
+          for league, expected in {"greece": 240, "italy": 380, "turkey": 311}.items():
+              summary = json.loads((root / league / "training_dataset_summary.json").read_text())
+              assert summary["rows"] == expected, (league, summary["rows"])
+              assert summary["h2h_features_present"] is False
+              assert summary["preliminary_training_ready"] is True
+          print("Curated inputs and safety manifest verified.")
+          PY
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
