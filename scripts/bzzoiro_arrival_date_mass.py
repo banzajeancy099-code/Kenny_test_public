@@ -8,7 +8,7 @@ from urllib.error import HTTPError, URLError
 
 BASE="https://sports.bzzoiro.com/api/v2"
 HOST=urlparse(BASE).netloc
-SOURCE_ARTIFACT="https://api.github.com/repos/banzajeancy099-code/Kenny_football_v4/actions/artifacts/16603426733/zip"
+SOURCE_ARTIFACT="https://sdmntprindiasocentral.oaiusercontent.com/files/00000000-0388-8211-8723-fc4d829c378e/raw?se=2026-12-13T06%3A43%3A42Z&sp=r&sv=2026-06-06&sr=b&scid=48011d51-a9c8-523c-97e1-19d52d64f590&skoid=ca37c3ec-ab43-496e-be5f-4684c5519a26&sktid=a48cca56-e6da-484e-a814-9c849652bcb3&skt=2026-12-13T05%3A03%3A11Z&ske=2026-12-14T05%3A03%3A11Z&sks=b&skv=2026-06-06&sig=ZVe6S%2BPHlWFPGrR7/bJX%2BSeId94IQA6xswWXz3cvHPM%3D"
 LEAGUES={
  "lot6_greece_stoiximan":"Greece Super League 1",
  "lot7_italy_serie_a":"Italy Serie A",
