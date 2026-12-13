@@ -1,0 +1,27 @@
+name: Bzzoiro Four Leagues Player Data Pilot
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bzzoiro-four-leagues-player-data-pilot
+  cancel-in-progress: false
+
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      BZZOIRO_API_KEY: ${{ secrets.BZZOIRO_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile pilot
+        run: python -m py_compile scripts/bzzoiro_four_leagues_player_pilot.py
+      - name: Test four competition samples with second key only
+        run: python scripts/bzzoiro_four_leagues_player_pilot.py
