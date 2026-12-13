@@ -30,6 +30,9 @@ def natset(values):
 
 def family(v):
     n=norm(v)
+    # Bzzoiro profile API uses compact position codes (G/D/M/F).
+    compact={"g":"GK","d":"DEF","m":"MID","f":"FWD"}
+    if n in compact: return compact[n]
     if any(x in n for x in ["goalkeeper","keeper"]): return "GK"
     if any(x in n for x in ["back","defender","defence","defense","sweeper"]): return "DEF"
     if any(x in n for x in ["midfielder","midfield"]): return "MID"
