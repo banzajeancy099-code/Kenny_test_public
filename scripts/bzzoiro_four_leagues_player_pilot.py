@@ -141,7 +141,7 @@ def main():
                 "row_fields":sorted(transfer_rows[0].keys()) if transfer_rows else [],
                 "transfer_type_code_counts":transfer_types,
                 "transfer_date_examples":dates[:12],
-                "first_of_month_dates":sum(1 for d in dates if re.match(r"^\\d{4}-\\d{2}-01",d)),
+                "first_of_month_dates":sum(1 for d in dates if re.match(r"^\d{4}-\d{2}-01",d)),
                 "date_count":len(dates),
             }
             time.sleep(PAUSE)
