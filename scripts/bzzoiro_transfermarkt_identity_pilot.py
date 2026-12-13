@@ -122,7 +122,7 @@ def main():
                         if not isinstance(tr,dict): continue
                         to_name=tr.get("to_team_name") or ""
                         date=str(tr.get("transfer_date") or "")[:10]
-                        if norm(to_name) in target_names and re.fullmatch(r"\\d{4}-\\d{2}-\\d{2}",date):
+                        if norm(to_name) in target_names and re.fullmatch(r"\d{4}-\d{2}-\d{2}",date):
                             arrivals.append(date)
                 dates=sorted(set(arrivals))
                 row["arrival_date"] = None
