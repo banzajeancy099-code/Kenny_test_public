@@ -56,6 +56,7 @@ def read_artifact(path: Path, lot: str):
         "preliminary_training_ready":True,
         "h2h_features_present":False,
         "h2h_columns_removed":True,
+        "h2h_data_existed_in_source_but_all_h2h_columns_removed_before_modeling":True,
         "removed_h2h_columns":sorted(set(fields)-set(kept)),
         "odds_used":False,
         "database_written":False,
