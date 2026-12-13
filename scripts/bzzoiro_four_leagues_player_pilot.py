@@ -105,15 +105,17 @@ def main():
                 "row_count":len(transfer_rows),
                 "row_fields":sorted(transfer_rows[0].keys()) if transfer_rows else [],
                 "date_like_fields":[k for k in (sorted(transfer_rows[0].keys()) if transfer_rows else [])
-                                    if "date" in k.lower() or k.lower() in ("joined","effective_date","start_date")]
+                                    if "date" in k.lower() or k.lower() in ("joined","effective_date","start_date")],
+                "transfer_date_examples":[r.get("transfer_date") for r in transfer_rows[:3]],
+                "transfer_type_examples":[r.get("transfer_type") for r in transfer_rows[:3]]
             }
             time.sleep(PAUSE)
             stats = request_json(f"players/{pid}/stats/")
             stat_rows = get_list(stats, ("results","stats","data"))
             item["stats"] = {
                 "status":"http_ok", "top_level_fields":sorted(stats.keys()),
-                "count":stats.get("count",len(stat_rows)), "row_count":len(stat_rows),
-                "row_fields":sorted(stat_rows[0].keys()) if stat_rows else []
+                "count":stats.get("count",len(stat_rows)), "page_row_count":len(stat_rows),
+                "has_next_page":bool(stats.get("next")), "row_fields":sorted(stat_rows[0].keys()) if stat_rows else []
             }
             item["status"] = "all_routes_http_ok"
         except RuntimeError as exc:
