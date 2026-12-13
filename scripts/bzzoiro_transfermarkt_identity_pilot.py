@@ -106,7 +106,7 @@ def collect_all_transfers(first):
 def main():
     report={"read_only":True,"database_writes":False,"training":False,"odds":False,
             "matching_policy":"Exact normalized name + exact DOB + nationality overlap + compatible position; otherwise manual review.",
-            "results":[]}
+            "results":[],"transfer_type_code_counts":{}}
     for tm in CANDIDATES:
         row={"competition":tm["competition"],"season":tm["season"],"tm_player_id":tm["tm_player_id"],"tm_name":tm["name"],"tm_club":tm["club"],"tm_joined":tm["tm_joined"]}
         try:
@@ -164,16 +164,24 @@ def main():
                 }.get(tm["club"],[tm["club"]])
                 target_names={norm(x) for x in club_aliases}
                 arrivals=[]
+                diagnostic_rows=[]
                 if isinstance(transfer_rows,list):
                     for tr in transfer_rows:
                         if not isinstance(tr,dict): continue
                         to_name=tr.get("to_team_name") or ""
                         date=str(tr.get("transfer_date") or "")[:10]
+                        raw_type=tr.get("transfer_type")
+                        type_key=str(raw_type) if raw_type is not None else "MISSING"
+                        report["transfer_type_code_counts"][type_key]=report["transfer_type_code_counts"].get(type_key,0)+1
+                        if tm["name"] in ("Stefano Turati","David de Gea","Nurullah Aslan","Metin Uçar"):
+                            diagnostic_rows.append({"date":date or None,"to_team_id":tr.get("to_team_id"),"to_team_name":to_name,"transfer_type_code":raw_type})
                         if norm(to_name) in target_names and re.fullmatch(r"\d{4}-\d{2}-\d{2}",date):
                             arrivals.append({"date":date,"to_team_id":tr.get("to_team_id"),"to_team_name":to_name})
                 dates=sorted({x["date"] for x in arrivals})
                 reference_date=tm["tm_joined"]
                 matching_reference=[x for x in arrivals if x["date"]==reference_date and not x["date"].endswith("-01")]
+                if diagnostic_rows:
+                    row["arrival_audit_rows"] = diagnostic_rows
                 row["arrival_date"] = None
                 row["arrival_date_match_count"]=len(dates)
                 row["arrival_date_evidence"]=[x for x in arrivals if x["date"]==reference_date]
@@ -217,6 +225,7 @@ def main():
             "manual_review":sum(x["decision"]=="MANUAL_REVIEW" for x in subset),
             "arrival_dates_cross_source_matched":sum(bool(x.get("arrival_date")) for x in subset),
             "arrival_dates_null":sum(not x.get("arrival_date") for x in subset)}
+    report["transfer_type_interpretation"]="raw codes only; no semantic mapping assumed"
     report["overall_status"]="identity_pilot_completed"
     print(json.dumps(report,ensure_ascii=False,indent=2))
     return 0 if report["summary"]["unverified"]==0 else 1
