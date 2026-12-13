@@ -25,7 +25,9 @@ CANDIDATES = [
     {"competition":"Türkiye 1. Lig","season":"2024/25","tm_player_id":"458173","name":"Nurullah Aslan","date_of_birth":"1997-07-05","nationalities":["Türkiye"],"position":"Goalkeeper","club":"Amed SK","tm_joined":"2024-07-30"},
     {"competition":"Türkiye 1. Lig","season":"2024/25","tm_player_id":"85389","name":"Metin Uçar","date_of_birth":"1991-04-07","nationalities":["Türkiye"],"position":"Goalkeeper","club":"Ankara Keciörengücü","tm_joined":"2022-01-12"},
     {"competition":"Türkiye 1. Lig","season":"2024/25","tm_player_id":"576566","name":"Zafer Görgen","date_of_birth":"2000-06-21","nationalities":["Türkiye"],"position":"Goalkeeper","club":"Bandirma Spor","tm_joined":"2024-02-02"},
-]def norm(v):
+]
+
+def norm(v):
     s=unicodedata.normalize("NFKD",str(v or ""))
     s="".join(c for c in s if not unicodedata.combining(c)).lower()
     return re.sub(r"[^a-z0-9]+"," ",s).strip()
