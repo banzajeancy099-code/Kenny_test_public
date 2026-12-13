@@ -10,11 +10,22 @@ HOST = urlparse(BASE).netloc
 PAUSE = 0.7
 CANDIDATES = [
     {"competition":"Greece Super League 1","season":"2024/25","tm_player_id":"222209","name":"Thomas Strakosha","date_of_birth":"1995-03-19","nationalities":["Albania","Greece"],"position":"Goalkeeper","club":"AEK Athens","tm_joined":"2024-07-08"},
+    {"competition":"Greece Super League 1","season":"2024/25","tm_player_id":"929878","name":"Filip Sidklev","date_of_birth":"2005-03-12","nationalities":["Sweden"],"position":"Goalkeeper","club":"Aris Thessaloniki","tm_joined":"2024-08-10"},
+    {"competition":"Greece Super League 1","season":"2024/25","tm_player_id":"707103","name":"Fotis Sgouris","date_of_birth":"2002-04-29","nationalities":["Greece"],"position":"Goalkeeper","club":"Asteras Aktor","tm_joined":"2020-09-16"},
+    {"competition":"Greece Super League 1","season":"2024/25","tm_player_id":"402644","name":"Athanasios Pantos","date_of_birth":"1998-10-09","nationalities":["Greece"],"position":"Goalkeeper","club":"Athens Kallithea","tm_joined":"2020-07-31"},
     {"competition":"Italy Serie A","season":"2024/25","tm_player_id":"521964","name":"Malick Thiaw","date_of_birth":"2001-08-08","nationalities":["Germany","Finland"],"position":"Centre-Back","club":"AC Milan","tm_joined":"2022-08-29"},
-    {"competition":"Japan J1 League","season":"2024/25","tm_player_id":"165781","name":"Fumiya Hayakawa","date_of_birth":"1994-01-12","nationalities":["Japan"],"position":"Centre-Back","club":"Albirex Niigata","tm_joined":"2018-11-12"},
+    {"competition":"Italy Serie A","season":"2024/25","tm_player_id":"543666","name":"Stefano Turati","date_of_birth":"2001-09-05","nationalities":["Italy"],"position":"Goalkeeper","club":"AC Monza","tm_joined":"2024-08-23"},
+    {"competition":"Italy Serie A","season":"2024/25","tm_player_id":"59377","name":"David de Gea","date_of_birth":"1990-11-07","nationalities":["Spain"],"position":"Goalkeeper","club":"ACF Fiorentina","tm_joined":"2024-08-09"},
+    {"competition":"Italy Serie A","season":"2024/25","tm_player_id":"128969","name":"Mathew Ryan","date_of_birth":"1992-04-08","nationalities":["Australia","Scotland"],"position":"Goalkeeper","club":"AS Roma","tm_joined":"2024-07-17"},
+    {"competition":"Japan J1 League","season":"2024/25","tm_player_id":"844080","name":"Ryuga Tashiro","date_of_birth":"1998-08-27","nationalities":["Japan"],"position":"Goalkeeper","club":"Albirex Niigata","tm_joined":"2025-01-20"},
+    {"competition":"Japan J1 League","season":"2024/25","tm_player_id":"653097","name":"Yuma Obata","date_of_birth":"2001-11-07","nationalities":["Japan"],"position":"Goalkeeper","club":"Avispa Fukuoka","tm_joined":"2025-01-20"},
+    {"competition":"Japan J1 League","season":"2024/25","tm_player_id":"505640","name":"Koki Fukui","date_of_birth":"1995-11-04","nationalities":["Japan"],"position":"Goalkeeper","club":"Cerezo Osaka","tm_joined":"2025-01-20"},
+    {"competition":"Japan J1 League","season":"2024/25","tm_player_id":"183292","name":"Svend Brodersen","date_of_birth":"1997-03-22","nationalities":["Germany","Poland"],"position":"Goalkeeper","club":"Fagiano Okayama","tm_joined":"2024-01-08"},
     {"competition":"Türkiye 1. Lig","season":"2024/25","tm_player_id":"727077","name":"Jankat Yılmaz","date_of_birth":"2004-08-16","nationalities":["Türkiye"],"position":"Goalkeeper","club":"Adanaspor","tm_joined":"2024-07-29"},
-]
-def norm(v):
+    {"competition":"Türkiye 1. Lig","season":"2024/25","tm_player_id":"458173","name":"Nurullah Aslan","date_of_birth":"1997-07-05","nationalities":["Türkiye"],"position":"Goalkeeper","club":"Amed SK","tm_joined":"2024-07-30"},
+    {"competition":"Türkiye 1. Lig","season":"2024/25","tm_player_id":"85389","name":"Metin Uçar","date_of_birth":"1991-04-07","nationalities":["Türkiye"],"position":"Goalkeeper","club":"Ankara Keciörengücü","tm_joined":"2022-01-12"},
+    {"competition":"Türkiye 1. Lig","season":"2024/25","tm_player_id":"576566","name":"Zafer Görgen","date_of_birth":"2000-06-21","nationalities":["Türkiye"],"position":"Goalkeeper","club":"Bandirma Spor","tm_joined":"2024-02-02"},
+]def norm(v):
     s=unicodedata.normalize("NFKD",str(v or ""))
     s="".join(c for c in s if not unicodedata.combining(c)).lower()
     return re.sub(r"[^a-z0-9]+"," ",s).strip()
