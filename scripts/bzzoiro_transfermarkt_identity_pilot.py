@@ -125,21 +125,33 @@ def main():
                         to_name=tr.get("to_team_name") or ""
                         date=str(tr.get("transfer_date") or "")[:10]
                         if norm(to_name) in target_names and re.fullmatch(r"\d{4}-\d{2}-\d{2}",date):
-                            arrivals.append(date)
-                dates=sorted(set(arrivals))
+                            arrivals.append({
+                                "date":date,
+                                "transfer_type":tr.get("transfer_type"),
+                                "to_team_id":tr.get("to_team_id"),
+                                "to_team_name":to_name,
+                                "from_team_id":tr.get("from_team_id"),
+                                "from_team_name":tr.get("from_team_name"),
+                            })
+                dates=sorted({x["date"] for x in arrivals})
+                reference_date=tm["tm_joined"]
+                matching_reference=[x for x in arrivals if x["date"]==reference_date]
                 row["arrival_date"] = None
-                if len(dates)==1:
-                    date=dates[0]
-                    if date.endswith("-01"):
-                        row["arrival_date_status"]="NULL_suspected_first_day_placeholder"
-                    else:
-                        row["arrival_date"]=date
-                        row["arrival_date_status"]="Bzzoiro_candidate_not_yet_semantically_certified"
+                row["arrival_date_match_count"]=len(dates)
+                row["matching_transfer_evidence"]=arrivals
+                row["transfermarkt_joined_date"]=reference_date
+                row["arrival_date_matches_transfermarkt"]=bool(matching_reference)
+                if len(matching_reference)==1:
+                    row["arrival_date"]=reference_date
+                    row["arrival_date_status"]="cross_source_date_match_candidate"
+                elif len(matching_reference)>1:
+                    row["arrival_date_status"]="NULL_duplicate_records_for_reference_date_need_review"
+                elif len(dates)==1 and dates[0].endswith("-01"):
+                    row["arrival_date_status"]="NULL_suspected_first_day_placeholder"
                 elif len(dates)>1:
-                    row["arrival_date_status"]="NULL_multiple_arrivals_to_same_club_need_review"
+                    row["arrival_date_status"]="NULL_multiple_dates_no_reference_match"
                 else:
                     row["arrival_date_status"]="NULL_no_matching_club_transfer_found"
-                row["arrival_date_match_count"]=len(dates)
                 row["transfermarkt_joined_date"]=tm["tm_joined"]
                 row["arrival_date_matches_transfermarkt"]=(row["arrival_date"]==tm["tm_joined"]) if row["arrival_date"] else False
             if name_ok and dob_ok and nat_ok and pos_ok:
