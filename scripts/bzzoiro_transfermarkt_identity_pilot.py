@@ -101,6 +101,43 @@ def main():
                            "tm_position_family":tf,"bzzoiro_position_family":bf}
             row["bzzoiro_profile_evidence"]={"name":bname,"date_of_birth":bdob or None,
                  "nationality":bnat,"position":bpos,"current_team":bteam}
+            # The only requested mercato output is the arrival date at the
+            # Transfermarkt club. Keep uncertain/placeholder dates NULL.
+            if name_ok and dob_ok and nat_ok and pos_ok:
+                time.sleep(PAUSE)
+                transfer_payload=api(f"players/{pid}/transfers/")
+                transfer_rows=transfer_payload.get("transfers") or transfer_payload.get("results") or transfer_payload.get("data") or []
+                if isinstance(transfer_rows,dict):
+                    transfer_rows=transfer_rows.get("transfers") or transfer_rows.get("results") or []
+                club_aliases={
+                    "Olympiacos Piraeus":["Olympiacos Piraeus","Olympiacos FC"],
+                    "AC Milan":["AC Milan"],
+                    "Vissel Kobe":["Vissel Kobe"],
+                    "Erzurumspor FK":["Erzurumspor FK"],
+                }.get(tm["club"],[tm["club"]])
+                target_names={norm(x) for x in club_aliases}
+                arrivals=[]
+                if isinstance(transfer_rows,list):
+                    for tr in transfer_rows:
+                        if not isinstance(tr,dict): continue
+                        to_name=tr.get("to_team_name") or ""
+                        date=str(tr.get("transfer_date") or "")[:10]
+                        if norm(to_name) in target_names and re.fullmatch(r"\\d{4}-\\d{2}-\\d{2}",date):
+                            arrivals.append(date)
+                dates=sorted(set(arrivals))
+                row["arrival_date"] = None
+                if len(dates)==1:
+                    date=dates[0]
+                    if date.endswith("-01"):
+                        row["arrival_date_status"]="NULL_suspected_first_day_placeholder"
+                    else:
+                        row["arrival_date"]=date
+                        row["arrival_date_status"]="Bzzoiro_candidate_not_yet_semantically_certified"
+                elif len(dates)>1:
+                    row["arrival_date_status"]="NULL_multiple_arrivals_to_same_club_need_review"
+                else:
+                    row["arrival_date_status"]="NULL_no_matching_club_transfer_found"
+                row["arrival_date_match_count"]=len(dates)
             if name_ok and dob_ok and nat_ok and pos_ok:
                 row["decision"]="AUTO_MATCH_STRONG"
                 row["reason"]="all_identity_checks_passed"
