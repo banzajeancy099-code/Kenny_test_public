@@ -3,7 +3,7 @@
 import json, os, re, sys, time, zipfile, tempfile, unicodedata
 from collections import Counter
 from urllib.parse import urlparse, urljoin, quote
-from urllib.request import Request, urlopen
+from urllib.request import Request, urlopen, build_opener, HTTPRedirectHandler
 from urllib.error import HTTPError, URLError
 
 BASE="https://sports.bzzoiro.com/api/v2"
@@ -39,7 +39,7 @@ def family(v):
  return "UNKNOWN"
 def natset(v):
  if isinstance(v,str):v=[v]
- return {{"turkiye":"turkey","turkish":"turkey"}.get(norm(x),norm(x)) for x in (v or [])}
+ return {"turkiye":"turkey","turkish":"turkey"}.get(norm(x),norm(x)) for x in (v or [])}
 def unwrap(d):return d.get("data") if isinstance(d.get("data"),dict) else d
 def list_results(d):
  d=unwrap(d)
@@ -54,17 +54,25 @@ def transfer_list(d):
    for kk in ("transfers","results"):
     if isinstance(v.get(kk),list):return [x for x in v[kk] if isinstance(x,dict)]
  return []
+class StripAuthOnCrossHostRedirect(HTTPRedirectHandler):
+ def redirect_request(self,req,fp,code,msg,headers,newurl):
+  old=urlparse(req.full_url);new=urlparse(newurl)
+  hdrs={k:v for k,v in req.headers.items()
+        if not (k.lower()=="authorization" and old.netloc!=new.netloc)}
+  return Request(newurl,headers=hdrs,origin_req_host=req.origin_req_host,
+                 unverifiable=True,method="GET")
 def artifact_zip(repo,artifact_id,token):
  url=f"https://api.github.com/repos/{repo}/actions/artifacts/{artifact_id}/zip"
  headers={"Accept":"application/vnd.github+json","User-Agent":"Kenny-2023-24-resume"}
  if token:headers["Authorization"]="Bearer "+token
  req=Request(url,headers=headers)
+ opener=build_opener(StripAuthOnCrossHostRedirect())
  try:
-  with urlopen(req,timeout=120) as r:return r.read()
+  with opener.open(req,timeout=120) as r:return r.read()
  except HTTPError as e:
   if token and e.code in (401,403,404) and repo==SOURCE_REPO:
    req=Request(url,headers={"Accept":"application/vnd.github+json","User-Agent":"Kenny-2023-24-resume"})
-   with urlopen(req,timeout=120) as r:return r.read()
+   with opener.open(req,timeout=120) as r:return r.read()
   raise
 def read_zip_json(raw,filename):
  with zipfile.ZipFile(__import__("io").BytesIO(raw)) as z:
