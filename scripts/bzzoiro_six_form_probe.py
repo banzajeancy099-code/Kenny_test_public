@@ -26,7 +26,8 @@ def main():
         raise SystemExit("No Bzzoiro API secret configured; no requests sent.")
     OUT.mkdir(parents=True, exist_ok=True)
     sess = requests.Session()
-    sess.headers.update({"Token": token, "Accept": "application/json"})
+    # Bzzoiro requires Authorization: Token <key>; a bare Token header returns 401.
+    sess.headers.update({"Authorization": f"Token {token}", "Accept": "application/json"})
     results = []
     with zipfile.ZipFile(ARCHIVE) as zf:
         for key, league_id, label in LEAGUES:
@@ -81,4 +82,4 @@ def main():
 
 if __name__=="__main__": main()
 
-# Triggered after workflow installation; probe scope remains exactly six requests.
+# Corrected authentication header; probe scope remains exactly six requests.
