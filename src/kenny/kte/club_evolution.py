@@ -210,6 +210,7 @@ def build_club_evolution_report(
     role_matches: Sequence[PlayerRoleMatch] = (),
     player_contributions: Sequence[PlayerMatchContribution] = (),
     financial_facts: Sequence[FinancialFact] = (),
+    league_fixtures: Sequence[tuple[str, datetime, Provenance]] = (),
 ) -> ClubEvolutionReport:
     """Construit un rapport staff/absences/profondeur/rôles/finances par saison.
 
@@ -246,13 +247,21 @@ def build_club_evolution_report(
         if row.category in {"injury", "suspension", "personal", "other", "unknown"}
     ]
 
-    match_times = sorted({
+    match_time_set = {
         (row.match_id, row.kickoff) for row in role_matches
         if row.competition_id == competition_id and row.season_id == season_id
         and row.competition_kind == "league"
         and row.club_id == club_id and row.kickoff < decision_time
         and admissible_before(row.provenance, decision_time)
-    })
+    }
+    # Calendrier certifié indépendant des statistiques de rôle : la profondeur
+    # peut ainsi être observée même si les données de minutes/rôles manquent.
+    for match_id, kickoff, provenance in league_fixtures:
+        _required(match_id, "fixture_match_id")
+        _aware(kickoff, "fixture_kickoff")
+        if kickoff < decision_time and admissible_before(provenance, decision_time):
+            match_time_set.add((match_id, kickoff))
+    match_times = sorted(match_time_set)
     depth_rows = []
     for match_id, kickoff in match_times:
         active = [
