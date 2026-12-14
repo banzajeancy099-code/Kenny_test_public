@@ -25,22 +25,32 @@ TARGETS = [
 ]
 
 IDENTITY_KEYS = {
-    "id", "player_id", "name", "player_name", "full_name", "position",
-    "specific_position", "positions_detailed", "nationality", "nationalities",
-    "team_id", "team_name", "shirt_number", "age", "date_of_birth",
+    "player_id", "player_name", "player_short_name",
 }
 STAT_KEYS = {
     "matches", "appearances", "starts", "started", "minutes", "avg_rating",
-    "rating", "goals", "assists", "shots", "shots_on_target", "key_passes",
-    "passes", "total_passes", "accurate_passes", "successful_passes",
-    "tackles", "tackles_won", "duels", "duels_won", "xg", "xa",
-    "created_chances", "big_chances_created", "dribbles", "dribbles_success",
-    "interceptions", "blocks", "clearances", "fouls", "offsides",
-    "yellow_cards", "red_cards", "saves", "clean_sheets", "goals_conceded",
+    "rating", "goals", "goal_assist", "total_shots", "shots_on_target",
+    "key_pass", "total_pass", "accurate_pass", "total_long_balls",
+    "accurate_long_balls", "total_cross", "accurate_cross", "total_contest",
+    "won_contest", "duel_won", "duel_lost", "aerial_won", "aerial_lost",
+    "total_tackle", "won_tackle", "total_clearance", "interception",
+    "ball_recovery", "blocked_scoring_attempt", "dispossessed",
+    "possession_lost", "was_fouled", "fouls", "yellow_card", "red_card",
     "penalty_won", "penalty_miss", "penalty_conceded", "penalty_save",
-    "penalty_faced",
+    "penalty_faced", "saves", "punches", "high_claims", "good_high_claim",
+    "accurate_keeper_sweeper", "total_keeper_sweeper", "big_chance_created",
+    "big_chance_missed", "hit_woodwork", "last_man_tackle",
+    "outfielder_block", "saved_shots_from_inside_the_box",
+    "clearance_off_line", "challenge_lost", "total_offside",
+    "error_lead_to_a_goal", "error_lead_to_a_shot", "ball_carries_count",
+    "progressive_ball_carries_count", "total_progression",
+    "unsuccessful_touch", "accurate_opposition_half_passes",
+    "total_opposition_half_passes", "accurate_own_half_passes",
+    "total_own_half_passes", "expected_goals", "expected_assists",
+    "goals_prevented", "keeper_save_value", "expected_goals_on_target",
+    "total_ball_carries_distance", "total_progressive_ball_carries_distance",
 }
-FORBIDDEN = re.compile(r"odds|bookmaker|market|fee|transfer|h2h|prediction|polymarket", re.I)
+FORBIDDEN = re.compile(r"odds|bookmaker|market|fee|transfer|h2h|prediction|polymarket|goals_conceded", re.I)
 
 
 def request_json(path, params=None):
@@ -113,12 +123,39 @@ def safe_player(row):
     if not isinstance(row, dict):
         return None
     result = {}
+    player = row.get("player")
+    if isinstance(player, dict):
+        if player.get("id") is not None:
+            result["player_id"] = player.get("id")
+        if player.get("name"):
+            result["player_name"] = player.get("name")
+        if player.get("short_name"):
+            result["player_short_name"] = player.get("short_name")
     for key, value in row.items():
         k = str(key).lower()
-        if FORBIDDEN.search(k):
+        if FORBIDDEN.search(k) or k == "player":
             continue
-        if k in IDENTITY_KEYS or k in STAT_KEYS:
+        if k in STAT_KEYS:
             result[k] = value
+    aliases = {
+        "assists": "goal_assist",
+        "shots": "total_shots",
+        "key_passes": "key_pass",
+        "passes": "total_pass",
+        "accurate_passes": "accurate_pass",
+        "duels_won": "duel_won",
+        "duels_lost": "duel_lost",
+        "tackles": "total_tackle",
+        "tackles_won": "won_tackle",
+        "clearances": "total_clearance",
+        "interceptions": "interception",
+        "xg": "expected_goals",
+        "xa": "expected_assists",
+        "created_chances": "big_chance_created",
+    }
+    for normalized, original in aliases.items():
+        if original in result:
+            result[normalized] = result[original]
     return result
 
 
