@@ -25,6 +25,7 @@ class ClubPerformanceObservation:
     goals_for: int
     goals_against: int
     provenance: Provenance
+    competition_kind: str = "league"
 
     def __post_init__(self) -> None:
         for name in ("competition_id", "season_id", "club_id", "match_id"):
@@ -36,6 +37,8 @@ class ClubPerformanceObservation:
             raise ValueError("points_must_be_0_1_or_3")
         if self.goals_for < 0 or self.goals_against < 0:
             raise ValueError("goals_must_be_nonnegative")
+        if self.competition_kind not in {"league", "cup", "friendly"}:
+            raise ValueError("invalid_competition_kind")
 
 
 @dataclass(frozen=True, slots=True)
@@ -158,6 +161,7 @@ def build_transfer_impact_reports(
         club_rows = [
             row for row in club_matches
             if row.club_id == transfer.to_club_id
+            and row.competition_kind == "league"
             and row.kickoff < decision_time
             and admissible_before(row.provenance, decision_time)
         ]
