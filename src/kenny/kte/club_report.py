@@ -118,6 +118,7 @@ def build_complete_club_longitudinal_report(
             decision_time=decision_time, coaches=coaches, absences=absences,
             registrations=registrations, role_matches=role_matches,
             player_contributions=player_contributions, financial_facts=financial_facts,
+            league_fixtures=league_fixtures,
         )
         current_tactics = build_club_tactical_profile(
             tactical_observations, tactical_events, decision_time,
