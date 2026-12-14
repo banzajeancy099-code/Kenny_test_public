@@ -28,7 +28,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: bzzoiro-player-stats-2023-24-identified
-          path: artifacts/bzzoiro_player_stats_2023_24*
+          name: bzzoiro-player-stats-2023-24-aggregate-report
+          path: artifacts/bzzoiro_player_stats_2023_24_report.json
           if-no-files-found: warn
           retention-days: 14
