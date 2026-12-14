@@ -159,6 +159,9 @@ class PlayerClubProfile:
     xg_by_provider: Mapping[str, float]
     xa_by_provider: Mapping[str, float]
     missing_fields: tuple[str, ...]
+    competition_id: str | None = None
+    competition_kind: str | None = None
+    season_id: str | None = None
 
 
 def build_player_profiles(
@@ -166,14 +169,20 @@ def build_player_profiles(
 ) -> tuple[PlayerClubProfile, ...]:
     """Agrège uniquement les matchs et publications connus avant decision_time."""
     _aware(decision_time, "decision_time")
-    groups: dict[tuple[str, str], list[PlayerMatchContribution]] = defaultdict(list)
+    groups: dict[tuple[str, str, str | None, str | None], list[PlayerMatchContribution]] = defaultdict(list)
     for row in rows:
         if row.kickoff >= decision_time or not admissible_before(row.provenance, decision_time):
             continue
-        groups[(row.player_id, row.club_id)].append(row)
+        # Les compétitions explicitement typées coupe/amicaux ne contaminent
+        # jamais les profils championnat.
+        if row.competition_kind in {"cup", "friendly"}:
+            continue
+        groups[(row.player_id, row.club_id, row.competition_id, row.season_id)].append(row)
 
     profiles = []
-    for (player_id, club_id), items in sorted(groups.items()):
+    for (player_id, club_id, competition_id, season_id), items in sorted(
+        groups.items(), key=lambda item: tuple("" if value is None else value for value in item[0])
+    ):
         def sum_optional(field: str) -> int | None:
             vals = [getattr(x, field) for x in items]
             return sum(vals) if all(v is not None for v in vals) else None
