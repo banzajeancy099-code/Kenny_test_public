@@ -1,5 +1,8 @@
 name: Bzzoiro API key availability check
 on:
+  push:
+    paths:
+      - ".github/workflows/bzzoiro-key-availability.yml"
   workflow_dispatch:
 permissions:
   contents: read
