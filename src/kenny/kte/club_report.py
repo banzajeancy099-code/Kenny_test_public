@@ -52,6 +52,7 @@ def build_complete_club_longitudinal_report(
     role_matches: Sequence[PlayerRoleMatch] = (),
     player_contributions: Sequence[PlayerMatchContribution] = (),
     financial_facts: Sequence[FinancialFact] = (),
+    league_fixtures: Sequence[tuple[str, datetime, object]] = (),
     tactical_observations: Sequence[TacticalBehaviorObservation] = (),
     tactical_events: Sequence[TacticalContextEvent] = (),
     transfers: Sequence[TransferEvent] = (),
@@ -88,6 +89,7 @@ def build_complete_club_longitudinal_report(
             decision_time=decision_time, coaches=coaches, absences=absences,
             registrations=registrations, role_matches=role_matches,
             player_contributions=player_contributions, financial_facts=financial_facts,
+            league_fixtures=league_fixtures,
         )
         for season in historical_seasons
     )
