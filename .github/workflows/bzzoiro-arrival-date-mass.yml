@@ -1,4 +1,4 @@
-name: Bzzoiro 2023-24 Arrival Date Resume (Second Key)
+name: Bzzoiro 2023-24 Mercato Corrected Full Recollection
 
 on:
   workflow_dispatch:
@@ -8,7 +8,7 @@ permissions:
   actions: read
 
 concurrency:
-  group: bzzoiro-2023-24-second-key-resume
+  group: bzzoiro-2023-24-mercato-corrected-full
   cancel-in-progress: false
 
 jobs:
@@ -27,7 +27,7 @@ jobs:
           python-version: "3.12"
       - name: Compile collector
         run: python -m py_compile scripts/bzzoiro_arrival_date_mass.py
-      - name: Collect only unprocessed 2023/24 rows using second key
+      - name: Recollect full 2023/24 roster with corrected mercato date classification
         run: |
           set -o pipefail
           python scripts/bzzoiro_arrival_date_mass.py | tee bzzoiro_arrival_2023_24_stdout.json
@@ -35,7 +35,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: bzzoiro-2023-24-second-key-resume
+          name: bzzoiro-2023-24-mercato-corrected-full
           path: |
             bzzoiro_arrival_2023_24_resume_report.json
             bzzoiro_arrival_2023_24_checkpoint.jsonl
