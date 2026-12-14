@@ -1,0 +1,36 @@
+name: KTE 2023-24 collective analysis and pre-match audit
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "scripts/kte_2023_24_collective_and_temporal_audit.py"
+      - ".github/workflows/kte-2023-24-collective-audit.yml"
+      - "data/training/2023-24/kte_2023_24_curated_no_h2h_no_odds.zip"
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install analysis dependency
+        run: python -m pip install --disable-pip-version-check pandas==2.2.3
+      - name: Run descriptive analysis and temporal certification
+        run: python scripts/kte_2023_24_collective_and_temporal_audit.py
+      - name: Validate outputs
+        run: |
+          test -s artifacts/kte_2023_24_audit/audit_report.json
+          test -s artifacts/kte_2023_24_audit/audit_report.md
+          test -s artifacts/kte_2023_24_audit/pre_match_certification_matrix.csv
+      - name: Upload audit results only
+        uses: actions/upload-artifact@v4
+        with:
+          name: kte-2023-24-collective-and-pre-match-audit
+          path: artifacts/kte_2023_24_audit/
+          if-no-files-found: error
+          retention-days: 30
