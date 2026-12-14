@@ -1,0 +1,82 @@
+from datetime import UTC, datetime
+
+import pytest
+
+from kenny.kte.longitudinal_engines import (
+    ClubFactorObservation, InMatchEvent, LeagueMatchObservation,
+    PlayerMatchContribution, Provenance, TransferEvent,
+    admissible_before, admit_in_match_events, assess_club_factors,
+    build_championship_profiles, build_player_profiles, build_transfer_ledger,
+)
+
+T = datetime(2024, 1, 10, 12, tzinfo=UTC)
+P = Provenance("audited-feed", datetime(2024, 1, 1, tzinfo=UTC),
+               datetime(2024, 1, 2, tzinfo=UTC), True, "v1")
+
+
+def test_temporal_gate_requires_publication_before_decision():
+    assert admissible_before(P, T)
+    assert not admissible_before(P, datetime(2024, 1, 2, tzinfo=UTC))
+    untrusted = Provenance("feed", P.observed_at, P.available_at, False, "v1")
+    assert not admissible_before(untrusted, T)
+
+
+def test_transfer_ledger_filters_uncertified_and_future_events():
+    good = TransferEvent("p1", "A", "B", datetime(2024, 1, 3, tzinfo=UTC),
+                         "permanent", "fee unknown", P)
+    future = TransferEvent("p2", "A", "C", datetime(2024, 2, 3, tzinfo=UTC),
+                           "loan", None, P)
+    assert build_transfer_ledger([future, good], T) == (good,)
+
+
+def test_player_profiles_keep_xg_sources_separate_and_filter_future():
+    row = PlayerMatchContribution(
+        "p1", "A", "m1", datetime(2024, 1, 3, tzinfo=UTC), 90, True,
+        1, 0, 3, 2, 1, 4, 0.4, 0.2, "provider-a", "provider-a", P)
+    later = PlayerMatchContribution(
+        "p1", "A", "m2", datetime(2024, 1, 11, tzinfo=UTC), 90, True,
+        2, 0, 4, 2, 1, 4, 0.7, 0.3, "provider-b", "provider-b", P)
+    profile, = build_player_profiles([row, later], T)
+    assert profile.matches == 1 and profile.goals == 1
+    assert profile.xg_by_provider == {"provider-a": 0.4}
+
+
+def test_xg_without_provider_is_rejected():
+    with pytest.raises(ValueError, match="xg_provider_required"):
+        PlayerMatchContribution(
+            "p1", "A", "m1", datetime(2024, 1, 3, tzinfo=UTC), 90, True,
+            0, 0, None, None, None, None, 0.2, None, None, None, P)
+
+
+def test_championship_profiles_are_independent():
+    rows = [
+        LeagueMatchObservation("league-A", "2023-24", "m1",
+            datetime(2024, 1, 3, tzinfo=UTC), 2, 1, P),
+        LeagueMatchObservation("league-B", "2023-24", "m2",
+            datetime(2024, 1, 3, tzinfo=UTC), 0, 0, P),
+    ]
+    profiles = build_championship_profiles(rows, T)
+    assert len(profiles) == 2
+    assert profiles[0].competition_id != profiles[1].competition_id
+
+
+def test_club_factor_is_not_claimed_as_cause():
+    obs = ClubFactorObservation("A", "coach_change", "coach-2",
+        datetime(2024, 1, 3, tzinfo=UTC), P)
+    assessment, = assess_club_factors([obs], "A", T)
+    assert assessment.interpretation == "observed_factor_not_proven_cause"
+
+
+def test_in_match_events_are_sorted_and_scoped():
+    rows = [
+        InMatchEvent("m1", "A", "second_half", 70, "substitution", "p2", P),
+        InMatchEvent("m1", "A", "first_half", 20, "shot", 1.0, P),
+        InMatchEvent("m2", "B", "first_half", 10, "goal", None, P),
+    ]
+    admitted = admit_in_match_events(rows, "m1", T)
+    assert [x.minute for x in admitted] == [20, 70]
+
+
+def test_naive_timestamps_are_rejected():
+    with pytest.raises(ValueError, match="decision_time_must_be_timezone_aware"):
+        admissible_before(P, datetime(2024, 1, 10))
