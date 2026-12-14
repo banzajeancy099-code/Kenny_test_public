@@ -204,6 +204,7 @@ def build_player_profiles(
             sum(x.assists for x in items), sum_optional("shots"),
             sum_optional("key_passes"), sum_optional("chances_created"),
             sum_optional("duels_won"), dict(xg), dict(xa), missing,
+            competition_id, items[0].competition_kind, season_id,
         ))
     return tuple(profiles)
 
