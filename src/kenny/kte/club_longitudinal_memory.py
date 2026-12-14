@@ -79,10 +79,17 @@ def build_club_longitudinal_memory(
         raise ValueError("decision_time_must_be_timezone_aware")
     if len(set(expected_seasons)) != len(expected_seasons):
         raise ValueError("duplicate_expected_season")
+    if not expected_seasons or any(not season.strip() for season in expected_seasons):
+        raise ValueError("expected_seasons_required")
 
     groups: dict[tuple[str, str], list[ClubSeasonSnapshot]] = {}
     unique: set[tuple[str, str, str]] = set()
+    expected_set = set(expected_seasons)
     for row in snapshots:
+        # La mémoire historique conserve uniquement les saisons explicitement demandées.
+        # La saison courante (ex. 2026/27) reste dans un bloc de suivi séparé.
+        if row.season_id not in expected_set:
+            continue
         key = (row.competition_id, row.club_id, row.season_id)
         if key in unique:
             raise ValueError("duplicate_club_competition_season")
