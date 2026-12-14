@@ -173,9 +173,14 @@ def build_player_profiles(
     for row in rows:
         if row.kickoff >= decision_time or not admissible_before(row.provenance, decision_time):
             continue
-        # Les compétitions explicitement typées coupe/amicaux ne contaminent
-        # jamais les profils championnat.
-        if row.competition_kind in {"cup", "friendly"}:
+        # Un profil d'entraînement doit être explicitement rattaché à une
+        # saison et à un championnat. Les coupes, amicaux et lignes non typées
+        # sont exclus plutôt que supposés être des matchs de championnat.
+        if (
+            row.competition_kind != "league"
+            or not row.competition_id
+            or not row.season_id
+        ):
             continue
         groups[(row.player_id, row.club_id, row.competition_id, row.season_id)].append(row)
 
