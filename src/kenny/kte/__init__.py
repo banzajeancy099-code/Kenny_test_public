@@ -1,0 +1,57 @@
+"""KTE : ingestion, validation et moteurs descriptifs longitudinaux."""
+
+from kenny.kte.club_engine import (
+    ClubMatchRecord, TacticalAdmission, TacticalObservation, TrajectoryChange,
+    admit_tactical_observations, build_club_timeline, detect_trajectory_changes,
+)
+from kenny.kte.longitudinal_engines import (
+    ChampionshipProfile, ClubFactorObservation, FactorAssessment, InMatchEvent,
+    LeagueMatchObservation, PlayerClubProfile, PlayerMatchContribution,
+    Provenance, TransferEvent, admissible_before, admit_in_match_events,
+    assess_club_factors, build_championship_profiles, build_player_profiles,
+    build_transfer_ledger,
+)
+from kenny.kte.club_longitudinal_memory import (
+    ClubLongitudinalMemory, ClubSeasonDelta, ClubSeasonSnapshot,
+    build_club_longitudinal_memory,
+)
+from kenny.kte.club_evolution import (
+    ClubEvolutionReport, CoachTenure, FinancialFact, FinancialSummary,
+    PlayerAbsence, PlayerContributionSummary, PlayerRoleMatch, RoleUsage, SquadDepthObservation,
+    SquadRegistration, build_club_evolution_report,
+)
+from kenny.kte.club_report import (
+    CompleteClubLongitudinalReport, build_complete_club_longitudinal_report,
+)
+from kenny.kte.tactical_behavior import (
+    ClubTacticalProfile, OpponentBehaviorComparison, TacticalBehaviorObservation,
+    TacticalChange, TacticalContextEvent, TacticalAdmissionResult,
+    admit_tactical_behavior_observations, build_club_tactical_profile,
+    reconstruct_tactical_changes,
+)
+from kenny.kte.transfer_impact import (
+    ClubPerformanceObservation, ClubWindow, PlayerWindow, TransferImpactReport,
+    build_transfer_impact_reports,
+)
+
+__all__ = [
+    "ChampionshipProfile", "ClubFactorObservation", "ClubMatchRecord",
+    "ClubEvolutionReport", "CompleteClubLongitudinalReport", "CoachTenure",
+    "FinancialFact", "FinancialSummary", "PlayerAbsence", "PlayerContributionSummary", "PlayerRoleMatch",
+    "RoleUsage", "SquadDepthObservation", "SquadRegistration",
+    "ClubLongitudinalMemory", "ClubSeasonDelta", "ClubSeasonSnapshot",
+    "FactorAssessment", "InMatchEvent", "LeagueMatchObservation",
+    "PlayerClubProfile", "PlayerMatchContribution", "Provenance",
+    "TacticalAdmission", "TacticalObservation", "TrajectoryChange",
+    "TransferEvent", "TransferImpactReport", "ClubPerformanceObservation",
+    "ClubWindow", "PlayerWindow", "ClubTacticalProfile",
+    "OpponentBehaviorComparison", "TacticalBehaviorObservation",
+    "TacticalChange", "TacticalContextEvent", "TacticalAdmissionResult",
+    "admissible_before", "admit_in_match_events", "admit_tactical_observations",
+    "admit_tactical_behavior_observations", "assess_club_factors",
+    "build_championship_profiles", "build_club_longitudinal_memory",
+    "build_club_timeline", "build_player_profiles", "build_transfer_ledger",
+    "build_transfer_impact_reports", "build_club_evolution_report",
+    "build_complete_club_longitudinal_report", "build_club_tactical_profile",
+    "reconstruct_tactical_changes", "detect_trajectory_changes",
+]
