@@ -156,3 +156,23 @@ def test_certified_tactical_observation_is_preserved_not_reinferred():
     result = admit_tactical_observations([observation])
     assert result.accepted == (observation,)
     assert not result.rejected
+
+
+def test_timeline_exposes_pre_match_state_without_using_current_result():
+    rows = [
+        game("m1", 1, home="A", away="B", hg=3, ag=0),
+        game("m2", 2, home="A", away="C", hg=1, ag=1),
+    ]
+    timeline = build_club_timeline(rows, competition_id="league-1", season_id="2023-2024")
+    first = next(row for row in timeline if row.match_id == "m1" and row.team_id == "A")
+    second = next(row for row in timeline if row.match_id == "m2" and row.team_id == "A")
+    # Les champs historiques post-match restent disponibles pour l'analyse rétrospective.
+    assert first.points_total == 3
+    # Les champs pré-match excluent toujours le résultat de la rencontre cible.
+    assert first.pre_match_matches_played == 0
+    assert first.pre_match_points_total == 0
+    assert first.pre_match_goals_for_total == 0
+    assert first.pre_match_form == ()
+    assert second.pre_match_matches_played == 1
+    assert second.pre_match_points_total == 3
+    assert second.pre_match_goals_for_total == 3
