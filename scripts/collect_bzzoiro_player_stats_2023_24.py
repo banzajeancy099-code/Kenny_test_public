@@ -85,6 +85,13 @@ def unpack_page(payload):
 
 
 def get_all(path, params):
+    # Teams list supports limit/offset; player-stats season endpoint accepts
+    # only season_id and league_id and returns the complete squad aggregate.
+    if "/player-stats/" in path:
+        payload = request_json(path, params)
+        rows, _ = unpack_page(payload)
+        return rows
+
     rows = []
     offset = 0
     while True:
@@ -140,7 +147,6 @@ def main():
         teams = get_all("/teams/", {
             "league_id": target["league_id"],
             "season_id": target["season_id"],
-            "gender": "M",
         })
         report["api_calls_completed"] += 1
         teams = [t for t in teams if isinstance(t, dict) and t.get("id") is not None]
