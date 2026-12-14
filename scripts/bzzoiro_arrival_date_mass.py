@@ -33,7 +33,8 @@ def classify_arrival(competition, date):
   if start<=date<=end:return label
  if date<"2023-01-01":return "pre_2023_existing_or_historical"
  if date<"2023-06-26":return "preseason_or_pre_window_review"
- if date<="2024-02-09":return "outside_official_window_manual_review"
+ season_end={"Greece Super League 1":"2024-05-31","Italy Serie A":"2024-05-31","Türkiye 1. Lig":"2024-06-30","Japan J1 League":"2023-12-31"}.get(competition,"2024-06-30")
+ if date<=season_end:return "outside_official_window_manual_review"
  return "after_target_season_or_wrong_season_review"
 PAUSE=float(os.getenv("BZZOIRO_PAUSE_SECONDS","0.65"))
 ALIASES={
@@ -97,11 +98,8 @@ def read_zip_json(raw,filename):
   return json.loads(z.read(names[0]))
 def load_missing_rows(source_token,token):
  source=artifact_zip(SOURCE_REPO,SOURCE_ARTIFACT,source_token)
- prior=artifact_zip(PRIOR_REPO,PRIOR_ARTIFACT,token)
- prior_report=read_zip_json(prior,"bzzoiro_arrival_date_mass_report.json")
- # Full recollection: previous run is retained as an audit archive, not used
- # to suppress rows. This prevents the earlier incomplete date logic from
- # silently excluding players from the corrected pass.
+ # Do not download or depend on the previous result artifact. The corrected
+ # pass intentionally starts from the complete source roster archive.
  done=set()
  rows=[]
  with zipfile.ZipFile(__import__("io").BytesIO(source)) as z:
