@@ -16,7 +16,7 @@ from .club_evolution import (
 from .club_longitudinal_memory import (
     ClubLongitudinalMemory, ClubSeasonSnapshot, build_club_longitudinal_memory,
 )
-from .longitudinal_engines import PlayerMatchContribution, TransferEvent
+from .longitudinal_engines import PlayerMatchContribution, Provenance, TransferEvent
 from .tactical_behavior import (
     ClubTacticalProfile, TacticalBehaviorObservation, TacticalContextEvent,
     build_club_tactical_profile,
@@ -52,7 +52,7 @@ def build_complete_club_longitudinal_report(
     role_matches: Sequence[PlayerRoleMatch] = (),
     player_contributions: Sequence[PlayerMatchContribution] = (),
     financial_facts: Sequence[FinancialFact] = (),
-    league_fixtures: Sequence[tuple[str, datetime, object]] = (),
+    league_fixtures: Sequence[tuple[str, datetime, Provenance]] = (),
     tactical_observations: Sequence[TacticalBehaviorObservation] = (),
     tactical_events: Sequence[TacticalContextEvent] = (),
     transfers: Sequence[TransferEvent] = (),
