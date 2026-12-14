@@ -1,0 +1,30 @@
+name: Bzzoiro Player Stats Nested Shape
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/bzzoiro-player-stats-nested-shape.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  shape:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Inspect one player row
+        env:
+          BZZOIRO_API_KEY_5: ${{ secrets.BZZOIRO_API_KEY_5 }}
+        run: python scripts/diagnose_bzzoiro_player_stats_shape_v2.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bzzoiro-player-stats-nested-shape
+          path: artifacts/bzzoiro_player_stats_shape_v2.json
+          retention-days: 7
