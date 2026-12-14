@@ -74,3 +74,23 @@ def test_insufficient_sample_is_reported_not_filled():
     )
     assert report.player_status == "insufficient_player_window"
     assert report.club_status == "insufficient_club_window"
+
+def test_club_transfer_windows_exclude_cup_and_friendly_observations():
+    league_rows = [club("new", i, 2, before=True) for i in range(4)]
+    league_rows += [club("new", i, 3) for i in range(4)]
+    cup = ClubPerformanceObservation(
+        "league-A", "2023/24", "new", "cup-extra",
+        T0 + timedelta(days=60), 0, 20, 0, evidence_for(T0 + timedelta(days=60)),
+        competition_kind="cup",
+    )
+    friendly = ClubPerformanceObservation(
+        "league-A", "2023/24", "new", "friendly-extra",
+        T0 + timedelta(days=61), 0, 30, 0, evidence_for(T0 + timedelta(days=61)),
+        competition_kind="friendly",
+    )
+    report, = build_transfer_impact_reports(
+        [transfer()], [], league_rows + [cup, friendly], DECISION,
+        window_size=4, minimum_window=3,
+    )
+    assert report.club_after.matches == 4
+    assert report.club_after.goals_for_per_match == 3
