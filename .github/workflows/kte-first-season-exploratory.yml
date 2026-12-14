@@ -5,8 +5,6 @@ on:
   push:
     paths:
       - "data/training/2023-24/kte_2023_24_curated_no_h2h_no_odds.zip"
-      - "scripts/validate_first_season_bundle.py"
-      - ".github/workflows/kte-first-season-exploratory.yml"
 
 permissions:
   contents: read
