@@ -53,6 +53,13 @@ class ClubMatchRecord:
     away_matches: int
     away_points: int
     form: tuple[str, ...]
+    # État strictement antérieur au coup d'envoi : utiliser ces champs pour
+    # toute caractéristique destinée à une prédiction pré-match.
+    pre_match_matches_played: int = 0
+    pre_match_points_total: int = 0
+    pre_match_goals_for_total: int = 0
+    pre_match_goals_against_total: int = 0
+    pre_match_form: tuple[str, ...] = ()
 
 
 @dataclass(slots=True)
@@ -188,7 +195,7 @@ def build_club_timeline(
             raise ValueError("finished_match_missing_final_score")
 
         # Compute both teams' records from the same pre-kickoff state.
-        pending_records: list[tuple[Match, str, str, int, int, str, int, float | None]] = []
+        pending_records: list[tuple[Match, str, str, int, int, str, int, float | None, int, int, int, int, tuple[str, ...]]] = []
         for match in completed:
             progress = progress_by_id.get(match.match_id)
             for team_id, opponent_id, venue, gf, ga in (
@@ -198,7 +205,10 @@ def build_club_timeline(
                 state = states[team_id]
                 result = _result(gf, ga)
                 earned = 3 if result == "W" else 1 if result == "D" else 0
-                pending_records.append((match, team_id, opponent_id, gf, ga, venue, earned, progress))
+                pending_records.append((
+                    match, team_id, opponent_id, gf, ga, venue, earned, progress,
+                    state.matches, state.points, state.gf, state.ga, tuple(state.form[-5:]),
+                ))
 
         # Apply all simultaneous results only after the group has been observed.
         for match in completed:
@@ -207,7 +217,8 @@ def build_club_timeline(
             states[match.home_team_id].add(home_result, match.home_goals, match.away_goals, "home")
             states[match.away_team_id].add(away_result, match.away_goals, match.home_goals, "away")
 
-        for match, team_id, opponent_id, gf, ga, venue, earned, progress in pending_records:
+        for (match, team_id, opponent_id, gf, ga, venue, earned, progress,
+             pre_matches, pre_points, pre_gf, pre_ga, pre_form) in pending_records:
             state = states[team_id]
             result = _result(gf, ga)
             records.append(ClubMatchRecord(
@@ -240,6 +251,11 @@ def build_club_timeline(
                 away_matches=state.away_matches,
                 away_points=state.away_points,
                 form=tuple(state.form[-5:]),
+                pre_match_matches_played=pre_matches,
+                pre_match_points_total=pre_points,
+                pre_match_goals_for_total=pre_gf,
+                pre_match_goals_against_total=pre_ga,
+                pre_match_form=pre_form,
             ))
 
     return sorted(records, key=lambda r: (r.kickoff, r.match_id, r.team_id))
