@@ -1,0 +1,26 @@
+name: Remove Temporary Bzzoiro Raw Data Artifacts
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/cleanup-bzzoiro-raw-artifacts.yml"
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  delete-temporary-artifacts:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Delete temporary raw-data artifacts from public test repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for id in 16745273736 16746471381 16746161954 16748580021; do
+            gh api --method DELETE "repos/${GITHUB_REPOSITORY}/actions/artifacts/${id}"
+            echo "Deleted temporary artifact ${id}"
+          done
