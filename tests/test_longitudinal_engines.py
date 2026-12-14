@@ -80,3 +80,24 @@ def test_in_match_events_are_sorted_and_scoped():
 def test_naive_timestamps_are_rejected():
     with pytest.raises(ValueError, match="decision_time_must_be_timezone_aware"):
         admissible_before(P, datetime(2024, 1, 10))
+
+def test_player_profiles_are_separated_by_competition_and_season_and_exclude_cups():
+    def contribution(match, competition, season, kind, goals):
+        return PlayerMatchContribution(
+            "p1", "A", match, datetime(2024, 1, 3, tzinfo=UTC), 90, True,
+            goals, 0, 2, 1, 1, 3, 0.2, 0.1, "xg-A", "xa-A", P,
+            competition_id=competition, competition_kind=kind, season_id=season,
+        )
+    rows = [
+        contribution("league-a-1", "league-A", "2023/24", "league", 1),
+        contribution("league-b-1", "league-B", "2023/24", "league", 2),
+        contribution("league-a-2", "league-A", "2024/25", "league", 3),
+        contribution("cup-1", "league-A", "2023/24", "cup", 9),
+        contribution("friendly-1", "league-A", "2023/24", "friendly", 8),
+    ]
+    profiles = build_player_profiles(rows, T)
+    assert len(profiles) == 3
+    by_scope = {(p.competition_id, p.season_id): p for p in profiles}
+    assert by_scope[("league-A", "2023/24")].goals == 1
+    assert by_scope[("league-B", "2023/24")].goals == 2
+    assert by_scope[("league-A", "2024/25")].goals == 3
