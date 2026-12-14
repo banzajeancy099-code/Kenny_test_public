@@ -80,3 +80,5 @@ def main():
       "classifications":[x["classification"] for x in results],"artifact":"six_form_probe.json"},ensure_ascii=False))
 
 if __name__=="__main__": main()
+
+# Triggered after workflow installation; probe scope remains exactly six requests.
