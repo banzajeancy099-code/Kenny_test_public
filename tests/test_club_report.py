@@ -1,6 +1,6 @@
 from datetime import UTC, datetime
 
-from kenny.kte.club_evolution import CoachTenure
+from kenny.kte.club_evolution import CoachTenure, SquadRegistration
 from kenny.kte.club_longitudinal_memory import ClubSeasonSnapshot
 from kenny.kte.longitudinal_engines import Provenance
 from kenny.kte.club_report import build_complete_club_longitudinal_report
@@ -18,9 +18,15 @@ def test_complete_report_keeps_history_and_current_season_separate():
     ]
     coach = CoachTenure("L1", "C1", "coach-A",
                         datetime(2026, 7, 1, tzinfo=UTC), None, P, "2026/27")
+    registration = SquadRegistration(
+        "L1", "2026/27", "C1", "P-current", "forward",
+        datetime(2026, 7, 1, tzinfo=UTC), None, P,
+    )
     report = build_complete_club_longitudinal_report(
         competition_id="L1", club_id="C1", decision_time=NOW,
         season_snapshots=snapshots, coaches=[coach],
+        registrations=[registration],
+        league_fixtures=[("current-match", datetime(2026, 8, 1, tzinfo=UTC), P)],
     )
     assert report.historical_memory is not None
     assert len(report.historical_memory.snapshots) == 3
@@ -28,6 +34,8 @@ def test_complete_report_keeps_history_and_current_season_separate():
     assert report.current_season_report is not None
     assert report.current_season_report.season_id == "2026/27"
     assert report.current_season_report.coaches[0].coach_id == "coach-A"
+    assert report.current_season_report.squad_depth[0].match_id == "current-match"
+    assert report.current_season_report.squad_depth[0].registered_players == 1
 
 
 def test_report_rejects_current_season_inside_historical_period():
