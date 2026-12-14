@@ -57,3 +57,15 @@ def test_zero_match_denominator_stays_null():
     row = ClubSeasonSnapshot("A", "C", "2023/24", 0, 0, 10, 2, 1, 3, prov())
     result = build_club_longitudinal_memory([row], NOW)
     assert result[0].snapshots[0].matches_played == 0
+
+def test_current_season_is_not_added_to_historical_memory():
+    rows = [
+        snap("2023/24", 0, 10),
+        snap("2024/25", 1, 20),
+        snap("2025/26", 2, 30),
+        snap("2026/27", 3, 40),
+    ]
+    memory, = build_club_longitudinal_memory(rows, NOW)
+    assert [row.season_id for row in memory.snapshots] == ["2023/24", "2024/25", "2025/26"]
+    assert "2026/27" not in memory.seasons_missing
+    assert len(memory.transitions) == 2
