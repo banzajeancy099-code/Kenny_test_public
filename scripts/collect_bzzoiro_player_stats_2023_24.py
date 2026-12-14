@@ -57,11 +57,16 @@ def request_json(path, params=None):
         with urllib.request.urlopen(req, timeout=35) as response:
             return json.loads(response.read().decode("utf-8"))
     except urllib.error.HTTPError as exc:
+        detail = ""
+        try:
+            detail = exc.read().decode("utf-8", "replace")[:600]
+        except Exception:
+            pass
         if exc.code == 429:
             raise RuntimeError("Bzzoiro a répondu HTTP 429 : quota/limite atteint. Arrêt immédiat, aucun basculement de clé ni nouvelle tentative.") from exc
         if exc.code in (401, 403):
             raise RuntimeError(f"Authentification Bzzoiro refusée (HTTP {exc.code}).") from exc
-        raise RuntimeError(f"Erreur Bzzoiro HTTP {exc.code}.") from exc
+        raise RuntimeError(f"Erreur Bzzoiro HTTP {exc.code}: {detail}") from exc
 
 
 def unpack_page(payload):
