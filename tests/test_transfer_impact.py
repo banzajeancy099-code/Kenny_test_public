@@ -76,7 +76,7 @@ def test_insufficient_sample_is_reported_not_filled():
     assert report.club_status == "insufficient_club_window"
 
 def test_club_transfer_windows_exclude_cup_and_friendly_observations():
-    league_rows = [club("new", i, 2, before=True) for i in range(4)]
+    league_rows = [club("new", i, 1, before=True) for i in range(4)]
     league_rows += [club("new", i, 3) for i in range(4)]
     cup = ClubPerformanceObservation(
         "league-A", "2023/24", "new", "cup-extra",
