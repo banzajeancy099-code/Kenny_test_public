@@ -1,24 +1,34 @@
-# Kenny — entraînement exploratoire 2023/24
+# Kenny — données historiques 2023/24 (validation uniquement)
 
-Ce workflow est hébergé dans le dépôt public `Kenny_test_public`.
+Le dossier contient une archive préparée à partir des artefacts originaux de `Kenny_football_v4`.
 
-## Récupération des données
+## Périmètre exact
 
-Le workflow récupère automatiquement trois archives d'Actions du dépôt privé `Kenny_football_v4`, avec le secret `OLD_REPO_READ_TOKEN` configuré dans les secrets Actions du dépôt public. Le token doit être limité au dépôt source et à la permission **Actions: Read-only**.
+- Grèce — season_id `362` — 240 matchs.
+- Italie — season_id `356` — 380 matchs.
+- Turquie — season_id `2204` — 311 matchs.
+- Total : **931 matchs**, avec identifiants d'événement uniques dans chaque championnat.
 
-Les archives sources sont filtrées pour ne conserver que la première saison d'entraînement de chaque championnat :
-- Grèce, season_id 362 : 240 matchs ;
-- Italie, season_id 356 : 380 matchs ;
-- Turquie, season_id 2204 : 311 matchs.
+L'archive `kte_2023_24_curated_no_h2h_no_odds.zip` contient, pour chaque championnat :
+- `training_dataset_model.csv` filtré sur la saison exacte ;
+- `training_dataset_summary.json` avec volumes, phases, cibles, empreinte SHA-256 et garde-fous ;
+- un `manifest.json` global.
 
-Le Japon est volontairement exclu tant que la correspondance de sa saison civile 2023 avec 2023/24 n'est pas certifiée.
+## Nettoyage et contrôles
 
-Le script `scripts/prepare_first_season_inputs.py` vérifie les volumes, les identifiants uniques, les six phases et les trois classes 1X2, puis retire toutes les colonnes H2H avant la modélisation. L'archive est créée temporairement dans le runner : les données brutes et l'archive source privée ne sont pas copiées dans l'historique Git public.
+Toutes les colonnes contenant `h2h` ont été retirées, y compris `source_h2h_used`. Les archives sources ne contenaient aucune colonne de cote, bookmaker ou marché ; le validateur vérifie aussi leur absence dans les fichiers reconstruits.
 
-## Exécution
+Les valeurs cibles sportives restent présentes comme labels. Elles ne sont pas des variables d'entrée. Les fichiers conservent la cible `target_over_2_5` ainsi que les champs de résultat d'origine.
 
-GitHub Actions → **Kenny 2023-24 First Season Exploratory Training** → Run workflow.
+## Workflow attendu
 
-Les rapports portent le statut `EXPLORATORY_NOT_CERTIFIED`. La disponibilité historique pré-coup d'envoi n'est pas certifiée : le tampon de trois heures utilisé par le constructeur ne prouve pas l'heure réelle de publication des données. Les scores calculés sur l'échantillon d'entraînement sont uniquement des diagnostics *in-sample*, pas une performance de validation ou de production.
+Le workflow **Kenny 2023-24 Curated Data Validation (No Training)** :
+1. vérifie l'intégrité du ZIP ;
+2. vérifie exactement les trois CSV et trois résumés JSON ;
+3. vérifie les 931 lignes, les IDs uniques, les six phases et les labels ;
+4. vérifie l'absence de H2H et de cotes ;
+5. publie un rapport JSON comme artefact Actions.
 
-Aucun appel Bzzoiro, aucune cote, aucun accès Neon ni aucune écriture Neon ne sont effectués. Ne jamais publier de token, secret, URL de connexion ou fichier d'environnement.
+**Il ne lance aucun entraînement.** Le document maître garde les blocages avant entraînement actifs : disponibilité temporelle pré-coup d'envoi non certifiée, et audit complet des features/splits requis. Le statut reste `EXPLORATORY_NOT_CERTIFIED`.
+
+Aucun appel Bzzoiro, aucune cote, aucun accès ou écriture Neon, aucun déploiement.
