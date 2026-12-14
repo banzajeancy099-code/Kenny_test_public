@@ -80,3 +80,25 @@ def test_competition_scope_prevents_cross_league_mix():
         decision_time=DECISION, coaches=[coach_a, coach_b],
     )
     assert [row.coach_id for row in report.coaches] == ["coach-A"]
+
+
+def test_squad_depth_uses_certified_fixture_calendar_without_role_data():
+    registrations = [
+        SquadRegistration("L1", "2024/25", "C1", "P1", "defender", dt(1), None, P),
+        SquadRegistration("L1", "2024/25", "C1", "P2", "forward", dt(1), None, P),
+    ]
+    absences = [
+        PlayerAbsence("L1", "2024/25", "C1", "P2", dt(10), dt(25), "injury", P)
+    ]
+    report = build_club_evolution_report(
+        competition_id="L1", season_id="2024/25", club_id="C1",
+        decision_time=DECISION, registrations=registrations, absences=absences,
+        league_fixtures=[("M-depth", dt(20), P)],
+    )
+    assert len(report.squad_depth) == 1
+    assert report.squad_depth[0].match_id == "M-depth"
+    assert report.squad_depth[0].registered_players == 2
+    assert report.squad_depth[0].available_players == 1
+    assert report.squad_depth[0].unavailable_players == 1
+    assert report.role_usage == ()
+    assert "player_roles_and_minutes" in report.missing_sections
