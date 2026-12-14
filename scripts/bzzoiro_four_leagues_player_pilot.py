@@ -85,6 +85,24 @@ def collect_pages(first_payload, path, keys):
         "next_page_remaining": bool(next_url),
     }
 
+
+def extract_event_id(row):
+    """Extract only explicit event/match identifiers from a player-stat row."""
+    for key in ("event_id", "match_id", "fixture_id", "eventId", "matchId", "fixtureId"):
+        value = row.get(key)
+        if isinstance(value, (str, int)) and str(value).strip():
+            return str(value).strip()
+    for key in ("event", "match", "fixture"):
+        value = row.get(key)
+        if isinstance(value, dict):
+            for id_key in ("id", "event_id", "match_id", "fixture_id"):
+                candidate = value.get(id_key)
+                if isinstance(candidate, (str, int)) and str(candidate).strip():
+                    return str(candidate).strip()
+        elif isinstance(value, (str, int)) and str(value).strip():
+            return str(value).strip()
+    return None
+
 def main():
     report = {
         "credential_selected": "BZZOIRO_API_KEY only",
@@ -154,6 +172,48 @@ def main():
                 "collected_row_count":len(stat_rows), "pagination":stats_pages,
                 "row_fields":sorted(stat_rows[0].keys()) if stat_rows else [],
             }
+            # Probe a small number of real event IDs exposed by the player's
+            # own season-stat rows. Never invent IDs or enumerate all events.
+            event_ids = list(dict.fromkeys(
+                event_id for row in stat_rows
+                if (event_id := extract_event_id(row)) is not None
+            ))[:2]
+            item["match_player_stats"] = {
+                "route_template": "/events/{event_id}/player-stats/",
+                "event_ids_found_in_player_stats": len(event_ids),
+                "events_tested": [],
+                "max_events_tested_per_player": 2,
+            }
+            for event_id in event_ids:
+                time.sleep(PAUSE)
+                try:
+                    event_payload = request_json(f"events/{event_id}/player-stats/")
+                    event_rows = get_list(
+                        event_payload,
+                        ("player_stats", "players", "results", "stats", "data")
+                    )
+                    if not event_rows and isinstance(event_payload.get("data"), dict):
+                        event_rows = get_list(
+                            event_payload["data"],
+                            ("player_stats", "players", "results", "stats")
+                        )
+                    item["match_player_stats"]["events_tested"].append({
+                        "event_id": event_id,
+                        "status": "http_ok",
+                        "top_level_fields": sorted(event_payload.keys()),
+                        "reported_count": event_payload.get("count"),
+                        "player_rows_found": len(event_rows),
+                        "player_row_fields": sorted(event_rows[0].keys()) if event_rows else [],
+                    })
+                except RuntimeError as exc:
+                    item["match_player_stats"]["events_tested"].append({
+                        "event_id": event_id, "status": "blocked_or_error",
+                        "error": str(exc),
+                    })
+            item["match_player_stats"]["route_verified_for_at_least_one_event"] = any(
+                event.get("status") == "http_ok"
+                for event in item["match_player_stats"]["events_tested"]
+            )
             item["status"] = "all_routes_http_ok"
         except RuntimeError as exc:
             item["status"] = "blocked_or_error"
