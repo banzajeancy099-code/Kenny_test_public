@@ -25,20 +25,37 @@ Chaque championnat reste un modèle indépendant. Aucun mélange de profils ou d
 - Conserver les valeurs manquantes comme nulles tant qu'une méthode d'imputation n'est pas justifiée et ajustée uniquement sur le train.
 - Ne jamais utiliser une statistique calculée après le coup d'envoi du match cible.
 
-## 3. Ordre de préparation
+## 3. Récupération des audits antérieurs — résultat de la vérification
+
+Les sources consultées ont permis de retrouver des règles et du code de séparation temporelle, mais pas une preuve d'audit achevé avec marge de trois heures et horodatages de disponibilité par feature pour les 931 matchs.
+
+### Éléments retrouvés
+
+- `kenny_training/validation/temporal_split.py` dans `Kenny_football_v4` : séparation chronologique sur dates distinctes, ratio par défaut 70/30, groupes par match, aucune date partagée entre train et test. C'est un mécanisme de split, pas une validation de la disponibilité pré-match des variables.
+- `kenny_training/validation/dataset_checks.py` : contrôle des identifiants et dates, sans preuve de timestamp de disponibilité des features.
+- `kenny_training/validation/pipeline.py` : exécute le contrôle qualité avant le split, sans certifier les sources ni les horodatages des features.
+- Les audits historiques Neon de `k_team_matches` (54 260 lignes, 27 134 matchs, 3 484 équipes) sont des audits de contenu/couverture. Ils ne prouvent pas à eux seuls qu'une feature était connue avant le coup d'envoi.
+- Les conversations retrouvées de novembre/décembre établissent les exigences anti-fuite et des risques identifiés (classements courants, statistiques d'équipe sans date limite, météo/compositions/arbitres, statistiques post-match). Elles ne fournissent pas ici un rapport exécutable établissant la marge de trois heures pour le lot actuel.
+
+### Portée non démontrée
+
+- Aucun identifiant de run ni rapport d'audit temporel complet avec preuve de marge de trois heures n'a été retrouvé dans les fichiers du dépôt consultés.
+- Aucune matrice acceptant/rejetant chaque feature avec timestamp de publication n'a été retrouvée pour les saisons/compétitions de ce lot.
+- Aucune preuve retrouvée ne relie explicitement ces audits aux 240 matchs grecs (362), 380 italiens (356) et 311 turcs (2204).
+- Le split par date existant ne remplace pas cette preuve : il évite certains mélanges train/test, mais ne détecte pas une variable calculée après le match cible.
+
+**Décision :** ne pas refaire les contrôles historiques déjà réalisés. Les règles et mécanismes retrouvés sont réutilisables comme références. En revanche, faute de rapport et de correspondance exacte démontrés, ils ne peuvent pas être déclarés comme certification du lot 931.
+
+## 4. Ordre de préparation
 
 1. Geler les trois CSV sources et leurs empreintes SHA-256.
-2. Reconstituer, pour chaque ligne, l'heure de coup d'envoi et la date/heure de disponibilité de chaque variable.
-3. Réutiliser les audits temporels antérieurs lorsqu'ils couvrent exactement la même source, la même variable, la même saison et la même méthode de collecte. Un audit général ne certifie pas automatiquement un nouveau champ ou un nouvel instantané.
-4. Construire une matrice de certification par feature : source, champ brut, transformation, horodatage disponible, marge avant coup d'envoi, preuve, décision (admis/exclu/en attente).
+2. Associer les rapports antérieurs à leurs identifiants de run, commits, source, saison et features couvertes dès qu'ils sont retrouvés.
+3. Réutiliser une preuve antérieure seulement si elle couvre exactement la même source, variable, transformation, saison et méthode de collecte.
+4. Pour les seuls champs non couverts, construire une matrice : source, champ brut, transformation, horodatage disponible, marge avant coup d'envoi, preuve, décision (admis/exclu/en attente).
 5. Écarter les features sans preuve pré-match. Ne pas remplacer les valeurs absentes par des valeurs futures ou post-match.
 6. Vérifier les splits chronologiques sans mélange aléatoire : train antérieur, validation ultérieure, test final ultérieur. Aucun événement ni aucune période ne doit traverser les frontières.
 7. Ajuster toute imputation, normalisation, sélection de variables ou calibration sur le seul train, puis appliquer sans réajustement à validation/test.
 8. Générer un rapport de certification et le faire examiner avant toute exécution d'entraînement.
-
-## 4. Réutilisation des audits temporels antérieurs
-
-Les audits déjà réalisés doivent être récupérés et référencés, pas recommencés inutilement. Pour chaque audit, consigner son identifiant/run, commit, périmètre de données, features couvertes, marge temporelle, résultat et exclusions. Si la preuve correspond exactement au champ et à la source actuels, la réutiliser. Sinon, marquer uniquement l'élément non couvert comme « à certifier ».
 
 ## 5. Contrôles de sortie obligatoires avant entraînement
 
@@ -61,4 +78,4 @@ Tant que le statut temporel des features et les splits ne sont pas certifiés :
 
 Le workflow actuel `kte-first-season-exploratory.yml` reste un validateur de données uniquement. Il ne doit pas être renommé ou présenté comme un workflow d'entraînement. Le run #4 (49270615038) a validé la structure du lot, pas sa certification temporelle ni un modèle.
 
-**Statut final de cette préparation : READY_FOR_CERTIFICATION_REVIEW — NOT_READY_FOR_TRAINING.**
+**Statut final : READY_FOR_CERTIFICATION_REVIEW — NOT_READY_FOR_TRAINING.**
