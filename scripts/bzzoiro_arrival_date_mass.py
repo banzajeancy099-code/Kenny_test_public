@@ -19,6 +19,22 @@ LEAGUES={
  "lot13_turkey_1_lig":"Türkiye 1. Lig",
 }
 SEASON="23/24"
+# Registration windows used only to classify historical transfer dates.
+# Exceptions and free-agent registrations remain subject to manual review.
+WINDOWS={
+ "Greece Super League 1":[("summer_2023","2023-07-01","2023-09-11"),("winter_2024","2024-01-01","2024-01-31")],
+ "Italy Serie A":[("summer_2023","2023-07-01","2023-09-01"),("winter_2024","2024-01-02","2024-02-01")],
+ "Türkiye 1. Lig":[("summer_2023","2023-06-26","2023-09-15"),("winter_2024","2024-01-11","2024-02-09")],
+ "Japan J1 League":[("j1_window_1_2023","2023-01-06","2023-03-31"),("j1_window_2_2023","2023-07-21","2023-08-18")],
+}
+def classify_arrival(competition, date):
+ if not date:return "NULL"
+ for label,start,end in WINDOWS.get(competition,[]):
+  if start<=date<=end:return label
+ if date<"2023-01-01":return "pre_2023_existing_or_historical"
+ if date<"2023-06-26":return "preseason_or_pre_window_review"
+ if date<="2024-02-09":return "outside_official_window_manual_review"
+ return "after_target_season_or_wrong_season_review"
 PAUSE=float(os.getenv("BZZOIRO_PAUSE_SECONDS","0.65"))
 ALIASES={
  "Monza":["Monza","AC Monza"],"Fiorentina":["Fiorentina","ACF Fiorentina"],
@@ -83,8 +99,10 @@ def load_missing_rows(source_token,token):
  source=artifact_zip(SOURCE_REPO,SOURCE_ARTIFACT,source_token)
  prior=artifact_zip(PRIOR_REPO,PRIOR_ARTIFACT,token)
  prior_report=read_zip_json(prior,"bzzoiro_arrival_date_mass_report.json")
- done={(str(x.get("tm_player_id")),x.get("competition"),x.get("season"),x.get("club"))
-       for x in prior_report.get("results",[]) if x.get("season")==SEASON}
+ # Full recollection: previous run is retained as an audit archive, not used
+ # to suppress rows. This prevents the earlier incomplete date logic from
+ # silently excluding players from the corrected pass.
+ done=set()
  rows=[]
  with zipfile.ZipFile(__import__("io").BytesIO(source)) as z:
   for name in z.namelist():
@@ -185,7 +203,7 @@ def main():
       else:st="NULL_no_club_arrival_match";arrival=None
       for code in hits:c.candidates[code]+=1
       out.append({"tm_player_id":tmid,"competition":rr["competition"],"season":SEASON,"club":rr["club"],
-        "arrival_date":arrival,"status":st,"candidate_transfer_type_codes":sorted(set(hits)),
+        "arrival_date":arrival,"arrival_period":classify_arrival(rr["competition"],arrival),"status":st,"candidate_transfer_type_codes":sorted(set(hits)),
         "transfer_history_pages":pages,"transfer_history_complete":complete})
    except RuntimeError as e:
     status="UNVERIFIED_"+str(e);profile_ok=False
@@ -205,7 +223,7 @@ def main():
   bycomp[league]={"rows":len(items),"date_candidates":sum(bool(x["arrival_date"]) for x in items),
     "null_or_review":sum(not x["arrival_date"] for x in items)}
  report={"scope":{"season":SEASON,"competitions":list(LEAGUES.values()),"missing_roster_rows":len(rows),
-   "unique_players_to_query":len(byid),"previously_processed_rows_excluded":len(previous)},
+   "unique_players_to_query":len(byid),"previously_processed_rows_excluded":0,"full_recollection":True,"window_classification":"provisional_official_registration_windows; exceptions_manual_review"},
   "credential_source":"BZZOIRO_API_KEY_5 only","read_only":True,"database_writes":False,"training":False,"odds":False,
   "transfer_type_interpretation":"raw codes only; meanings not assumed","results":out,
   "summary":{"rows_expected":len(rows),"rows_processed":len(out),"complete":len(out)==len(rows) and c.consecutive_429<8,
