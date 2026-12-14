@@ -32,10 +32,12 @@ def test_transfer_ledger_filters_uncertified_and_future_events():
 def test_player_profiles_keep_xg_sources_separate_and_filter_future():
     row = PlayerMatchContribution(
         "p1", "A", "m1", datetime(2024, 1, 3, tzinfo=UTC), 90, True,
-        1, 0, 3, 2, 1, 4, 0.4, 0.2, "provider-a", "provider-a", P)
+        1, 0, 3, 2, 1, 4, 0.4, 0.2, "provider-a", "provider-a", P,
+        competition_id="league-A", competition_kind="league", season_id="2023/24")
     later = PlayerMatchContribution(
         "p1", "A", "m2", datetime(2024, 1, 11, tzinfo=UTC), 90, True,
-        2, 0, 4, 2, 1, 4, 0.7, 0.3, "provider-b", "provider-b", P)
+        2, 0, 4, 2, 1, 4, 0.7, 0.3, "provider-b", "provider-b", P,
+        competition_id="league-A", competition_kind="league", season_id="2023/24")
     profile, = build_player_profiles([row, later], T)
     assert profile.matches == 1 and profile.goals == 1
     assert profile.xg_by_provider == {"provider-a": 0.4}
@@ -101,3 +103,12 @@ def test_player_profiles_are_separated_by_competition_and_season_and_exclude_cup
     assert by_scope[("league-A", "2023/24")].goals == 1
     assert by_scope[("league-B", "2023/24")].goals == 2
     assert by_scope[("league-A", "2024/25")].goals == 3
+
+
+def test_player_profiles_reject_untyped_or_unscoped_match_rows():
+    row = PlayerMatchContribution(
+        "p1", "A", "m-untyped", datetime(2024, 1, 3, tzinfo=UTC), 90, True,
+        4, 0, 3, 2, 1, 4, 0.4, 0.2, "provider-a", "provider-a", P,
+    )
+    assert build_player_profiles([row], T) == ()
+
