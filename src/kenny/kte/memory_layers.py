@@ -304,7 +304,7 @@ def build_club_season_facts(
         if not admissible_before(row.provenance, decision_time):
             continue
 
-        prefix = "club" if row.season_id in HISTORICAL_SEASONS else "current_tracking"
+        prefix = "" if row.season_id in HISTORICAL_SEASONS else "current_tracking"
         metrics: dict[str, float | int | None] = {
             "matches_played": row.matches_played,
             "points_total": row.points,
@@ -335,7 +335,7 @@ def build_club_season_facts(
                 competition_id=row.competition_id,
                 layer="club",
                 entity_id=row.club_id,
-                dimension=f"{prefix}.{metric}",
+                dimension=f"{prefix}.{metric}" if prefix else metric,
                 season_id=row.season_id,
                 season_order=row.season_order,
                 value=value,
