@@ -104,7 +104,7 @@ def main():
     all_phase=[]; all_overall=[]; all_cert=[]; league_reports={}
     forbidden_all=[]
     for key,label in LEAGUES.items():
-        df=load_csv(zf,f"{key}/training_dataset_model.csv")
+        df=load_csv(zf,f"{key}/training_dataset.csv")
         summary=json.loads(zf.read(f"{key}/training_dataset_summary.json"))
         if len(df)!=int(summary["rows"]) or df["event_id"].nunique()!=len(df):
             raise ValueError(f"{key}: row/event uniqueness check failed")
