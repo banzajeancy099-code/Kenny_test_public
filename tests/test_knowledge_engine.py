@@ -136,3 +136,9 @@ def test_snapshot_id_is_deterministic_and_changes_with_evidence():
     assert first.snapshot_id == repeated.snapshot_id
     assert first.snapshot_id != changed.snapshot_id
     assert len(first.snapshot_id) == 64
+
+
+def test_snapshot_fingerprint_includes_decision_time():
+    row = observation("same-evidence", 2.0)
+    later = NOW + timedelta(hours=1)
+    assert build_knowledge_snapshot([row], NOW).snapshot_id != build_knowledge_snapshot([row], later).snapshot_id
