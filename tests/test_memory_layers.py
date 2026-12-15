@@ -202,3 +202,70 @@ def test_club_facts_never_merge_different_competitions_or_clubs():
     assert {(x.competition_id, x.scope_id) for x in result.knowledge} == {
         ("league-a", "club-1"), ("league-b", "club-1"), ("league-a", "club-2")
     }
+
+
+from kenny.kte.memory_layers import build_club_evolution_facts
+from kenny.kte.club_evolution import (
+    CoachTenure, PlayerAbsence, FinancialFact, ClubEvolutionReport,
+    PlayerRoleMatch,
+)
+from kenny.kte.longitudinal_engines import PlayerMatchContribution, TransferEvent
+from kenny.kte.tactical_behavior import TacticalBehaviorObservation
+
+
+def test_club_evolution_adapter_connects_staff_absences_finance_roles_players_transfers_and_tactics():
+    kickoff = NOW - timedelta(days=10)
+    coach = CoachTenure("league-a", "club-1", "coach-1", kickoff-timedelta(days=30),
+                        None, P, "2023/24")
+    absence = PlayerAbsence("league-a", "2023/24", "club-1", "player-1",
+                            kickoff-timedelta(days=3), kickoff+timedelta(days=2),
+                            "injury", P)
+    finance = FinancialFact("league-a", "2023/24", "club-1", "debt", 1000.0,
+                            "EUR", kickoff-timedelta(days=2), P, "annual-report-2024")
+    report = ClubEvolutionReport(
+        "league-a", "2023/24", "club-1", (coach,), (absence,), (), (), (),
+        (FinancialSummary("EUR", {"debt": (1000.0,)}, {"debt": 1},
+                          (finance,), ("annual-report-2024",)),), ()
+    )
+    role = PlayerRoleMatch("league-a", "2023/24", "club-1", "player-1",
+                           "match-1", kickoff, "striker", 90, True, P)
+    contribution = PlayerMatchContribution(
+        "player-1", "club-1", "match-1", kickoff, 90, True, 1, 0,
+        3, 1, 2, 4, 0.4, 0.2, "provider-a", "provider-a", P,
+        "league-a", "league", "2023/24"
+    )
+    transfer = TransferEvent("player-1", "club-old", "club-1", kickoff-timedelta(days=5),
+                             "permanent", None, P)
+    tactical = TacticalBehaviorObservation(
+        "league-a", "2023/24", "match-1", "club-1", "club-2", kickoff,
+        30, "open_play", "high_press", {"pressures": 12}, P
+    )
+    facts = build_club_evolution_facts(
+        [report], NOW, role_matches=[role], player_matches=[contribution],
+        transfers=[transfer], tactical_observations=[tactical],
+    )
+    dims = {f.dimension for f in facts}
+    assert "staff.coach_tenure" in dims
+    assert "availability.absence.injury" in dims
+    assert "finance.debt.EUR" in dims
+    assert "role.striker.minutes" in dims
+    assert "contribution.goals" in dims
+    assert "contribution.xg.provider-a" in dims
+    assert "transfer.recorded" in dims
+    assert "tactics.behavior.high_press" in dims
+    assert all(f.season_id == "2023/24" and f.season_order == 0 for f in facts)
+    observations = adapt_memory_facts(facts, NOW)
+    assert {x.scope_type for x in observations} == {"club", "player"}
+
+
+def test_club_evolution_adapter_keeps_current_tracking_and_never_invents_null_metrics():
+    kickoff = NOW - timedelta(days=2)
+    contribution = PlayerMatchContribution(
+        "player-1", "club-1", "match-1", kickoff, 90, True, 0, 0,
+        None, None, None, None, None, None, None, None, P,
+        "league-a", "league", "2026/27"
+    )
+    facts = build_club_evolution_facts([], NOW, player_matches=[contribution])
+    assert all(f.dimension.startswith("current_tracking.") for f in facts)
+    assert not any(f.dimension == "current_tracking.contribution.shots" for f in facts)
+    assert all(f.season_id == "2026/27" and f.season_order == 3 for f in facts)
