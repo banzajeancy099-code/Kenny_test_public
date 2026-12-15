@@ -75,10 +75,6 @@ class HistoricalFeatureEvidence:
             parse_aware(self.observed_at, "observed_at")
         if self.source_match_kickoff_utc is not None:
             parse_aware(self.source_match_kickoff_utc, "source_match_kickoff_utc")
-        if self.role == "retrospective_fact" and (
-            not self.source_match_id or self.source_match_kickoff_utc is None
-        ):
-            raise ValueError("retrospective_fact_requires_source_match_and_kickoff")
 
 
 @dataclass(frozen=True, slots=True)
@@ -176,7 +172,9 @@ def audit_historical_data(
                 elif proof.available_at > cutoff:
                     status, reason = "QUARANTINED", "published_after_three_hour_cutoff"
                 elif proof.role == "retrospective_fact":
-                    if proof.source_match_kickoff_utc >= match.kickoff_utc:
+                    if not proof.source_match_id or proof.source_match_kickoff_utc is None:
+                        status, reason = "QUARANTINED", "retrospective_source_metadata_missing"
+                    elif proof.source_match_kickoff_utc >= match.kickoff_utc:
                         status, reason = "QUARANTINED", "source_match_not_prior_to_target_match"
                     elif proof.source_match_id == match.event_id:
                         status, reason = "QUARANTINED", "target_match_cannot_be_its_own_history"
