@@ -568,3 +568,82 @@ def test_reused_shard_keeps_original_origin_after_multiple_revisions(tmp_path):
     assert store.select_sharded("clubs", scope_id="club-B").observations[0].observation_id == "club-b-1"
     assert store.load(first.knowledge_snapshot.snapshot_id).snapshot == first
     assert second.changed and third.changed
+
+
+from kenny.kte.knowledge_engine import build_consolidated_knowledge
+
+
+def test_consolidation_recognizes_recurring_category_only_across_consecutive_seasons():
+    rows = [
+        observation("s1-a", "low_block", season="2023/24", order=0),
+        observation("s1-b", "low_block", season="2023/24", order=0),
+        observation("s2-a", "low_block", season="2024/25", order=1),
+        observation("s2-b", "low_block", season="2024/25", order=1),
+        observation("s3-a", "open_game", season="2025/26", order=2),
+        observation("s3-b", "open_game", season="2025/26", order=2),
+    ]
+    result, = build_consolidated_knowledge(rows, NOW)
+    assert result.classification == "recurring_category"
+    assert set(result.evidence_ids) == {x.observation_id for x in rows}
+
+
+def test_consolidation_marks_single_season_category_as_temporary():
+    rows = [
+        observation("a1", "low_block", season="2023/24", order=0),
+        observation("a2", "low_block", season="2023/24", order=0),
+        observation("b1", "open_game", season="2024/25", order=1),
+        observation("b2", "open_game", season="2024/25", order=1),
+    ]
+    result, = build_consolidated_knowledge(rows, NOW)
+    assert result.classification == "temporary_or_changing_category"
+
+
+def test_consolidation_does_not_bridge_missing_seasons_or_mix_phases_and_clubs():
+    rows = [
+        observation("a1", "low_block", season="2023/24", order=0, phase=1),
+        observation("a2", "low_block", season="2023/24", order=0, phase=1),
+        observation("b1", "low_block", season="2025/26", order=2, phase=1),
+        observation("b2", "low_block", season="2025/26", order=2, phase=1),
+        observation("c1", "low_block", season="2024/25", order=1, phase=2),
+        observation("c2", "low_block", season="2024/25", order=1, phase=2),
+        observation("d1", "low_block", season="2024/25", order=1, phase=1,
+                    scope_type="club", scope_id="club-2"),
+        observation("d2", "low_block", season="2024/25", order=1, phase=1,
+                    scope_type="club", scope_id="club-2"),
+    ]
+    results = build_consolidated_knowledge(rows, NOW)
+    assert all(x.classification == "insufficient_evidence" for x in results)
+
+
+def test_consolidation_detects_numeric_stability_and_directional_change():
+    stable = [
+        observation("st1", 2.0, season="2023/24", order=0),
+        observation("st2", 2.1, season="2023/24", order=0),
+        observation("st3", 2.05, season="2024/25", order=1),
+        observation("st4", 2.0, season="2024/25", order=1),
+    ]
+    rising = [
+        observation("r1", 1.0, season="2023/24", order=0, dimension="club.points"),
+        observation("r2", 1.1, season="2023/24", order=0, dimension="club.points"),
+        observation("r3", 2.0, season="2024/25", order=1, dimension="club.points"),
+        observation("r4", 2.1, season="2024/25", order=1, dimension="club.points"),
+        observation("r5", 3.0, season="2025/26", order=2, dimension="club.points"),
+        observation("r6", 3.1, season="2025/26", order=2, dimension="club.points"),
+    ]
+    results = {x.dimension: x.classification for x in build_consolidated_knowledge(stable + rising, NOW)}
+    assert results["goals_per_match"] == "stable_numeric_level"
+    assert results["club.points"] == "increasing_numeric_trend"
+
+
+def test_consolidation_ignores_uncertified_and_late_evidence():
+    rows = [
+        observation("good1", "low_block", season="2023/24", order=0),
+        observation("good2", "low_block", season="2023/24", order=0),
+        observation("late1", "low_block", season="2024/25", order=1,
+                    p=provenance(available_at=NOW)),
+        observation("late2", "low_block", season="2024/25", order=1,
+                    p=provenance(certified=False)),
+    ]
+    result, = build_consolidated_knowledge(rows, NOW)
+    assert result.classification == "insufficient_evidence"
+    assert set(result.evidence_ids) == {"good1", "good2"}
