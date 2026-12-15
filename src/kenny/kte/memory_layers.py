@@ -267,3 +267,78 @@ def build_championship_phase_facts(
             phase=phase,
         ))
     return tuple(facts)
+
+
+def build_club_season_facts(
+    snapshots: Sequence[object],
+    decision_time: datetime,
+) -> tuple[MemoryFact, ...]:
+    """Adapte les bilans certifiés d'un club à la mémoire de connaissances.
+
+    Les trois saisons historiques partagent des dimensions `club.*` pour
+    permettre les comparaisons 2023/24 -> 2024/25 -> 2025/26.
+    2026/27 utilise exclusivement `current_tracking.*` : elle reste visible
+    dans le snapshot de connaissances, mais ne produit aucun delta avec
+    l'historique. Les valeurs nulles restent absentes.
+    """
+    from .club_longitudinal_memory import ClubSeasonSnapshot
+
+    if decision_time.tzinfo is None or decision_time.utcoffset() is None:
+        raise ValueError("decision_time_must_be_timezone_aware")
+    seen: set[tuple[str, str, str]] = set()
+    facts: list[MemoryFact] = []
+    for row in snapshots:
+        if not isinstance(row, ClubSeasonSnapshot):
+            raise ValueError("club_memory_requires_club_season_snapshot")
+        if row.season_id not in HISTORICAL_SEASONS and row.season_id != CURRENT_SEASON:
+            raise ValueError("unsupported_kte_season")
+        key = (row.competition_id, row.club_id, row.season_id)
+        if key in seen:
+            raise ValueError("duplicate_club_competition_season")
+        seen.add(key)
+        if row.season_order != (
+            HISTORICAL_SEASONS.index(row.season_id)
+            if row.season_id in HISTORICAL_SEASONS else 3
+        ):
+            raise ValueError("club_season_order_mismatch")
+        if not admissible_before(row.provenance, decision_time):
+            continue
+
+        prefix = "club" if row.season_id in HISTORICAL_SEASONS else "current_tracking"
+        metrics: dict[str, float | int | None] = {
+            "matches_played": row.matches_played,
+            "points_total": row.points,
+            "points_per_match": (
+                None if row.points is None or row.matches_played == 0
+                else row.points / row.matches_played
+            ),
+            "goals_for_total": row.goals_for,
+            "goals_against_total": row.goals_against,
+            "goals_for_per_match": (
+                None if row.goals_for is None or row.matches_played == 0
+                else row.goals_for / row.matches_played
+            ),
+            "goals_against_per_match": (
+                None if row.goals_against is None or row.matches_played == 0
+                else row.goals_against / row.matches_played
+            ),
+            "league_position": row.league_position,
+        }
+        for metric, value in metrics.items():
+            if value is None:
+                continue
+            facts.append(MemoryFact(
+                observation_id=(
+                    f"club:{row.competition_id}:{row.club_id}:"
+                    f"{row.season_id}:{metric}"
+                ),
+                competition_id=row.competition_id,
+                layer="club",
+                entity_id=row.club_id,
+                dimension=f"{prefix}.{metric}",
+                season_id=row.season_id,
+                season_order=row.season_order,
+                value=value,
+                provenance=row.provenance,
+            ))
+    return tuple(facts)
