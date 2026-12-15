@@ -56,10 +56,13 @@ def _snapshot_identity_and_fingerprints(
         }
         rows_for_id.append({"observation_id": row.observation_id, **payload})
         if admissible_before(row.provenance, decision_time):
-            fingerprints[row.observation_id] = hashlib.sha256(json.dumps(\n                payload, sort_keys=True, separators=(",", ":")\n            ).encode("utf-8")).hexdigest()
-    identity = hashlib.sha256(_canonical({
-        "decision_time": decision_time.isoformat(), "observations": rows_for_id
-    })).hexdigest()
+            fingerprints[row.observation_id] = hashlib.sha256(json.dumps(
+                payload, sort_keys=True, separators=(",", ":")
+            ).encode("utf-8")).hexdigest()
+    identity = hashlib.sha256(json.dumps(
+        {"decision_time": decision_time.isoformat(), "observations": rows_for_id},
+        sort_keys=True, separators=(",", ":")
+    ).encode("utf-8")).hexdigest()
     return identity, fingerprints
 
 
