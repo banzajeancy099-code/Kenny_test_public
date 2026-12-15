@@ -698,7 +698,7 @@ def _revise_memories(
     audit_envelope = {**audit_body, "checksum_sha256": audit_checksum}
     relative = Path("revisions") / f"{candidate.knowledge_snapshot.snapshot_id}.json"
     destination = self.root / relative
-    encoded = _canonical(audit_envelope) + b"\\n"
+    encoded = _canonical(audit_envelope) + b"\n"
     if destination.exists():
         if json.loads(destination.read_text(encoding="utf-8")) != audit_envelope:
             raise FileExistsError("immutable_revision_audit_conflict")
