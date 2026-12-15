@@ -21,8 +21,8 @@ jobs:
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       KENNY_SOURCE_REPO_TOKEN: ${{ secrets.KENNY_SOURCE_REPO_TOKEN }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
           python-version: "3.12"
       - name: Compile collector
@@ -33,7 +33,7 @@ jobs:
           python scripts/bzzoiro_arrival_date_mass.py | tee bzzoiro_arrival_2023_24_stdout.json
       - name: Upload resumable audit report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4
         with:
           name: bzzoiro-2023-24-mercato-corrected-full
           path: |

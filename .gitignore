@@ -1,0 +1,38 @@
+# Python bytecode and test caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+secrets/
+credentials/
+
+# Build and package output
+build/
+dist/
+*.egg-info/
+
+# Local validation and generated artifacts
+validation/
+artifacts/
+*.checkpoint
+*.checkpoint.json
+*.checkpoint.jsonl

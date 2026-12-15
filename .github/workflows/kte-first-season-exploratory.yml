@@ -5,6 +5,8 @@ on:
   push:
     paths:
       - "data/training/2023-24/kte_2023_24_curated_no_h2h_no_odds.zip"
+      - "scripts/validate_first_season_bundle.py"
+      - ".github/workflows/kte-first-season-exploratory.yml"
 
 permissions:
   contents: read
@@ -18,17 +20,17 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
-          python-version: "3.11"
+          python-version: "3.12"
       - name: Validate curated 2023/24 data (no model training)
         run: |
           python scripts/validate_first_season_bundle.py \
             --archive data/training/2023-24/kte_2023_24_curated_no_h2h_no_odds.zip \
             --output validation/kte_2023_24_validation_report.json
       - name: Save validation report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4
         with:
           name: kenny-2023-24-data-validation-report
           path: validation/kte_2023_24_validation_report.json
