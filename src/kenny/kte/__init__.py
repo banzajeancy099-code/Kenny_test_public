@@ -11,7 +11,7 @@ from kenny.kte.memory_store import (FiveMemoryStore, SelectedMemory, StoredMemor
 from kenny.kte.knowledge_engine import (
     KnowledgeChange, KnowledgeObservation, KnowledgeSnapshot, LearnedKnowledge,
     FiveMemorySnapshot, MemoryRevision, build_five_memory_snapshot,
-    build_knowledge_snapshot,
+    build_knowledge_snapshot, ConsolidatedKnowledge, build_consolidated_knowledge,
 )
 
 from kenny.kte.club_engine import (
@@ -55,7 +55,7 @@ __all__ = [
     "KnowledgeChange", "KnowledgeObservation", "KnowledgeSnapshot", "LearnedKnowledge",
     "FiveMemorySnapshot", "MemoryRevision", "build_five_memory_snapshot",
     "FiveMemoryStore", "SelectedMemory", "StoredMemoryArtifact", "MemoryRevisionResult",
-    "build_knowledge_snapshot", "ConsolidatedKnowledge", "build_consolidated_knowledge",
+    "build_knowledge_snapshot", "ConsolidatedKnowledge", "build_consolidated_knowledge", "ConsolidatedKnowledge", "build_consolidated_knowledge",
     "ChampionshipProfile", "ClubFactorObservation", "ClubMatchRecord",
     "ClubEvolutionReport", "CompleteClubLongitudinalReport", "CoachTenure",
     "FinancialFact", "FinancialSummary", "PlayerAbsence", "PlayerContributionSummary", "PlayerRoleMatch",
