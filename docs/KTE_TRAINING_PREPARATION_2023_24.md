@@ -79,3 +79,46 @@ Tant que le statut temporel des features et les splits ne sont pas certifiés :
 Le workflow actuel `kte-first-season-exploratory.yml` reste un validateur de données uniquement. Il ne doit pas être renommé ou présenté comme un workflow d'entraînement. Le run #4 (49270615038) a validé la structure du lot, pas sa certification temporelle ni un modèle.
 
 **Statut final : READY_FOR_CERTIFICATION_REVIEW — NOT_READY_FOR_TRAINING.**
+
+
+## 7. Correction du script exploratoire et nouveau préflight fail-closed
+
+Le script historique `scripts/train_first_season_exploratory.py` a été retiré : il entraînait et évaluait le même ensemble de matchs, utilisait `target_result` (1/N/2) au lieu de `target_over_2_5`, et n'établissait pas la disponibilité pré-match des variables. Son exécution doit maintenant s'arrêter sans ajuster de modèle.
+
+Le remplacement est `scripts/kte_training_preflight.py`. Il ne fait aucun `fit()` et ne calcule aucune performance prédictive. Il :
+- vérifie que `target_over_2_5` est binaire et correspond exactement à la somme des buts finaux strictement supérieure à 2 ;
+- prépare trois partitions disjointes et chronologiques, en regroupant les matchs d'une même date : 60 % des dates les plus anciennes pour train, 20 % suivantes pour validation, dernières dates pour test ;
+- exige un fichier de preuves par variable et par match, avec horodatage de disponibilité, source, référence de preuve et indicateur de certification ;
+- rejette les preuves sans marge minimale de trois heures avant le coup d'envoi ;
+- garde l'état de certification à `NOT_CERTIFIED_UNTIL_INDEPENDENT_REVIEW`, car la présence d'une référence ne prouve pas que son contenu a été vérifié indépendamment ;
+- produit des statistiques rétrospectives du championnat et des clubs par phase de saison, exclusivement à partir des résultats finaux. Ces statistiques sont une mémoire descriptive, jamais des prédicteurs pré-match ni des explications causales.
+
+Format attendu du fichier `--evidence` :
+```json
+{
+  "features": [
+    {
+      "name": "home_form",
+      "matches": {
+        "EVENT_ID": {
+          "available_at": "2023-08-01T10:00:00Z",
+          "source": "source-auditee",
+          "evidence_ref": "identifiant-ou-chemin-de-preuve",
+          "certified": true
+        }
+      }
+    }
+  ]
+}
+```
+
+Exemple de commande de contrôle (aucun entraînement) :
+```bash
+python scripts/kte_training_preflight.py \\
+  --input training_dataset_model.csv \\
+  --evidence pre_match_evidence.json \\
+  --season 362 \\
+  --output kte_preflight_report.json
+```
+
+**Décision actuelle : ENTRAÎNEMENT TOUJOURS BLOQUÉ.** Les fichiers 2023/24 actuellement présents ne contiennent pas les preuves indépendantes de disponibilité par variable et par match. Le split chronologique est préparé, mais aucun modèle ne peut être ajusté ni évalué tant que les preuves ne sont pas vérifiées et qu'une autorisation explicite n'est pas donnée.
