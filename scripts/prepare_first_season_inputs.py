@@ -63,7 +63,11 @@ def read_artifact(path: Path, lot: str):
         "training_started":False,
         "status":"EXPLORATORY_NOT_CERTIFIED",
         "source_artifact_id":cfg["artifact_id"],
-        "temporal_availability_warning":"NOT_CERTIFIED: the historical 3-hour buffer is only a proxy and does not prove when source data became available before kickoff."
+        "temporal_availability_warning":"NOT_CERTIFIED: the historical 3-hour buffer is only a proxy and does not prove when source data became available before kickoff.",
+        "source_dataset":"training_dataset.csv",
+        "imputation_applied":False,
+        "model_matrix_used":False,
+        "null_counts":{c:sum(1 for r in selected if r.get(c) is None or not str(r.get(c)).strip()) for c in kept}
     })
     summary_bytes=(json.dumps(summary,ensure_ascii=False,indent=2)+"\n").encode()
     return csv_bytes, summary_bytes, {
@@ -96,6 +100,8 @@ def main():
     manifest={
         "status":"EXPLORATORY_NOT_CERTIFIED",
         "season":"2023-24",
+        "total_rows_expected":931,
+        "training_started":False,
         "datasets":details,
         "h2h_columns_removed":True,
         "odds_used":False,
