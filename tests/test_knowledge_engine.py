@@ -503,6 +503,9 @@ def test_incremental_revision_reuses_unaffected_shard_and_only_rebuilds_touched_
         seen.extend(sorted(affected_series))
         return original(previous, all_rows, decision_time, affected_series)
     monkeypatch.setattr(module, "revise_five_memory_snapshot_incremental", spy)
+    def forbid_full_rebuild(*args, **kwargs):
+        raise AssertionError("incremental_revision_must_not_run_full_snapshot_builder")
+    monkeypatch.setattr(module, "build_five_memory_snapshot", forbid_full_rebuild)
     result = store.revise([
         observation("a2", 2.0, scope_type="club", scope_id="club-A",
                     scope="league-A", dimension="club.points")
@@ -538,3 +541,30 @@ def test_incremental_result_equals_full_rebuild_for_affected_longitudinal_series
     full = build_five_memory_snapshot(result.artifact.observations, NOW,
                                       previous_snapshot=first)
     assert result.artifact.snapshot == full
+
+
+def test_reused_shard_keeps_original_origin_after_multiple_revisions(tmp_path):
+    store = FiveMemoryStore(tmp_path / "multi-revision")
+    rows = [
+        observation("club-a-1", 1.0, scope_type="club", scope_id="club-A",
+                    scope="league-A", dimension="club.points"),
+        observation("club-b-1", 8.0, scope_type="club", scope_id="club-B",
+                    scope="league-A", dimension="club.points"),
+    ]
+    first = build_five_memory_snapshot(rows, NOW)
+    store.save_sharded(first, rows)
+    second = store.revise([
+        observation("club-a-2", 2.0, scope_type="club", scope_id="club-A",
+                    scope="league-A", dimension="club.points")
+    ], NOW)
+    third = store.revise([
+        observation("club-a-3", 3.0, scope_type="club", scope_id="club-A",
+                    scope="league-A", dimension="club.points")
+    ], NOW)
+    manifest = json.loads((tmp_path / "multi-revision" / "shards" /
+                           third.artifact.snapshot.knowledge_snapshot.snapshot_id / "manifest.json").read_text())
+    reused = next(x for x in manifest["entries"] if x["scope_id"] == "club-B")
+    assert reused["origin_snapshot_id"] == first.knowledge_snapshot.snapshot_id
+    assert store.select_sharded("clubs", scope_id="club-B").observations[0].observation_id == "club-b-1"
+    assert store.load(first.knowledge_snapshot.snapshot_id).snapshot == first
+    assert second.changed and third.changed
