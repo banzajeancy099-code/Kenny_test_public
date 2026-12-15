@@ -8,6 +8,7 @@ from kenny.kte.memory_layers import (
 
 from kenny.kte.knowledge_engine import (
     KnowledgeChange, KnowledgeObservation, KnowledgeSnapshot, LearnedKnowledge,
+    FiveMemorySnapshot, MemoryRevision, build_five_memory_snapshot,
     build_knowledge_snapshot,
 )
 
@@ -50,6 +51,7 @@ __all__ = [
     "adapt_memory_facts", "assert_season_track", "season_phase", "build_championship_phase_facts",
     "build_club_season_facts", "build_club_evolution_facts",
     "KnowledgeChange", "KnowledgeObservation", "KnowledgeSnapshot", "LearnedKnowledge",
+    "FiveMemorySnapshot", "MemoryRevision", "build_five_memory_snapshot",
     "build_knowledge_snapshot",
     "ChampionshipProfile", "ClubFactorObservation", "ClubMatchRecord",
     "ClubEvolutionReport", "CompleteClubLongitudinalReport", "CoachTenure",
