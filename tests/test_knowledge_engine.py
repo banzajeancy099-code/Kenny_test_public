@@ -200,3 +200,68 @@ def test_longitudinal_engine_does_not_compare_across_missing_season():
     result = build_knowledge_snapshot(rows, NOW)
     assert result.knowledge
     assert result.changes == ()
+
+
+from pathlib import Path
+import json
+
+from kenny.kte.memory_store import FiveMemoryStore
+
+
+def test_five_memory_store_round_trips_snapshot_and_all_evidence(tmp_path):
+    rows = [
+        observation("accepted", 2.5),
+        observation("rejected-late", 9.0, p=provenance(available_at=NOW)),
+        observation("rejected-uncertified", 8.0, p=provenance(certified=False)),
+    ]
+    snapshot = build_five_memory_snapshot(rows, NOW)
+    store = FiveMemoryStore(tmp_path / "kte-memory")
+    saved = store.save(snapshot, rows)
+    loaded = store.load()
+    assert loaded.snapshot.knowledge_snapshot.snapshot_id == snapshot.knowledge_snapshot.snapshot_id
+    assert loaded.snapshot.revision == snapshot.revision
+    assert loaded.snapshot.championship == snapshot.championship
+    assert loaded.observations == tuple(rows)
+    assert loaded.snapshot.knowledge_snapshot.accepted_observations == 1
+    assert loaded.snapshot.knowledge_snapshot.rejected_observations == 2
+    assert saved.checksum == loaded.checksum
+    assert store.load(snapshot.knowledge_snapshot.snapshot_id).checksum == saved.checksum
+
+
+def test_five_memory_store_rejects_snapshot_paired_with_wrong_evidence(tmp_path):
+    snapshot = build_five_memory_snapshot([observation("one", 1.0)], NOW)
+    store = FiveMemoryStore(tmp_path / "kte-memory")
+    with pytest.raises(ValueError, match="evidence_manifest_does_not_match_snapshot"):
+        store.save(snapshot, [observation("other", 1.0)])
+
+
+def test_five_memory_store_detects_payload_tampering(tmp_path):
+    rows = [observation("safe", 1.0)]
+    snapshot = build_five_memory_snapshot(rows, NOW)
+    store = FiveMemoryStore(tmp_path / "kte-memory")
+    store.save(snapshot, rows)
+    path = tmp_path / "kte-memory" / "snapshots" / f"{snapshot.knowledge_snapshot.snapshot_id}.json"
+    envelope = json.loads(path.read_text())
+    envelope["payload"]["observations"][0]["value"] = 777
+    path.write_text(json.dumps(envelope))
+    with pytest.raises(ValueError, match="snapshot_checksum_mismatch"):
+        store.load()
+
+
+def test_five_memory_store_keeps_previous_versions_immutable(tmp_path):
+    store = FiveMemoryStore(tmp_path / "kte-memory")
+    first_rows = [observation("v1", 1.0)]
+    first = build_five_memory_snapshot(first_rows, NOW)
+    store.save(first, first_rows)
+    second_rows = [observation("v1", 1.0), observation("v2", 2.0)]
+    second = build_five_memory_snapshot(second_rows, NOW, previous_snapshot=first)
+    store.save(second, second_rows)
+    assert store.load(first.knowledge_snapshot.snapshot_id if hasattr(first, "knowledge_snapshot") else first.knowledge_snapshot.snapshot_id)
+    assert store.load().snapshot.knowledge_snapshot.snapshot_id == second.knowledge_snapshot.snapshot_id
+    assert len(list((tmp_path / "kte-memory" / "snapshots").glob("*.json"))) == 2
+
+
+def test_five_memory_store_requires_explicit_snapshot_directory(tmp_path):
+    store = FiveMemoryStore(tmp_path / "missing")
+    with pytest.raises(FileNotFoundError, match="latest_snapshot_not_found"):
+        store.load()
