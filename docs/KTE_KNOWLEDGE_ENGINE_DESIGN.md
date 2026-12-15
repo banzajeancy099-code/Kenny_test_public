@@ -1,51 +1,37 @@
-# KTE — moteur de construction des connaissances longitudinales
+# KTE — cinq mémoires et apprentissage longitudinal
 
-**Statut : COMPOSANT DESCRIPTIF IMPLÉMENTÉ — PAS D'ENTRAÎNEMENT PRÉDICTIF**
+**Statut : adaptateurs et règles de périmètre implémentés ; apprentissage prédictif et persistance durable non activés.**
 
-## Objectif
+## Architecture des mémoires
 
-Transformer des observations documentées en connaissances descriptives comparables entre saisons. Le moteur ne remplace pas les moteurs de collecte, les audits temporels, ni une future validation prédictive.
+1. **Mémoire du championnat** : tendances et comportements par compétition, saison et six phases. Phases : 0–<10 %, 10–<25 %, 25–<50 %, 50–<65 %, 65–<90 %, 90–100 %. Une observation de championnat sans phase est refusée.
+2. **Mémoire des clubs** : trajectoires séparées par championnat et club sur 2023/24, 2024/25 et 2025/26. Le suivi 2026/27 est une piste distincte, jamais ajouté aux trois saisons historiques.
+3. **Mémoire du mercato** : registre chronologique des arrivées/départs ; le mouvement est une information, pas une preuve d'impact. Les changements du joueur et du club ne sont comparés qu'avec des fenêtres avant/après suffisantes et des matchs de championnat certifiés.
+4. **Mémoire des joueurs** : rôles, minutes, titularisations, contributions et importance, toujours séparés par joueur, club, compétition, saison et fournisseur xG/xA.
+5. **Moteur longitudinal** : agrège les observations documentées, compare les saisons/phases, identifie les changements et produit des snapshots identifiables. Une nouvelle preuve conduit à reconstruire un snapshot ; l'ancien n'est pas écrasé dans une base externe.
 
-## Fonctionnement
+## Adaptation et certification
 
-Le module `src/kenny/kte/knowledge_engine.py` accepte des observations avec :
-- un identifiant d'observation unique ;
-- un championnat et un périmètre explicite (`championship`, `club` ou `player`) ;
-- une dimension observée (par exemple buts par match, minutes, rôle ou comportement tactique) ;
-- une saison et son ordre chronologique ;
-- une phase facultative de 1 à 6 ;
-- une valeur numérique ou catégorielle ;
-- une provenance complète.
+`memory_layers.py` fournit :
+- le calcul des six phases à partir de matchs terminés / calendrier de championnat ;
+- une entrée normalisée `MemoryFact` pour les quatre familles factuelles ;
+- l'adaptation en `KnowledgeObservation` en conservant compétition, entité, saison, phase et provenance ;
+- des contrôles stricts séparant les trois saisons historiques de 2026/27.
 
-Une observation n'est admise que si sa provenance est certifiée et si `available_at` est strictement antérieur à l'instant de décision. Les observations rejetées restent comptées mais ne contribuent pas aux connaissances.
+Les adaptateurs ne certifient pas une source. Ils exigent une `Provenance` auditée, et refusent une mémoire de championnat sans phase. Les faits non certifiés ou publiés après l'instant de décision ne sont pas intégrés.
 
-## Ce que le moteur apprend
+## Règles d'interprétation
 
-- Pour les valeurs numériques : moyenne, minimum, maximum et volume d'observations.
-- Pour les valeurs catégorielles : fréquence de chaque catégorie.
-- Pour les évolutions : comparaison des saisons consécutives dans le même championnat, le même périmètre, la même dimension et la même phase.
-- Pour la reproductibilité : empreinte SHA-256 déterministe du snapshot, de l'instant de décision et des observations/provenances fournies.
+- Aucun mélange de championnats, coupes, amicaux, saisons, phases, clubs ou joueurs.
+- Aucune cote, imputation ou valeur inventée.
+- Les fournisseurs xG/xA restent distincts.
+- Les transferts sont descriptifs ; aucun lien causal automatique entre transfert et résultat.
+- Les connaissances sont révisables : toute nouvelle preuve certifiée nécessite un nouveau snapshot reproductible. Aucune mutation silencieuse d'un ancien snapshot.
+- Les données post-match servent à la mémoire rétrospective seulement après leur publication ; elles ne deviennent pas des variables pré-match d'un match passé.
 
-Les saisons, championnats, entités et phases ne sont jamais fusionnés. Une variation reste descriptive et n'est jamais présentée comme une cause.
+## Limites actuelles
 
-## Limites et garde-fous
-
-- Ce composant ne lance aucun `fit()`, ne construit aucun classifieur et ne produit aucune prédiction.
-- Il ne transforme pas des données non certifiées en connaissances.
-- Il ne remplit aucune valeur manquante.
-- Il ne lit ni n'écrit dans Neon et ne fait aucun appel réseau.
-- Le snapshot est un objet immuable retourné en mémoire. L'empreinte permet d'identifier/reproduire un état, mais aucune persistance durable ni historique de versions n'est encore branché.
-- Le moteur ne certifie pas lui-même les sources : la certification doit être établie en amont, donnée par donnée.
-- Les données post-match ne peuvent servir qu'à construire une connaissance rétrospective après leur disponibilité ; elles ne deviennent pas pour autant des variables pré-match d'un match passé.
-
-## Étapes suivantes avant tout apprentissage prédictif
-
-1. Ajouter des adaptateurs contrôlés entre les observations certifiées des moteurs club/joueur/mercato/championnat et ce moteur.
-2. Définir les dictionnaires de dimensions et leurs unités afin d'éviter de comparer des métriques incompatibles.
-3. Ajouter une persistance locale versionnée et une procédure de relecture/reconstruction, après validation de sécurité.
-4. Construire un rapport d'apprentissage par championnat et par saison, avec couverture, données manquantes et preuves.
-5. Garder le fit prédictif bloqué jusqu'à certification temporelle complète, splits chronologiques indépendants et autorisation explicite.
-
-## Périmètre d'exécution
-
-Développement et tests unitaires uniquement sur `kte-training-engines-test`. Aucun entraînement historique, aucune écriture Neon, aucun déploiement et aucune modification de `main`.
+- Les adaptateurs normalisent les faits fournis ; ils ne collectent pas automatiquement les données des API et ne valident pas les documents sources.
+- Le snapshot est en mémoire uniquement. Pas de persistance Neon, réseau, déploiement ni entraînement historique.
+- Les connaissances actuelles sont descriptives, pas une preuve de causalité.
+- Le moteur prédictif reste bloqué jusqu'à certification complète, validation chronologique indépendante et autorisation explicite.
