@@ -132,3 +132,134 @@ def assert_season_track(season_id: str, track: str) -> None:
         raise ValueError("current_tracking_requires_2026_27")
     if track not in {"historical", "current"}:
         raise ValueError("invalid_season_track")
+
+
+
+def build_championship_phase_facts(
+    observations: Sequence[object],
+    fixture_calendar: Sequence[object],
+    decision_time: datetime,
+    *,
+    schedule_provenance: Provenance,
+    expected_fixture_count: int,
+    minimum_matches_per_phase: int = 3,
+) -> tuple[MemoryFact, ...]:
+    """Construit les tendances d'un championnat dans les six phases.
+
+    Le calendrier complet doit être fourni et certifié séparément. Les matchs
+    sont classés par ordre de coup d'envoi ; les coups d'envoi simultanés
+    partagent la position médiane du groupe. Seuls les résultats finaux
+    certifiés et publiés avant decision_time alimentent les agrégats.
+    Les phases sous-documentées sont omises, jamais complétées artificiellement.
+    """
+    from .longitudinal_engines import LeagueMatchObservation
+    from kenny.domain.models import CompetitionKind, Match
+
+    if decision_time.tzinfo is None or decision_time.utcoffset() is None:
+        raise ValueError("decision_time_must_be_timezone_aware")
+    if not admissible_before(schedule_provenance, decision_time):
+        raise ValueError("fixture_calendar_not_certified_before_decision")
+    if expected_fixture_count <= 0 or minimum_matches_per_phase <= 0:
+        raise ValueError("invalid_championship_phase_thresholds")
+    if len(fixture_calendar) != expected_fixture_count:
+        raise ValueError("fixture_calendar_count_mismatch")
+    if not fixture_calendar:
+        raise ValueError("fixture_calendar_required")
+    if any(not isinstance(item, Match) for item in fixture_calendar):
+        raise ValueError("fixture_calendar_requires_domain_matches")
+
+    competitions = {item.competition_id for item in fixture_calendar}
+    seasons = {item.season_id for item in fixture_calendar}
+    if len(competitions) != 1 or len(seasons) != 1:
+        raise ValueError("fixture_calendar_must_be_one_competition_and_season")
+    if any(item.competition_kind is not CompetitionKind.LEAGUE for item in fixture_calendar):
+        raise ValueError("fixture_calendar_must_contain_league_matches_only")
+    fixture_ids = [item.match_id for item in fixture_calendar]
+    if len(fixture_ids) != len(set(fixture_ids)):
+        raise ValueError("duplicate_fixture_id")
+
+    competition_id = next(iter(competitions))
+    season_id = next(iter(seasons))
+    ordered = sorted(fixture_calendar, key=lambda item: (item.kickoff, item.match_id))
+    phase_by_id: dict[str, int] = {}
+    by_kickoff: dict[datetime, list[object]] = {}
+    for fixture in ordered:
+        by_kickoff.setdefault(fixture.kickoff, []).append(fixture)
+    index = 0
+    for kickoff in sorted(by_kickoff):
+        group = by_kickoff[kickoff]
+        midpoint = index + (len(group) - 1) / 2
+        phase = season_phase(int(midpoint), expected_fixture_count)
+        for fixture in group:
+            phase_by_id[fixture.match_id] = phase
+        index += len(group)
+
+    seen: set[str] = set()
+    groups: dict[int, list[LeagueMatchObservation]] = {phase: [] for phase in range(1, 7)}
+    kickoff_by_id = {item.match_id: item.kickoff for item in fixture_calendar}
+    for item in observations:
+        if not isinstance(item, LeagueMatchObservation):
+            raise ValueError("championship_observations_require_league_match_observation")
+        if item.match_id in seen:
+            raise ValueError("duplicate_championship_observation")
+        seen.add(item.match_id)
+        if item.competition_id != competition_id or item.season_id != season_id:
+            raise ValueError("championship_observation_scope_mismatch")
+        if item.match_id not in phase_by_id:
+            raise ValueError("observation_not_in_certified_fixture_calendar")
+        if item.kickoff != kickoff_by_id[item.match_id]:
+            raise ValueError("observation_kickoff_differs_from_fixture_calendar")
+        if item.kickoff >= decision_time:
+            continue
+        if admissible_before(item.provenance, decision_time):
+            groups[phase_by_id[item.match_id]].append(item)
+
+    facts: list[MemoryFact] = []
+    metrics = {
+        "home_win_rate": lambda rows: sum(x.home_goals > x.away_goals for x in rows) / len(rows),
+        "draw_rate": lambda rows: sum(x.home_goals == x.away_goals for x in rows) / len(rows),
+        "away_win_rate": lambda rows: sum(x.home_goals < x.away_goals for x in rows) / len(rows),
+        "goals_per_match": lambda rows: sum(x.home_goals + x.away_goals for x in rows) / len(rows),
+        "home_goals_per_match": lambda rows: sum(x.home_goals for x in rows) / len(rows),
+        "away_goals_per_match": lambda rows: sum(x.away_goals for x in rows) / len(rows),
+        "btts_frequency": lambda rows: sum(x.home_goals > 0 and x.away_goals > 0 for x in rows) / len(rows),
+    }
+    for phase, rows in sorted(groups.items()):
+        if len(rows) < minimum_matches_per_phase:
+            continue
+        latest_observed = max(x.provenance.observed_at for x in rows)
+        latest_available = max(x.provenance.available_at for x in rows)
+        aggregate_provenance = Provenance(
+            source="kte_certified_championship_phase_aggregate",
+            observed_at=latest_observed,
+            available_at=max(latest_available, schedule_provenance.available_at),
+            certified=True,
+            definition_version="championship-phase-v1",
+        )
+        for dimension, calculate in metrics.items():
+            value = float(calculate(rows))
+            facts.append(MemoryFact(
+                observation_id=f"{competition_id}:{season_id}:phase-{phase}:{dimension}",
+                competition_id=competition_id,
+                layer="championship",
+                entity_id=competition_id,
+                dimension=dimension,
+                season_id=season_id,
+                season_order=HISTORICAL_SEASONS.index(season_id) if season_id in HISTORICAL_SEASONS else 3,
+                value=value,
+                provenance=aggregate_provenance,
+                phase=phase,
+            ))
+        facts.append(MemoryFact(
+            observation_id=f"{competition_id}:{season_id}:phase-{phase}:matches_observed",
+            competition_id=competition_id,
+            layer="championship",
+            entity_id=competition_id,
+            dimension="matches_observed",
+            season_id=season_id,
+            season_order=HISTORICAL_SEASONS.index(season_id) if season_id in HISTORICAL_SEASONS else 3,
+            value=len(rows),
+            provenance=aggregate_provenance,
+            phase=phase,
+        ))
+    return tuple(facts)
