@@ -147,9 +147,9 @@ def validate_feature_evidence(
 def descriptive_knowledge(rows: list[dict[str, str]]) -> dict[str, Any]:
     """Retrospective results-only knowledge; never a predictor or causal explanation."""
     league = defaultdict(lambda: {"matches": 0, "goals": 0, "over25": 0, "btts": 0})
-    clubs = defaultdict(lambda: defaultdict(lambda: {
+    clubs = defaultdict(lambda: defaultdict(lambda: defaultdict(lambda: {
         "matches": 0, "points": 0, "goals_for": 0, "goals_against": 0
-    }))
+    })))
     for row in rows:
         hg, ag = int(row["target_home_goals"]), int(row["target_away_goals"])
         phase = str(row["phase_6"])
