@@ -269,3 +269,52 @@ def test_club_evolution_adapter_keeps_current_tracking_and_never_invents_null_me
     assert all(f.dimension.startswith("current_tracking.") for f in facts)
     assert not any(f.dimension == "current_tracking.contribution.shots" for f in facts)
     assert all(f.season_id == "2026/27" and f.season_order == 3 for f in facts)
+
+
+from kenny.kte.transfer_impact import (
+    ClubPerformanceObservation, build_transfer_impact_reports,
+)
+
+
+def test_certified_transfer_impact_enters_memory_only_with_comparable_same_season_windows():
+    transfer_at = NOW - timedelta(days=14)
+    event = TransferEvent("player-1", "club-old", "club-1", transfer_at,
+                          "permanent", "documented", P)
+    player_rows = []
+    club_rows = []
+    for index in range(4):
+        before_kickoff = transfer_at - timedelta(days=7*(4-index))
+        after_kickoff = transfer_at + timedelta(days=7*(index+1))
+        player_rows.append(PlayerMatchContribution(
+            "player-1", "club-old", f"old-{index}", before_kickoff, 45, False,
+            0, 0, 1, 0, 0, 1, 0.1, 0.0, "provider-a", "provider-a",
+            P, "league-a", "league", "2023/24"
+        ))
+        player_rows.append(PlayerMatchContribution(
+            "player-1", "club-1", f"new-{index}", after_kickoff, 90, True,
+            1, 0, 3, 1, 2, 4, 0.3, 0.1, "provider-a", "provider-a",
+            P, "league-a", "league", "2023/24"
+        ))
+        club_rows.append(ClubPerformanceObservation(
+            "league-a", "2023/24", "club-1", f"club-before-{index}",
+            before_kickoff, 1, 1, 1, P
+        ))
+        club_rows.append(ClubPerformanceObservation(
+            "league-a", "2023/24", "club-1", f"club-after-{index}",
+            after_kickoff, 3, 2, 0, P
+        ))
+    reports = build_transfer_impact_reports(
+        [event], player_rows, club_rows, NOW, window_size=4, minimum_window=3
+    )
+    assert len(reports) == 1
+    assert reports[0].player_status == "comparable_windows_available"
+    assert reports[0].club_status == "comparable_windows_available"
+    facts = build_club_evolution_facts(
+        [], NOW, transfers=[event], transfer_reports=reports,
+        player_matches=player_rows, club_matches=club_rows,
+    )
+    dimensions = {fact.dimension for fact in facts}
+    assert "transfer_impact.goals.before" in dimensions
+    assert "transfer_impact.goals.after" in dimensions
+    assert "transfer_impact.club.points_per_match.delta" in dimensions
+    assert all(fact.season_id == "2023/24" for fact in facts)
