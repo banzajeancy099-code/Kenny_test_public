@@ -98,3 +98,28 @@ player_memory = store.select_sharded("players", scope_id="player-id")
 ```
 
 Le format historique `save()` / `load()` reste disponible pour les snapshots complets et la reconstruction intégrale. Les fragments ne sont pas encore une sauvegarde distante ni une synchronisation multi-appareils. Le stockage doit rester hors du dépôt public s'il contient des données privées. Aucun accès Neon, entraînement historique, collecte API ou activation automatique n'est déclenché.
+
+
+## Révision contrôlée des mémoires
+
+Le dépôt local expose `FiveMemoryStore.revise(delta, decision_time, ...)` pour
+appliquer des preuves nouvelles sans écraser l'historique.
+
+- Un identifiant nouveau est une preuve ajoutée.
+- Le même identifiant avec un contenu/provenance différent est une correction,
+  enregistrée avec les empreintes avant/après.
+- Une preuve existante n'est retirée que via
+  `retracted_observation_ids`; la trace de rétractation conserve son identifiant
+  et son empreinte précédente.
+- Chaque révision produit un nouvel instantané immuable et un fichier
+  `revisions/<snapshot_id>.json` avec checksum, parent, décision temporelle et
+  périmètres touchés. Les instantanés antérieurs restent lisibles.
+- Une mise à jour sans changement ne crée pas de nouvel instantané.
+- Une base de révision qui n'est plus la tête courante est refusée pour éviter
+  d'écraser une mise à jour concurrente.
+
+Cette première version reconstruit le snapshot cohérent à partir des observations
+actives, puis réécrit le manifeste des fragments du nouveau snapshot. Elle calcule
+et journalise les périmètres touchés, mais ne prétend pas encore éviter le coût de
+recalcul des domaines non touchés. Aucun accès réseau/Neon, entraînement ni
+activation automatique n'est effectué.
