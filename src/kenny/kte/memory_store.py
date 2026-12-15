@@ -35,6 +35,34 @@ def _dt(value: datetime) -> str:
     return value.isoformat()
 
 
+
+
+def _snapshot_identity_and_fingerprints(
+    observations: Sequence[KnowledgeObservation], decision_time: datetime
+) -> tuple[str, dict[str, str]]:
+    """Vérifie l'identité globale sans recalculer les agrégats des connaissances."""
+    rows_for_id = []
+    fingerprints: dict[str, str] = {}
+    for row in sorted(observations, key=lambda x: x.observation_id):
+        payload = {
+            "competition_id": row.competition_id, "scope_type": row.scope_type,
+            "scope_id": row.scope_id, "dimension": row.dimension,
+            "season_id": row.season_id, "season_order": row.season_order,
+            "phase": row.phase, "value": row.value, "source": row.provenance.source,
+            "observed_at": row.provenance.observed_at.isoformat(),
+            "available_at": row.provenance.available_at.isoformat(),
+            "certified": row.provenance.certified,
+            "definition_version": row.provenance.definition_version,
+        }
+        rows_for_id.append({"observation_id": row.observation_id, **payload})
+        if admissible_before(row.provenance, decision_time):
+            fingerprints[row.observation_id] = hashlib.sha256(_canonical(payload)).hexdigest()
+    identity = hashlib.sha256(_canonical({
+        "decision_time": decision_time.isoformat(), "observations": rows_for_id
+    })).hexdigest()
+    return identity, fingerprints
+
+
 def _observation_to_dict(row: KnowledgeObservation) -> dict[str, Any]:
     return {
         "observation_id": row.observation_id,
@@ -200,7 +228,8 @@ class FiveMemoryStore:
                 os.unlink(temp_name)
 
     def save(
-        self, snapshot: FiveMemorySnapshot, observations: Sequence[KnowledgeObservation]
+        self, snapshot: FiveMemorySnapshot, observations: Sequence[KnowledgeObservation],
+        *, verify_rebuild: bool = True,
     ) -> StoredMemoryArtifact:
         decision_time = snapshot.knowledge_snapshot.decision_time
         seen: set[str] = set()
@@ -215,12 +244,21 @@ class FiveMemoryStore:
         expected = dict(snapshot.evidence_fingerprints)
         if set(accepted) != set(expected):
             raise ValueError("evidence_manifest_does_not_match_snapshot")
-        # Recompute to ensure the caller did not pair unrelated proof with a snapshot.
-        rebuilt = build_five_memory_snapshot(observations, decision_time)
-        if rebuilt.knowledge_snapshot.snapshot_id != snapshot.knowledge_snapshot.snapshot_id:
+        if verify_rebuild:
+            # Mode complet conservé pour les appels de sauvegarde ordinaires.
+            rebuilt = build_five_memory_snapshot(observations, decision_time)
+            rebuilt_id = rebuilt.knowledge_snapshot.snapshot_id
+            rebuilt_fingerprints = dict(rebuilt.evidence_fingerprints)
+        else:
+            # Chemin incrémental : vérifie identité et preuves sans réagréger
+            # toutes les séries de connaissances.
+            rebuilt_id, rebuilt_fingerprints = _snapshot_identity_and_fingerprints(
+                observations, decision_time
+            )
+        if rebuilt_id != snapshot.knowledge_snapshot.snapshot_id:
             raise ValueError("snapshot_does_not_match_evidence")
         for oid, fingerprint in expected.items():
-            if dict(rebuilt.evidence_fingerprints).get(oid) != fingerprint:
+            if rebuilt_fingerprints.get(oid) != fingerprint:
                 raise ValueError("evidence_fingerprint_mismatch")
 
         payload = {
@@ -249,7 +287,7 @@ class FiveMemoryStore:
         self._atomic_write(self.root / "latest.json", _canonical(pointer) + b"\n")
         return StoredMemoryArtifact(snapshot, tuple(observations), checksum, SCHEMA_VERSION)
 
-    def load(self, snapshot_id: str | None = None) -> StoredMemoryArtifact:
+    def load(self, snapshot_id: str | None = None, *, verify_rebuild: bool = True) -> StoredMemoryArtifact:
         if snapshot_id is None:
             pointer_path = self.root / "latest.json"
             if not pointer_path.is_file():
@@ -279,10 +317,17 @@ class FiveMemoryStore:
         observations = tuple(_observation_from_dict(x) for x in payload["observations"])
         if snapshot.knowledge_snapshot.snapshot_id != snapshot_id:
             raise ValueError("snapshot_payload_id_mismatch")
-        rebuilt = build_five_memory_snapshot(observations, snapshot.knowledge_snapshot.decision_time)
-        if rebuilt.knowledge_snapshot.snapshot_id != snapshot_id:
+        if verify_rebuild:
+            rebuilt = build_five_memory_snapshot(observations, snapshot.knowledge_snapshot.decision_time)
+            rebuilt_id = rebuilt.knowledge_snapshot.snapshot_id
+            rebuilt_fingerprints = dict(rebuilt.evidence_fingerprints)
+        else:
+            rebuilt_id, rebuilt_fingerprints = _snapshot_identity_and_fingerprints(
+                observations, snapshot.knowledge_snapshot.decision_time
+            )
+        if rebuilt_id != snapshot_id:
             raise ValueError("snapshot_evidence_reconstruction_failed")
-        if dict(rebuilt.evidence_fingerprints) != dict(snapshot.evidence_fingerprints):
+        if rebuilt_fingerprints != dict(snapshot.evidence_fingerprints):
             raise ValueError("snapshot_evidence_manifest_mismatch")
         return StoredMemoryArtifact(snapshot, observations, checksum, SCHEMA_VERSION)
 
@@ -616,7 +661,7 @@ def _revise_memories(
     """
     if decision_time.tzinfo is None or decision_time.utcoffset() is None:
         raise ValueError("decision_time_must_be_timezone_aware")
-    latest = self.load()
+    latest = self.load(verify_rebuild=False)
     base_id = previous_snapshot_id or latest.snapshot.knowledge_snapshot.snapshot_id
     if base_id != latest.snapshot.knowledge_snapshot.snapshot_id:
         raise ValueError("revision_base_is_not_latest")
@@ -736,7 +781,7 @@ def _save_sharded_incremental(
     affected_series: set[tuple[str, str, str, str, int | None]],
 ) -> StoredMemoryArtifact:
     """Réutilise les fragments immuables hors périmètre dans le nouveau manifeste."""
-    artifact = self.save(snapshot, observations)
+    artifact = self.save(snapshot, observations, verify_rebuild=False)
     old_path = self.root / "shards" / previous_snapshot_id / "manifest.json"
     old_manifest = json.loads(old_path.read_text(encoding="utf-8"))
     old_body = {k: v for k, v in old_manifest.items() if k != "checksum_sha256"}
