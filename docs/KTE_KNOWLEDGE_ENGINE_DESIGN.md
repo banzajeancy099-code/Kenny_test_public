@@ -219,8 +219,12 @@ interrompt la continuité. Les dimensions, championnats et clubs restent isolés
 Les observations tardives ou non certifiées sont rejetées ; les identifiants
 des preuves retenues et les événements associés sont conservés dans le résultat.
 
-Les seuils par défaut sont des garde-fous techniques, pas des seuils
-universellement valides : ils doivent être calibrés séparément pour chaque
-indicateur et sa définition avant toute interprétation opérationnelle. Ce
+Pour un indicateur de club, le sens « meilleur » doit être fourni explicitement
+avec `club_metric_directions` (`higher_is_better` ou `lower_is_better`). Sans
+cette définition, le moteur signale seulement `progressive_club_metric_change`
+et ne l’appelle ni amélioration ni déclin. Les améliorations temporaires exigent
+également cette définition. Les seuils par défaut sont des garde-fous techniques,
+pas des seuils universellement valides : ils doivent être calibrés séparément
+pour chaque indicateur et sa définition avant toute interprétation opérationnelle. Ce
 moteur est descriptif : il ne collecte aucune donnée, n'entraîne aucun modèle,
 n'écrit pas dans Neon et n'établit aucune causalité.
