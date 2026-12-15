@@ -351,6 +351,8 @@ def build_club_evolution_facts(
     role_matches: Sequence[object] = (),
     player_matches: Sequence[object] = (),
     transfers: Sequence[object] = (),
+    transfer_reports: Sequence[object] = (),
+    club_matches: Sequence[object] = (),
     tactical_observations: Sequence[object] = (),
     league_fixture_provenance: dict[str, Provenance] | None = None,
 ) -> tuple[MemoryFact, ...]:
@@ -550,6 +552,85 @@ def build_club_evolution_facts(
              season_id=season, value=f"{event.player_id}:{event.event_type}",
              provenance=event.provenance,
              evidence_key=f"{event.player_id}:{event.effective_at.isoformat()}")
+
+    # Impact après transfert : réutilise les rapports de fenêtres comparables
+    # du moteur dédié. On n'émet pas de valeur si les preuves couvrent plusieurs
+    # saisons, afin de ne pas fabriquer une saison de rattachement.
+    from .transfer_impact import TransferImpactReport, ClubPerformanceObservation
+    for impact in transfer_reports:
+        if not isinstance(impact, TransferImpactReport):
+            raise ValueError("transfer_memory_requires_transfer_impact_report")
+        event = next((item for item in transfers
+                      if isinstance(item, TransferEvent)
+                      and item.player_id == impact.player_id
+                      and item.to_club_id == impact.to_club_id
+                      and item.effective_at == impact.effective_at), None)
+        if event is None or impact.competition_id is None:
+            continue
+        before_player_rows = [
+            row for row in player_matches
+            if isinstance(row, PlayerMatchContribution)
+            and row.player_id == impact.player_id and row.club_id == impact.from_club_id
+            and row.competition_id == impact.competition_id and row.kickoff < impact.effective_at
+            and row.competition_kind == "league" and admissible_before(row.provenance, decision_time)
+        ]
+        after_player_rows = [
+            row for row in player_matches
+            if isinstance(row, PlayerMatchContribution)
+            and row.player_id == impact.player_id and row.club_id == impact.to_club_id
+            and row.competition_id == impact.competition_id and row.kickoff >= impact.effective_at
+            and row.kickoff < decision_time and row.competition_kind == "league"
+            and admissible_before(row.provenance, decision_time)
+        ]
+        before_club_rows = [
+            row for row in club_matches
+            if isinstance(row, ClubPerformanceObservation)
+            and row.club_id == impact.to_club_id and row.competition_id == impact.competition_id
+            and row.kickoff < impact.effective_at and row.competition_kind == "league"
+            and admissible_before(row.provenance, decision_time)
+        ]
+        after_club_rows = [
+            row for row in club_matches
+            if isinstance(row, ClubPerformanceObservation)
+            and row.club_id == impact.to_club_id and row.competition_id == impact.competition_id
+            and row.kickoff >= impact.effective_at and row.kickoff < decision_time
+            and row.competition_kind == "league" and admissible_before(row.provenance, decision_time)
+        ]
+        all_support = before_player_rows + after_player_rows + before_club_rows + after_club_rows
+        seasons = {row.season_id for row in all_support if row.season_id in HISTORICAL_SEASONS or row.season_id == CURRENT_SEASON}
+        if len(seasons) != 1:
+            continue
+        season = next(iter(seasons))
+        provenance = aggregate_provenance([event, *all_support], "kte_certified_transfer_impact")
+        if provenance is None:
+            continue
+        if impact.player_status == "comparable_windows_available" and impact.player_before and impact.player_after:
+            for metric, before_value, after_value in (
+                ("minutes", impact.player_before.minutes, impact.player_after.minutes),
+                ("goals", impact.player_before.goals, impact.player_after.goals),
+                ("assists", impact.player_before.assists, impact.player_after.assists),
+            ):
+                emit(competition_id=impact.competition_id, layer="player",
+                     entity_id=impact.player_id, dimension=f"transfer_impact.{metric}.before",
+                     season_id=season, value=before_value, provenance=provenance,
+                     evidence_key=f"{impact.to_club_id}:{impact.effective_at.isoformat()}:{metric}:before")
+                emit(competition_id=impact.competition_id, layer="player",
+                     entity_id=impact.player_id, dimension=f"transfer_impact.{metric}.after",
+                     season_id=season, value=after_value, provenance=provenance,
+                     evidence_key=f"{impact.to_club_id}:{impact.effective_at.isoformat()}:{metric}:after")
+        if impact.club_status == "comparable_windows_available" and impact.club_before and impact.club_after:
+            before_value = impact.club_before.points_per_match
+            after_value = impact.club_after.points_per_match
+            if before_value is not None and after_value is not None:
+                for metric, value in (
+                    ("points_per_match.before", before_value),
+                    ("points_per_match.after", after_value),
+                    ("points_per_match.delta", after_value - before_value),
+                ):
+                    emit(competition_id=impact.competition_id, layer="mercato",
+                         entity_id=impact.to_club_id, dimension=f"transfer_impact.club.{metric}",
+                         season_id=season, value=value, provenance=provenance,
+                         evidence_key=f"{impact.player_id}:{impact.effective_at.isoformat()}:{metric}")
 
     # Tactique : uniquement les observations admises, par saison et club.
     tactical_groups: dict[tuple[str, str, str, str], list[TacticalBehaviorObservation]] = {}
