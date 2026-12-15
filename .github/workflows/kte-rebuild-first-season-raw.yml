@@ -1,0 +1,81 @@
+name: Rebuild first-season raw bundle (no training)
+
+on:
+  push:
+    branches:
+      - kte-training-engines-test
+    paths:
+      - ".github/workflows/kte-rebuild-first-season-raw.yml"
+      - "scripts/prepare_first_season_inputs.py"
+      - "scripts/validate_first_season_bundle.py"
+
+permissions:
+  contents: read
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout test branch
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          ref: kte-training-engines-test
+      - name: Set up Python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: "3.12"
+      - name: Download the three approved private source artifacts
+        env:
+          KENNY_SOURCE_REPO_TOKEN: ${{ secrets.KENNY_SOURCE_REPO_TOKEN }}
+        run: |
+          set -euo pipefail
+          test -n "$KENNY_SOURCE_REPO_TOKEN"
+          base="https://api.github.com/repos/banzajeancy099-code/Kenny_football_v4/actions/artifacts"
+          curl --fail --silent --show-error --location \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer $KENNY_SOURCE_REPO_TOKEN" \
+            "$base/16506505694/zip" -o /tmp/greece.zip
+          curl --fail --silent --show-error --location \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer $KENNY_SOURCE_REPO_TOKEN" \
+            "$base/16505049568/zip" -o /tmp/italy.zip
+          curl --fail --silent --show-error --location \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer $KENNY_SOURCE_REPO_TOKEN" \
+            "$base/16505505500/zip" -o /tmp/turkey.zip
+          python - <<'PY'
+          import zipfile
+          for path in ("/tmp/greece.zip", "/tmp/italy.zip", "/tmp/turkey.zip"):
+              with zipfile.ZipFile(path) as archive:
+                  bad = archive.testzip()
+                  if bad:
+                      raise SystemExit(f"Corrupt source ZIP {path}: {bad}")
+                  if "training_dataset.csv" not in archive.namelist():
+                      raise SystemExit(f"Raw training_dataset.csv missing from {path}")
+          PY
+      - name: Build null-preserving 2023/24 bundle
+        run: |
+          python scripts/prepare_first_season_inputs.py \
+            --greece /tmp/greece.zip \
+            --italy /tmp/italy.zip \
+            --turkey /tmp/turkey.zip \
+            --output data/training/2023-24/kte_2023_24_curated_no_h2h_no_odds.zip
+      - name: Validate the rebuilt bundle (no model fit)
+        run: |
+          python scripts/validate_first_season_bundle.py \
+            --archive data/training/2023-24/kte_2023_24_curated_no_h2h_no_odds.zip \
+            --output reports/audit/2023-24/bundle_validation_raw.json
+      - name: Upload rebuilt archive and validation report
+        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4
+        with:
+          name: kte-2023-24-raw-null-preserving-bundle
+          path: |
+            data/training/2023-24/kte_2023_24_curated_no_h2h_no_odds.zip
+            reports/audit/2023-24/bundle_validation_raw.json
+          if-no-files-found: error
+          retention-days: 30
+
+# This workflow reads private source artifacts and publishes only the curated raw bundle.
+# It preserves nulls, removes H2H, uses no odds, and never trains, writes Neon, or deploys.
+# Temporal availability remains NOT_CERTIFIED.
