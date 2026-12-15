@@ -123,3 +123,24 @@ actives, puis réécrit le manifeste des fragments du nouveau snapshot. Elle cal
 et journalise les périmètres touchés, mais ne prétend pas encore éviter le coût de
 recalcul des domaines non touchés. Aucun accès réseau/Neon, entraînement ni
 activation automatique n'est effectué.
+
+
+## Révision incrémentale et réutilisation des fragments
+
+Les révisions ciblent les séries définies par championnat, type et identifiant
+d'entité, dimension et phase. Toutes les saisons d'une série touchée sont
+recalculées ensemble afin de maintenir les comparaisons longitudinales
+consécutives. Les connaissances et changements des autres séries sont repris
+du snapshot parent sans réagrégation.
+
+Le manifeste du nouveau snapshot référence directement les fragments immuables
+des séries non touchées, avec leur `origin_snapshot_id`. Seuls les fragments
+des séries touchées sont recalculés et écrits dans le nouveau répertoire. Le
+lecteur vérifie l'intégrité du manifeste et l'origine de chaque fragment.
+Un changement de l'instant de décision invalide également les séries dont
+l'admissibilité temporelle change.
+
+La reconstruction complète demeure un contrôle de cohérence. Les tests
+comparent les résultats incrémentaux au constructeur complet et vérifient
+que les fragments des autres clubs/joueurs ne sont ni recalculés ni réécrits.
+Aucun apprentissage prédictif, appel externe ou accès Neon n'est déclenché.
