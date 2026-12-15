@@ -3,8 +3,10 @@ from datetime import datetime, timedelta, timezone
 import pytest
 
 from kenny.kte.longitudinal_engines import Provenance
+from kenny.kte.memory_layers import MemoryFact
 from kenny.kte.trend_detection import (
-    StructuralChangeMarker, TrendObservation, detect_longitudinal_patterns,
+    StructuralChangeMarker, TrendObservation, build_memory_trend_patterns,
+    detect_longitudinal_patterns,
 )
 
 NOW = datetime(2026, 12, 15, 12, tzinfo=timezone.utc)
@@ -111,3 +113,56 @@ def test_detects_squad_change_as_temporal_marker_without_causality():
     )
     assert result.classification == "observed_break_near_structural_change"
     assert result.related_events == (("squad_change", "squad-registration-window"),)
+
+
+
+def memory_fact(oid, season, order, value, *, layer="championship",
+                entity="league-A", phase=1, dimension="goals_per_match"):
+    return MemoryFact(oid, "league-A", layer, entity, dimension, season, order,
+                      value, prov(), phase)
+
+
+def test_memory_adapter_builds_championship_trend_from_certified_facts():
+    facts = []
+    bounds = {}
+    for order, (season, value) in enumerate((
+        ("2023/24", 1.0), ("2024/25", 1.2), ("2025/26", 1.5)
+    )):
+        start = NOW - timedelta(days=(10 - order) * 30)
+        end = start + timedelta(days=20)
+        bounds[(season, 1)] = (start, end)
+        facts.extend([
+            memory_fact(f"{season}-a", season, order, value),
+            memory_fact(f"{season}-b", season, order, value),
+        ])
+    result, = build_memory_trend_patterns(facts, NOW, window_bounds=bounds)
+    assert result.classification == "gradual_championship_change"
+    assert len(result.evidence_ids) == 6
+
+
+def test_memory_adapter_keeps_current_season_out_of_historical_series():
+    facts = []
+    bounds = {}
+    for order, (season, value) in enumerate((
+        ("2023/24", 1.0), ("2024/25", 1.2), ("2025/26", 1.5),
+        ("2026/27", 2.0),
+    )):
+        start = NOW - timedelta(days=(10 - order) * 20)
+        end = start + timedelta(days=10)
+        bounds[(season, 1)] = (start, end)
+        facts.extend([
+            memory_fact(f"{season}-a", season, order, value),
+            memory_fact(f"{season}-b", season, order, value),
+        ])
+    patterns = build_memory_trend_patterns(facts, NOW, window_bounds=bounds)
+    assert len(patterns) == 2
+    historical = next(p for p in patterns if not p.dimension.startswith("current_tracking."))
+    current = next(p for p in patterns if p.dimension.startswith("current_tracking."))
+    assert historical.classification == "gradual_championship_change"
+    assert current.classification == "insufficient_evidence"
+
+
+def test_memory_adapter_requires_explicit_season_phase_bounds():
+    facts = [memory_fact("missing-bounds", "2024/25", 1, 1.2)]
+    with pytest.raises(ValueError, match="missing_explicit_trend_window_bounds"):
+        build_memory_trend_patterns(facts, NOW, window_bounds={})
