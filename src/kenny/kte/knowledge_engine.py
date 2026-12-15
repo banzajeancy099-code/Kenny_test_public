@@ -8,6 +8,8 @@ type de périmètre, entité, dimension, saison et phase.
 from __future__ import annotations
 
 from collections import Counter, defaultdict
+import hashlib
+import json
 from dataclasses import dataclass
 from datetime import datetime
 from math import isfinite
@@ -90,6 +92,7 @@ class KnowledgeChange:
 
 @dataclass(frozen=True, slots=True)
 class KnowledgeSnapshot:
+    snapshot_id: str
     decision_time: datetime
     knowledge: tuple[LearnedKnowledge, ...]
     changes: tuple[KnowledgeChange, ...]
@@ -167,6 +170,31 @@ def build_knowledge_snapshot(
             ))
 
     accepted = sum(item.observations for item in knowledge)
+    fingerprint_rows = []
+    for row in sorted(observations, key=lambda item: item.observation_id):
+        fingerprint_rows.append({
+            "observation_id": row.observation_id,
+            "competition_id": row.competition_id,
+            "scope_type": row.scope_type,
+            "scope_id": row.scope_id,
+            "dimension": row.dimension,
+            "season_id": row.season_id,
+            "season_order": row.season_order,
+            "phase": row.phase,
+            "value": row.value,
+            "source": row.provenance.source,
+            "observed_at": row.provenance.observed_at.isoformat(),
+            "available_at": row.provenance.available_at.isoformat(),
+            "certified": row.provenance.certified,
+            "definition_version": row.provenance.definition_version,
+        })
+    fingerprint_payload = {
+        "decision_time": decision_time.isoformat(),
+        "observations": fingerprint_rows,
+    }
+    snapshot_id = hashlib.sha256(json.dumps(
+        fingerprint_payload, sort_keys=True, separators=(",", ":")
+    ).encode("utf-8")).hexdigest()
     return KnowledgeSnapshot(
-        decision_time, tuple(knowledge), tuple(changes), accepted, rejected
+        snapshot_id, decision_time, tuple(knowledge), tuple(changes), accepted, rejected
     )
