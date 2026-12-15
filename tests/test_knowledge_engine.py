@@ -3,9 +3,10 @@ from datetime import UTC, datetime, timedelta
 import pytest
 
 from kenny.kte.knowledge_engine import (
-    KnowledgeObservation, build_knowledge_snapshot,
+    KnowledgeObservation, build_five_memory_snapshot, build_knowledge_snapshot,
 )
 from kenny.kte.longitudinal_engines import Provenance
+from kenny.kte.memory_store import FiveMemoryStore
 
 
 NOW = datetime(2026, 12, 14, tzinfo=UTC)
@@ -326,3 +327,71 @@ def test_select_rejects_invalid_domain_and_cross_namespace_mercato_prefix(tmp_pa
         store.select("everything")
     with pytest.raises(ValueError, match="mercato_dimension_must_use_mercato_prefix"):
         store.select("mercato", dimension_prefix="club.")
+
+
+def test_sharded_store_reads_only_requested_scope_and_domain(tmp_path):
+    rows = [
+        observation("champ-proof", 2.1, scope_type="championship", scope="league-A",
+                    scope_id="league-A", dimension="championship.goals", phase=1),
+        observation("club-proof", 1.4, scope_type="club", scope="league-A",
+                    scope_id="club-A", dimension="club.points", phase=1),
+        observation("mercato-proof", 0.8, scope_type="club", scope="league-A",
+                    scope_id="club-A", dimension="mercato.transfer_delta", phase=1),
+        observation("player-proof", 700, scope_type="player", scope="league-A",
+                    scope_id="player-A", dimension="player.minutes", phase=1),
+        observation("other-club-proof", 9.0, scope_type="club", scope="league-A",
+                    scope_id="club-B", dimension="club.points", phase=2),
+    ]
+    snapshot = build_five_memory_snapshot(rows, NOW)
+    store = FiveMemoryStore(tmp_path / "sharded")
+    store.save_sharded(snapshot, rows)
+
+    club = store.select_sharded("clubs", competition_id="league-A", scope_id="club-A")
+    assert {x.dimension for x in club.knowledge} == {"club.points"}
+    assert {x.observation_id for x in club.observations} == {"club-proof"}
+
+    mercato = store.select_sharded("mercato", scope_id="club-A")
+    assert {x.dimension for x in mercato.knowledge} == {"mercato.transfer_delta"}
+    assert {x.observation_id for x in mercato.observations} == {"mercato-proof"}
+
+    player = store.select_sharded("players", scope_id="player-A")
+    assert {x.observation_id for x in player.observations} == {"player-proof"}
+    championship = store.select_sharded("championship", competition_id="league-A")
+    assert {x.observation_id for x in championship.observations} == {"champ-proof"}
+
+
+def test_sharded_longitudinal_retrieval_keeps_club_and_season_scope(tmp_path):
+    rows = [
+        observation("a-1", 1.0, season="2023/24", order=0, scope_type="club",
+                    scope="league-A", scope_id="club-A", dimension="club.points"),
+        observation("a-2", 2.0, season="2024/25", order=1, scope_type="club",
+                    scope="league-A", scope_id="club-A", dimension="club.points"),
+        observation("b-1", 8.0, season="2023/24", order=0, scope_type="club",
+                    scope="league-A", scope_id="club-B", dimension="club.points"),
+        observation("b-2", 9.0, season="2024/25", order=1, scope_type="club",
+                    scope="league-A", scope_id="club-B", dimension="club.points"),
+    ]
+    snapshot = build_five_memory_snapshot(rows, NOW)
+    store = FiveMemoryStore(tmp_path / "sharded")
+    store.save_sharded(snapshot, rows)
+    result = store.select_sharded("longitudinal", scope_id="club-A", season_id="2024/25")
+    assert len(result.changes) == 1
+    assert result.changes[0].scope_id == "club-A"
+    assert {x.observation_id for x in result.observations} == {"a-1", "a-2"}
+
+
+def test_sharded_retrieval_detects_tampered_selected_fragment(tmp_path):
+    rows = [observation("proof", 1.0)]
+    snapshot = build_five_memory_snapshot(rows, NOW)
+    store = FiveMemoryStore(tmp_path / "sharded")
+    store.save_sharded(snapshot, rows)
+    result = store.select_sharded("championship")
+    assert len(result.knowledge) == 1
+    manifest = __import__("json").loads(
+        (tmp_path / "sharded" / "shards" / snapshot.knowledge_snapshot.snapshot_id
+         / "manifest.json").read_text()
+    )
+    shard = tmp_path / "sharded" / manifest["entries"][0]["path"]
+    shard.write_text(shard.read_text().replace('"value":1.0', '"value":99.0'))
+    with pytest.raises(ValueError, match="memory_shard_integrity_failure"):
+        store.select_sharded("championship")
