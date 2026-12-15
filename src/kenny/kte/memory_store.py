@@ -574,7 +574,7 @@ def _select_sharded(
             changes.extend(_change_from_dict(x) for x in payload["changes"])
         else:
             if payload["knowledge"]:
-            knowledge.append(_knowledge_from_dict(payload["knowledge"]))
+                knowledge.append(_knowledge_from_dict(payload["knowledge"]))
         for row in payload["observations"]:
             item = _observation_from_dict(row)
             observations[item.observation_id] = item
