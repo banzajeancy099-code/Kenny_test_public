@@ -884,3 +884,107 @@ def _save_sharded_incremental(
 
 
 FiveMemoryStore.save_sharded_incremental = _save_sharded_incremental
+
+
+# Consolidation persistée avec chaque snapshot
+def _consolidated_to_dict(item):
+    return {
+        "competition_id": item.competition_id,
+        "scope_type": item.scope_type,
+        "scope_id": item.scope_id,
+        "dimension": item.dimension,
+        "phase": item.phase,
+        "classification": item.classification,
+        "seasons": list(item.seasons),
+        "seasonal_values": [list(x) for x in item.seasonal_values],
+        "evidence_ids": list(item.evidence_ids),
+        "status": item.status,
+    }
+
+
+def _write_consolidation(self, snapshot_id, observations, decision_time):
+    from .knowledge_engine import build_consolidated_knowledge
+
+    items = build_consolidated_knowledge(observations, decision_time)
+    body = {
+        "format": "kte-consolidated-knowledge",
+        "schema_version": SCHEMA_VERSION,
+        "snapshot_id": snapshot_id,
+        "decision_time": _dt(decision_time),
+        "items": [_consolidated_to_dict(x) for x in items],
+    }
+    checksum = hashlib.sha256(_canonical(body)).hexdigest()
+    envelope = {**body, "checksum_sha256": checksum}
+    path = self.root / "consolidations" / f"{snapshot_id}.json"
+    encoded = _canonical(envelope) + b"\\n"
+    if path.exists():
+        existing = json.loads(path.read_text(encoding="utf-8"))
+        if existing != envelope:
+            raise FileExistsError("immutable_consolidation_conflict")
+    else:
+        self._atomic_write(path, encoded)
+    return tuple(items)
+
+
+def _load_consolidated(self, snapshot_id=None):
+    from .knowledge_engine import ConsolidatedKnowledge, build_consolidated_knowledge
+
+    artifact = self.load(snapshot_id, verify_rebuild=False)
+    actual_id = artifact.snapshot.knowledge_snapshot.snapshot_id
+    path = self.root / "consolidations" / f"{actual_id}.json"
+    if not path.is_file():
+        raise FileNotFoundError("consolidation_snapshot_not_found")
+    envelope = json.loads(path.read_text(encoding="utf-8"))
+    body = {k: v for k, v in envelope.items() if k != "checksum_sha256"}
+    checksum = hashlib.sha256(_canonical(body)).hexdigest()
+    if (envelope.get("format") != "kte-consolidated-knowledge"
+            or envelope.get("schema_version") != SCHEMA_VERSION
+            or envelope.get("snapshot_id") != actual_id
+            or checksum != envelope.get("checksum_sha256")):
+        raise ValueError("consolidation_integrity_failure")
+    expected = build_consolidated_knowledge(
+        artifact.observations, artifact.snapshot.knowledge_snapshot.decision_time
+    )
+    expected_items = [_consolidated_to_dict(x) for x in expected]
+    if envelope.get("items") != expected_items:
+        raise ValueError("consolidation_reconstruction_mismatch")
+    return tuple(ConsolidatedKnowledge(
+        x["competition_id"], x["scope_type"], x["scope_id"], x["dimension"],
+        x["phase"], x["classification"], tuple(x["seasons"]),
+        tuple((v[0], v[1], v[2], v[3]) for v in x["seasonal_values"]),
+        tuple(x["evidence_ids"]), x["status"],
+    ) for x in envelope["items"])
+
+
+def _select_consolidated(
+    self, *, snapshot_id=None, competition_id=None, scope_type=None,
+    scope_id=None, dimension=None, phase=None, classification=None,
+):
+    if phase is not None and phase not in range(1, 7):
+        raise ValueError("phase_must_be_between_1_and_6")
+    return tuple(x for x in self.load_consolidated(snapshot_id)
+                 if (competition_id is None or x.competition_id == competition_id)
+                 and (scope_type is None or x.scope_type == scope_type)
+                 and (scope_id is None or x.scope_id == scope_id)
+                 and (dimension is None or x.dimension == dimension)
+                 and (phase is None or x.phase == phase)
+                 and (classification is None or x.classification == classification))
+
+
+_original_save_with_consolidation = FiveMemoryStore.save
+
+
+def _save_with_consolidation(self, snapshot, observations, *, verify_rebuild=True):
+    artifact = _original_save_with_consolidation(
+        self, snapshot, observations, verify_rebuild=verify_rebuild
+    )
+    _write_consolidation(
+        self, snapshot.knowledge_snapshot.snapshot_id, observations,
+        snapshot.knowledge_snapshot.decision_time,
+    )
+    return artifact
+
+
+FiveMemoryStore.save = _save_with_consolidation
+FiveMemoryStore.load_consolidated = _load_consolidated
+FiveMemoryStore.select_consolidated = _select_consolidated
