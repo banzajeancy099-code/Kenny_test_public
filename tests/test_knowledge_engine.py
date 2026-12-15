@@ -647,3 +647,73 @@ def test_consolidation_ignores_uncertified_and_late_evidence():
     result, = build_consolidated_knowledge(rows, NOW)
     assert result.classification == "insufficient_evidence"
     assert set(result.evidence_ids) == {"good1", "good2"}
+
+
+def test_numeric_consolidation_does_not_bridge_a_missing_season():
+    rows = [
+        observation("gap-1", 1.0, season="2023/24", order=0),
+        observation("gap-2", 1.1, season="2023/24", order=0),
+        observation("gap-3", 3.0, season="2025/26", order=2),
+        observation("gap-4", 3.1, season="2025/26", order=2),
+    ]
+    result, = build_consolidated_knowledge(rows, NOW)
+    assert result.classification == "insufficient_evidence"
+
+
+def test_numeric_directional_trend_requires_three_consecutive_seasons():
+    rows = [
+        observation("trend-1", 1.0, season="2023/24", order=0),
+        observation("trend-2", 1.1, season="2023/24", order=0),
+        observation("trend-3", 2.0, season="2024/25", order=1),
+        observation("trend-4", 2.1, season="2024/25", order=1),
+        observation("trend-5", 4.0, season="2026/27", order=3),
+        observation("trend-6", 4.1, season="2026/27", order=3),
+    ]
+    result, = build_consolidated_knowledge(rows, NOW)
+    assert result.classification == "changing_numeric_pattern"
+
+
+def test_consolidation_is_persisted_and_retrievable_by_scope(tmp_path):
+    rows = [
+        observation("persist-a", "low_block", season="2023/24", order=0),
+        observation("persist-b", "low_block", season="2023/24", order=0),
+        observation("persist-c", "low_block", season="2024/25", order=1),
+        observation("persist-d", "low_block", season="2024/25", order=1),
+        observation("other-club-a", "open_game", season="2023/24", order=0,
+                    scope_type="club", scope_id="club-B"),
+        observation("other-club-b", "open_game", season="2023/24", order=0,
+                    scope_type="club", scope_id="club-B"),
+    ]
+    snapshot = build_five_memory_snapshot(rows, NOW)
+    store = FiveMemoryStore(tmp_path / "consolidated")
+    store.save(snapshot, rows)
+
+    loaded = store.load_consolidated()
+    assert len(loaded) == 2
+    championship = store.select_consolidated(
+        competition_id="league-A", scope_type="championship"
+    )
+    assert len(championship) == 1
+    assert championship[0].classification == "recurring_category"
+    club = store.select_consolidated(scope_type="club", scope_id="club-B")
+    assert len(club) == 1
+    assert club[0].classification == "insufficient_evidence"
+
+
+def test_consolidation_store_detects_tampering(tmp_path):
+    import json
+
+    rowset = [
+        observation("tamper-a", 1.0),
+        observation("tamper-b", 1.1),
+    ]
+    snapshot = build_five_memory_snapshot(rowset, NOW)
+    store = FiveMemoryStore(tmp_path / "tamper-consolidation")
+    store.save(snapshot, rowset)
+    path = (tmp_path / "tamper-consolidation" / "consolidations" /
+            f"{snapshot.knowledge_snapshot.snapshot_id}.json")
+    data = json.loads(path.read_text())
+    data["items"][0]["classification"] = "recurring_category"
+    path.write_text(json.dumps(data))
+    with pytest.raises(ValueError, match="consolidation_integrity_failure"):
+        store.load_consolidated()
