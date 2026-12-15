@@ -564,7 +564,7 @@ FiveMemoryStore.select = _select_memory
             if domain == "longitudinal":
                 changes.extend(_change_from_dict(x) for x in payload["changes"])
             else:
-                knowledge.extend(_knowledge_from_dict(x) for x in payload["knowledge"] and [payload["knowledge"]])
+                knowledge.extend(_knowledge_from_dict(x) for x in payload["knowledge"])
             for row in payload["observations"]:
                 item = _observation_from_dict(row)
                 observations[item.observation_id] = item
