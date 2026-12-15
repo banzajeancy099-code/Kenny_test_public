@@ -80,9 +80,16 @@ def test_target_label_is_never_a_feature():
     assert report["findings_detail"][0]["status"] == "LABEL_ONLY"
 
 
+def test_uncertified_target_label_is_quarantined():
+    label = proof(role="target_label", certified=False)
+    report = audit_historical_data([MATCH], [label])
+    assert report["findings_detail"][0]["reason"] == "evidence_not_certified"
+
+
 def test_missing_feature_evidence_is_explicitly_quarantined():
-    report = audit_historical_data([MATCH], [proof(event_id="other")]) if False else audit_historical_data(
-        [MATCH], [proof(feature_name="different_feature")]
+    report = audit_historical_data(
+        [MATCH], [proof(feature_name="different_feature")],
+        expected_features=["team_form"],
     )
     assert any(x["reason"] == "missing_evidence" for x in report["findings_detail"])
 
