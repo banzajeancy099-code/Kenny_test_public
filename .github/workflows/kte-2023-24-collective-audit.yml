@@ -2,6 +2,7 @@ name: KTE 2023-24 collective analysis and pre-match audit
 on:
   workflow_dispatch:
   push:
+    branches: [main]
     paths:
       - "scripts/kte_2023_24_collective_and_temporal_audit.py"
       - ".github/workflows/kte-2023-24-collective-audit.yml"
@@ -14,8 +15,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
           python-version: "3.12"
       - name: Install analysis dependency
@@ -28,7 +29,7 @@ jobs:
           test -s artifacts/kte_2023_24_audit/audit_report.md
           test -s artifacts/kte_2023_24_audit/pre_match_certification_matrix.csv
       - name: Upload audit results only
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4
         with:
           name: kte-2023-24-collective-and-pre-match-audit
           path: artifacts/kte_2023_24_audit/

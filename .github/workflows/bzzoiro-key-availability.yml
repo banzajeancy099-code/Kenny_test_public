@@ -1,6 +1,7 @@
 name: Bzzoiro API key availability check
 on:
   push:
+    branches: [main]
     paths:
       - ".github/workflows/bzzoiro-key-availability.yml"
   workflow_dispatch:
@@ -11,8 +12,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
           python-version: "3.12"
       - name: Install HTTP client
