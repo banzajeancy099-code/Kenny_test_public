@@ -3,6 +3,7 @@ from __future__ import annotations
 import csv
 import io
 import json
+import hashlib
 import zipfile
 
 from scripts.prepare_first_season_inputs import read_artifact
@@ -43,3 +44,4 @@ def test_first_season_builder_preserves_raw_nulls_and_does_not_use_model_matrix(
     assert meta["null_counts"]["home_form"] == 1
     assert output_summary["imputation_applied"] is False
     assert output_summary["model_matrix_used"] is False
+    assert output_summary["csv_sha256"] == hashlib.sha256(csv_bytes).hexdigest()
