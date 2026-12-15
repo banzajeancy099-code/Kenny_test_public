@@ -43,7 +43,11 @@ from kenny.kte.tactical_behavior import (
     admit_tactical_behavior_observations, build_club_tactical_profile,
     reconstruct_tactical_changes,
 )
-from kenny.kte.historical_data_audit import (\n    AuditFinding, HistoricalFeatureEvidence, HistoricalMatch,\n    audit_historical_data, load_audit_inputs,\n)\nfrom kenny.kte.trend_revision_store import TrendMemoryRevision, TrendRevisionStore
+from kenny.kte.historical_data_audit import (
+    AuditFinding, HistoricalFeatureEvidence, HistoricalMatch,
+    audit_historical_data, load_audit_inputs,
+)
+from kenny.kte.trend_revision_store import TrendMemoryRevision, TrendRevisionStore
 from kenny.kte.trend_detection import (
     LongitudinalPattern, StructuralChangeMarker, TrendObservation,
     build_memory_trend_patterns, detect_longitudinal_patterns,
