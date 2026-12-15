@@ -18,7 +18,14 @@ def main() -> None:
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     matches, evidence = load_audit_inputs(args.matches, args.evidence)
-    report = audit_historical_data(matches, evidence, cutoff_hours=args.cutoff_hours, expected_features=args.features)
+    registry = json.loads(args.evidence.read_text(encoding="utf-8"))
+    if registry.get("schema_version") != 1:
+        raise ValueError("unsupported_evidence_registry_schema_version")
+    expected_features = args.features or registry.get("expected_features", [])
+    report = audit_historical_data(
+        matches, evidence, cutoff_hours=args.cutoff_hours,
+        expected_features=expected_features,
+    )
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
     print(json.dumps({k: v for k, v in report.items() if k != "findings_detail"}, ensure_ascii=False, indent=2))
