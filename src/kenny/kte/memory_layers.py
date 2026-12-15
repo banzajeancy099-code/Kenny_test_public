@@ -342,3 +342,233 @@ def build_club_season_facts(
                 provenance=row.provenance,
             ))
     return tuple(facts)
+
+
+def build_club_evolution_facts(
+    reports: Sequence[object],
+    decision_time: datetime,
+    *,
+    role_matches: Sequence[object] = (),
+    player_matches: Sequence[object] = (),
+    transfers: Sequence[object] = (),
+    tactical_observations: Sequence[object] = (),
+    league_fixture_provenance: dict[str, Provenance] | None = None,
+) -> tuple[MemoryFact, ...]:
+    """Relie les six familles de preuves de club à la mémoire longitudinale.
+
+    Les faits sont émis seulement avec provenance certifiée disponible avant
+    decision_time. Les joueurs restent dans leur scope joueur ; les faits de
+    club/mercato/tactique restent dans le scope club. 2026/27 est préfixée
+    current_tracking et ne peut pas générer de delta avec l'historique.
+    Les transferts ne reçoivent une saison que si les matchs post-mouvement
+    certifiés identifient une seule saison ; l'impact chiffré reste dans le
+    moteur dédié de fenêtres avant/après.
+    """
+    from .club_evolution import ClubEvolutionReport, FinancialFact, PlayerRoleMatch
+    from .longitudinal_engines import PlayerMatchContribution, TransferEvent
+    from .tactical_behavior import TacticalBehaviorObservation
+
+    if decision_time.tzinfo is None or decision_time.utcoffset() is None:
+        raise ValueError("decision_time_must_be_timezone_aware")
+    fixture_provenance = league_fixture_provenance or {}
+    facts: list[MemoryFact] = []
+    seen: set[str] = set()
+
+    def track(season_id: str) -> tuple[int, str]:
+        if season_id in HISTORICAL_SEASONS:
+            return HISTORICAL_SEASONS.index(season_id), ""
+        if season_id == CURRENT_SEASON:
+            return 3, "current_tracking."
+        raise ValueError("unsupported_kte_season")
+
+    def emit(
+        *, competition_id: str, layer: str, entity_id: str, dimension: str,
+        season_id: str, value: float | int | str, provenance: Provenance,
+        evidence_key: str, phase: int | None = None,
+    ) -> None:
+        order, prefix = track(season_id)
+        if not admissible_before(provenance, decision_time):
+            return
+        observation_id = (
+            f"club-evidence:{competition_id}:{entity_id}:{season_id}:"
+            f"{layer}:{dimension}:{evidence_key}"
+        )
+        if observation_id in seen:
+            raise ValueError("duplicate_club_evolution_evidence")
+        seen.add(observation_id)
+        facts.append(MemoryFact(
+            observation_id, competition_id, layer, entity_id,
+            f"{prefix}{dimension}", season_id, order, value, provenance, phase
+        ))
+
+    def aggregate_provenance(rows: Sequence[object], source_tag: str) -> Provenance | None:
+        accepted = [
+            row.provenance for row in rows
+            if hasattr(row, "provenance") and admissible_before(row.provenance, decision_time)
+        ]
+        if not accepted:
+            return None
+        return Provenance(
+            source=source_tag + ":" + ",".join(sorted({p.source for p in accepted})),
+            observed_at=max(p.observed_at for p in accepted),
+            available_at=max(p.available_at for p in accepted),
+            certified=True,
+            definition_version="kte-club-evidence-v1",
+        )
+
+    for report in reports:
+        if not isinstance(report, ClubEvolutionReport):
+            raise ValueError("club_evolution_requires_certified_report")
+        order, _ = track(report.season_id)
+        if not report.competition_id.strip() or not report.club_id.strip():
+            raise ValueError("club_report_scope_required")
+
+        for row in report.coaches:
+            emit(competition_id=report.competition_id, layer="club",
+                 entity_id=report.club_id, dimension="staff.coach_tenure",
+                 season_id=report.season_id, value=row.coach_id,
+                 provenance=row.provenance, evidence_key=f"coach:{row.coach_id}:{row.started_at.isoformat()}")
+
+        for row in report.absences:
+            emit(competition_id=report.competition_id, layer="club",
+                 entity_id=report.club_id, dimension=f"availability.absence.{row.category}",
+                 season_id=report.season_id, value=1, provenance=row.provenance,
+                 evidence_key=f"absence:{row.player_id}:{row.starts_at.isoformat()}")
+
+        for depth in report.squad_depth:
+            provenance = fixture_provenance.get(depth.match_id)
+            if provenance is None:
+                continue
+            for metric, value in (
+                ("squad.registered_players", depth.registered_players),
+                ("squad.available_players", depth.available_players),
+                ("squad.unavailable_players", depth.unavailable_players),
+            ):
+                emit(competition_id=report.competition_id, layer="club",
+                     entity_id=report.club_id, dimension=metric,
+                     season_id=report.season_id, value=value, provenance=provenance,
+                     evidence_key=f"{depth.match_id}:{metric}")
+
+        for fact in report.financial_summaries:
+            for financial in fact.facts:
+                emit(competition_id=report.competition_id, layer="club",
+                     entity_id=report.club_id,
+                     dimension=f"finance.{financial.fact_type}.{financial.currency}",
+                     season_id=report.season_id, value=financial.amount,
+                     provenance=financial.provenance,
+                     evidence_key=f"{financial.document_reference}:{financial.effective_at.isoformat()}")
+
+    # Les rôles sont agrégés par joueur, rôle, saison et compétition.
+    role_groups: dict[tuple[str, str, str, str, str], list[PlayerRoleMatch]] = {}
+    for row in role_matches:
+        if not isinstance(row, PlayerRoleMatch):
+            raise ValueError("role_memory_requires_player_role_match")
+        if row.competition_kind != "league" or row.kickoff >= decision_time:
+            continue
+        if not admissible_before(row.provenance, decision_time):
+            continue
+        if row.season_id not in HISTORICAL_SEASONS and row.season_id != CURRENT_SEASON:
+            continue
+        key = (row.competition_id, row.season_id, row.club_id, row.player_id, row.role)
+        role_groups.setdefault(key, []).append(row)
+    for (competition, season, club, player, role), rows in sorted(role_groups.items()):
+        provenance = aggregate_provenance(rows, "kte_player_role_aggregate")
+        if provenance is None:
+            continue
+        emit(competition_id=competition, layer="player", entity_id=player,
+             dimension=f"role.{role}.minutes", season_id=season,
+             value=sum(row.minutes for row in rows), provenance=provenance,
+             evidence_key=f"{club}:{role}:minutes")
+        emit(competition_id=competition, layer="player", entity_id=player,
+             dimension=f"role.{role}.starts", season_id=season,
+             value=sum(row.started for row in rows), provenance=provenance,
+             evidence_key=f"{club}:{role}:starts")
+
+    # Contributions : xG/xA restent séparés par fournisseur.
+    contribution_groups: dict[tuple[str, str, str, str], list[PlayerMatchContribution]] = {}
+    for row in player_matches:
+        if not isinstance(row, PlayerMatchContribution):
+            raise ValueError("player_memory_requires_player_match_contribution")
+        if (row.competition_kind != "league" or not row.competition_id or not row.season_id
+                or row.kickoff >= decision_time or not admissible_before(row.provenance, decision_time)):
+            continue
+        if row.season_id not in HISTORICAL_SEASONS and row.season_id != CURRENT_SEASON:
+            continue
+        key = (row.competition_id, row.season_id, row.club_id, row.player_id)
+        contribution_groups.setdefault(key, []).append(row)
+    for (competition, season, club, player), rows in sorted(contribution_groups.items()):
+        provenance = aggregate_provenance(rows, "kte_player_contribution_aggregate")
+        if provenance is None:
+            continue
+        metrics: dict[str, int | None] = {
+            "matches": len({row.match_id for row in rows}),
+            "minutes": sum(row.minutes for row in rows),
+            "goals": sum(row.goals for row in rows),
+            "assists": sum(row.assists for row in rows),
+            "shots": None if any(row.shots is None for row in rows) else sum(row.shots for row in rows),
+            "key_passes": None if any(row.key_passes is None for row in rows) else sum(row.key_passes for row in rows),
+            "chances_created": None if any(row.chances_created is None for row in rows) else sum(row.chances_created for row in rows),
+            "duels_won": None if any(row.duels_won is None for row in rows) else sum(row.duels_won for row in rows),
+        }
+        for metric, value in metrics.items():
+            if value is not None:
+                emit(competition_id=competition, layer="player", entity_id=player,
+                     dimension=f"contribution.{metric}", season_id=season,
+                     value=value, provenance=provenance, evidence_key=f"{club}:{metric}")
+        for field, provider_field in (("xg", "xg_provider"), ("xa", "xa_provider")):
+            totals: dict[str, float] = {}
+            for row in rows:
+                value, provider = getattr(row, field), getattr(row, provider_field)
+                if value is not None and provider:
+                    totals[provider] = totals.get(provider, 0.0) + value
+            for provider, value in sorted(totals.items()):
+                emit(competition_id=competition, layer="player", entity_id=player,
+                     dimension=f"contribution.{field}.{provider}", season_id=season,
+                     value=value, provenance=provenance, evidence_key=f"{club}:{field}:{provider}")
+
+    # Mercato : le mouvement est mémorisé, mais l'impact chiffré reste
+    # réservé aux fenêtres certifiées du moteur transfer_impact.
+    for event in transfers:
+        if not isinstance(event, TransferEvent):
+            raise ValueError("transfer_memory_requires_transfer_event")
+        if event.effective_at > decision_time or not admissible_before(event.provenance, decision_time):
+            continue
+        after_rows = [
+            row for row in player_matches
+            if isinstance(row, PlayerMatchContribution) and row.player_id == event.player_id
+            and row.club_id == event.to_club_id and row.kickoff >= event.effective_at
+            and row.kickoff < decision_time and row.competition_kind == "league"
+            and row.competition_id and row.season_id
+            and admissible_before(row.provenance, decision_time)
+        ]
+        seasons = sorted({row.season_id for row in after_rows})
+        if len(seasons) != 1:
+            continue
+        season = seasons[0]
+        emit(competition_id=after_rows[0].competition_id, layer="mercato",
+             entity_id=event.to_club_id, dimension="transfer.recorded",
+             season_id=season, value=f"{event.player_id}:{event.event_type}",
+             provenance=event.provenance,
+             evidence_key=f"{event.player_id}:{event.effective_at.isoformat()}")
+
+    # Tactique : uniquement les observations admises, par saison et club.
+    tactical_groups: dict[tuple[str, str, str, str], list[TacticalBehaviorObservation]] = {}
+    for row in tactical_observations:
+        if not isinstance(row, TacticalBehaviorObservation):
+            raise ValueError("tactical_memory_requires_tactical_behavior_observation")
+        if row.kickoff >= decision_time or not admissible_before(row.provenance, decision_time):
+            continue
+        if row.season_id not in HISTORICAL_SEASONS and row.season_id != CURRENT_SEASON:
+            continue
+        key = (row.competition_id, row.season_id, row.club_id, row.behavior)
+        tactical_groups.setdefault(key, []).append(row)
+    for (competition, season, club, behavior), rows in sorted(tactical_groups.items()):
+        provenance = aggregate_provenance(rows, "kte_tactical_behavior_aggregate")
+        if provenance is None:
+            continue
+        emit(competition_id=competition, layer="club",
+             entity_id=club, dimension=f"tactics.behavior.{behavior}",
+             season_id=season, value=len({row.match_id for row in rows}),
+             provenance=provenance, evidence_key=behavior)
+
+    return tuple(facts)
