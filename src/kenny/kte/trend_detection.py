@@ -249,3 +249,64 @@ def detect_longitudinal_patterns(
             tuple(sorted(set(related))),
         ))
     return tuple(output)
+
+
+def build_memory_trend_patterns(
+    facts: Sequence[object],
+    decision_time: datetime,
+    *,
+    window_bounds: dict[tuple[str, int | None], tuple[datetime, datetime]],
+    structural_events: Sequence[StructuralChangeMarker] = (),
+    club_metric_directions: dict[str, str] | None = None,
+    minimum_observations_per_window: int = 2,
+    minimum_consecutive_windows: int = 3,
+    minimum_numeric_delta: float = 0.05,
+) -> tuple[LongitudinalPattern, ...]:
+    """Relie les faits des mémoires championnat/clubs au détecteur longitudinal.
+
+    Chaque fait doit être un MemoryFact certifié, avec bornes temporelles
+    explicites fournies par l'appelant pour sa saison et sa phase. Les phases
+    restent isolées dans la dimension. Les faits mercato/joueurs ne sont pas
+    convertis en métriques de performance ; les changements de staff/effectif
+    doivent être transmis séparément comme marqueurs structurels certifiés.
+    """
+    from .memory_layers import MemoryFact
+
+    _aware(decision_time, "decision_time")
+    observations: list[TrendObservation] = []
+    seen: set[str] = set()
+    for fact in facts:
+        if not isinstance(fact, MemoryFact):
+            raise ValueError("trend_adapter_requires_memory_facts")
+        if fact.observation_id in seen:
+            raise ValueError("duplicate_memory_fact_id")
+        seen.add(fact.observation_id)
+        if fact.layer not in {"championship", "club"}:
+            continue
+        if not admissible_before(fact.provenance, decision_time):
+            continue
+        bounds_key = (fact.season_id, fact.phase)
+        if bounds_key not in window_bounds:
+            raise ValueError("missing_explicit_trend_window_bounds")
+        start, end = window_bounds[bounds_key]
+        _aware(start, "window_start")
+        _aware(end, "window_end")
+        if end >= decision_time:
+            continue
+        dimension = f"{fact.layer}.{fact.dimension}"
+        if fact.phase is not None:
+            dimension = f"{dimension}.phase_{fact.phase}"
+        scope_type = "championship" if fact.layer == "championship" else "club"
+        scope_id = fact.competition_id if scope_type == "championship" else fact.entity_id
+        observations.append(TrendObservation(
+            fact.observation_id, fact.competition_id, scope_type, scope_id,
+            dimension, f"{fact.season_id}:phase-{fact.phase or 'all'}",
+            fact.season_order, start, end, fact.value, fact.provenance,
+        ))
+    return detect_longitudinal_patterns(
+        observations, decision_time, structural_events=structural_events,
+        club_metric_directions=club_metric_directions,
+        minimum_observations_per_window=minimum_observations_per_window,
+        minimum_consecutive_windows=minimum_consecutive_windows,
+        minimum_numeric_delta=minimum_numeric_delta,
+    )
