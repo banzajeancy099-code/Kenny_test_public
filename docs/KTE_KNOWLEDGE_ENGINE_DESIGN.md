@@ -144,3 +144,27 @@ La reconstruction complète demeure un contrôle de cohérence. Les tests
 comparent les résultats incrémentaux au constructeur complet et vérifient
 que les fragments des autres clubs/joueurs ne sont ni recalculés ni réécrits.
 Aucun apprentissage prédictif, appel externe ou accès Neon n'est déclenché.
+
+
+## Consolidation des tendances récurrentes et temporaires
+
+`build_consolidated_knowledge()` classe les séries descriptives à partir des
+seules observations certifiées et disponibles avant l'instant de décision.
+Les séries restent isolées par championnat, type d'entité, club/joueur,
+dimension et phase.
+
+- Une catégorie est récurrente uniquement si elle domine dans au moins deux
+  saisons consécutives avec un volume minimal documenté.
+- Une catégorie dominante sur une seule saison, puis remplacée, est classée
+  temporaire ou changeante.
+- Une mesure numérique peut être classée stable, croissante, décroissante ou
+  changeante à partir des moyennes saisonnières et de seuils explicites.
+- Les séries trop peu documentées restent `insufficient_evidence`.
+- Chaque classification conserve les identifiants de toutes les preuves admises.
+- Les saisons manquantes ne sont jamais sautées pour fabriquer une répétition.
+- Les phases, clubs, joueurs, compétitions et dimensions ne sont jamais fusionnés.
+
+Ces étiquettes sont descriptives et non causales. Les seuils sont configurables ;
+ils doivent être adaptés à la définition et à l'unité de chaque métrique avant
+tout usage opérationnel. Aucun moteur prédictif, collecte API, accès Neon,
+écriture de données métier ou entraînement historique n'est déclenché.
