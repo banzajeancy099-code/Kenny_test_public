@@ -584,3 +584,131 @@ def _select_sharded(
 
 FiveMemoryStore.save_sharded = _save_sharded
 FiveMemoryStore.select_sharded = _select_sharded
+
+
+@dataclass(frozen=True, slots=True)
+class MemoryRevisionResult:
+    """Résultat d'une révision explicite, avec sa trace d'audit."""
+    artifact: StoredMemoryArtifact
+    changed: bool
+    revision_path: str | None
+    affected_scopes: tuple[tuple[str, str, str, str, str], ...]
+    added_evidence_ids: tuple[str, ...]
+    corrected_evidence_ids: tuple[str, ...]
+    retracted_evidence_ids: tuple[str, ...]
+
+
+def _revise_memories(
+    self: FiveMemoryStore,
+    incoming_observations: Sequence[KnowledgeObservation],
+    decision_time: datetime,
+    *,
+    retracted_observation_ids: Sequence[str] = (),
+    previous_snapshot_id: str | None = None,
+) -> MemoryRevisionResult:
+    """Applique un delta explicite sans effacer les versions antérieures.
+
+    Un identifiant déjà présent remplace l'observation correspondante (correction).
+    Une suppression exige un identifiant de rétractation explicite. Les versions
+    historiques restent dans snapshots/ et shards/. Les mises à jour concurrentes
+    ou fondées sur une ancienne tête sont refusées.
+    """
+    if decision_time.tzinfo is None or decision_time.utcoffset() is None:
+        raise ValueError("decision_time_must_be_timezone_aware")
+    latest = self.load()
+    base_id = previous_snapshot_id or latest.snapshot.knowledge_snapshot.snapshot_id
+    if base_id != latest.snapshot.knowledge_snapshot.snapshot_id:
+        raise ValueError("revision_base_is_not_latest")
+    base = latest
+    current_by_id = {row.observation_id: row for row in base.observations}
+
+    incoming_by_id: dict[str, KnowledgeObservation] = {}
+    for row in incoming_observations:
+        if row.observation_id in incoming_by_id:
+            raise ValueError("duplicate_incoming_observation_id")
+        incoming_by_id[row.observation_id] = row
+
+    retracted = tuple(sorted(set(retracted_observation_ids)))
+    if len(retracted) != len(tuple(retracted_observation_ids)):
+        raise ValueError("duplicate_retraction_id")
+    if set(retracted) & set(incoming_by_id):
+        raise ValueError("observation_cannot_be_retracted_and_replaced")
+    missing = set(retracted) - set(current_by_id)
+    if missing:
+        raise ValueError("retraction_target_not_found")
+
+    old_fingerprints = dict(base.snapshot.evidence_fingerprints)
+    added: list[str] = []
+    corrected: list[str] = []
+    affected: set[tuple[str, str, str, str, str]] = set()
+
+    for oid, row in incoming_by_id.items():
+        previous = current_by_id.get(oid)
+        if previous is None:
+            added.append(oid)
+        elif _canonical(_observation_to_dict(previous)) != _canonical(_observation_to_dict(row)):
+            corrected.append(oid)
+        if previous is None or _canonical(_observation_to_dict(previous)) != _canonical(_observation_to_dict(row)):
+            for item in (previous, row):
+                if item is not None:
+                    affected.add((item.competition_id, item.scope_type, item.scope_id,
+                                  item.season_id, item.dimension))
+
+    for oid in retracted:
+        row = current_by_id[oid]
+        affected.add((row.competition_id, row.scope_type, row.scope_id,
+                      row.season_id, row.dimension))
+        del current_by_id[oid]
+
+    for oid, row in incoming_by_id.items():
+        current_by_id[oid] = row
+
+    active_rows = tuple(sorted(current_by_id.values(), key=lambda x: x.observation_id))
+    candidate = build_five_memory_snapshot(
+        active_rows, decision_time, previous_snapshot=base.snapshot
+    )
+    if candidate.knowledge_snapshot.snapshot_id == base.snapshot.knowledge_snapshot.snapshot_id:
+        return MemoryRevisionResult(base, False, None, (), (), (), ())
+
+    artifact = self.save_sharded(candidate, active_rows)
+    new_fingerprints = dict(candidate.evidence_fingerprints)
+    correction_records = []
+    for oid in sorted(corrected):
+        correction_records.append({
+            "observation_id": oid,
+            "previous_fingerprint": old_fingerprints.get(oid),
+            "current_fingerprint": new_fingerprints.get(oid),
+        })
+    retraction_records = [
+        {"observation_id": oid, "previous_fingerprint": old_fingerprints.get(oid)}
+        for oid in retracted
+    ]
+    audit_body = {
+        "format": "kte-memory-revision-audit",
+        "schema_version": SCHEMA_VERSION,
+        "previous_snapshot_id": base.snapshot.knowledge_snapshot.snapshot_id,
+        "current_snapshot_id": candidate.knowledge_snapshot.snapshot_id,
+        "decision_time": _dt(decision_time),
+        "added_evidence_ids": sorted(added),
+        "corrected_evidence": correction_records,
+        "retracted_evidence": retraction_records,
+        "affected_scopes": [list(x) for x in sorted(affected)],
+    }
+    audit_checksum = hashlib.sha256(_canonical(audit_body)).hexdigest()
+    audit_envelope = {**audit_body, "checksum_sha256": audit_checksum}
+    relative = Path("revisions") / f"{candidate.knowledge_snapshot.snapshot_id}.json"
+    destination = self.root / relative
+    encoded = _canonical(audit_envelope) + b"\\n"
+    if destination.exists():
+        if json.loads(destination.read_text(encoding="utf-8")) != audit_envelope:
+            raise FileExistsError("immutable_revision_audit_conflict")
+    else:
+        self._atomic_write(destination, encoded)
+
+    return MemoryRevisionResult(
+        artifact, True, relative.as_posix(), tuple(sorted(affected)),
+        tuple(sorted(added)), tuple(sorted(corrected)), retracted,
+    )
+
+
+FiveMemoryStore.revise = _revise_memories
