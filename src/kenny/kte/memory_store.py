@@ -282,6 +282,11 @@ class FiveMemoryStore:
                 raise FileExistsError("immutable_snapshot_id_conflict")
         else:
             self._atomic_write(destination, encoded)
+        # Publish the latest pointer only after both immutable artifacts exist.
+        # If consolidation fails, the previous latest pointer remains valid.
+        _write_consolidation(
+            self, snapshot.knowledge_snapshot.snapshot_id, observations, decision_time
+        )
         pointer = {
             "format": STORE_FORMAT, "schema_version": SCHEMA_VERSION,
             "snapshot_id": snapshot.knowledge_snapshot.snapshot_id,
@@ -971,20 +976,5 @@ def _select_consolidated(
                  and (classification is None or x.classification == classification))
 
 
-_original_save_with_consolidation = FiveMemoryStore.save
-
-
-def _save_with_consolidation(self, snapshot, observations, *, verify_rebuild=True):
-    artifact = _original_save_with_consolidation(
-        self, snapshot, observations, verify_rebuild=verify_rebuild
-    )
-    _write_consolidation(
-        self, snapshot.knowledge_snapshot.snapshot_id, observations,
-        snapshot.knowledge_snapshot.decision_time,
-    )
-    return artifact
-
-
-FiveMemoryStore.save = _save_with_consolidation
 FiveMemoryStore.load_consolidated = _load_consolidated
 FiveMemoryStore.select_consolidated = _select_consolidated

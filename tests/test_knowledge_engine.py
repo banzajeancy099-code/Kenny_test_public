@@ -719,3 +719,43 @@ def test_consolidation_store_detects_tampering(tmp_path):
         store.load_consolidated()
 
 # Consolidation persistence and contiguous-season regression coverage.
+
+
+def test_latest_pointer_is_not_advanced_when_consolidation_write_fails(tmp_path, monkeypatch):
+    import kenny.kte.memory_store as module
+
+    store = FiveMemoryStore(tmp_path / "atomic-publish")
+    first_rows = [observation("atomic-first", 1.0)]
+    first = build_five_memory_snapshot(first_rows, NOW)
+    store.save(first, first_rows)
+    latest_before = (tmp_path / "atomic-publish" / "latest.json").read_bytes()
+
+    second_rows = first_rows + [observation("atomic-second", 2.0)]
+    second = build_five_memory_snapshot(second_rows, NOW, previous_snapshot=first)
+
+    def fail_consolidation(*args, **kwargs):
+        raise OSError("simulated_consolidation_disk_failure")
+
+    monkeypatch.setattr(module, "_write_consolidation", fail_consolidation)
+    with pytest.raises(OSError, match="simulated_consolidation_disk_failure"):
+        store.save(second, second_rows)
+
+    assert (tmp_path / "atomic-publish" / "latest.json").read_bytes() == latest_before
+    assert store.load().snapshot.knowledge_snapshot.snapshot_id == first.knowledge_snapshot.snapshot_id
+    assert not (tmp_path / "atomic-publish" / "consolidations" /
+                f"{second.knowledge_snapshot.snapshot_id}.json").exists()
+
+
+def test_successful_save_publishes_snapshot_and_consolidation_together(tmp_path):
+    rows = [observation("atomic-ok-a", 1.0), observation("atomic-ok-b", 2.0)]
+    snapshot = build_five_memory_snapshot(rows, NOW)
+    store = FiveMemoryStore(tmp_path / "atomic-success")
+
+    store.save(snapshot, rows)
+
+    latest = json.loads((tmp_path / "atomic-success" / "latest.json").read_text())
+    consolidation_path = (tmp_path / "atomic-success" / "consolidations" /
+                          f"{snapshot.knowledge_snapshot.snapshot_id}.json")
+    assert latest["snapshot_id"] == snapshot.knowledge_snapshot.snapshot_id
+    assert consolidation_path.is_file()
+    assert store.load_consolidated() == store.load_consolidated(snapshot.knowledge_snapshot.snapshot_id)

@@ -38,5 +38,6 @@ jobs:
           retention-days: 90
 
 # This workflow only validates the 931 curated rows. It does NOT train.
+# Re-run on workflow edits so the archive checks stay exercised after CI hardening.
 # No H2H, no odds, no Bzzoiro, no Neon, no database writes, no deployment.
 # Temporal availability remains uncertified.
