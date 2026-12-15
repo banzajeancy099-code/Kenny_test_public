@@ -283,8 +283,8 @@ def test_certified_transfer_impact_enters_memory_only_with_comparable_same_seaso
     player_rows = []
     club_rows = []
     for index in range(4):
-        before_kickoff = transfer_at - timedelta(days=7*(4-index))
-        after_kickoff = transfer_at + timedelta(days=7*(index+1))
+        before_kickoff = transfer_at - timedelta(days=(4-index))
+        after_kickoff = transfer_at + timedelta(days=(index+1))
         player_rows.append(PlayerMatchContribution(
             "player-1", "club-old", f"old-{index}", before_kickoff, 45, False,
             0, 0, 1, 0, 0, 1, 0.1, 0.0, "provider-a", "provider-a",
