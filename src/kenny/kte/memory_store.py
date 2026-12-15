@@ -340,6 +340,8 @@ def _select_memory(
         raise ValueError("invalid_memory_domain")
     if phase is not None and phase not in range(1, 7):
         raise ValueError("phase_must_be_between_1_and_6")
+    if domain == "mercato" and dimension_prefix is not None and not dimension_prefix.startswith("mercato."):
+        raise ValueError("mercato_dimension_must_use_mercato_prefix")
     artifact = self.load(snapshot_id)
     snap = artifact.snapshot
     if domain == "championship":
@@ -571,7 +573,8 @@ def _select_sharded(
         if domain == "longitudinal":
             changes.extend(_change_from_dict(x) for x in payload["changes"])
         else:
-            knowledge.extend(_knowledge_from_dict(x) for x in payload["knowledge"])
+            if payload["knowledge"]:
+            knowledge.append(_knowledge_from_dict(payload["knowledge"]))
         for row in payload["observations"]:
             item = _observation_from_dict(row)
             observations[item.observation_id] = item
