@@ -305,3 +305,93 @@ def build_five_memory_snapshot(
         tuple(groups["mercato"]), tuple(groups["players"]),
         snapshot.changes, revision, tuple(sorted(fingerprints.items())),
     )
+
+
+def revise_five_memory_snapshot_incremental(
+    previous_snapshot: FiveMemorySnapshot,
+    observations: Sequence[KnowledgeObservation],
+    decision_time: datetime,
+    affected_series: set[tuple[str, str, str, str, int | None]],
+) -> FiveMemorySnapshot:
+    """Reconstruit uniquement les séries touchées et réutilise les autres connaissances."""
+    if decision_time.tzinfo is None or decision_time.utcoffset() is None:
+        raise ValueError("decision_time_must_be_timezone_aware")
+    affected_rows = tuple(
+        row for row in observations
+        if (row.competition_id, row.scope_type, row.scope_id,
+            row.dimension, row.phase) in affected_series
+    )
+    partial = build_knowledge_snapshot(affected_rows, decision_time)
+    old = previous_snapshot.knowledge_snapshot
+    old_knowledge = [
+        x for x in old.knowledge
+        if (x.competition_id, x.scope_type, x.scope_id, x.dimension, x.phase) not in affected_series
+    ]
+    old_changes = [
+        x for x in old.changes
+        if (x.competition_id, x.scope_type, x.scope_id, x.dimension, x.phase) not in affected_series
+    ]
+    knowledge = tuple(sorted(old_knowledge + list(partial.knowledge), key=lambda x: (
+        x.competition_id, x.scope_type, x.scope_id, x.dimension, x.season_id,
+        x.season_order, -1 if x.phase is None else x.phase
+    )))
+    changes = tuple(sorted(old_changes + list(partial.changes), key=lambda x: (
+        x.competition_id, x.scope_type, x.scope_id, x.dimension,
+        -1 if x.phase is None else x.phase, x.from_season, x.to_season
+    )))
+
+    # L'identifiant global conserve exactement l'algorithme du constructeur complet.
+    rows_for_id = []
+    fingerprints: dict[str, str] = {}
+    accepted = rejected = 0
+    for row in sorted(observations, key=lambda x: x.observation_id):
+        payload = {
+            "competition_id": row.competition_id, "scope_type": row.scope_type,
+            "scope_id": row.scope_id, "dimension": row.dimension,
+            "season_id": row.season_id, "season_order": row.season_order,
+            "phase": row.phase, "value": row.value, "source": row.provenance.source,
+            "observed_at": row.provenance.observed_at.isoformat(),
+            "available_at": row.provenance.available_at.isoformat(),
+            "certified": row.provenance.certified,
+            "definition_version": row.provenance.definition_version,
+        }
+        rows_for_id.append({"observation_id": row.observation_id, **payload})
+        if admissible_before(row.provenance, decision_time):
+            fingerprints[row.observation_id] = hashlib.sha256(json.dumps(
+                payload, sort_keys=True, separators=(",", ":")
+            ).encode("utf-8")).hexdigest()
+            accepted += 1
+        else:
+            rejected += 1
+    identity = hashlib.sha256(json.dumps({
+        "decision_time": decision_time.isoformat(), "observations": rows_for_id
+    }, sort_keys=True, separators=(",", ":")).encode("utf-8")).hexdigest()
+    previous_fingerprints = dict(previous_snapshot.evidence_fingerprints)
+    current_ids, previous_ids = set(fingerprints), set(previous_fingerprints)
+    added = tuple(sorted(current_ids - previous_ids))
+    removed = tuple(sorted(previous_ids - current_ids))
+    changed = tuple(sorted(
+        oid for oid in current_ids & previous_ids
+        if fingerprints[oid] != previous_fingerprints[oid]
+    ))
+    status = ("unchanged" if identity == old.snapshot_id else
+              "revised_with_new_or_corrected_evidence" if added or removed or changed else
+              "recomputed_without_evidence_change")
+    revision = MemoryRevision(old.snapshot_id, identity, added, removed, changed, status)
+    base = KnowledgeSnapshot(identity, decision_time, knowledge, changes,
+                              accepted, rejected, partial.status)
+    groups = {"championship": [], "clubs": [], "mercato": [], "players": []}
+    for item in knowledge:
+        if item.scope_type == "championship":
+            groups["championship"].append(item)
+        elif item.scope_type == "player":
+            groups["players"].append(item)
+        elif item.dimension.startswith("mercato."):
+            groups["mercato"].append(item)
+        else:
+            groups["clubs"].append(item)
+    return FiveMemorySnapshot(
+        base, tuple(groups["championship"]), tuple(groups["clubs"]),
+        tuple(groups["mercato"]), tuple(groups["players"]), changes,
+        revision, tuple(sorted(fingerprints.items())),
+    )
