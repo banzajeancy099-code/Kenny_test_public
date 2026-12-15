@@ -3,7 +3,7 @@
 from kenny.kte.memory_layers import (
     CURRENT_SEASON, HISTORICAL_SEASONS, MemoryFact, SeasonProgress,
     adapt_memory_facts, assert_season_track, season_phase, build_championship_phase_facts,
-    build_club_season_facts,
+    build_club_season_facts, build_club_evolution_facts,
 )
 
 from kenny.kte.knowledge_engine import (
@@ -48,7 +48,7 @@ from kenny.kte.transfer_impact import (
 __all__ = [
     "CURRENT_SEASON", "HISTORICAL_SEASONS", "MemoryFact", "SeasonProgress",
     "adapt_memory_facts", "assert_season_track", "season_phase", "build_championship_phase_facts",
-    "build_club_season_facts",
+    "build_club_season_facts", "build_club_evolution_facts",
     "KnowledgeChange", "KnowledgeObservation", "KnowledgeSnapshot", "LearnedKnowledge",
     "build_knowledge_snapshot",
     "ChampionshipProfile", "ClubFactorObservation", "ClubMatchRecord",
