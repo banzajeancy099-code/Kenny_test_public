@@ -71,3 +71,30 @@ Le stockage ne s'active pas automatiquement : l'appelant doit fournir explicitem
 Les filtres facultatifs sont `competition_id`, `scope_id`, `season_id`, `phase` et `dimension_prefix`. Le résultat contient les connaissances sélectionnées, les changements correspondants et uniquement les observations dont les identifiants de preuve sont référencés par ces connaissances.
 
 La sélection lit et vérifie un snapshot déterminé (la dernière version par défaut, ou une version demandée). Elle ne parcourt pas toutes les versions historiques du répertoire. Le format actuel reste un fichier par snapshot : le fichier sélectionné est vérifié dans son intégralité avant le filtrage. Ce n'est donc pas encore un stockage physique en fragments indépendants par club/joueur/championnat. Aucun résultat n'est automatiquement activé ni injecté dans un autre moteur.
+
+
+### Fragments physiques indépendants
+
+Le stockage local propose aussi `FiveMemoryStore.save_sharded()` et `select_sharded()`.
+
+- Chaque connaissance d'un domaine métier est écrite dans un fragment indépendant, avec uniquement ses observations de preuve.
+- Chaque changement longitudinal possède son propre fragment, relié aux observations des deux saisons comparées.
+- Un manifeste versionné indexe les fragments par domaine, championnat, scope, saison, phase et dimension.
+- Le pointeur `sharded-latest.json` identifie le manifeste courant. Les fragments et manifestes sont immuables pour un identifiant de snapshot.
+- Une requête ciblée lit le manifeste puis uniquement les fragments qui satisfont les filtres. Elle ne charge pas le snapshot JSON complet.
+- Le checksum du manifeste, celui de chaque fragment, les métadonnées de scope et les chemins relatifs sont vérifiés avant restitution.
+
+Exemple d'utilisation locale :
+
+```python
+from kenny.kte.memory_store import FiveMemoryStore
+
+store = FiveMemoryStore("/chemin/local/protege/kte-memory")
+store.save_sharded(snapshot, observations)
+club_memory = store.select_sharded(
+    "clubs", competition_id="league-id", scope_id="club-id", season_id="2023/24"
+)
+player_memory = store.select_sharded("players", scope_id="player-id")
+```
+
+Le format historique `save()` / `load()` reste disponible pour les snapshots complets et la reconstruction intégrale. Les fragments ne sont pas encore une sauvegarde distante ni une synchronisation multi-appareils. Le stockage doit rester hors du dépôt public s'il contient des données privées. Aucun accès Neon, entraînement historique, collecte API ou activation automatique n'est déclenché.
