@@ -17,6 +17,7 @@ from typing import Any, Sequence
 from .knowledge_engine import (
     FiveMemorySnapshot, KnowledgeChange, KnowledgeObservation, KnowledgeSnapshot,
     LearnedKnowledge, MemoryRevision, build_five_memory_snapshot,
+    revise_five_memory_snapshot_incremental,
 )
 from .longitudinal_engines import Provenance, admissible_before
 
@@ -266,7 +267,7 @@ class FiveMemoryStore:
         envelope = json.loads(path.read_text(encoding="utf-8"))
         if envelope.get("format") != STORE_FORMAT or envelope.get("schema_version") != SCHEMA_VERSION:
             raise ValueError("unsupported_snapshot_format")
-        if envelope.get("snapshot_id") != snapshot_id:
+        if envelope.get("snapshot_id") != entry.get("origin_snapshot_id", snapshot_id):
             raise ValueError("snapshot_id_mismatch")
         payload = envelope["payload"]
         checksum = hashlib.sha256(_canonical(payload)).hexdigest()
@@ -565,7 +566,7 @@ def _select_sharded(
                 or envelope.get("schema_version") != SCHEMA_VERSION
                 or envelope.get("snapshot_id") != snapshot_id
                 or envelope.get("domain") != domain
-                or envelope.get("metadata") != {k: v for k, v in entry.items() if k not in {"domain", "path", "checksum_sha256"}}
+                or envelope.get("metadata") != {k: v for k, v in entry.items() if k not in {"domain", "path", "checksum_sha256", "origin_snapshot_id"}}
                 or shard_checksum != envelope.get("checksum_sha256")
                 or shard_checksum != entry["checksum_sha256"]):
             raise ValueError("memory_shard_integrity_failure")
@@ -641,6 +642,7 @@ def _revise_memories(
     added: list[str] = []
     corrected: list[str] = []
     affected: set[tuple[str, str, str, str, str]] = set()
+    affected_series: set[tuple[str, str, str, str, int | None]] = set()
 
     for oid, row in incoming_by_id.items():
         previous = current_by_id.get(oid)
@@ -653,24 +655,38 @@ def _revise_memories(
                 if item is not None:
                     affected.add((item.competition_id, item.scope_type, item.scope_id,
                                   item.season_id, item.dimension))
+                    affected_series.add((item.competition_id, item.scope_type, item.scope_id,
+                                         item.dimension, item.phase))
 
     for oid in retracted:
         row = current_by_id[oid]
         affected.add((row.competition_id, row.scope_type, row.scope_id,
                       row.season_id, row.dimension))
+        affected_series.add((row.competition_id, row.scope_type, row.scope_id,
+                             row.dimension, row.phase))
         del current_by_id[oid]
 
     for oid, row in incoming_by_id.items():
         current_by_id[oid] = row
 
     active_rows = tuple(sorted(current_by_id.values(), key=lambda x: x.observation_id))
-    candidate = build_five_memory_snapshot(
-        active_rows, decision_time, previous_snapshot=base.snapshot
+    # Une modification de l'instant de décision peut changer l'admissibilité
+    # temporelle des preuves même sans delta entrant.
+    for row in active_rows:
+        was = admissible_before(row.provenance, base.snapshot.knowledge_snapshot.decision_time)
+        now = admissible_before(row.provenance, decision_time)
+        if was != now:
+            affected_series.add((row.competition_id, row.scope_type, row.scope_id,
+                                 row.dimension, row.phase))
+    candidate = revise_five_memory_snapshot_incremental(
+        base.snapshot, active_rows, decision_time, affected_series
     )
     if candidate.knowledge_snapshot.snapshot_id == base.snapshot.knowledge_snapshot.snapshot_id:
         return MemoryRevisionResult(base, False, None, (), (), (), ())
 
-    artifact = self.save_sharded(candidate, active_rows)
+    artifact = self.save_sharded_incremental(
+        candidate, active_rows, base.snapshot.knowledge_snapshot.snapshot_id, affected_series
+    )
     new_fingerprints = dict(candidate.evidence_fingerprints)
     correction_records = []
     for oid in sorted(corrected):
@@ -712,3 +728,111 @@ def _revise_memories(
 
 
 FiveMemoryStore.revise = _revise_memories
+
+
+def _save_sharded_incremental(
+    self: FiveMemoryStore, snapshot: FiveMemorySnapshot,
+    observations: Sequence[KnowledgeObservation], previous_snapshot_id: str,
+    affected_series: set[tuple[str, str, str, str, int | None]],
+) -> StoredMemoryArtifact:
+    """Réutilise les fragments immuables hors périmètre dans le nouveau manifeste."""
+    artifact = self.save(snapshot, observations)
+    old_path = self.root / "shards" / previous_snapshot_id / "manifest.json"
+    old_manifest = json.loads(old_path.read_text(encoding="utf-8"))
+    old_body = {k: v for k, v in old_manifest.items() if k != "checksum_sha256"}
+    old_checksum = hashlib.sha256(_canonical(old_body)).hexdigest()
+    if (old_manifest.get("format") != "kte-memory-shard-manifest"
+            or old_manifest.get("schema_version") != SCHEMA_VERSION
+            or old_manifest.get("snapshot_id") != previous_snapshot_id
+            or old_checksum != old_manifest.get("checksum_sha256")):
+        raise ValueError("previous_sharded_manifest_integrity_failure")
+
+    snapshot_id = snapshot.knowledge_snapshot.snapshot_id
+    entries = []
+    for entry in old_manifest["entries"]:
+        series = (entry["competition_id"], entry["scope_type"], entry["scope_id"],
+                  entry["dimension"], entry["phase"])
+        if series not in affected_series:
+            entries.append({**entry, "origin_snapshot_id": previous_snapshot_id})
+
+    accepted_by_id = {x.observation_id: x for x in observations}
+    domains = {
+        "championship": snapshot.championship,
+        "clubs": tuple(x for x in snapshot.clubs if not x.dimension.startswith("mercato.")),
+        "mercato": snapshot.mercato, "players": snapshot.players,
+    }
+
+    def write_new(domain, metadata, payload):
+        body = {"format": "kte-memory-shard", "schema_version": SCHEMA_VERSION,
+                "snapshot_id": snapshot_id, "domain": domain,
+                "metadata": metadata, "payload": payload}
+        checksum = hashlib.sha256(_canonical(body)).hexdigest()
+        envelope = {**body, "checksum_sha256": checksum}
+        key = hashlib.sha256(_canonical(metadata) + domain.encode("utf-8")).hexdigest()
+        relative = Path("shards") / snapshot_id / domain / f"{key}.json"
+        self._atomic_write(self.root / relative, _canonical(envelope) + b"\n")
+        entries.append({**metadata, "domain": domain, "path": relative.as_posix(),
+                        "checksum_sha256": checksum})
+
+    knowledge_by_key = {}
+    for domain, rows in domains.items():
+        for row in rows:
+            series = (row.competition_id, row.scope_type, row.scope_id,
+                      row.dimension, row.phase)
+            if series not in affected_series:
+                continue
+            knowledge_by_key[(row.competition_id, row.scope_type, row.scope_id,
+                              row.dimension, row.season_id, row.phase)] = row
+            linked = [accepted_by_id[x] for x in row.evidence_ids if x in accepted_by_id]
+            metadata = {
+                "competition_id": row.competition_id, "scope_type": row.scope_type,
+                "scope_id": row.scope_id, "season_id": row.season_id,
+                "phase": row.phase, "dimension": row.dimension,
+            }
+            write_new(domain, metadata, {
+                "knowledge": _knowledge_to_dict(row), "changes": [],
+                "observations": [_observation_to_dict(x) for x in linked],
+            })
+
+    for change in snapshot.longitudinal_changes:
+        series = (change.competition_id, change.scope_type, change.scope_id,
+                  change.dimension, change.phase)
+        if series not in affected_series:
+            continue
+        linked = {}
+        for season in (change.from_season, change.to_season):
+            key = (change.competition_id, change.scope_type, change.scope_id,
+                   change.dimension, season, change.phase)
+            item = knowledge_by_key.get(key)
+            if item:
+                for oid in item.evidence_ids:
+                    if oid in accepted_by_id:
+                        linked[oid] = accepted_by_id[oid]
+        metadata = {
+            "competition_id": change.competition_id, "scope_type": change.scope_type,
+            "scope_id": change.scope_id, "season_id": change.to_season,
+            "from_season": change.from_season, "to_season": change.to_season,
+            "phase": change.phase, "dimension": change.dimension,
+        }
+        write_new("longitudinal", metadata, {
+            "knowledge": [], "changes": [_change_to_dict(change)],
+            "observations": [_observation_to_dict(x) for x in linked.values()],
+        })
+
+    body = {"format": "kte-memory-shard-manifest", "schema_version": SCHEMA_VERSION,
+            "snapshot_id": snapshot_id, "entries": entries}
+    checksum = hashlib.sha256(_canonical(body)).hexdigest()
+    manifest = {**body, "checksum_sha256": checksum}
+    self._atomic_write(self.root / "shards" / snapshot_id / "manifest.json",
+                       _canonical(manifest) + b"\n")
+    pointer = {
+        "format": "kte-memory-shard-pointer", "schema_version": SCHEMA_VERSION,
+        "snapshot_id": snapshot_id,
+        "manifest_path": (Path("shards") / snapshot_id / "manifest.json").as_posix(),
+        "manifest_checksum_sha256": checksum,
+    }
+    self._atomic_write(self.root / "sharded-latest.json", _canonical(pointer) + b"\n")
+    return artifact
+
+
+FiveMemoryStore.save_sharded_incremental = _save_sharded_incremental
