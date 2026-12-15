@@ -717,3 +717,5 @@ def test_consolidation_store_detects_tampering(tmp_path):
     path.write_text(json.dumps(data))
     with pytest.raises(ValueError, match="consolidation_integrity_failure"):
         store.load_consolidated()
+
+# Consolidation persistence and contiguous-season regression coverage.
