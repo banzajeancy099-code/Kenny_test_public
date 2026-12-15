@@ -238,7 +238,7 @@ def test_club_evolution_adapter_connects_staff_absences_finance_roles_players_tr
                              "permanent", None, P)
     tactical = TacticalBehaviorObservation(
         "league-a", "2023/24", "match-1", "club-1", "club-2", kickoff,
-        30, "open_play", "high_press", {"pressures": 12}, P
+        30, "open_play", "low_block", {"defensive_line_height": 35}, P
     )
     facts = build_club_evolution_facts(
         [report], NOW, role_matches=[role], player_matches=[contribution],
@@ -252,7 +252,7 @@ def test_club_evolution_adapter_connects_staff_absences_finance_roles_players_tr
     assert "contribution.goals" in dims
     assert "contribution.xg.provider-a" in dims
     assert "transfer.recorded" in dims
-    assert "tactics.behavior.high_press" in dims
+    assert "tactics.behavior.low_block" in dims
     assert all(f.season_id == "2023/24" and f.season_order == 0 for f in facts)
     observations = adapt_memory_facts(facts, NOW)
     assert {x.scope_type for x in observations} == {"club", "player"}
