@@ -121,4 +121,20 @@ python scripts/kte_training_preflight.py \\
   --output kte_preflight_report.json
 ```
 
+## 8. Correction du jeu de données canonique — 15 décembre 2026
+
+La récupération directe des trois artefacts sources privés GitHub Actions a confirmé que chaque archive source contient deux matrices distinctes :
+- `training_dataset.csv` : données originales, avec les valeurs manquantes conservées ;
+- `training_dataset_model.csv` : matrice pré-imputée, même si l'imputation a été ajustée sur le split train.
+
+Le premier bundle public avait sélectionné `training_dataset_model.csv`. Cela masquait les valeurs manquantes dans l'audit structurel et ne respectait pas le principe de conserver les nulls pendant la certification.
+
+**Correction :** le générateur utilise désormais uniquement `training_dataset.csv`, retire les colonnes H2H, conserve les cellules vides et documente explicitement `imputation_applied=false`. La matrice pré-imputée n'est plus incluse dans le bundle canonique. Le validateur et l'audit collectif attendent désormais `training_dataset.csv`.
+
+Les archives sources retrouvées ne contiennent aucun horodatage indépendant de publication, de disponibilité ou de récupération par feature et par match. Leur champ `temporal_cutoff` contient uniquement la chaîne `prior_results_available_at_least_3h_before_kickoff`. Cette chaîne est une assertion textuelle, pas un timestamp. La date limite réelle doit être calculée séparément à partir de `kickoff_utc - 3 heures`, puis comparée à un véritable `available_at` issu d'une preuve vérifiable.
+
+Les trois artefacts sources sont accessibles en lecture dans le dépôt privé `Kenny_football_v4`; leurs identifiants sont respectivement 16506505694 (Grèce), 16505049568 (Italie) et 16505505500 (Turquie). Leur présence permet de reconstruire le bundle brut, mais ne certifie toujours aucune feature pré-match.
+
+**Statut : données brutes récupérées et génération corrigée dans le dépôt de test ; bundle corrigé à reconstruire et valider ; certification temporelle et entraînement toujours bloqués.**
+
 **Décision actuelle : ENTRAÎNEMENT TOUJOURS BLOQUÉ.** Les fichiers 2023/24 actuellement présents ne contiennent pas les preuves indépendantes de disponibilité par variable et par match. Le split chronologique est préparé, mais aucun modèle ne peut être ajusté ni évalué tant que les preuves ne sont pas vérifiées et qu'une autorisation explicite n'est pas donnée.
