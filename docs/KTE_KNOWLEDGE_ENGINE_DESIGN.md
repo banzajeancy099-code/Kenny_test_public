@@ -190,3 +190,37 @@ suffisamment documentées et strictement consécutives. Une saison manquante ou
 insuffisamment documentée interrompt la série ; aucune comparaison ne saute
 une saison absente. Cette consolidation reste descriptive, sans causalité,
 prédiction ni activation automatique.
+
+
+## Détection des tendances, styles durables et ruptures temporelles
+
+`trend_detection.py` ajoute `detect_longitudinal_patterns()`, qui travaille sur
+des fenêtres chronologiques explicites et des preuves certifiées disponibles
+avant `decision_time`.
+
+- **Championnat** : détecte une évolution progressive d'un indicateur lorsque
+  plusieurs fenêtres consécutives documentent une variation de même sens.
+- **Club** : distingue une amélioration soutenue d'un déclin soutenu ; une seule
+  mauvaise fenêtre ne suffit pas à qualifier un déclin.
+- **Style tactique** : identifie un changement durable lorsqu'une catégorie
+  nouvelle remplace le comportement de référence et se maintient sur plusieurs
+  fenêtres consécutives.
+- **Amélioration courte** : signale une progression suivie d'un retour proche
+  du niveau initial comme `short_lived_improvement`, sans la transformer en
+  tendance durable.
+- **Rupture structurelle** : les marqueurs `coach_change` et `squad_change`
+  peuvent être rapprochés dans le temps d'une rupture observée. La classe
+  `observed_break_near_structural_change` signifie uniquement une proximité
+  temporelle ; elle ne signifie jamais « causé par ».
+
+Les fenêtres doivent être construites à partir de matchs de championnat
+uniquement, sans coupes ni amicaux. Une fenêtre insuffisamment documentée
+interrompt la continuité. Les dimensions, championnats et clubs restent isolés.
+Les observations tardives ou non certifiées sont rejetées ; les identifiants
+des preuves retenues et les événements associés sont conservés dans le résultat.
+
+Les seuils par défaut sont des garde-fous techniques, pas des seuils
+universellement valides : ils doivent être calibrés séparément pour chaque
+indicateur et sa définition avant toute interprétation opérationnelle. Ce
+moteur est descriptif : il ne collecte aucune donnée, n'entraîne aucun modèle,
+n'écrit pas dans Neon et n'établit aucune causalité.
