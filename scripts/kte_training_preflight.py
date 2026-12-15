@@ -33,7 +33,7 @@ REQUIRED_MATCH_FIELDS = {
 def parse_time(value: str, label: str) -> datetime:
     try:
         result = datetime.fromisoformat(value.replace("Z", "+00:00"))
-    except (TypeError, ValueError) as exc:
+    except (TypeError, ValueError, AttributeError) as exc:
         raise ValueError(f"{label}_invalid_iso_datetime:{value}") from exc
     if result.tzinfo is None or result.utcoffset() is None:
         raise ValueError(f"{label}_must_be_timezone_aware")
@@ -113,6 +113,12 @@ def validate_feature_evidence(
 
     event_rows = {row["event_id"]: row for row in rows}
     expected_set = set(expected)
+    for name in expected:
+        lowered = name.lower()
+        if name in NON_FEATURE or lowered.startswith("target_") or any(x in lowered for x in FORBIDDEN):
+            raise ValueError(f"forbidden_or_label_feature:{name}")
+        if name not in rows[0]:
+            raise ValueError(f"evidence_feature_not_in_dataset:{name}")
     grouped: dict[tuple[str, str], list[dict[str, Any]]] = defaultdict(list)
     seen_keys: set[tuple[str, str, str, str]] = set()
     seen_ids: set[str] = set()
