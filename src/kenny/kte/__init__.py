@@ -1,5 +1,10 @@
 """KTE : ingestion, validation et moteurs descriptifs longitudinaux."""
 
+from kenny.kte.knowledge_engine import (
+    KnowledgeChange, KnowledgeObservation, KnowledgeSnapshot, LearnedKnowledge,
+    build_knowledge_snapshot,
+)
+
 from kenny.kte.club_engine import (
     ClubMatchRecord, TacticalAdmission, TacticalObservation, TrajectoryChange,
     admit_tactical_observations, build_club_timeline, detect_trajectory_changes,
@@ -35,6 +40,8 @@ from kenny.kte.transfer_impact import (
 )
 
 __all__ = [
+    "KnowledgeChange", "KnowledgeObservation", "KnowledgeSnapshot", "LearnedKnowledge",
+    "build_knowledge_snapshot",
     "ChampionshipProfile", "ClubFactorObservation", "ClubMatchRecord",
     "ClubEvolutionReport", "CompleteClubLongitudinalReport", "CoachTenure",
     "FinancialFact", "FinancialSummary", "PlayerAbsence", "PlayerContributionSummary", "PlayerRoleMatch",
