@@ -17,6 +17,8 @@
 - une entrée normalisée `MemoryFact` pour les quatre familles factuelles ;
 - l'adaptation en `KnowledgeObservation` en conservant compétition, entité, saison, phase et provenance ;
 - `build_club_season_facts()` convertit les bilans de club en métriques certifiées (points/match, buts pour/contre par match, totaux, classement et matchs joués), en conservant les nulls ;
+- `build_club_evolution_facts()` relie staff, absences, profondeur documentée, rôles/minutes, contributions individuelles, finances par devise, mouvements mercato et observations tactiques à la mémoire longitudinale ;
+- les joueurs restent dans un scope `player`, tandis que les observations club/mercato/tactiques restent dans le scope `club` ; les xG/xA restent séparés par fournisseur.
 - des contrôles stricts séparant les trois saisons historiques de 2026/27.
 
 Les adaptateurs ne certifient pas une source. Ils exigent une `Provenance` auditée, et refusent une mémoire de championnat sans phase. Les faits non certifiés ou publiés après l'instant de décision ne sont pas intégrés.
