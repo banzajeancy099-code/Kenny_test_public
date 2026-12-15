@@ -49,6 +49,16 @@ def main():
             if bad_fields:
                 raise ValueError(f"{lot}: forbidden columns remain: {bad_fields}")
             rows = list(reader)
+            if summary.get("source_dataset") != "training_dataset.csv":
+                raise ValueError(f"{lot}: canonical source is not the raw dataset")
+            if summary.get("imputation_applied") is not False or summary.get("model_matrix_used") is not False:
+                raise ValueError(f"{lot}: imputed/model matrix is not allowed in the certification bundle")
+            actual_null_counts = {
+                column: sum(1 for row in rows if row.get(column) is None or not str(row.get(column)).strip())
+                for column in fields
+            }
+            if actual_null_counts != summary.get("null_counts"):
+                raise ValueError(f"{lot}: null inventory does not match raw CSV")
             if len(rows) != cfg["rows"]:
                 raise ValueError(f"{lot}: expected {cfg['rows']} rows, got {len(rows)}")
             if any(r.get("season_id") != cfg["season_id"] for r in rows):
@@ -65,6 +75,10 @@ def main():
                 raise ValueError(f"{lot}: target_result classes incomplete: {classes}")
             if not all(r.get("target_over_2_5") in {"0", "1"} for r in rows):
                 raise ValueError(f"{lot}: invalid target_over_2_5 values")
+            for row in rows:
+                expected_over25 = "1" if int(row["target_home_goals"]) + int(row["target_away_goals"]) > 2 else "0"
+                if row["target_over_2_5"] != expected_over25:
+                    raise ValueError(f"{lot}: Over 2.5 label disagrees with FT score for {row['event_id']}")
             digest = hashlib.sha256(csv_bytes).hexdigest()
             if digest != summary["csv_sha256"]:
                 raise ValueError(f"{lot}: CSV SHA256 mismatch")
@@ -81,7 +95,10 @@ def main():
                 "phase_counts": phases, "sha256": digest,
                 "h2h_columns_present": bad_fields,
                 "imputation_applied": summary.get("imputation_applied"),
-                "null_counts": summary.get("null_counts", {})
+                "null_counts": actual_null_counts,
+                "temporal_cutoff_values": sorted({r.get("temporal_cutoff", "") for r in rows}),
+                "temporal_cutoff_is_timestamp": False,
+                "availability_timestamp_columns": [c for c in fields if "available_at" in c.lower()]
             }
         if total != 931:
             raise ValueError(f"Expected 931 total rows, got {total}")
@@ -91,6 +108,8 @@ def main():
     report["database_written"] = False
     report["training_started"] = False
     report["temporal_availability"] = "NOT_CERTIFIED"
+    report["temporal_cutoff_semantics"] = "assertion label only; calculate cutoff from kickoff_utc minus 3 hours and require independent available_at evidence"
+    report["per_match_feature_availability_timestamps_present"] = False
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(report, ensure_ascii=False, indent=2))
