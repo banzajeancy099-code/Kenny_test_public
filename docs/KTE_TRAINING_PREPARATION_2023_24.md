@@ -93,31 +93,40 @@ Le remplacement est `scripts/kte_training_preflight.py`. Il ne fait aucun `fit()
 - garde l'état de certification à `NOT_CERTIFIED_UNTIL_INDEPENDENT_REVIEW`, car la présence d'une référence ne prouve pas que son contenu a été vérifié indépendamment ;
 - produit des statistiques rétrospectives du championnat et des clubs par phase de saison, exclusivement à partir des résultats finaux. Ces statistiques sont une mémoire descriptive, jamais des prédicteurs pré-match ni des explications causales.
 
-Format attendu du fichier `--evidence` :
+### Registre canonique de preuves `--evidence`
+
+Le préflight et l'audit temporel utilisent désormais le même schéma plat. Le registre contient les variables attendues et une ligne de preuve par match, variable, rôle et source :
+
 ```json
 {
-  "features": [
+  "schema_version": 1,
+  "expected_features": ["home_form"],
+  "evidence": [
     {
-      "name": "home_form",
-      "matches": {
-        "EVENT_ID": {
-          "available_at": "2023-08-01T10:00:00Z",
-          "source": "source-auditee",
-          "evidence_ref": "identifiant-ou-chemin-de-preuve",
-          "certified": true
-        }
-      }
+      "evidence_id": "proof-unique-001",
+      "event_id": "EVENT_ID",
+      "feature_name": "home_form",
+      "role": "pre_match_feature",
+      "source": "source-auditee",
+      "evidence_ref": "URL-ou-identifiant-de-document-verifiable",
+      "available_at": "2023-08-01T10:00:00Z",
+      "observed_at": "2023-08-01T10:05:00Z",
+      "certified": false
     }
   ]
 }
 ```
 
+Champs obligatoires : `evidence_id`, `event_id`, `feature_name`, `role`, `source`, `evidence_ref`, `available_at`, `observed_at`, `certified`. Les deux timestamps doivent être timezone-aware. `observed_at` ne peut pas être postérieur à `available_at`. Pour `retrospective_fact`, ajouter `source_match_id` et `source_match_kickoff_utc`; le match source doit précéder le match cible. Les rôles de prédicteur autorisés sont `pre_match_feature` et `retrospective_fact`; une cible post-match reste exclusivement `target_label` dans l'audit temporel et ne peut pas figurer dans `expected_features`.
+
+Le préflight vérifie l'absence de preuves manquantes, les identifiants uniques, les références renseignées, la cohérence des horodatages et la limite `available_at <= kickoff_utc - 3 heures`. Il ne vérifie pas lui-même le contenu externe pointé par `evidence_ref` : `evidence_refs_independently_verified` reste toujours `false` et le statut n'autorise jamais l'entraînement.
+
 Exemple de commande de contrôle (aucun entraînement) :
 ```bash
-python scripts/kte_training_preflight.py \\
-  --input training_dataset_model.csv \\
-  --evidence pre_match_evidence.json \\
-  --season 362 \\
+python scripts/kte_training_preflight.py \
+  --input training_dataset.csv \
+  --evidence pre_match_evidence.json \
+  --season 362 \
   --output kte_preflight_report.json
 ```
 
