@@ -8,9 +8,11 @@
 2. **Mémoire des clubs** : bilans certifiés adaptés en faits de connaissance par championnat et club. Les dimensions `club.*` comparent les trajectoires 2023/24, 2024/25 et 2025/26. Les dimensions `club.current_tracking.*` suivent 2026/27 dans un compartiment distinct, sans delta historique.
 3. **Mémoire du mercato** : registre chronologique des arrivées/départs ; le mouvement est une information, pas une preuve d'impact. Les changements du joueur et du club ne sont comparés qu'avec des fenêtres avant/après suffisantes et des matchs de championnat certifiés.
 4. **Mémoire des joueurs** : rôles, minutes, titularisations, contributions et importance, toujours séparés par joueur, club, compétition, saison et fournisseur xG/xA.
-5. **Moteur longitudinal** : agrège les observations documentées, compare les saisons/phases, identifie les changements et produit des snapshots identifiables. Une nouvelle preuve conduit à reconstruire un snapshot ; l'ancien n'est pas écrasé dans une base externe.
+5. **Apprentissage longitudinal** : agrège les observations documentées, compare uniquement les saisons consécutives et phases correspondantes, identifie les changements et produit des snapshots identifiables. `build_five_memory_snapshot()` assemble les quatre mémoires métier et la vue longitudinale ; il compare les empreintes des preuves à l'instantané précédent et signale les preuves ajoutées, retirées ou corrigées. Une nouvelle preuve conduit à reconstruire un snapshot ; l'ancien n'est pas écrasé.
 
 ## Adaptation et certification
+
+`knowledge_engine.py` fournit `build_five_memory_snapshot()` et `MemoryRevision` pour assembler les cinq mémoires, comparer les preuves entre versions et conserver un historique logique des révisions en mémoire.
 
 `memory_layers.py` fournit :
 - le calcul des six phases à partir de matchs terminés / calendrier de championnat ;
@@ -38,7 +40,7 @@ Les adaptateurs ne certifient pas une source. Ils exigent une `Provenance` audit
 ## Limites actuelles
 
 - Les adaptateurs normalisent les faits fournis ; ils ne collectent pas automatiquement les données des API et ne valident pas les documents sources.
-- Le snapshot est en mémoire uniquement. Pas de persistance Neon, réseau, déploiement ni entraînement historique.
+- Les snapshots et leurs révisions sont en mémoire uniquement : il faut conserver explicitement l'ancien snapshot pour calculer les différences. Pas de persistance Neon, réseau, déploiement ni entraînement historique.
 - Les connaissances actuelles sont descriptives, pas une preuve de causalité.
 - Les faits `club.current_tracking.*` de 2026/27 ne sont jamais comparés aux dimensions historiques `club.*` ; le suivi courant ne peut donc pas modifier les deltas 2023/24–2025/26.
 - Le moteur prédictif reste bloqué jusqu'à certification complète, validation chronologique indépendante et autorisation explicite.
