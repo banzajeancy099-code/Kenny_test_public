@@ -98,6 +98,7 @@ def detect_longitudinal_patterns(
     decision_time: datetime,
     *,
     structural_events: Sequence[StructuralChangeMarker] = (),
+    club_metric_directions: dict[str, str] | None = None,
     minimum_observations_per_window: int = 2,
     minimum_consecutive_windows: int = 3,
     minimum_numeric_delta: float = 0.05,
@@ -115,6 +116,9 @@ def detect_longitudinal_patterns(
         raise ValueError("invalid_minimum_window_configuration")
     if minimum_numeric_delta < 0 or structural_event_window_days < 0:
         raise ValueError("invalid_change_threshold")
+    directions = club_metric_directions or {}
+    if any(value not in {"higher_is_better", "lower_is_better"} for value in directions.values()):
+        raise ValueError("invalid_club_metric_direction")
 
     seen: set[str] = set()
     grouped: dict[tuple[str, str, str, str], dict[str, list[TrendObservation]]] = defaultdict(
@@ -193,19 +197,34 @@ def detect_longitudinal_patterns(
             if len(run_numeric) >= minimum_consecutive_windows:
                 deltas = [b[4] - a[4] for a, b in zip(run_numeric, run_numeric[1:])]
                 if all(delta >= minimum_numeric_delta for delta in deltas):
-                    classification = ("gradual_championship_change" if scope_type == "championship"
-                                      else "sustained_club_improvement")
+                    if scope_type == "championship":
+                        classification = "gradual_championship_change"
+                    elif directions.get(dimension) == "higher_is_better":
+                        classification = "sustained_club_improvement"
+                    elif directions.get(dimension) == "lower_is_better":
+                        classification = "sustained_club_decline"
+                    else:
+                        classification = "progressive_club_metric_change"
                     chosen = run_numeric
                 elif all(delta <= -minimum_numeric_delta for delta in deltas):
-                    classification = ("gradual_championship_change" if scope_type == "championship"
-                                      else "sustained_club_decline")
+                    if scope_type == "championship":
+                        classification = "gradual_championship_change"
+                    elif directions.get(dimension) == "higher_is_better":
+                        classification = "sustained_club_decline"
+                    elif directions.get(dimension) == "lower_is_better":
+                        classification = "sustained_club_improvement"
+                    else:
+                        classification = "progressive_club_metric_change"
                     chosen = run_numeric
-            if classification == "insufficient_evidence" and len(numeric_windows) >= 3:
+            if (classification == "insufficient_evidence" and scope_type == "club"
+                    and dimension in directions and len(numeric_windows) >= 3):
                 # Two improving windows followed by a return near the starting level.
                 last_three = numeric_windows[-3:]
                 first_delta = last_three[1][4] - last_three[0][4]
+                improves = (first_delta > 0 if directions[dimension] == "higher_is_better"
+                            else first_delta < 0)
                 reversion = abs(last_three[2][4] - last_three[0][4])
-                if first_delta >= minimum_numeric_delta and reversion <= max(
+                if improves and abs(first_delta) >= minimum_numeric_delta and reversion <= max(
                     minimum_numeric_delta, abs(last_three[0][4]) * 0.1
                 ):
                     classification = "short_lived_improvement"
