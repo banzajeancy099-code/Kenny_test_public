@@ -395,3 +395,84 @@ def test_sharded_retrieval_detects_tampered_selected_fragment(tmp_path):
     shard.write_text(shard.read_text().replace('"value":1.0', '"value":99.0'))
     with pytest.raises(ValueError, match="memory_shard_integrity_failure"):
         store.select_sharded("championship")
+
+
+def test_revision_adds_new_evidence_and_keeps_old_snapshot_readable(tmp_path):
+    store = FiveMemoryStore(tmp_path / "revision-store")
+    first_rows = [observation("club-a", 1.0, scope_type="club", scope_id="club-A",
+                              scope="league-A", dimension="club.points")]
+    first = build_five_memory_snapshot(first_rows, NOW)
+    store.save_sharded(first, first_rows)
+
+    result = store.revise([
+        observation("club-a-new", 2.0, scope_type="club", scope_id="club-A",
+                    scope="league-A", dimension="club.points")
+    ], NOW)
+    assert result.changed is True
+    assert result.added_evidence_ids == ("club-a-new",)
+    assert result.corrected_evidence_ids == ()
+    assert store.load(first.knowledge_snapshot.snapshot_id).snapshot == first
+    assert store.load().snapshot.knowledge_snapshot.snapshot_id == result.artifact.snapshot.knowledge_snapshot.snapshot_id
+    assert result.revision_path is not None
+    assert (tmp_path / "revision-store" / result.revision_path).is_file()
+
+
+def test_revision_correction_preserves_previous_evidence_version_and_audit(tmp_path):
+    store = FiveMemoryStore(tmp_path / "revision-store")
+    original = observation("correct-me", 1.0, scope_type="club", scope_id="club-A",
+                           scope="league-A", dimension="club.points")
+    first = build_five_memory_snapshot([original], NOW)
+    store.save_sharded(first, [original])
+
+    corrected = observation("correct-me", 3.0, scope_type="club", scope_id="club-A",
+                             scope="league-A", dimension="club.points")
+    result = store.revise([corrected], NOW)
+    assert result.corrected_evidence_ids == ("correct-me",)
+    assert result.artifact.observations == (corrected,)
+    assert store.load(first.knowledge_snapshot.snapshot_id).observations == (original,)
+    audit = json.loads((tmp_path / "revision-store" / result.revision_path).read_text())
+    assert audit["corrected_evidence"][0]["observation_id"] == "correct-me"
+    assert audit["corrected_evidence"][0]["previous_fingerprint"] != audit["corrected_evidence"][0]["current_fingerprint"]
+
+
+def test_revision_requires_explicit_retraction_and_records_it(tmp_path):
+    store = FiveMemoryStore(tmp_path / "revision-store")
+    rows = [
+        observation("keep", 1.0, scope_type="club", scope_id="club-A",
+                    scope="league-A", dimension="club.points"),
+        observation("retract", 2.0, scope_type="club", scope_id="club-A",
+                    scope="league-A", dimension="club.points"),
+    ]
+    first = build_five_memory_snapshot(rows, NOW)
+    store.save_sharded(first, rows)
+    result = store.revise([], NOW, retracted_observation_ids=["retract"])
+    assert result.retracted_evidence_ids == ("retract",)
+    assert {x.observation_id for x in result.artifact.observations} == {"keep"}
+    audit = json.loads((tmp_path / "revision-store" / result.revision_path).read_text())
+    assert audit["retracted_evidence"][0]["observation_id"] == "retract"
+    assert store.load(first.knowledge_snapshot.snapshot_id).observations == tuple(rows)
+
+
+def test_revision_noop_does_not_create_new_snapshot(tmp_path):
+    store = FiveMemoryStore(tmp_path / "revision-store")
+    row = observation("stable", 1.0)
+    first = build_five_memory_snapshot([row], NOW)
+    store.save_sharded(first, [row])
+    result = store.revise([row], NOW)
+    assert result.changed is False
+    assert result.revision_path is None
+    assert store.load().snapshot.knowledge_snapshot.snapshot_id == first.knowledge_snapshot.snapshot_id
+    assert len(list((tmp_path / "revision-store" / "snapshots").glob("*.json"))) == 1
+
+
+def test_revision_rejects_unknown_retraction_and_stale_base(tmp_path):
+    store = FiveMemoryStore(tmp_path / "revision-store")
+    row = observation("stable", 1.0)
+    first = build_five_memory_snapshot([row], NOW)
+    store.save_sharded(first, [row])
+    with pytest.raises(ValueError, match="retraction_target_not_found"):
+        store.revise([], NOW, retracted_observation_ids=["missing"])
+    later = observation("next", 2.0)
+    store.revise([later], NOW)
+    with pytest.raises(ValueError, match="revision_base_is_not_latest"):
+        store.revise([], NOW, previous_snapshot_id=first.knowledge_snapshot.snapshot_id)
