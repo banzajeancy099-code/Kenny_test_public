@@ -1,0 +1,172 @@
+"""Moteur de connaissances longitudinales KTE.
+
+Construit une mémoire descriptive et versionnée à partir d'observations
+certifiées. Ce composant n'entraîne pas de modèle prédictif et ne déduit
+jamais de causalité. Les connaissances restent séparées par championnat,
+type de périmètre, entité, dimension, saison et phase.
+"""
+from __future__ import annotations
+
+from collections import Counter, defaultdict
+from dataclasses import dataclass
+from datetime import datetime
+from math import isfinite
+from typing import Mapping, Sequence
+
+from .longitudinal_engines import Provenance, admissible_before
+
+
+SCOPE_TYPES = frozenset({"championship", "club", "player"})
+
+
+@dataclass(frozen=True, slots=True)
+class KnowledgeObservation:
+    observation_id: str
+    competition_id: str
+    scope_type: str
+    scope_id: str
+    dimension: str
+    season_id: str
+    season_order: int
+    value: float | int | str
+    provenance: Provenance
+    phase: int | None = None
+
+    def __post_init__(self) -> None:
+        for name in ("observation_id", "competition_id", "scope_type",
+                     "scope_id", "dimension", "season_id"):
+            value = getattr(self, name)
+            if not value or not value.strip():
+                raise ValueError(f"{name}_required")
+        if self.scope_type not in SCOPE_TYPES:
+            raise ValueError("invalid_scope_type")
+        if self.scope_type == "championship" and self.scope_id != self.competition_id:
+            raise ValueError("championship_scope_must_match_competition")
+        if self.season_order < 0:
+            raise ValueError("season_order_must_be_nonnegative")
+        if self.phase is not None and self.phase not in range(1, 7):
+            raise ValueError("phase_must_be_between_1_and_6")
+        if isinstance(self.value, bool) or not isinstance(self.value, (int, float, str)):
+            raise ValueError("unsupported_observation_value")
+        if isinstance(self.value, float) and not isfinite(self.value):
+            raise ValueError("observation_value_must_be_finite")
+        if isinstance(self.value, str) and not self.value.strip():
+            raise ValueError("observation_value_required")
+
+
+@dataclass(frozen=True, slots=True)
+class LearnedKnowledge:
+    competition_id: str
+    scope_type: str
+    scope_id: str
+    dimension: str
+    season_id: str
+    season_order: int
+    phase: int | None
+    observations: int
+    numeric_mean: float | None
+    numeric_min: float | None
+    numeric_max: float | None
+    category_counts: Mapping[str, int]
+    evidence_ids: tuple[str, ...]
+    status: str = "descriptive_knowledge_not_causal"
+
+
+@dataclass(frozen=True, slots=True)
+class KnowledgeChange:
+    competition_id: str
+    scope_type: str
+    scope_id: str
+    dimension: str
+    phase: int | None
+    from_season: str
+    to_season: str
+    from_observations: int
+    to_observations: int
+    numeric_mean_delta: float | None
+    category_counts_changed: bool
+    status: str = "observed_change_not_causal"
+
+
+@dataclass(frozen=True, slots=True)
+class KnowledgeSnapshot:
+    decision_time: datetime
+    knowledge: tuple[LearnedKnowledge, ...]
+    changes: tuple[KnowledgeChange, ...]
+    accepted_observations: int
+    rejected_observations: int
+    status: str = "KNOWLEDGE_BUILD_NOT_PREDICTIVE_TRAINING"
+
+
+def build_knowledge_snapshot(
+    observations: Sequence[KnowledgeObservation],
+    decision_time: datetime,
+) -> KnowledgeSnapshot:
+    """Construit les connaissances à partir des seules preuves certifiées disponibles.
+
+    Les observations non certifiées ou publiées à/ après decision_time sont
+    écartées. Les comparaisons se font entre saisons consécutives présentes,
+    dans le même championnat, périmètre, dimension et phase.
+    """
+    if decision_time.tzinfo is None or decision_time.utcoffset() is None:
+        raise ValueError("decision_time_must_be_timezone_aware")
+
+    seen: set[str] = set()
+    groups: dict[tuple[str, str, str, str, str, int, int | None],
+                 list[KnowledgeObservation]] = defaultdict(list)
+    rejected = 0
+    for row in observations:
+        if row.observation_id in seen:
+            raise ValueError("duplicate_observation_id")
+        seen.add(row.observation_id)
+        if not admissible_before(row.provenance, decision_time):
+            rejected += 1
+            continue
+        key = (row.competition_id, row.scope_type, row.scope_id,
+               row.dimension, row.season_id, row.season_order, row.phase)
+        groups[key].append(row)
+
+    knowledge: list[LearnedKnowledge] = []
+    for key, rows in sorted(groups.items(), key=lambda item: tuple(
+        "" if value is None else str(value) for value in item[0]
+    )):
+        competition, scope_type, scope_id, dimension, season, order, phase = key
+        numeric = [float(row.value) for row in rows
+                   if isinstance(row.value, (int, float)) and not isinstance(row.value, bool)]
+        categories = Counter(str(row.value) for row in rows if isinstance(row.value, str))
+        knowledge.append(LearnedKnowledge(
+            competition, scope_type, scope_id, dimension, season, order, phase,
+            len(rows),
+            sum(numeric) / len(numeric) if numeric else None,
+            min(numeric) if numeric else None,
+            max(numeric) if numeric else None,
+            dict(sorted(categories.items())),
+            tuple(sorted(row.observation_id for row in rows)),
+        ))
+
+    by_series: dict[tuple[str, str, str, str, int | None],
+                    list[LearnedKnowledge]] = defaultdict(list)
+    for item in knowledge:
+        by_series[(item.competition_id, item.scope_type, item.scope_id,
+                   item.dimension, item.phase)].append(item)
+
+    changes: list[KnowledgeChange] = []
+    for series, rows in sorted(by_series.items()):
+        rows.sort(key=lambda item: (item.season_order, item.season_id))
+        if len({row.season_order for row in rows}) != len(rows):
+            raise ValueError("duplicate_season_order_in_knowledge_series")
+        for previous, current in zip(rows, rows[1:]):
+            delta = None
+            if previous.numeric_mean is not None and current.numeric_mean is not None:
+                delta = current.numeric_mean - previous.numeric_mean
+            changes.append(KnowledgeChange(
+                series[0], series[1], series[2], series[3], series[4],
+                previous.season_id, current.season_id,
+                previous.observations, current.observations, delta,
+                dict(previous.category_counts) != dict(current.category_counts),
+            ))
+
+    accepted = sum(item.observations for item in knowledge)
+    return KnowledgeSnapshot(
+        decision_time, tuple(knowledge), tuple(changes), accepted, rejected
+    )
