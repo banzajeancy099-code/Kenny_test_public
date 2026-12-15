@@ -6,7 +6,7 @@ from kenny.kte.memory_layers import (
     build_club_season_facts, build_club_evolution_facts,
 )
 
-from kenny.kte.memory_store import FiveMemoryStore, StoredMemoryArtifact
+from kenny.kte.memory_store import FiveMemoryStore, SelectedMemory, StoredMemoryArtifact
 
 from kenny.kte.knowledge_engine import (
     KnowledgeChange, KnowledgeObservation, KnowledgeSnapshot, LearnedKnowledge,
@@ -54,7 +54,7 @@ __all__ = [
     "build_club_season_facts", "build_club_evolution_facts",
     "KnowledgeChange", "KnowledgeObservation", "KnowledgeSnapshot", "LearnedKnowledge",
     "FiveMemorySnapshot", "MemoryRevision", "build_five_memory_snapshot",
-    "FiveMemoryStore", "StoredMemoryArtifact",
+    "FiveMemoryStore", "SelectedMemory", "StoredMemoryArtifact",
     "build_knowledge_snapshot",
     "ChampionshipProfile", "ClubFactorObservation", "ClubMatchRecord",
     "ClubEvolutionReport", "CompleteClubLongitudinalReport", "CoachTenure",
