@@ -31,18 +31,27 @@ def write_inputs(tmp_path: Path, rows):
         writer = csv.DictWriter(handle, fieldnames=list(rows[0]))
         writer.writeheader()
         writer.writerows(rows)
-    matches = {}
+    records = []
     for row in rows:
-        matches[row["event_id"]] = {
-            "available_at": (datetime.fromisoformat(row["kickoff_utc"]) - timedelta(hours=4)).isoformat(),
-            "source": "audited-source", "evidence_ref": f"archive:{row['event_id']}",
-            "certified": True,
-        }
+        kickoff = datetime.fromisoformat(row["kickoff_utc"])
+        for feature in ("home_form", "away_form"):
+            records.append({
+                "evidence_id": f"{feature}-{row['event_id']}",
+                "event_id": row["event_id"],
+                "feature_name": feature,
+                "role": "pre_match_feature",
+                "source": "audited-source",
+                "evidence_ref": f"archive:{feature}:{row['event_id']}",
+                "available_at": (kickoff - timedelta(hours=4)).isoformat(),
+                "observed_at": (kickoff - timedelta(hours=5)).isoformat(),
+                "certified": True,
+            })
     evidence = tmp_path / "evidence.json"
-    evidence.write_text(json.dumps({"features": [
-        {"name": "home_form", "matches": matches},
-        {"name": "away_form", "matches": matches},
-    ]}), encoding="utf-8")
+    evidence.write_text(json.dumps({
+        "schema_version": 1,
+        "expected_features": ["home_form", "away_form"],
+        "evidence": records,
+    }), encoding="utf-8")
     return dataset, evidence
 
 
@@ -83,11 +92,24 @@ def test_evidence_later_than_three_hour_margin_is_not_reviewable(tmp_path):
     rows = sample_rows()
     dataset, evidence = write_inputs(tmp_path, rows)
     data = json.loads(evidence.read_text())
-    data["features"][0]["matches"]["m0"]["available_at"] = rows[0]["kickoff_utc"]
+    record = next(x for x in data["evidence"] if x["feature_name"] == "home_form" and x["event_id"] == "m0")
+    record["available_at"] = rows[0]["kickoff_utc"]
     evidence.write_text(json.dumps(data))
     report = build_report(dataset, evidence, "362")
     assert report["candidate_features_reviewable"] == ["away_form"]
-    assert report["feature_evidence"]["home_form"]["outside_three_hour_margin"] == 1
+    assert report["feature_evidence"]["home_form"]["missing_or_invalid_available_at"] == 1
+
+
+def test_observed_after_available_is_not_reviewable(tmp_path):
+    rows = sample_rows()
+    dataset, evidence = write_inputs(tmp_path, rows)
+    data = json.loads(evidence.read_text())
+    record = next(x for x in data["evidence"] if x["feature_name"] == "home_form" and x["event_id"] == "m0")
+    record["observed_at"] = record["available_at"]
+    evidence.write_text(json.dumps(data))
+    report = build_report(dataset, evidence, "362")
+    assert "home_form" not in report["candidate_features_reviewable"]
+    assert report["feature_evidence"]["home_form"]["observed_after_available"] == 1
 
 
 def test_unverified_evidence_references_never_auto_certify(tmp_path):
@@ -102,7 +124,7 @@ def test_evidence_cannot_promote_target_or_odds_columns(tmp_path):
     rows = sample_rows()
     dataset, evidence = write_inputs(tmp_path, rows)
     data = json.loads(evidence.read_text())
-    data["features"].append({"name": "target_over_2_5", "matches": {}})
+    data["expected_features"].append("target_over_2_5")
     evidence.write_text(json.dumps(data))
     with pytest.raises(ValueError, match="forbidden_or_label_feature"):
         build_report(dataset, evidence, "362")
