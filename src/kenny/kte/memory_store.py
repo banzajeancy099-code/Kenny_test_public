@@ -514,7 +514,10 @@ FiveMemoryStore.select = _select_memory
             if pointer.get("format") != "kte-memory-shard-pointer" or pointer.get("schema_version") != SCHEMA_VERSION:
                 raise ValueError("unsupported_sharded_pointer")
             snapshot_id = pointer["snapshot_id"]
-            manifest_path = self.root / pointer["manifest_path"]
+            expected_path = (Path("shards") / snapshot_id / "manifest.json").as_posix()
+            if pointer.get("manifest_path") != expected_path:
+                raise ValueError("invalid_sharded_manifest_path")
+            manifest_path = self.root / expected_path
             expected_manifest_checksum = pointer["manifest_checksum_sha256"]
         else:
             if not snapshot_id or len(snapshot_id) != 64 or any(c not in "0123456789abcdef" for c in snapshot_id):
