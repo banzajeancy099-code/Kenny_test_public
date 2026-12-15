@@ -228,3 +228,31 @@ pas des seuils universellement valides : ils doivent être calibrés séparémen
 pour chaque indicateur et sa définition avant toute interprétation opérationnelle. Ce
 moteur est descriptif : il ne collecte aucune donnée, n'entraîne aucun modèle,
 n'écrit pas dans Neon et n'établit aucune causalité.
+
+
+### Connexion des tendances aux cinq mémoires
+
+`build_memory_trend_patterns()` relie maintenant les faits normalisés
+`MemoryFact` des mémoires championnat et clubs au détecteur de tendances.
+
+- L'adaptateur ne prend que les couches `championship` et `club` ; les faits
+  de joueurs et de mercato ne sont pas transformés en métriques de performance.
+- Chaque fait doit avoir une fenêtre explicite fournie par
+  `window_bounds[(season_id, phase)] = (start, end)`. L'adaptateur ne déduit
+  jamais les bornes d'une saison à partir d'une date de collecte.
+- Les dimensions de championnat sont séparées par phase ; les dimensions de
+  club restent isolées par compétition et club.
+- Les faits 2026/27 sont préfixés `current_tracking.` et ne peuvent pas
+  prolonger une série historique 2023/24–2025/26.
+- Les événements certifiés d'entraîneur ou d'effectif sont transmis séparément
+  comme `StructuralChangeMarker`. Leur proximité avec une rupture est
+  descriptive et n'établit aucune causalité.
+- Les métriques de club exigent toujours une définition explicite de leur sens
+  favorable via `club_metric_directions`.
+
+L'appelant doit fournir les bornes temporelles officielles correspondant aux
+fenêtres et ne doit construire ces faits qu'à partir de matchs de championnat
+terminés, sans coupes ni amicaux. Cette connexion est un adaptateur en mémoire :
+elle ne modifie aucun snapshot, ne persiste rien automatiquement et n'active
+aucune prédiction. Pour conserver les résultats, l'appelant doit créer une
+nouvelle révision/snapshot avec le mécanisme existant après contrôle des preuves.
