@@ -159,6 +159,10 @@ def build_knowledge_snapshot(
         if len({row.season_order for row in rows}) != len(rows):
             raise ValueError("duplicate_season_order_in_knowledge_series")
         for previous, current in zip(rows, rows[1:]):
+            # Ne pas présenter 2023/24 -> 2025/26 comme une évolution
+            # consécutive si la saison intermédiaire manque.
+            if current.season_order != previous.season_order + 1:
+                continue
             delta = None
             if previous.numeric_mean is not None and current.numeric_mean is not None:
                 delta = current.numeric_mean - previous.numeric_mean
@@ -197,4 +201,107 @@ def build_knowledge_snapshot(
     ).encode("utf-8")).hexdigest()
     return KnowledgeSnapshot(
         snapshot_id, decision_time, tuple(knowledge), tuple(changes), accepted, rejected
+    )
+
+
+@dataclass(frozen=True, slots=True)
+class MemoryRevision:
+    previous_snapshot_id: str | None
+    current_snapshot_id: str
+    added_evidence_ids: tuple[str, ...]
+    removed_evidence_ids: tuple[str, ...]
+    changed_evidence_ids: tuple[str, ...]
+    status: str
+
+
+@dataclass(frozen=True, slots=True)
+class FiveMemorySnapshot:
+    """Vue cohérente des cinq mémoires construites sur le même jeu de preuves."""
+    knowledge_snapshot: KnowledgeSnapshot
+    championship: tuple[LearnedKnowledge, ...]
+    clubs: tuple[LearnedKnowledge, ...]
+    mercato: tuple[LearnedKnowledge, ...]
+    players: tuple[LearnedKnowledge, ...]
+    longitudinal_changes: tuple[KnowledgeChange, ...]
+    revision: MemoryRevision
+    evidence_fingerprints: tuple[tuple[str, str], ...]
+
+
+def build_five_memory_snapshot(
+    observations: Sequence[KnowledgeObservation],
+    decision_time: datetime,
+    *,
+    previous_snapshot: FiveMemorySnapshot | None = None,
+) -> FiveMemorySnapshot:
+    """Construit les cinq mémoires sur un même instantané de preuves certifiées.
+
+    Les quatre mémoires métier sont des vues strictement séparées. La cinquième,
+    longitudinale, compare les connaissances entre saisons/phases consécutives.
+    Si de nouvelles preuves arrivent, un nouvel instantané est recalculé et une
+    révision explicite indique les preuves ajoutées, retirées ou corrigées.
+    Aucun ancien instantané n'est modifié ni persisté automatiquement.
+    """
+    snapshot = build_knowledge_snapshot(observations, decision_time)
+    groups: dict[str, list[LearnedKnowledge]] = {
+        "championship": [], "clubs": [], "mercato": [], "players": []
+    }
+    for item in snapshot.knowledge:
+        if item.scope_type == "championship":
+            groups["championship"].append(item)
+        elif item.scope_type == "player":
+            groups["players"].append(item)
+        elif item.dimension.startswith("mercato."):
+            groups["mercato"].append(item)
+        else:
+            groups["clubs"].append(item)
+
+    accepted = [
+        row for row in observations
+        if admissible_before(row.provenance, decision_time)
+    ]
+    fingerprints: dict[str, str] = {}
+    for row in accepted:
+        payload = {
+            "competition_id": row.competition_id,
+            "scope_type": row.scope_type,
+            "scope_id": row.scope_id,
+            "dimension": row.dimension,
+            "season_id": row.season_id,
+            "season_order": row.season_order,
+            "phase": row.phase,
+            "value": row.value,
+            "source": row.provenance.source,
+            "observed_at": row.provenance.observed_at.isoformat(),
+            "available_at": row.provenance.available_at.isoformat(),
+            "certified": row.provenance.certified,
+            "definition_version": row.provenance.definition_version,
+        }
+        fingerprints[row.observation_id] = hashlib.sha256(json.dumps(
+            payload, sort_keys=True, separators=(",", ":")
+        ).encode("utf-8")).hexdigest()
+
+    previous = dict(previous_snapshot.evidence_fingerprints) if previous_snapshot else {}
+    current_ids, previous_ids = set(fingerprints), set(previous)
+    added = tuple(sorted(current_ids - previous_ids))
+    removed = tuple(sorted(previous_ids - current_ids))
+    changed = tuple(sorted(
+        key for key in current_ids & previous_ids
+        if fingerprints[key] != previous[key]
+    ))
+    if previous_snapshot is None:
+        status = "initial_snapshot"
+    elif snapshot.snapshot_id == previous_snapshot.knowledge_snapshot.snapshot_id:
+        status = "unchanged"
+    elif added or removed or changed:
+        status = "revised_with_new_or_corrected_evidence"
+    else:
+        status = "recomputed_without_evidence_change"
+    revision = MemoryRevision(
+        previous_snapshot.knowledge_snapshot.snapshot_id if previous_snapshot else None,
+        snapshot.snapshot_id, added, removed, changed, status,
+    )
+    return FiveMemorySnapshot(
+        snapshot, tuple(groups["championship"]), tuple(groups["clubs"]),
+        tuple(groups["mercato"]), tuple(groups["players"]),
+        snapshot.changes, revision, tuple(sorted(fingerprints.items())),
     )
