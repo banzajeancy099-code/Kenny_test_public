@@ -105,7 +105,9 @@ def test_observed_after_available_is_not_reviewable(tmp_path):
     dataset, evidence = write_inputs(tmp_path, rows)
     data = json.loads(evidence.read_text())
     record = next(x for x in data["evidence"] if x["feature_name"] == "home_form" and x["event_id"] == "m0")
-    record["observed_at"] = record["available_at"]
+    record["observed_at"] = (
+        datetime.fromisoformat(record["available_at"]) + timedelta(minutes=1)
+    ).isoformat()
     evidence.write_text(json.dumps(data))
     report = build_report(dataset, evidence, "362")
     assert "home_form" not in report["candidate_features_reviewable"]
