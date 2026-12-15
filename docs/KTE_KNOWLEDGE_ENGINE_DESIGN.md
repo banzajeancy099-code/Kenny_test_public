@@ -44,3 +44,16 @@ Les adaptateurs ne certifient pas une source. Ils exigent une `Provenance` audit
 - Les connaissances actuelles sont descriptives, pas une preuve de causalité.
 - Les faits `club.current_tracking.*` de 2026/27 ne sont jamais comparés aux dimensions historiques `club.*` ; le suivi courant ne peut donc pas modifier les deltas 2023/24–2025/26.
 - Le moteur prédictif reste bloqué jusqu'à certification complète, validation chronologique indépendante et autorisation explicite.
+
+
+## Stockage versionné des cinq mémoires
+
+`memory_store.py` fournit `FiveMemoryStore`, un stockage local explicite et append-only :
+- chaque snapshot est écrit dans `snapshots/<snapshot_id>.json` ; les versions existantes ne sont jamais remplacées ;
+- un manifeste conserve les observations complètes, y compris les preuves rejetées, avec source, date observée, date de disponibilité, certification et version de définition ;
+- le payload possède une empreinte SHA-256 recalculée à la lecture ;
+- les écritures utilisent un fichier temporaire, `fsync` puis remplacement atomique ; `latest.json` est lui aussi remplacé atomiquement ;
+- `load(snapshot_id)` récupère une version précise ; `load()` récupère la dernière ;
+- la lecture reconstruit les connaissances depuis le manifeste et vérifie l'identifiant, l'empreinte et la liste des preuves.
+
+Le stockage ne s'active pas automatiquement : l'appelant doit fournir explicitement un répertoire local. Il ne fait aucun accès réseau, aucune connexion Neon et aucun chargement de données historiques. Le format porte un numéro de schéma pour permettre les migrations futures. Les fichiers doivent être protégés par les permissions du système hôte et sauvegardés hors du dépôt public si les données sont sensibles.
