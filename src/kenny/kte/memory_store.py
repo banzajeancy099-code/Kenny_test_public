@@ -284,3 +284,110 @@ class FiveMemoryStore:
         if dict(rebuilt.evidence_fingerprints) != dict(snapshot.evidence_fingerprints):
             raise ValueError("snapshot_evidence_manifest_mismatch")
         return StoredMemoryArtifact(snapshot, observations, checksum, SCHEMA_VERSION)
+
+
+@dataclass(frozen=True, slots=True)
+class SelectedMemory:
+    """Résultat d'une requête ciblée dans un snapshot vérifié."""
+
+    snapshot_id: str
+    domain: str
+    knowledge: tuple[LearnedKnowledge, ...]
+    changes: tuple[KnowledgeChange, ...]
+    observations: tuple[KnowledgeObservation, ...]
+
+
+def _matches_knowledge(
+    row: LearnedKnowledge, *, competition_id: str | None, scope_id: str | None,
+    season_id: str | None, phase: int | None, dimension_prefix: str | None,
+) -> bool:
+    return (
+        (competition_id is None or row.competition_id == competition_id)
+        and (scope_id is None or row.scope_id == scope_id)
+        and (season_id is None or row.season_id == season_id)
+        and (phase is None or row.phase == phase)
+        and (dimension_prefix is None or row.dimension.startswith(dimension_prefix))
+    )
+
+
+def _matches_change(
+    row: KnowledgeChange, *, competition_id: str | None, scope_id: str | None,
+    season_id: str | None, phase: int | None, dimension_prefix: str | None,
+) -> bool:
+    return (
+        (competition_id is None or row.competition_id == competition_id)
+        and (scope_id is None or row.scope_id == scope_id)
+        and (season_id is None or season_id in (row.from_season, row.to_season))
+        and (phase is None or row.phase == phase)
+        and (dimension_prefix is None or row.dimension.startswith(dimension_prefix))
+    )
+
+
+def _select_memory(
+    self: FiveMemoryStore, domain: str, *, snapshot_id: str | None = None,
+    competition_id: str | None = None, scope_id: str | None = None,
+    season_id: str | None = None, phase: int | None = None,
+    dimension_prefix: str | None = None,
+) -> SelectedMemory:
+    """Récupère un domaine sans parcourir les autres versions du stockage.
+
+    Le snapshot choisi est vérifié intégralement avant filtrage. Les quatre
+    domaines métier restent disjoints ; la vue longitudinale est un rapport
+    de changements et non une cinquième source de faits indépendante.
+    """
+    domains = {"championship", "clubs", "mercato", "players", "longitudinal"}
+    if domain not in domains:
+        raise ValueError("invalid_memory_domain")
+    if phase is not None and phase not in range(1, 7):
+        raise ValueError("phase_must_be_between_1_and_6")
+    artifact = self.load(snapshot_id)
+    snap = artifact.snapshot
+    if domain == "championship":
+        source = snap.championship
+        expected_scope = "championship"
+        prefix = dimension_prefix
+    elif domain == "clubs":
+        source = tuple(x for x in snap.clubs if not x.dimension.startswith("mercato."))
+        expected_scope = "club"
+        prefix = dimension_prefix
+    elif domain == "mercato":
+        source = snap.mercato
+        expected_scope = "club"
+        prefix = dimension_prefix or "mercato."
+        if not prefix.startswith("mercato."):
+            raise ValueError("mercato_dimension_must_use_mercato_prefix")
+    elif domain == "players":
+        source = snap.players
+        expected_scope = "player"
+        prefix = dimension_prefix
+    else:
+        source = ()
+        expected_scope = None
+        prefix = dimension_prefix
+
+    if domain == "longitudinal":
+        changes = tuple(x for x in snap.longitudinal_changes
+                        if _matches_change(x, competition_id=competition_id,
+                                           scope_id=scope_id, season_id=season_id,
+                                           phase=phase, dimension_prefix=prefix))
+        related = tuple(x for x in snap.knowledge_snapshot.knowledge
+                        if _matches_knowledge(x, competition_id=competition_id,
+                                              scope_id=scope_id, season_id=season_id,
+                                              phase=phase, dimension_prefix=prefix))
+        selected_ids = {oid for item in related for oid in item.evidence_ids}
+        observations = tuple(x for x in artifact.observations if x.observation_id in selected_ids)
+        return SelectedMemory(snap.knowledge_snapshot.snapshot_id, domain,
+                              related, changes, observations)
+
+    selected = tuple(x for x in source
+                     if x.scope_type == expected_scope
+                     and _matches_knowledge(x, competition_id=competition_id,
+                                            scope_id=scope_id, season_id=season_id,
+                                            phase=phase, dimension_prefix=prefix))
+    selected_ids = {oid for item in selected for oid in item.evidence_ids}
+    observations = tuple(x for x in artifact.observations if x.observation_id in selected_ids)
+    return SelectedMemory(snap.knowledge_snapshot.snapshot_id, domain,
+                          selected, (), observations)
+
+
+FiveMemoryStore.select = _select_memory
