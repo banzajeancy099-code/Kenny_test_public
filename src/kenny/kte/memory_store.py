@@ -391,3 +391,182 @@ def _select_memory(
 
 
 FiveMemoryStore.select = _select_memory
+
+
+    def save_sharded(
+        self, snapshot: FiveMemorySnapshot, observations: Sequence[KnowledgeObservation]
+    ) -> StoredMemoryArtifact:
+        """Sauvegarde le snapshot et ses fragments physiques par connaissance."""
+        artifact = self.save(snapshot, observations)
+        snapshot_id = snapshot.knowledge_snapshot.snapshot_id
+        shard_root = self.root / "shards" / snapshot_id
+        accepted_by_id = {row.observation_id: row for row in observations}
+        domains = {
+            "championship": snapshot.championship,
+            "clubs": tuple(x for x in snapshot.clubs if not x.dimension.startswith("mercato.")),
+            "mercato": snapshot.mercato,
+            "players": snapshot.players,
+        }
+        entries: list[dict[str, Any]] = []
+
+        def write_shard(domain: str, metadata: dict[str, Any], payload: dict[str, Any]) -> None:
+            body = {"format": "kte-memory-shard", "schema_version": SCHEMA_VERSION,
+                    "snapshot_id": snapshot_id, "domain": domain, "metadata": metadata,
+                    "payload": payload}
+            checksum = hashlib.sha256(_canonical(body)).hexdigest()
+            envelope = {**body, "checksum_sha256": checksum}
+            shard_key = hashlib.sha256(_canonical(metadata) + domain.encode("utf-8")).hexdigest()
+            relative = Path("shards") / snapshot_id / domain / f"{shard_key}.json"
+            destination = self.root / relative
+            encoded = _canonical(envelope) + b"\\n"
+            if destination.exists():
+                existing = json.loads(destination.read_text(encoding="utf-8"))
+                if existing != envelope:
+                    raise FileExistsError("immutable_memory_shard_conflict")
+            else:
+                self._atomic_write(destination, encoded)
+            entries.append({**metadata, "domain": domain, "path": relative.as_posix(),
+                            "checksum_sha256": checksum})
+
+        knowledge_by_key: dict[tuple[Any, ...], LearnedKnowledge] = {}
+        for domain, rows in domains.items():
+            for row in rows:
+                key = (row.competition_id, row.scope_type, row.scope_id, row.dimension,
+                       row.season_id, row.phase)
+                knowledge_by_key[key] = row
+                linked = [accepted_by_id[x] for x in row.evidence_ids if x in accepted_by_id]
+                metadata = {
+                    "competition_id": row.competition_id, "scope_type": row.scope_type,
+                    "scope_id": row.scope_id, "season_id": row.season_id,
+                    "phase": row.phase, "dimension": row.dimension,
+                }
+                write_shard(domain, metadata, {
+                    "knowledge": _knowledge_to_dict(row), "changes": [],
+                    "observations": [_observation_to_dict(x) for x in linked],
+                })
+
+        for change in snapshot.longitudinal_changes:
+            related: list[KnowledgeObservation] = []
+            for season in (change.from_season, change.to_season):
+                key = (change.competition_id, change.scope_type, change.scope_id,
+                       change.dimension, season, change.phase)
+                item = knowledge_by_key.get(key)
+                if item:
+                    related.extend(accepted_by_id[x] for x in item.evidence_ids if x in accepted_by_id)
+            unique = {x.observation_id: x for x in related}
+            metadata = {
+                "competition_id": change.competition_id, "scope_type": change.scope_type,
+                "scope_id": change.scope_id, "season_id": change.to_season,
+                "from_season": change.from_season, "to_season": change.to_season,
+                "phase": change.phase, "dimension": change.dimension,
+            }
+            write_shard("longitudinal", metadata, {
+                "knowledge": [], "changes": [_change_to_dict(change)],
+                "observations": [_observation_to_dict(x) for x in unique.values()],
+            })
+
+        manifest_body = {
+            "format": "kte-memory-shard-manifest", "schema_version": SCHEMA_VERSION,
+            "snapshot_id": snapshot_id, "entries": entries,
+        }
+        manifest_checksum = hashlib.sha256(_canonical(manifest_body)).hexdigest()
+        manifest = {**manifest_body, "checksum_sha256": manifest_checksum}
+        manifest_path = shard_root / "manifest.json"
+        encoded_manifest = _canonical(manifest) + b"\\n"
+        if manifest_path.exists():
+            old = json.loads(manifest_path.read_text(encoding="utf-8"))
+            if old != manifest:
+                raise FileExistsError("immutable_memory_manifest_conflict")
+        else:
+            self._atomic_write(manifest_path, encoded_manifest)
+        pointer = {
+            "format": "kte-memory-shard-pointer", "schema_version": SCHEMA_VERSION,
+            "snapshot_id": snapshot_id,
+            "manifest_path": (Path("shards") / snapshot_id / "manifest.json").as_posix(),
+            "manifest_checksum_sha256": manifest_checksum,
+        }
+        self._atomic_write(self.root / "sharded-latest.json", _canonical(pointer) + b"\\n")
+        return artifact
+
+    def select_sharded(
+        self, domain: str, *, snapshot_id: str | None = None,
+        competition_id: str | None = None, scope_id: str | None = None,
+        season_id: str | None = None, phase: int | None = None,
+        dimension_prefix: str | None = None,
+    ) -> SelectedMemory:
+        """Lit seulement les fragments correspondant au périmètre demandé."""
+        domains = {"championship", "clubs", "mercato", "players", "longitudinal"}
+        if domain not in domains:
+            raise ValueError("invalid_memory_domain")
+        if phase is not None and phase not in range(1, 7):
+            raise ValueError("phase_must_be_between_1_and_6")
+        if domain == "mercato":
+            prefix = dimension_prefix or "mercato."
+            if not prefix.startswith("mercato."):
+                raise ValueError("mercato_dimension_must_use_mercato_prefix")
+        else:
+            prefix = dimension_prefix
+        if snapshot_id is None:
+            pointer_path = self.root / "sharded-latest.json"
+            if not pointer_path.is_file():
+                raise FileNotFoundError("sharded_memory_pointer_not_found")
+            pointer = json.loads(pointer_path.read_text(encoding="utf-8"))
+            if pointer.get("format") != "kte-memory-shard-pointer" or pointer.get("schema_version") != SCHEMA_VERSION:
+                raise ValueError("unsupported_sharded_pointer")
+            snapshot_id = pointer["snapshot_id"]
+            manifest_path = self.root / pointer["manifest_path"]
+            expected_manifest_checksum = pointer["manifest_checksum_sha256"]
+        else:
+            if not snapshot_id or len(snapshot_id) != 64 or any(c not in "0123456789abcdef" for c in snapshot_id):
+                raise ValueError("invalid_snapshot_id")
+            manifest_path = self.root / "shards" / snapshot_id / "manifest.json"
+            expected_manifest_checksum = None
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        body = {k: v for k, v in manifest.items() if k != "checksum_sha256"}
+        checksum = hashlib.sha256(_canonical(body)).hexdigest()
+        if (manifest.get("format") != "kte-memory-shard-manifest"
+                or manifest.get("schema_version") != SCHEMA_VERSION
+                or manifest.get("snapshot_id") != snapshot_id
+                or checksum != manifest.get("checksum_sha256")
+                or (expected_manifest_checksum is not None and checksum != expected_manifest_checksum)):
+            raise ValueError("sharded_manifest_integrity_failure")
+
+        knowledge: list[LearnedKnowledge] = []
+        changes: list[KnowledgeChange] = []
+        observations: dict[str, KnowledgeObservation] = {}
+        for entry in manifest["entries"]:
+            if entry["domain"] != domain:
+                continue
+            if competition_id is not None and entry["competition_id"] != competition_id:
+                continue
+            if scope_id is not None and entry["scope_id"] != scope_id:
+                continue
+            if season_id is not None:
+                seasons = (entry.get("from_season"), entry.get("to_season")) if domain == "longitudinal" else (entry["season_id"],)
+                if season_id not in seasons:
+                    continue
+            if phase is not None and entry["phase"] != phase:
+                continue
+            if prefix is not None and not entry["dimension"].startswith(prefix):
+                continue
+            shard_path = self.root / entry["path"]
+            envelope = json.loads(shard_path.read_text(encoding="utf-8"))
+            shard_body = {k: v for k, v in envelope.items() if k != "checksum_sha256"}
+            shard_checksum = hashlib.sha256(_canonical(shard_body)).hexdigest()
+            if (envelope.get("format") != "kte-memory-shard"
+                    or envelope.get("schema_version") != SCHEMA_VERSION
+                    or envelope.get("snapshot_id") != snapshot_id
+                    or envelope.get("domain") != domain
+                    or shard_checksum != envelope.get("checksum_sha256")
+                    or shard_checksum != entry["checksum_sha256"]):
+                raise ValueError("memory_shard_integrity_failure")
+            payload = envelope["payload"]
+            if domain == "longitudinal":
+                changes.extend(_change_from_dict(x) for x in payload["changes"])
+            else:
+                knowledge.extend(_knowledge_from_dict(x) for x in payload["knowledge"] and [payload["knowledge"]])
+            for row in payload["observations"]:
+                item = _observation_from_dict(row)
+                observations[item.observation_id] = item
+        return SelectedMemory(snapshot_id, domain, tuple(knowledge), tuple(changes),
+                              tuple(observations.values()))
