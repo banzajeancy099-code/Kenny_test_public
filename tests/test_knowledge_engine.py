@@ -142,3 +142,61 @@ def test_snapshot_fingerprint_includes_decision_time():
     row = observation("same-evidence", 2.0)
     later = NOW + timedelta(hours=1)
     assert build_knowledge_snapshot([row], NOW).snapshot_id != build_knowledge_snapshot([row], later).snapshot_id
+
+
+from kenny.kte.knowledge_engine import build_five_memory_snapshot
+
+
+def test_five_memory_snapshot_separates_all_four_domains_and_longitudinal_view():
+    rows = [
+        observation("champ", 2.4, scope_type="championship", scope_id="league-A",
+                    scope="league-A", dimension="championship.goals_per_match"),
+        observation("club", 1.8, scope_type="club", scope_id="club-1",
+                    dimension="club.points_per_match"),
+        observation("transfer", 0.5, scope_type="club", scope_id="club-1",
+                    dimension="mercato.transfer_impact.club.points_per_match.delta"),
+        observation("player", 900, scope_type="player", scope_id="player-1",
+                    dimension="player.contribution.minutes"),
+    ]
+    result = build_five_memory_snapshot(rows, NOW)
+    assert len(result.championship) == 1
+    assert len(result.clubs) == 1
+    assert len(result.mercato) == 1
+    assert len(result.players) == 1
+    assert result.longitudinal_changes == result.knowledge_snapshot.changes
+    assert result.revision.status == "initial_snapshot"
+    assert set(dict(result.evidence_fingerprints)) == {"champ", "club", "transfer", "player"}
+
+
+def test_five_memory_snapshot_marks_added_and_corrected_evidence():
+    first = build_five_memory_snapshot([observation("stable", 1.0)], NOW)
+    revised = build_five_memory_snapshot(
+        [observation("stable", 2.0), observation("new-proof", 3.0)],
+        NOW, previous_snapshot=first,
+    )
+    assert revised.revision.added_evidence_ids == ("new-proof",)
+    assert revised.revision.changed_evidence_ids == ("stable",)
+    assert revised.revision.removed_evidence_ids == ()
+    assert revised.revision.status == "revised_with_new_or_corrected_evidence"
+
+
+def test_five_memory_snapshot_marks_removed_evidence_without_mutating_previous():
+    first = build_five_memory_snapshot(
+        [observation("keep", 1.0), observation("remove", 2.0)], NOW
+    )
+    revised = build_five_memory_snapshot(
+        [observation("keep", 1.0)], NOW, previous_snapshot=first
+    )
+    assert revised.revision.removed_evidence_ids == ("remove",)
+    assert first.revision.status == "initial_snapshot"
+    assert len(first.knowledge_snapshot.knowledge[0].evidence_ids) == 2
+
+
+def test_longitudinal_engine_does_not_compare_across_missing_season():
+    rows = [
+        observation("s1", 1.0, season="2023/24", order=0),
+        observation("s3", 4.0, season="2025/26", order=2),
+    ]
+    result = build_knowledge_snapshot(rows, NOW)
+    assert result.knowledge
+    assert result.changes == ()
