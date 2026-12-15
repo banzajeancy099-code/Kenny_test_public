@@ -144,3 +144,61 @@ def test_under_documented_championship_phase_is_not_learned():
         expected_fixture_count=4, minimum_matches_per_phase=2
     )
     assert facts == ()
+
+
+from kenny.kte.memory_layers import build_club_season_facts
+from kenny.kte.club_longitudinal_memory import ClubSeasonSnapshot
+from kenny.kte.knowledge_engine import build_knowledge_snapshot
+
+
+def test_club_season_facts_feed_historical_knowledge_and_keep_current_separate():
+    rows = [
+        ClubSeasonSnapshot("league-a", "club-1", "2023/24", 0, 30, 60, 45, 30, 5, P),
+        ClubSeasonSnapshot("league-a", "club-1", "2024/25", 1, 30, 45, 40, 35, 8, P),
+        ClubSeasonSnapshot("league-a", "club-1", "2025/26", 2, 30, 75, 60, 25, 2, P),
+        ClubSeasonSnapshot("league-a", "club-1", "2026/27", 3, 12, 24, 20, 12, 4, P),
+    ]
+    facts = build_club_season_facts(rows, NOW)
+    observations = adapt_memory_facts(facts, NOW)
+    snapshot = build_knowledge_snapshot(observations, NOW)
+
+    ppm = [item for item in snapshot.knowledge
+           if item.dimension == "club.points_per_match"]
+    assert [item.season_id for item in ppm] == ["2023/24", "2024/25", "2025/26"]
+    assert [round(item.numeric_mean, 3) for item in ppm] == [2.0, 1.5, 2.5]
+    assert [change.numeric_mean_delta for change in snapshot.changes
+            if change.dimension == "club.points_per_match"] == [-0.5, 1.0]
+
+    current = [item for item in snapshot.knowledge
+               if item.dimension == "club.current_tracking.points_per_match"]
+    assert len(current) == 1
+    assert current[0].season_id == "2026/27"
+    assert not any(change.to_season == "2026/27" for change in snapshot.changes)
+
+
+def test_club_facts_preserve_nulls_and_reject_wrong_season_order():
+    row = ClubSeasonSnapshot("league-a", "club-1", "2023/24", 0, 0,
+                             None, None, None, None, P)
+    assert build_club_season_facts([row], NOW) == (
+        MemoryFact("club:league-a:club-1:2023/24:matches_played",
+                   "league-a", "club", "club-1", "club.matches_played",
+                   "2023/24", 0, 0, P),
+    )
+    wrong = ClubSeasonSnapshot("league-a", "club-1", "2024/25", 0, 10,
+                               20, 10, 5, 4, P)
+    with pytest.raises(ValueError, match="club_season_order_mismatch"):
+        build_club_season_facts([wrong], NOW)
+
+
+def test_club_facts_never_merge_different_competitions_or_clubs():
+    rows = [
+        ClubSeasonSnapshot("league-a", "club-1", "2023/24", 0, 10, 20, 10, 5, 4, P),
+        ClubSeasonSnapshot("league-b", "club-1", "2023/24", 0, 10, 30, 10, 5, 3, P),
+        ClubSeasonSnapshot("league-a", "club-2", "2023/24", 0, 10, 40, 10, 5, 2, P),
+    ]
+    result = build_knowledge_snapshot(
+        adapt_memory_facts(build_club_season_facts(rows, NOW), NOW), NOW
+    )
+    assert {(x.competition_id, x.scope_id) for x in result.knowledge} == {
+        ("league-a", "club-1"), ("league-b", "club-1"), ("league-a", "club-2")
+    }
