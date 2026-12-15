@@ -135,7 +135,7 @@ def audit_historical_data(
         by_key[(item.event_id, item.feature_name)].append(item)
 
     findings: list[AuditFinding] = []
-    feature_names = sorted({item.feature_name for item in evidence_rows})
+    feature_names = sorted(set(expected_features) | {item.feature_name for item in evidence_rows})
     for match in sorted(match_map.values(), key=lambda x: (x.kickoff_utc, x.event_id)):
         cutoff = match.kickoff_utc - timedelta(hours=cutoff_hours)
         for feature in feature_names:
