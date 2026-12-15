@@ -15,12 +15,12 @@ def write_inputs(tmp_path: Path, records, expected_features=None):
     dataset = tmp_path / "matches.csv"
     with dataset.open("w", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(handle, fieldnames=[
-            "event_id", "season_id", "kickoff_utc", "home_form",
+            "event_id", "season_id", "kickoff_utc", "home_form", "target_over_2_5",
         ])
         writer.writeheader()
         writer.writerow({
             "event_id": "target", "season_id": "2023/24",
-            "kickoff_utc": KICKOFF.isoformat(), "home_form": "0.5",
+            "kickoff_utc": KICKOFF.isoformat(), "home_form": "0.5", "target_over_2_5": "1",
         })
     evidence = tmp_path / "evidence.json"
     evidence.write_text(json.dumps({
@@ -122,7 +122,7 @@ def test_duplicate_evidence_id_is_rejected(tmp_path):
 
 
 def test_target_label_cannot_be_declared_as_predictor(tmp_path):
-    with pytest.raises(ValueError, match="invalid_predictor_evidence_role"):
+    with pytest.raises(ValueError, match="invalid_target_label_evidence"):
         run_validation(tmp_path, [proof(role="target_label")])
 
 
