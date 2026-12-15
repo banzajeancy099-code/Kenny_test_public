@@ -124,3 +124,21 @@ def test_duplicate_evidence_id_is_rejected(tmp_path):
 def test_target_label_cannot_be_declared_as_predictor(tmp_path):
     with pytest.raises(ValueError, match="invalid_predictor_evidence_role"):
         run_validation(tmp_path, [proof(role="target_label")])
+
+
+
+def test_target_label_can_share_registry_but_is_never_a_predictor(tmp_path):
+    label = {
+        "evidence_id": "label-target",
+        "event_id": "target",
+        "feature_name": "target_over_2_5",
+        "role": "target_label",
+        "source": "official-result",
+        "evidence_ref": "archive://result/target",
+        "available_at": (KICKOFF + timedelta(hours=2)).isoformat(),
+        "observed_at": (KICKOFF + timedelta(hours=2, minutes=1)).isoformat(),
+        "certified": True,
+    }
+    accepted, audit = run_validation(tmp_path, [proof(), label])
+    assert accepted == ["home_form"]
+    assert "target_over_2_5" not in audit
