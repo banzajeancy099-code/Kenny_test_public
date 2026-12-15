@@ -130,6 +130,8 @@ def validate_feature_evidence(
         event_id = proof.get("event_id")
         name = proof.get("feature_name")
         role = proof.get("role")
+        if not isinstance(name, str) or not name.strip():
+            raise ValueError("evidence_feature_name_required")
         source = proof.get("source")
         evidence_ref = proof.get("evidence_ref")
         evidence_id = proof.get("evidence_id")
