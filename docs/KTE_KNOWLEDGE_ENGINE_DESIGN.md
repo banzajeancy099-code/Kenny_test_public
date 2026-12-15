@@ -40,7 +40,7 @@ Les adaptateurs ne certifient pas une source. Ils exigent une `Provenance` audit
 ## Limites actuelles
 
 - Les adaptateurs normalisent les faits fournis ; ils ne collectent pas automatiquement les données des API et ne valident pas les documents sources.
-- Les snapshots et leurs révisions sont en mémoire uniquement : il faut conserver explicitement l'ancien snapshot pour calculer les différences. Pas de persistance Neon, réseau, déploiement ni entraînement historique.
+- Les snapshots, révisions et consolidations sont persistés localement de façon versionnée et vérifiable. La persistance reste explicite et locale ; aucune persistance Neon, réseau, déploiement ni entraînement historique n'est activé.
 - Les connaissances actuelles sont descriptives, pas une preuve de causalité.
 - Les faits `club.current_tracking.*` de 2026/27 ne sont jamais comparés aux dimensions historiques `club.*` ; le suivi courant ne peut donc pas modifier les deltas 2023/24–2025/26.
 - Le moteur prédictif reste bloqué jusqu'à certification complète, validation chronologique indépendante et autorisation explicite.
@@ -168,3 +168,25 @@ Ces étiquettes sont descriptives et non causales. Les seuils sont configurables
 ils doivent être adaptés à la définition et à l'unité de chaque métrique avant
 tout usage opérationnel. Aucun moteur prédictif, collecte API, accès Neon,
 écriture de données métier ou entraînement historique n'est déclenché.
+
+
+### Persistance et récupération de la consolidation
+
+Chaque appel de sauvegarde d'un snapshot via `FiveMemoryStore.save()`,
+`save_sharded()` ou la révision incrémentale écrit également une consolidation
+immuable dans `consolidations/<snapshot_id>.json`. Le fichier contient la
+classification, les valeurs saisonnières et les identifiants des preuves,
+avec un checksum SHA-256 lié au snapshot.
+
+`load_consolidated(snapshot_id)` vérifie le checksum puis reconstruit la
+consolidation depuis les observations du snapshot pour contrôler son contenu.
+`select_consolidated()` permet de filtrer par championnat, type d'entité,
+identifiant de club/joueur, dimension, phase ou classification. Une correction
+ou une nouvelle preuve produit une nouvelle consolidation associée au nouveau
+snapshot ; les versions antérieures restent inchangées.
+
+Les tendances numériques et catégorielles sont évaluées sur des saisons
+suffisamment documentées et strictement consécutives. Une saison manquante ou
+insuffisamment documentée interrompt la série ; aucune comparaison ne saute
+une saison absente. Cette consolidation reste descriptive, sans causalité,
+prédiction ni activation automatique.
