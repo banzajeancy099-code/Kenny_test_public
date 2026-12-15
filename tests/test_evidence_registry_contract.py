@@ -83,3 +83,12 @@ def test_duplicate_evidence_id_rejected_by_historical_audit(tmp_path):
     matches, evidence = load_audit_inputs(matches_path, registry_path)
     with pytest.raises(ValueError, match="duplicate_evidence_id"):
         audit_historical_data(matches, evidence)
+
+
+def test_incomplete_retrospective_source_is_quarantined_not_crashing(tmp_path):
+    record = complete_proof(role="retrospective_fact")
+    matches_path, registry_path = make_contract(tmp_path, record)
+    matches, evidence = load_audit_inputs(matches_path, registry_path)
+    report = audit_historical_data(matches, evidence, expected_features=["home_form"])
+    assert report["findings_detail"][0]["status"] == "QUARANTINED"
+    assert report["findings_detail"][0]["reason"] == "retrospective_source_metadata_missing"
