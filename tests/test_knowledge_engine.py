@@ -476,3 +476,65 @@ def test_revision_rejects_unknown_retraction_and_stale_base(tmp_path):
     store.revise([later], NOW)
     with pytest.raises(ValueError, match="revision_base_is_not_latest"):
         store.revise([], NOW, previous_snapshot_id=first.knowledge_snapshot.snapshot_id)
+
+
+def test_incremental_revision_reuses_unaffected_shard_and_only_rebuilds_touched_series(tmp_path, monkeypatch):
+    store = FiveMemoryStore(tmp_path / "incremental")
+    rows = [
+        observation("a1", 1.0, scope_type="club", scope_id="club-A",
+                    scope="league-A", dimension="club.points"),
+        observation("b1", 8.0, scope_type="club", scope_id="club-B",
+                    scope="league-A", dimension="club.points"),
+        observation("p1", 90, scope_type="player", scope_id="player-A",
+                    scope="league-A", dimension="player.minutes"),
+    ]
+    first = build_five_memory_snapshot(rows, NOW)
+    store.save_sharded(first, rows)
+    old_manifest = json.loads((tmp_path / "incremental" / "shards" /
+                               first.knowledge_snapshot.snapshot_id / "manifest.json").read_text())
+    old_b = next(x for x in old_manifest["entries"] if x["scope_id"] == "club-B")
+    old_b_path = tmp_path / "incremental" / old_b["path"]
+    old_bytes = old_b_path.read_bytes()
+
+    import kenny.kte.memory_store as module
+    original = module.revise_five_memory_snapshot_incremental
+    seen = []
+    def spy(previous, all_rows, decision_time, affected_series):
+        seen.extend(sorted(affected_series))
+        return original(previous, all_rows, decision_time, affected_series)
+    monkeypatch.setattr(module, "revise_five_memory_snapshot_incremental", spy)
+    result = store.revise([
+        observation("a2", 2.0, scope_type="club", scope_id="club-A",
+                    scope="league-A", dimension="club.points")
+    ], NOW)
+    assert result.changed
+    assert seen == [("league-A", "club", "club-A", "club.points", None)]
+    new_manifest = json.loads((tmp_path / "incremental" / "shards" /
+                               result.artifact.snapshot.knowledge_snapshot.snapshot_id / "manifest.json").read_text())
+    reused = next(x for x in new_manifest["entries"] if x["scope_id"] == "club-B")
+    assert reused["origin_snapshot_id"] == first.knowledge_snapshot.snapshot_id
+    assert reused["path"] == old_b["path"]
+    assert old_b_path.read_bytes() == old_bytes
+    assert {x.observation_id for x in store.select_sharded("clubs", scope_id="club-B").observations} == {"b1"}
+    assert store.select_sharded("clubs", scope_id="club-A").knowledge[0].observations == 2
+
+
+def test_incremental_result_equals_full_rebuild_for_affected_longitudinal_series(tmp_path):
+    store = FiveMemoryStore(tmp_path / "incremental-equality")
+    rows = [
+        observation("a1", 1.0, scope_type="club", scope_id="club-A",
+                    scope="league-A", dimension="club.points"),
+        observation("a2", 2.0, scope_type="club", scope_id="club-A",
+                    scope="league-A", season="2024/25", order=1, dimension="club.points"),
+        observation("b1", 8.0, scope_type="club", scope_id="club-B",
+                    scope="league-A", dimension="club.points"),
+    ]
+    first = build_five_memory_snapshot(rows, NOW)
+    store.save_sharded(first, rows)
+    result = store.revise([
+        observation("a3", 4.0, scope_type="club", scope_id="club-A",
+                    scope="league-A", season="2024/25", order=1, dimension="club.points")
+    ], NOW)
+    full = build_five_memory_snapshot(result.artifact.observations, NOW,
+                                      previous_snapshot=first)
+    assert result.artifact.snapshot == full
