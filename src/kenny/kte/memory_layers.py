@@ -225,6 +225,8 @@ def build_championship_phase_facts(
         "home_goals_per_match": lambda rows: sum(x.home_goals for x in rows) / len(rows),
         "away_goals_per_match": lambda rows: sum(x.away_goals for x in rows) / len(rows),
         "btts_frequency": lambda rows: sum(x.home_goals > 0 and x.away_goals > 0 for x in rows) / len(rows),
+        "over_2_5_frequency": lambda rows: sum(x.home_goals + x.away_goals >= 3 for x in rows) / len(rows),
+        "under_2_5_frequency": lambda rows: sum(x.home_goals + x.away_goals < 3 for x in rows) / len(rows),
     }
     for phase, rows in sorted(groups.items()):
         if len(rows) < minimum_matches_per_phase:
@@ -232,7 +234,7 @@ def build_championship_phase_facts(
         latest_observed = max(x.provenance.observed_at for x in rows)
         latest_available = max(x.provenance.available_at for x in rows)
         aggregate_provenance = Provenance(
-            source="kte_certified_championship_phase_aggregate",
+            source="kte_certified_championship_phase_aggregate:" + ",".join(sorted(x.match_id for x in rows)),
             observed_at=latest_observed,
             available_at=max(latest_available, schedule_provenance.available_at),
             certified=True,
