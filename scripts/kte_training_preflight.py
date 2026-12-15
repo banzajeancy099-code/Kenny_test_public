@@ -205,6 +205,18 @@ def build_report(dataset: Path, evidence_path: Path, expected_season: str | None
         raise ValueError("missing_or_duplicate_event_ids")
     if any(any(token in col.lower() for token in FORBIDDEN) for col in rows[0]):
         raise ValueError("forbidden_h2h_odds_or_market_columns_present")
+    # The preflight is run once per championship. Never silently combine leagues,
+    # cups, friendlies, or differently typed competitions in one model lot.
+    for kind_field in ("competition_kind", "match_type"):
+        if kind_field in rows[0]:
+            kinds = {r[kind_field].strip().lower() for r in rows if r.get(kind_field)}
+            if kinds and kinds != {"league"}:
+                raise ValueError(f"non_league_or_mixed_competition_kind:{sorted(kinds)}")
+    for competition_field in ("competition_id", "league"):
+        if competition_field in rows[0]:
+            competitions = {r[competition_field].strip() for r in rows if r.get(competition_field)}
+            if len(competitions) > 1:
+                raise ValueError(f"multiple_competitions_in_one_lot:{sorted(competitions)}")
     target_counts = validate_target(rows)
     partitions = chronological_partitions(rows)
     features, evidence_audit = validate_feature_evidence(rows, evidence_path)
