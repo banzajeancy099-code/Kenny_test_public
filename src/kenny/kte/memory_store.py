@@ -418,7 +418,7 @@ def _save_sharded(
         shard_key = hashlib.sha256(_canonical(metadata) + domain.encode("utf-8")).hexdigest()
         relative = Path("shards") / snapshot_id / domain / f"{shard_key}.json"
         destination = self.root / relative
-        encoded = _canonical(envelope) + b"\\n"
+        encoded = _canonical(envelope) + b"\n"
         if destination.exists():
             existing = json.loads(destination.read_text(encoding="utf-8"))
             if existing != envelope:
@@ -472,7 +472,7 @@ def _save_sharded(
     manifest_checksum = hashlib.sha256(_canonical(manifest_body)).hexdigest()
     manifest = {**manifest_body, "checksum_sha256": manifest_checksum}
     manifest_path = shard_root / "manifest.json"
-    encoded_manifest = _canonical(manifest) + b"\\n"
+    encoded_manifest = _canonical(manifest) + b"\n"
     if manifest_path.exists():
         old = json.loads(manifest_path.read_text(encoding="utf-8"))
         if old != manifest:
@@ -485,7 +485,7 @@ def _save_sharded(
         "manifest_path": (Path("shards") / snapshot_id / "manifest.json").as_posix(),
         "manifest_checksum_sha256": manifest_checksum,
     }
-    self._atomic_write(self.root / "sharded-latest.json", _canonical(pointer) + b"\\n")
+    self._atomic_write(self.root / "sharded-latest.json", _canonical(pointer) + b"\n")
     return artifact
 
 def select_sharded(
