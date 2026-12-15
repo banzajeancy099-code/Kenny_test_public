@@ -104,6 +104,7 @@ def audit_historical_data(
     evidence: Iterable[HistoricalFeatureEvidence],
     *,
     cutoff_hours: int = CUTOFF_HOURS,
+    expected_features: Iterable[str] = (),
 ) -> dict:
     """Audite chaque preuve au niveau match/variable/source avec une règle fail-closed.
 
