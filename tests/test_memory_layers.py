@@ -181,7 +181,7 @@ def test_club_facts_preserve_nulls_and_reject_wrong_season_order():
                              None, None, None, None, P)
     assert build_club_season_facts([row], NOW) == (
         MemoryFact("club:league-a:club-1:2023/24:matches_played",
-                   "league-a", "club", "club-1", "club.matches_played",
+                   "league-a", "club", "club-1", "matches_played",
                    "2023/24", 0, 0, P),
     )
     wrong = ClubSeasonSnapshot("league-a", "club-1", "2024/25", 0, 10,
