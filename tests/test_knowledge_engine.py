@@ -265,3 +265,64 @@ def test_five_memory_store_requires_explicit_snapshot_directory(tmp_path):
     store = FiveMemoryStore(tmp_path / "missing")
     with pytest.raises(FileNotFoundError, match="latest_snapshot_not_found"):
         store.load()
+
+
+def test_select_retrieves_only_requested_domain_and_its_evidence(tmp_path):
+    rows = [
+        observation("champ-A", 2.4, scope_type="championship", scope_id="league-A",
+                    scope="league-A", dimension="championship.goals", phase=1),
+        observation("club-A", 1.8, scope_type="club", scope_id="club-A",
+                    dimension="club.points", phase=1),
+        observation("mercato-A", 0.5, scope_type="club", scope_id="club-A",
+                    dimension="mercato.transfer_impact.delta", phase=1),
+        observation("player-A", 900, scope_type="player", scope_id="player-A",
+                    dimension="player.minutes", phase=1),
+        observation("club-B", 2.2, scope_type="club", scope_id="club-B",
+                    dimension="club.points", phase=2),
+    ]
+    snapshot = build_five_memory_snapshot(rows, NOW)
+    store = FiveMemoryStore(tmp_path / "kte-memory")
+    store.save(snapshot, rows)
+
+    club = store.select("clubs", competition_id="league-A", scope_id="club-A",
+                        season_id="2023/24", phase=1)
+    assert {x.dimension for x in club.knowledge} == {"club.points"}
+    assert {x.observation_id for x in club.observations} == {"club-A"}
+
+    mercato = store.select("mercato", scope_id="club-A")
+    assert {x.dimension for x in mercato.knowledge} == {"mercato.transfer_impact.delta"}
+    assert {x.observation_id for x in mercato.observations} == {"mercato-A"}
+
+    players = store.select("players", scope_id="player-A")
+    assert {x.observation_id for x in players.observations} == {"player-A"}
+    championship = store.select("championship", competition_id="league-A", phase=1)
+    assert {x.observation_id for x in championship.observations} == {"champ-A"}
+
+
+def test_select_longitudinal_view_does_not_cross_clubs_or_seasons(tmp_path):
+    rows = [
+        observation("club-a-s1", 1.0, scope_type="club", scope_id="club-A",
+                    season="2023/24", order=0, dimension="club.points"),
+        observation("club-a-s2", 2.0, scope_type="club", scope_id="club-A",
+                    season="2024/25", order=1, dimension="club.points"),
+        observation("club-b-s1", 8.0, scope_type="club", scope_id="club-B",
+                    season="2023/24", order=0, dimension="club.points"),
+        observation("club-b-s2", 9.0, scope_type="club", scope_id="club-B",
+                    season="2024/25", order=1, dimension="club.points"),
+    ]
+    snapshot = build_five_memory_snapshot(rows, NOW)
+    store = FiveMemoryStore(tmp_path / "kte-memory")
+    store.save(snapshot, rows)
+    selected = store.select("longitudinal", scope_id="club-A", season_id="2024/25")
+    assert len(selected.changes) == 1
+    assert selected.changes[0].scope_id == "club-A"
+    assert selected.changes[0].to_season == "2024/25"
+    assert {x.observation_id for x in selected.observations} == {"club-a-s2"}
+
+
+def test_select_rejects_invalid_domain_and_cross_namespace_mercato_prefix(tmp_path):
+    store = FiveMemoryStore(tmp_path / "kte-memory")
+    with pytest.raises(ValueError, match="invalid_memory_domain"):
+        store.select("everything")
+    with pytest.raises(ValueError, match="mercato_dimension_must_use_mercato_prefix"):
+        store.select("mercato", dimension_prefix="club.")
