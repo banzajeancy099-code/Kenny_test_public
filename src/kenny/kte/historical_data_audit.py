@@ -67,6 +67,8 @@ class HistoricalFeatureEvidence:
                 raise ValueError(f"{name}_required")
         if self.role not in ALLOWED_ROLES:
             raise ValueError("invalid_evidence_role")
+        if not self.evidence_id or not self.evidence_id.strip():
+            raise ValueError("evidence_id_required")
         if self.available_at is not None:
             parse_aware(self.available_at, "available_at")
         if self.observed_at is not None:
@@ -125,8 +127,12 @@ def audit_historical_data(
 
     evidence_rows = list(evidence)
     seen: set[tuple[str, str, str, str]] = set()
+    seen_ids: set[str] = set()
     by_key: dict[tuple[str, str], list[HistoricalFeatureEvidence]] = defaultdict(list)
     for item in evidence_rows:
+        if item.evidence_id in seen_ids:
+            raise ValueError(f"duplicate_evidence_id:{item.evidence_id}")
+        seen_ids.add(item.evidence_id)
         if item.event_id not in match_map:
             raise ValueError(f"evidence_references_unknown_event:{item.event_id}")
         key = (item.event_id, item.feature_name, item.role, item.source)
@@ -241,6 +247,12 @@ def load_audit_inputs(matches_path, evidence_path):
         for row in rows
     ]
     raw = json.loads(Path(evidence_path).read_text(encoding="utf-8"))
+    if not isinstance(raw, dict) or raw.get("schema_version") != 1:
+        raise ValueError("unsupported_evidence_registry_schema_version")
+    if not isinstance(raw.get("expected_features"), list) or not isinstance(raw.get("evidence"), list):
+        raise ValueError("canonical_evidence_registry_requires_expected_features_and_evidence_lists")
+    if len(raw["expected_features"]) != len(set(raw["expected_features"])):
+        raise ValueError("evidence_expected_features_must_be_unique")
     proofs = []
     for item in raw.get("evidence", []):
         proofs.append(HistoricalFeatureEvidence(
