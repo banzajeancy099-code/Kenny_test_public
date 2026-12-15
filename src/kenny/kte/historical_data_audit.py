@@ -149,10 +149,17 @@ def audit_historical_data(
                 continue
             for proof in proofs:
                 status, reason = "ACCEPTED_FOR_REVIEW", "within_three_hour_cutoff"
-                if proof.role == "target_label":
-                    status, reason = "LABEL_ONLY", "post_match_target_never_a_feature"
-                elif not proof.certified:
+                if not proof.certified:
                     status, reason = "QUARANTINED", "evidence_not_certified"
+                elif proof.role == "target_label":
+                    if proof.available_at is None:
+                        status, reason = "QUARANTINED", "label_availability_timestamp_missing"
+                    elif proof.observed_at is None:
+                        status, reason = "QUARANTINED", "label_observation_timestamp_missing"
+                    elif proof.observed_at > proof.available_at:
+                        status, reason = "QUARANTINED", "observed_after_available_timestamp"
+                    else:
+                        status, reason = "LABEL_ONLY", "post_match_target_never_a_feature"
                 elif proof.available_at is None:
                     status, reason = "QUARANTINED", "availability_timestamp_missing"
                 elif proof.observed_at is None:
