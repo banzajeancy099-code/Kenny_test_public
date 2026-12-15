@@ -916,7 +916,7 @@ def _write_consolidation(self, snapshot_id, observations, decision_time):
     checksum = hashlib.sha256(_canonical(body)).hexdigest()
     envelope = {**body, "checksum_sha256": checksum}
     path = self.root / "consolidations" / f"{snapshot_id}.json"
-    encoded = _canonical(envelope) + b"\\n"
+    encoded = _canonical(envelope) + b"\n"
     if path.exists():
         existing = json.loads(path.read_text(encoding="utf-8"))
         if existing != envelope:
