@@ -183,16 +183,18 @@ def validate_feature_evidence(
             for proof in proofs:
                 if proof.get("certified") is not True:
                     uncertified.append(event_id)
-                try:
-                    available = parse_time(proof.get("available_at", ""), "available_at")
-                except ValueError:
+                available_raw = proof.get("available_at")
+                observed_raw = proof.get("observed_at")
+                if not available_raw:
                     late.append(event_id)
                     continue
-                try:
-                    observed = parse_time(proof.get("observed_at", ""), "observed_at")
-                except ValueError:
+                if not observed_raw:
                     missing_observed.append(event_id)
                     continue
+                # Non-empty malformed timestamps fail identically to the historical
+                # audit loader; only genuinely absent timestamps become quarantine counts.
+                available = parse_time(available_raw, "available_at")
+                observed = parse_time(observed_raw, "observed_at")
                 if observed > available:
                     inconsistent_clock.append(event_id)
                 if available > cutoff:
