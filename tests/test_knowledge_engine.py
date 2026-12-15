@@ -126,3 +126,13 @@ def test_same_dimension_phase_comparison_does_not_cross_other_phases():
 def test_naive_decision_time_is_rejected():
     with pytest.raises(ValueError, match="decision_time_must_be_timezone_aware"):
         build_knowledge_snapshot([], datetime(2026, 12, 14))
+
+
+def test_snapshot_id_is_deterministic_and_changes_with_evidence():
+    one = observation("a", 1.0)
+    first = build_knowledge_snapshot([one], NOW)
+    repeated = build_knowledge_snapshot([one], NOW)
+    changed = build_knowledge_snapshot([observation("a", 2.0)], NOW)
+    assert first.snapshot_id == repeated.snapshot_id
+    assert first.snapshot_id != changed.snapshot_id
+    assert len(first.snapshot_id) == 64
