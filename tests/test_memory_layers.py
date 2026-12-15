@@ -4,7 +4,7 @@ import pytest
 
 from kenny.kte.memory_layers import (
     CURRENT_SEASON, HISTORICAL_SEASONS, MemoryFact, SeasonProgress,
-    adapt_memory_facts, assert_season_track, season_phase,
+    adapt_memory_facts, assert_season_track, season_phase, build_championship_phase_facts,
 )
 from kenny.kte.longitudinal_engines import Provenance
 
