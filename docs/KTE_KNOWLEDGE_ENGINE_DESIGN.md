@@ -57,3 +57,17 @@ Les adaptateurs ne certifient pas une source. Ils exigent une `Provenance` audit
 - la lecture reconstruit les connaissances depuis le manifeste et vérifie l'identifiant, l'empreinte et la liste des preuves.
 
 Le stockage ne s'active pas automatiquement : l'appelant doit fournir explicitement un répertoire local. Il ne fait aucun accès réseau, aucune connexion Neon et aucun chargement de données historiques. Le format porte un numéro de schéma pour permettre les migrations futures. Les fichiers doivent être protégés par les permissions du système hôte et sauvegardés hors du dépôt public si les données sont sensibles.
+
+
+### Récupération ciblée des mémoires
+
+`FiveMemoryStore.select()` permet de sélectionner un seul domaine métier :
+- `championship` : connaissances d'un championnat ;
+- `clubs` : faits du club, à l'exclusion des dimensions `mercato.*` ;
+- `mercato` : uniquement les dimensions `mercato.*`, dans le scope club ;
+- `players` : connaissances du joueur, dans son scope propre ;
+- `longitudinal` : changements documentés entre saisons.
+
+Les filtres facultatifs sont `competition_id`, `scope_id`, `season_id`, `phase` et `dimension_prefix`. Le résultat contient les connaissances sélectionnées, les changements correspondants et uniquement les observations dont les identifiants de preuve sont référencés par ces connaissances.
+
+La sélection lit et vérifie un snapshot déterminé (la dernière version par défaut, ou une version demandée). Elle ne parcourt pas toutes les versions historiques du répertoire. Le format actuel reste un fichier par snapshot : le fichier sélectionné est vérifié dans son intégralité avant le filtrage. Ce n'est donc pas encore un stockage physique en fragments indépendants par club/joueur/championnat. Aucun résultat n'est automatiquement activé ni injecté dans un autre moteur.
