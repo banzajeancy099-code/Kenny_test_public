@@ -395,3 +395,122 @@ def revise_five_memory_snapshot_incremental(
         tuple(groups["mercato"]), tuple(groups["players"]), changes,
         revision, tuple(sorted(fingerprints.items())),
     )
+
+
+@dataclass(frozen=True, slots=True)
+class ConsolidatedKnowledge:
+    """Classification descriptive d'une tendance, avec traçabilité complète."""
+    competition_id: str
+    scope_type: str
+    scope_id: str
+    dimension: str
+    phase: int | None
+    classification: str
+    seasons: tuple[str, ...]
+    seasonal_values: tuple[tuple[str, float | None, str | None, int], ...]
+    evidence_ids: tuple[str, ...]
+    status: str = "descriptive_pattern_not_causal"
+
+
+def build_consolidated_knowledge(
+    observations: Sequence[KnowledgeObservation],
+    decision_time: datetime,
+    *,
+    minimum_observations_per_season: int = 2,
+    category_share_threshold: float = 0.6,
+    numeric_relative_tolerance: float = 0.1,
+    minimum_numeric_delta: float = 0.05,
+) -> tuple[ConsolidatedKnowledge, ...]:
+    """Consolide les répétitions sans transformer une observation isolée en tendance.
+
+    Une tendance catégorielle est récurrente si la même catégorie domine
+    (part >= seuil) dans au moins deux saisons consécutives. Elle est temporaire
+    si elle domine dans une seule saison et disparaît dans une saison suivante.
+    Les séries numériques sont qualifiées de stables si leurs moyennes saisonnières
+    restent dans une tolérance relative, ou de tendance croissante/décroissante
+    si au moins trois saisons consécutives évoluent dans le même sens au-delà
+    du seuil minimal. Sinon elles restent changeantes ou insuffisamment documentées.
+    Les périmètres, dimensions et phases ne sont jamais fusionnés.
+    """
+    if decision_time.tzinfo is None or decision_time.utcoffset() is None:
+        raise ValueError("decision_time_must_be_timezone_aware")
+    if minimum_observations_per_season < 1:
+        raise ValueError("minimum_observations_per_season_must_be_positive")
+    if not 0.5 < category_share_threshold <= 1:
+        raise ValueError("category_share_threshold_out_of_range")
+    if numeric_relative_tolerance < 0 or minimum_numeric_delta < 0:
+        raise ValueError("numeric_thresholds_must_be_nonnegative")
+
+    grouped: dict[tuple[str, str, str, str, int | None], dict[str, list[KnowledgeObservation]]] = defaultdict(lambda: defaultdict(list))
+    seen: set[str] = set()
+    for row in observations:
+        if row.observation_id in seen:
+            raise ValueError("duplicate_observation_id")
+        seen.add(row.observation_id)
+        if not admissible_before(row.provenance, decision_time):
+            continue
+        key = (row.competition_id, row.scope_type, row.scope_id, row.dimension, row.phase)
+        grouped[key][row.season_id].append(row)
+
+    output = []
+    for key, seasons_map in sorted(grouped.items(), key=lambda item: tuple("" if x is None else str(x) for x in item[0])):
+        seasons = sorted(seasons_map, key=lambda season: (
+            min(x.season_order for x in seasons_map[season]), season
+        ))
+        orders = [min(x.season_order for x in seasons_map[s]) for s in seasons]
+        if len(set(orders)) != len(orders):
+            raise ValueError("duplicate_season_order_in_consolidation_series")
+        seasonal = []
+        valid = []
+        for season in seasons:
+            rows = seasons_map[season]
+            nums = [float(x.value) for x in rows if isinstance(x.value, (int, float)) and not isinstance(x.value, bool)]
+            cats = Counter(str(x.value) for x in rows if isinstance(x.value, str))
+            dominant = None
+            if cats:
+                category, count = sorted(cats.items(), key=lambda x: (-x[1], x[0]))[0]
+                if count / sum(cats.values()) >= category_share_threshold:
+                    dominant = category
+            mean = sum(nums) / len(nums) if nums else None
+            enough = len(rows) >= minimum_observations_per_season
+            seasonal.append((season, mean, dominant, len(rows)))
+            if enough:
+                valid.append((season, mean, dominant, min(x.season_order for x in rows)))
+        classification = "insufficient_evidence"
+        if len(valid) >= 2:
+            cat_rows = [(s, c, o) for s, _, c, o in valid if c is not None]
+            if len(cat_rows) >= 2:
+                recurring = any(
+                    cat_rows[i][1] == cat_rows[i + 1][1]
+                    and cat_rows[i + 1][2] == cat_rows[i][2] + 1
+                    for i in range(len(cat_rows) - 1)
+                )
+                if recurring:
+                    classification = "recurring_category"
+                elif len(cat_rows) == 1 or (len(cat_rows) >= 2 and len({x[1] for x in cat_rows}) > 1):
+                    classification = "temporary_or_changing_category"
+            numeric_rows = [(s, m, o) for s, m, _, o in valid if m is not None]
+            if len(numeric_rows) >= 2 and classification == "insufficient_evidence":
+                means = [x[1] for x in numeric_rows]
+                scale = max(max(abs(x) for x in means), 1.0)
+                if max(means) - min(means) <= numeric_relative_tolerance * scale:
+                    classification = "stable_numeric_level"
+                elif len(numeric_rows) >= 3:
+                    deltas = [b - a for a, b in zip(means, means[1:])]
+                    if all(x >= minimum_numeric_delta for x in deltas):
+                        classification = "increasing_numeric_trend"
+                    elif all(x <= -minimum_numeric_delta for x in deltas):
+                        classification = "decreasing_numeric_trend"
+                    else:
+                        classification = "changing_numeric_pattern"
+                else:
+                    classification = "changing_numeric_pattern"
+        evidence = tuple(sorted(
+            row.observation_id for rows in seasons_map.values() for row in rows
+            if admissible_before(row.provenance, decision_time)
+        ))
+        output.append(ConsolidatedKnowledge(
+            key[0], key[1], key[2], key[3], key[4], classification,
+            tuple(seasons), tuple(seasonal), evidence,
+        ))
+    return tuple(output)
