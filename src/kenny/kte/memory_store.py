@@ -549,7 +549,10 @@ FiveMemoryStore.select = _select_memory
                 continue
             if prefix is not None and not entry["dimension"].startswith(prefix):
                 continue
-            shard_path = self.root / entry["path"]
+            relative_shard = Path(entry["path"])
+            if relative_shard.is_absolute() or ".." in relative_shard.parts:
+                raise ValueError("invalid_memory_shard_path")
+            shard_path = self.root / relative_shard
             envelope = json.loads(shard_path.read_text(encoding="utf-8"))
             shard_body = {k: v for k, v in envelope.items() if k != "checksum_sha256"}
             shard_checksum = hashlib.sha256(_canonical(shard_body)).hexdigest()
@@ -557,6 +560,7 @@ FiveMemoryStore.select = _select_memory
                     or envelope.get("schema_version") != SCHEMA_VERSION
                     or envelope.get("snapshot_id") != snapshot_id
                     or envelope.get("domain") != domain
+                    or envelope.get("metadata") != {k: v for k, v in entry.items() if k not in {"domain", "path", "checksum_sha256"}}
                     or shard_checksum != envelope.get("checksum_sha256")
                     or shard_checksum != entry["checksum_sha256"]):
                 raise ValueError("memory_shard_integrity_failure")
