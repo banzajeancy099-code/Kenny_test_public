@@ -98,51 +98,116 @@ def validate_target(rows: list[dict[str, str]]) -> dict[str, int]:
 def validate_feature_evidence(
     rows: list[dict[str, str]], evidence_path: Path
 ) -> tuple[list[str], dict[str, Any]]:
-    evidence = json.loads(evidence_path.read_text(encoding="utf-8"))
-    features = evidence.get("features")
-    if not isinstance(features, list) or not features:
-        raise ValueError("evidence_features_list_required")
+    """Validate the canonical flat evidence registry; never infer timestamps."""
+    payload = json.loads(evidence_path.read_text(encoding="utf-8"))
+    expected = payload.get("expected_features")
+    records = payload.get("evidence")
+    if not isinstance(expected, list) or not expected:
+        raise ValueError("evidence_expected_features_list_required")
+    if len(expected) != len(set(expected)) or not all(isinstance(x, str) and x.strip() for x in expected):
+        raise ValueError("evidence_expected_features_must_be_unique_nonempty_names")
+    if not isinstance(records, list):
+        raise ValueError("evidence_records_list_required")
+
     event_rows = {row["event_id"]: row for row in rows}
-    accepted_features: list[str] = []
+    expected_set = set(expected)
+    grouped: dict[tuple[str, str], list[dict[str, Any]]] = defaultdict(list)
+    seen_keys: set[tuple[str, str, str, str]] = set()
+    seen_ids: set[str] = set()
     audit: dict[str, Any] = {}
-    for item in features:
-        name = item.get("name")
-        if not isinstance(name, str) or not name.strip():
-            raise ValueError("evidence_feature_name_required")
+
+    for proof in records:
+        if not isinstance(proof, dict):
+            raise ValueError("evidence_record_must_be_object")
+        event_id = proof.get("event_id")
+        name = proof.get("feature_name")
+        role = proof.get("role")
+        source = proof.get("source")
+        evidence_ref = proof.get("evidence_ref")
+        evidence_id = proof.get("evidence_id")
+        if event_id not in event_rows:
+            raise ValueError(f"evidence_references_unknown_event:{event_id}")
+        if name not in expected_set:
+            raise ValueError(f"evidence_feature_not_declared:{name}")
         lowered = name.lower()
         if name in NON_FEATURE or lowered.startswith("target_") or any(x in lowered for x in FORBIDDEN):
             raise ValueError(f"forbidden_or_label_feature:{name}")
         if name not in rows[0]:
             raise ValueError(f"evidence_feature_not_in_dataset:{name}")
-        match_evidence = item.get("matches", {})
+        if role not in {"pre_match_feature", "retrospective_fact"}:
+            raise ValueError(f"invalid_predictor_evidence_role:{role}")
+        if not isinstance(source, str) or not source.strip():
+            raise ValueError("evidence_source_required")
+        if not isinstance(evidence_ref, str) or not evidence_ref.strip():
+            raise ValueError("evidence_reference_required")
+        if not isinstance(evidence_id, str) or not evidence_id.strip():
+            raise ValueError("evidence_id_required")
+        if evidence_id in seen_ids:
+            raise ValueError(f"duplicate_evidence_id:{evidence_id}")
+        seen_ids.add(evidence_id)
+        key = (event_id, name, role, source)
+        if key in seen_keys:
+            raise ValueError("duplicate_match_feature_role_source_evidence")
+        seen_keys.add(key)
+        grouped[(event_id, name)].append(proof)
+
+    accepted_features: list[str] = []
+    for name in expected:
         missing, uncertified, late, weak_refs = [], [], [], []
+        missing_observed, inconsistent_clock, invalid_history = [], [], []
         for event_id, row in event_rows.items():
-            proof = match_evidence.get(event_id)
-            if not isinstance(proof, dict):
+            proofs = grouped.get((event_id, name), [])
+            if not proofs:
                 missing.append(event_id)
                 continue
-            if proof.get("certified") is not True:
-                uncertified.append(event_id)
-            try:
-                available = parse_time(proof.get("available_at", ""), "available_at")
-                kickoff = parse_time(row["kickoff_utc"], "kickoff_utc")
-                if available > kickoff - timedelta(hours=3):
+            kickoff = parse_time(row["kickoff_utc"], "kickoff_utc")
+            cutoff = kickoff - timedelta(hours=3)
+            for proof in proofs:
+                if proof.get("certified") is not True:
+                    uncertified.append(event_id)
+                try:
+                    available = parse_time(proof.get("available_at", ""), "available_at")
+                except ValueError:
                     late.append(event_id)
-            except ValueError:
-                late.append(event_id)
-            if not proof.get("source") or not proof.get("evidence_ref"):
-                weak_refs.append(event_id)
+                    continue
+                try:
+                    observed = parse_time(proof.get("observed_at", ""), "observed_at")
+                except ValueError:
+                    missing_observed.append(event_id)
+                    continue
+                if observed > available:
+                    inconsistent_clock.append(event_id)
+                if available > cutoff:
+                    late.append(event_id)
+                if proof["role"] == "retrospective_fact":
+                    try:
+                        source_kickoff = parse_time(
+                            proof.get("source_match_kickoff_utc", ""), "source_match_kickoff_utc"
+                        )
+                    except ValueError:
+                        invalid_history.append(event_id)
+                    else:
+                        if (not proof.get("source_match_id")
+                                or proof.get("source_match_id") == event_id
+                                or source_kickoff >= kickoff):
+                            invalid_history.append(event_id)
         audit[name] = {
-            "matches_total": len(rows), "missing_evidence": len(missing),
-            "uncertified": len(uncertified), "outside_three_hour_margin": len(late),
-            "missing_source_or_evidence_reference": len(weak_refs),
-            "admissible_for_review": not (missing or uncertified or late or weak_refs),
+            "matches_total": len(rows),
+            "missing_evidence": len(missing),
+            "uncertified": len(uncertified),
+            "missing_or_invalid_available_at": len(late),
+            "missing_or_invalid_observed_at": len(missing_observed),
+            "observed_after_available": len(inconsistent_clock),
+            "invalid_retrospective_source": len(invalid_history),
+            "admissible_for_review": not (
+                missing or uncertified or late or missing_observed
+                or inconsistent_clock or invalid_history
+            ),
             "evidence_refs_independently_verified": False,
         }
         if audit[name]["admissible_for_review"]:
             accepted_features.append(name)
     return accepted_features, audit
-
 
 def descriptive_knowledge(rows: list[dict[str, str]]) -> dict[str, Any]:
     """Retrospective results-only knowledge; never a predictor or causal explanation."""
