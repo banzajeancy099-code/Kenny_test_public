@@ -86,5 +86,7 @@ __all__ = [
     "reconstruct_tactical_changes", "detect_trajectory_changes",
     "LongitudinalPattern", "StructuralChangeMarker", "TrendObservation",
     "detect_longitudinal_patterns", "build_memory_trend_patterns",
-    "TrendMemoryRevision", "TrendRevisionStore",\n    "AuditFinding", "HistoricalFeatureEvidence", "HistoricalMatch",\n    "audit_historical_data", "load_audit_inputs",
+    "TrendMemoryRevision", "TrendRevisionStore",
+    "AuditFinding", "HistoricalFeatureEvidence", "HistoricalMatch",
+    "audit_historical_data", "load_audit_inputs",
 ]
