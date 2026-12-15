@@ -294,6 +294,8 @@ def build_memory_trend_patterns(
         if end >= decision_time:
             continue
         dimension = f"{fact.layer}.{fact.dimension}"
+        if fact.season_id == "2026/27":
+            dimension = f"current_tracking.{dimension}"
         if fact.phase is not None:
             dimension = f"{dimension}.phase_{fact.phase}"
         scope_type = "championship" if fact.layer == "championship" else "club"
