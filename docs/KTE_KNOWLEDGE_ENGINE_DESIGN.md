@@ -256,3 +256,35 @@ terminés, sans coupes ni amicaux. Cette connexion est un adaptateur en mémoire
 elle ne modifie aucun snapshot, ne persiste rien automatiquement et n'active
 aucune prédiction. Pour conserver les résultats, l'appelant doit créer une
 nouvelle révision/snapshot avec le mécanisme existant après contrôle des preuves.
+
+
+## Révisions dérivées de la mémoire longitudinale
+
+`TrendRevisionStore` transforme les sorties validées de `detect_longitudinal_patterns()`
+en artefacts de révision append-only rattachés à l'identifiant exact d'un snapshot
+parent. Chaque révision porte son horodatage de génération, ses patterns, le domaine
+`longitudinal`, la liste des identifiants de preuves d'origine et un checksum SHA-256.
+
+Les patterns ne sont **pas** convertis en `KnowledgeObservation`, ne reçoivent
+aucune certification et ne sont jamais réinjectés comme preuves dans le détecteur.
+Le stockage vérifie que chaque identifiant de preuve existe dans le manifeste
+certifié du snapshot parent, refuse les interprétations causales et conserve les
+événements structurels comme simples marqueurs temporels. Les artefacts sont
+écrits sous `trend_revisions/<snapshot_id>/<revision_id>.json` ; les anciennes
+révisions et le snapshot parent ne sont jamais remplacés. `load(snapshot_id)`
+vérifie le checksum, le lien parent et le manifeste des preuves avant restitution.
+
+Exemple local explicite :
+
+```python
+from kenny.kte import FiveMemoryStore, TrendRevisionStore
+
+memory = FiveMemoryStore("/chemin/local/protege/kte-memory")
+revision_store = TrendRevisionStore(memory)
+revision = revision_store.save(snapshot_id, detected_patterns, generated_at)
+history = revision_store.load(snapshot_id)
+```
+
+Cette révision enrichit uniquement la cinquième mémoire descriptive. Elle ne
+modifie pas les quatre mémoires métier, n'altère pas le snapshot source et
+n'active ni prédiction, ni entraînement, ni collecte, ni écriture Neon.

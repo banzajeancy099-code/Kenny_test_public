@@ -43,7 +43,7 @@ from kenny.kte.tactical_behavior import (
     admit_tactical_behavior_observations, build_club_tactical_profile,
     reconstruct_tactical_changes,
 )
-from kenny.kte.trend_detection import (
+from kenny.kte.trend_revision_store import TrendMemoryRevision, TrendRevisionStore\nfrom kenny.kte.trend_detection import (
     LongitudinalPattern, StructuralChangeMarker, TrendObservation,
     build_memory_trend_patterns, detect_longitudinal_patterns,
 )
@@ -80,5 +80,5 @@ __all__ = [
     "build_complete_club_longitudinal_report", "build_club_tactical_profile",
     "reconstruct_tactical_changes", "detect_trajectory_changes",
     "LongitudinalPattern", "StructuralChangeMarker", "TrendObservation",
-    "detect_longitudinal_patterns", "build_memory_trend_patterns",
+    "detect_longitudinal_patterns", "build_memory_trend_patterns",\n    "TrendMemoryRevision", "TrendRevisionStore",
 ]
