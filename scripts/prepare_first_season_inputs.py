@@ -21,10 +21,10 @@ H2H = {"h2h_prior_matches", "h2h_prior_home_wins", "h2h_prior_draws",
 def read_artifact(path: Path, lot: str):
     with zipfile.ZipFile(path) as source:
         names=set(source.namelist())
-        for required in ("training_dataset_model.csv", "training_dataset_summary.json"):
+        for required in ("training_dataset.csv", "training_dataset_summary.json"):
             if required not in names:
                 raise ValueError(f"{lot}: artifact missing {required}")
-        rows=list(csv.DictReader(io.StringIO(source.read("training_dataset_model.csv").decode("utf-8-sig"))))
+        rows=list(csv.DictReader(io.StringIO(source.read("training_dataset.csv").decode("utf-8-sig"))))
         original=json.loads(source.read("training_dataset_summary.json"))
     cfg=SOURCES[lot]
     selected=[r for r in rows if r.get("season_id")==cfg["season_id"]]
@@ -71,7 +71,11 @@ def read_artifact(path: Path, lot: str):
         "phase_counts":{str(p):sum(1 for r in selected if int(r["phase_6"])==p) for p in range(1,7)},
         "target_counts":{k:sum(1 for r in selected if r["target_result"]==k) for k in ("H","D","A")},
         "csv_sha256":hashlib.sha256(csv_bytes).hexdigest(),
-        "h2h_columns_removed":True
+        "h2h_columns_removed":True,
+        "source_dataset":"training_dataset.csv",
+        "imputation_applied":False,
+        "model_matrix_used":False,
+        "null_counts":{c:sum(1 for r in selected if r.get(c) is None or not str(r.get(c)).strip()) for c in kept}
     }
 
 def main():
@@ -86,7 +90,7 @@ def main():
     details={}
     for lot,path in paths.items():
         csv_bytes,summary_bytes,meta=read_artifact(path,lot)
-        contents[f"{lot}/training_dataset_model.csv"]=csv_bytes
+        contents[f"{lot}/training_dataset.csv"]=csv_bytes
         contents[f"{lot}/training_dataset_summary.json"]=summary_bytes
         details[lot]=meta
     manifest={
@@ -97,7 +101,10 @@ def main():
         "odds_used":False,
         "database_written":False,
         "source":"private GitHub Actions artifacts retrieved with a read-only Actions token",
-        "temporal_availability":"NOT_CERTIFIED: historical source publication timestamps have not been verified."
+        "temporal_availability":"NOT_CERTIFIED: historical source publication timestamps have not been verified.",
+        "canonical_data":"unimputed training_dataset.csv with original nulls preserved",
+        "imputation_applied":False,
+        "model_matrix_included":False
     }
     contents["manifest.json"]=(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n").encode()
     a.output.parent.mkdir(parents=True,exist_ok=True)
