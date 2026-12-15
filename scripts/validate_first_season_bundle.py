@@ -25,7 +25,7 @@ def main():
         names = set(z.namelist())
         required = {"manifest.json"}
         for lot in EXPECTED:
-            required |= {f"{lot}/training_dataset_model.csv",
+            required |= {f"{lot}/training_dataset.csv",
                          f"{lot}/training_dataset_summary.json"}
         if names != required:
             raise ValueError(f"Unexpected archive contents. Missing={sorted(required-names)}, extra={sorted(names-required)}")
@@ -37,9 +37,11 @@ def main():
         assert manifest["odds_used"] is False
         assert manifest["database_written"] is False
         assert manifest["training_started"] is False
+        assert manifest.get("imputation_applied") is False
+        assert manifest.get("model_matrix_included") is False
         total = 0
         for lot, cfg in EXPECTED.items():
-            csv_bytes = z.read(f"{lot}/training_dataset_model.csv")
+            csv_bytes = z.read(f"{lot}/training_dataset.csv")
             summary = json.loads(z.read(f"{lot}/training_dataset_summary.json"))
             reader = csv.DictReader(io.StringIO(csv_bytes.decode("utf-8-sig")))
             fields = reader.fieldnames or []
@@ -77,7 +79,9 @@ def main():
                 "season_id": cfg["season_id"], "rows": len(rows),
                 "unique_event_ids": len(set(ids)), "columns": len(fields),
                 "phase_counts": phases, "sha256": digest,
-                "h2h_columns_present": bad_fields
+                "h2h_columns_present": bad_fields,
+                "imputation_applied": summary.get("imputation_applied"),
+                "null_counts": summary.get("null_counts", {})
             }
         if total != 931:
             raise ValueError(f"Expected 931 total rows, got {total}")
