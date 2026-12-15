@@ -100,6 +100,8 @@ def validate_feature_evidence(
 ) -> tuple[list[str], dict[str, Any]]:
     """Validate the canonical flat evidence registry; never infer timestamps."""
     payload = json.loads(evidence_path.read_text(encoding="utf-8"))
+    if payload.get("schema_version") != 1:
+        raise ValueError("unsupported_evidence_registry_schema_version")
     expected = payload.get("expected_features")
     records = payload.get("evidence")
     if not isinstance(expected, list) or not expected:
@@ -127,15 +129,19 @@ def validate_feature_evidence(
         evidence_id = proof.get("evidence_id")
         if event_id not in event_rows:
             raise ValueError(f"evidence_references_unknown_event:{event_id}")
-        if name not in expected_set:
-            raise ValueError(f"evidence_feature_not_declared:{name}")
+        if role not in {"pre_match_feature", "retrospective_fact", "target_label"}:
+            raise ValueError(f"invalid_evidence_role:{role}")
         lowered = name.lower()
-        if name in NON_FEATURE or lowered.startswith("target_") or any(x in lowered for x in FORBIDDEN):
-            raise ValueError(f"forbidden_or_label_feature:{name}")
-        if name not in rows[0]:
-            raise ValueError(f"evidence_feature_not_in_dataset:{name}")
-        if role not in {"pre_match_feature", "retrospective_fact"}:
-            raise ValueError(f"invalid_predictor_evidence_role:{role}")
+        if role == "target_label":
+            if not lowered.startswith("target_") or name not in rows[0]:
+                raise ValueError(f"invalid_target_label_evidence:{name}")
+        else:
+            if name not in expected_set:
+                raise ValueError(f"evidence_feature_not_declared:{name}")
+            if name in NON_FEATURE or lowered.startswith("target_") or any(x in lowered for x in FORBIDDEN):
+                raise ValueError(f"forbidden_or_label_feature:{name}")
+            if name not in rows[0]:
+                raise ValueError(f"evidence_feature_not_in_dataset:{name}")
         if not isinstance(source, str) or not source.strip():
             raise ValueError("evidence_source_required")
         if not isinstance(evidence_ref, str) or not evidence_ref.strip():
@@ -149,6 +155,10 @@ def validate_feature_evidence(
         if key in seen_keys:
             raise ValueError("duplicate_match_feature_role_source_evidence")
         seen_keys.add(key)
+        if role == "target_label":
+            # Labels are retained in the shared registry for the temporal audit,
+            # but are never counted as candidate predictors by this preflight.
+            continue
         grouped[(event_id, name)].append(proof)
 
     accepted_features: list[str] = []
