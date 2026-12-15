@@ -101,6 +101,8 @@ def test_builds_certified_championship_phase_memory_from_league_calendar():
     assert {item.phase for item in facts} == {1, 2, 3, 4, 5, 6}
     assert all(item.competition_id == "league-x" for item in facts)
     assert any(item.dimension == "goals_per_match" and item.value == 3.0 for item in facts)
+    assert any(item.dimension == "over_2_5_frequency" and item.value == 1.0 for item in facts)
+    assert all("m" in item.provenance.source for item in facts)
 
 
 def test_championship_phase_memory_rejects_uncertified_calendar():
