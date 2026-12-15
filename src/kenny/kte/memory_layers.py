@@ -180,6 +180,8 @@ def build_championship_phase_facts(
 
     competition_id = next(iter(competitions))
     season_id = next(iter(seasons))
+    if season_id not in HISTORICAL_SEASONS and season_id != CURRENT_SEASON:
+        raise ValueError("unsupported_kte_season")
     ordered = sorted(fixture_calendar, key=lambda item: (item.kickoff, item.match_id))
     phase_by_id: dict[str, int] = {}
     by_kickoff: dict[datetime, list[object]] = {}
