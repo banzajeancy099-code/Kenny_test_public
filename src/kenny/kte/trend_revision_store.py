@@ -107,7 +107,7 @@ class TrendRevisionStore:
                     "checksum_sha256": hashlib.sha256(_canonical(body)).hexdigest()}
         destination = (self.memory_store.root / "trend_revisions" /
                        parent_snapshot_id / f"{revision_id}.json")
-        encoded = _canonical(envelope) + b"\\n"
+        encoded = _canonical(envelope) + b"\n"
         if destination.exists():
             if json.loads(destination.read_text(encoding="utf-8")) != envelope:
                 raise FileExistsError("immutable_trend_revision_conflict")
