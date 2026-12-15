@@ -488,7 +488,7 @@ def _save_sharded(
     self._atomic_write(self.root / "sharded-latest.json", _canonical(pointer) + b"\n")
     return artifact
 
-def select_sharded(
+def _select_sharded(
     self, domain: str, *, snapshot_id: str | None = None,
     competition_id: str | None = None, scope_id: str | None = None,
     season_id: str | None = None, phase: int | None = None,
