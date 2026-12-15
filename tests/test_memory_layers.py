@@ -206,7 +206,7 @@ def test_club_facts_never_merge_different_competitions_or_clubs():
 
 from kenny.kte.memory_layers import build_club_evolution_facts
 from kenny.kte.club_evolution import (
-    CoachTenure, PlayerAbsence, FinancialFact, ClubEvolutionReport,
+    CoachTenure, PlayerAbsence, FinancialFact, FinancialSummary, ClubEvolutionReport,
     PlayerRoleMatch,
 )
 from kenny.kte.longitudinal_engines import PlayerMatchContribution, TransferEvent
