@@ -1,6 +1,11 @@
 """KTE : ingestion, validation et moteurs descriptifs longitudinaux."""
 
-from kenny.kte.memory_layers import (\n    CURRENT_SEASON, HISTORICAL_SEASONS, MemoryFact, SeasonProgress,\n    adapt_memory_facts, assert_season_track, season_phase,\n)\n\nfrom kenny.kte.knowledge_engine import (
+from kenny.kte.memory_layers import (
+    CURRENT_SEASON, HISTORICAL_SEASONS, MemoryFact, SeasonProgress,
+    adapt_memory_facts, assert_season_track, season_phase,
+)
+
+from kenny.kte.knowledge_engine import (
     KnowledgeChange, KnowledgeObservation, KnowledgeSnapshot, LearnedKnowledge,
     build_knowledge_snapshot,
 )
@@ -40,7 +45,9 @@ from kenny.kte.transfer_impact import (
 )
 
 __all__ = [
-    "CURRENT_SEASON", "HISTORICAL_SEASONS", "MemoryFact", "SeasonProgress",\n    "adapt_memory_facts", "assert_season_track", "season_phase",\n    "KnowledgeChange", "KnowledgeObservation", "KnowledgeSnapshot", "LearnedKnowledge",
+    "CURRENT_SEASON", "HISTORICAL_SEASONS", "MemoryFact", "SeasonProgress",
+    "adapt_memory_facts", "assert_season_track", "season_phase",
+    "KnowledgeChange", "KnowledgeObservation", "KnowledgeSnapshot", "LearnedKnowledge",
     "build_knowledge_snapshot",
     "ChampionshipProfile", "ClubFactorObservation", "ClubMatchRecord",
     "ClubEvolutionReport", "CompleteClubLongitudinalReport", "CoachTenure",
