@@ -305,7 +305,7 @@ class FiveMemoryStore:
         envelope = json.loads(path.read_text(encoding="utf-8"))
         if envelope.get("format") != STORE_FORMAT or envelope.get("schema_version") != SCHEMA_VERSION:
             raise ValueError("unsupported_snapshot_format")
-        if envelope.get("snapshot_id") != entry.get("origin_snapshot_id", snapshot_id):
+        if envelope.get("snapshot_id") != snapshot_id:
             raise ValueError("snapshot_id_mismatch")
         payload = envelope["payload"]
         checksum = hashlib.sha256(_canonical(payload)).hexdigest()
@@ -609,7 +609,7 @@ def _select_sharded(
         shard_checksum = hashlib.sha256(_canonical(shard_body)).hexdigest()
         if (envelope.get("format") != "kte-memory-shard"
                 or envelope.get("schema_version") != SCHEMA_VERSION
-                or envelope.get("snapshot_id") != snapshot_id
+                or envelope.get("snapshot_id") != entry.get("origin_snapshot_id", snapshot_id)
                 or envelope.get("domain") != domain
                 or envelope.get("metadata") != {k: v for k, v in entry.items() if k not in {"domain", "path", "checksum_sha256", "origin_snapshot_id"}}
                 or shard_checksum != envelope.get("checksum_sha256")
