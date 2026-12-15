@@ -421,16 +421,13 @@ def build_consolidated_knowledge(
     numeric_relative_tolerance: float = 0.1,
     minimum_numeric_delta: float = 0.05,
 ) -> tuple[ConsolidatedKnowledge, ...]:
-    """Consolide les répétitions sans transformer une observation isolée en tendance.
+    """Consolide des tendances sans franchir les saisons absentes.
 
-    Une tendance catégorielle est récurrente si la même catégorie domine
-    (part >= seuil) dans au moins deux saisons consécutives. Elle est temporaire
-    si elle domine dans une seule saison et disparaît dans une saison suivante.
-    Les séries numériques sont qualifiées de stables si leurs moyennes saisonnières
-    restent dans une tolérance relative, ou de tendance croissante/décroissante
-    si au moins trois saisons consécutives évoluent dans le même sens au-delà
-    du seuil minimal. Sinon elles restent changeantes ou insuffisamment documentées.
-    Les périmètres, dimensions et phases ne sont jamais fusionnés.
+    Les comparaisons sont isolées par compétition, entité, dimension et phase.
+    Une classification durable exige au moins deux saisons consécutives
+    suffisamment documentées. Une tendance directionnelle numérique exige
+    trois saisons consécutives. Les saisons peu documentées ou non consécutives
+    interrompent une série : elles ne sont jamais sautées.
     """
     if decision_time.tzinfo is None or decision_time.utcoffset() is None:
         raise ValueError("decision_time_must_be_timezone_aware")
@@ -452,18 +449,26 @@ def build_consolidated_knowledge(
         key = (row.competition_id, row.scope_type, row.scope_id, row.dimension, row.phase)
         grouped[key][row.season_id].append(row)
 
+    def contiguous_runs(rows):
+        runs = []
+        current = []
+        for item in rows:
+            if current and item[2] != current[-1][2] + 1:
+                runs.append(current)
+                current = []
+            current.append(item)
+        if current:
+            runs.append(current)
+        return runs
+
     output = []
     for key, seasons_map in sorted(grouped.items(), key=lambda item: tuple("" if x is None else str(x) for x in item[0])):
-        seasons = sorted(seasons_map, key=lambda season: (
-            min(x.season_order for x in seasons_map[season]), season
-        ))
-        orders = [min(x.season_order for x in seasons_map[s]) for s in seasons]
-        if len(set(orders)) != len(orders):
-            raise ValueError("duplicate_season_order_in_consolidation_series")
-        seasonal = []
-        valid = []
-        for season in seasons:
-            rows = seasons_map[season]
+        season_rows = []
+        for season, rows in seasons_map.items():
+            orders = {x.season_order for x in rows}
+            if len(orders) != 1:
+                raise ValueError("inconsistent_season_order_within_season")
+            order = next(iter(orders))
             nums = [float(x.value) for x in rows if isinstance(x.value, (int, float)) and not isinstance(x.value, bool)]
             cats = Counter(str(x.value) for x in rows if isinstance(x.value, str))
             dominant = None
@@ -473,44 +478,60 @@ def build_consolidated_knowledge(
                     dominant = category
             mean = sum(nums) / len(nums) if nums else None
             enough = len(rows) >= minimum_observations_per_season
-            seasonal.append((season, mean, dominant, len(rows)))
-            if enough:
-                valid.append((season, mean, dominant, min(x.season_order for x in rows)))
+            season_rows.append((season, mean, dominant, order, len(rows), enough))
+        season_rows.sort(key=lambda x: (x[3], x[0]))
+        orders = [x[3] for x in season_rows]
+        if len(set(orders)) != len(orders):
+            raise ValueError("duplicate_season_order_in_consolidation_series")
+
+        seasonal_values = tuple((s, mean, category, count)
+                                for s, mean, category, _, count, _ in season_rows)
+        valid_categories = [(s, category, order) for s, _, category, order, _, enough
+                            in season_rows if enough and category is not None]
+        valid_numeric = [(s, mean, order) for s, mean, _, order, _, enough
+                         in season_rows if enough and mean is not None]
         classification = "insufficient_evidence"
-        if len(valid) >= 2:
-            cat_rows = [(s, c, o) for s, _, c, o in valid if c is not None]
-            if len(cat_rows) >= 2:
-                recurring = any(
-                    cat_rows[i][1] == cat_rows[i + 1][1]
-                    and cat_rows[i + 1][2] == cat_rows[i][2] + 1
-                    for i in range(len(cat_rows) - 1)
-                )
-                if recurring:
-                    classification = "recurring_category"
-                elif len(cat_rows) == 1 or (len(cat_rows) >= 2 and len({x[1] for x in cat_rows}) > 1):
-                    classification = "temporary_or_changing_category"
-            numeric_rows = [(s, m, o) for s, m, _, o in valid if m is not None]
-            if len(numeric_rows) >= 2 and classification == "insufficient_evidence":
-                means = [x[1] for x in numeric_rows]
+
+        category_runs = contiguous_runs(valid_categories)
+        if any(len(run) >= 2 and any(run[i][1] == run[i + 1][1]
+                                     for i in range(len(run) - 1))
+               for run in category_runs):
+            classification = "recurring_category"
+        elif any(len(run) >= 2 and any(run[i][1] != run[i + 1][1]
+                                       for i in range(len(run) - 1))
+                 for run in category_runs):
+            classification = "temporary_or_changing_category"
+
+        if classification == "insufficient_evidence":
+            numeric_runs = contiguous_runs(valid_numeric)
+            numeric_runs.sort(key=len, reverse=True)
+            for run in numeric_runs:
+                if len(run) < 2:
+                    continue
+                means = [x[1] for x in run]
                 scale = max(max(abs(x) for x in means), 1.0)
                 if max(means) - min(means) <= numeric_relative_tolerance * scale:
                     classification = "stable_numeric_level"
-                elif len(numeric_rows) >= 3:
+                    break
+                if len(run) >= 3:
                     deltas = [b - a for a, b in zip(means, means[1:])]
                     if all(x >= minimum_numeric_delta for x in deltas):
                         classification = "increasing_numeric_trend"
-                    elif all(x <= -minimum_numeric_delta for x in deltas):
+                        break
+                    if all(x <= -minimum_numeric_delta for x in deltas):
                         classification = "decreasing_numeric_trend"
-                    else:
-                        classification = "changing_numeric_pattern"
-                else:
+                        break
                     classification = "changing_numeric_pattern"
+                    break
+                classification = "changing_numeric_pattern"
+                break
+
         evidence = tuple(sorted(
             row.observation_id for rows in seasons_map.values() for row in rows
             if admissible_before(row.provenance, decision_time)
         ))
         output.append(ConsolidatedKnowledge(
             key[0], key[1], key[2], key[3], key[4], classification,
-            tuple(seasons), tuple(seasonal), evidence,
+            tuple(x[0] for x in season_rows), seasonal_values, evidence,
         ))
     return tuple(output)
