@@ -801,7 +801,7 @@ def _save_sharded_incremental(
         series = (entry["competition_id"], entry["scope_type"], entry["scope_id"],
                   entry["dimension"], entry["phase"])
         if series not in affected_series:
-            entries.append({**entry, "origin_snapshot_id": previous_snapshot_id})
+            entries.append({**entry, "origin_snapshot_id": entry.get("origin_snapshot_id", previous_snapshot_id)})
 
     accepted_by_id = {x.observation_id: x for x in observations}
     domains = {
