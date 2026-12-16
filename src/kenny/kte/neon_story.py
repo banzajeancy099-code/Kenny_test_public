@@ -135,6 +135,46 @@ def validate_step_payload(step: StoryStep, writes: Sequence[EngineWrite]) -> Non
         write.validate(step.decision_time)
 
 
+def validate_stage_transition(step_order: int, stage_key: str, previous_stage_key: str | None) -> None:
+    """Locks the opening sequence and then requires every Serie A matchday in order."""
+    if step_order == 0:
+        if stage_key != "preseason_mercato":
+            raise ValueError("first_story_step_must_be_preseason_mercato")
+        return
+    if previous_stage_key is None:
+        raise ValueError("previous_story_stage_required")
+    if step_order == 1 and (previous_stage_key, stage_key) != (
+        "preseason_mercato", "post_mercato_club_baseline"
+    ):
+        raise ValueError("mercato_must_precede_post_mercato_club_baseline")
+    if step_order == 2 and (previous_stage_key, stage_key) != (
+        "post_mercato_club_baseline", "season_day_001"
+    ):
+        raise ValueError("club_baseline_must_precede_season_day_001")
+    if step_order == 3 and (previous_stage_key, stage_key) != (
+        "season_day_001", "matchday_001"
+    ):
+        raise ValueError("season_day_001_must_precede_matchday_001")
+    if previous_stage_key.startswith("matchday_"):
+        try:
+            previous_number = int(previous_stage_key.removeprefix("matchday_"))
+        except ValueError as exc:
+            raise ValueError("invalid_previous_matchday_stage") from exc
+        if previous_number == 10:
+            if stage_key != "checkpoint_first_10_matchdays":
+                raise ValueError("first_10_matchdays_checkpoint_required")
+        elif previous_number < 38:
+            expected = f"matchday_{previous_number + 1:03d}"
+            if stage_key != expected:
+                raise ValueError(f"matchdays_must_be_written_in_order_expected:{expected}")
+        elif previous_number == 38 and stage_key != "season_final":
+            raise ValueError("season_final_checkpoint_required_after_matchday_038")
+    if previous_stage_key == "checkpoint_first_10_matchdays" and stage_key != "matchday_011":
+        raise ValueError("matchday_011_must_follow_first_10_matchdays_checkpoint")
+    if previous_stage_key == "matchday_038" and stage_key != "season_final":
+        raise ValueError("season_final_checkpoint_required_after_matchday_038")
+
+
 class ChronologicalStoryWriter:
     """Persists one complete five-engine checkpoint atomically and idempotently."""
 
@@ -238,11 +278,10 @@ class ChronologicalStoryWriter:
                     return "already_persisted"
                 raise ValueError("step_exists_with_different_or_incomplete_content")
 
-            if step.step_order == 0 and step.stage_key != "preseason_mercato":
-                raise ValueError("first_story_step_must_be_preseason_mercato")
+            previous_stage_key = None
             if step.step_order > 0:
                 cursor.execute(
-                    """SELECT step_order, status, event_time
+                    """SELECT step_order, status, event_time, stage_key
                        FROM public.kte_story_steps
                        WHERE run_id = %s AND step_order = %s""",
                     (str(run_id), step.step_order - 1),
@@ -252,6 +291,8 @@ class ChronologicalStoryWriter:
                     raise ValueError("previous_story_step_not_completed")
                 if step.event_time < previous[2]:
                     raise ValueError("story_event_time_must_be_chronological")
+                previous_stage_key = previous[3]
+            validate_stage_transition(step.step_order, step.stage_key, previous_stage_key)
 
             step_id = uuid4()
             cursor.execute(
