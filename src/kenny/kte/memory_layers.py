@@ -13,6 +13,7 @@ from typing import Sequence
 
 from .knowledge_engine import KnowledgeObservation
 from .longitudinal_engines import Provenance, admissible_before
+from .season_phases import season_phase_for_matchdays
 
 HISTORICAL_SEASONS = ("2023/24", "2024/25", "2025/26")
 CURRENT_SEASON = "2026/27"
@@ -38,21 +39,11 @@ class SeasonProgress:
 
 
 def season_phase(completed: int, scheduled: int) -> int:
-    """Six phases KTE : [0,10), [10,25), [25,50), [50,65), [65,90), [90,100]."""
-    if scheduled <= 0 or completed < 0 or completed > scheduled:
-        raise ValueError("invalid_season_progress")
-    ratio = completed / scheduled
-    if ratio < 0.10:
-        return 1
-    if ratio < 0.25:
-        return 2
-    if ratio < 0.50:
-        return 3
-    if ratio < 0.65:
-        return 4
-    if ratio < 0.90:
-        return 5
-    return 6
+    """Six phases KTE, using the shared calendar-derived phase contract."""
+    try:
+        return season_phase_for_matchdays(completed, scheduled)
+    except ValueError as exc:
+        raise ValueError("invalid_season_progress") from exc
 
 
 @dataclass(frozen=True, slots=True)
