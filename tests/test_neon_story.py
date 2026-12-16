@@ -1,0 +1,140 @@
+from datetime import datetime, timedelta, timezone
+
+import pytest
+
+from kenny.kte.neon_story import (
+    ENGINE_DOMAINS,
+    EngineWrite,
+    StoryStep,
+    validate_stage_transition,
+    validate_step_payload,
+)
+
+
+UTC = timezone.utc
+
+
+def make_step(stage_key="preseason_mercato", step_order=0):
+    event_time = datetime(2023, 7, 1, tzinfo=UTC)
+    return StoryStep(
+        step_order=step_order,
+        stage_key=stage_key,
+        event_time=event_time,
+        decision_time=event_time,
+        input_fingerprint="input-fingerprint",
+        title="Checkpoint",
+        narrative="État chronologique",
+        metadata={},
+    )
+
+
+def make_writes():
+    return [
+        EngineWrite(
+            engine_domain=domain,
+            scope_type="competition" if domain == "championship" else "club",
+            scope_id="serie-a" if domain == "championship" else "club-1",
+            dimension=f"{domain}.status",
+            payload={"status": "not_yet_observable"},
+            source_fingerprint=f"source-{domain}",
+            source_name="audited-test-fixture",
+            evidence_refs=(f"evidence-{domain}",),
+            temporal_classification="retrospective_only",
+            title=f"{domain} checkpoint",
+            narrative=f"{domain} history recorded",
+        )
+        for domain in sorted(ENGINE_DOMAINS)
+    ]
+
+
+def test_each_checkpoint_requires_all_five_engines():
+    validate_step_payload(make_step(), make_writes())
+
+
+def test_each_engine_can_write_multiple_scoped_facts_in_one_checkpoint():
+    writes = make_writes()
+    writes.append(
+        EngineWrite(
+            engine_domain="clubs",
+            scope_type="club",
+            scope_id="club-2",
+            dimension="clubs.post_mercato_baseline",
+            payload={"status": "observed"},
+            source_fingerprint="source-club-2",
+            source_name="audited-test-fixture",
+            evidence_refs=("club-2-evidence",),
+            temporal_classification="retrospective_only",
+            title="Club baseline",
+            narrative="Second club baseline",
+        )
+    )
+    validate_step_payload(make_step(), writes)
+
+
+def test_odds_or_h2h_nested_in_payload_are_rejected():
+    writes = make_writes()
+    writes[0] = EngineWrite(
+        **{
+            **writes[0].__dict__,
+            "payload": {"nested": {"cotes": 1.5}},
+        }
+    )
+    with pytest.raises(ValueError, match="forbidden_market_or_h2h_field"):
+        validate_step_payload(make_step(), writes)
+
+
+def test_pre_match_evidence_must_be_available_three_hours_before_decision():
+    writes = make_writes()
+    decision = datetime(2023, 7, 1, 18, tzinfo=UTC)
+    writes[0] = EngineWrite(
+        engine_domain=writes[0].engine_domain,
+        scope_type=writes[0].scope_type,
+        scope_id=writes[0].scope_id,
+        dimension=writes[0].dimension,
+        payload=writes[0].payload,
+        source_fingerprint=writes[0].source_fingerprint,
+        source_name=writes[0].source_name,
+        evidence_refs=writes[0].evidence_refs,
+        temporal_classification="pre_match_certified",
+        title=writes[0].title,
+        narrative=writes[0].narrative,
+        observed_at=decision - timedelta(hours=2),
+        available_at=decision - timedelta(hours=1),
+    )
+    step = StoryStep(
+        0, "preseason_mercato", decision, decision, "fp", "title", "story", {}
+    )
+    with pytest.raises(ValueError, match="pre_match_evidence_must_be_available_3h_before_decision"):
+        validate_step_payload(step, writes)
+
+
+def test_opening_sequence_is_locked():
+    validate_stage_transition(0, "preseason_mercato", None)
+    validate_stage_transition(1, "post_mercato_club_baseline", "preseason_mercato")
+    validate_stage_transition(2, "season_day_001", "post_mercato_club_baseline")
+    validate_stage_transition(3, "matchday_001", "season_day_001")
+    with pytest.raises(ValueError, match="mercato_must_precede"):
+        validate_stage_transition(1, "season_day_001", "preseason_mercato")
+
+
+def test_first_ten_matchdays_checkpoint_is_mandatory():
+    validate_stage_transition(12, "checkpoint_first_10_matchdays", "matchday_010")
+    validate_stage_transition(13, "matchday_011", "checkpoint_first_10_matchdays")
+    with pytest.raises(ValueError, match="first_10_matchdays_checkpoint_required"):
+        validate_stage_transition(12, "matchday_011", "matchday_010")
+
+
+def test_matchdays_cannot_be_skipped():
+    with pytest.raises(ValueError, match="matchdays_must_be_written_in_order"):
+        validate_stage_transition(5, "matchday_004", "matchday_002")
+
+
+def test_step_timestamps_must_be_timezone_aware_and_ordered():
+    step = make_step()
+    validate_step_payload(step, make_writes())
+    bad = StoryStep(
+        0, "preseason_mercato", datetime(2023, 7, 1), datetime(2023, 7, 1),
+        "fp", "title", "story", {}
+    )
+    with pytest.raises(ValueError, match="event_time_must_be_timezone_aware"):
+        validate_step_payload(bad, make_writes())
