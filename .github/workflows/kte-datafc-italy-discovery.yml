@@ -1,0 +1,47 @@
+name: KTE DataFC Italy Historical Discovery Pilot
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kte-datafc-italy-discovery
+  cancel-in-progress: false
+
+jobs:
+  datafc-discovery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout KTE test branch
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          ref: kte-training-engines-test
+
+      - name: Set up Python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: "3.12"
+
+      - name: Install pinned DataFC
+        run: |
+          python -m pip install --disable-pip-version-check "datafc==2.11.0"
+
+      - name: Run limited read-only discovery
+        run: |
+          set -euo pipefail
+          python -m py_compile scripts/probe_datafc_italy.py
+          python scripts/probe_datafc_italy.py 2>&1 | tee datafc_pilot.log
+
+      - name: Upload discovery evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kte-datafc-italy-discovery-pilot
+          path: |
+            artifacts/datafc_italy_pilot/
+            datafc_pilot.log
+          if-no-files-found: warn
+          retention-days: 30
