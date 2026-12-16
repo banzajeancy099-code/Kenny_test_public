@@ -173,6 +173,157 @@ def validate_stage_transition(step_order: int, stage_key: str, previous_stage_ke
         raise ValueError("season_final_checkpoint_required_after_matchday_038")
 
 
+def _dataclass_payload(item: Any) -> dict[str, Any]:
+    names = getattr(item, "__dataclass_fields__", {})
+    result: dict[str, Any] = {}
+    for name in names:
+        value = getattr(item, name)
+        if isinstance(value, Mapping):
+            value = dict(value)
+        elif isinstance(value, tuple):
+            value = list(value)
+        result[name] = value
+    return result
+
+
+def build_five_engine_writes(
+    snapshot: Any,
+    observations: Sequence[Any],
+    *,
+    competition_id: str,
+    season_id: str,
+    season_order: int,
+    source_name: str = "KTE-certified-observation-registry",
+) -> tuple[EngineWrite, ...]:
+    """Adapt one five-memory snapshot into separate durable writes for all engines.
+
+    The default temporal classification is retrospective_only. A caller must
+    use a separately audited adapter to promote a fact to pre_match_certified.
+    """
+    if not competition_id.strip() or not season_id.strip() or not source_name.strip():
+        raise ValueError("five_memory_write_scope_required")
+    base = snapshot.knowledge_snapshot
+    by_id = {row.observation_id: row for row in observations}
+    if len(by_id) != len(observations):
+        raise ValueError("duplicate_observation_id_in_five_memory_input")
+
+    grouped = {
+        "championship": tuple(snapshot.championship),
+        "clubs": tuple(snapshot.clubs),
+        "mercato": tuple(snapshot.mercato),
+        "players": tuple(snapshot.players),
+    }
+    output: list[EngineWrite] = []
+
+    for domain, items in grouped.items():
+        for item in items:
+            refs = tuple(sorted(item.evidence_ids))
+            supporting = [by_id[ref] for ref in refs if ref in by_id]
+            if len(supporting) != len(refs):
+                raise ValueError("five_memory_snapshot_references_missing_observation")
+            payload = _dataclass_payload(item)
+            payload["evidence_ids"] = list(refs)
+            provenance = [
+                {
+                    "source": row.provenance.source,
+                    "observed_at": row.provenance.observed_at.isoformat(),
+                    "available_at": row.provenance.available_at.isoformat(),
+                    "definition_version": row.provenance.definition_version,
+                }
+                for row in supporting
+            ]
+            output.append(EngineWrite(
+                engine_domain=domain,
+                scope_type=item.scope_type,
+                scope_id=item.scope_id,
+                dimension=item.dimension,
+                payload=payload,
+                source_fingerprint=_fingerprint({"payload": payload, "provenance": provenance}),
+                source_name=source_name,
+                evidence_refs=refs,
+                temporal_classification="retrospective_only",
+                title=f"{domain}: {item.dimension}",
+                narrative=f"{item.status}; {item.observations} observation(s); saison {item.season_id}.",
+                observed_at=max((row.provenance.observed_at for row in supporting), default=None),
+                available_at=max((row.provenance.available_at for row in supporting), default=None),
+            ))
+
+    for change in snapshot.longitudinal_changes:
+        supporting = [
+            row for row in observations
+            if row.competition_id == change.competition_id
+            and row.scope_type == change.scope_type
+            and row.scope_id == change.scope_id
+            and row.dimension == change.dimension
+            and row.phase == change.phase
+            and row.season_id in {change.from_season, change.to_season}
+        ]
+        refs = tuple(sorted(row.observation_id for row in supporting))
+        payload = _dataclass_payload(change)
+        payload["evidence_ids"] = list(refs)
+        output.append(EngineWrite(
+            engine_domain="longitudinal",
+            scope_type=change.scope_type,
+            scope_id=change.scope_id,
+            dimension=f"longitudinal.{change.dimension}",
+            payload=payload,
+            source_fingerprint=_fingerprint({"payload": payload, "evidence_refs": refs}),
+            source_name=source_name,
+            evidence_refs=refs,
+            temporal_classification="retrospective_only",
+            title=f"Longitudinal change: {change.dimension}",
+            narrative=f"{change.status}; {change.from_season} → {change.to_season}.",
+            observed_at=max((row.provenance.observed_at for row in supporting), default=None),
+            available_at=max((row.provenance.available_at for row in supporting), default=None),
+        ))
+
+    if not any(row.engine_domain == "longitudinal" for row in output):
+        output.append(EngineWrite(
+            engine_domain="longitudinal",
+            scope_type="competition",
+            scope_id=competition_id,
+            dimension="longitudinal.checkpoint_status",
+            payload={
+                "status": "no_consecutive_season_comparison_yet",
+                "accepted_observations": base.accepted_observations,
+                "rejected_observations": base.rejected_observations,
+            },
+            source_fingerprint=_fingerprint({
+                "snapshot_id": base.snapshot_id, "domain": "longitudinal", "status": "empty"
+            }),
+            source_name=source_name,
+            evidence_refs=(),
+            temporal_classification="retrospective_only",
+            title="Longitudinal memory checkpoint",
+            narrative="No consecutive-season comparison is available at this checkpoint.",
+        ))
+
+    present = {row.engine_domain for row in output}
+    for domain in sorted(ENGINE_DOMAINS - present):
+        output.append(EngineWrite(
+            engine_domain=domain,
+            scope_type="competition",
+            scope_id=competition_id,
+            dimension=f"{domain}.checkpoint_status",
+            payload={
+                "status": "no_observations_yet",
+                "accepted_observations": base.accepted_observations,
+                "rejected_observations": base.rejected_observations,
+                "season_id": season_id,
+                "season_order": season_order,
+            },
+            source_fingerprint=_fingerprint({
+                "snapshot_id": base.snapshot_id, "domain": domain, "status": "empty"
+            }),
+            source_name=source_name,
+            evidence_refs=(),
+            temporal_classification="retrospective_only",
+            title=f"{domain} memory checkpoint",
+            narrative=f"No {domain} observations are available yet for {season_id}.",
+        ))
+    return tuple(output)
+
+
 class ChronologicalStoryWriter:
     """Persists one complete five-engine checkpoint atomically and idempotently."""
 
@@ -238,6 +389,27 @@ class ChronologicalStoryWriter:
             raise
         finally:
             connection.close()
+
+    def persist_memory_checkpoint(
+        self,
+        *,
+        run_id: UUID,
+        competition_id: str,
+        season_id: str,
+        season_order: int,
+        step: StoryStep,
+        snapshot: Any,
+        observations: Sequence[Any],
+        source_name: str = "KTE-certified-observation-registry",
+    ) -> str:
+        writes = build_five_engine_writes(
+            snapshot, observations, competition_id=competition_id,
+            season_id=season_id, season_order=season_order, source_name=source_name,
+        )
+        return self.persist_step(
+            run_id=run_id, competition_id=competition_id, season_id=season_id,
+            season_order=season_order, step=step, writes=writes,
+        )
 
     def persist_step(
         self,
