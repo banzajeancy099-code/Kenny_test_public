@@ -55,3 +55,66 @@ CREATE TABLE IF NOT EXISTS public.kte_engine_ranking_policies (
 );
 COMMENT ON TABLE public.kte_engine_ranking_policies IS
 'Versioned KTE ranking methodology. A policy cannot be used to publish certified ranks until explicitly approved.';
+
+
+-- Requires Managed Neon Auth and the Neon Data API's auth.user_id() helper.
+-- The Data API was provisioned with add_default_grants=false. Only authenticated
+-- users receive SELECT, and RLS restricts rows to explicit engine grants.
+ALTER TABLE public.kte_engine_viewer_access ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.kte_engine_viewer_access FORCE ROW LEVEL SECURITY;
+ALTER TABLE public.kte_engine_registry ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.kte_engine_registry FORCE ROW LEVEL SECURITY;
+ALTER TABLE public.kte_engine_snapshots ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.kte_engine_snapshots FORCE ROW LEVEL SECURITY;
+ALTER TABLE public.kte_engine_memory_items ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.kte_engine_memory_items FORCE ROW LEVEL SECURITY;
+ALTER TABLE public.kte_engine_story_events ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.kte_engine_story_events FORCE ROW LEVEL SECURITY;
+ALTER TABLE public.kte_engine_scores ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.kte_engine_scores FORCE ROW LEVEL SECURITY;
+ALTER TABLE public.kte_engine_rankings ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.kte_engine_rankings FORCE ROW LEVEL SECURITY;
+ALTER VIEW public.kte_engine_ranking_board SET (security_invoker=true);
+
+CREATE POLICY kte_viewer_access_self_read
+ ON public.kte_engine_viewer_access FOR SELECT TO authenticated
+ USING (principal_id=auth.user_id());
+CREATE POLICY kte_engine_registry_viewer_read
+ ON public.kte_engine_registry FOR SELECT TO authenticated
+ USING (EXISTS (SELECT 1 FROM public.kte_engine_viewer_access a
+                WHERE a.engine_id=kte_engine_registry.engine_id
+                  AND a.principal_id=auth.user_id()));
+CREATE POLICY kte_snapshots_viewer_read
+ ON public.kte_engine_snapshots FOR SELECT TO authenticated
+ USING (EXISTS (SELECT 1 FROM public.kte_engine_viewer_access a
+                WHERE a.engine_id=kte_engine_snapshots.engine_id
+                  AND a.principal_id=auth.user_id()));
+CREATE POLICY kte_memory_items_viewer_read
+ ON public.kte_engine_memory_items FOR SELECT TO authenticated
+ USING (EXISTS (SELECT 1 FROM public.kte_engine_viewer_access a
+                WHERE a.engine_id=kte_engine_memory_items.engine_id
+                  AND a.principal_id=auth.user_id()));
+CREATE POLICY kte_story_viewer_read
+ ON public.kte_engine_story_events FOR SELECT TO authenticated
+ USING (visibility='engine_viewers' AND EXISTS (
+   SELECT 1 FROM public.kte_engine_viewer_access a
+   WHERE a.engine_id=kte_engine_story_events.engine_id
+     AND a.principal_id=auth.user_id()));
+CREATE POLICY kte_scores_viewer_read
+ ON public.kte_engine_scores FOR SELECT TO authenticated
+ USING (EXISTS (SELECT 1 FROM public.kte_engine_viewer_access a
+                WHERE a.engine_id=kte_engine_scores.engine_id
+                  AND a.principal_id=auth.user_id()));
+CREATE POLICY kte_rankings_competition_viewer_read
+ ON public.kte_engine_rankings FOR SELECT TO authenticated
+ USING (EXISTS (
+   SELECT 1 FROM public.kte_engine_viewer_access a
+   JOIN public.kte_engine_registry e ON e.engine_id=a.engine_id
+   WHERE a.principal_id=auth.user_id()
+     AND e.competition_id=kte_engine_rankings.competition_id));
+
+GRANT USAGE ON SCHEMA public TO authenticated;
+GRANT SELECT ON public.kte_engine_viewer_access, public.kte_engine_registry,
+ public.kte_engine_snapshots, public.kte_engine_memory_items,
+ public.kte_engine_story_events, public.kte_engine_scores,
+ public.kte_engine_rankings, public.kte_engine_ranking_board TO authenticated;
