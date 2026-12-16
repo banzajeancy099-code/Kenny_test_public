@@ -31,7 +31,7 @@ Pour chaque compétition et chaque saison, un run indépendant est créé. L'ord
 
 Les six phases (0–<10 %, 10–<25 %, 25–<50 %, 50–<65 %, 65–<90 %, 90–100 %) sont recalculées à partir du calendrier certifié. Elles peuvent enrichir les checkpoints de journées ; une phase insuffisamment documentée reste explicitement incomplète.
 
-Pour une autre compétition, le nombre de journées doit provenir de son calendrier certifié : le séquencement ne doit jamais inventer 38 journées. La séquence ci-dessus est le plan initial de la Serie A italienne.
+Le code expose maintenant `build_season_stage_plan(matchday_count)` : le nombre de journées est un paramètre obligatoire du writer Neon (`persist_step` et `persist_memory_checkpoint`) et doit provenir du calendrier certifié de la compétition. Le checkpoint des dix premières journées n'est créé que si la compétition possède au moins dix journées. La valeur 38 n'est donc plus codée comme règle universelle. La séquence ci-dessus est le plan initial de la Serie A italienne.
 
 ## Ce que chaque moteur écrit
 
@@ -61,7 +61,7 @@ Les règles historiques restent inchangées :
 
 ## Garanties de persistance
 
-Le fichier `src/kenny/kte/neon_story.py` apporte `ChronologicalStoryWriter` :
+Le fichier `src/kenny/kte/neon_story.py` apporte `ChronologicalStoryWriter` et `build_season_stage_plan(matchday_count)` :
 - le run est lié à une compétition, une saison, une piste historique/courante et une empreinte du manifeste source ;
 - chaque checkpoint exige les cinq domaines moteurs ;
 - plusieurs faits par moteur sont autorisés ;
@@ -69,7 +69,8 @@ Le fichier `src/kenny/kte/neon_story.py` apporte `ChronologicalStoryWriter` :
 - un verrou transactionnel sérialise les écritures d'un run ;
 - l'ordre des checkpoints est strict, sans saut, et les dates d'événement ne peuvent pas reculer ;
 - le premier checkpoint doit être le mercato, puis baseline clubs, premier jour et journées ;
-- le checkpoint des dix premières journées est obligatoire après la journée 10 ;
+- le checkpoint des dix premières journées est obligatoire après la journée 10 lorsque le calendrier certifié comporte au moins dix journées ;
+- chaque écriture reçoit le nombre réel de journées du calendrier certifié ; la séquence est vérifiée contre l'index exact du checkpoint, pas seulement contre le nom de l'étape précédente ;
 - les empreintes rendent les répétitions idempotentes ;
 - chaque run possède un `run_version` ; une correction de manifeste ouvre une nouvelle version de run, sans écraser la précédente ;
 - les corrections produisent une nouvelle empreinte et un nouvel historique, jamais une modification silencieuse ;
@@ -89,3 +90,16 @@ Le schéma est défini dans `migrations/20261216_kte_chronological_story_pipelin
 6. Exécuter d'abord les tests et un run de démonstration contrôlé, puis vérifier dans Neon l'ordre des étapes et les cinq écritures par checkpoint.
 
 **Important :** le projet Neon `kenny-football-history` (`round-dust-37702197`) était encore sur sa branche `main` archivée et sans tables applicatives lors de l'inspection du 16 décembre 2026. La migration ci-dessus n'a donc pas été appliquée et aucune écriture réelle dans Neon n'a été effectuée. Ne pas rediriger cette intégration vers une autre base `DATABASE_URL` par défaut.
+
+
+## Détection des changements déjà disponible
+
+Le dépôt contient aussi `src/kenny/kte/trend_detection.py`, qui complète les cinq mémoires sans fusionner leurs responsabilités :
+- `gradual_championship_change` pour une tendance progressive du championnat ;
+- `sustained_club_improvement` et `sustained_club_decline` lorsque le sens de l'indicateur est défini ;
+- `durable_style_change` pour un changement catégoriel persistant ;
+- `short_lived_improvement` lorsqu'une amélioration revient près de son niveau initial ;
+- `observed_break_near_structural_change` lorsqu'un changement est temporellement proche d'un changement d'entraîneur ou d'effectif, sans établir de causalité ;
+- `insufficient_evidence` lorsque les fenêtres sont trop peu documentées ou interrompues.
+
+Les fenêtres doivent être consécutives, datées, certifiées et comparables. Les métriques sans sémantique directionnelle ne sont pas qualifiées automatiquement d'amélioration ou de déclin. Les événements structurels restent des marqueurs de contexte, jamais des causes démontrées.
