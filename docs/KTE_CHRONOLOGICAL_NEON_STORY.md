@@ -29,7 +29,7 @@ Pour chaque compétition et chaque saison, un run indépendant est créé. L'ord
 | 14+ | `matchday_011` à `matchday_038` | Chaque journée restante est ajoutée chronologiquement. |
 | Final | `season_final` | Bilan de saison après la dernière journée, avec les preuves et les lacunes conservées. |
 
-Les six phases (0–<10 %, 10–<25 %, 25–<50 %, 50–<65 %, 65–<90 %, 90–100 %) sont recalculées à partir du calendrier certifié. Elles peuvent enrichir les checkpoints de journées ; une phase insuffisamment documentée reste explicitement incomplète.
+Les six phases (0–<10 %, 10–<25 %, 25–<50 %, 50–<65 %, 65–<90 %, 90–100 %) sont calculées par `src/kenny/kte/season_phases.py` à partir du nombre de journées officielles terminées et du calendrier certifié. Les bornes sont testées explicitement ; une phase insuffisamment documentée reste incomplète.
 
 Le code expose maintenant `build_season_stage_plan(matchday_count)` : le nombre de journées est un paramètre obligatoire du writer Neon (`persist_step` et `persist_memory_checkpoint`) et doit provenir du calendrier certifié de la compétition. Le checkpoint des dix premières journées n'est créé que si la compétition possède au moins dix journées. La valeur 38 n'est donc plus codée comme règle universelle. La séquence ci-dessus est le plan initial de la Serie A italienne.
 
@@ -103,3 +103,8 @@ Le dépôt contient aussi `src/kenny/kte/trend_detection.py`, qui complète les 
 - `insufficient_evidence` lorsque les fenêtres sont trop peu documentées ou interrompues.
 
 Les fenêtres doivent être consécutives, datées, certifiées et comparables. Les métriques sans sémantique directionnelle ne sont pas qualifiées automatiquement d'amélioration ou de déclin. Les événements structurels restent des marqueurs de contexte, jamais des causes démontrées.
+
+
+## Phases saisonnières déterministes
+
+`season_phase_for_matchdays(completed_matchdays, total_matchdays)` convertit le progrès du calendrier de championnat en phase 1 à 6. Le calcul n'inclut que les journées officielles de ligue et ne doit pas intégrer les coupes ni les amicaux. La fonction accepte les formats de championnat différents (par exemple 38 ou 34 journées) sans supposer une saison de 38 matchs.
