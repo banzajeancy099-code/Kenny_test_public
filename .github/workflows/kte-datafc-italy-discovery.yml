@@ -1,10 +1,7 @@
 name: KTE DataFC Italy Historical Discovery Pilot
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/kte-datafc-italy-discovery.yml'
+  # Manual only: avoid repeated requests to Sofascore after provider blocking.
   workflow_dispatch:
 
 permissions:
@@ -30,14 +27,24 @@ jobs:
           python-version: "3.12"
 
       - name: Install pinned DataFC
-        run: |
-          python -m pip install --disable-pip-version-check "datafc==2.11.0"
+        run: python -m pip install --disable-pip-version-check "datafc==2.11.0"
 
       - name: Run limited read-only discovery
+        id: discovery
         run: |
           set -euo pipefail
           python -m py_compile scripts/probe_datafc_italy.py
           python scripts/probe_datafc_italy.py 2>&1 | tee datafc_pilot.log
+
+      - name: Explain provider-blocked result
+        if: always()
+        run: |
+          if grep -q '"discovery_status": "provider_access_blocked"' datafc_pilot.log; then
+            echo "DataFC/Sofascore denied access (HTTP 403). No retry was made." >> "$GITHUB_STEP_SUMMARY"
+            echo "The artifact is diagnostic only; no historical seasons were discovered." >> "$GITHUB_STEP_SUMMARY"
+          elif grep -q '"discovery_status": "rate_limited_stop"' datafc_pilot.log; then
+            echo "Provider rate limit reached. The pilot stopped without retry." >> "$GITHUB_STEP_SUMMARY"
+          fi
 
       - name: Upload discovery evidence
         if: always()
