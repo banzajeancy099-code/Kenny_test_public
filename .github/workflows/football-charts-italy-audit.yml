@@ -1,0 +1,43 @@
+name: Football Charts Italy historical integrity audit
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: football-charts-italy-audit
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout audit branch
+        uses: actions/checkout@v4
+        with:
+          ref: kte-training-engines-test
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run read-only Italy audit
+        run: |
+          set -euo pipefail
+          python -m py_compile scripts/audit_football_charts_italy.py
+          python scripts/audit_football_charts_italy.py | tee football_charts_italy_audit.log
+
+      - name: Upload audit evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: football-charts-italy-historical-audit
+          path: |
+            artifacts/football_charts_italy/audit.json
+            football_charts_italy_audit.log
+          if-no-files-found: warn
+          retention-days: 90
