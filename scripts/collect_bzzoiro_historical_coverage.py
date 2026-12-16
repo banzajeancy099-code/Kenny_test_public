@@ -111,7 +111,7 @@ class BzzoiroClient:
                 if rows is None:
                     rows = (data.get("transfers") or data.get("events") or data.get("leagues")
                             or data.get("seasons") or data.get("stats") or data.get("player_stats")
-                            or data.get("players") or data.get("team_stats") or [])
+                            or data.get("players") or data.get("team_stats") or data.get("statistics") or [])
                 next_url = data.get("next")
             else:
                 raise RuntimeError(f"Unexpected paginated response for {path}: {type(data).__name__}")
@@ -270,6 +270,7 @@ def collect_target(client: BzzoiroClient, target: dict[str, Any], root: Path,
             event_id = event.get("id") or event.get("event_id")
             if event_id is not None:
                 event_ids.append(int(event_id))
+        event_ids = sorted(set(event_ids))
         season_report = {
             "label": label, "year": year, "season_id": season_id,
             "api_event_count": len(event_ids), "saved": 0, "already_saved": 0,
@@ -325,7 +326,7 @@ def collect_target(client: BzzoiroClient, target: dict[str, Any], root: Path,
                 error_path = season_dir / "collection_errors.jsonl"
                 error_path.parent.mkdir(parents=True, exist_ok=True)
                 with error_path.open("a", encoding="utf-8") as stream:
-                    stream.write(json.dumps({"event_id": event_id, "error": str(exc)}, ensure_ascii=False) + "\\n")
+                    stream.write(json.dumps({"event_id": event_id, "error": str(exc)}, ensure_ascii=False) + "\n")
                 if "BZZOIRO_429" in str(exc):
                     season_report["status"] = "paused_rate_or_quota_limit"
                     raise
@@ -359,7 +360,7 @@ def collect_target(client: BzzoiroClient, target: dict[str, Any], root: Path,
                     player_failed += 1
                     error_path = season_dir / "collection_errors.jsonl"
                     with error_path.open("a", encoding="utf-8") as stream:
-                        stream.write(json.dumps({"player_id": player_id, "error": str(exc)}, ensure_ascii=False) + "\\n")
+                        stream.write(json.dumps({"player_id": player_id, "error": str(exc)}, ensure_ascii=False) + "\n")
                     if "BZZOIRO_429" in str(exc):
                         season_report["status"] = "paused_rate_or_quota_limit"
                         raise
@@ -385,7 +386,7 @@ def collect_target(client: BzzoiroClient, target: dict[str, Any], root: Path,
                     team_failed += 1
                     error_path = season_dir / "collection_errors.jsonl"
                     with error_path.open("a", encoding="utf-8") as stream:
-                        stream.write(json.dumps({"team_id": team_id, "error": str(exc)}, ensure_ascii=False) + "\\n")
+                        stream.write(json.dumps({"team_id": team_id, "error": str(exc)}, ensure_ascii=False) + "\n")
                     if "BZZOIRO_429" in str(exc):
                         season_report["status"] = "paused_rate_or_quota_limit"
                         raise
