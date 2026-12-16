@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+from dataclasses import asdict
 from datetime import datetime
 from typing import Any
 
@@ -117,6 +118,51 @@ class NeonMemoryStore:
                      decision_time, f"Mémoire {version_label}", narrative,
                      _json(sorted(actual)), _json({"revision_status": revision.status})),
                 )
+
+                # Persist normalized rows for each of the five independently
+                # queryable memory layers. Snapshot JSON remains the immutable
+                # source of truth; these rows are indexed projections.
+                layer_items = (
+                    ("championship", snapshot.championship),
+                    ("clubs", snapshot.clubs),
+                    ("mercato", snapshot.mercato),
+                    ("players", snapshot.players),
+                )
+                normalized = []
+                for layer, items in layer_items:
+                    for item in items:
+                        body = asdict(item)
+                        refs = list(item.evidence_ids)
+                        normalized.append((layer, body, refs))
+                for change in snapshot.longitudinal_changes:
+                    body = asdict(change)
+                    refs = sorted(
+                        row.observation_id for row in observations
+                        if row.competition_id == change.competition_id
+                        and row.scope_type == change.scope_type
+                        and row.scope_id == change.scope_id
+                        and row.dimension == change.dimension
+                        and row.phase == change.phase
+                        and row.season_id in {change.from_season, change.to_season}
+                        and admissible_before(row.provenance, decision_time)
+                    )
+                    normalized.append(("longitudinal", body, refs))
+
+                for layer, body, refs in normalized:
+                    item_id = hashlib.sha256(
+                        _json({"snapshot_id": snapshot_id, "layer": layer, "payload": body}).encode("utf-8")
+                    ).hexdigest()
+                    cur.execute(
+                        """INSERT INTO public.kte_engine_memory_items
+                           (memory_item_id,engine_id,snapshot_id,competition_id,memory_layer,
+                            scope_type,scope_id,season_id,phase,dimension,payload,evidence_refs)
+                           VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s::jsonb,%s::jsonb)
+                           ON CONFLICT (memory_item_id) DO NOTHING""",
+                        (item_id, engine_id, snapshot_id, self._engine_competition(engine_id),
+                         layer, body.get("scope_type"), body.get("scope_id"),
+                         body.get("season_id") or body.get("to_season"), body.get("phase"),
+                         body.get("dimension"), _json(body), _json(refs)),
+                    )
             self.connection.commit()
         except Exception:
             self.connection.rollback()
