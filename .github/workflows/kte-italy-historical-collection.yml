@@ -1,0 +1,52 @@
+name: KTE Italy Historical Bzzoiro Full Collection
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kte-italy-historical-bzzoiro-collection
+  cancel-in-progress: false
+
+jobs:
+  collect-italy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    env:
+      BZZOIRO_API_KEY_5: ${{ secrets.BZZOIRO_API_KEY_5 }}
+      BZZOIRO_API_KEY: ${{ secrets.BZZOIRO_API_KEY }}
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - name: Checkout collection branch
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          ref: kte-training-engines-test
+
+      - name: Set up Python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: "3.12"
+
+      - name: Verify collector syntax
+        run: python -m py_compile scripts/collect_bzzoiro_historical_coverage.py
+
+      - name: Collect Italy Serie A historical seasons
+        run: |
+          set -o pipefail
+          python scripts/collect_bzzoiro_historical_coverage.py \
+            --targets italy_serie_a \
+            --output data/raw/bzzoiro_historical \
+            2>&1 | tee italy_historical_collection.log
+
+      - name: Upload collection data and reports
+        if: always()
+        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4
+        with:
+          name: kte-italy-bzzoiro-historical-collection
+          path: |
+            data/raw/bzzoiro_historical/
+            italy_historical_collection.log
+          if-no-files-found: warn
+          retention-days: 30
