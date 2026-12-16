@@ -205,3 +205,46 @@ def build_transfer_impact_reports(
                 "descriptive_before_after_only; no causal attribution",
             ))
     return tuple(reports)
+
+@dataclass(frozen=True, slots=True)
+class CollectiveChangeAssessment:
+    """Classification descriptive d'une variation collective, jamais causale."""
+    status: str
+    points_per_match_delta: float | None
+    goal_difference_per_match_delta: float | None
+    interpretation: str = "observed_before_after_change_not_causal"
+
+
+def classify_collective_change(
+    before: ClubWindow | None,
+    after: ClubWindow | None,
+    *,
+    minimum_matches: int = 3,
+    points_threshold: float = 0.30,
+    goal_difference_threshold: float = 0.30,
+) -> CollectiveChangeAssessment:
+    """Classe positif/neutre/négatif seulement si les deux fenêtres sont suffisantes.
+
+    Les seuils sont des seuils descriptifs configurables, pas une preuve que le
+    transfert a causé le changement. Les fenêtres doivent provenir du même
+    championnat ; sinon l'évaluation est refusée.
+    """
+    if minimum_matches < 1 or points_threshold < 0 or goal_difference_threshold < 0:
+        raise ValueError("invalid_collective_change_thresholds")
+    if before is None or after is None or before.matches < minimum_matches or after.matches < minimum_matches:
+        return CollectiveChangeAssessment("insufficient_evidence", None, None)
+    if before.competition_ids != after.competition_ids:
+        raise ValueError("cross_competition_comparison_rejected")
+    if before.points_per_match is None or after.points_per_match is None:
+        return CollectiveChangeAssessment("insufficient_evidence", None, None)
+    if before.goal_difference_per_match is None or after.goal_difference_per_match is None:
+        return CollectiveChangeAssessment("insufficient_evidence", None, None)
+    points_delta = after.points_per_match - before.points_per_match
+    goal_difference_delta = after.goal_difference_per_match - before.goal_difference_per_match
+    if points_delta >= points_threshold and goal_difference_delta >= goal_difference_threshold:
+        status = "positive_observed_change"
+    elif points_delta <= -points_threshold and goal_difference_delta <= -goal_difference_threshold:
+        status = "negative_observed_change"
+    else:
+        status = "no_material_observed_change"
+    return CollectiveChangeAssessment(status, points_delta, goal_difference_delta)
