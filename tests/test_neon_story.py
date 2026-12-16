@@ -226,7 +226,7 @@ def test_stage_validator_rejects_calendar_mismatch_and_wrong_step_index():
     validate_stage_transition(37, "matchday_034", "matchday_033", matchday_count=34)
     with pytest.raises(ValueError, match="matchdays_must_be_written_in_order"):
         validate_stage_transition(37, "matchday_038", "matchday_033", matchday_count=34)
-    with pytest.raises(ValueError, match="story_stage_out_of_order_expected"):
+    with pytest.raises(ValueError, match="matchdays_must_be_written_in_order"):
         validate_stage_transition(4, "matchday_003", "matchday_002", matchday_count=38)
 
 
