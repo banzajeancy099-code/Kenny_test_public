@@ -17,7 +17,7 @@ Règles obligatoires :
 - RLS sur snapshots, memory_items, story_events, scores et ranking rows ; rôle applicatif sans BYPASSRLS et sans propriété des tables ;
 - les classements de compétition sont consultables seulement via une vue explicitement autorisée, sans donner accès aux histoires privées des autres Kenny.
 
-État vérifié au 16/12/2026 : Managed Neon Auth (Better Auth) est maintenant provisionné sur la branche de test et la table de correspondance est créée. Le dépôt reste un moteur Python sans interface de connexion ni client Auth raccordé. Les règles RLS et les tests d'accès croisés ne sont donc pas encore actifs. Ne pas annoncer l'isolation utilisateur comme opérationnelle avant intégration du client Auth, des routes serveur qui vérifient les sessions et des politiques RLS testées avec deux comptes.
+État vérifié au 16/12/2026 : Managed Neon Auth (Better Auth) et le Data API sont provisionnés sur la branche de test. L'API a été créée sans grants par défaut ; seuls les SELECT des rôles authentifiés ont été accordés. RLS est activé et forcé sur les sept tables d'identité, moteurs, snapshots, mémoires, histoire, scores et classements. Les politiques lient les lectures à auth.user_id() et aux grants explicites ; le classement est limité aux championnats auxquels le principal a accès. Un test SQL sous le rôle authenticated sans session a confirmé zéro ligne visible. Aucun compte utilisateur ni grant moteur n'a encore été créé : le dépôt Python n'a pas d'interface de connexion. Le parcours réel sign-up/sign-in et le test croisé avec deux comptes restent à faire avant d'ouvrir l'accès aux utilisateurs.
 
 ## 2. Les cinq mémoires persistées
 
