@@ -73,11 +73,19 @@ def test_each_engine_can_write_multiple_scoped_facts_in_one_checkpoint():
 
 def test_odds_or_h2h_nested_in_payload_are_rejected():
     writes = make_writes()
+    original = writes[0]
     writes[0] = EngineWrite(
-        **{
-            **writes[0].__dict__,
-            "payload": {"nested": {"cotes": 1.5}},
-        }
+        engine_domain=original.engine_domain,
+        scope_type=original.scope_type,
+        scope_id=original.scope_id,
+        dimension=original.dimension,
+        payload={"nested": {"cotes": 1.5}},
+        source_fingerprint=original.source_fingerprint,
+        source_name=original.source_name,
+        evidence_refs=original.evidence_refs,
+        temporal_classification=original.temporal_classification,
+        title=original.title,
+        narrative=original.narrative,
     )
     with pytest.raises(ValueError, match="forbidden_market_or_h2h_field"):
         validate_step_payload(make_step(), writes)
