@@ -33,6 +33,7 @@ def canonical_row(**overrides):
                     "observed_at": "2025-10-01T12:00:00Z",
                     "available_at": "2025-10-01T13:00:00Z",
                     "certified": True,
+                    "certification_ref": "audit-proof-fixture-001",
                     "definition_version": "player-stats-v1",
                 },
             }],
@@ -176,3 +177,19 @@ def test_reader_requires_unique_positive_run_ids():
             pass
         else:
             raise AssertionError(f"expected invalid run IDs to fail: {ids}")
+
+
+def test_missing_independent_certification_reference_is_rejected():
+    row = canonical_row()
+    row["payload"]["kte_observations"][0]["provenance"].pop("certification_ref")
+    report = adapt_raw_events([row], DECISION)
+    assert report.accepted_observations == 0
+    assert report.rejected[0].reason == "certification_reference_missing"
+
+
+def test_provenance_source_must_match_raw_event_source():
+    row = canonical_row()
+    row["payload"]["kte_observations"][0]["provenance"]["source"] = "another_provider"
+    report = adapt_raw_events([row], DECISION)
+    assert report.accepted_observations == 0
+    assert report.rejected[0].reason == "provenance_source_mismatch"
