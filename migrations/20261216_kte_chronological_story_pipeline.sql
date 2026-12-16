@@ -9,12 +9,13 @@ CREATE TABLE IF NOT EXISTS public.kte_story_runs (
     season_id text NOT NULL,
     season_order smallint NOT NULL CHECK (season_order BETWEEN 0 AND 3),
     season_track text NOT NULL CHECK (season_track IN ('historical', 'current')),
+    run_version integer NOT NULL DEFAULT 1 CHECK (run_version > 0),
     status text NOT NULL DEFAULT 'building'
         CHECK (status IN ('building', 'blocked', 'completed', 'abandoned')),
     source_manifest_fingerprint text NOT NULL,
     created_at timestamptz NOT NULL DEFAULT now(),
     completed_at timestamptz,
-    UNIQUE (competition_id, season_id, season_track),
+    UNIQUE (competition_id, season_id, season_track, run_version),
     CHECK (
         (season_track = 'historical' AND season_order BETWEEN 0 AND 2
             AND season_id IN ('2023/24', '2024/25', '2025/26'))
