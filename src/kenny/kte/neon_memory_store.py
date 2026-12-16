@@ -190,16 +190,53 @@ class NeonMemoryStore:
             names = [column[0] for column in cur.description]
             return [dict(zip(names, row)) for row in cur.fetchall()]
 
-    def story(self, engine_id: str, *, limit: int = 100) -> list[dict[str, Any]]:
+    def story_for_principal(
+        self, principal_id: str, engine_id: str, *, limit: int = 100
+    ) -> list[dict[str, Any]]:
+        """Read history only after matching a verified session subject to an engine grant.
+
+        The caller MUST derive principal_id from a server-verified Better Auth
+        session/JWT. Never accept it from request JSON, query params or headers
+        without verifying the signature and issuer first.
+        """
+        if not principal_id or not principal_id.strip() or not engine_id or not engine_id.strip():
+            raise ValueError("verified_principal_and_engine_required")
         if limit < 1 or limit > 1000:
             raise ValueError("story_limit_out_of_range")
         with self.connection.cursor() as cur:
             cur.execute(
-                """SELECT occurred_at,event_type,title,narrative,evidence_refs,metadata
-                   FROM public.kte_engine_story_events
-                   WHERE engine_id=%s AND visibility='engine_viewers'
-                   ORDER BY occurred_at ASC LIMIT %s""",
-                (engine_id, limit),
+                """SELECT s.occurred_at,s.event_type,s.title,s.narrative,s.evidence_refs,s.metadata
+                   FROM public.kte_engine_story_events AS s
+                   JOIN public.kte_engine_viewer_access AS a
+                     ON a.engine_id=s.engine_id
+                   WHERE a.principal_id=%s AND a.engine_id=%s
+                     AND s.engine_id=%s AND s.visibility='engine_viewers'
+                   ORDER BY s.occurred_at ASC LIMIT %s""",
+                (principal_id, engine_id, engine_id, limit),
+            )
+            names = [column[0] for column in cur.description]
+            return [dict(zip(names, row)) for row in cur.fetchall()]
+
+    def snapshots_for_principal(
+        self, principal_id: str, engine_id: str, *, limit: int = 100
+    ) -> list[dict[str, Any]]:
+        """List immutable memory snapshots for the engine granted to this principal."""
+        if not principal_id or not principal_id.strip() or not engine_id or not engine_id.strip():
+            raise ValueError("verified_principal_and_engine_required")
+        if limit < 1 or limit > 1000:
+            raise ValueError("snapshot_limit_out_of_range")
+        with self.connection.cursor() as cur:
+            cur.execute(
+                """SELECT s.snapshot_id,s.season_id,s.snapshot_kind,s.version_label,
+                          s.decision_time,s.status,s.accepted_observations,
+                          s.rejected_observations,s.evidence_fingerprint
+                   FROM public.kte_engine_snapshots AS s
+                   JOIN public.kte_engine_viewer_access AS a
+                     ON a.engine_id=s.engine_id
+                   WHERE a.principal_id=%s AND a.engine_id=%s
+                     AND s.engine_id=%s
+                   ORDER BY s.decision_time ASC LIMIT %s""",
+                (principal_id, engine_id, engine_id, limit),
             )
             names = [column[0] for column in cur.description]
             return [dict(zip(names, row)) for row in cur.fetchall()]
