@@ -126,10 +126,10 @@ def test_opening_sequence_is_locked():
 
 
 def test_first_ten_matchdays_checkpoint_is_mandatory():
-    validate_stage_transition(12, "checkpoint_first_10_matchdays", "matchday_010")
-    validate_stage_transition(13, "matchday_011", "checkpoint_first_10_matchdays")
+    validate_stage_transition(13, "checkpoint_first_10_matchdays", "matchday_010")
+    validate_stage_transition(14, "matchday_011", "checkpoint_first_10_matchdays")
     with pytest.raises(ValueError, match="first_10_matchdays_checkpoint_required"):
-        validate_stage_transition(12, "matchday_011", "matchday_010")
+        validate_stage_transition(13, "matchday_011", "matchday_010")
 
 
 def test_matchdays_cannot_be_skipped():
