@@ -1,0 +1,101 @@
+name: KTE Italy Recover Missing Team Player Stats
+
+on:
+  workflow_dispatch:
+    inputs:
+      seasons:
+        description: Seasons to recover
+        required: true
+        type: choice
+        default: both
+        options:
+          - both
+          - 2024_25
+          - 2025_26
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: kte-italy-team-player-stats-recovery
+  cancel-in-progress: false
+
+jobs:
+  recover-team-player-stats:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      BZZOIRO_API_KEY_5: ${{ secrets.BZZOIRO_API_KEY_5 }}
+      PYTHONUNBUFFERED: "1"
+
+    steps:
+      - name: Checkout tested recovery script
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          ref: kte-training-engines-test
+
+      - name: Set up Python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: "3.12"
+
+      - name: Validate recovery script
+        run: python -m py_compile scripts/recover_italy_team_player_stats.py
+
+      - name: Download original Italy collection
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: kte-italy-bzzoiro-historical-collection
+          repository: banzajeancy099-code/Kenny_test_public
+          run-id: 49833693697
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: .
+
+      - name: Check required historical event files
+        run: |
+          set -euo pipefail
+          test -d data/raw/bzzoiro_historical/italy_serie_a/2024_25/events
+          test -d data/raw/bzzoiro_historical/italy_serie_a/2025_26/events
+          printf '2024/25 event files: '
+          find data/raw/bzzoiro_historical/italy_serie_a/2024_25/events -maxdepth 1 -name '*.json' | wc -l
+          printf '2025/26 event files: '
+          find data/raw/bzzoiro_historical/italy_serie_a/2025_26/events -maxdepth 1 -name '*.json' | wc -l
+
+      - name: Recover missing team player-season stats
+        env:
+          SEASON_SCOPE: ${{ inputs.seasons }}
+        run: |
+          set -euo pipefail
+          case "$SEASON_SCOPE" in
+            both)
+              SEASONS="2024_25 2025_26"
+              ;;
+            2024_25|2025_26)
+              SEASONS="$SEASON_SCOPE"
+              ;;
+            *)
+              echo "Unsupported season selection: $SEASON_SCOPE" >&2
+              exit 2
+              ;;
+          esac
+          python scripts/recover_italy_team_player_stats.py \
+            --root data/raw/bzzoiro_historical/italy_serie_a \
+            --seasons $SEASONS 2>&1 | tee italy_team_player_stats_recovery.log
+
+      - name: Upload recovery outputs and report
+        if: always()
+        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4
+        with:
+          name: kte-italy-team-player-stats-recovery
+          path: |
+            data/raw/bzzoiro_historical/italy_serie_a/2024_25/teams/
+            data/raw/bzzoiro_historical/italy_serie_a/2025_26/teams/
+            data/raw/bzzoiro_historical/italy_serie_a/2024_25/team_player_stats_recovery_report.json
+            data/raw/bzzoiro_historical/italy_serie_a/2025_26/team_player_stats_recovery_report.json
+            data/raw/bzzoiro_historical/italy_serie_a/team_player_stats_recovery_failure.json
+            data/raw/bzzoiro_historical/italy_serie_a/2024_25/team_player_stats_recovery_errors.json
+            data/raw/bzzoiro_historical/italy_serie_a/2025_26/team_player_stats_recovery_errors.json
+            italy_team_player_stats_recovery.log
+          if-no-files-found: warn
+          retention-days: 30
