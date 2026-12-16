@@ -21,7 +21,7 @@ from kenny.kte.club_engine import (
 from kenny.kte.longitudinal_engines import (
     ChampionshipProfile, ClubFactorObservation, FactorAssessment, InMatchEvent,
     LeagueMatchObservation, PlayerClubProfile, PlayerMatchContribution,
-    Provenance, TransferEvent, admissible_before, admit_in_match_events,
+    Provenance, TransferEvent, admissible_before, admissible_for_target_match,\n    prematch_cutoff, admit_in_match_events,
     assess_club_factors, build_championship_profiles, build_player_profiles,
     build_transfer_ledger,
 )
@@ -77,7 +77,7 @@ __all__ = [
     "ClubWindow", "PlayerWindow", "ClubTacticalProfile",
     "OpponentBehaviorComparison", "TacticalBehaviorObservation",
     "TacticalChange", "TacticalContextEvent", "TacticalAdmissionResult",
-    "admissible_before", "admit_in_match_events", "admit_tactical_observations",
+    "admissible_before", "admissible_for_target_match", "prematch_cutoff", "admit_in_match_events", "admit_tactical_observations",
     "admit_tactical_behavior_observations", "assess_club_factors",
     "build_championship_profiles", "build_club_longitudinal_memory",
     "build_club_timeline", "build_player_profiles", "build_transfer_ledger",
