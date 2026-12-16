@@ -1,0 +1,33 @@
+name: OpenFootball Italy T-1h Git history evidence
+on:
+  push:
+    branches: [kte-training-engines-test]
+    paths:
+      - ".github/workflows/openfootball-italy-t1h-history.yml"
+      - "scripts/audit_openfootball_t1h_history.py"
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: kte-training-engines-test
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Collect Git history evidence (read-only)
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p artifacts/openfootball_italy_t1h
+          python scripts/audit_openfootball_t1h_history.py | tee artifacts/openfootball_italy_t1h/evidence.json
+      - name: Upload evidence report
+        uses: actions/upload-artifact@v4
+        with:
+          name: openfootball-italy-t1h-history-evidence
+          path: artifacts/openfootball_italy_t1h/evidence.json
+          retention-days: 90
