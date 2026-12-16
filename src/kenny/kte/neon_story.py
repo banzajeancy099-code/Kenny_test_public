@@ -140,7 +140,7 @@ def build_season_stage_plan(matchday_count: int) -> tuple[str, ...]:
     for every competition. The first-ten checkpoint is included only when the
     season has at least ten official league matchdays.
     """
-    if isinstance(matchday_count, bool) or matchday_count < 1:
+    if isinstance(matchday_count, bool) or not isinstance(matchday_count, int) or matchday_count < 1:
         raise ValueError("matchday_count_must_be_positive")
     stages = [
         "preseason_mercato",
