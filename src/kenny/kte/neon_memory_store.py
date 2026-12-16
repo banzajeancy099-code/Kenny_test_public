@@ -12,7 +12,10 @@ from datetime import datetime
 from typing import Any
 
 from .knowledge_engine import FiveMemorySnapshot
-from .memory_store import _observation_to_dict, _snapshot_to_dict
+from .memory_store import (
+    _observation_to_dict, _snapshot_to_dict,
+    _snapshot_identity_and_fingerprints,
+)
 from .knowledge_engine import KnowledgeObservation
 from .longitudinal_engines import admissible_before
 
@@ -59,8 +62,10 @@ class NeonMemoryStore:
     ) -> str:
         if snapshot_kind not in {"knowledge", "longitudinal", "training_evaluation", "release"}:
             raise ValueError("invalid_snapshot_kind")
-        if status not in {"draft", "awaiting_evidence", "validated", "rejected"}:
-            raise ValueError("invalid_snapshot_status")
+        # La persistance de mémoire ne certifie jamais un snapshot. La validation
+        # doit venir d’un processus d’audit distinct, après preuves indépendantes.
+        if status not in {"draft", "awaiting_evidence"}:
+            raise ValueError("neon_adapter_cannot_certify_snapshot")
         decision_time = snapshot.knowledge_snapshot.decision_time
         seen: set[str] = set()
         for row in observations:
@@ -71,9 +76,14 @@ class NeonMemoryStore:
                 raise ValueError("cross_competition_snapshot_rejected")
         accepted = [row for row in observations if admissible_before(row.provenance, decision_time)]
         expected = dict(snapshot.evidence_fingerprints)
-        actual = {row.observation_id for row in accepted}
-        if actual != set(expected):
+        rebuilt_id, rebuilt_fingerprints = _snapshot_identity_and_fingerprints(
+            observations, decision_time
+        )
+        if rebuilt_id != snapshot.knowledge_snapshot.snapshot_id:
+            raise ValueError("snapshot_does_not_match_evidence")
+        if rebuilt_fingerprints != expected:
             raise ValueError("snapshot_evidence_manifest_mismatch")
+        actual = {row.observation_id for row in accepted}
         payload = {
             "snapshot": _snapshot_to_dict(snapshot),
             "observations": [_observation_to_dict(row) for row in observations],
