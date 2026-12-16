@@ -188,6 +188,7 @@ class ChronologicalStoryWriter:
         season_order: int,
         season_track: str,
         source_manifest_fingerprint: str,
+        run_version: int = 1,
         run_id: UUID | None = None,
     ) -> UUID:
         if not competition_id.strip() or not competition_name.strip():
@@ -202,6 +203,8 @@ class ChronologicalStoryWriter:
             raise ValueError("invalid_season_track")
         if not source_manifest_fingerprint.strip():
             raise ValueError("source_manifest_fingerprint_required")
+        if run_version < 1:
+            raise ValueError("run_version_must_be_positive")
         identifier = run_id or uuid4()
         connection = self._connection_factory()
         try:
@@ -209,17 +212,18 @@ class ChronologicalStoryWriter:
             cursor.execute(
                 """INSERT INTO public.kte_story_runs
                    (run_id, competition_id, competition_name, season_id, season_order,
-                    season_track, source_manifest_fingerprint)
-                   VALUES (%s, %s, %s, %s, %s, %s, %s)
-                   ON CONFLICT (competition_id, season_id, season_track) DO NOTHING""",
+                    season_track, run_version, source_manifest_fingerprint)
+                   VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
+                   ON CONFLICT (competition_id, season_id, season_track, run_version) DO NOTHING""",
                 (str(identifier), competition_id, competition_name, season_id,
-                 season_order, season_track, source_manifest_fingerprint),
+                 season_order, season_track, run_version, source_manifest_fingerprint),
             )
             cursor.execute(
                 """SELECT run_id, source_manifest_fingerprint
                    FROM public.kte_story_runs
-                   WHERE competition_id = %s AND season_id = %s AND season_track = %s""",
-                (competition_id, season_id, season_track),
+                   WHERE competition_id = %s AND season_id = %s AND season_track = %s
+                     AND run_version = %s""",
+                (competition_id, season_id, season_track, run_version),
             )
             row = cursor.fetchone()
             if row is None:
