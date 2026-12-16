@@ -371,7 +371,45 @@ def collect_target(client: BzzoiroClient, target: dict[str, Any], root: Path,
                         season_report["status"] = "paused_rate_or_quota_limit"
                         raise
             team_saved = team_existing = team_failed = 0
-            for team_id in sorted(team_ids):
+            # Italy 2023/24 team-level player season totals were already collected
+            # from Bzzoiro (20 clubs; included in the 2023/24 player-impact audit).
+            # Do not spend quota fetching the same season aggregate endpoint again.
+            reuse_existing_team_stats = (
+                target["key"] == "italy_serie_a" and year == 2023
+            )
+            if reuse_existing_team_stats:
+                team_existing = len(team_ids)
+                print(
+                    f"  [REUSE EXTERNAL COVERAGE] team player season stats "
+                    f"already collected for Italy 2023/24; skipping "
+                    f"{len(team_ids)} team endpoint requests"
+                )
+            else:
+                for team_id in sorted(team_ids):
+                    team_path = team_dir / f"{team_id}_player_season_stats.json"
+                    if team_path.exists():
+                        team_existing += 1
+                        continue
+                    try:
+                        rows = list(client.pages(f"/teams/{team_id}/player-stats/", {"season_id": season_id}))
+                        write_json(team_path, {
+                            "collection_status": "experimental_raw_capture",
+                            "source": "Bzzoiro Football API v2",
+                            "league_key": target["key"], "league_id": league_id,
+                            "season_label": label, "season_id": season_id,
+                            "team_id": team_id, "count": len(rows),
+                            "player_season_stats": clean_payload(rows),
+                            "excluded_from_capture": ["odds", "H2H"],
+                        })
+                        team_saved += 1
+                    except Exception as exc:
+                        team_failed += 1
+                        error_path = season_dir / "collection_errors.jsonl"
+                        with error_path.open("a", encoding="utf-8") as stream:
+                            stream.write(json.dumps({"team_id": team_id, "error": str(exc)}, ensure_ascii=False) + "\\n")
+                        if "BZZOIRO_429" in str(exc):
+                            season_report["status"] = "paused_rate_or_quota_limit"
+                            raise
                 team_path = team_dir / f"{team_id}_player_season_stats.json"
                 if team_path.exists():
                     team_existing += 1
