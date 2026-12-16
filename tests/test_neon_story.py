@@ -10,6 +10,7 @@ from kenny.kte.neon_story import (
     EngineWrite,
     StoryStep,
     build_five_engine_writes,
+    build_season_stage_plan,
     validate_stage_transition,
     validate_step_payload,
 )
@@ -196,3 +197,34 @@ def test_empty_five_memory_checkpoint_still_records_each_engine_state():
     assert {write.engine_domain for write in writes} == ENGINE_DOMAINS
     assert len(writes) == 5
     assert all(write.evidence_refs == () for write in writes)
+
+
+
+def test_season_stage_plan_uses_certified_competition_matchday_count():
+    plan_38 = build_season_stage_plan(38)
+    plan_34 = build_season_stage_plan(34)
+    assert plan_38[0:4] == (
+        "preseason_mercato", "post_mercato_club_baseline",
+        "season_day_001", "matchday_001",
+    )
+    assert plan_38[13] == "checkpoint_first_10_matchdays"
+    assert plan_38[-2:] == ("matchday_038", "season_final")
+    assert plan_34[-2:] == ("matchday_034", "season_final")
+    assert "matchday_038" not in plan_34
+
+
+def test_short_league_calendar_does_not_invent_first_ten_checkpoint():
+    plan = build_season_stage_plan(8)
+    assert "checkpoint_first_10_matchdays" not in plan
+    assert plan[-2:] == ("matchday_008", "season_final")
+
+
+def test_stage_validator_rejects_calendar_mismatch_and_wrong_step_index():
+    from kenny.kte.neon_story import validate_stage_transition
+
+    plan = build_season_stage_plan(34)
+    validate_stage_transition(37, "matchday_034", "matchday_033", matchday_count=34)
+    with pytest.raises(ValueError, match="story_stage_out_of_order_expected"):
+        validate_stage_transition(37, "matchday_038", "matchday_033", matchday_count=34)
+    with pytest.raises(ValueError, match="matchdays_must_be_written_in_order"):
+        validate_stage_transition(4, "matchday_003", "matchday_002", matchday_count=38)
