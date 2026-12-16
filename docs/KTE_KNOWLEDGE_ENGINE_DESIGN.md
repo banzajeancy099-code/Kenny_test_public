@@ -331,9 +331,11 @@ Le contrat canonique attendu dans chaque événement source est :
 Les événements `synthetic_test` sont rejetés avant toute conversion, même si
 leur contenu ressemble à une observation valide. Une valeur booléenne
 `certified` seule ne suffit pas : une référence de certification est également
-obligatoire. La référence doit correspondre à une preuve issue du processus
-d'audit indépendant ; l'adaptateur ne vérifie pas lui-même cette preuve et ne
-doit jamais être considéré comme un certificateur.
+obligatoire et un `certification_validator` indépendant doit être fourni à
+l'appel. Sans ce validateur, ou si celui-ci ne confirme pas la référence,
+l'événement est rejeté. Le validateur doit consulter le registre ou le rapport
+d'audit indépendant ; il ne doit pas simplement faire confiance au texte de la
+référence. L'adaptateur ne certifie jamais lui-même une source.
 
 L'adaptateur renvoie séparément les observations acceptées et les événements
 rejetés avec leur motif. L'appelant peut ensuite construire un snapshot avec
