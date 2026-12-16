@@ -1,4 +1,4 @@
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 
 import pytest
 
@@ -6,7 +6,7 @@ from kenny.kte.longitudinal_engines import (
     ClubFactorObservation, InMatchEvent, LeagueMatchObservation,
     PlayerMatchContribution, Provenance, TransferEvent,
     admissible_before, admit_in_match_events, assess_club_factors,
-    build_championship_profiles, build_player_profiles, build_transfer_ledger,
+    build_championship_profiles, build_player_profiles, build_transfer_ledger,\n    admissible_for_target_match, prematch_cutoff,
 )
 
 T = datetime(2024, 1, 10, 12, tzinfo=UTC)
@@ -112,3 +112,25 @@ def test_player_profiles_reject_untyped_or_unscoped_match_rows():
     )
     assert build_player_profiles([row], T) == ()
 
+
+
+def test_target_match_uses_strict_three_hour_information_cutoff():
+    kickoff = datetime(2024, 1, 10, 18, tzinfo=UTC)
+    cutoff = prematch_cutoff(kickoff)
+    before = Provenance("feed", cutoff - timedelta(seconds=1),
+                        cutoff - timedelta(seconds=1), True, "v1")
+    exactly_at_cutoff = Provenance("feed", cutoff, cutoff, True, "v1")
+    after_cutoff = Provenance("feed", cutoff, cutoff + timedelta(seconds=1), True, "v1")
+
+    assert cutoff == datetime(2024, 1, 10, 15, tzinfo=UTC)
+    assert admissible_for_target_match(before, kickoff)
+    assert not admissible_for_target_match(exactly_at_cutoff, kickoff)
+    assert not admissible_for_target_match(after_cutoff, kickoff)
+
+
+def test_target_match_cutoff_rejects_uncertified_or_naive_kickoff():
+    kickoff = datetime(2024, 1, 10, 18, tzinfo=UTC)
+    uncertified = Provenance("feed", P.observed_at, P.available_at, False, "v1")
+    assert not admissible_for_target_match(uncertified, kickoff)
+    with pytest.raises(ValueError, match="target_kickoff_must_be_timezone_aware"):
+        prematch_cutoff(datetime(2024, 1, 10, 18))
