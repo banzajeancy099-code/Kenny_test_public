@@ -109,7 +109,9 @@ class BzzoiroClient:
             elif isinstance(data, dict):
                 rows = data.get("results")
                 if rows is None:
-                    rows = data.get("transfers") or data.get("events") or data.get("leagues") or []
+                    rows = (data.get("transfers") or data.get("events") or data.get("leagues")
+                            or data.get("seasons") or data.get("stats") or data.get("player_stats")
+                            or data.get("players") or data.get("team_stats") or [])
                 next_url = data.get("next")
             else:
                 raise RuntimeError(f"Unexpected paginated response for {path}: {type(data).__name__}")
@@ -146,6 +148,61 @@ def load_json(path: Path, default: Any):
     except (OSError, json.JSONDecodeError):
         return default
 
+
+
+def collect_player_ids(payload: Any) -> set[int]:
+    """Find player identifiers only in player-specific fields/objects."""
+    found: set[int] = set()
+    def walk(node: Any) -> None:
+        if isinstance(node, dict):
+            for key in ("player_id", "participant_id"):
+                value = node.get(key)
+                if value is not None:
+                    try:
+                        found.add(int(value))
+                    except (TypeError, ValueError):
+                        pass
+            player = node.get("player")
+            if isinstance(player, dict) and player.get("id") is not None:
+                try:
+                    found.add(int(player["id"]))
+                except (TypeError, ValueError):
+                    pass
+            for value in node.values():
+                walk(value)
+        elif isinstance(node, list):
+            for value in node:
+                walk(value)
+    walk(payload)
+    return found
+
+
+def collect_team_ids(payload: Any) -> set[int]:
+    """Find team identifiers from explicit team fields, not arbitrary object IDs."""
+    found: set[int] = set()
+    team_object_keys = {"home_team", "away_team", "home", "away", "team", "hometeam", "awayteam", "teams"}
+    team_id_keys = {"home_team_id", "away_team_id", "team_id"}
+    def walk(node: Any, parent_key: str = "") -> None:
+        if isinstance(node, dict):
+            if parent_key.lower() in team_object_keys:
+                value = node.get("id")
+                if value is not None:
+                    try:
+                        found.add(int(value))
+                    except (TypeError, ValueError):
+                        pass
+            for key, value in node.items():
+                if key.lower() in team_id_keys and value is not None:
+                    try:
+                        found.add(int(value))
+                    except (TypeError, ValueError):
+                        pass
+                walk(value, key)
+        elif isinstance(node, list):
+            for value in node:
+                walk(value, parent_key)
+    walk(payload)
+    return found
 
 def discover_league(client: BzzoiroClient, target: dict[str, Any]) -> dict[str, Any]:
     matches = []
@@ -223,10 +280,16 @@ def collect_target(client: BzzoiroClient, target: dict[str, Any], root: Path,
             season_report["status"] = "dry_run_only"
             report["seasons"].append(season_report)
             continue
+        player_ids: set[int] = set()
+        team_ids: set[int] = set()
         for event_id in event_ids:
             event_path = events_dir / f"{event_id}.json"
             if event_path.exists():
                 season_report["already_saved"] += 1
+                envelope = load_json(event_path, {})
+                player_ids.update(collect_player_ids(envelope.get("player_match_stats")))
+                team_ids.update(collect_team_ids(envelope.get("event_list_item")))
+                team_ids.update(collect_team_ids(envelope.get("event_detail")))
                 continue
             if max_events is not None and season_report["saved"] >= max_events:
                 season_report["status"] = "paused_max_events"
@@ -253,16 +316,89 @@ def collect_target(client: BzzoiroClient, target: dict[str, Any], root: Path,
                     "excluded_from_capture": ["odds", "H2H"],
                 }
                 write_json(event_path, envelope)
+                player_ids.update(collect_player_ids(player_stats))
+                team_ids.update(collect_team_ids(event))
+                team_ids.update(collect_team_ids(detail))
                 season_report["saved"] += 1
             except Exception as exc:
                 season_report["failed"] += 1
                 error_path = season_dir / "collection_errors.jsonl"
                 error_path.parent.mkdir(parents=True, exist_ok=True)
                 with error_path.open("a", encoding="utf-8") as stream:
-                    stream.write(json.dumps({"event_id": event_id, "error": str(exc)}, ensure_ascii=False) + "\n")
+                    stream.write(json.dumps({"event_id": event_id, "error": str(exc)}, ensure_ascii=False) + "\\n")
                 if "BZZOIRO_429" in str(exc):
                     season_report["status"] = "paused_rate_or_quota_limit"
                     raise
+
+        # Enrich match-level player rows with per-player season match logs and
+        # collect team-scoped player season totals. Smoke tests skip these stages.
+        if max_events is None:
+            player_dir = season_dir / "players"
+            team_dir = season_dir / "teams"
+            player_dir.mkdir(parents=True, exist_ok=True)
+            team_dir.mkdir(parents=True, exist_ok=True)
+            player_saved = player_existing = player_failed = 0
+            for player_id in sorted(player_ids):
+                player_path = player_dir / f"{player_id}_match_log.json"
+                if player_path.exists():
+                    player_existing += 1
+                    continue
+                try:
+                    rows = list(client.pages(f"/players/{player_id}/stats/", {"season_id": season_id}))
+                    write_json(player_path, {
+                        "collection_status": "experimental_raw_capture",
+                        "source": "Bzzoiro Football API v2",
+                        "league_key": target["key"], "league_id": league_id,
+                        "season_label": label, "season_id": season_id,
+                        "player_id": player_id, "count": len(rows),
+                        "match_log": clean_payload(rows),
+                        "excluded_from_capture": ["odds", "H2H"],
+                    })
+                    player_saved += 1
+                except Exception as exc:
+                    player_failed += 1
+                    error_path = season_dir / "collection_errors.jsonl"
+                    with error_path.open("a", encoding="utf-8") as stream:
+                        stream.write(json.dumps({"player_id": player_id, "error": str(exc)}, ensure_ascii=False) + "\\n")
+                    if "BZZOIRO_429" in str(exc):
+                        season_report["status"] = "paused_rate_or_quota_limit"
+                        raise
+            team_saved = team_existing = team_failed = 0
+            for team_id in sorted(team_ids):
+                team_path = team_dir / f"{team_id}_player_season_stats.json"
+                if team_path.exists():
+                    team_existing += 1
+                    continue
+                try:
+                    rows = list(client.pages(f"/teams/{team_id}/player-stats/", {"season_id": season_id}))
+                    write_json(team_path, {
+                        "collection_status": "experimental_raw_capture",
+                        "source": "Bzzoiro Football API v2",
+                        "league_key": target["key"], "league_id": league_id,
+                        "season_label": label, "season_id": season_id,
+                        "team_id": team_id, "count": len(rows),
+                        "player_season_stats": clean_payload(rows),
+                        "excluded_from_capture": ["odds", "H2H"],
+                    })
+                    team_saved += 1
+                except Exception as exc:
+                    team_failed += 1
+                    error_path = season_dir / "collection_errors.jsonl"
+                    with error_path.open("a", encoding="utf-8") as stream:
+                        stream.write(json.dumps({"team_id": team_id, "error": str(exc)}, ensure_ascii=False) + "\\n")
+                    if "BZZOIRO_429" in str(exc):
+                        season_report["status"] = "paused_rate_or_quota_limit"
+                        raise
+            season_report.update({
+                "unique_player_ids_from_match_stats": len(player_ids),
+                "player_match_logs_saved": player_saved,
+                "player_match_logs_already_saved": player_existing,
+                "player_match_logs_failed": player_failed,
+                "team_ids_from_matches": len(team_ids),
+                "team_player_season_stats_saved": team_saved,
+                "team_player_season_stats_already_saved": team_existing,
+                "team_player_season_stats_failed": team_failed,
+            })
         # transfers are independent and checkpointed once per competition-season
         transfer_path = season_dir / "transfers.json"
         if not transfer_path.exists():
@@ -294,7 +430,7 @@ def main() -> int:
     parser.add_argument("--dry-run", action="store_true",
                         help="Resolve league/season IDs and count events without downloading details.")
     parser.add_argument("--targets", nargs="*", choices=[x["key"] for x in TARGETS],
-                        default=[x["key"] for x in TARGETS])
+                        default=["italy_serie_a"])
     args = parser.parse_args()
     token = os.environ.get("BZZOIRO_API_KEY_5") or os.environ.get("BZZOIRO_API_KEY")
     if not token:
@@ -323,6 +459,9 @@ def main() -> int:
             "No Neon writes; no training; no odds/H2H requested or stored.",
             "Files are resumable; existing event files are skipped.",
             "A 429 stops collection. Resume later; do not retry exhausted daily quota.",
+            "Default target is Italy Serie A only; use --targets to select other leagues explicitly.",
+            "Full mode also collects per-player season match logs and team-scoped player season totals.",
+            "Player/team enrichment is skipped when --max-events is set for a smoke test.",
             "Japan uses calendar seasons; Greece, Italy and Turkey use July-June seasons.",
             "This is an experimental collection, not a certification or production dataset.",
         ],
