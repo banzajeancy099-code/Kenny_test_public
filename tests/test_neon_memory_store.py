@@ -95,9 +95,20 @@ def test_ranking_and_story_readers_are_scoped_and_read_only():
     store = NeonMemoryStore(connection)
 
     assert store.ranking_board("league-a", "2026-27") == []
-    assert store.story("kte-league-a") == []
+    assert store.story_for_principal("auth-subject-123", "kte-league-a") == []
+    assert store.snapshots_for_principal("auth-subject-123", "kte-league-a") == []
 
-    assert len(connection.calls) == 2
+    assert len(connection.calls) == 3
     assert "WHERE competition_id=%s AND ranking_period=%s" in connection.calls[0][0]
-    assert "WHERE engine_id=%s AND visibility='engine_viewers'" in connection.calls[1][0]
+    assert "a.principal_id=%s AND a.engine_id=%s" in connection.calls[1][0]
+    assert "s.engine_id=%s" in connection.calls[1][0]
+    assert "a.principal_id=%s AND a.engine_id=%s" in connection.calls[2][0]
     assert connection.commits == 0
+
+
+def test_history_reader_requires_principal_and_engine():
+    store = NeonMemoryStore(FakeConnection())
+    with pytest.raises(ValueError, match="verified_principal_and_engine_required"):
+        store.story_for_principal("", "kte-league-a")
+    with pytest.raises(ValueError, match="verified_principal_and_engine_required"):
+        store.snapshots_for_principal("subject-1", "")
