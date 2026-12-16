@@ -194,7 +194,7 @@ def test_missing_independent_certification_reference_is_rejected():
 def test_provenance_source_must_match_raw_event_source():
     row = canonical_row()
     row["payload"]["kte_observations"][0]["provenance"]["source"] = "another_provider"
-    report = adapt_raw_events([row], DECISION)
+    report = adapt_raw_events([row], DECISION, certification_validator=fixture_certification_validator)
     assert report.accepted_observations == 0
     assert report.rejected[0].reason == "provenance_source_mismatch"
 
