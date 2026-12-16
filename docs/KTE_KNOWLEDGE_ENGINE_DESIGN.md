@@ -302,3 +302,47 @@ n'active ni prédiction, ni entraînement, ni collecte, ni écriture Neon.
 - les fonctions d'agrégation qui reçoivent `decision_time` doivent recevoir cette limite pré-match calculée pour le match cible. Le helper évite de recalculer ou d'interpréter cette règle différemment selon les moteurs.
 
 Des tests couvrent la donnée disponible juste avant la limite, exactement à la limite, après la limite, ainsi que les sources non certifiées et les dates sans fuseau. Ce verrou est une règle d'admissibilité logicielle ; il ne certifie pas à lui seul la véracité des horodatages fournis par une source.
+
+## Adaptateur Neon vers observations KTE
+
+`neon_event_adapter.py` expose `read_neon_raw_events(connection, run_ids, decision_time)`.
+Il effectue une lecture SQL seule sur les identifiants de collecte explicitement
+fournis, puis convertit uniquement les enveloppes normalisées et certifiées en
+`KnowledgeObservation`. Il ne crée aucune connexion, n'écrit rien dans Neon,
+ne certifie aucune source et ne lance aucun entraînement.
+
+Le contrat canonique attendu dans chaque événement source est :
+
+- `competition.id` identique à `kte_raw_events.league_id` ;
+- `competition.competition_type = "league"` ; les coupes et amicaux sont refusés ;
+- `kte_observations` est une liste d'observations normalisées ;
+- chaque observation porte `observation_id`, `scope_type`, `scope_id`,
+  `dimension`, `value`, `season_id`, `season_order` et une provenance ;
+- la provenance porte `source`, `observed_at`, `available_at`,
+  `certified = true`, une `certification_ref` non vide et une
+  `definition_version` ;
+- la source de la provenance doit correspondre au champ `source` de la ligne
+  Neon ; les horodatages doivent être explicites, munis d'un fuseau et
+  disponibles avant `decision_time` ;
+- les saisons sont limitées à 2023/24, 2024/25, 2025/26 et 2026/27 avec un
+  ordre fixe ; 2026/27 reste une mémoire de suivi distincte ;
+- les dimensions liées aux cotes sont refusées.
+
+Les événements `synthetic_test` sont rejetés avant toute conversion, même si
+leur contenu ressemble à une observation valide. Une valeur booléenne
+`certified` seule ne suffit pas : une référence de certification est également
+obligatoire. La référence doit correspondre à une preuve issue du processus
+d'audit indépendant ; l'adaptateur ne vérifie pas lui-même cette preuve et ne
+doit jamais être considéré comme un certificateur.
+
+L'adaptateur renvoie séparément les observations acceptées et les événements
+rejetés avec leur motif. L'appelant peut ensuite construire un snapshot avec
+`build_five_memory_snapshot()` et le persister avec `NeonMemoryStore` au
+statut `draft` ou `awaiting_evidence` uniquement. Les événements rejetés ne
+sont pas inclus dans le manifeste du snapshot. Aucun snapshot vide ne doit être
+persisté pour faire croire qu'une mémoire a été construite.
+
+Les tests couvrent les événements synthétiques joueurs/mercato, l'absence de
+certification indépendante, les dates tardives, les sources incohérentes, les
+coupes/amicaux, les dimensions de cotes, les doublons et la lecture limitée aux
+runs explicitement fournis.
