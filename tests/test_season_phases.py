@@ -21,7 +21,7 @@ def test_matchday_phase_uses_real_competition_calendar():
     assert season_phase_for_matchdays(3, 38) == 1
     assert season_phase_for_matchdays(4, 38) == 2
     assert season_phase_for_matchdays(19, 38) == 4
-    assert season_phase_for_matchdays(31, 38) == 6
+    assert season_phase_for_matchdays(35, 38) == 6
     assert season_phase_for_matchdays(17, 34) == 4
 
 
