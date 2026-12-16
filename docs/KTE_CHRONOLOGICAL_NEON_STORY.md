@@ -71,6 +71,7 @@ Le fichier `src/kenny/kte/neon_story.py` apporte `ChronologicalStoryWriter` :
 - le premier checkpoint doit être le mercato, puis baseline clubs, premier jour et journées ;
 - le checkpoint des dix premières journées est obligatoire après la journée 10 ;
 - les empreintes rendent les répétitions idempotentes ;
+- chaque run possède un `run_version` ; une correction de manifeste ouvre une nouvelle version de run, sans écraser la précédente ;
 - les corrections produisent une nouvelle empreinte et un nouvel historique, jamais une modification silencieuse ;
 - les écritures métier et événements narratifs sont append-only ;
 - les payloads contenant des clés de cotes/marchés ou H2H sont refusés ;
