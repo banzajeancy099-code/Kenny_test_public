@@ -124,12 +124,10 @@ def validate_step_payload(step: StoryStep, writes: Sequence[EngineWrite]) -> Non
     step.validate()
     if not writes:
         raise ValueError("each_story_step_requires_all_five_engine_writes")
-    domains = [write.engine_domain for write in writes]
-    if len(domains) != len(set(domains)):
-        raise ValueError("one_engine_summary_write_per_domain_and_step_required")
-    if set(domains) != ENGINE_DOMAINS:
-        missing = sorted(ENGINE_DOMAINS - set(domains))
-        extra = sorted(set(domains) - ENGINE_DOMAINS)
+    domains = {write.engine_domain for write in writes}
+    if domains != ENGINE_DOMAINS:
+        missing = sorted(ENGINE_DOMAINS - domains)
+        extra = sorted(domains - ENGINE_DOMAINS)
         raise ValueError(f"five_engine_checkpoint_incomplete:missing={missing}:extra={extra}")
     for write in writes:
         write.validate(step.decision_time)
