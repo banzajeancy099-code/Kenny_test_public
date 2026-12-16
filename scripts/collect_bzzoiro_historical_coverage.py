@@ -11,6 +11,7 @@ Environment:
 
 Examples:
   python scripts/collect_bzzoiro_historical_coverage.py --output data/raw/bzzoiro_historical --dry-run
+  # Default: Italy Serie A only. Other leagues require explicit --targets.
   python scripts/collect_bzzoiro_historical_coverage.py --output data/raw/bzzoiro_historical --max-events 5
   python scripts/collect_bzzoiro_historical_coverage.py --output data/raw/bzzoiro_historical
 """
@@ -271,11 +272,13 @@ def collect_target(client: BzzoiroClient, target: dict[str, Any], root: Path,
             if event_id is not None:
                 event_ids.append(int(event_id))
         event_ids = sorted(set(event_ids))
+        season_dir.mkdir(parents=True, exist_ok=True)
         season_report = {
             "label": label, "year": year, "season_id": season_id,
             "api_event_count": len(event_ids), "saved": 0, "already_saved": 0,
             "failed": 0, "date_from": date_from, "date_to": date_to,
         }
+        write_json(season_dir / "season_collection_report.json", season_report)
         print(f"  [SEASON] {label} season_id={season_id} events={len(event_ids)}")
         if dry_run:
             season_report["status"] = "dry_run_only"
@@ -321,14 +324,17 @@ def collect_target(client: BzzoiroClient, target: dict[str, Any], root: Path,
                 team_ids.update(collect_team_ids(event))
                 team_ids.update(collect_team_ids(detail))
                 season_report["saved"] += 1
+                write_json(season_dir / "season_collection_report.json", season_report)
             except Exception as exc:
                 season_report["failed"] += 1
                 error_path = season_dir / "collection_errors.jsonl"
                 error_path.parent.mkdir(parents=True, exist_ok=True)
                 with error_path.open("a", encoding="utf-8") as stream:
                     stream.write(json.dumps({"event_id": event_id, "error": str(exc)}, ensure_ascii=False) + "\n")
+                write_json(season_dir / "season_collection_report.json", season_report)
                 if "BZZOIRO_429" in str(exc):
                     season_report["status"] = "paused_rate_or_quota_limit"
+                    write_json(season_dir / "season_collection_report.json", season_report)
                     raise
 
         # Enrich match-level player rows with per-player season match logs and
@@ -400,6 +406,7 @@ def collect_target(client: BzzoiroClient, target: dict[str, Any], root: Path,
                 "team_player_season_stats_already_saved": team_existing,
                 "team_player_season_stats_failed": team_failed,
             })
+            write_json(season_dir / "season_collection_report.json", season_report)
         # transfers are independent and checkpointed once per competition-season
         transfer_path = season_dir / "transfers.json"
         if not transfer_path.exists():
@@ -419,6 +426,7 @@ def collect_target(client: BzzoiroClient, target: dict[str, Any], root: Path,
         else:
             season_report["transfers"] = "already_saved"
         season_report.setdefault("status", "completed")
+        write_json(season_dir / "season_collection_report.json", season_report)
         report["seasons"].append(season_report)
     return report
 
@@ -453,8 +461,12 @@ def main() -> int:
         })
         print(f"[STOP] {exc}", file=sys.stderr)
         return 1
+    has_errors = any(
+        season.get("failed", 0) or season.get("player_match_logs_failed", 0) or season.get("team_player_season_stats_failed", 0)
+        for league_report in reports for season in league_report.get("seasons", [])
+    )
     write_json(root / "collection_report.json", {
-        "status": "dry_run" if args.dry_run else "collection_completed",
+        "status": "dry_run" if args.dry_run else ("completed_with_errors" if has_errors else "collection_completed"),
         "api_calls": client.calls, "reports": reports,
         "notes": [
             "No Neon writes; no training; no odds/H2H requested or stored.",
