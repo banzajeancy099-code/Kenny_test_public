@@ -29,6 +29,7 @@ SEASONS = {
 }
 ALIASES = {
     "competition": ("league", "league_name", "competition", "competition_name", "league_code", "tournament"),
+    "country": ("country", "country_name", "nation"),
     "kickoff": ("kickoff_utc", "utc_kickoff", "kickoff", "datetime", "date", "match_date", "time"),
     "match_id": ("match_id", "fixture_id", "id", "event_id"),
     "home": ("home_team", "home", "hometeam", "team_home"),
@@ -36,7 +37,7 @@ ALIASES = {
     "home_ft": ("home_score", "home_goals", "ft_home", "score_home", "home_ft"),
     "away_ft": ("away_score", "away_goals", "ft_away", "score_away", "away_ft"),
     "home_ht": ("home_ht", "ht_home", "home_half_time", "halftime_home"),
-    "away_ht": ("away_ht", "ht_away", "home_half_time", "halftime_away"),
+    "away_ht": ("away_ht", "ht_away", "away_half_time", "halftime_away"),
     "goal_times": ("goal_times", "goals", "scorers", "goal_minutes"),
     "published_at": ("published_at", "created_at", "first_seen_at", "observed_at", "updated_at"),
 }
@@ -110,8 +111,13 @@ def main():
     for row in reader:
         comp = (row.get(cols["competition"]) or "").strip()
         c = norm(comp)
-        if not (c in {"italy1", "serie_a", "seriea", "italy_serie_a"}
-                or ("serie" in c and "a" == c.split("_")[-1])):
+        country_col = cols.get("country")
+        country = norm(row.get(country_col) or "") if country_col else ""
+        is_italy_code = c == "italy1"
+        is_serie_a_name = c in {"serie_a", "seriea", "italy_serie_a"}
+        if not (is_italy_code or is_serie_a_name):
+            continue
+        if country_col and country and country not in {"italy", "italia"} and not is_italy_code:
             continue
         competition_values[comp] += 1
         d = parse_date(row.get(cols["kickoff"])) if cols["kickoff"] else None
