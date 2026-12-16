@@ -126,7 +126,7 @@ def test_opening_sequence_is_locked():
     validate_stage_transition(1, "post_mercato_club_baseline", "preseason_mercato")
     validate_stage_transition(2, "season_day_001", "post_mercato_club_baseline")
     validate_stage_transition(3, "matchday_001", "season_day_001")
-    with pytest.raises(ValueError, match="mercato_must_precede"):
+    with pytest.raises(ValueError, match="story_stage_out_of_order_expected"):
         validate_stage_transition(1, "season_day_001", "preseason_mercato")
 
 
@@ -228,3 +228,9 @@ def test_stage_validator_rejects_calendar_mismatch_and_wrong_step_index():
         validate_stage_transition(37, "matchday_038", "matchday_033", matchday_count=34)
     with pytest.raises(ValueError, match="story_stage_out_of_order_expected"):
         validate_stage_transition(4, "matchday_003", "matchday_002", matchday_count=38)
+
+
+
+def test_calendar_length_must_be_positive():
+    with pytest.raises(ValueError, match="matchday_count_must_be_positive"):
+        build_season_stage_plan(0)
