@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from datetime import datetime
-from typing import Any, Mapping, Sequence
+from typing import Any, Callable, Mapping, Sequence
 
 from .knowledge_engine import KnowledgeObservation
 from .longitudinal_engines import Provenance, admissible_before
@@ -55,7 +55,10 @@ def _parse_aware(value: Any, field: str) -> datetime:
     return parsed
 
 
-def _adapt_one(row: Mapping[str, Any], decision_time: datetime) -> tuple[KnowledgeObservation, ...]:
+def _adapt_one(
+    row: Mapping[str, Any], decision_time: datetime,
+    certification_validator: Callable[[str, Mapping[str, Any]], bool] | None,
+) -> tuple[KnowledgeObservation, ...]:
     event_id = str(row.get("event_id_text") or "").strip()
     if not event_id:
         raise ValueError("raw_event_id_missing")
@@ -106,6 +109,10 @@ def _adapt_one(row: Mapping[str, Any], decision_time: datetime) -> tuple[Knowled
             raise ValueError("uncertified_provenance")
         if not isinstance(p.get("certification_ref"), str) or not p["certification_ref"].strip():
             raise ValueError("certification_reference_missing")
+        if certification_validator is None:
+            raise ValueError("independent_certification_validator_required")
+        if certification_validator(p["certification_ref"], p) is not True:
+            raise ValueError("certification_reference_not_verified")
         if p.get("source") != row.get("source"):
             raise ValueError("provenance_source_mismatch")
         observed_at = _parse_aware(p.get("observed_at"), "observed_at")
@@ -141,6 +148,8 @@ def _adapt_one(row: Mapping[str, Any], decision_time: datetime) -> tuple[Knowled
 def adapt_raw_events(
     rows: Sequence[Mapping[str, Any]],
     decision_time: datetime,
+    *,
+    certification_validator: Callable[[str, Mapping[str, Any]], bool] | None = None,
 ) -> NeonAdaptationReport:
     """Convert canonical Neon raw-event envelopes; reject unsafe rows explicitly."""
     if decision_time.tzinfo is None or decision_time.utcoffset() is None:
@@ -151,7 +160,7 @@ def adapt_raw_events(
     for row in rows:
         event_id = str(row.get("event_id_text") or "<missing-event-id>")
         try:
-            batch = _adapt_one(row, decision_time)
+            batch = _adapt_one(row, decision_time, certification_validator)
             duplicate = next((x.observation_id for x in batch if x.observation_id in seen), None)
             if duplicate is not None:
                 raise ValueError("duplicate_observation_id")
@@ -166,6 +175,8 @@ def read_neon_raw_events(
     connection: Any,
     run_ids: Sequence[int],
     decision_time: datetime,
+    *,
+    certification_validator: Callable[[str, Mapping[str, Any]], bool] | None = None,
 ) -> NeonAdaptationReport:
     """Read only the requested collection runs and adapt them without writing."""
     if not run_ids or any(isinstance(x, bool) or not isinstance(x, int) or x < 1 for x in run_ids):
@@ -183,4 +194,4 @@ def read_neon_raw_events(
         )
         names = [column[0] for column in cur.description]
         rows = [dict(zip(names, values)) for values in cur.fetchall()]
-    return adapt_raw_events(rows, decision_time)
+    return adapt_raw_events(rows, decision_time, certification_validator=certification_validator)
