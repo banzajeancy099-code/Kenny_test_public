@@ -6,6 +6,10 @@ from kenny.kte.neon_event_adapter import adapt_raw_events, read_neon_raw_events
 DECISION = datetime(2026, 12, 16, tzinfo=UTC)
 
 
+def fixture_certification_validator(reference, provenance):
+    return reference == "audit-proof-fixture-001" and provenance.get("source") == "bzzoiro_api"
+
+
 def canonical_row(**overrides):
     row = {
         "raw_event_id": 1,
@@ -44,7 +48,7 @@ def canonical_row(**overrides):
 
 
 def test_certified_canonical_event_maps_to_knowledge_observation():
-    report = adapt_raw_events([canonical_row()], DECISION)
+    report = adapt_raw_events([canonical_row()], DECISION, certification_validator=fixture_certification_validator)
     assert report.scanned_events == 1
     assert report.accepted_observations == 1
     assert report.rejected == ()
@@ -84,7 +88,7 @@ def test_uncertified_and_late_evidence_are_rejected():
     uncertified["payload"]["kte_observations"][0]["provenance"]["certified"] = False
     late = canonical_row(event_id_text="late-002")
     late["payload"]["kte_observations"][0]["provenance"]["available_at"] = "2026-12-17T00:00:00Z"
-    report = adapt_raw_events([uncertified, late], DECISION)
+    report = adapt_raw_events([uncertified, late], DECISION, certification_validator=fixture_certification_validator)
     assert report.accepted_observations == 0
     assert [x.reason for x in report.rejected] == [
         "uncertified_provenance", "evidence_not_available_at_decision_time"
@@ -122,7 +126,7 @@ def test_duplicate_observation_ids_are_rejected():
     first = canonical_row()
     second = canonical_row(event_id_text="fixture-002")
     second["payload"]["kte_observations"][0]["observation_id"] = "fixture-001:player-minutes"
-    report = adapt_raw_events([first, second], DECISION)
+    report = adapt_raw_events([first, second], DECISION, certification_validator=fixture_certification_validator)
     assert report.accepted_observations == 1
     assert report.rejected[0].reason == "duplicate_observation_id"
 
@@ -160,7 +164,7 @@ class FakeConnection:
 
 def test_neon_reader_is_read_only_and_scoped_to_explicit_runs():
     connection = FakeConnection()
-    report = read_neon_raw_events(connection, [77], DECISION)
+    report = read_neon_raw_events(connection, [77], DECISION, certification_validator=fixture_certification_validator)
     assert report.accepted_observations == 1
     # Reader uses a SELECT only and binds the run IDs, never interpolates them.
     assert "SELECT raw_event_id" in connection.query
@@ -193,3 +197,19 @@ def test_provenance_source_must_match_raw_event_source():
     report = adapt_raw_events([row], DECISION)
     assert report.accepted_observations == 0
     assert report.rejected[0].reason == "provenance_source_mismatch"
+
+
+def test_declared_certification_is_not_trusted_without_independent_validator():
+    report = adapt_raw_events([canonical_row()], DECISION)
+    assert report.accepted_observations == 0
+    assert report.rejected[0].reason == "independent_certification_validator_required"
+
+
+def test_independent_validator_can_reject_a_forged_reference():
+    row = canonical_row()
+    row["payload"]["kte_observations"][0]["provenance"]["certification_ref"] = "invented-reference"
+    report = adapt_raw_events(
+        [row], DECISION, certification_validator=fixture_certification_validator
+    )
+    assert report.accepted_observations == 0
+    assert report.rejected[0].reason == "certification_reference_not_verified"
