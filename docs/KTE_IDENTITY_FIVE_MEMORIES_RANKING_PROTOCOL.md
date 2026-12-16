@@ -17,7 +17,7 @@ Règles obligatoires :
 - RLS sur snapshots, memory_items, story_events, scores et ranking rows ; rôle applicatif sans BYPASSRLS et sans propriété des tables ;
 - les classements de compétition sont consultables seulement via une vue explicitement autorisée, sans donner accès aux histoires privées des autres Kenny.
 
-État vérifié : Managed Neon Auth n'est pas activé sur la branche et le dépôt est un moteur Python, sans interface ni fournisseur de sessions détecté. La table de correspondance est préparée mais ne constitue pas, seule, une barrière d'autorisation. Ne pas annoncer l'isolation utilisateur comme active avant intégration d'un client Auth et tests d'accès croisés avec deux comptes.
+État vérifié au 16/12/2026 : Managed Neon Auth (Better Auth) est maintenant provisionné sur la branche de test et la table de correspondance est créée. Le dépôt reste un moteur Python sans interface de connexion ni client Auth raccordé. Les règles RLS et les tests d'accès croisés ne sont donc pas encore actifs. Ne pas annoncer l'isolation utilisateur comme opérationnelle avant intégration du client Auth, des routes serveur qui vérifient les sessions et des politiques RLS testées avec deux comptes.
 
 ## 2. Les cinq mémoires persistées
 
@@ -65,7 +65,7 @@ Pour chaque observation : identifiant, compétition, scope, saison, phase, dimen
 - aucune fuite temporelle détectée et aucun doublon de match ;
 - couverture et abstentions rapportées ; aucun champ manquant transformé en valeur inventée.
 
-Ces seuils sont une proposition de politique versionnée, pas une certification déjà obtenue. La politique reste `approved=false` jusqu'à validation formelle. Les rangs restent `not_ranked` ou `awaiting_certification` tant que les portes ne sont pas satisfaites.
+Ces seuils sont une proposition de politique versionnée, pas une certification déjà obtenue. Une ligne `kte-ranking-v1-draft` est enregistrée dans Neon avec `approved=false`. La politique reste inactive jusqu'à validation formelle de la définition exacte de la cible et du protocole. Les rangs restent `not_ranked` ou `awaiting_certification` tant que les portes ne sont pas satisfaites.
 
 ## État
 - Schéma de base : moteur, snapshots, scores, rangs et événements d'histoire déjà présents.
