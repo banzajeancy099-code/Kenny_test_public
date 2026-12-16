@@ -96,7 +96,7 @@ CREATE TABLE IF NOT EXISTS public.kte_engine_story_writes (
     CHECK (
         temporal_classification <> 'pre_match_certified'
         OR (observed_at IS NOT NULL AND available_at IS NOT NULL
-            AND available_at <= observed_at)
+            AND observed_at <= available_at)
     )
 );
 
@@ -164,6 +164,32 @@ DROP TRIGGER IF EXISTS kte_story_step_completion_guard ON public.kte_story_steps
 CREATE TRIGGER kte_story_step_completion_guard
 BEFORE UPDATE OF status ON public.kte_story_steps
 FOR EACH ROW EXECUTE FUNCTION public.kte_guard_story_step_completion();
+
+CREATE OR REPLACE FUNCTION public.kte_guard_story_write_temporal()
+RETURNS trigger LANGUAGE plpgsql AS $
+DECLARE
+    step_decision_time timestamptz;
+BEGIN
+    IF NEW.temporal_classification = 'pre_match_certified' THEN
+        SELECT decision_time INTO step_decision_time
+        FROM public.kte_story_steps
+        WHERE run_id = NEW.run_id AND step_id = NEW.step_id;
+        IF step_decision_time IS NULL
+           OR NEW.observed_at IS NULL
+           OR NEW.available_at IS NULL
+           OR NEW.observed_at > NEW.available_at
+           OR NEW.available_at > step_decision_time - interval '3 hours' THEN
+            RAISE EXCEPTION 'KTE pre-match evidence must have valid provenance and be available at least three hours before decision_time';
+        END IF;
+    END IF;
+    RETURN NEW;
+END;
+$;
+
+DROP TRIGGER IF EXISTS kte_story_write_temporal_guard ON public.kte_engine_story_writes;
+CREATE TRIGGER kte_story_write_temporal_guard
+BEFORE INSERT ON public.kte_engine_story_writes
+FOR EACH ROW EXECUTE FUNCTION public.kte_guard_story_write_temporal();
 
 CREATE OR REPLACE FUNCTION public.kte_reject_story_mutation()
 RETURNS trigger LANGUAGE plpgsql AS $$
