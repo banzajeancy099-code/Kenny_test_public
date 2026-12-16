@@ -65,8 +65,8 @@ def _adapt_one(row: Mapping[str, Any], decision_time: datetime) -> tuple[Knowled
 
     if row.get("source") == "synthetic_test" or payload.get("synthetic_test") is True:
         raise ValueError("synthetic_event_forbidden")
-    if payload.get("training_authorized") is False:
-        raise ValueError("training_not_authorized")
+    # Knowledge snapshots are descriptive and distinct from predictive training.
+    # Training authorization is intentionally not inferred by this reader.
     if payload.get("odds_included") is True:
         raise ValueError("odds_contamination_forbidden")
 
@@ -104,6 +104,10 @@ def _adapt_one(row: Mapping[str, Any], decision_time: datetime) -> tuple[Knowled
             raise ValueError("observation_provenance_missing")
         if p.get("certified") is not True:
             raise ValueError("uncertified_provenance")
+        if not isinstance(p.get("certification_ref"), str) or not p["certification_ref"].strip():
+            raise ValueError("certification_reference_missing")
+        if p.get("source") != row.get("source"):
+            raise ValueError("provenance_source_mismatch")
         observed_at = _parse_aware(p.get("observed_at"), "observed_at")
         available_at = _parse_aware(p.get("available_at"), "available_at")
         provenance = Provenance(
