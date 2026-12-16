@@ -288,3 +288,17 @@ history = revision_store.load(snapshot_id)
 Cette révision enrichit uniquement la cinquième mémoire descriptive. Elle ne
 modifie pas les quatre mémoires métier, n'altère pas le snapshot source et
 n'active ni prédiction, ni entraînement, ni collecte, ni écriture Neon.
+
+
+## Verrou temporel pré-match de trois heures
+
+`longitudinal_engines.py` expose désormais `prematch_cutoff(target_kickoff)` et
+`admissible_for_target_match(provenance, target_kickoff)` :
+
+- la limite est fixée à exactement trois heures avant le coup d'envoi du match à prédire ;
+- la disponibilité doit être strictement antérieure à cette limite ; une donnée publiée exactement à la limite est refusée ;
+- la provenance doit être certifiée et ses horodatages doivent être munis d'un fuseau ;
+- le coup d'envoi passé à cette fonction est celui du match cible, pas celui du match historique ayant produit la statistique ;
+- les fonctions d'agrégation qui reçoivent `decision_time` doivent recevoir cette limite pré-match calculée pour le match cible. Le helper évite de recalculer ou d'interpréter cette règle différemment selon les moteurs.
+
+Des tests couvrent la donnée disponible juste avant la limite, exactement à la limite, après la limite, ainsi que les sources non certifiées et les dates sans fuseau. Ce verrou est une règle d'admissibilité logicielle ; il ne certifie pas à lui seul la véracité des horodatages fournis par une source.
