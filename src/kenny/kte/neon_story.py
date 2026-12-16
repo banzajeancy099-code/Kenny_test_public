@@ -133,44 +133,52 @@ def validate_step_payload(step: StoryStep, writes: Sequence[EngineWrite]) -> Non
         write.validate(step.decision_time)
 
 
-def validate_stage_transition(step_order: int, stage_key: str, previous_stage_key: str | None) -> None:
-    """Locks the opening sequence and then requires every Serie A matchday in order."""
-    if step_order == 0:
-        if stage_key != "preseason_mercato":
+def build_season_stage_plan(matchday_count: int) -> tuple[str, ...]:
+    """Return the certified-calendar stage sequence for one league season.
+
+    Matchday count is supplied by the competition calendar; 38 is not assumed
+    for every competition. The first-ten checkpoint is included only when the
+    season has at least ten official league matchdays.
+    """
+    if isinstance(matchday_count, bool) or matchday_count < 1:
+        raise ValueError("matchday_count_must_be_positive")
+    stages = [
+        "preseason_mercato",
+        "post_mercato_club_baseline",
+        "season_day_001",
+    ]
+    stages.extend(f"matchday_{number:03d}" for number in range(1, matchday_count + 1))
+    if matchday_count >= 10:
+        stages.insert(13, "checkpoint_first_10_matchdays")
+    stages.append("season_final")
+    return tuple(stages)
+
+
+def validate_stage_transition(
+    step_order: int,
+    stage_key: str,
+    previous_stage_key: str | None,
+    *,
+    matchday_count: int = 38,
+) -> None:
+    """Require the exact next stage from the competition's certified calendar."""
+    plan = build_season_stage_plan(matchday_count)
+    if step_order < 0 or step_order >= len(plan):
+        raise ValueError("story_step_order_outside_season_plan")
+    expected = plan[step_order]
+    if stage_key != expected:
+        if step_order == 0:
             raise ValueError("first_story_step_must_be_preseason_mercato")
-        return
-    if previous_stage_key is None:
-        raise ValueError("previous_story_stage_required")
-    if step_order == 1 and (previous_stage_key, stage_key) != (
-        "preseason_mercato", "post_mercato_club_baseline"
-    ):
-        raise ValueError("mercato_must_precede_post_mercato_club_baseline")
-    if step_order == 2 and (previous_stage_key, stage_key) != (
-        "post_mercato_club_baseline", "season_day_001"
-    ):
-        raise ValueError("club_baseline_must_precede_season_day_001")
-    if step_order == 3 and (previous_stage_key, stage_key) != (
-        "season_day_001", "matchday_001"
-    ):
-        raise ValueError("season_day_001_must_precede_matchday_001")
-    if previous_stage_key.startswith("matchday_"):
-        try:
-            previous_number = int(previous_stage_key.removeprefix("matchday_"))
-        except ValueError as exc:
-            raise ValueError("invalid_previous_matchday_stage") from exc
-        if previous_number == 10:
-            if stage_key != "checkpoint_first_10_matchdays":
-                raise ValueError("first_10_matchdays_checkpoint_required")
-        elif previous_number < 38:
-            expected = f"matchday_{previous_number + 1:03d}"
-            if stage_key != expected:
-                raise ValueError(f"matchdays_must_be_written_in_order_expected:{expected}")
-        elif previous_number == 38 and stage_key != "season_final":
-            raise ValueError("season_final_checkpoint_required_after_matchday_038")
-    if previous_stage_key == "checkpoint_first_10_matchdays" and stage_key != "matchday_011":
-        raise ValueError("matchday_011_must_follow_first_10_matchdays_checkpoint")
-    if previous_stage_key == "matchday_038" and stage_key != "season_final":
-        raise ValueError("season_final_checkpoint_required_after_matchday_038")
+        if expected == "checkpoint_first_10_matchdays":
+            raise ValueError("first_10_matchdays_checkpoint_required")
+        if expected.startswith("matchday_"):
+            raise ValueError(f"matchdays_must_be_written_in_order_expected:{expected}")
+        raise ValueError(f"story_stage_out_of_order_expected:{expected}")
+    expected_previous = None if step_order == 0 else plan[step_order - 1]
+    if previous_stage_key != expected_previous:
+        if step_order == 0:
+            raise ValueError("first_story_step_must_not_have_predecessor")
+        raise ValueError(f"story_predecessor_mismatch_expected:{expected_previous}")
 
 
 def _dataclass_payload(item: Any) -> dict[str, Any]:
