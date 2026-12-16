@@ -91,15 +91,21 @@ def pages(token: str, path: str, params: dict[str, Any]):
 
 
 def team_side(detail: dict[str, Any], side: str) -> tuple[int, str]:
-    candidates = (f"{side}_team", side)
-    for key in candidates:
-        obj = detail.get(key)
-        if isinstance(obj, dict) and obj.get("id") is not None:
-            return int(obj["id"]), str(obj.get("name") or obj["id"])
-    for key in (f"{side}_team_id", f"{side}_id"):
-        if detail.get(key) is not None:
-            return int(detail[key]), str(detail.get(f"{side}_team_name") or detail[key])
-    raise ValueError(f"Cannot identify {side} team in event_detail")
+    # Bzzoiro event_detail uses *_team_id for the numeric ID and *_team
+    # as a plain string name (e.g. "Frosinone"), not always a nested object.
+    obj = detail.get(f"{side}_team")
+    if isinstance(obj, dict):
+        name = obj.get("name") or obj.get("short_name")
+        obj_id = obj.get("id")
+    else:
+        name = obj if isinstance(obj, str) else None
+        obj_id = None
+    team_id = detail.get(f"{side}_team_id", detail.get(f"{side}_id", obj_id))
+    if team_id is None:
+        raise ValueError(f"Cannot identify {side} team ID in event_detail")
+    if not name:
+        name = detail.get(f"{side}_team_name") or str(team_id)
+    return int(team_id), str(name)
 
 
 def score(detail: dict[str, Any], side: str):
