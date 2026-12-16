@@ -204,12 +204,10 @@ def collect_target(client: BzzoiroClient, target: dict[str, Any], root: Path,
         season_dir = root / target["key"] / safe_slug(label)
         events_dir = season_dir / "events"
         events = list(client.pages("/events/", {
-            "league_id": league_id, "season_id": season_id,
+            "league_id": league_id, "season_id": season_id, "status": "finished",
         }))
-        # The API filter is the source of truth; retain only actual league fixtures
-        # and exclude cancelled/postponed/unresolved from match-result collection.
-        events = [e for e in events if str(e.get("status", "")).lower() not in
-                  {"cancelled", "postponed", "unresolved"}]
+        # Only finished league matches are collected for historical results and longitudinal records.
+        events = [e for e in events if str(e.get("status", "")).lower() == "finished"]
         event_ids = []
         for event in events:
             event_id = event.get("id") or event.get("event_id")
