@@ -164,7 +164,11 @@ def recover_events(token: str, season_dir: Path, season_id: int) -> dict[str, in
                 envelope = json.loads(path.read_text(encoding="utf-8"))
             except Exception:
                 envelope = {}
-            if isinstance(envelope.get("team_match_stats"), dict) and envelope.get("event_detail"):
+            stats_ok = (
+                bool(side_stats(envelope.get("team_match_stats"), "home"))
+                and bool(side_stats(envelope.get("team_match_stats"), "away"))
+            )
+            if stats_ok and envelope.get("event_detail"):
                 existing += 1
                 continue
         try:
