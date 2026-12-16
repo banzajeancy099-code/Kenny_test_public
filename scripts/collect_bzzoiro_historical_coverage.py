@@ -278,7 +278,7 @@ def collect_target(client: BzzoiroClient, target: dict[str, Any], root: Path,
                 "season_label": label, "date_from": date_from, "date_to": date_to,
                 "count": len(transfer_rows),
                 "transfers": clean_payload(transfer_rows),
-                "excluded_from_capture": ["fees", "odds", "H2H"],
+                "excluded_from_capture": ["odds", "H2H"],
             })
             season_report["transfers"] = len(transfer_rows)
         else:
