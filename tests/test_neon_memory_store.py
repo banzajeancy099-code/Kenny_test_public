@@ -32,6 +32,12 @@ class FakeCursor:
                 "occurred_at", "event_type", "title", "narrative",
                 "evidence_refs", "metadata",
             )]
+        elif "FROM public.kte_engine_snapshots AS s" in sql:
+            self.description = [(name,) for name in (
+                "snapshot_id", "season_id", "snapshot_kind", "version_label",
+                "decision_time", "status", "accepted_observations",
+                "rejected_observations", "evidence_fingerprint",
+            )]
 
     def fetchone(self):
         return self.rows[0] if self.rows else None
