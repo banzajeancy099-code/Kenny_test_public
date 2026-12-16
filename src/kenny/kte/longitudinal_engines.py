@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from collections import defaultdict
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import datetime, timedelta
 from math import isfinite
 from typing import Iterable, Mapping, Sequence
 
@@ -45,6 +45,26 @@ def admissible_before(provenance: Provenance, decision_time: datetime) -> bool:
     """Une donnée est utilisable seulement si elle était publiée avant la décision."""
     _aware(decision_time, "decision_time")
     return provenance.certified and provenance.available_at < decision_time
+
+
+PREMATCH_INFORMATION_MARGIN = timedelta(hours=3)
+
+
+def prematch_cutoff(target_kickoff: datetime) -> datetime:
+    """Instant limite des informations pré-match : trois heures avant le coup d'envoi."""
+    _aware(target_kickoff, "target_kickoff")
+    return target_kickoff - PREMATCH_INFORMATION_MARGIN
+
+
+def admissible_for_target_match(
+    provenance: Provenance, target_kickoff: datetime
+) -> bool:
+    """Vérifie la disponibilité certifiée avant la coupure pré-match de trois heures.
+
+    La fonction reçoit le coup d'envoi du match à prédire, pas celui du match
+    historique dont provient éventuellement la statistique.
+    """
+    return admissible_before(provenance, prematch_cutoff(target_kickoff))
 
 
 @dataclass(frozen=True, slots=True)
