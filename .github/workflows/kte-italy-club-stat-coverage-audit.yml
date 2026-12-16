@@ -1,6 +1,10 @@
 name: KTE Italy Club Statistics Coverage Audit
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/kte-italy-club-stat-coverage-audit.yml'
   workflow_dispatch:
 
 permissions:
