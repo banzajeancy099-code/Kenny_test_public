@@ -2,10 +2,14 @@ from datetime import datetime, timedelta, timezone
 
 import pytest
 
+from kenny.kte.knowledge_engine import build_five_memory_snapshot, KnowledgeObservation
+from kenny.kte.longitudinal_engines import Provenance
+
 from kenny.kte.neon_story import (
     ENGINE_DOMAINS,
     EngineWrite,
     StoryStep,
+    build_five_engine_writes,
     validate_stage_transition,
     validate_step_payload,
 )
@@ -146,3 +150,49 @@ def test_step_timestamps_must_be_timezone_aware_and_ordered():
     )
     with pytest.raises(ValueError, match="event_time_must_be_timezone_aware"):
         validate_step_payload(bad, make_writes())
+
+
+
+def test_five_memory_snapshot_becomes_five_separate_neon_engine_writes():
+    decision = datetime(2023, 8, 30, tzinfo=UTC)
+    observation = KnowledgeObservation(
+        observation_id="serie-a-2023-24-phase-1-goals",
+        competition_id="serie-a",
+        scope_type="championship",
+        scope_id="serie-a",
+        dimension="championship.goals_per_match",
+        season_id="2023/24",
+        season_order=0,
+        value=2.4,
+        provenance=Provenance(
+            source="audited-match-results",
+            observed_at=datetime(2023, 8, 20, tzinfo=UTC),
+            available_at=datetime(2023, 8, 21, tzinfo=UTC),
+            certified=True,
+            definition_version="test-v1",
+        ),
+        phase=1,
+    )
+    snapshot = build_five_memory_snapshot([observation], decision)
+    writes = build_five_engine_writes(
+        snapshot, [observation],
+        competition_id="serie-a", season_id="2023/24", season_order=0,
+    )
+    assert {write.engine_domain for write in writes} == ENGINE_DOMAINS
+    championship = [write for write in writes if write.engine_domain == "championship"]
+    assert len(championship) == 1
+    assert championship[0].payload["numeric_mean"] == 2.4
+    assert championship[0].evidence_refs == (observation.observation_id,)
+    assert all(write.temporal_classification == "retrospective_only" for write in writes)
+
+
+def test_empty_five_memory_checkpoint_still_records_each_engine_state():
+    decision = datetime(2023, 8, 30, tzinfo=UTC)
+    snapshot = build_five_memory_snapshot([], decision)
+    writes = build_five_engine_writes(
+        snapshot, [], competition_id="serie-a",
+        season_id="2023/24", season_order=0,
+    )
+    assert {write.engine_domain for write in writes} == ENGINE_DOMAINS
+    assert len(writes) == 5
+    assert all(write.evidence_refs == () for write in writes)
