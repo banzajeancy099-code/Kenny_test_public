@@ -408,6 +408,7 @@ class ChronologicalStoryWriter:
         step: StoryStep,
         snapshot: Any,
         observations: Sequence[Any],
+        matchday_count: int,
         source_name: str = "KTE-certified-observation-registry",
     ) -> str:
         writes = build_five_engine_writes(
@@ -417,6 +418,7 @@ class ChronologicalStoryWriter:
         return self.persist_step(
             run_id=run_id, competition_id=competition_id, season_id=season_id,
             season_order=season_order, step=step, writes=writes,
+            matchday_count=matchday_count,
         )
 
     def persist_step(
@@ -428,6 +430,7 @@ class ChronologicalStoryWriter:
         season_order: int,
         step: StoryStep,
         writes: Sequence[EngineWrite],
+        matchday_count: int,
     ) -> str:
         validate_step_payload(step, writes)
         connection = self._connection_factory()
@@ -474,7 +477,10 @@ class ChronologicalStoryWriter:
                 if step.event_time < previous[2]:
                     raise ValueError("story_event_time_must_be_chronological")
                 previous_stage_key = previous[3]
-            validate_stage_transition(step.step_order, step.stage_key, previous_stage_key)
+            validate_stage_transition(
+                step.step_order, step.stage_key, previous_stage_key,
+                matchday_count=matchday_count,
+            )
 
             step_id = uuid4()
             cursor.execute(
