@@ -21,7 +21,8 @@ from kenny.kte.club_engine import (
 from kenny.kte.longitudinal_engines import (
     ChampionshipProfile, ClubFactorObservation, FactorAssessment, InMatchEvent,
     LeagueMatchObservation, PlayerClubProfile, PlayerMatchContribution,
-    Provenance, TransferEvent, admissible_before, admissible_for_target_match,\n    prematch_cutoff, admit_in_match_events,
+    Provenance, TransferEvent, admissible_before, admissible_for_target_match,
+    prematch_cutoff, admit_in_match_events,
     assess_club_factors, build_championship_profiles, build_player_profiles,
     build_transfer_ledger,
 )
