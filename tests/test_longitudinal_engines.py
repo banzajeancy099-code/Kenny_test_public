@@ -6,7 +6,8 @@ from kenny.kte.longitudinal_engines import (
     ClubFactorObservation, InMatchEvent, LeagueMatchObservation,
     PlayerMatchContribution, Provenance, TransferEvent,
     admissible_before, admit_in_match_events, assess_club_factors,
-    build_championship_profiles, build_player_profiles, build_transfer_ledger,\n    admissible_for_target_match, prematch_cutoff,
+    build_championship_profiles, build_player_profiles, build_transfer_ledger,
+    admissible_for_target_match, prematch_cutoff,
 )
 
 T = datetime(2024, 1, 10, 12, tzinfo=UTC)
