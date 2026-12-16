@@ -93,4 +93,4 @@ def test_synthetic_matches_exercise_club_championship_and_player_engines():
 def test_synthetic_fixture_cannot_be_mistaken_for_real_source_evidence():
     payload = load_events()
     assert all(event["synthetic"] is True for event in payload["events"])
-    assert "not real matches" in payload["warning"]
+    assert "not real matches" in payload["warning"].lower()
