@@ -33,7 +33,7 @@ jobs:
           name: kte-h3-pending-data-queue
           repository: banzajeancy099-code/Kenny_test_public
           run-id: 50011002561
-          github-token: \${{ github.token }}
+          github-token: ${{ github.token }}
           path: input
 
       - name: Download 2023/24 collective scope evidence
@@ -42,7 +42,7 @@ jobs:
           name: kte-2023-24-collective-and-pre-match-audit
           repository: banzajeancy099-code/Kenny_test_public
           run-id: 49342066826
-          github-token: \${{ github.token }}
+          github-token: ${{ github.token }}
           path: evidence_collective
 
       - name: Download historical collection scope evidence
@@ -51,7 +51,7 @@ jobs:
           name: kte-italy-bzzoiro-historical-collection
           repository: banzajeancy099-code/Kenny_test_public
           run-id: 49833693697
-          github-token: \${{ github.token }}
+          github-token: ${{ github.token }}
           path: evidence_collection
 
       - name: Download recovery scope evidence
@@ -60,7 +60,7 @@ jobs:
           name: kte-italy-team-player-stats-recovery
           repository: banzajeancy099-code/Kenny_test_public
           run-id: 49889088657
-          github-token: \${{ github.token }}
+          github-token: ${{ github.token }}
           path: evidence_recovery
 
       - name: Build and validate classification register
