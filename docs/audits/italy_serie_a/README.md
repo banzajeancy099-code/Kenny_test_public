@@ -22,6 +22,9 @@ Voir [l'inventaire détaillé des deux artefacts GitHub Actions](data_inventory.
 ## Sources GitHub Actions
 - Collecte historique : [run 49833693697](https://github.com/banzajeancy099-code/Kenny_test_public/actions/runs/49833693697), artefact `kte-italy-bzzoiro-historical-collection` (ID 17029916498).
 - Récupération des statistiques équipe-saison : [run 49986012644](https://github.com/banzajeancy099-code/Kenny_test_public/actions/runs/49986012644), artefact `kte-italy-player-season-recovery` (ID 17084998349).
+- Couverture typée des statistiques équipe-match : [run 49896488398](https://github.com/banzajeancy099-code/Kenny_test_public/actions/runs/49896488398), artefact ID 17045287054.
+- Découverte DataFC : [run 49897710313](https://github.com/banzajeancy099-code/Kenny_test_public/actions/runs/49897710313), artefacts IDs 17045228366 et 17046341561 (accès SofaScore bloqué HTTP 403).
+- Audit Football Charts : [run 49907539030](https://github.com/banzajeancy099-code/Kenny_test_public/actions/runs/49907539030), artefact ID 17049769296 (résultats FT seulement, sans preuve temporelle).
 
 ## Limites probatoires
 Les agrégats de fin de saison et les journaux rétrospectifs ne démontrent pas la disponibilité pré-match. Les dates de transfert ne démontrent pas à elles seules la date légale d'enregistrement. Les groupes candidats ne doivent donc pas être supprimés automatiquement.
