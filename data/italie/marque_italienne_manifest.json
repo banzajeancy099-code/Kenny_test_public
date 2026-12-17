@@ -1,0 +1,44 @@
+{
+  "title": "Marque italienne — extraction Serie A",
+  "schema_version": "1.0",
+  "created_date": "2026-12-17",
+  "source_repository": "banzajeancy099-code/Kenny_test_public",
+  "source_workflow_run_id": "50011002561",
+  "source_artifact_id": 17094639327,
+  "source_archive": "kte-h3-pending-data-queue.zip",
+  "source_archive_sha256": "934345fd8f4c0ef054156e10ffcf4debff5d50515b0d2ba90745933bb07aa50",
+  "filter": {"field": "league", "equals": "Italy"},
+  "records": 164066,
+  "records_sha256_uncompressed_jsonl": "86c4603c814e1d0ec35e0e0504d54d3086fec1086011196fbf0145b87f405451",
+  "records_gzip_bytes": 20074850,
+  "record_types": {
+    "SOURCE_ARCHIVE_RECORD": 210,
+    "MATCH_SOURCE_RECORD": 1140,
+    "POST_MATCH_OBSERVATION": 2351,
+    "DERIVED_AUDIT_RECORD": 160202,
+    "TRANSFER_OBSERVATION": 63,
+    "RETROSPECTIVE_AGGREGATE": 40,
+    "SQUAD_SNAPSHOT": 60
+  },
+  "season_field_counts": {"null": 160523, "2023/24": 1156, "2024/25": 1190, "2025/26": 1197},
+  "h3_validation_status_counts": {
+    "PENDING_EVIDENCE": 1350,
+    "POST_MATCH_ONLY": 2351,
+    "DERIVED_AUDIT_ONLY": 160202,
+    "REVIEW_REQUIRED": 123,
+    "EXCLUDED_RETROSPECTIVE": 40
+  },
+  "league_id_counts": {"null": 160528, "4": 3535, "IT1": 3},
+  "source_format_counts": {"csv": 160329, "json": 3732, "jsonl": 2, "log": 3},
+  "h3_certified_records": 0,
+  "temporal_eligibility": "NOT_CERTIFIED by default",
+  "training_performed": false,
+  "neon_writes_performed": false,
+  "bzzoiro_calls_performed": false,
+  "notes": [
+    "All Italy-tagged records preserved without deduplication or inference.",
+    "Records with null season remain null; season was not inferred.",
+    "The dedicated extraction does not replace the original multi-league source artifact.",
+    "Post-match observations and retrospective aggregates are not pre-match predictors."
+  ]
+}
