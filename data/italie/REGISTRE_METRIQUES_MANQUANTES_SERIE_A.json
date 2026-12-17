@@ -1,0 +1,270 @@
+{
+  "status": "INVENTORY_ONLY_NO_COLLECTION_STARTED",
+  "competition": "Italy Serie A",
+  "seasons": [
+    "2023/24",
+    "2024/25",
+    "2025/26"
+  ],
+  "observations_per_season": 760,
+  "distinct_missing_metrics": 35,
+  "metric_season_gap_rows": 67,
+  "season_summary": {
+    "2023/24": {
+      "metric_season_gaps": 24,
+      "missing_keys": 9182,
+      "explicit_nulls": 46
+    },
+    "2024/25": {
+      "metric_season_gaps": 19,
+      "missing_keys": 4610,
+      "explicit_nulls": 36
+    },
+    "2025/26": {
+      "metric_season_gaps": 24,
+      "missing_keys": 7302,
+      "explicit_nulls": 52
+    }
+  },
+  "source": {
+    "workflow_run": 50064800600,
+    "artifact_id": 17120574920,
+    "name": "kte-italy-event-1428-and-team-stat-audit"
+  },
+  "priority_definitions": {
+    "P1": "Indicateurs de menace offensive, création/conversion d'occasions, progression et erreurs menant à tir/but.",
+    "P2": "Indicateurs de gardiens et événements défensifs.",
+    "P3": "Données physiques, volumes d'attaque et indicateurs territoriaux/secondaires."
+  },
+  "records": [
+    {
+      "metric": "attack",
+      "priority": "P3",
+      "seasons_with_gap": "2025/26",
+      "availability": "NOT_CONFIRMED_BY_BZZOIRO"
+    },
+    {
+      "metric": "attack_pct",
+      "priority": "P3",
+      "seasons_with_gap": "2025/26",
+      "availability": "NOT_CONFIRMED_BY_BZZOIRO"
+    },
+    {
+      "metric": "ball_safe",
+      "priority": "P3",
+      "seasons_with_gap": "2025/26",
+      "availability": "NOT_CONFIRMED_BY_BZZOIRO"
+    },
+    {
+      "metric": "ball_safe_pct",
+      "priority": "P3",
+      "seasons_with_gap": "2025/26",
+      "availability": "NOT_CONFIRMED_BY_BZZOIRO"
+    },
+    {
+      "metric": "big_chances",
+      "priority": "P1",
+      "seasons_with_gap": "2023/24;2024/25;2025/26",
+      "availability": "NOT_CONFIRMED_BY_BZZOIRO"
+    },
+    {
+      "metric": "big_chances_missed",
+      "priority": "P1",
+      "seasons_with_gap": "2023/24;2024/25;2025/26",
+      "availability": "NOT_CONFIRMED_BY_BZZOIRO"
+    },
+    {
+      "metric": "big_chances_scored",
+      "priority": "P1",
+      "seasons_with_gap": "2023/24;2024/25;2025/26",
+      "availability": "NOT_CONFIRMED_BY_BZZOIRO"
+    },
+    {
+      "metric": "big_saves",
+      "priority": "P2",
+      "seasons_with_gap": "2023/24;2024/25;2025/26",
+      "availability": "NOT_CONFIRMED_BY_BZZOIRO"
+    },
+    {
+      "metric": "blocked_shots",
+      "priority": "P2",
+      "seasons_with_gap": "2023/24",
+      "availability": "NOT_CONFIRMED_BY_BZZOIRO"
+    },
+    {
+      "metric": "dangerous_attack",
+      "priority": "P3",
+      "seasons_with_gap": "2025/26",
+      "availability": "NOT_CONFIRMED_BY_BZZOIRO"
+    },
+    {
+      "metric": "dangerous_attack_pct",
+      "priority": "P3",
+      "seasons_with_gap": "2025/26",
+      "availability": "NOT_CONFIRMED_BY_BZZOIRO"
+    },
+    {
+      "metric": "distance_covered",
+      "priority": "P3",
+      "seasons_with_gap": "2025/26",
+      "availability": "NOT_CONFIRMED_BY_BZZOIRO"
+    },
+    {
+      "metric": "distance_covered_by_outfield_players",
+      "priority": "P3",
+      "seasons_with_gap": "2023/24;2024/25",
+      "availability": "NOT_CONFIRMED_BY_BZZOIRO"
+    },
+    {
+      "metric": "errors_lead_to_a_goal",
+      "priority": "P1",
+      "seasons_with_gap": "2023/24;2024/25;2025/26",
+      "availability": "NOT_CONFIRMED_BY_BZZOIRO"
+    },
+    {
+      "metric": "errors_lead_to_a_shot",
+      "priority": "P1",
+      "seasons_with_gap": "2023/24;2024/25;2025/26",
+      "availability": "NOT_CONFIRMED_BY_BZZOIRO"
+    },
+    {
+      "metric": "expected_goals_on_target",
+      "priority": "P1",
+      "seasons_with_gap": "2023/24;2025/26",
+      "availability": "NOT_CONFIRMED_BY_BZZOIRO"
+    },
+    {
+      "metric": "final_third_phase.pct",
+      "priority": "P1",
+      "seasons_with_gap": "2023/24",
+      "availability": "NOT_CONFIRMED_BY_BZZOIRO"
+    },
+    {
+      "metric": "final_third_phase.total",
+      "priority": "P1",
+      "seasons_with_gap": "2023/24",
+      "availability": "NOT_CONFIRMED_BY_BZZOIRO"
+    },
+    {
+      "metric": "final_third_phase.value",
+      "priority": "P1",
+      "seasons_with_gap": "2023/24",
+      "availability": "NOT_CONFIRMED_BY_BZZOIRO"
+    },
+    {
+      "metric": "fouled_in_final_third",
+      "priority": "P3",
+      "seasons_with_gap": "2023/24;2024/25;2025/26",
+      "availability": "NOT_CONFIRMED_BY_BZZOIRO"
+    },
+    {
+      "metric": "goalkeeper_saves",
+      "priority": "P2",
+      "seasons_with_gap": "2023/24;2024/25",
+      "availability": "NOT_CONFIRMED_BY_BZZOIRO"
+    },
+    {
+      "metric": "goals_prevented",
+      "priority": "P2",
+      "seasons_with_gap": "2023/24",
+      "availability": "NOT_CONFIRMED_BY_BZZOIRO"
+    },
+    {
+      "metric": "high_claims",
+      "priority": "P2",
+      "seasons_with_gap": "2023/24;2024/25;2025/26",
+      "availability": "NOT_CONFIRMED_BY_BZZOIRO"
+    },
+    {
+      "metric": "high_speed_running",
+      "priority": "P3",
+      "seasons_with_gap": "2024/25",
+      "availability": "NOT_CONFIRMED_BY_BZZOIRO"
+    },
+    {
+      "metric": "hit_woodwork",
+      "priority": "P1",
+      "seasons_with_gap": "2023/24;2024/25;2025/26",
+      "availability": "NOT_CONFIRMED_BY_BZZOIRO"
+    },
+    {
+      "metric": "number_of_sprints",
+      "priority": "P3",
+      "seasons_with_gap": "2023/24;2024/25;2025/26",
+      "availability": "NOT_CONFIRMED_BY_BZZOIRO"
+    },
+    {
+      "metric": "offsides",
+      "priority": "P2",
+      "seasons_with_gap": "2023/24;2024/25;2025/26",
+      "availability": "NOT_CONFIRMED_BY_BZZOIRO"
+    },
+    {
+      "metric": "penalty_saves",
+      "priority": "P2",
+      "seasons_with_gap": "2023/24;2024/25;2025/26",
+      "availability": "NOT_CONFIRMED_BY_BZZOIRO"
+    },
+    {
+      "metric": "punches",
+      "priority": "P2",
+      "seasons_with_gap": "2023/24;2024/25;2025/26",
+      "availability": "NOT_CONFIRMED_BY_BZZOIRO"
+    },
+    {
+      "metric": "sprinting",
+      "priority": "P3",
+      "seasons_with_gap": "2024/25",
+      "availability": "NOT_CONFIRMED_BY_BZZOIRO"
+    },
+    {
+      "metric": "through_balls",
+      "priority": "P1",
+      "seasons_with_gap": "2023/24;2024/25;2025/26",
+      "availability": "NOT_CONFIRMED_BY_BZZOIRO"
+    },
+    {
+      "metric": "total_saves",
+      "priority": "P2",
+      "seasons_with_gap": "2023/24;2024/25",
+      "availability": "NOT_CONFIRMED_BY_BZZOIRO"
+    },
+    {
+      "metric": "touches_in_penalty_area",
+      "priority": "P1",
+      "seasons_with_gap": "2023/24",
+      "availability": "NOT_CONFIRMED_BY_BZZOIRO"
+    },
+    {
+      "metric": "xg.actual",
+      "priority": "P1",
+      "seasons_with_gap": "2025/26",
+      "availability": "NOT_CONFIRMED_BY_BZZOIRO"
+    },
+    {
+      "metric": "xg.estimated",
+      "priority": "P1",
+      "seasons_with_gap": "2025/26",
+      "availability": "NOT_CONFIRMED_BY_BZZOIRO"
+    }
+  ],
+  "safeguards": {
+    "originals_immutable": true,
+    "missing_key_distinct_from_null": true,
+    "missing_never_zero": true,
+    "exclude": [
+      "odds",
+      "cotes",
+      "bookmakers",
+      "h2h",
+      "head_to_head"
+    ],
+    "post_match_data_not_pre_match_proof": true,
+    "h3_certified": false,
+    "training": false,
+    "neon_writes": false,
+    "deployment": false,
+    "pr_merge": false
+  },
+  "caveat": "Une lacune dans l'archive ne prouve pas que Bzzoiro peut fournir la métrique. Confirmer la disponibilité sur un lot contrôlé avant toute collecte massive."
+}
