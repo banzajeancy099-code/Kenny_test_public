@@ -865,3 +865,146 @@ L'audit exhaustif en lecture seule a contrôlé les 1 140 fichiers de match, soi
 Couverture des métriques xG numériques : 760/760 en 2023/24, 760/760 en 2024/25 et 759/760 en 2025/26. Le champ `xg.estimated` est un indicateur booléen, pas une valeur xG numérique. L'événement 1428 confirme l'unique null xG signalé en 2025/26. Les métriques à faible couverture sont des candidats à investigation, pas des données garanties récupérables.
 
 Rapport détaillé : [RESULTATS_RECUPERATION_XG_1428_ET_AUDIT_EXHAUSTIF_EQUIPE_MATCH.md](RESULTATS_RECUPERATION_XG_1428_ET_AUDIT_EXHAUSTIF_EQUIPE_MATCH.md). Les CSV détaillés et le payload filtré sont conservés dans l'artefact GitHub Actions. Aucune archive brute n'a été modifiée. Cotes, H2H et champs interdits exclus. H-3 certifié : **0**. Aucun entraînement KTE, aucune écriture Neon, aucun déploiement ni fusion de PR.
+
+
+## 14. Complément de données récupérées et vérifiées depuis les archives brutes
+
+Mise à jour du 2026-12-17. Cette section s'appuie sur le téléchargement et l'inspection locale de trois artefacts GitHub Actions. Elle complète les sections antérieures sans réécrire ni remplacer les observations originales.
+
+### 14.1 Archives réellement inspectées
+
+| Archive | Artefact | Contenu vérifié | SHA-256 du ZIP téléchargé |
+|---|---:|---|---|
+| Collecte historique Bzzoiro | 17029916498 | 1 140 événements, journaux joueurs, transferts et rapports | `7e652417d682f261a29dbd0ecdee9ddbcc13b0d7cd2c9fabbaa5823bcf5f49d4` |
+| Récupération joueur-équipe | 17084998349 | 60 fichiers équipe-saison, copies des événements/journaux/transferts | `bc331f7000d92c541a65f6a12880279d4a44dc6ace824e6e061acf2a57996627` |
+| Audit typé des métriques équipe-match | 17045287054 | inventaire des 1 140 matchs, couverture de 209 métriques, inventaire champ par champ | `51c19b486b26e148e38b71fbb9ec554b471a7c60f38f1fbe054544a321a2740a` |
+
+Les trois ZIP ont passé le contrôle d'intégrité. L'archive de récupération équipe-équipe reprend les mêmes fichiers événement et journaux individuels que l'archive historique pour les chemins communs : elle constitue un enrichissement et une copie de contrôle, pas un volume supplémentaire de matchs ou de joueurs.
+
+### 14.2 Registre des matchs — famille MATCH / RAW_MATCH
+
+| Saison | Matchs | Observations équipe-match | Statistiques équipe présentes dans l'objet |
+|---|---:|---:|---|
+| 2023/24 | 380 | 760 | domicile et extérieur pour les 380 matchs |
+| 2024/25 | 380 | 760 | domicile et extérieur pour les 380 matchs |
+| 2025/26 | 380 | 760 | domicile et extérieur pour les 380 matchs |
+| **Total** | **1 140** | **2 280** | **couverture structurelle complète** |
+
+L'inventaire de match fournit l'identifiant d'événement détaillé, la date UTC, les identifiants et noms des deux clubs ainsi que la présence des objets statistiques domicile/extérieur. Il sert de clé de rattachement des statistiques, pas de preuve H-3.
+
+Les objets `event_detail` exposent 42 champs dans chaque saison. Les identifiants d'entraîneurs et d'arbitres sont présents sur 87/380 matchs en 2023/24, puis 380/380 en 2024/25 et 2025/26. Le stade/venue est renseigné sur 350/380 matchs en 2023/24, puis 380/380 dans les deux saisons suivantes. Aucun champ de composition ou de formation n'a été trouvé au niveau supérieur de ces objets événement. Ces métadonnées ne remplacent donc pas une chronologie historique des entraîneurs ou des compositions.
+
+### 14.3 Registre des statistiques collectives — famille TEAM_MATCH_POST
+
+L'audit typé recense **67 métriques en 2023/24, 69 en 2024/25 et 73 en 2025/26**, soit 209 lignes métrique-saison dans le rapport de couverture. Chaque métrique est évaluée sur 760 observations équipe-match par saison.
+
+| Saison | Métriques recensées | Clés absentes cumulées | Valeurs explicitement nulles cumulées |
+|---|---:|---:|---:|
+| 2023/24 | 67 | 9 182 | 46 |
+| 2024/25 | 69 | 4 610 | 36 |
+| 2025/26 | 73 | 7 302 | 52 |
+| **Total** | **209 lignes métrique-saison** | **21 094** | **134** |
+
+Les totaux d'absence et de null sont des sommes par métrique : une même observation peut contribuer à plusieurs métriques manquantes. Ils ne représentent pas un nombre de matchs distincts.
+
+Familles de métriques réellement présentes : tirs et précision, tirs dans/hors surface, tirs bloqués, possession, passes et précision, centres, longs ballons, corners, coups francs, duels aériens et au sol, dribbles, tacles, interceptions, récupérations, dégagements, fautes, hors-jeu, grosses occasions, xG, xG cadrés, arrêts et métriques de gardien, erreurs menant à un tir/but, jeu dans le dernier tiers et quelques métriques physiques.
+
+Exemples de lacunes les plus importantes, exprimées en observations numériques disponibles sur 760 :
+- 2023/24 : distance parcourue 0/760, sprints 2/760, arrêts sur penalty 8/760, erreurs menant à un but 30/760, erreurs menant à un tir 34/760, punches 72/760, high claims 100/760.
+- 2024/25 : arrêts sur penalty 34/760, erreurs menant à un but 200/760, hit woodwork 356/760, erreurs menant à un tir 402/760, punches 418/760, through balls 480/760.
+- 2025/26 : arrêts sur penalty 44/760, métriques attack/ball_safe/dangerous_attack 100/760 chacune, erreurs menant à un but 210/760, punches 402/760, through balls 410/760.
+
+Les noms et structures de métriques varient selon la saison. Les clés `xg.actual` et `xg.estimated` ne sont pas interchangeables : `xg.estimated` est un indicateur booléen, pas une quantité de buts attendus. Une valeur booléenne ne doit pas être comptée comme une valeur numérique.
+
+### 14.4 Registre des performances individuelles — famille PLAYER_MATCH
+
+| Saison | Lignes joueur-match | Joueurs distincts signalés | Lignes à zéro minute |
+|---|---:|---:|---:|
+| 2023/24 | 17 698 | 753 | 5 788 |
+| 2024/25 | 17 704 | 765 | 5 817 |
+| 2025/26 | 17 775 | 772 | 5 855 |
+| **Total** | **53 177** | — | **17 460** |
+
+Chaque journal expose 83 champs dans le schéma observé. Les champs se classent en identité/rattachement (joueur, match, équipe), temps de jeu, buts et passes décisives, tirs, passes et création, duels, défense, récupération, fautes/cartons, gardien, notes et métriques avancées. Les champs financiers tels que `market_value_eur` sont exclus des registres dérivés Kenny et ne doivent jamais être utilisés.
+
+| Champ | 2023/24 nulls | 2024/25 nulls | 2025/26 nulls | Total nulls |
+|---|---:|---:|---:|---:|
+| `rating` | 5 994 | 6 026 | 6 050 | 18 070 |
+| `expected_goals` | 10 794 | 12 407 | 12 426 | 35 627 |
+| `expected_assists` | 5 999 | 6 032 | 6 123 | 18 154 |
+| `bsd_rating` | 6 363 | 6 406 | 6 387 | 19 156 |
+
+Les minutes sont renseignées sur les 53 177 lignes. Les 17 460 lignes à zéro minute sont des valeurs observées à zéro, pas des valeurs manquantes et pas une preuve de blessure ou d'indisponibilité. Les statistiques de ce journal décrivent le match joué et restent classées POST_MATCH_ONLY.
+
+### 14.5 Registre des agrégats joueur-équipe-saison — famille PLAYER_TEAM_SEASON
+
+| Saison | Fichiers équipe | Lignes joueur-équipe | Champs par ligne | `avg_rating` explicitement null |
+|---|---:|---:|---:|---:|
+| 2023/24 | 20 | 788 | 72 | 179 |
+| 2024/25 | 20 | 812 | 72 | 186 |
+| 2025/26 | 20 | 803 | 72 | 200 |
+| **Total** | **60** | **2 403** | — | **565** |
+
+Les deux schémas d'enveloppe diffèrent : 2023/24 utilise `response.players`; 2024/25 et 2025/26 utilisent `player_season_stats`. Le contenu métier doit être normalisé sans changer la source. La clé de rattachement doit inclure au minimum saison + équipe + joueur : un joueur ayant changé de club ne doit pas être fusionné sur son seul identifiant.
+
+Ces agrégats couvrent des totaux de saison rétrospectifs. Ils ne prouvent pas ce qui était connu avant chaque match et restent RETROSPECTIVE_ONLY.
+
+### 14.6 Registre mercato — famille TRANSFER
+
+| Saison | Lignes de transfert | `from_team_id` null | `to_team_id` null |
+|---|---:|---:|---:|
+| 2023/24 | 2 889 | 204 | 133 |
+| 2024/25 | 2 930 | 207 | 88 |
+| 2025/26 | 3 428 | 195 | 127 |
+| **Total** | **9 247** | **606** | **348** |
+
+Le champ `transfer_date` est présent sur les 9 247 lignes de ce corpus. Cela ne démontre pas qu'il s'agit de la date effective d'arrivée ou de départ : la sémantique et la source officielle restent à vérifier. Les identifiants de clubs manquants restent nulls; les noms de clubs sont conservés comme éléments de rapprochement, sans inventer d'identifiant.
+
+Le corpus comporte 389 groupes de répétitions candidates et 411 lignes excédentaires candidates. Aucun groupe n'est supprimé ou fusionné. Les champs financiers de l'archive source (frais, description de frais ou valeur marchande) ne sont pas repris dans le registre Kenny et sont exclus de toute analyse.
+
+### 14.7 Classement opérationnel des familles
+
+| Famille | Données disponibles | Classement actuel |
+|---|---|---|
+| Matchs et résultats | 1 140 événements, dates, clubs, résultats et identifiants | RAW_MATCH; score final = cible post-match |
+| Statistiques collectives | 2 280 observations, 67/69/73 métriques | TEAM_MATCH_POST |
+| Performances individuelles | 53 177 lignes, 83 champs | PLAYER_MATCH / POST_MATCH_ONLY |
+| Totaux individuels par club | 2 403 lignes, 60 fichiers, 72 champs | PLAYER_TEAM_SEASON / RETROSPECTIVE_ONLY |
+| Mercato | 9 247 mouvements avec dates déclarées | TRANSFER / sémantique non certifiée |
+| Effectifs | 60 snapshots et profils rattachés | SQUAD_SNAPSHOT / provenance historique à vérifier |
+| Entraîneurs/arbitres/stades | métadonnées partielles ou complètes selon saison | MATCH_METADATA; chronologie d'entraîneur non établie |
+| Compositions/formations | aucun champ dédié détecté au niveau supérieur des événements bruts inspectés | NON STRUCTURED IN THIS ARCHIVE |
+| Blessures/suspensions/absences | aucun historique exhaustif prouvé dans ces archives | NOT ESTABLISHED; ne pas inférer d'une absence de composition |
+| Preuves de publication H-3 | aucune preuve indépendante par donnée et match | H-3_CERTIFIED = 0 |
+
+### 14.8 Références sources et règles de rapprochement
+
+- Archive brute matchs/journaux/transferts : [artefact 17029916498](https://github.com/banzajeancy099-code/Kenny_test_public/actions/runs/49833693697).
+- Récupération des 60 fichiers équipe-joueur : [artefact 17084998349](https://github.com/banzajeancy099-code/Kenny_test_public/actions/runs/49986012644).
+- Inventaire typé des métriques équipe-match : [artefact 17045287054](https://github.com/banzajeancy099-code/Kenny_test_public/actions/runs/49896488398).
+- Rapport de couverture : [data_quality_audit.md](../docs/audits/italy_serie_a/data_quality_audit.md).
+- Rapport équipe-saison : [team_season_stats_audit.md](../docs/audits/italy_serie_a/team_season_stats_audit.md).
+- Décision sur les groupes de transferts : [transfer_duplicate_decision.md](../docs/audits/italy_serie_a/transfer_duplicate_decision.md).
+
+Les fichiers de l'artefact de récupération qui répètent les mêmes événements/journaux ne doivent pas être ajoutés comme nouvelles observations. Les rapports CSV de couverture sont des index dérivés, pas des sources sportives autonomes. Les valeurs nulles explicites, clés absentes, zéros numériques et valeurs invalides doivent rester des états distincts.
+
+### 14.9 Collecte complémentaire de métriques en cours
+
+Le workflow de collecte ciblée des métriques restantes, run [50081765565](https://github.com/banzajeancy099-code/Kenny_test_public/actions/runs/50081765565), est encore en cours au moment de cette mise à jour. Aucun artefact final n'est disponible. Les observations éventuellement produites seront ajoutées dans une version ultérieure après contrôle d'intégrité et de provenance. Cette collecte utilise des statistiques post-match : elle ne peut pas créer de preuve H-3.
+
+### 14.10 Statut de cette mise à jour
+
+- Archives brutes téléchargées et contrôlées : 3.
+- Matchs structurés recensés : 1 140.
+- Observations équipe-match : 2 280.
+- Journaux individuels : 53 177 lignes.
+- Agrégats joueur-équipe-saison : 2 403 lignes.
+- Transferts bruts : 9 247 lignes.
+- Métriques collectives recensées : 209 lignes métrique-saison.
+- H-3 certifié : **0**.
+- Entraînement KTE : non effectué.
+- Écriture Neon : non effectuée.
+- Déploiement : non effectué.
+- Appel API Bzzoiro : aucun pendant cette opération; uniquement lecture des artefacts déjà archivés.
+
+Cette section complète le classement documentaire du maître. Elle ne transforme aucune donnée post-match ou rétrospective en prédicteur historique admissible.
