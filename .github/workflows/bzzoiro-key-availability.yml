@@ -22,3 +22,5 @@ jobs:
           BZZOIRO_API_KEY_5: ${{ secrets.BZZOIRO_API_KEY_5 }}
           BZZOIRO_API_KEY: ${{ secrets.BZZOIRO_API_KEY }}
         run: python scripts/bzzoiro_key_availability_check.py
+
+# Read-only credential/quota probe retriggered after user confirmed quota renewal (no key material logged).
