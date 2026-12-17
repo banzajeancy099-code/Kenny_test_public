@@ -1,0 +1,32 @@
+# Audit consolidé – Italie, Serie A (2023/24 à 2025/26)
+
+Ce dossier regroupe les décisions et constats des audits de données de la Serie A italienne.
+
+## Périmètre
+- 1 140 matchs historiques : 380 par saison, 20 clubs et 38 journées.
+- Statistiques saisonnières : 60 fichiers équipe-saison, 20 par saison.
+- Transferts : 9 247 enregistrements bruts et 389 groupes de répétitions candidates.
+
+## Décisions en vigueur
+1. Les 389 groupes de transferts sont conservés.
+2. Les 411 lignes excédentaires restent des candidates au dédoublonnage, sans suppression.
+3. Les données brutes sont préservées.
+4. Aucun match, aucune journée et aucun événement sportif ne sont supprimés.
+5. Les statistiques saisonnières d'équipe sont validées structurellement et rapprochées des journaux de match, mais ne sont pas certifiées comme disponibles avant chaque coup d'envoi.
+6. Aucune statistique saisonnière rétrospective n'est admise comme prédicteur pré-match KTE tant que la preuve temporelle n'est pas établie.
+
+## Sources GitHub Actions
+- Collecte historique : [run 49833693697](https://github.com/banzajeancy099-code/Kenny_test_public/actions/runs/49833693697), artefact `kte-italy-bzzoiro-historical-collection` (ID 17029916498).
+- Récupération des statistiques équipe-saison : [run 49986012644](https://github.com/banzajeancy099-code/Kenny_test_public/actions/runs/49986012644), artefact `kte-italy-player-season-recovery` (ID 17084998349).
+
+## Limites probatoires
+Les agrégats de fin de saison et les journaux rétrospectifs ne démontrent pas la disponibilité pré-match. Les dates de transfert ne démontrent pas à elles seules la date légale d'enregistrement. Les groupes candidats ne doivent donc pas être supprimés automatiquement.
+
+## Opérations interdites/non réalisées dans cet audit
+- Aucun nouvel appel Bzzoiro.
+- Aucune écriture Neon.
+- Aucun entraînement KTE.
+- Aucun déploiement.
+- Aucune suppression de données brutes, de matchs ou de journées.
+
+Voir [décision transferts](transfer_duplicate_decision.md), [audit statistiques saisonnières](team_season_stats_audit.md) et [manifest JSON](audit_manifest.json).
