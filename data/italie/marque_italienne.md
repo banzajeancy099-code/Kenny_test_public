@@ -1028,3 +1028,40 @@ Le registre statistique typé est repris directement de l'artefact d'audit 17045
 Les 2 403 agrégats joueur-équipe ont été extraits des 60 fichiers équipe-saison de l'artefact 17084998349; les deux schémas de saison ont été normalisés sans fusionner les joueurs entre clubs. Les transferts gardent les dates déclarées mais pas de montant, valeur marchande ou champ financier.
 
 Ces registres constituent des extractions dérivées, non des sources indépendantes. Les données post-match et rétrospectives ne deviennent pas admissibles en pré-match. H-3 certifié : **0**. Aucune donnée n'a été écrite dans Neon; aucun entraînement ni déploiement n'a été lancé.
+
+
+## 16. Rapprochement inter-registres et correction des compteurs
+
+Contrôle réalisé le 2026-12-17 sur le paquet CSV extrait des archives déjà documentées. Rapport détaillé : [register_reconciliation.md](../../docs/audits/italy_serie_a/register_reconciliation.md). Le paquet réconcilié corrige également `register_summary.csv` et ajoute `reconciliation_by_season.csv`; il ne modifie pas les registres de données détaillés.
+
+| Saison | Matchs | Lignes métriques équipe | Journaux joueur-match | Paires joueur-équipe-saison | Transferts |
+|---|---:|---:|---:|---:|---:|
+| 2023/24 | 380 | 50 920 | 17 698 | 788 | 2 889 |
+| 2024/25 | 380 | 52 440 | 17 704 | 812 | 2 930 |
+| 2025/26 | 380 | 55 480 | 17 775 | 803 | 3 428 |
+| **Total** | **1 140** | **158 840** | **53 177** | **2 403** | **9 247** |
+
+### 16.1 Résultats des correspondances
+
+- Les 1 140 identifiants d'événement de l'inventaire canonique sont présents dans l'index secondaire, sans orphelin ni divergence de saison après normalisation du séparateur.
+- Les 53 177 lignes joueur-match pointent toutes vers un événement canonique présent.
+- Les 2 403 paires joueur-équipe-saison des agrégats sont exactement retrouvées dans les journaux individuels : aucune paire sans journal et aucun couple journal sans agrégat.
+- Aucune duplication composite n'a été détectée sur les clés match, joueur-match, joueur-équipe-saison, transfert et événement-équipe-métrique contrôlées.
+- Les 158 840 lignes métriques collectives sont rattachées à 2 280 observations équipe-match, soit deux équipes par match dans l'inventaire typé.
+
+### 16.2 Mercato : rapprochement prudent
+
+Le nombre de joueurs distincts figurant dans le registre transfert et ayant aussi au moins un journal joueur-match dans la même saison est de 391 en 2023/24, 412 en 2024/25 et 364 en 2025/26. Ce rapprochement établit uniquement une présence d'identifiant dans les deux registres au cours de la saison. Il ne certifie ni la date effective du transfert, ni le club d'affiliation à chaque date, ni l'impact sportif du mouvement.
+
+Les champs équipe manquants restent conservés : 606 lignes sans `from_team_id` et 348 sans `to_team_id`. Aucun remplissage par inférence n'est effectué.
+
+### 16.3 Correction de synthèse et statut
+
+Le premier `register_summary.csv` contenait des compteurs erronés (zéros dans les colonnes de comptage malgré la présence des données). Le paquet réconcilié remplace uniquement ce fichier de synthèse par les comptes recalculés et ajoute `reconciliation_by_season.csv`. Les CSV détaillés restent inchangés.
+
+- Rapprochement des identifiants de match : complet sur les 1 140 événements.
+- Rapprochement des journaux individuels et agrégats joueur-équipe : complet sur les 2 403 paires.
+- Rapprochement temporel effectif des transferts : non certifié.
+- Preuve de disponibilité H-3 : **0**.
+- Données post-match/rétrospectives : toujours interdites comme prédicteurs pré-match sans preuve temporelle indépendante.
+- Entraînement KTE, écriture Neon et déploiement : non effectués.
