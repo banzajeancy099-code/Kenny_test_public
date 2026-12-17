@@ -79,7 +79,16 @@ Les champs numériques d'année présents dans certains payloads d'archives, d'e
 ## 6. Suite
 
 1. Garder les originaux intacts.
-2. Produire un index dérivé saison/match/équipe en s'appuyant exclusivement sur les champs structurés validés ci-dessus.
+2. Produire et vérifier l'index dérivé saison/match/équipe via le workflow GitHub.
 3. Examiner séparément les 334 enregistrements restants ; ne pas les classer automatiquement.
 4. Auditer les métriques et leurs états (valeur numérique, booléen, texte, null ou clé absente) sans remplacer les absences par zéro.
 5. Rechercher les preuves H-3 indépendantes avant toute proposition de variable utilisable par KTE.
+
+## 7. Automatisation GitHub de l'index ligne-par-ligne
+
+- Script ajouté : [build_italy_season_match_team_index.py](../../scripts/audit/build_italy_season_match_team_index.py).
+- Workflow ajouté : [Build Italy season match team index](../../.github/workflows/build-italy-season-match-team-index.yml).
+- Le workflow télécharge l'artefact source immuable `17094639327`, vérifie les volumes attendus et publie un artefact dérivé avec le JSONL.GZ et son manifeste.
+- Première exécution observée : [run 50021877134](https://github.com/banzajeancy099-code/Kenny_test_public/actions/runs/50021877134), échouée parce que cette exécution a utilisé l'ancienne option `--zip` alors que le script avait déjà été corrigé pour accepter le dossier extrait.
+- Le script et le workflow présents sur la branche ont depuis été corrigés pour utiliser `--source input`. Aucun artefact d'index issu d'une exécution réussie n'est encore confirmé ; ne pas le considérer comme produit.
+- Le workflow est également déclenchable manuellement depuis l'onglet Actions avec `workflow_dispatch`.
