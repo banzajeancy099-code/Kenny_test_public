@@ -10,15 +10,16 @@ Aucun montant, salaire, valeur marchande, frais, dépense ou recette n'est extra
 ## Extraction FIGC
 
 - Lignes datées extraites : **2401**.
-- Lignes avec correspondance exacte de nom à un ou plusieurs joueurs des snapshots : **73**.
+- Lignes avec correspondance exacte de nom à un ou plusieurs joueurs des snapshots : **1238**.
+- Lignes avec correspondance exacte du nom et du club FIGC avec un snapshot : **1166**.
 - Correspondance exacte signifie uniquement égalité des tokens du nom dans le préfixe joueur de la ligne extraite ; elle ne certifie pas le club historique.
 - Fichier détaillé : [FIGC_MANDATE_CORROBORATION_CANDIDATES.csv](FIGC_MANDATE_CORROBORATION_CANDIDATES.csv).
 - Textes PDF extraits : FIGC_SERIE_A_TRANSAZIONI_2023_EXTRACTED.txt, FIGC_SERIE_A_TRANSAZIONI_2024_EXTRACTED.txt, FIGC_SERIE_A_TRANSAZIONI_2025_EXTRACTED.txt.
 
 ## Annonces officielles Inter
 
-- Entrées de l'index après dédoublonnage strict URL/titre : **492**.
-- Titres avec correspondance exacte d'un nom du registre joueur : **0**.
+- Entrées de l'index après dédoublonnage strict URL/titre : **114**.
+- Titres avec correspondance exacte d'un nom du registre joueur : **50**.
 - Les résultats sont des annonces de club et ne couvrent que l'Inter ; ils ne sont pas extrapolés aux autres clubs.
 - Fichier détaillé : [INTER_OFFICIAL_TRANSFER_NEWS_INDEX.csv](INTER_OFFICIAL_TRANSFER_NEWS_INDEX.csv).
 
