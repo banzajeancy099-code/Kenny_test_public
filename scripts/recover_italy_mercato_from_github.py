@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Recover Italian mercato records from existing GitHub Actions artifacts only."""
 from __future__ import annotations
-import csv, hashlib, io, json, os, re, subprocess, sys, zipfile
+import csv, gzip, hashlib, io, json, os, re, subprocess, sys, zipfile
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
@@ -171,7 +171,7 @@ def main():
       "archive_bytes":sum(x["size_bytes"] for x in manifest),
       "transfer_occurrences":len(occurrences),"transfer_unique_deduped":len(unique),
       "duplicate_occurrences_collapsed_in_unique_view":len(occurrences)-len(unique),
-      "evidence_documents":len(evidence),"download_or_parse_errors":len(errors),
+      "evidence_documents":len(evidence),"evidence_archive":"italy_mercato_evidence.jsonl.gz","evidence_archive_bytes":evidence_path.stat().st_size,"download_or_parse_errors":len(errors),
       "occurrences_by_repository":dict(byrepo),"occurrences_by_season":dict(byseason),
       "date_semantics":"All transfer dates remain provider-declared; no date is certified as effective without independent source evidence.",
       "financial_fields":"Excluded recursively from derived records.",
