@@ -1,6 +1,9 @@
 name: KTE Italy Bzzoiro Source Availability Probe
 
 on:
+  push:
+    paths:
+      - ".github/workflows/kte-italy-bzzoiro-source-probe.yml"
   workflow_dispatch:
     inputs:
       per_season:
