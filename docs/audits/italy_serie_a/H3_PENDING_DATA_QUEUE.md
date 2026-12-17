@@ -1,7 +1,7 @@
 # Registre central — données en attente de validation temporelle H-3
 
 ## Objet
-Ce registre rassemble les archives GitHub Actions de la Serie A italienne pour les saisons 2023/24, 2024/25 et 2025/26 dans une file d'attente machine-readable. Il conserve les enregistrements d'origine et ajoute les champs nécessaires à la preuve de disponibilité avant le coup d'envoi.
+Ce registre rassemble les archives GitHub Actions des championnats de Grèce, d'Italie, du Japon et de Turquie pour les saisons 2023/24, 2024/25 et 2025/26 dans une file d'attente machine-readable. Il conserve les enregistrements d'origine et ajoute les champs nécessaires à la preuve de disponibilité avant le coup d'envoi.
 
 ## Source canonique et volumes connus
 L'archive de récupération finale (artifact `17084998349`) contient les trois saisons. Inventaire relu depuis le dépôt :
