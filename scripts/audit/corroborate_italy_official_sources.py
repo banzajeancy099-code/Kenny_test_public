@@ -115,6 +115,7 @@ for season,base in INTER.items():
    parent=a.parent
    context=" ".join(parent.get_text(" ",strip=True).split()) if parent else title
    date_m=re.search(r"(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+\d{1,2}(?:st|nd|rd|th)?\s+\d{4}",context,re.I)
+   if not date_m: continue
    full=" "+norm(title)+" "
    matches=[]
    for n,records in inter_names.items():
