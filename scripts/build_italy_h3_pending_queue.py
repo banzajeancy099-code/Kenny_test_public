@@ -34,7 +34,7 @@ MAX_MEMBER_BYTES = 128 * 1024 * 1024
 MAX_TOTAL_UNCOMPRESSED = 2 * 1024 * 1024 * 1024
 
 FORBIDDEN_KEY = re.compile(
-    r"(odds?|cotes?|bookmaker|head.?to.?head|\\bh2h\\b|"
+    r"(odds?|cotes?|bookmaker|head.?to.?head|h2h|transfer.?fee|market.?value|market.?price|spending|income|balance|expenditure|wage|salary|valuation)", re.I
     r"transfer.?fee|market.?value|market.?price|spending|income|balance|"
     r"expenditure|wage|salary|valuation)", re.I
 )
