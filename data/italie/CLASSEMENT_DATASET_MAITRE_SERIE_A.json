@@ -1,0 +1,276 @@
+{
+  "schema_version": "1.0",
+  "dataset_name": "KTE_ITALY_SERIE_A_CLASSIFIED_MASTER",
+  "created_at_utc": "2026-12-17",
+  "scope": {
+    "competition": "Italy Serie A",
+    "historical_seasons": [
+      "2023/24",
+      "2024/25",
+      "2025/26"
+    ],
+    "live_season": "2026/27",
+    "live_season_separate": true
+  },
+  "source_master": "data/italie/marque_italienne.md",
+  "source_master_sha": "7fbdc7d680e7b1d37d105f5f22d61f730ce564e0",
+  "classification_rules": {
+    "h3_rule": "source_available_at_utc <= target_fixture_kickoff_utc - 3 hours",
+    "missing_values": [
+      "VALUE",
+      "NULL_EXPLICIT",
+      "KEY_ABSENT",
+      "INVALID",
+      "NOT_APPLICABLE",
+      "NOT_CHECKED"
+    ],
+    "temporal_states": [
+      "H3_PROVEN",
+      "POST_MATCH_ONLY",
+      "RETROSPECTIVE_ONLY",
+      "PENDING_EVIDENCE",
+      "UNKNOWN"
+    ],
+    "default_temporal_eligibility": "NOT_CERTIFIED",
+    "preserve_source_rows": true,
+    "automatic_deduplication": false,
+    "imputation": false,
+    "exclude": [
+      "odds",
+      "cotes",
+      "bookmakers",
+      "H2H",
+      "friendlies",
+      "cup_matches",
+      "transfer_fees",
+      "market_values",
+      "spending",
+      "income",
+      "balances"
+    ]
+  },
+  "groups": [
+    {
+      "id": "MATCHES",
+      "class": "RAW_MATCH",
+      "records": 1140,
+      "by_season": {
+        "2023/24": 380,
+        "2024/25": 380,
+        "2025/26": 380
+      },
+      "source_artifact_id": 17045287054,
+      "files": [
+        "match_inventory.csv"
+      ],
+      "role": "match_identity_and_result_target",
+      "temporal_status": "MATCH_RESULT_IS_POST_MATCH_TARGET_NOT_FEATURE",
+      "training_eligible": false
+    },
+    {
+      "id": "TEAM_MATCH_METRICS",
+      "class": "TEAM_MATCH_POST",
+      "records": 158840,
+      "by_season": {
+        "2023/24": 50920,
+        "2024/25": 52440,
+        "2025/26": 55480
+      },
+      "source_artifact_id": 17045287054,
+      "files": [
+        "team_match_field_inventory.csv",
+        "typed_metric_coverage.csv"
+      ],
+      "role": "post_match_team_statistics",
+      "temporal_status": "POST_MATCH_ONLY",
+      "training_eligible": false
+    },
+    {
+      "id": "PLAYER_MATCH",
+      "class": "PLAYER_MATCH",
+      "records": 53177,
+      "by_season": {
+        "2023/24": 17698,
+        "2024/25": 17704,
+        "2025/26": 17775
+      },
+      "source_artifact_id": 17029916498,
+      "files": [
+        "player_match_index.csv"
+      ],
+      "role": "player_match_performance",
+      "temporal_status": "POST_MATCH_ONLY",
+      "training_eligible": false,
+      "availability_note": "Documented in master; original source artifact was not downloadable in this retrieval session."
+    },
+    {
+      "id": "PLAYER_TEAM_SEASON",
+      "class": "PLAYER_TEAM_SEASON",
+      "records": 2403,
+      "by_season": {
+        "2023/24": 788,
+        "2024/25": 812,
+        "2025/26": 803
+      },
+      "source_artifact_id": 17084998349,
+      "files": [
+        "player_team_season.csv"
+      ],
+      "role": "season_aggregate",
+      "temporal_status": "RETROSPECTIVE_ONLY",
+      "training_eligible": false,
+      "availability_note": "Documented in master; original source artifact was not downloadable in this retrieval session."
+    },
+    {
+      "id": "TRANSFER_OCCURRENCES",
+      "class": "TRANSFER_EVENT_CANDIDATE",
+      "records": 9247,
+      "by_season": {
+        "2023/24": 2889,
+        "2024/25": 2930,
+        "2025/26": 3428
+      },
+      "source_file": "data/italie/mercato_global/transfer_occurrences.csv",
+      "classified_file": "data/italie/mercato_global/transfer_occurrences_classified.csv",
+      "role": "provider_declared_transfer_occurrences",
+      "temporal_status": "PENDING_EFFECTIVE_DATE_AND_H3",
+      "training_eligible": false,
+      "date_semantics": "provider_declared_unknown"
+    },
+    {
+      "id": "SQUAD_OCCURRENCES",
+      "class": "SQUAD_SNAPSHOT",
+      "records": 2805,
+      "source_file": "data/italie/mercato_global/transfer_occurrences.csv",
+      "classified_file": "data/italie/mercato_global/transfer_occurrences_classified.csv",
+      "role": "roster_or_player_profile_snapshot_not_a_transfer",
+      "temporal_status": "RETROSPECTIVE_OR_UNKNOWN",
+      "training_eligible": false
+    },
+    {
+      "id": "TRANSFER_DEDUP_VIEW",
+      "class": "PROVISIONAL_DEDUP_VIEW",
+      "records": 11777,
+      "collapsed_occurrences": 275,
+      "source_file": "data/italie/mercato_global/transfers_unique.csv",
+      "role": "technical_grouping_only",
+      "temporal_status": "NOT_CERTIFIED",
+      "training_eligible": false
+    },
+    {
+      "id": "MARKET_EVIDENCE",
+      "class": "TRANSFER_EVIDENCE_DOCUMENT",
+      "records": 2469,
+      "source_file": "data/italie/mercato_global/italy_mercato_evidence.jsonl.gz",
+      "role": "evidence_candidates",
+      "temporal_status": "MIXED_UNVERIFIED",
+      "training_eligible": false,
+      "warning": "The currently published evidence archive may contain financial amounts in nested free text; do not use until re-generated and checked."
+    },
+    {
+      "id": "LINEUPS",
+      "class": "LINEUP_TACTICAL",
+      "records": 27,
+      "matches": 27,
+      "team_sheets": 54,
+      "formations": 54,
+      "starters": 594,
+      "substitute_entries": 680,
+      "source_artifact_id": 17086666010,
+      "role": "historical_lineup_subset",
+      "temporal_status": "FIRST_PUBLICATION_H3_NOT_PROVEN",
+      "training_eligible": false,
+      "warning": "Only 27 matches, all 2023/24; empty unavailable_players arrays do not prove absence of injuries."
+    },
+    {
+      "id": "INJURIES_SUSPENSIONS",
+      "class": "PLAYER_AVAILABILITY",
+      "records": 0,
+      "role": "injury_suspension_absence_register",
+      "temporal_status": "NOT_FOUND_IN_ARCHIVES_CHECKED",
+      "training_eligible": false,
+      "warning": "No injury/suspension register certified; never infer absence from non-appearance or missing stats."
+    },
+    {
+      "id": "COACHES",
+      "class": "COACH_METADATA",
+      "records": 1694,
+      "coverage": {
+        "total_team_match_slots": 2280,
+        "percent": 74.3
+      },
+      "role": "coach_ids_in_event_details",
+      "temporal_status": "APPOINTMENT_INTERVAL_NOT_PROVEN",
+      "training_eligible": false,
+      "warning": "IDs do not establish appointment/end dates or interim periods."
+    },
+    {
+      "id": "RETROSPECTIVE_TEAM_AGGREGATES",
+      "class": "TEAM_SEASON_RETRO",
+      "records": 40,
+      "role": "retrospective_team_aggregates",
+      "temporal_status": "RETROSPECTIVE_ONLY",
+      "training_eligible": false
+    },
+    {
+      "id": "SOURCE_ARCHIVES",
+      "class": "SOURCE_ARCHIVE_RECORD",
+      "records": 210,
+      "role": "source_archive_metadata",
+      "temporal_status": "NOT_A_PREDICTOR",
+      "training_eligible": false
+    },
+    {
+      "id": "AUDIT_DERIVED",
+      "class": "DERIVED_AUDIT_RECORD",
+      "records": 160202,
+      "role": "audit_and_coverage_records_not_sports_observations",
+      "temporal_status": "DERIVED_AUDIT_ONLY",
+      "training_eligible": false
+    },
+    {
+      "id": "ITALY_QUEUE",
+      "class": "MASTER_QUEUE",
+      "records": 164066,
+      "source_artifact_id": 17094639327,
+      "source_workflow_run_id": 50011002561,
+      "source_sha256": "934345fd8f4c0ef054156e10ffcf4debff5d50515b0d2ba90745933bb07aa50",
+      "role": "mixed_audit_queue_filtered_by_top_level_league_Italy",
+      "temporal_status": "0_H3_CERTIFIED",
+      "training_eligible": false
+    }
+  ],
+  "reconciliation": {
+    "queue_records": 164066,
+    "queue_record_types": {
+      "DERIVED_AUDIT_RECORD": 160202,
+      "POST_MATCH_OBSERVATION": 2351,
+      "MATCH_SOURCE_RECORD": 1140,
+      "SOURCE_ARCHIVE_RECORD": 210,
+      "TRANSFER_OBSERVATION": 63,
+      "SQUAD_SNAPSHOT": 60,
+      "RETROSPECTIVE_AGGREGATE": 40
+    },
+    "explicit_season_top_level": {
+      "2023/24": 1156,
+      "2024/25": 1190,
+      "2025/26": 1197,
+      "null": 160523
+    },
+    "h3_certified_records": 0,
+    "note": "The 164,066 queue rows are not 164,066 independent sports observations. Most are derived audit rows. Do not add the queue, metric inventory, and underlying files together as independent observations."
+  },
+  "training_gate": {
+    "status": "BLOCKED_PENDING_H3_AND_DATASET_CERTIFICATION",
+    "permitted_now": "read_only_classification_and_quality_audit_only",
+    "prohibited_now": [
+      "model_training",
+      "Neon_writes",
+      "deployment",
+      "production_promotion",
+      "imputation",
+      "feature_use_of_post_match_data"
+    ],
+    "release_condition": "A separate audited training export must contain only match-specific pre-kickoff features with independent H-3 evidence, correct season/match/team/player joins, no prohibited fields, and preserved missing states."
+  }
+}
