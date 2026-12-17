@@ -153,3 +153,15 @@ Dernière mise à jour documentaire : 2026-12-17.
 
 
 Extraction autonome vérifiée le 2026-12-17. La copie complète est conservée dans la Bibliothèque ChatGPT ; le manifeste et le fichier JSONL compressé sont inclus dans l'archive ZIP.
+
+
+## 10. Registres segmentés
+
+- Archive : `marque_italienne_registres_par_saison.zip`, conservée dans la Bibliothèque ChatGPT sous `/Kenny Football/marque_italienne_registres_par_saison.zip`.
+- Rapport : [SEGMENTATION_REGISTRES_ITALIE.md](SEGMENTATION_REGISTRES_ITALIE.md).
+- 164 066 lignes partitionnées en 21 fichiers JSONL.GZ ; le total des lignes après segmentation correspond exactement au total source.
+- Répartition du champ saison : 1 156 (2023/24), 1 190 (2024/25), 1 197 (2025/26), 160 523 sans saison explicite.
+- Les lignes sans saison sont conservées dans `season_unknown/` ; aucune saison n'a été inférée.
+- Les partitions sont classées par `record_type` : matchs, observations post-match, audits dérivés, archives sources, transferts, effectifs et agrégats rétrospectifs.
+- ZIP et tous les flux GZIP vérifiés ; 164 066 lignes relues au total.
+- Aucune ligne H-3 certifiée ; cette opération est une segmentation de la file d'audit existante, pas une nouvelle collecte de sources.
