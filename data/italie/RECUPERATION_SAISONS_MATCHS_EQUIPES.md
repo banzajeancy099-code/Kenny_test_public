@@ -106,3 +106,14 @@ Répartition des 323 attributions : 201 en 2023/24, 61 en 2024/25, 61 en 2025/26
 Les 11 autres lignes sont des métadonnées, pas des observations sportives à forcer dans une saison : 5 éléments multi-saisons et 6 éléments DataFC de découverte non saisonnière. Voir REGISTRE_CLASSEMENT_334_SAISONS_ITALIE.csv pour le détail ligne par ligne.
 
 Le classement de saison ne prouve ni une affiliation effective à une date donnée, ni une date légale de transfert, ni une disponibilité pré-match H-3. Certification H-3 : 0. Aucun entraînement, aucune écriture Neon, aucun appel Bzzoiro et aucun déploiement.
+
+
+## 9. Audit complémentaire des 11 métadonnées restantes
+
+Les 11 lignes sans saison unique ont été examinées dans les artefacts sources :
+- 5 sont des métadonnées multi-saisons documentées (journal de collecte historique sur trois saisons ; journal équipe-joueur sur 2024/25 et 2025/26 ; audit typé sur trois saisons ; rapport Football Charts et son journal sur trois saisons).
+- 6 sont des traces DataFC non saisonnières : deux copies d'artefacts du même pilote de découverte Serie A, bloqué par HTTP 403, sans jeu de saison récupéré.
+
+Les 5 métadonnées multi-saisons ne doivent pas être dupliquées en fausses observations par saison. Les 6 traces DataFC ne doivent pas recevoir une saison à partir du seul périmètre « Italy / Serie A ». Le rapport Football Charts reste rétrospectif et sans preuve H-3 ; le contrôle typé présente une anomalie de couverture xG 2025/26 (759/760) ; les agrégats équipe-joueur restent exploratoires et rétrospectifs.
+
+Rapport détaillé : AUDIT_COMPLEMENTAIRE_11_METADONNEES_ITALIE.md. Le lot de 334 est maintenant documenté en totalité : 323 attributions à une saison unique + 11 métadonnées qualifiées, 0 ligne non examinée. H-3 reste à zéro ; aucun entraînement, aucune écriture Neon, aucun appel fournisseur supplémentaire ni déploiement.
