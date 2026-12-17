@@ -1,0 +1,42 @@
+name: Corroborate Italy roster records with official FIGC and Inter sources
+on:
+  push:
+    branches: [audit/italy-serie-a-2023-2026-consolidation]
+    paths:
+      - scripts/audit/corroborate_italy_official_sources.py
+      - .github/workflows/corroborate-italy-official-sources.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  corroborate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: audit/italy-serie-a-2023-2026-consolidation
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install PDF and HTML parsers
+        run: python -m pip install --disable-pip-version-check pymupdf beautifulsoup4
+      - name: Fetch and compare official public sources (read-only)
+        run: python scripts/audit/corroborate_italy_official_sources.py
+      - name: Commit derived corroboration registers
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/italie/FIGC_MANDATE_CORROBORATION_CANDIDATES.csv data/italie/INTER_OFFICIAL_TRANSFER_NEWS_INDEX.csv data/italie/CORROBORATION_EXTERNE_ITALIE_RAPPORT.md data/italie/FIGC_SERIE_A_TRANSAZIONI_*_EXTRACTED.txt
+          git commit -m "Corroborate Italy roster records with official sources"
+          git push origin HEAD:audit/italy-serie-a-2023-2026-consolidation
+      - name: Upload source extracts and corroboration outputs
+        uses: actions/upload-artifact@v4
+        with:
+          name: italy-official-source-corroboration
+          path: |
+            data/italie/FIGC_MANDATE_CORROBORATION_CANDIDATES.csv
+            data/italie/INTER_OFFICIAL_TRANSFER_NEWS_INDEX.csv
+            data/italie/CORROBORATION_EXTERNE_ITALIE_RAPPORT.md
+            data/italie/FIGC_SERIE_A_TRANSAZIONI_*_EXTRACTED.txt
+          if-no-files-found: error
+          retention-days: 90
