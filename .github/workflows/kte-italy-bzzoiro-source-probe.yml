@@ -49,7 +49,7 @@ jobs:
           set -euo pipefail
           test -n "$BZZOIRO_API_KEY_5"
           python scripts/probe_italy_bzzoiro_stat_availability.py \
-            --per-season "${{ inputs.per_season }}" \
+            --per-season "${{ inputs.per_season || '2' }}" \
             --root data/raw/bzzoiro_historical/italy_serie_a \
             --out artifacts/italy_bzzoiro_source_probe 2>&1 | tee source_probe.log
       - name: Upload source comparison report
