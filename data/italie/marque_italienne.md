@@ -456,9 +456,9 @@ L'effectif AC Milan 2023/24 fournit une preuve primaire de liste de joueurs du c
 
 ## 17. Corroboration externe FIGC et annonces officielles (GitHub Actions)
 
-- Workflow : [Corroborate Italy roster records with official FIGC and Inter sources](https://github.com/banzajeancy099-code/Kenny_test_public/actions/runs/50026625554).
-- Artefact : [italy-official-source-corroboration](https://github.com/banzajeancy099-code/Kenny_test_public/actions/runs/50026625554/artifacts/17102287510).
-- Commit des résultats : `7ed86b2`.
+- Workflow : [Corroborate Italy roster records with official FIGC and Inter sources](https://github.com/banzajeancy099-code/Kenny_test_public/actions/runs/50027145006).
+- Artefact : [italy-official-source-corroboration](https://github.com/banzajeancy099-code/Kenny_test_public/actions/runs/50026625554/artifacts/17103210330).
+- Commit des résultats : `1200dd5`.
 - Registre des sources et URL vérifiées : [REGISTRE_SOURCES_EXTERNES_CORROBORATION.csv](REGISTRE_SOURCES_EXTERNES_CORROBORATION.csv).
 - Rapport : [CORROBORATION_EXTERNE_ITALIE_RAPPORT.md](CORROBORATION_EXTERNE_ITALIE_RAPPORT.md).
 
@@ -469,6 +469,7 @@ Les PDF officiels « Serie A Transazioni » 2023, 2024 et 2025 ont été téléc
 - **2 401 lignes datées** extraites au total.
 - **1 238 lignes** comportent une correspondance exacte de nom avec au moins un joueur des snapshots.
 - **1 166 lignes** comportent une correspondance exacte du nom et du club FIGC avec au moins un snapshot.
+- Joueurs distincts associés : **730** par nom exact, dont **717** avec concordance du club du snapshot.
 - Les décomptes sont des lignes de documents, pas des joueurs distincts ni des transferts uniques ; les doublons présents dans les PDF sont conservés.
 - Les textes extraits des trois PDF sont conservés dans les fichiers `FIGC_SERIE_A_TRANSAZIONI_2023_EXTRACTED.txt`, `FIGC_SERIE_A_TRANSAZIONI_2024_EXTRACTED.txt` et `FIGC_SERIE_A_TRANSAZIONI_2025_EXTRACTED.txt`.
 - Le registre détaillé est [FIGC_MANDATE_CORROBORATION_CANDIDATES.csv](FIGC_MANDATE_CORROBORATION_CANDIDATES.csv).
@@ -478,7 +479,7 @@ Les PDF officiels « Serie A Transazioni » 2023, 2024 et 2025 ont été téléc
 ### Annonces officielles Inter
 
 - **114 entrées datées** indexées après dédoublonnage URL/titre.
-- **50 titres** comportent une correspondance exacte avec un nom de joueur des snapshots Inter.
+- **50 titres** comportent une correspondance exacte avec un nom de joueur des snapshots Inter, soit **31 joueurs distincts**.
 - Périmètre limité aux deux premières pages de résultats de chacune des archives 2023/24, 2024/25 et 2025/26 ; ce registre est partiel, non exhaustif.
 - Les dates sont des dates de publication/annonce et non automatiquement des dates effectives de transfert.
 - Registre : [INTER_OFFICIAL_TRANSFER_NEWS_INDEX.csv](INTER_OFFICIAL_TRANSFER_NEWS_INDEX.csv).
