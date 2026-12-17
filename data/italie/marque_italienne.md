@@ -407,3 +407,13 @@ En conséquence :
 - les statuts H-3 restent non certifiés.
 
 Cette réserve s'applique aux 183 enregistrements indexés et doit être conservée lors de toute réutilisation.
+
+
+## 15. Audit GitHub des affiliations et dates de transfert
+
+- 2531 lignes joueur examinées : 749 current_club identiques au club parent, 1782 différents, 0 absents.
+- 2200 profils contiennent joined ; ce champ n'est pas assimilé à une date effective de transfert.
+- 4214 objets arrivée/départ : 0 avec champ date-like, 0 avec un nom de champ candidat à une date de mouvement/annonce.
+- Les affiliations historiques restent non certifiées ; les candidats temporels exigent une validation sémantique et une preuve de publication. H-3 certifié : 0.
+- Rapports : [AUDIT_AFFILIATIONS_ET_DATES_TRANSFERTS_ITALIE.md](AUDIT_AFFILIATIONS_ET_DATES_TRANSFERTS_ITALIE.md), [AUDIT_AFFILIATIONS_JOUEURS_ITALIE.csv](AUDIT_AFFILIATIONS_JOUEURS_ITALIE.csv), [AUDIT_DATES_TRANSFERTS_ITALIE.csv](AUDIT_DATES_TRANSFERTS_ITALIE.csv).
+- Aucun entraînement KTE, aucune écriture Neon, aucun appel Bzzoiro, aucun déploiement.
