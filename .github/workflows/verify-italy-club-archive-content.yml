@@ -1,0 +1,45 @@
+name: Verify Italian club archive page content
+on:
+  workflow_dispatch:
+  push:
+    branches: [audit/italy-serie-a-2023-2026-consolidation]
+    paths:
+      - scripts/audit/verify_italy_club_archive_content.py
+      - .github/workflows/verify-italy-club-archive-content.yml
+      - data/italie/DISCOVERY_URLS_ARCHIVES_CLUBS_ITALIE.csv
+permissions:
+  contents: write
+concurrency:
+  group: italy-club-archive-content-verification
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: audit/italy-serie-a-2023-2026-consolidation
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify public page responses (read-only)
+        run: python scripts/audit/verify_italy_club_archive_content.py
+      - name: Commit derived verification registers
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/italie/VERIFICATION_CONTENU_URLS_CLUBS_ITALIE.csv data/italie/VERIFICATION_CONTENU_URLS_CLUBS_ITALIE_RAPPORT.md
+          git diff --cached --quiet || git commit -m "Verify sampled Italian club archive page content"
+          git fetch origin audit/italy-serie-a-2023-2026-consolidation
+          git rebase origin/audit/italy-serie-a-2023-2026-consolidation
+          git push origin HEAD:audit/italy-serie-a-2023-2026-consolidation
+      - name: Upload verification registers
+        uses: actions/upload-artifact@v4
+        with:
+          name: italy-club-archive-content-verification
+          path: |
+            data/italie/VERIFICATION_CONTENU_URLS_CLUBS_ITALIE.csv
+            data/italie/VERIFICATION_CONTENU_URLS_CLUBS_ITALIE_RAPPORT.md
+          if-no-files-found: error
+          retention-days: 90
