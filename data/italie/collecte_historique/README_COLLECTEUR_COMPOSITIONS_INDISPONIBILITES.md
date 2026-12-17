@@ -16,14 +16,14 @@ L'inventaire prouve 27 compositions archivées, mais pas l'existence d'une route
 ## Entrées
 - fixtures JSON/CSV : identifiant (match_id, event_id, id, fixture_id ou providerId) et saison (2023/24, 2024/25, 2025/26 ; ou 2023, 2024, 2025).
 - roster CSV : player_id,player_name,club_id,season.
-- sources CSV : url,source_type ; source_type vaut club_medical ou official_disciplinary. Colonnes facultatives : season,club_id.
+- sources CSV : url,source_type ; source_type vaut club_medical ou official_disciplinary. Colonnes facultatives : season,club_id. Un premier exemple officiel de décision disciplinaire est fourni dans data/italie/collecte_historique/sources_initiales.csv ; il ne couvre qu'une journée de 2025/26.
 
 Le fichier fixtures doit représenter 1 140 identifiants uniques. Le script avertit si ce n'est pas le cas ; il ne fabrique aucun match manquant. Les sources doivent être des pages/documents publics officiels, pas des rumeurs ou des agrégateurs non sourcés.
 
 ## Exemple d'exécution
 Commande à adapter avec les chemins réels et une URL de lineup validée :
 
-    python scripts/italie/collecter_compositions_indisponibilites.py --fixtures data/italie/fixtures_serie_a_2023_2026.json --lineup-url-template 'https://HOST-PUBLIC-VALIDE/matches/{match_id}/lineups' --sources-csv data/italie/collecte_historique/sources.csv --roster-csv data/italie/roster_2023_2026.csv --out data/italie/collecte_historique/run
+    python scripts/italie/collecter_compositions_indisponibilites.py --fixtures data/italie/fixtures_serie_a_2023_2026.json --lineup-url-template 'https://HOST-PUBLIC-VALIDE/matches/{match_id}/lineups' --sources-csv data/italie/collecte_historique/sources_initiales.csv --roster-csv data/italie/roster_2023_2026.csv --out data/italie/collecte_historique/run
 
 Faire d'abord un test limité (--limit 5 --delay 2), vérifier le JSON reçu, puis seulement lancer le lot complet. Pour les PDF, installer pypdf : pip install pypdf.
 
