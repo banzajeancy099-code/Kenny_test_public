@@ -38,14 +38,14 @@ jobs:
           set -euo pipefail
           python -m py_compile scripts/probe_italy_missing_metric_availability.py
           test -n "$BZZOIRO_API_KEY_5"
-      - name: Probe six new events per season (maximum 18 API calls)
+      - name: Targeted probe ten additional events per season (maximum 30 API calls)
         run: |
           set -euo pipefail
           python scripts/probe_italy_missing_metric_availability.py \
             --root data/raw/bzzoiro_historical/italy_serie_a \
             --out artifacts/italy_missing_metric_availability_expanded_probe \
-            --events-per-season 6 \
-            --exclude-event-ids 312967,312777,307292,307307,1083,1094 2>&1 | tee metric_probe_expanded.log
+            --events-per-season 10 \
+            --exclude-event-ids 312967,312777,307292,307307,1083,1094,312877,312937,313013,313075,313094,312881,307298,307299,307313,307439,307498,307558,1075,1078,1086,1089,1100,1233 2>&1 | tee metric_probe_expanded.log
       - name: Upload sanitized responses and availability report
         if: always()
         uses: actions/upload-artifact@v4
