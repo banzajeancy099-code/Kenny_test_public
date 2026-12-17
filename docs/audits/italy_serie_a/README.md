@@ -4,8 +4,12 @@ Ce dossier regroupe les décisions et constats des audits de données de la Seri
 
 ## Périmètre
 - 1 140 matchs historiques : 380 par saison, 20 clubs et 38 journées.
-- Statistiques saisonnières : 60 fichiers équipe-saison, 20 par saison.
+- 2 290 journaux de match par joueur.
+- Statistiques saisonnières : 60 fichiers équipe-saison, 20 par saison et 2 403 lignes joueur-équipe.
 - Transferts : 9 247 enregistrements bruts et 389 groupes de répétitions candidates.
+
+## Inventaire complet des fichiers de données
+Voir [l'inventaire détaillé des deux artefacts GitHub Actions](data_inventory.md) : catégories de fichiers, chemins exacts, volumes par saison, rapports et limites probatoires.
 
 ## Décisions en vigueur
 1. Les 389 groupes de transferts sont conservés.
@@ -29,4 +33,4 @@ Les agrégats de fin de saison et les journaux rétrospectifs ne démontrent pas
 - Aucun déploiement.
 - Aucune suppression de données brutes, de matchs ou de journées.
 
-Voir [décision transferts](transfer_duplicate_decision.md), [audit statistiques saisonnières](team_season_stats_audit.md) et [manifest JSON](audit_manifest.json).
+Voir [décision transferts](transfer_duplicate_decision.md), [audit statistiques saisonnières](team_season_stats_audit.md), [inventaire complet des données](data_inventory.md) et [manifest JSON](audit_manifest.json).
