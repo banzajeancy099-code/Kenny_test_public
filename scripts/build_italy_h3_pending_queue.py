@@ -95,6 +95,31 @@ def classify(path, payload, source_repo):
         return "SQUAD_SNAPSHOT", "REVIEW_REQUIRED"
     return "SOURCE_ARCHIVE_RECORD", "PENDING_EVIDENCE"
 
+def find_identifier(value, names):
+    """Read an identifier only when an explicit source field exists."""
+    wanted = {name.lower() for name in names}
+    if isinstance(value, dict):
+        for key, item in value.items():
+            if str(key).lower() in wanted and item not in (None, ""):
+                return str(item)
+        for item in value.values():
+            found = find_identifier(item, names)
+            if found is not None:
+                return found
+    elif isinstance(value, list):
+        for item in value:
+            found = find_identifier(item, names)
+            if found is not None:
+                return found
+    return None
+
+def league_from_path(path):
+    p = path.lower()
+    for token, label in (("greece", "Greece"), ("greek", "Greece"), ("stoiximan", "Greece"), ("italy", "Italy"), ("serie_a", "Italy"), ("serie-a", "Italy"), ("japan", "Japan"), ("j1", "Japan"), ("turkey", "Turkey"), ("turkish", "Turkey"), ("1_lig", "Turkey")):
+        if token in p:
+            return label
+    return None
+
 def emit(out, *, repo, artifact_id, artifact_name, run_id, path, fmt,
          payload, ordinal, archive_chain, member_sha):
     kind, status = classify(path, payload, repo)
@@ -109,9 +134,12 @@ def emit(out, *, repo, artifact_id, artifact_name, run_id, path, fmt,
         "source_archive_chain": archive_chain,
         "source_member_sha256": member_sha,
         "source_format": fmt,
-        "league": None,
-        "league_id": None,
+        "league": league_from_path(path),
+        "league_id": find_identifier(payload, ("league_id", "competition_id", "tournament_id")),
         "season": season_from_path(path),
+        "source_match_id": find_identifier(payload, ("match_id", "fixture_id", "event_id", "eventId")),
+        "source_player_id": find_identifier(payload, ("player_id", "playerId")),
+        "source_team_id": find_identifier(payload, ("team_id", "teamId", "club_id")),
         "source_published_at_utc": None,
         "source_available_at_utc": None,
         "source_observed_at_utc": None,
