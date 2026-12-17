@@ -93,6 +93,11 @@ with open(ROOT/"FIGC_MANDATE_CORROBORATION_CANDIDATES.csv","w",encoding="utf-8",
  w=csv.DictWriter(f,fieldnames=fields);w.writeheader();w.writerows(figc_rows)
 # Official Inter transfer-news index; pages are dated announcements, not transfer-effective dates.
 inter_rows=[]
+inter_names=defaultdict(list)
+for rr in roster:
+ if norm(rr["snapshot_club"])=="inter":
+  nn=norm(rr["player_name"])
+  if nn: inter_names[nn].append(rr)
 for season,base in INTER.items():
  for page_no in range(1,3):
   url=base+(f"&page={page_no}" if "?" in base else f"?page={page_no}")
