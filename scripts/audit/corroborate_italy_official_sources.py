@@ -112,10 +112,10 @@ for season,base in INTER.items():
    parent=a.parent
    context=" ".join(parent.get_text(" ",strip=True).split()) if parent else title
    date_m=re.search(r"(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+\d{1,2}(?:st|nd|rd|th)?\s+\d{4}",context,re.I)
-   full=norm(title)
+   full=" "+norm(title)+" "
    matches=[]
-   for n,records in names.items():
-    if len(n)>=6 and re.search(r"\b"+re.escape(n)+r"\b",full):
+   for n,records in inter_names.items():
+    if len(n)>=6 and (" "+n+" ") in full:
      matches.extend(records)
    ids=sorted({x["player_id"] for x in matches if x["player_id"]})
    inter_rows.append({"season":season,"page":page_no,"url":url,"title":title,
