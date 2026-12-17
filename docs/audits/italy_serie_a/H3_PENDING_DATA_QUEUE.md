@@ -45,15 +45,30 @@ Lancer manuellement le workflow **Build H-3 pending data queue** depuis GitHub A
 - Aucun entraînement KTE, écriture Neon ou déploiement n'est autorisé par ce travail.
 
 
-## Mise à jour de périmètre — audit GitHub du 2026-12-17
+## Mise à jour — audit étendu et générateur H-3 v2 (2026-12-17)
 
-L'audit étendu est publié ici :
+L'audit étendu des archives est publié dans :
 `docs/audits/H3_GITHUB_DISCOVERY_AUDIT_2026-12-17.md`.
 
-Il a retrouvé des artifacts supplémentaires dans le dépôt source privé `Kenny_football_v4` : recensement Bzzoiro de 4 649 événements, 154 champs de statistiques, ressources joueurs/compositions, lots historiques Grèce/Italie/Japon/Turquie, archives Transfermarkt, ainsi que des preuves OpenFootball et des audits Football Charts.
+Le générateur a été étendu dans `scripts/build_italy_h3_pending_queue.py` et le workflow manuel dans `.github/workflows/build-italy-h3-pending-queue.yml`.
 
-**Blocage : ne pas lancer le workflow actuel.** Le générateur présent ne lit que cinq artifacts du dépôt public ; il n'intègre pas les artifacts privés ni les ZIP imbriqués. Il doit d'abord être étendu pour lire le dépôt source via `KENNY_SOURCE_REPO_TOKEN`, conserver la provenance, déplier les tableaux JSON, exclure H2H/cotes et les champs financiers, puis séparer les observations post-match des candidates pré-match.
+### Périmètre d'ingestion déclaré
+- Dépôt public `Kenny_test_public` : 12 artefacts ciblés, incluant les archives de matchs, joueurs, mercato, OpenFootball, Football Charts et les audits ciblés.
+- Dépôt privé `Kenny_football_v4` : 13 artefacts ciblés, incluant le recensement Bzzoiro, les audits de statistiques, les datasets préparés des quatre championnats, les archives Transfermarkt et l'audit collectif.
+- Le workflow utilise `GITHUB_TOKEN` pour le dépôt public et le secret `KENNY_SOURCE_REPO_TOKEN` pour le dépôt privé. Le secret n'est jamais écrit dans les artefacts ni affiché.
 
-Le recensement de disponibilité Bzzoiro n'est pas une preuve H-3. Les statistiques de match sont post-match ; elles ne peuvent devenir des variables historiques que pour des matchs ultérieurs et après preuve de disponibilité au plus tard à H-3. Les datasets préparés 73 colonnes contiennent des colonnes H2H et une chaîne `temporal_cutoff` déclarative : ils ne doivent pas être réutilisés tels quels.
+### Garanties du générateur v2
+- Décompression récursive des ZIP imbriqués, avec limites de profondeur et de taille décompressée.
+- Dépliage des tableaux JSON et des lignes CSV en enregistrements distincts ; aucune fusion ni déduplication automatique.
+- Provenance par dépôt, identifiant/nom d'artefact, run, chemin d'archive, chaîne d'archives et empreinte SHA-256 du membre.
+- Champs de preuve H-3 initialisés à `null` ; ni `fetched_at`, ni `created_at`, ni la chaîne déclarative `temporal_cutoff` ne sont promus en preuve.
+- Classification distincte des observations post-match, agrégats rétrospectifs, transferts à examiner, sorties d'audit et candidates de fixtures.
+- Exclusion récursive des clés H2H, cotes/bookmakers et valeurs financières du mercato.
+- Le manifeste déclare explicitement qu'aucun entraînement ni écriture Neon n'est effectué.
 
-Aucun run de compilation n'a été lancé pendant l'audit. Aucune API, Neon, entraînement ou déploiement n'a été utilisé.
+### Tests et limites
+Des tests de régression ont été ajoutés pour les ZIP imbriqués, tableaux JSON, lignes CSV, exclusions récursives et non-promotion des timestamps déclaratifs. Ils n'ont pas encore été exécutés dans GitHub Actions.
+
+**Ne pas lancer le workflow avant revue et exécution contrôlée des tests.** La génération de la file ne certifiera toujours aucune variable H-3 : elle préparera uniquement les enregistrements à examiner. Les identités de match, les dates de publication/availability et les liens aux matchs cibles restent à établir par preuves indépendantes.
+
+Aucun run de compilation n'a été lancé pendant cette modification. Aucune API football, Neon, entraînement ou déploiement n'a été utilisé. Le PR reste non fusionné.
