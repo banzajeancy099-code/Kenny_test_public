@@ -35,7 +35,7 @@ jobs:
       - name: Build and validate derived index
         run: |
           python scripts/audit/build_italy_season_match_team_index.py \
-            --zip input/kte-h3-pending-data-queue.zip \
+            --source input \
             --out output
 
       - name: Upload derived index and manifest
