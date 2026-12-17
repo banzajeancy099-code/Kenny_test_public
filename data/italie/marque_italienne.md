@@ -842,3 +842,15 @@ Sur les six événements, les comparaisons domicile/extérieur indiquent zéro n
 Limite : six événements ne suffisent pas à conclure sur les 1 140 matchs ni sur tous les champs. La couverture globale doit être auditée avant toute collecte plus large. Le probe n'a modifié aucune archive brute. Aucun entraînement KTE, aucune écriture Neon, aucun déploiement ni fusion de PR. H-3 reste à **0 variable certifiée**. Les cotes, H2H, amicaux, coupes et données financières de mercato restent exclus.
 
 Rapport détaillé : [RAPPROCHEMENT_CIBLE_BZZOIRO_LACUNES_SERIE_A.md](RAPPROCHEMENT_CIBLE_BZZOIRO_LACUNES_SERIE_A.md).
+
+## 24. Registre opérationnel des six lacunes réelles
+
+Un registre opérationnel a été établi pour les six domaines de récupération : statistiques équipe-match, journaux joueur-match, xG de l'événement 1428, affiliations historiques, dates effectives de transfert, compositions et preuve de première publication. Il rassemble les bases quantitatives déjà vérifiées, distingue les lacunes démontrées des points encore non vérifiés et définit l'opération ciblée suivante pour chaque lot.
+
+Constats conservés : inventaire équipe-match de 158 840 lignes pour 1 140 matchs, avec 67/69/73 clés statistiques par saison et anomalie xG 2025/26 à 759/760 ; 53 177 lignes joueur-match dans 2 290 fichiers avec nulls ; xG extérieur de l'événement 1428 signalé manquant et non couvert par le probe précédent ; 2 531 profils joueurs dont 749 current_club concordants et 1 782 divergents par rapport au club parent du snapshot ; 4 214 objets arrivée/départ sans champ date-like détecté ; 9 247 lignes de transfert avec 389 groupes de doublons candidats / 411 lignes excédentaires ; compositions recensées pour 1 140 événements et audit ciblé de 27 matchs, sans preuve systématique de première publication.
+
+Les champs `joined`, les dates de mandat FIGC, les dates de publication des annonces Inter et les horodatages de collecte ne sont pas assimilés à une date effective de transfert ni à une preuve H-3. Les compositions confirmées ne prouvent pas leur première publication. Les statistiques post-match restent post-match. Les valeurs nulles ne sont jamais remplacées par zéro ou inférées.
+
+Fichiers : [AUDIT_OPERATIONNEL_LACUNES_SERIE_A.md](AUDIT_OPERATIONNEL_LACUNES_SERIE_A.md) et [REGISTRE_OPERATIONNEL_LACUNES_SERIE_A.csv](REGISTRE_OPERATIONNEL_LACUNES_SERIE_A.csv).
+
+**Portée de cette étape :** consolidation documentaire et définition des récupérations ciblées, pas récupération effective des valeurs. Les opérations fournisseur et les recalculs complets des CSV sources restent à exécuter. H-3 certifié : **0**. Aucun payload brut modifié, aucun appel fournisseur supplémentaire, aucun entraînement KTE, aucune écriture Neon, aucun déploiement ni fusion de PR. Les exclusions de cotes, H2H, amicaux, coupes et données financières sont maintenues.
