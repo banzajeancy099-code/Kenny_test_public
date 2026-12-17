@@ -1,0 +1,56 @@
+name: KTE Italy Bzzoiro Missing Metric Availability Probe
+on:
+  push:
+    branches:
+      - audit/italy-serie-a-2023-2026-consolidation
+    paths:
+      - ".github/workflows/kte-italy-missing-metric-availability-probe.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: kte-italy-missing-metric-availability-probe
+  cancel-in-progress: false
+jobs:
+  bounded-metric-probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      BZZOIRO_API_KEY_5: \${{ secrets.BZZOIRO_API_KEY_5 }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          ref: audit/italy-serie-a-2023-2026-consolidation
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: "3.12"
+      - name: Download immutable original Serie A archive
+        uses: actions/download-artifact@v4
+        with:
+          name: kte-italy-bzzoiro-historical-collection
+          github-token: \${{ github.token }}
+          repository: \${{ github.repository }}
+          run-id: 49833693697
+          path: .
+      - name: Compile bounded probe
+        run: |
+          set -euo pipefail
+          python -m py_compile scripts/probe_italy_missing_metric_availability.py
+          test -n "$BZZOIRO_API_KEY_5"
+      - name: Probe two representative events per season (maximum six API calls)
+        run: |
+          set -euo pipefail
+          python scripts/probe_italy_missing_metric_availability.py \
+            --root data/raw/bzzoiro_historical/italy_serie_a \
+            --out artifacts/italy_missing_metric_availability_probe 2>&1 | tee metric_probe.log
+      - name: Upload sanitized responses and availability report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kte-italy-missing-metric-availability-probe
+          path: |
+            artifacts/italy_missing_metric_availability_probe/
+            metric_probe.log
+          if-no-files-found: warn
+          retention-days: 90
