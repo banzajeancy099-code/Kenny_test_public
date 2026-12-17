@@ -176,5 +176,5 @@ Extraction autonome vérifiée le 2026-12-17. La copie complète est conservée 
 - Répartition des 160 189 lignes : 51 367 en 2023/24, 52 889 en 2024/25 et 55 933 en 2025/26.
 - Contrôles : 1 140 matchs, 380 par saison ; exactement deux équipes par match ; chaque ligne métrique correspond à un match de l'inventaire ; aucune clé composite dupliquée sur saison/match/équipe/métrique.
 - **334 enregistrements restent non classés** : 5 audits dérivés sans saison structurée, 208 archives sources, 60 instantanés d'effectifs, 60 observations de transfert et 1 journal post-match.
-- Aucune saison n'a été inférée à partir d'un nom de fichier, d'un chemin ou d'un simple nombre d'année. Les originaux n'ont pas été réécrits ; la récupération concerne un index dérivé documenté.
+- Aucune saison n'a été inférée à partir d'un nom de fichier, d'un chemin ou d'un simple nombre d'année. Les originaux n'ont pas été réécrits ; la récupération est documentée dans le rapport. L'index ligne-par-ligne reste à générer comme artefact dérivé.
 - Cette récupération d'identifiants ne certifie aucune variable H-3 : **0 donnée H-3 certifiée**. Aucun entraînement KTE, aucune écriture Neon, aucun appel Bzzoiro et aucun déploiement.
