@@ -35,12 +35,9 @@ MAX_TOTAL_UNCOMPRESSED = 2 * 1024 * 1024 * 1024
 
 FORBIDDEN_KEY = re.compile(
     r"(odds?|cotes?|bookmaker|head.?to.?head|h2h|transfer.?fee|market.?value|market.?price|spending|income|balance|expenditure|wage|salary|valuation)", re.I
-    r"transfer.?fee|market.?value|market.?price|spending|income|balance|"
-    r"expenditure|wage|salary|valuation)", re.I
 )
 POST_MATCH_PATH = re.compile(
-    r"(\\bstats?\\b|player.?match|match.?log|shotmap|lineup|incident|"
-    r"momentum|heatmap|average.?position)", re.I
+    r"(stats?|player.?match|match.?log|shotmap|lineup|incident|momentum|heatmap|average.?position)", re.I
 )
 RETROSPECTIVE_PATH = re.compile(r"(season.?aggregate|team.?season|player.?season)", re.I)
 DERIVED_PATH = re.compile(r"(audit|report|coverage|typed|prepared|matrix|imput)", re.I)
@@ -127,7 +124,7 @@ def emit(out, *, repo, artifact_id, artifact_name, run_id, path, fmt,
         "temporal_eligibility": "NOT_CERTIFIED",
         "payload": clean(payload),
     }
-    out.write((json.dumps(record, ensure_ascii=False, separators=(",", ":")) + "\\n").encode())
+    out.write((json.dumps(record, ensure_ascii=False, separators=(",", ":")) + "\n").encode())
 
 def emit_json(out, repo, aid, aname, runid, path, raw, chain, member_sha):
     try:
@@ -164,7 +161,7 @@ def process_zip(out, blob, *, repo, aid, aname, runid, archive_label,
             path = f"{archive_label}!{info.filename}"
             digest = sha256(raw)
             suffix = info.filename.lower().rsplit(".", 1)[-1] if "." in info.filename else ""
-            if suffix == "zip" or raw[:4] == b"PK\\x03\\x04":
+            if suffix == "zip" or raw[:4] == b"PK\x03\x04":
                 count += process_zip(out, raw, repo=repo, aid=aid, aname=aname,
                                      runid=runid, archive_label=path,
                                      chain=chain + (path,), depth=depth+1, budget=budget)
