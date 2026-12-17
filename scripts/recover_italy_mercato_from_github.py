@@ -19,7 +19,7 @@ REPOS=[
 OUT=Path("data/italie/mercato_global")
 NAME_RE=re.compile(r"(ital|serie.?a|transfer|mercato|arrival|affiliat|club.archive|season.club.player|bzzoiro.player.stats)",re.I)
 FIN_RE=re.compile(r"(fee|transfer.?fee|market.?value|value.?eur|price|amount|currency|wage|salary|compensation|budget|revenue|expense)",re.I)
-FIN_TEXT_RE=re.compile(r"(?:€|£|\\$)\\s*\\d|\\b\\d+(?:[.,]\\d+)?\\s*(?:EUR|USD|GBP|million|millions|M|K)\\b|ablöse|transfer\\s*fee|market\\s*value|salary|wage",re.I)
+FIN_TEXT_RE=re.compile(r"(?:€|£|\$)\s*\d|\b\d+(?:[.,]\d+)?\s*(?:EUR|USD|GBP|million|millions|M|K)\b|ablöse|transfer\s*fee|market\s*value|salary|wage",re.I)
 TRANSFER_KEYS={"transfer_date","transferdate","date","joined","left","player_id","player_name","from_team_id","to_team_id","from_team_name","to_team_name","transfer_type","transfer_id","player"}
 def api_get(url,token):
     r=requests.get(url,headers={"Authorization":f"Bearer {token}","Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"},timeout=120)
