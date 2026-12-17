@@ -388,3 +388,22 @@ Fichier structuré complet : [INDEX_RATTACHEMENT_183_SAISONS_CLUBS_JOUEURS.csv](
 - Les 151 enregistrements sans saison structurée restent exclus de cet index et ne sont pas forcés dans une saison.
 - Aucun montant de transfert, valeur marchande, budget ou solde financier n'est inclus.
 - Index dérivé en lecture seule : archives sources inchangées ; aucun entraînement, aucune écriture Neon, aucun appel Bzzoiro et aucun déploiement.
+
+## 14. Qualification du rattachement joueur–club
+
+Le CSV d'index rattache les joueurs au **record source** dans lequel ils apparaissent. Ce rattachement est une relation de provenance, pas une certification de leur appartenance effective au club pendant toute la saison historique.
+
+Contrôle effectué sur les 2 531 joueurs listés dans les 60 snapshots d'effectifs :
+- 1 720 enregistrements présentent un `items[].current_club.id` différent du `payload.club_id` du snapshot parent.
+- 811 présentent le même identifiant.
+- Les champs `current_club` sont donc contradictoires avec le club parent dans une part importante des lignes et ne doivent pas être interprétés comme une affiliation historique fiable.
+- Les éléments de transferts contiennent les joueurs, le sens arrivée/départ et certains clubs d'origine/destination, mais aucun champ de date de mouvement dans les objets examinés.
+
+En conséquence :
+- l'index conserve les associations telles qu'elles apparaissent dans les archives, avec les identifiants des joueurs ;
+- il ne transforme pas ces associations en historique validé de présence au club ;
+- les dates d'arrivée/départ et la chronologie des affiliations restent à confirmer par une preuve source dédiée ;
+- aucune analyse d'impact joueur/équipe ne peut être déduite de ce seul index ;
+- les statuts H-3 restent non certifiés.
+
+Cette réserve s'applique aux 183 enregistrements indexés et doit être conservée lors de toute réutilisation.
