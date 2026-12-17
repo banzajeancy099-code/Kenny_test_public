@@ -5,7 +5,8 @@ from pathlib import Path
 
 BASE = "https://sports.bzzoiro.com/api/v2"
 SEASONS = ("2023_24", "2024_25", "2025_26")
-MAX_EVENTS_PER_SEASON = 2
+DEFAULT_EVENTS_PER_SEASON = 6
+PREVIOUSLY_SAMPLED_EVENT_IDS = {312967,312777,307292,307307,1083,1094}
 FORBIDDEN = ("odds", "cote", "bookmaker", "h2h", "head_to_head")
 METRICS = {
     "attack","attack_pct","ball_safe","ball_safe_pct","big_chances","big_chances_missed",
@@ -69,31 +70,41 @@ def read_archive(root,season):
         except Exception:
             continue
     return records
-def select(records):
-    # Highest archive gap first; deterministic tie-break on event id.
+def select(records, events_per_season, excluded):
+    # Exclude the first probe and select the widest deterministic gap sample.
+    records=[r for r in records if r["event_id"] not in excluded]
     records.sort(key=lambda r:(-r["missing"],r["event_id"]))
-    chosen=records[:MAX_EVENTS_PER_SEASON]
-    if len(chosen)<MAX_EVENTS_PER_SEASON:
-        raise RuntimeError("Insufficient unique archive events for two-event seasonal sample")
+    chosen=records[:events_per_season]
+    if len(chosen)<events_per_season:
+        raise RuntimeError(f"Insufficient unique archive events: need {events_per_season}, found {len(chosen)}")
     return chosen
 def main():
     ap=argparse.ArgumentParser()
     ap.add_argument("--root",type=Path,required=True)
     ap.add_argument("--out",type=Path,required=True)
+    ap.add_argument("--events-per-season",type=int,default=DEFAULT_EVENTS_PER_SEASON)
+    ap.add_argument("--exclude-event-ids",default="")
     a=ap.parse_args()
+    if a.events_per_season < 1 or a.events_per_season > 10:
+        raise SystemExit("--events-per-season must be between 1 and 10")
+    excluded=set(PREVIOUSLY_SAMPLED_EVENT_IDS)
+    if a.exclude_event_ids.strip():
+        excluded.update(int(x) for x in a.exclude_event_ids.split(",") if x.strip())
+    max_calls=a.events_per_season*len(SEASONS)
     token=os.getenv("BZZOIRO_API_KEY_5")
     if not token: raise SystemExit("Missing BZZOIRO_API_KEY_5; no requests sent")
     a.out.mkdir(parents=True,exist_ok=True)
-    report={"status":"STARTED","competition":"Italy Serie A","metric_count":len(METRICS),"max_api_calls":6,"api_calls":0,
-      "selection":"two events per season with the highest number of archived gaps across the audited metric set; deterministic event-id tie-break",
+    report={"status":"STARTED","competition":"Italy Serie A","metric_count":len(METRICS),"max_api_calls":max_calls,"events_per_season":a.events_per_season,"api_calls":0,
+      "selection":"events per season with the highest number of archived gaps; first-probe event IDs excluded; deterministic event-id tie-break",
+      "excluded_event_ids":sorted(excluded),
       "seasons":{},"training":False,"neon_writes":False,"deployment":False,"h3_certified":False,
       "forbidden_fields_excluded":list(FORBIDDEN),"post_match_endpoint_warning":"Stats endpoint responses are observations from the current API and are not evidence of H-3 availability."}
     try:
         for season in SEASONS:
-            chosen=select(read_archive(a.root,season))
+            chosen=select(read_archive(a.root,season),a.events_per_season,excluded)
             report["seasons"][season]={"selected_event_ids":[x["event_id"] for x in chosen],"events":[]}
             for i,event in enumerate(chosen):
-                if report["api_calls"]>=6: raise RuntimeError("API_CALL_CAP_REACHED")
+                if report["api_calls"]>=max_calls: raise RuntimeError("API_CALL_CAP_REACHED")
                 payload,status=req(token,event["event_id"]); report["api_calls"]+=1
                 cleaned=clean(payload); flat=flatten(cleaned)
                 values={}
