@@ -72,3 +72,6 @@ Des tests de régression ont été ajoutés pour les ZIP imbriqués, tableaux JS
 **Ne pas lancer le workflow avant revue et exécution contrôlée des tests.** La génération de la file ne certifiera toujours aucune variable H-3 : elle préparera uniquement les enregistrements à examiner. Les identités de match, les dates de publication/availability et les liens aux matchs cibles restent à établir par preuves indépendantes.
 
 Aucun run de compilation n'a été lancé pendant cette modification. Aucune API football, Neon, entraînement ou déploiement n'a été utilisé. Le PR reste non fusionné.
+
+### Complément v2 — rattachement des identifiants explicites
+Le générateur extrait désormais, lorsqu'ils existent dans la ligne source, les identifiants explicites de match/événement, joueur, équipe et compétition, ainsi que le championnat lorsqu'il est explicitement identifiable dans le chemin. Ces champs restent `null` si absents ; aucun identifiant n'est reconstruit. Un test de régression couvre cette extraction.
