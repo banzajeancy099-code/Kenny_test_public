@@ -118,7 +118,7 @@ def main():
     OUT.mkdir(parents=True,exist_ok=True)
     report={"status":"RUNNING","league":"Italy Serie A","season":"2023/24",
             "candidate_matches":len(matches),"players":list(TARGETS.values()),
-            "api_calls_attempted":0,"results":[],"errors":[],
+            "api_calls_attempted":0,"api_calls_completed":0,"results":[],"errors":[],
             "odds_requested":False,"h2h_requested":False,
             "database_writes":False,"training":False,
             "started_at":datetime.now(timezone.utc).isoformat()}
@@ -127,8 +127,9 @@ def main():
         result={**match,"api":{}}
         for endpoint in ("player-stats","lineups"):
             try:
-                payload=api_get(token,eid,endpoint)
                 report["api_calls_attempted"]+=1
+                payload=api_get(token,eid,endpoint)
+                report["api_calls_completed"]+=1
                 (OUT/f"{eid}_{endpoint.replace('-','_')}.json").write_text(
                     json.dumps(payload,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
                 result["api"][endpoint]=payload
@@ -163,7 +164,7 @@ def main():
     report["completed_at"]=datetime.now(timezone.utc).isoformat()
     if report["status"]=="RUNNING":
         report["status"]="COMPLETED" if not report["errors"] else "COMPLETED_WITH_ERRORS"
-    report["api_calls_completed"]=sum(1 for p in OUT.glob("*_*.json"))
+    
     (OUT/"targeted_player_match_audit_report.json").write_text(
         json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print(json.dumps(report,ensure_ascii=False,indent=2))
