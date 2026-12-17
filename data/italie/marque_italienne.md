@@ -1065,3 +1065,70 @@ Le premier `register_summary.csv` contenait des compteurs erronés (zéros dans 
 - Preuve de disponibilité H-3 : **0**.
 - Données post-match/rétrospectives : toujours interdites comme prédicteurs pré-match sans preuve temporelle indépendante.
 - Entraînement KTE, écriture Neon et déploiement : non effectués.
+
+
+## 17. Consolidation transversale des archives mercato italiennes de 23 dépôts GitHub
+
+Mise à jour du 2026-12-17. Le workflow [Recover all Italian mercato data from GitHub artifacts](https://github.com/banzajeancy099-code/Kenny_test_public/actions/runs/50092358745) a terminé avec succès sur le commit `806683ed7e091321bea2829226b5f997e9dcef34`. Il a recherché les artefacts Actions non expirés dont le nom indique l'Italie, les transferts, le mercato, les arrivées, les affiliations, les effectifs ou les statistiques de joueurs dans les 23 dépôts répertoriés par le workflow.
+
+### 17.1 Résultat de récupération vérifié
+
+| Indicateur | Résultat |
+|---|---:|
+| Dépôts parcourus | 23 |
+| Archives Actions téléchargées et lues | 65 |
+| Taille cumulée des ZIP sources téléchargés | 111 652 926 octets |
+| Erreurs de téléchargement ou de lecture déclarées | 0 |
+| Occurrences extraites dans les archives candidates | 12 052 |
+| Occurrences issues des fichiers `transfers.json` Bzzoiro | 9 247 |
+| Occurrences issues de fichiers d'effectif/profil `squad.json` | 2 805 |
+| Documents justificatifs filtrés | 2 469 |
+| Justificatifs JSONL compressés | 5 372 265 octets |
+| Occurrences dans la vue dédoublonnée provisoire | 11 777 |
+| Occurrences écartées de cette seule vue provisoire par la clé actuelle | 275 |
+
+Les 12 052 lignes ne sont donc pas 12 052 transferts. Le contrôle des chemins sources du CSV montre exactement 9 247 lignes provenant des trois fichiers Bzzoiro `transfers.json` (2 889 en 2023/24, 2 930 en 2024/25 et 3 428 en 2025/26) et 2 805 occurrences issues de fichiers d'effectifs/profils `squad.json`. Ces dernières décrivent des joueurs rattachés à des snapshots d'effectif et ne doivent pas être transformées en mouvements de mercato.
+
+La récupération a trouvé des occurrences dans deux dépôts seulement : `Kenny_football_v4` (2 668) et `Kenny_test_public` (9 384). Les 21 autres dépôts du périmètre ont été parcourus mais n'ont pas contribué aux occurrences finales. Cela décrit le périmètre de ce workflow et les artefacts Actions non expirés qu'il a pu lister; ce n'est pas une preuve que tout l'historique Git, toutes les branches ou tous les dépôts possibles ont été exhaustivement inspectés.
+
+### 17.2 Fichiers enregistrés dans le dépôt
+
+Le commit de récupération a bien enregistré les livrables suivants dans `data/italie/mercato_global/` :
+
+| Fichier | Taille / volume | Fonction |
+|---|---:|---|
+| `transfer_occurrences.csv` | 8 419 346 octets; 12 052 lignes de données | occurrences et provenance, sans supprimer les répétitions sources |
+| `transfers_unique.csv` | 8 160 108 octets; 11 777 lignes de données | vue de dédoublonnage provisoire |
+| `source_manifest.csv` | 11 469 octets; 65 archives | dépôt, ID d'artefact, nom, taille, SHA-256, date et run |
+| `italy_mercato_evidence.jsonl.gz` | 5 372 265 octets | 2 469 documents justificatifs filtrés, compressés |
+| `summary.json` | 1 320 octets | périmètre, compteurs et limites |
+| `recovery_errors.csv` | 44 octets | en-tête seul; aucune erreur enregistrée |
+| `README.md` | 1 230 octets | description des livrables et précautions |
+
+Le fichier justificatif compressé remplace le JSONL non compressé qui dépassait la limite de taille GitHub. La taille du fichier compressé est inférieure à 100 Mo et le workflow a terminé avec succès. Les 65 archives sources n'ont pas été modifiées; leurs identifiants et empreintes SHA-256 sont consignés dans le manifeste. Les fichiers CSV et le manifeste sont effectivement présents dans l'arbre Git de la branche.
+
+### 17.3 Réserves de qualité à conserver
+
+- Les 9 247 lignes `transfers.json` constituent des enregistrements de transfert déclarés par Bzzoiro, pas 9 247 mouvements déjà certifiés. `transfer_date_declared` conserve la date fournie; sa signification peut être une date déclarée, une date de publication ou une autre date fournisseur. Aucune date n'est automatiquement considérée comme date effective d'affiliation.
+- Les 2 805 lignes issues de `squad.json` restent dans le registre transversal comme occurrences documentaires, mais leur nature est SNAPSHOT/PROFILE et non TRANSFER. Il faut les séparer dans une couche métier avant de construire une chronologie d'arrivées/départs.
+- La vue de 11 777 lignes est un dédoublonnage technique provisoire, pas un décompte certifié de mouvements uniques. La clé du script actuel combine saison, identifiant joueur, clubs source/destination, date déclarée, type et direction; elle n'intègre pas systématiquement un identifiant de transfert, le nom du joueur ni la compétition. Les 275 lignes regroupées ne doivent donc pas être considérées comme des doublons prouvés, et les 11 777 lignes ne doivent pas être utilisées comme effectif définitif de transferts uniques avant renforcement et audit de la clé.
+- Les noms de compétition et de saison hérités du chemin ou du contexte sont des classifications de récupération, pas une validation indépendante de l'éligibilité de chaque mouvement à la Serie A. Certains mouvements peuvent concerner un club hors Serie A ou un joueur seulement présent dans un snapshot associé au lot.
+- Les montants, frais, valeurs marchandes, dépenses, recettes, salaires et autres champs financiers sont exclus récursivement des dérivés. Les archives originales restent la référence immuable.
+- Une correspondance d'identité joueur ne prouve pas à elle seule le club d'affiliation à une date donnée. Les dates de publication d'annonces officielles, les mandats FIGC, les champs `joined` et les dates fournisseur restent des preuves de nature différente; aucun ne devient date effective sans source et sémantique appropriées.
+
+### 17.4 Décision d'intégration pour Kenny
+
+Le maître intègre maintenant le fait que les artefacts mercato de 23 dépôts ont été récupérés, inventoriés et enregistrés, mais ne transforme pas ces occurrences en variables d'entraînement. La prochaine étape de qualité doit produire des registres séparés TRANSFER_EVENT, SQUAD_SNAPSHOT et PLAYER_PROFILE, avec identifiants stables, compétition, club, saison, rôle de la date, provenance et empreinte de la source. Le rapprochement des mouvements devra être refait avec une clé robuste et une revue des collisions; les dates d'affiliation devront être corroborées par une preuve indépendante.
+
+- Occurrences de transfert extraites des fichiers Bzzoiro : 9 247.
+- Occurrences de profils/effectifs extraites des fichiers squad : 2 805.
+- Vue dédoublonnée : provisoire, non certifiée.
+- Dates effectives d'affiliation certifiées par cette récupération : 0.
+- Preuves H-3 certifiées par cette récupération : 0.
+- Données post-match ou snapshots rétrospectifs autorisés comme prédicteurs pré-match : 0 sans preuve temporelle spécifique.
+- Entraînement KTE : non effectué.
+- Écriture Neon : non effectuée.
+- Déploiement et fusion de PR : non effectués.
+- Collecte API sportive additionnelle : non effectuée.
+
+Cette section complète les sections 14 à 16; elle ne remplace ni les registres détaillés précédents ni les archives sources et ne constitue pas une certification du mercato historique.
