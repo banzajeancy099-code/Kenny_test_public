@@ -11,6 +11,7 @@ import io
 import json
 import os
 import re
+import urllib.error
 import urllib.request
 import zipfile
 from datetime import datetime, timezone
@@ -56,8 +57,38 @@ def api_get(url, token):
     with urllib.request.urlopen(req, timeout=90) as response:
         return response.read()
 
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    """Keep GitHub credentials on api.github.com; never forward them to blob storage."""
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
 def download_artifact(repo, artifact_id, token):
-    return api_get(f"{API}/repos/{repo}/actions/artifacts/{artifact_id}/zip", token)
+    url = f"{API}/repos/{repo}/actions/artifacts/{artifact_id}/zip"
+    req = urllib.request.Request(url, headers={
+        "Authorization": f"Bearer {token}",
+        "Accept": "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28",
+        "User-Agent": "KTE-H3-pending-queue-builder",
+    })
+    opener = urllib.request.build_opener(NoRedirect)
+    try:
+        response = opener.open(req, timeout=90)
+    except urllib.error.HTTPError as redirect:
+        if redirect.code not in (301, 302, 303, 307, 308):
+            raise
+        location = redirect.headers.get("Location")
+        if not location:
+            raise QueueError(
+                f"GitHub artifact {artifact_id} redirect has no download location"
+            ) from redirect
+        # The signed URL is a separate storage host: do not forward GitHub auth.
+        response = urllib.request.urlopen(location, timeout=90)
+    with response:
+        blob = response.read()
+    if blob[:2] != b"PK":
+        raise QueueError(f"artifact {artifact_id} download is not a ZIP stream")
+    return blob
 
 def sha256(data):
     return hashlib.sha256(data).hexdigest()
