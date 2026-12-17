@@ -19,7 +19,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install PDF and HTML parsers
-        run: python -m pip install --disable-pip-version-check pymupdf beautifulsoup4
+        run: python -m pip install --disable-pip-version-check pypdf beautifulsoup4
       - name: Fetch and compare official public sources (read-only)
         run: python scripts/audit/corroborate_italy_official_sources.py
       - name: Commit derived corroboration registers
