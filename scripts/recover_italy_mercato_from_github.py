@@ -161,8 +161,10 @@ def main():
     write_csv(OUT/"transfers_unique.csv",unique,fields)
     write_csv(OUT/"source_manifest.csv",manifest,list(manifest[0]) if manifest else ["repo","artifact_id","artifact_name","size_bytes","sha256","expired","created_at","workflow_run_id"])
     write_csv(OUT/"recovery_errors.csv",errors,["repo","artifact_id","artifact_name","stage","error"])
-    with (OUT/"italy_mercato_evidence.jsonl").open("w",encoding="utf-8") as f:
-        for x in evidence: f.write(json.dumps(x,ensure_ascii=False)+"\n")
+    evidence_path=OUT/"italy_mercato_evidence.jsonl.gz"
+    with gzip.open(evidence_path,"wt",encoding="utf-8",compresslevel=9) as f:
+        for x in evidence: f.write(json.dumps(x,ensure_ascii=False,separators=(",",":"))+"\\n")
+    (OUT/"italy_mercato_evidence.jsonl").unlink(missing_ok=True)
     byrepo=Counter(x["source_repo"] for x in occurrences); byseason=Counter(str(x.get("season") or "SEASON_UNKNOWN") for x in occurrences)
     summary={
       "generated_at_utc":datetime.now(timezone.utc).isoformat(),
