@@ -8,7 +8,7 @@ ARTIFACT_IDS = [17084998349, 17029916498, 17045287054, 17043851384, 17086666010]
 TOKEN = os.environ["GITHUB_TOKEN"]
 API = "https://api.github.com"
 OUT = "kte_italy_h3_pending_queue.jsonl.gz"
-FORBIDDEN = re.compile(r"(odds?|cotes?|bookmaker|head.?to.?head|\\bh2h\\b)", re.I)
+FORBIDDEN = re.compile(r"(odds?|cotes?|bookmaker|head.?to.?head|h2h)", re.I)
 
 def api_get(url):
     req = urllib.request.Request(url, headers={
