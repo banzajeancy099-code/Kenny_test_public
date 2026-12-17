@@ -1,0 +1,57 @@
+name: KTE Italy Serie A Mass Missing Metrics Collection
+on:
+  push:
+    branches:
+      - audit/italy-serie-a-2023-2026-consolidation
+    paths:
+      - ".github/workflows/kte-italy-serie-a-mass-metric-collection.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: kte-italy-serie-a-mass-metric-collection
+  cancel-in-progress: false
+jobs:
+  collect-historical-match-stats:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      BZZOIRO_API_KEY_5: ${{ secrets.BZZOIRO_API_KEY_5 }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          ref: audit/italy-serie-a-2023-2026-consolidation
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: "3.12"
+      - name: Download immutable original Serie A archive
+        uses: actions/download-artifact@v4
+        with:
+          name: kte-italy-bzzoiro-historical-collection
+          github-token: ${{ github.token }}
+          repository: ${{ github.repository }}
+          run-id: 49833693697
+          path: .
+      - name: Validate collector and source archive
+        run: |
+          set -euo pipefail
+          python -m py_compile scripts/collect_italy_serie_a_missing_metrics_mass.py
+          test -n "$BZZOIRO_API_KEY_5"
+          test -d data/raw/bzzoiro_historical/italy_serie_a/2023_24/events
+          test -d data/raw/bzzoiro_historical/italy_serie_a/2024_25/events
+          test -d data/raw/bzzoiro_historical/italy_serie_a/2025_26/events
+      - name: Collect missing metric observations for all remaining historical matches
+        run: |
+          set -euo pipefail
+          python scripts/collect_italy_serie_a_missing_metrics_mass.py 2>&1 | tee mass_collection.log
+      - name: Upload raw sanitized responses, manifest and report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kte-italy-serie-a-mass-metric-collection
+          path: |
+            artifacts/italy_serie_a_mass_metric_collection/
+            mass_collection.log
+          if-no-files-found: warn
+          retention-days: 90
