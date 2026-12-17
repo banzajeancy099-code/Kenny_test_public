@@ -69,6 +69,19 @@ class H3QueueBuilderTests(unittest.TestCase):
         self.assertEqual(rows[1]["payload"]["minutes"], "")
         self.assertEqual(rows[0]["season"], "2024/25")
 
+    def test_explicit_source_ids_are_extracted_without_inference(self):
+        payload = {"event_id": 501, "player": {"player_id": "p-7"}, "team_id": 22}
+        output = io.BytesIO()
+        builder.emit(output, repo=builder.PRIVATE_REPO, artifact_id=99,
+                     artifact_name="test", run_id=88, path="italy/match.json",
+                     fmt="json", payload=payload, ordinal=1,
+                     archive_chain=(), member_sha="abc")
+        record = json.loads(output.getvalue())
+        self.assertEqual(record["source_match_id"], "501")
+        self.assertEqual(record["source_player_id"], "p-7")
+        self.assertEqual(record["source_team_id"], "22")
+        self.assertEqual(record["league"], "Italy")
+
     def test_no_timestamp_or_temporal_assertion_is_promoted_to_proof(self):
         payload = {
             "event_id": 9,
