@@ -131,7 +131,7 @@ def emit_json(out, repo, aid, aname, runid, path, raw, chain, member_sha):
         value = json.loads(raw.decode("utf-8-sig"))
     except (UnicodeDecodeError, json.JSONDecodeError):
         emit(out, repo=repo, artifact_id=aid, artifact_name=aname, run_id=runid,
-             path=path, fmt="json_unparsed", payload={"raw_text": raw.decode("utf-8", "replace")},
+             path=path, fmt="json_unparsed", payload={"parse_error": "invalid_or_unreadable_json", "byte_length": len(raw), "content_sha256": member_sha},
              ordinal=0, archive_chain=chain, member_sha=member_sha)
         return 1
     # Expand arrays into individual records; do not merge records or objects.
