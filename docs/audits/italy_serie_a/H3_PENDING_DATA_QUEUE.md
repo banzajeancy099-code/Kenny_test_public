@@ -73,5 +73,5 @@ Des tests de régression ont été ajoutés pour les ZIP imbriqués, tableaux JS
 
 Aucun run de compilation n'a été lancé pendant cette modification. Aucune API football, Neon, entraînement ou déploiement n'a été utilisé. Le PR reste non fusionné.
 
-### Complément v2 — rattachement des identifiants explicites
+### Vérification des références — 2026-12-17\n\nLe contrôle de l'index public GitHub confirme que les 13 identifiants publics configurés existent et ne sont pas expirés. L'artefact `16784802194` a été reclassé dans le dépôt public ; il ne doit pas être demandé au dépôt privé. Les 12 références privées nécessitent encore une vérification authentifiée au moment du préflight du workflow.\n\n### Complément v2 — rattachement des identifiants explicites
 Le générateur extrait désormais, lorsqu'ils existent dans la ligne source, les identifiants explicites de match/événement, joueur, équipe et compétition, ainsi que le championnat lorsqu'il est explicitement identifiable dans le chemin. Ces champs restent `null` si absents ; aucun identifiant n'est reconstruit. Un test de régression couvre cette extraction.
