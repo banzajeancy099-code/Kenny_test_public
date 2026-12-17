@@ -489,3 +489,54 @@ Les PDF officiels « Serie A Transazioni » 2023, 2024 et 2025 ont été téléc
 Ces données sont ajoutées comme **indices de corroboration**, pas comme historique de transferts certifié. Aucune date de mandat FIGC ou date d'annonce Inter n'est convertie en date effective de mouvement. Les affiliations des 2 531 joueurs restent non certifiées dans leur ensemble. Une extraction exhaustive des archives officielles de chaque club et des registres fédéraux reste nécessaire.
 
 H-3 certifié : **0**. Aucun entraînement KTE, aucune écriture Neon, aucun appel Bzzoiro, aucun déploiement et aucune fusion de PR.
+
+
+## 18. Découverte des archives officielles des clubs — première exécution réussie (17 décembre 2026)
+
+Cette étape prolonge les audits approfondis déjà consignés dans les sections précédentes. Elle ne les remplace pas et ne constitue pas encore la collecte ni la validation des contenus historiques des clubs.
+
+### Objectif et méthode
+
+Un registre de domaines candidats a été établi pour couvrir les clubs présents en Serie A sur les trois saisons historiques 2023/24, 2024/25 et 2025/26 :
+- 60 lignes club-saison dans le registre candidat (20 places de club par saison) ;
+- 24 domaines de club distincts dans ce registre ;
+- les domaines sont des points de départ candidats, pas une preuve que chaque club possède une archive publique exploitable pour chacune des saisons.
+
+Le script `scripts/audit/discover_italy_club_archives.py` inspecte en lecture seule les fichiers `robots.txt`, `sitemap.xml` et `sitemap_index.xml`, puis explore les sitemaps liés dans la limite configurée. Il repère des URL dont les chemins ou libellés évoquent notamment les effectifs, équipes, joueurs, archives, transferts, mercato et années 2023 à 2026. La validation de l'hôte limite les URL aux domaines candidats et à leurs sous-domaines.
+
+### Résultat GitHub Actions
+
+- Workflow : [Discover official Italian club archive URLs](https://github.com/banzajeancy099-code/Kenny_test_public/actions/workflows/discover-italy-club-archives.yml).
+- Exécution réussie : [run 50029567099](https://github.com/banzajeancy099-code/Kenny_test_public/actions/runs/50029567099).
+- Commit du script et de la configuration de découverte : `e3690a68597e3795a8556379fa376c62ea593226`.
+- Artefact : [italy-club-archive-discovery — artefact 17104528141](https://github.com/banzajeancy099-code/Kenny_test_public/actions/runs/50029567099/artifacts/17104528141).
+- Empreinte SHA-256 de l'artefact : `70bcae207fc72b32822a93ad302e8f36106aa2e2ce7a576bd087d9d9ce960b23`.
+
+### Résultats observés
+
+- **25 domaines candidats inspectés**.
+- **20 domaines** ont fourni au moins un sitemap lisible.
+- **21 188 URL candidates** extraites.
+- Les erreurs réseau et les domaines sans sitemap lisible sont conservés dans le registre de résultat au lieu d'être masqués.
+- Les fichiers de sortie sont :
+  - [DISCOVERY_ARCHIVES_CLUBS_ITALIE_RAPPORT.md](DISCOVERY_ARCHIVES_CLUBS_ITALIE_RAPPORT.md) ;
+  - [DISCOVERY_URLS_ARCHIVES_CLUBS_ITALIE.csv](DISCOVERY_URLS_ARCHIVES_CLUBS_ITALIE.csv) ;
+  - [DISCOVERY_DOMAINES_CLUBS_ITALIE.csv](DISCOVERY_DOMAINES_CLUBS_ITALIE.csv) ;
+  - [REGISTRE_CANDIDATS_DOMAINES_CLUBS_ITALIE.csv](REGISTRE_CANDIDATS_DOMAINES_CLUBS_ITALIE.csv).
+
+### Interprétation et limites
+
+Les 21 188 éléments sont des **URL candidates**, pas 21 188 archives validées ni 21 188 preuves historiques. Leur présence dans un sitemap ne démontre pas :
+- que la page est encore accessible ou qu'elle contient les données attendues ;
+- qu'elle concerne effectivement la saison et le club ciblés ;
+- qu'un joueur appartenait au club à une date donnée ;
+- qu'une date visible est une date d'annonce, d'enregistrement fédéral ou de prise d'effet du transfert ;
+- que l'information était disponible au moins trois heures avant le coup d'envoi d'un match.
+
+La phase suivante doit donc vérifier les URL individuellement, classifier le type de page et conserver pour chaque élément la page source, le club, la saison, le joueur éventuellement identifié, la date affichée, la nature exacte de cette date, la date de publication/observation récupérable et un localisateur de preuve. Les affiliations et les mouvements devront rester non certifiés tant que leur sémantique et leur couverture temporelle ne sont pas établies.
+
+### État global après cette étape
+
+Cette découverte vient s'ajouter aux audits antérieurs : 1 140 matchs contrôlés sur les trois saisons ; index match-équipe/saison de 160 189 lignes avec contrôles des liens et des clés ; 2 531 profils de joueurs examinés ; 4 214 objets arrivée/départ examinés sans champ de date de mouvement exploitable ; corroboration FIGC et Inter conservée comme indices de portée limitée. Les résultats détaillés et leurs réserves restent ceux des sections antérieures et des rapports/CSV liés ci-dessus.
+
+**H-3 certifié : 0.** La découverte de sitemaps ne modifie pas ce résultat. Aucun entraînement KTE, aucune écriture Neon, aucun appel Bzzoiro, aucun déploiement et aucune fusion de PR n'ont été effectués dans cette étape.
