@@ -197,13 +197,9 @@ def process_zip(out, blob, *, repo, aid, aname, runid, archive_label,
     return count
 
 def artifact_metadata(repo, artifact_id, token):
-    data = json.loads(api_get(
-        f"{API}/repos/{repo}/actions/artifacts?per_page=100", token
+    return json.loads(api_get(
+        f"{API}/repos/{repo}/actions/artifacts/{artifact_id}", token
     ).decode())
-    for item in data.get("artifacts", []):
-        if int(item.get("id", -1)) == int(artifact_id):
-            return item
-    raise QueueError(f"artifact {artifact_id} not found in {repo}")
 
 def main():
     public_token = os.environ.get("GITHUB_TOKEN")
