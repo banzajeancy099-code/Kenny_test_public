@@ -80,7 +80,7 @@ jobs:
           if-no-files-found: error
           retention-days: 90
 
-      - name: Commit derived registers only
+      - name: Commit derived registers and reconcile documents
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
@@ -88,10 +88,84 @@ jobs:
           mkdir -p data/italie
           cp output/REGISTRE_CLASSEMENT_334_SAISONS_ITALIE.csv data/italie/
           cp output/REGISTRE_CLASSEMENT_334_SAISONS_ITALIE_SUMMARY.json data/italie/
-          git add data/italie/REGISTRE_CLASSEMENT_334_SAISONS_ITALIE.csv data/italie/REGISTRE_CLASSEMENT_334_SAISONS_ITALIE_SUMMARY.json
+          cat > data/italie/REGISTRE_CLASSEMENT_334_SAISONS_ITALIE.md <<'EOF'
+          # Italie — classement des 334 enregistrements sans saison supérieure
+
+          Source : run 50011002561, artifact 17094639327 (SHA-256 : 934345fd8f4c0ef054156e10ffcf4debff5d50515b0d2ba90745933bb07aa50).
+
+          334 lignes italiennes dont la saison supérieure était nulle ont été examinées. Les 160 189 enregistrements avec payload.season déjà explicite ont été exclus de ce lot.
+
+          | Classement | Nombre |
+          |---|---:|
+          | Saison unique attribuée avec preuve | 323 |
+          | Métadonnées couvrant plusieurs saisons | 5 |
+          | Métadonnées sans saison propre | 6 |
+          | Non classés | 0 |
+
+          | Saison | Lignes attribuées |
+          |---|---:|
+          | 2023/24 | 201 |
+          | 2024/25 | 61 |
+          | 2025/26 | 61 |
+
+          Les 323 attributions reposent sur :
+          - 180 objets d'archives, effectifs et transferts : payload.season, payload.season_label et répertoire d'archive concordants.
+          - 3 fichiers de compétition : saison numérique du payload, chemin annuel Serie A et identité de compétition concordants.
+          - 140 lignes collectives : le rapport source du run 49342066826 / artifact 16784802194 indique explicitement Italy Serie A, saison 2023/24, 380 matchs.
+
+          Les 5 métadonnées multi-saisons sont les journaux de collecte historique (2023/24–2025/26), de récupération équipe-joueur (2024/25–2025/26), le rapport d'audit typé (trois saisons), le rapport Football Charts (trois saisons) et son journal.
+
+          Les 6 métadonnées sans saison propre sont deux rapports DataFC, deux réponses de recherche HTTP 403 et deux signatures de fonctions. Elles documentent une tentative de découverte de compétition/saisons, pas une saison de données récupérée.
+
+          Limites : l'année de dossier d'un snapshot ou d'un fichier transferts ne prouve pas la date effective d'un transfert. Les 140 lignes collectives sont rétrospectives et descriptives. Aucune de ces attributions ne certifie la disponibilité H-3. Certification H-3 : 0. Aucun entraînement, aucune écriture Neon, aucun appel Bzzoiro, aucun déploiement. Les données brutes sont inchangées.
+
+          Le détail ligne par ligne est dans REGISTRE_CLASSEMENT_334_SAISONS_ITALIE.csv ; les volumes de contrôle sont dans REGISTRE_CLASSEMENT_334_SAISONS_ITALIE_SUMMARY.json.
+          EOF
+
+          if ! grep -q '^## 20\. Classement probant des 334 enregistrements sans saison supérieure' data/italie/marque_italienne.md; then
+            cat >> data/italie/marque_italienne.md <<'EOF'
+
+          ## 20. Classement probant des 334 enregistrements sans saison supérieure
+
+          Le lot source du run 50011002561 (artifact 17094639327, SHA-256 934345fd8f4c0ef054156e10ffcf4debff5d50515b0d2ba90745933bb07aa50) contenait 334 enregistrements italiens avec season supérieur nul, après exclusion des 160 189 lignes dont payload.season était déjà explicite.
+
+          Le contrôle ligne par ligne a classé les 334 enregistrements :
+          - 323 ont reçu une saison unique justifiée : 201 en 2023/24, 61 en 2024/25 et 61 en 2025/26.
+          - 5 sont des métadonnées multi-saisons : journaux de collecte historique (2023/24–2025/26) et de récupération équipe-joueur (2024/25–2025/26), rapport d'audit typé, rapport Football Charts et son journal.
+          - 6 sont des métadonnées DataFC sans saison propre : deux rapports de pilote, deux réponses de recherche HTTP 403 et deux signatures de fonctions.
+          - Aucun enregistrement ne reste non classé au sens du registre : les 11 éléments non rattachés à une saison unique sont explicitement identifiés comme métadonnées multi-saisons ou non saisonnières.
+
+          Les 180 objets de squad/transferts/archives ont été classés à partir de payload.season, payload.season_label et du chemin de saison concordants. Trois fichiers de compétition ont été classés par payload.season et chemin Serie A annuel. Les 140 lignes collectives (par club et par phase) ont été rattachées à 2023/24 grâce au rapport source du run 49342066826 / artifact 16784802194, qui confirme Italy Serie A et 380 matchs pour cette saison.
+
+          Ce classement ne transforme pas les snapshots en preuves de présence effective d'un joueur à une date précise, ni les lignes de transferts en dates légales de transfert. Les statistiques collectives restent rétrospectives et descriptives. Aucune variable n'est certifiée H-3 par ce classement ; H-3 reste à zéro. Aucun entraînement KTE, aucune écriture Neon, aucun appel Bzzoiro et aucun déploiement.
+
+          Fichiers de preuve : REGISTRE_CLASSEMENT_334_SAISONS_ITALIE.csv, REGISTRE_CLASSEMENT_334_SAISONS_ITALIE_SUMMARY.json et REGISTRE_CLASSEMENT_334_SAISONS_ITALIE.md.
+          EOF
+          fi
+
+          if ! grep -q '^## 8\. Résultat du classement détaillé des 334 lignes' data/italie/RECUPERATION_SAISONS_MATCHS_EQUIPES.md; then
+            cat >> data/italie/RECUPERATION_SAISONS_MATCHS_EQUIPES.md <<'EOF'
+
+          ## 8. Résultat du classement détaillé des 334 lignes
+
+          Le décompte de la section 4 décrivait l'état avant le classement individuel. L'audit ultérieur du lot source (run 50011002561, artifact 17094639327) a examiné les 334 lignes et a obtenu :
+          - 323 saisons uniques attribuées avec preuves ;
+          - 5 métadonnées multi-saisons ;
+          - 6 métadonnées sans saison propre ;
+          - 0 ligne non classée.
+
+          Répartition des 323 attributions : 201 en 2023/24, 61 en 2024/25, 61 en 2025/26. Les 140 lignes collectives ont été rattachées à 2023/24 grâce au rapport du run 49342066826 / artifact 16784802194. Les 180 snapshots, transferts et archives de clubs ont été classés par concordance du champ season, du season_label et du chemin d'archive ; les trois fichiers de compétition par leur saison et leur chemin Serie A.
+
+          Les 11 autres lignes sont des métadonnées, pas des observations sportives à forcer dans une saison : 5 éléments multi-saisons et 6 éléments DataFC de découverte non saisonnière. Voir REGISTRE_CLASSEMENT_334_SAISONS_ITALIE.csv pour le détail ligne par ligne.
+
+          Le classement de saison ne prouve ni une affiliation effective à une date donnée, ni une date légale de transfert, ni une disponibilité pré-match H-3. Certification H-3 : 0. Aucun entraînement, aucune écriture Neon, aucun appel Bzzoiro et aucun déploiement.
+          EOF
+          fi
+
+          git add data/italie/REGISTRE_CLASSEMENT_334_SAISONS_ITALIE.csv             data/italie/REGISTRE_CLASSEMENT_334_SAISONS_ITALIE_SUMMARY.json             data/italie/REGISTRE_CLASSEMENT_334_SAISONS_ITALIE.md             data/italie/marque_italienne.md             data/italie/RECUPERATION_SAISONS_MATCHS_EQUIPES.md
           if git diff --cached --quiet; then
-            echo "No derived-register changes."
+            echo "No derived-register or documentation changes."
           else
-            git commit -m "Classify 334 Italy season records with evidence"
+            git commit -m "Document evidence-based classification of 334 Italy records"
             git push origin audit/italy-serie-a-2023-2026-consolidation
           fi
