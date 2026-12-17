@@ -1,0 +1,87 @@
+name: KTE Italy Targeted Player Matchday Audit
+
+on:
+  workflow_dispatch:
+    inputs:
+      call_bzzoiro:
+        description: "Call Bzzoiro player-stats + lineups for the 27 candidate matches (uses API quota)"
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: kte-italy-targeted-player-matchday-audit
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      PYTHONUNBUFFERED: "1"
+      BZZOIRO_API_KEY_5: ${{ secrets.BZZOIRO_API_KEY_5 }}
+      BZZOIRO_API_KEY: ${{ secrets.BZZOIRO_API_KEY }}
+    steps:
+      - name: Checkout KTE test branch
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          ref: kte-training-engines-test
+
+      - name: Set up Python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: "3.12"
+
+      - name: Restore archived Serie A 2023/24 match data
+        uses: actions/download-artifact@v4
+        with:
+          name: kte-italy-bzzoiro-historical-collection
+          github-token: ${{ github.token }}
+          repository: ${{ github.repository }}
+          run-id: 49833693697
+          path: .
+
+      - name: Verify candidate archive and script
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -d data/raw/bzzoiro_historical/italy_serie_a/2023_24/events
+          python -m py_compile scripts/audit_italy_target_players_matchday.py
+          echo "Archived source events and audit script are present."
+
+      - name: Dry-run candidate discovery
+        if: ${{ inputs.call_bzzoiro != true }}
+        run: |
+          python - <<'PY'
+          import runpy
+          ns = runpy.run_path("scripts/audit_italy_target_players_matchday.py")
+          matches = ns["candidates"]()
+          print(f"Candidate matches: {len(matches)}")
+          for m in matches:
+              print(m["event_id"], m["event_date"], m["home_team"], "-", m["away_team"])
+          PY
+
+      - name: Call Bzzoiro for matchday minutes and lineups
+        if: ${{ inputs.call_bzzoiro == true }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -z "$BZZOIRO_API_KEY_5" && -z "$BZZOIRO_API_KEY" ]]; then
+            echo "::error::No Bzzoiro API key configured."
+            exit 1
+          fi
+          python scripts/audit_italy_target_players_matchday.py
+
+      - name: Upload targeted matchday evidence
+        if: always()
+        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4
+        with:
+          name: kte-italy-targeted-player-matchday-audit
+          path: |
+            data/raw/bzzoiro_historical/italy_serie_a/2023_24/targeted_player_match_checks/
+          if-no-files-found: warn
+          retention-days: 30
