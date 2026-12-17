@@ -35,8 +35,18 @@ names=defaultdict(list)
 for r in roster:
  n=norm(r["player_name"])
  if n:names[n].append(r)
-clubs=sorted({r["snapshot_club"] for r in roster if r["snapshot_club"]},key=lambda x:len(norm(x)),reverse=True)
-club_norm={norm(c):c for c in clubs}
+CLUB_ALIASES={
+ "ATALANTA":"Atalanta BC","AC MILAN":"AC Milan","MONZA":"AC Monza",
+ "FIORENTINA":"ACF Fiorentina","ROMA":"AS Roma","BOLOGNA":"Bologna FC 1909",
+ "CAGLIARI":"Cagliari Calcio","COMO":"Como 1907","EMPOLI":"FC Empoli",
+ "FROSINONE":"Frosinone Calcio","GENOA":"Genoa CFC","HELLAS VERONA":"Hellas Verona",
+ "INTER":"Inter Milan","JUVENTUS":"Juventus FC","PARMA":"Parma Calcio 1913",
+ "PISA":"Pisa Sporting Club","LAZIO":"SS Lazio","NAPOLI":"SSC Napoli",
+ "TORINO":"Torino FC","CREMONESE":"US Cremonese","LECCE":"US Lecce",
+ "SALERNITANA":"US Salernitana 1919","SASSUOLO":"US Sassuolo",
+ "UDINESE":"Udinese Calcio","VENEZIA":"Venezia FC"
+}
+alias_norm=sorted(((norm(k),v) for k,v in CLUB_ALIASES.items()),key=lambda x:len(x[0]),reverse=True)
 figc_rows=[]
 summary=[]
 for year,url in PDFS.items():
@@ -54,11 +64,9 @@ for year,url in PDFS.items():
   if not m:continue
   date=m.group(1); rest=m.group(2); club=""; tail=rest
   nr=norm(rest)
-  for cn,display in club_norm.items():
+  for cn,display in alias_norm:
    if nr.startswith(cn+" "):
-    # Find a case-insensitive normalized club prefix in original text by token count.
     toks=rest.split()
-    # Club names may include punctuation; consume the number of normalized words.
     take=len(cn.split())
     club=display; tail=" ".join(toks[take:]); break
   candidates=[]
@@ -78,6 +86,7 @@ for year,url in PDFS.items():
    "matched_roster_seasons":";".join(sorted({x["season"] for x in candidates})),
    "matched_roster_clubs":";".join(sorted({x["snapshot_club"] for x in candidates})),
    "exact_roster_name_match":str(bool(unique)).lower(),
+   "exact_name_and_club_snapshot_match":str(any(x["snapshot_club"]==club for x in candidates)).lower(),
    "raw_pdf_line":line.strip(),
    "semantic_type":"FIGC_AGENT_MANDATE_SIGNATURE_DATE_NOT_TRANSFER_EFFECTIVE_DATE"
   })
@@ -89,7 +98,7 @@ with open(ROOT/"FIGC_MANDATE_CORROBORATION_CANDIDATES.csv","w",encoding="utf-8",
 inter_rows=[]
 inter_names=defaultdict(list)
 for rr in roster:
- if norm(rr["snapshot_club"])=="inter":
+ if norm(rr["snapshot_club"])=="inter milan":
   nn=norm(rr["player_name"])
   if nn: inter_names[nn].append(rr)
 for season,base in INTER.items():
@@ -126,6 +135,7 @@ with open(ROOT/"INTER_OFFICIAL_TRANSFER_NEWS_INDEX.csv","w",encoding="utf-8",new
  fields=["season","page","url","title","published_date","matched_roster_player_ids","match_status","detail"]
  w=csv.DictWriter(f,fieldnames=fields);w.writeheader();w.writerows(cleaned)
 figc_matched=sum(r["exact_roster_name_match"]=="true" for r in figc_rows)
+figc_club_matched=sum(r["exact_name_and_club_snapshot_match"]=="true" for r in figc_rows)
 inter_matched=sum(r["match_status"]=="EXACT_TITLE_NAME_MATCH" for r in cleaned)
 lines=[
  "# Corroboration externe Italie — extraction FIGC et annonces officielles Inter","",
@@ -137,6 +147,7 @@ lines=[
  "## Extraction FIGC","",
  f"- Lignes datées extraites : **{len(figc_rows)}**.",
  f"- Lignes avec correspondance exacte de nom à un ou plusieurs joueurs des snapshots : **{figc_matched}**.",
+ f"- Lignes avec correspondance exacte du nom et du club FIGC avec un snapshot : **{figc_club_matched}**.",
  f"- Correspondance exacte signifie uniquement égalité des tokens du nom dans le préfixe joueur de la ligne extraite ; elle ne certifie pas le club historique.",
  "- Fichier détaillé : [FIGC_MANDATE_CORROBORATION_CANDIDATES.csv](FIGC_MANDATE_CORROBORATION_CANDIDATES.csv).",
  "- Textes PDF extraits : FIGC_SERIE_A_TRANSAZIONI_2023_EXTRACTED.txt, FIGC_SERIE_A_TRANSAZIONI_2024_EXTRACTED.txt, FIGC_SERIE_A_TRANSAZIONI_2025_EXTRACTED.txt.","",
@@ -155,5 +166,5 @@ lines=[
  "- Aucun entraînement KTE, aucune écriture Neon, aucun appel Bzzoiro, aucun déploiement et aucune fusion de PR."
 ]
 (ROOT/"CORROBORATION_EXTERNE_ITALIE_RAPPORT.md").write_text("\n".join(lines)+"\n",encoding="utf-8")
-print(f"FIGC_ROWS={len(figc_rows)} FIGC_EXACT_ROSTER_MATCHES={figc_matched}")
+print(f"FIGC_ROWS={len(figc_rows)} FIGC_EXACT_ROSTER_MATCHES={figc_matched} FIGC_NAME_AND_CLUB_MATCHES={figc_club_matched}")
 print(f"INTER_INDEX_ROWS={len(cleaned)} INTER_EXACT_TITLE_MATCHES={inter_matched}")
