@@ -1,0 +1,28 @@
+name: Build H-3 pending data queue
+
+on:
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  build-queue:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Build loss-preserving queue from existing artifacts
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 scripts/build_italy_h3_pending_queue.py
+      - name: Upload consolidated pending queue
+        uses: actions/upload-artifact@v4
+        with:
+          name: kte-italy-h3-pending-data-queue
+          path: kte_italy_h3_pending_queue.jsonl.gz
+          if-no-files-found: error
+          retention-days: 90
