@@ -2,10 +2,10 @@
 """Read-only corroboration of Italy roster snapshots against public FIGC/Inter sources.
 FIGC mandate dates are never relabelled as effective transfer dates.
 """
-import csv, re, unicodedata, urllib.request
+import csv, io, re, unicodedata, urllib.request
 from collections import Counter, defaultdict
 from pathlib import Path
-import fitz
+from pypdf import PdfReader
 from bs4 import BeautifulSoup
 
 ROOT=Path("data/italie")
@@ -41,17 +41,11 @@ figc_rows=[]
 summary=[]
 for year,url in PDFS.items():
  data=get(url)
- pdf=fitz.open(stream=data,filetype="pdf")
+ pdf=PdfReader(io.BytesIO(data))
  text_lines=[]
- for pno,page in enumerate(pdf,1):
-  words=page.get_text("words")
-  groups=defaultdict(list)
-  for w in words:
-   x0,y0,x1,y1,word,block,line,wn=w
-   groups[round(y0/2)*2].append((x0,word))
-  for y,items in sorted(groups.items()):
-   line=" ".join(w for x,w in sorted(items))
-   if line.strip(): text_lines.append((pno,line))
+ for pno,page in enumerate(pdf.pages,1):
+  for line in (page.extract_text() or "").splitlines():
+   if line.strip(): text_lines.append((pno,line.strip()))
   # keep the full extracted source text as an auditable artifact
  raw_path=ROOT/f"FIGC_SERIE_A_TRANSAZIONI_{year}_EXTRACTED.txt"
  raw_path.write_text("\n".join(f"[p.{p}] {line}" for p,line in text_lines)+"\n",encoding="utf-8")
@@ -87,7 +81,7 @@ for year,url in PDFS.items():
    "raw_pdf_line":line.strip(),
    "semantic_type":"FIGC_AGENT_MANDATE_SIGNATURE_DATE_NOT_TRANSFER_EFFECTIVE_DATE"
   })
- summary.append((year,len(pdf),len(text_lines),len(figc_rows)))
+ summary.append((year,len(pdf.pages),len(text_lines),len(figc_rows)))
 with open(ROOT/"FIGC_MANDATE_CORROBORATION_CANDIDATES.csv","w",encoding="utf-8",newline="") as f:
  fields=list(figc_rows[0]) if figc_rows else ["source_year"]
  w=csv.DictWriter(f,fieldnames=fields);w.writeheader();w.writerows(figc_rows)
