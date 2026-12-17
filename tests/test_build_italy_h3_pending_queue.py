@@ -21,6 +21,10 @@ def make_zip(files):
 
 
 class H3QueueBuilderTests(unittest.TestCase):
+    def test_artifact_16784802194_is_scoped_to_public_repository(self):
+        self.assertIn(16784802194, builder.PUBLIC_ARTIFACT_IDS)
+        self.assertNotIn(16784802194, builder.PRIVATE_ARTIFACT_IDS)
+
     def test_forbidden_fields_removed_recursively(self):
         value = {
             "event_id": 7,
