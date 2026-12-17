@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Build a read-only Italy season/match/team index from a GitHub Actions artifact."""
+# Trigger a clean rerun after correcting the workflow input contract.
 import argparse
 import collections
 import gzip
