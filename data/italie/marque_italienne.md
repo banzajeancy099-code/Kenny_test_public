@@ -1192,7 +1192,7 @@ La récupération a identifié des archives dans les deux dépôts contributeurs
 Le CSV des occurrences expose notamment les champs :
 `season`, `competition`, `direction`, `player_id`, `player_name`, `from_team_id`, `from_team_name`, `to_team_id`, `to_team_name`, `transfer_date_declared`, `date_semantics`, `transfer_type`, `source_repo`, `artifact_id`, `artifact_name`, `source_path`, `source_sha256`, `dedup_key` et `record_json`.
 
-Chaque occurrence doit rester traçable jusqu'au dépôt, à l'artefact, au chemin interne et à l'empreinte source. Les champs financiers sont retirés récursivement des dérivés ; les archives originales restent inchangées.
+Chaque occurrence doit rester traçable jusqu'au dépôt, à l'artefact, au chemin interne et à l'empreinte source. Le résumé du traitement indique un filtrage récursif des champs financiers. Toutefois, le README du registre signale qu'un montant subsiste dans une chaîne libre imbriquée (`signed_from.detail`) dans les fichiers dérivés actuellement publiés. Le script a été corrigé, mais ces fichiers doivent encore être régénérés et contrôlés. En l'état, ne pas considérer les CSV et justificatifs dérivés comme totalement exempts de données financières. Les archives originales restent inchangées.
 
 La vue `transfers_unique.csv` est une vue technique de regroupement, pas une vérité métier certifiée. Les 275 regroupements doivent être considérés comme des occurrences candidates répétées. Avant toute fusion métier définitive, vérifier notamment l'identité du joueur, les identifiants de clubs, la compétition, le sens du mouvement, la saison, le type et les champs de date. Les lignes sans identifiant joueur ou avec clé incomplète exigent un contrôle renforcé.
 
@@ -1220,7 +1220,7 @@ Un transfert ne prouve pas à lui seul une amélioration, un déclin ou un chang
 
 - Certification H-3 issue de cette récupération mercato : **0**.
 - Dates effectives certifiées par ce seul traitement : **0**.
-- Cotes, bookmakers et données financières : exclus des dérivés.
+- Cotes et bookmakers : exclus. Assainissement des données financières : non certifié sur les fichiers dérivés actuellement publiés ; une valeur résiduelle dans `signed_from.detail` est signalée par le README. Régénération et vérification requises avant réutilisation.
 - H2H, matchs amicaux et coupes : hors périmètre du registre Serie A.
 - Archives sources : conservées sans modification.
 - Écriture Neon : non effectuée.
@@ -1228,7 +1228,7 @@ Un transfert ne prouve pas à lui seul une amélioration, un déclin ou un chang
 - Déploiement ou promotion en production : non effectué.
 - Collecte API sportive supplémentaire : non effectuée.
 
-**Conclusion :** les 12 052 occurrences sont maintenant conservées et consultables dans le dépôt, avec leurs fichiers de provenance et leurs justificatifs compressés. Elles complètent l'inventaire documentaire du mercato italien, mais ne constituent pas encore un historique intégral certifié des affiliations ni un jeu de variables pré-match prêt pour l'entraînement.
+**Conclusion :** les 12 052 occurrences sont conservées dans le dépôt avec leurs fichiers de provenance et leurs justificatifs compressés. Elles complètent l'inventaire documentaire du mercato italien, mais ne constituent pas encore un historique intégral certifié des affiliations ni un jeu de variables pré-match prêt pour l'entraînement. En outre, les fichiers dérivés ne doivent pas être considérés comme financièrement assainis tant que la régénération après correction du filtre et le contrôle des sorties ne sont pas terminés.
 
 ---
 Mise à jour documentaire : 2026-12-17.
