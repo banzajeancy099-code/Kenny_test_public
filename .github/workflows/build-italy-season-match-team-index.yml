@@ -1,0 +1,49 @@
+name: Build Italy season match team index
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - audit/italy-serie-a-2023-2026-consolidation
+    paths:
+      - .github/workflows/build-italy-season-match-team-index.yml
+      - scripts/audit/build_italy_season_match_team_index.py
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  build-index:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout audit branch
+        uses: actions/checkout@v4
+        with:
+          ref: audit/italy-serie-a-2023-2026-consolidation
+
+      - name: Download immutable source queue artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: kte-h3-pending-data-queue
+          repository: banzajeancy099-code/Kenny_test_public
+          run-id: 50011002561
+          github-token: ${{ github.token }}
+          path: input
+
+      - name: Build and validate derived index
+        run: |
+          python scripts/audit/build_italy_season_match_team_index.py \
+            --zip input/kte-h3-pending-data-queue.zip \
+            --out output
+
+      - name: Upload derived index and manifest
+        uses: actions/upload-artifact@v4
+        with:
+          name: italy-season-match-team-index
+          path: |
+            output/italy_season_match_team_index.jsonl.gz
+            output/italy_season_match_team_index_manifest.json
+          if-no-files-found: error
+          retention-days: 90
