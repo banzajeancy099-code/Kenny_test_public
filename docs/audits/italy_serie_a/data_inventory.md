@@ -126,3 +126,49 @@ Le fichier source public référencé dans le rapport contient 1 140 résultats 
 5. audit Football Charts — ID `17049769296`
 
 Les deux ZIP DataFC sont des versions du même pilote, pas deux sources indépendantes. Les artefacts complémentaires sont des rapports et inventaires d'audit ; ils ne doivent pas être fusionnés aux données de matchs comme s'il s'agissait d'observations sportives supplémentaires.
+
+
+## Autres archives et versions intermédiaires retrouvées
+
+### Statistiques descriptives club-saison
+
+Deux exécutions du workflow [KTE Italy Club Season Statistics](https://github.com/banzajeancy099-code/Kenny_test_public/actions/runs/49892297081) et [son exécution précédente](https://github.com/banzajeancy099-code/Kenny_test_public/actions/runs/49891711866) ont produit :
+- artefact ID `17043497175` (run `49892297081`)
+- artefact ID `17043851384` (run `49891711866`)
+
+Chaque ZIP contient 64 fichiers :
+- `artifacts/italy_club_season_stats/2023_24/{team_id}_club_season_stats.json` — 20 clubs
+- `artifacts/italy_club_season_stats/2024_25/{team_id}_club_season_stats.json` — 20 clubs
+- `artifacts/italy_club_season_stats/2025_26/{team_id}_club_season_stats.json` — 20 clubs
+- un `club_season_stats_report.json` par saison
+- `club_season_stats_workflow.log`
+
+Les rapports indiquent `RETROSPECTIVE_DESCRIPTIVE_NOT_TRAINING`, 380 événements, 20 clubs, 760 observations équipe-match et 20 fichiers club-saison par saison. Les agrégats sont descriptifs et rétrospectifs : ils ne sont pas des variables pré-match certifiées.
+
+### Récupérations équipe-joueur intermédiaires
+
+Les archives suivantes sont des versions antérieures ou partielles, à ne pas confondre avec l'artefact final de récupération :
+- run `49889088657`, artefact `17039559991` : 40 fichiers équipe-joueur (2024/25 et 2025/26).
+- run `49983406315`, artefact `17084368200` : 40 fichiers équipe-joueur ; le rapport 2023/24 est encore en `DRY_RUN`, avec 20 équipes en attente.
+- run `49984360650`, artefact `17084837966` : même périmètre intermédiaire ; le rapport 2023/24 est encore en `DRY_RUN`.
+- run `49986012644`, artefact `17084998349` : version finale retrouvée, avec 60 fichiers équipe-joueur, dont 20 pour 2023/24. Le rapport 2023/24 indique `COMPLETED`; les rapports 2024/25 et 2025/26 indiquent `COLLECTED_EXPLORATORY_NOT_CERTIFIED`.
+
+Ces versions intermédiaires conservent une valeur de traçabilité, mais la version finale de 60 fichiers est la référence de présence pour le dossier consolidé.
+
+### Liste consolidée des artefacts retrouvés
+
+| Type | Run | Artifact ID | Rôle |
+|---|---:|---:|---|
+| Collecte historique Bzzoiro | 49833693697 | 17029916498 | Matchs, journaux joueurs, transferts, rapports |
+| Récupération équipe-joueur partielle | 49889088657 | 17039559991 | 40 fichiers équipe-joueur |
+| Statistiques club-saison | 49891711866 | 17043851384 | 60 agrégats club-saison + rapports |
+| Statistiques club-saison | 49892297081 | 17043497175 | 60 agrégats club-saison + rapports |
+| Inventaire couverture typée | 49896488398 | 17045287054 | CSV d'inventaire détaillé des champs |
+| DataFC discovery | 49897710313 | 17045228366 | Pilote bloqué HTTP 403 |
+| DataFC discovery | 49897710313 | 17046341561 | Seconde archive du même pilote |
+| Football Charts | 49907539030 | 17049769296 | Audit résultats FT secondaires |
+| Récupération équipe-joueur intermédiaire | 49983406315 | 17084368200 | 40 fichiers équipe-joueur, 2023/24 en dry-run |
+| Récupération équipe-joueur intermédiaire | 49984360650 | 17084837966 | 40 fichiers équipe-joueur, 2023/24 en dry-run |
+| Récupération équipe-joueur finale | 49986012644 | 17084998349 | 60 fichiers équipe-joueur |
+
+Les deux artefacts club-saison sont des exécutions successives du même type de collecte. Les archives de récupération intermédiaires recouvrent en partie les données de l'archive finale. Il ne faut pas additionner les nombres de fichiers de tous les artefacts pour calculer un volume de données uniques.
