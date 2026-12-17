@@ -1008,3 +1008,23 @@ Le workflow de collecte ciblée des métriques restantes, run [50081765565](http
 - Appel API Bzzoiro : aucun pendant cette opération; uniquement lecture des artefacts déjà archivés.
 
 Cette section complète le classement documentaire du maître. Elle ne transforme aucune donnée post-match ou rétrospective en prédicteur historique admissible.
+
+
+## 15. Registres détaillés extraits des archives — couche d'indexation vérifiée
+
+Mise à jour du 2026-12-17. Les archives ont maintenant été extraites en registres tabulaires distincts. Le mode d'emploi et le schéma des livrables sont documentés dans [REGISTRES_DETAILLES_SERIE_A_README.md](REGISTRES_DETAILLES_SERIE_A_README.md). Le paquet CSV correspondant est fourni séparément à l'utilisateur pour cette session; les JSON bruts restent les références immuables.
+
+| Registre | Volume | Source / statut |
+|---|---:|---|
+| Inventaire canonique des matchs | 1 140 lignes | `match_inventory.csv`, audit typé |
+| Inventaire statistique équipe-match-métrique | 158 840 lignes | `team_match_field_inventory.csv`, valeurs et états de champ |
+| Couverture métrique | 209 lignes métrique-saison | `typed_metric_coverage.csv` |
+| Journaux individuels | 53 177 lignes | `player_match_index.csv`, post-match |
+| Agrégats joueur-équipe-saison | 2 403 lignes | `player_team_season.csv`, rétrospectif |
+| Transferts assainis | 9 247 lignes | `transfers_sanitized.csv`, sans champs financiers |
+
+Le registre statistique typé est repris directement de l'artefact d'audit 17045287054 : il conserve les états de données et les 158 840 lignes de couverture, plutôt que de reconstruire artificiellement les métriques à partir des seuls champs présents dans les JSON. L'inventaire des matchs provient du même audit et doit servir de clé canonique pour les rapprochements. L'index secondaire extrait des enveloppes JSON conserve séparément les identifiants de conteneur, de liste et de détail afin de ne pas masquer les divergences d'identifiants.
+
+Les 2 403 agrégats joueur-équipe ont été extraits des 60 fichiers équipe-saison de l'artefact 17084998349; les deux schémas de saison ont été normalisés sans fusionner les joueurs entre clubs. Les transferts gardent les dates déclarées mais pas de montant, valeur marchande ou champ financier.
+
+Ces registres constituent des extractions dérivées, non des sources indépendantes. Les données post-match et rétrospectives ne deviennent pas admissibles en pré-match. H-3 certifié : **0**. Aucune donnée n'a été écrite dans Neon; aucun entraînement ni déploiement n'a été lancé.
