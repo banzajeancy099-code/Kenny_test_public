@@ -1,0 +1,7 @@
+workstream,season,event_id,entity_id,metric,status,known_evidence,next_action,h3_status
+team_match_stats,2023/24-2025/26,,team_id,,INVENTORY_EXISTS,"158840 inventory rows; 1140 matches; 67/69/73 metric keys by season","Recompute value/null/absent/invalid counts from source CSV",NOT_CERTIFIED
+player_match_logs,2023/24-2025/26,,player_id,,PARTIAL,"53177 rows; 2290 files; nulls known","Build season+event_id+player_id+team_id+metric coverage",NOT_CERTIFIED
+xg,2025/26,1428,away_team,xg.estimated|xg.actual,MISSING_REPORTED,"Known 759/760 xG coverage anomaly; event 1428 not sampled by prior Bzzoiro probe","Targeted Bzzoiro detail+stats comparison; preserve raw response",NOT_CERTIFIED
+player_affiliation,2023/24-2025/26,,player_id,club_membership,UNVERIFIED,"2531 players; 749 current club matches snapshot parent; 1782 differ; 2200 joined fields","Corroborate dated roster/registration sources; separate snapshot from effective date",NOT_CERTIFIED
+transfer_dates,2023/24-2025/26,,player_id,effective_date,NOT_FOUND,"4214 objects with no date-like fields; 9247 transfer lines; 389 duplicate candidate groups / 411 excess lines","Search official registration/effective-date evidence; preserve announcement separately",NOT_CERTIFIED
+lineups,2023/24-2025/26,event_id,team_id,first_publication,UNVERIFIED,"Composition availability inventoried for 1140 events; 27-match targeted audit","Verify official page, first published timestamp, timezone, corrections and independent archive",NOT_CERTIFIED
