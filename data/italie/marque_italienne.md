@@ -750,3 +750,19 @@ Ces URL sont des candidates de sitemap, pas des pages dont le contenu a été va
 8. Construire ensuite le registre H-3 match/variable/source avec preuve indépendante.
 
 **Statut final inchangé : 0 variable certifiée H-3.** Cette réconciliation documentaire n'autorise ni entraînement KTE, ni écriture Neon, ni déploiement, ni appel Bzzoiro. Les cotes, le H2H, les amicaux, les coupes et les données financières de mercato restent exclus.
+
+## 20. Classement probant des 334 enregistrements sans saison supérieure
+
+Le lot source du run 50011002561 (artifact 17094639327, SHA-256 934345fd8f4c0ef054156e10ffcf4debff5d50515b0d2ba90745933bb07aa50) contenait 334 enregistrements italiens avec season supérieur nul, après exclusion des 160 189 lignes dont payload.season était déjà explicite.
+
+Le contrôle ligne par ligne a classé les 334 enregistrements :
+- 323 ont reçu une saison unique justifiée : 201 en 2023/24, 61 en 2024/25 et 61 en 2025/26.
+- 5 sont des métadonnées multi-saisons : journaux de collecte historique (2023/24–2025/26) et de récupération équipe-joueur (2024/25–2025/26), rapport d'audit typé, rapport Football Charts et son journal.
+- 6 sont des métadonnées DataFC sans saison propre : deux rapports de pilote, deux réponses de recherche HTTP 403 et deux signatures de fonctions.
+- Aucun enregistrement ne reste non classé au sens du registre : les 11 éléments non rattachés à une saison unique sont explicitement identifiés comme métadonnées multi-saisons ou non saisonnières.
+
+Les 180 objets de squad/transferts/archives ont été classés à partir de payload.season, payload.season_label et du chemin de saison concordants. Trois fichiers de compétition ont été classés par payload.season et chemin Serie A annuel. Les 140 lignes collectives (par club et par phase) ont été rattachées à 2023/24 grâce au rapport source du run 49342066826 / artifact 16784802194, qui confirme Italy Serie A et 380 matchs pour cette saison.
+
+Ce classement ne transforme pas les snapshots en preuves de présence effective d'un joueur à une date précise, ni les lignes de transferts en dates légales de transfert. Les statistiques collectives restent rétrospectives et descriptives. Aucune variable n'est certifiée H-3 par ce classement ; H-3 reste à zéro. Aucun entraînement KTE, aucune écriture Neon, aucun appel Bzzoiro et aucun déploiement.
+
+Fichiers de preuve : REGISTRE_CLASSEMENT_334_SAISONS_ITALIE.csv, REGISTRE_CLASSEMENT_334_SAISONS_ITALIE_SUMMARY.json et REGISTRE_CLASSEMENT_334_SAISONS_ITALIE.md.

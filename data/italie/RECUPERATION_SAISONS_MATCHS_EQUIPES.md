@@ -92,3 +92,17 @@ Les champs numériques d'année présents dans certains payloads d'archives, d'e
 - Première exécution observée : [run 50021877134](https://github.com/banzajeancy099-code/Kenny_test_public/actions/runs/50021877134), échouée parce que cette exécution a utilisé l'ancienne option `--zip` alors que le script avait déjà été corrigé pour accepter le dossier extrait.
 - Le script et le workflow présents sur la branche ont depuis été corrigés pour utiliser `--source input`. Aucun artefact d'index issu d'une exécution réussie n'est encore confirmé ; ne pas le considérer comme produit.
 - Le workflow est également déclenchable manuellement depuis l'onglet Actions avec `workflow_dispatch`.
+
+## 8. Résultat du classement détaillé des 334 lignes
+
+Le décompte de la section 4 décrivait l'état avant le classement individuel. L'audit ultérieur du lot source (run 50011002561, artifact 17094639327) a examiné les 334 lignes et a obtenu :
+- 323 saisons uniques attribuées avec preuves ;
+- 5 métadonnées multi-saisons ;
+- 6 métadonnées sans saison propre ;
+- 0 ligne non classée.
+
+Répartition des 323 attributions : 201 en 2023/24, 61 en 2024/25, 61 en 2025/26. Les 140 lignes collectives ont été rattachées à 2023/24 grâce au rapport du run 49342066826 / artifact 16784802194. Les 180 snapshots, transferts et archives de clubs ont été classés par concordance du champ season, du season_label et du chemin d'archive ; les trois fichiers de compétition par leur saison et leur chemin Serie A.
+
+Les 11 autres lignes sont des métadonnées, pas des observations sportives à forcer dans une saison : 5 éléments multi-saisons et 6 éléments DataFC de découverte non saisonnière. Voir REGISTRE_CLASSEMENT_334_SAISONS_ITALIE.csv pour le détail ligne par ligne.
+
+Le classement de saison ne prouve ni une affiliation effective à une date donnée, ni une date légale de transfert, ni une disponibilité pré-match H-3. Certification H-3 : 0. Aucun entraînement, aucune écriture Neon, aucun appel Bzzoiro et aucun déploiement.
