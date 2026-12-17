@@ -190,6 +190,20 @@ def recover_one_season(client: BzzoiroClient, root: Path, season_key: str,
     output_dir = season_dir / "teams"
     output_dir.mkdir(parents=True, exist_ok=True)
 
+    # 2024/25 and 2025/26 were already recovered successfully in GitHub
+    # Actions run 49889088657 (20 + 20 files, artifact 17039559991).
+    # Require that artifact to be restored into --root before permitting any
+    # continuation for those seasons, otherwise this script could duplicate
+    # 40 API requests merely because the artifact is not present locally.
+    existing_team_files = list(output_dir.glob("*_player_season_stats.json"))
+    if season_key in {"2024_25", "2025_26"} and not existing_team_files:
+        raise RuntimeError(
+            f"{spec['label']}: 20 team aggregates were already recovered "
+            "successfully in workflow run 49889088657 (artifact 17039559991). "
+            f"Restore that artifact under {season_dir} before continuing; "
+            "refusing to re-download the season."
+        )
+
     targets = []
     for team_id in team_ids:
         output = output_dir / f"{team_id}_player_season_stats.json"
@@ -299,7 +313,7 @@ def main() -> int:
     parser.add_argument("--root", type=Path,
         default=Path("data/raw/bzzoiro_historical/italy_serie_a"))
     parser.add_argument("--seasons", nargs="+", choices=sorted(SEASONS),
-        default=["2023_24", "2024_25", "2025_26"])
+        default=["2023_24"])
     parser.add_argument("--dry-run", action="store_true",
         help="Build/verify the 60-pair manifest without calling Bzzoiro.")
     args = parser.parse_args()
