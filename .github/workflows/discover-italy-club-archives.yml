@@ -1,0 +1,45 @@
+name: Discover official Italian club archive URLs
+on:
+  workflow_dispatch:
+  push:
+    branches: [audit/italy-serie-a-2023-2026-consolidation]
+    paths:
+      - scripts/audit/discover_italy_club_archives.py
+      - data/italie/REGISTRE_CANDIDATS_DOMAINES_CLUBS_ITALIE.csv
+      - .github/workflows/discover-italy-club-archives.yml
+permissions:
+  contents: write
+concurrency:
+  group: italy-club-archive-discovery
+  cancel-in-progress: true
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: audit/italy-serie-a-2023-2026-consolidation
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Discover sitemap URLs (read-only)
+        run: python scripts/audit/discover_italy_club_archives.py
+      - name: Commit derived discovery registers
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/italie/DISCOVERY_URLS_ARCHIVES_CLUBS_ITALIE.csv data/italie/DISCOVERY_DOMAINES_CLUBS_ITALIE.csv data/italie/DISCOVERY_ARCHIVES_CLUBS_ITALIE_RAPPORT.md
+          git diff --cached --quiet || git commit -m "Discover official Italian club archive URLs"
+          git fetch origin audit/italy-serie-a-2023-2026-consolidation
+          git rebase origin/audit/italy-serie-a-2023-2026-consolidation
+          git push origin HEAD:audit/italy-serie-a-2023-2026-consolidation
+      - name: Upload discovery registers
+        uses: actions/upload-artifact@v4
+        with:
+          name: italy-club-archive-discovery
+          path: |
+            data/italie/DISCOVERY_URLS_ARCHIVES_CLUBS_ITALIE.csv
+            data/italie/DISCOVERY_DOMAINES_CLUBS_ITALIE.csv
+            data/italie/DISCOVERY_ARCHIVES_CLUBS_ITALIE_RAPPORT.md
+          if-no-files-found: error
+          retention-days: 90
