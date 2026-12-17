@@ -820,3 +820,25 @@ Registre ligne par ligne : [REGISTRE_RATTACHEMENT_11_METADONNEES_SAISONS_ITALIE.
 Les 5 métadonnées multi-saisons sont maintenant reliées aux saisons effectivement couvertes, au bon niveau documentaire. Les 6 métadonnées DataFC restent sans saison, car aucune donnée de saison n'a été reçue. Les 11/11 ont un mode de rattachement défini ; aucune observation sportive supplémentaire n'a été créée.
 
 Cette classification n'établit pas de disponibilité pré-match et ne change pas la certification H-3 : **0 variable certifiée H-3**. Aucun payload brut n'a été modifié ; aucun entraînement KTE, aucune écriture Neon, aucun déploiement et aucun nouvel appel Bzzoiro/DataFC n'ont été effectués.
+
+
+## 23. Rapprochement Bzzoiro ciblé des lacunes — run 50062143923
+
+Le probe Bzzoiro a réussi après correction du paramètre `per_season` (valeur effective : 2). L'artefact 17120903619 contient le rapport JSON complet. Le script a effectué 12 appels API sur six événements, deux par saison, avec `errors=[]`, `training=false` et `neon_writes=false`.
+
+| Saison | event_id | Identité | Clés archivées par côté |
+|---|---:|---|---:|
+| 2023/24 | 312967 | exacte | 47 |
+| 2023/24 | 312777 | exacte | 50 |
+| 2024/25 | 307292 | exacte | 57 |
+| 2024/25 | 307313 | exacte | 57 |
+| 2025/26 | 1083 | exacte | 57 |
+| 2025/26 | 1094 | exacte | 57 |
+
+Sur les six événements, les comparaisons domicile/extérieur indiquent zéro nouvelle clé disponible maintenant, zéro clé archivée absente des réponses actuelles et zéro valeur nulle devenue non nulle. Les payloads live comportent notamment les blocs de statistiques domicile/extérieur et première/deuxième mi-temps, shotmap, momentum, average_positions et xg_per_minute. Leur présence est post-match dans ce contrôle et ne constitue pas une preuve H-3.
+
+**Décision :** aucune valeur nouvelle n'est à réinjecter dans les archives sur la base de cet échantillon. Les 11 lignes classées auparavant restent des métadonnées (5 documents multi-saisons et 6 traces DataFC), et non 11 lots de données sportives à remplir. La récupération doit viser les véritables observations sous-jacentes : statistiques équipe-match et joueur-match, xG manquant (event_id 1428), affiliations/dates de transfert, compositions et preuves de première publication.
+
+Limite : six événements ne suffisent pas à conclure sur les 1 140 matchs ni sur tous les champs. La couverture globale doit être auditée avant toute collecte plus large. Le probe n'a modifié aucune archive brute. Aucun entraînement KTE, aucune écriture Neon, aucun déploiement ni fusion de PR. H-3 reste à **0 variable certifiée**. Les cotes, H2H, amicaux, coupes et données financières de mercato restent exclus.
+
+Rapport détaillé : [RAPPROCHEMENT_CIBLE_BZZOIRO_LACUNES_SERIE_A.md](RAPPROCHEMENT_CIBLE_BZZOIRO_LACUNES_SERIE_A.md).
