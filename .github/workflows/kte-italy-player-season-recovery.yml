@@ -71,12 +71,12 @@ jobs:
           test "$COUNT_2324" -gt 0
           test "$COUNT_2425" -eq 20
           test "$COUNT_2526" -eq 20
-          python -m py_compile scripts/recover_italy_team_player_stats_all_seasons.py
+          python -m py_compile scripts/recover_italy_serie_a_2023_24_team_player_stats.py
 
       - name: Dry-run manifest for the 20 missing 2023/24 clubs
         if: ${{ inputs.collect_2023_24 != true }}
         run: |
-          python scripts/recover_italy_team_player_stats_all_seasons.py --seasons 2023_24 --dry-run
+          python scripts/recover_italy_serie_a_2023_24_team_player_stats.py --dry-run
 
       - name: Recover the 20 missing 2023/24 clubs from Bzzoiro
         if: ${{ inputs.collect_2023_24 == true }}
@@ -87,7 +87,7 @@ jobs:
             echo "::error::Neither BZZOIRO_API_KEY_5 nor BZZOIRO_API_KEY is configured."
             exit 1
           fi
-          python scripts/recover_italy_team_player_stats_all_seasons.py --seasons 2023_24
+          python scripts/recover_italy_serie_a_2023_24_team_player_stats.py
 
       - name: Verify final 2023/24 output count
         if: always()
