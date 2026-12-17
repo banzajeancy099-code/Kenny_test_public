@@ -25,6 +25,8 @@ Voir [l'inventaire détaillé des deux artefacts GitHub Actions](data_inventory.
 - Couverture typée des statistiques équipe-match : [run 49896488398](https://github.com/banzajeancy099-code/Kenny_test_public/actions/runs/49896488398), artefact ID 17045287054.
 - Découverte DataFC : [run 49897710313](https://github.com/banzajeancy099-code/Kenny_test_public/actions/runs/49897710313), artefacts IDs 17045228366 et 17046341561 (accès SofaScore bloqué HTTP 403).
 - Audit Football Charts : [run 49907539030](https://github.com/banzajeancy099-code/Kenny_test_public/actions/runs/49907539030), artefact ID 17049769296 (résultats FT seulement, sans preuve temporelle).
+- Statistiques descriptives club-saison : [runs 49891711866](https://github.com/banzajeancy099-code/Kenny_test_public/actions/runs/49891711866) et [49892297081](https://github.com/banzajeancy099-code/Kenny_test_public/actions/runs/49892297081), 60 fichiers par artefact.
+- Récupérations équipe-joueur intermédiaires : runs [49889088657](https://github.com/banzajeancy099-code/Kenny_test_public/actions/runs/49889088657), [49983406315](https://github.com/banzajeancy099-code/Kenny_test_public/actions/runs/49983406315) et [49984360650](https://github.com/banzajeancy099-code/Kenny_test_public/actions/runs/49984360650). Elles sont partielles ou en dry-run et ne remplacent pas l'artefact final.
 
 ## Limites probatoires
 Les agrégats de fin de saison et les journaux rétrospectifs ne démontrent pas la disponibilité pré-match. Les dates de transfert ne démontrent pas à elles seules la date légale d'enregistrement. Les groupes candidats ne doivent donc pas être supprimés automatiquement.
