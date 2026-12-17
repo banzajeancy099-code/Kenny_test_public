@@ -1,0 +1,109 @@
+name: KTE Italy Player Season Stats Recovery
+
+on:
+  workflow_dispatch:
+    inputs:
+      collect_2023_24:
+        description: "Call Bzzoiro for the 20 missing 2023/24 clubs (uses API quota)"
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: kte-italy-player-season-recovery
+  cancel-in-progress: false
+
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      PYTHONUNBUFFERED: "1"
+      BZZOIRO_API_KEY_5: ${{ secrets.BZZOIRO_API_KEY_5 }}
+      BZZOIRO_API_KEY: ${{ secrets.BZZOIRO_API_KEY }}
+    steps:
+      - name: Checkout KTE test branch
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          ref: kte-training-engines-test
+
+      - name: Set up Python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: "3.12"
+
+      - name: Restore original Italy historical collection
+        uses: actions/download-artifact@v4
+        with:
+          name: kte-italy-bzzoiro-historical-collection
+          github-token: ${{ github.token }}
+          repository: ${{ github.repository }}
+          run-id: 49833693697
+          path: .
+
+      - name: Restore already recovered 2024/25 and 2025/26 aggregates
+        uses: actions/download-artifact@v4
+        with:
+          name: kte-italy-team-player-stats-recovery
+          github-token: ${{ github.token }}
+          repository: ${{ github.repository }}
+          run-id: 49889088657
+          path: .
+
+      - name: Verify restored inputs and recovery script
+        shell: bash
+        run: |
+          set -euo pipefail
+          ROOT=data/raw/bzzoiro_historical/italy_serie_a
+          test -d "$ROOT/2023_24/events"
+          test -d "$ROOT/2024_25/teams"
+          test -d "$ROOT/2025_26/teams"
+          COUNT_2324=$(find "$ROOT/2023_24/events" -maxdepth 1 -type f -name '*.json' | wc -l)
+          COUNT_2425=$(find "$ROOT/2024_25/teams" -maxdepth 1 -type f -name '*_player_season_stats.json' | wc -l)
+          COUNT_2526=$(find "$ROOT/2025_26/teams" -maxdepth 1 -type f -name '*_player_season_stats.json' | wc -l)
+          echo "2023/24 event envelopes: $COUNT_2324"
+          echo "2024/25 recovered team files: $COUNT_2425"
+          echo "2025/26 recovered team files: $COUNT_2526"
+          test "$COUNT_2324" -gt 0
+          test "$COUNT_2425" -eq 20
+          test "$COUNT_2526" -eq 20
+          python -m py_compile scripts/recover_italy_team_player_stats_all_seasons.py
+
+      - name: Dry-run manifest for the 20 missing 2023/24 clubs
+        if: ${{ inputs.collect_2023_24 != true }}
+        run: |
+          python scripts/recover_italy_team_player_stats_all_seasons.py --seasons 2023_24 --dry-run
+
+      - name: Recover the 20 missing 2023/24 clubs from Bzzoiro
+        if: ${{ inputs.collect_2023_24 == true }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -z "$BZZOIRO_API_KEY_5" && -z "$BZZOIRO_API_KEY" ]]; then
+            echo "::error::Neither BZZOIRO_API_KEY_5 nor BZZOIRO_API_KEY is configured."
+            exit 1
+          fi
+          python scripts/recover_italy_team_player_stats_all_seasons.py --seasons 2023_24
+
+      - name: Verify final 2023/24 output count
+        if: always()
+        shell: bash
+        run: |
+          ROOT=data/raw/bzzoiro_historical/italy_serie_a/2023_24/teams
+          COUNT=$(find "$ROOT" -maxdepth 1 -type f -name '*_player_season_stats.json' 2>/dev/null | wc -l)
+          echo "2023/24 team aggregate files present: $COUNT"
+          echo "This step reports presence only; training eligibility is not certified."
+
+      - name: Upload recovered source files and reports
+        if: always()
+        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4
+        with:
+          name: kte-italy-player-season-recovery
+          path: |
+            data/raw/bzzoiro_historical/italy_serie_a/
+          if-no-files-found: warn
+          retention-days: 30
