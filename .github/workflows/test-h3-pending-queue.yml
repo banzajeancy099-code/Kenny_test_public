@@ -1,0 +1,30 @@
+name: Test H-3 pending queue builder
+
+on:
+  push:
+    branches:
+      - audit/italy-serie-a-2023-2026-consolidation
+    paths:
+      - "scripts/build_italy_h3_pending_queue.py"
+      - "tests/test_build_italy_h3_pending_queue.py"
+      - ".github/workflows/test-h3-pending-queue.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout audit branch
+        uses: actions/checkout@v4
+        with:
+          ref: audit/italy-serie-a-2023-2026-consolidation
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run H-3 builder regression tests
+        run: python -m unittest discover -s tests -p "test_build_italy_h3_pending_queue.py" -v
