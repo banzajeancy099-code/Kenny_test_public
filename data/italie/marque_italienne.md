@@ -29,7 +29,21 @@
 
 **Important :** ce fichier est le registre maître et le point d'entrée documentaire. Il ne prétend pas remplacer l'archive brute consolidée ni contenir à lui seul les 164 066 enregistrements italiens. L'archive source doit rester conservée comme artefact brut jusqu'à la création et la vérification d'une extraction italienne dédiée.
 
-## 3. Périmètre Italie constaté
+## 3. Extraction italienne autonome créée
+
+- Archive dédiée : `marque_italienne_archive.zip`, conservée dans la Bibliothèque ChatGPT sous `/Kenny Football/marque_italienne_archive.zip`.
+- Contenu : `marque_italienne_records.jsonl.gz`, `marque_italienne_manifest.json` et `README_marque_italienne.txt`.
+- Filtre exact : champ supérieur `league == "Italy"`.
+- Enregistrements extraits : **164 066**.
+- SHA-256 du JSONL décompressé : `86c4603c814e1d0ec35e0e0504d54d3086fec1086011196fbf0145b87f405451`.
+- Types : 160 202 audits dérivés, 2 351 observations post-match, 1 140 enregistrements de matchs, 210 enregistrements d'archives sources, 63 observations de transfert, 60 instantanés d'effectifs, 40 agrégats rétrospectifs.
+- Saisons présentes dans le champ `season` : 1 156 lignes 2023/24, 1 190 lignes 2024/25, 1 197 lignes 2025/26 ; **160 523 lignes n'ont pas de saison renseignée**.
+- Identifiants de ligue : 3 535 lignes avec `league_id=4`, 3 lignes avec `league_id=IT1`, 160 528 sans identifiant.
+- Certification H-3 : **0**.
+
+L'extraction conserve les lignes sans déduplication, sans imputation et sans modification de leur payload. Elle ne remplace pas l'artefact multi-ligues d'origine.
+
+## 4. Périmètre Italie constaté
 
 - Enregistrements portant explicitement `league = "Italy"` dans l'archive inspectée : **164 066**.
 - Matchs Serie A recensés : **1 140**.
@@ -39,7 +53,7 @@
 
 Les volumes de matchs décrivent la couverture de l'inventaire, pas la certification des variables pré-match.
 
-## 4. Résultats de l'audit initial à revalider par extraction dédiée
+## 5. Résultats de l'audit initial à revalider par extraction dédiée
 
 ### 4.1 Statistiques collectives
 
@@ -88,7 +102,7 @@ L'audit initial rapporte 60 instantanés d'effectifs Transfermarkt (20 par saiso
 
 Les montants et valeurs marchandes sont exclus. Aucun impact de recrutement ne doit être inféré à partir du seul historique de transfert : il faut mesurer les performances observées après l'arrivée.
 
-## 5. Certification temporelle H-3
+## 6. Certification temporelle H-3
 
 Statut initial : **aucune donnée de l'inventaire inspecté n'est certifiée H-3**.
 
@@ -104,7 +118,7 @@ Les champs de preuve attendus sont :
 
 Le statut `NOT_CERTIFIED` doit rester le défaut tant que la preuve indépendante n'a pas été contrôlée. Les statistiques post-match, agrégats rétrospectifs et observations sans correspondance fiable ne deviennent pas des prédicteurs par simple présence dans l'archive.
 
-## 6. Registres à compléter
+## 7. Registres à compléter
 
 Créer et maintenir des sous-registres distincts, sans écraser les sources :
 1. Matchs : un enregistrement par match, identifiants source, journée, date, équipes, score et statut de validation.
@@ -117,7 +131,7 @@ Créer et maintenir des sous-registres distincts, sans écraser les sources :
 
 Pour chaque ligne, conserver au minimum : `source_repository`, `source_artifact_id`, `source_workflow_run_id`, `source_archive_path`, `source_member_sha256`, identifiants de match/joueur/équipe lorsqu'ils existent, saison, valeur brute et état de validation.
 
-## 7. Prochaines opérations autorisées
+## 8. Prochaines opérations autorisées
 
 - Extraire les enregistrements Italie de l'archive consolidée sans toucher aux sources originales.
 - Vérifier les décomptes par saison, type d'enregistrement, source et championnat.
@@ -125,7 +139,7 @@ Pour chaque ligne, conserver au minimum : `source_repository`, `source_artifact_
 - Produire un rapport de complétude et un rapport de preuves H-3.
 - Corriger les anomalies uniquement dans des fichiers dérivés versionnés, en conservant les originaux.
 
-## 8. Opérations interdites sans autorisation explicite
+## 9. Opérations interdites sans autorisation explicite
 
 - Entraîner ou réentraîner KTE.
 - Écrire dans Neon ou modifier les données de production.
@@ -136,3 +150,6 @@ Pour chaque ligne, conserver au minimum : `source_repository`, `source_artifact_
 ---
 Dernière mise à jour documentaire : 2026-12-17.
 État : dossier initial créé ; extraction italienne dédiée et registres détaillés restent à produire et à vérifier.
+
+
+Extraction autonome vérifiée le 2026-12-17. La copie complète est conservée dans la Bibliothèque ChatGPT ; le manifeste et le fichier JSONL compressé sont inclus dans l'archive ZIP.
