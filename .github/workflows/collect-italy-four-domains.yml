@@ -1,0 +1,127 @@
+name: Collect Italy Serie A — four historical domains
+
+on:
+  workflow_dispatch:
+    inputs:
+      discover_club_sources:
+        description: "Discover public official club archives (read-only)"
+        required: true
+        type: boolean
+        default: true
+      collect_figc_and_club_corroboration:
+        description: "Download official FIGC documents and Inter announcements"
+        required: true
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: italy-four-domains-historical-collection
+  cancel-in-progress: false
+
+jobs:
+  collect-four-domains:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - name: Checkout collection branch
+        uses: actions/checkout@v4
+        with:
+          ref: collection/italy-historical-availability-2023-2026
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install document parsers
+        run: python -m pip install --disable-pip-version-check pypdf beautifulsoup4
+
+      - name: Restore original affiliation and transfer archive
+        env:
+          KENNY_SOURCE_REPO_TOKEN: ${{ secrets.KENNY_SOURCE_REPO_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "$KENNY_SOURCE_REPO_TOKEN" || {
+            echo "::error::KENNY_SOURCE_REPO_TOKEN is required to read the original private archive."
+            exit 1
+          }
+          mkdir -p source
+          curl --fail --silent --show-error --location \
+            -H "Authorization: Bearer $KENNY_SOURCE_REPO_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            https://api.github.com/repos/banzajeancy099-code/Kenny_football_v4/actions/artifacts/16603426733/zip \
+            -o source/italy-source-archive.zip
+          unzip -t source/italy-source-archive.zip
+
+      - name: Audit existing player affiliations and transfer records
+        run: |
+          set -euo pipefail
+          python -m py_compile scripts/audit/audit_italy_affiliations_transfers.py
+          python scripts/audit/audit_italy_affiliations_transfers.py
+
+      - name: Discover official club archives for compositions, medical notices and coach/roster history
+        if: ${{ inputs.discover_club_sources }}
+        run: |
+          set -euo pipefail
+          python -m py_compile scripts/audit/discover_italy_club_archives.py
+          python scripts/audit/discover_italy_club_archives.py
+
+      - name: Download official FIGC documents and Inter transfer announcements
+        if: ${{ inputs.collect_figc_and_club_corroboration }}
+        run: |
+          set -euo pipefail
+          python -m py_compile scripts/audit/corroborate_italy_official_sources.py
+          python scripts/audit/corroborate_italy_official_sources.py
+
+      - name: Build four-domain collection status and limitations
+        if: always()
+        shell: bash
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          p = Path("data/italie/collecte_historique")
+          p.mkdir(parents=True, exist_ok=True)
+          lines = [
+            "# Exécution de collecte historique — quatre domaines Serie A",
+            "",
+            "Périmètre : 2023/24, 2024/25 et 2025/26.",
+            "",
+            "Ce workflow récupère les archives d'affiliation déjà conservées, audite les occurrences de mercato, découvre les URL d'archives officielles des clubs et extrait les documents FIGC ainsi que les annonces officielles Inter.",
+            "",
+            "## Statut par domaine",
+            "",
+            "- Compositions : URL officielles de clubs découvertes comme candidates ; aucune composition n'est déclarée collectée tant que le document ou endpoint et son rattachement au match ne sont pas vérifiés.",
+            "- Blessures/suspensions : découverte des archives de clubs et documents disciplinaires ; les mentions détectées restent des candidates à revue humaine, sans diagnostic ni intervalle inventé.",
+            "- Entraîneurs : les métadonnées historiques existantes sont des indices ; les archives officielles de clubs sont découvertes pour corroborer les mandats. Aucune date de prise de fonction n'est inférée.",
+            "- Affiliations/mercato : archive source existante auditée ; les dates FIGC de mandats d'agents et les annonces de clubs restent des preuves secondaires/publications, jamais automatiquement des dates effectives de transfert.",
+            "",
+            "## Garde-fous",
+            "",
+            "- Aucun appel Bzzoiro ni aucune clé API sportive.",
+            "- Aucune cote, donnée financière, montant de transfert, salaire ou valeur marchande intégrés.",
+            "- Aucune certification H-3 à partir de la date de collecte, HTTP Date, Last-Modified ou simple date d'annonce.",
+            "- Les données post-match/rétrospectives ne deviennent pas des prédicteurs pré-match.",
+            "- Aucun entraînement KTE, aucune écriture Neon, aucun déploiement et aucune promotion en production.",
+            "",
+            "Les sorties de cette exécution sont des archives et registres de collecte/corroboration. Les domaines incomplets restent explicitement incomplets."
+          ]
+          (p / "RAPPORT_EXECUTION_COLLECTE_QUATRE_DOMAINES.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+          PY
+
+      - name: Upload collected archives, registers and reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: italy-serie-a-four-domains-collection
+          path: |
+            source/italy-source-archive.zip
+            data/italie/
+          if-no-files-found: warn
+          retention-days: 90
