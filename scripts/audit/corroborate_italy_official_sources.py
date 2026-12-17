@@ -25,7 +25,7 @@ def norm(s):
  return re.sub(r"[^a-z0-9]+"," ",s).strip()
 def get(url):
  req=urllib.request.Request(url,headers={"User-Agent":"KennyFootballResearch/1.0 (read-only source audit)"})
- with urllib.request.urlopen(req,timeout=60) as r:return r.read()
+ with urllib.request.urlopen(req,timeout=18) as r:return r.read()
 # Roster snapshot names are used only to attach source IDs to exact name candidates.
 roster=[]
 with open(ROOT/"AUDIT_AFFILIATIONS_JOUEURS_ITALIE.csv",encoding="utf-8-sig",newline="") as f:
@@ -94,7 +94,7 @@ with open(ROOT/"FIGC_MANDATE_CORROBORATION_CANDIDATES.csv","w",encoding="utf-8",
 # Official Inter transfer-news index; pages are dated announcements, not transfer-effective dates.
 inter_rows=[]
 for season,base in INTER.items():
- for page_no in range(1,9):
+ for page_no in range(1,3):
   url=base+(f"&page={page_no}" if "?" in base else f"?page={page_no}")
   try: html=get(url)
   except Exception as e:
