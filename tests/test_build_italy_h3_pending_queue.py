@@ -57,7 +57,7 @@ class H3QueueBuilderTests(unittest.TestCase):
 
     def test_csv_rows_are_separate_and_keep_missing_values(self):
         outer = make_zip({
-            "players_2024_25.csv": b"player_id,minutes,goals\\n11,90,1\\n12,,0\\n"
+            "players_2024_25.csv": b"player_id,minutes,goals\n11,90,1\n12,,0\n"
         })
         output = io.BytesIO()
         count = builder.process_zip(
