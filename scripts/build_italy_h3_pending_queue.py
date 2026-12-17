@@ -222,7 +222,7 @@ def main():
             "training_performed": False, "neon_writes_performed": False,
             "workflow_run_started_at_utc": datetime.now(timezone.utc).isoformat(),
         }
-        out.write((json.dumps(manifest, separators=(",", ":")) + "\\n").encode())
+        out.write((json.dumps(manifest, separators=(",", ":")) + "\n").encode())
         for repo, ids, token in (
             (PUBLIC_REPO, sorted(PUBLIC_ARTIFACT_IDS), public_token),
             (PRIVATE_REPO, sorted(PRIVATE_ARTIFACT_IDS), private_token),
