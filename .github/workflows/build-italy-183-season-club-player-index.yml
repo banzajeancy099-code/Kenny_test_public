@@ -1,0 +1,44 @@
+name: Build Italy 183 season-club-player index
+on:
+  push:
+    branches:
+      - audit/italy-serie-a-2023-2026-consolidation
+    paths:
+      - scripts/audit/build_italy_183_season_club_player_index.py
+      - .github/workflows/build-italy-183-season-club-player-index.yml
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: write
+jobs:
+  build-and-record:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: audit/italy-serie-a-2023-2026-consolidation
+      - name: Download consolidated source artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 50011002561 --repo ${{ github.repository }} --name kte-h3-pending-data-queue --dir source
+          test -s source/kte_h3_pending_data_queue.jsonl.gz
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build and validate index; append to master register
+        run: python scripts/audit/build_italy_183_season_club_player_index.py
+      - name: Commit generated index and master register
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/italie/INDEX_RATTACHEMENT_183_SAISONS_CLUBS_JOUEURS.csv data/italie/marque_italienne.md
+          git commit -m "Index 183 records by Italy season club and players"
+          git push origin HEAD:audit/italy-serie-a-2023-2026-consolidation
+      - name: Upload index artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: italy-183-season-club-player-index
+          path: data/italie/INDEX_RATTACHEMENT_183_SAISONS_CLUBS_JOUEURS.csv
+          if-no-files-found: error
+          retention-days: 90
