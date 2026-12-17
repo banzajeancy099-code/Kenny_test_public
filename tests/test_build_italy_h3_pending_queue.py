@@ -3,6 +3,9 @@ import importlib.util
 import io
 import json
 import unittest
+import urllib.error
+from email.message import Message
+from unittest.mock import patch
 import zipfile
 
 SPEC = importlib.util.spec_from_file_location(
@@ -21,6 +24,27 @@ def make_zip(files):
 
 
 class H3QueueBuilderTests(unittest.TestCase):
+    def test_artifact_redirect_downloads_signed_url_without_forwarding_auth(self):
+        headers = Message()
+        headers["Location"] = "https://storage.example/signed-artifact"
+        redirect = urllib.error.HTTPError(
+            "https://api.github.com/artifact.zip", 302, "Found", headers, None
+        )
+
+        class RedirectingOpener:
+            def open(self, request, timeout=0):
+                self.request = request
+                raise redirect
+
+        opener = RedirectingOpener()
+        with patch.object(builder.urllib.request, "build_opener", return_value=opener):
+            with patch.object(builder.urllib.request, "urlopen", return_value=io.BytesIO(b"PK\\x03\\x04archive")) as storage:
+                blob = builder.download_artifact("owner/repo", 123, "secret-token")
+
+        self.assertEqual(blob, b"PK\\x03\\x04archive")
+        self.assertEqual(storage.call_args.args[0], "https://storage.example/signed-artifact")
+        self.assertNotIn("Authorization", storage.call_args.kwargs)
+
     def test_artifact_16784802194_is_scoped_to_public_repository(self):
         self.assertIn(16784802194, builder.PUBLIC_ARTIFACT_IDS)
         self.assertNotIn(16784802194, builder.PRIVATE_ARTIFACT_IDS)
