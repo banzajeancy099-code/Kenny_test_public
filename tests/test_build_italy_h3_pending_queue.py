@@ -38,10 +38,10 @@ class H3QueueBuilderTests(unittest.TestCase):
 
         opener = RedirectingOpener()
         with patch.object(builder.urllib.request, "build_opener", return_value=opener):
-            with patch.object(builder.urllib.request, "urlopen", return_value=io.BytesIO(b"PK\\x03\\x04archive")) as storage:
+            with patch.object(builder.urllib.request, "urlopen", return_value=io.BytesIO(b"PK\x03\x04archive")) as storage:
                 blob = builder.download_artifact("owner/repo", 123, "secret-token")
 
-        self.assertEqual(blob, b"PK\\x03\\x04archive")
+        self.assertEqual(blob, b"PK\x03\x04archive")
         self.assertEqual(storage.call_args.args[0], "https://storage.example/signed-artifact")
         self.assertNotIn("Authorization", storage.call_args.kwargs)
 
