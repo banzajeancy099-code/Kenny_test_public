@@ -394,8 +394,8 @@ Fichier structuré complet : [INDEX_RATTACHEMENT_183_SAISONS_CLUBS_JOUEURS.csv](
 Le CSV d'index rattache les joueurs au **record source** dans lequel ils apparaissent. Ce rattachement est une relation de provenance, pas une certification de leur appartenance effective au club pendant toute la saison historique.
 
 Contrôle effectué sur les 2 531 joueurs listés dans les 60 snapshots d'effectifs :
-- 1 720 enregistrements présentent un `items[].current_club.id` différent du `payload.club_id` du snapshot parent.
-- 811 présentent le même identifiant.
+- 1 782 enregistrements présentent un `items[].current_club.id` différent du `payload.club_id` du snapshot parent.
+- 749 présentent le même identifiant.
 - Les champs `current_club` sont donc contradictoires avec le club parent dans une part importante des lignes et ne doivent pas être interprétés comme une affiliation historique fiable.
 - Les éléments de transferts contiennent les joueurs, le sens arrivée/départ et certains clubs d'origine/destination, mais aucun champ de date de mouvement dans les objets examinés.
 
