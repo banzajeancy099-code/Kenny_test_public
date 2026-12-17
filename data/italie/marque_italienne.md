@@ -854,3 +854,14 @@ Les champs `joined`, les dates de mandat FIGC, les dates de publication des anno
 Fichiers : [AUDIT_OPERATIONNEL_LACUNES_SERIE_A.md](AUDIT_OPERATIONNEL_LACUNES_SERIE_A.md) et [REGISTRE_OPERATIONNEL_LACUNES_SERIE_A.csv](REGISTRE_OPERATIONNEL_LACUNES_SERIE_A.csv).
 
 **Portée de cette étape :** consolidation documentaire et définition des récupérations ciblées, pas récupération effective des valeurs. Les opérations fournisseur et les recalculs complets des CSV sources restent à exécuter. H-3 certifié : **0**. Aucun payload brut modifié, aucun appel fournisseur supplémentaire, aucun entraînement KTE, aucune écriture Neon, aucun déploiement ni fusion de PR. Les exclusions de cotes, H2H, amicaux, coupes et données financières sont maintenues.
+
+
+## 25. Résultats de la récupération xG event 1428 et audit exhaustif équipe-match
+
+Workflow GitHub Actions réussi : [run 50064800600](https://github.com/banzajeancy099-code/Kenny_test_public/actions/runs/50064800600), artefact [17120574920](https://github.com/banzajeancy099-code/Kenny_test_public/actions/runs/50064800600/artifacts/17120574920). Le probe ciblé a effectué deux appels Bzzoiro (détail + statistiques). L'identité de l'événement 1428 correspond exactement entre archive et API. Le xG extérieur `stats.away.xg.actual` et son indicateur `estimated` restent nulls dans l'archive comme dans la réponse live ; aucune valeur n'a été récupérée. Ne pas remplacer ce null par zéro ou par une autre source. Cette réponse est post-match et ne certifie pas H-3.
+
+L'audit exhaustif en lecture seule a contrôlé les 1 140 fichiers de match, soit 380 matchs et 760 observations équipe-match par saison. Il a trouvé 67 métriques distinctes en 2023/24, 69 en 2024/25 et 73 en 2025/26, sans erreur technique signalée. Métriques présentant au moins une clé absente ou un null : 24, 19 et 24 selon les saisons. Totaux de cellules absentes : 9 182, 4 610 et 7 302 ; nulls explicites : 46, 36 et 52.
+
+Couverture des métriques xG numériques : 760/760 en 2023/24, 760/760 en 2024/25 et 759/760 en 2025/26. Le champ `xg.estimated` est un indicateur booléen, pas une valeur xG numérique. L'événement 1428 confirme l'unique null xG signalé en 2025/26. Les métriques à faible couverture sont des candidats à investigation, pas des données garanties récupérables.
+
+Rapport détaillé : [RESULTATS_RECUPERATION_XG_1428_ET_AUDIT_EXHAUSTIF_EQUIPE_MATCH.md](RESULTATS_RECUPERATION_XG_1428_ET_AUDIT_EXHAUSTIF_EQUIPE_MATCH.md). Les CSV détaillés et le payload filtré sont conservés dans l'artefact GitHub Actions. Aucune archive brute n'a été modifiée. Cotes, H2H et champs interdits exclus. H-3 certifié : **0**. Aucun entraînement KTE, aucune écriture Neon, aucun déploiement ni fusion de PR.
