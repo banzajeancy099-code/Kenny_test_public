@@ -81,7 +81,7 @@ for year,url in PDFS.items():
   figc_rows.append({
    "source_year":year,"source_url":url,"pdf_page":pno,
    "mandate_signature_date":date,"club_text":club,
-   "player_name_candidate":tail.split(" ")[0:5] and " ".join(tail.split(" ")[:5]),
+   "player_and_agent_text_after_club":tail,
    "matched_roster_player_ids":";".join(sorted({x["player_id"] for x in candidates if x["player_id"]})),
    "matched_roster_seasons":";".join(sorted({x["season"] for x in candidates})),
    "matched_roster_clubs":";".join(sorted({x["snapshot_club"] for x in candidates})),
@@ -137,6 +137,9 @@ with open(ROOT/"INTER_OFFICIAL_TRANSFER_NEWS_INDEX.csv","w",encoding="utf-8",new
  w=csv.DictWriter(f,fieldnames=fields);w.writeheader();w.writerows(cleaned)
 figc_matched=sum(r["exact_roster_name_match"]=="true" for r in figc_rows)
 figc_club_matched=sum(r["exact_name_and_club_snapshot_match"]=="true" for r in figc_rows)
+figc_unique_ids={pid for r in figc_rows for pid in r["matched_roster_player_ids"].split(";") if pid}
+figc_club_unique_ids={pid for r in figc_rows if r["exact_name_and_club_snapshot_match"]=="true" for pid in r["matched_roster_player_ids"].split(";") if pid}
+inter_unique_ids={pid for r in cleaned for pid in r["matched_roster_player_ids"].split(";") if pid}
 inter_matched=sum(r["match_status"]=="EXACT_TITLE_NAME_MATCH" for r in cleaned)
 lines=[
  "# Corroboration externe Italie — extraction FIGC et annonces officielles Inter","",
@@ -149,12 +152,14 @@ lines=[
  f"- Lignes datées extraites : **{len(figc_rows)}**.",
  f"- Lignes avec correspondance exacte de nom à un ou plusieurs joueurs des snapshots : **{figc_matched}**.",
  f"- Lignes avec correspondance exacte du nom et du club FIGC avec un snapshot : **{figc_club_matched}**.",
+ f"- Identifiants de joueurs distincts reliés par nom exact : **{len(figc_unique_ids)}** ; par nom + club : **{len(figc_club_unique_ids)}**.",
  f"- Correspondance exacte signifie uniquement égalité des tokens du nom dans le préfixe joueur de la ligne extraite ; elle ne certifie pas le club historique.",
  "- Fichier détaillé : [FIGC_MANDATE_CORROBORATION_CANDIDATES.csv](FIGC_MANDATE_CORROBORATION_CANDIDATES.csv).",
  "- Textes PDF extraits : FIGC_SERIE_A_TRANSAZIONI_2023_EXTRACTED.txt, FIGC_SERIE_A_TRANSAZIONI_2024_EXTRACTED.txt, FIGC_SERIE_A_TRANSAZIONI_2025_EXTRACTED.txt.","",
  "## Annonces officielles Inter","",
  f"- Entrées de l'index après dédoublonnage strict URL/titre : **{len(cleaned)}**.",
  f"- Titres avec correspondance exacte d'un nom du registre joueur : **{inter_matched}**.",
+ f"- Identifiants de joueurs Inter distincts retrouvés dans ces titres : **{len(inter_unique_ids)}**.",
  "- Les résultats sont des annonces de club et ne couvrent que l'Inter ; ils ne sont pas extrapolés aux autres clubs.",
  "- Fichier détaillé : [INTER_OFFICIAL_TRANSFER_NEWS_INDEX.csv](INTER_OFFICIAL_TRANSFER_NEWS_INDEX.csv).","",
  "## Décision de qualité","",
@@ -167,5 +172,5 @@ lines=[
  "- Aucun entraînement KTE, aucune écriture Neon, aucun appel Bzzoiro, aucun déploiement et aucune fusion de PR."
 ]
 (ROOT/"CORROBORATION_EXTERNE_ITALIE_RAPPORT.md").write_text("\n".join(lines)+"\n",encoding="utf-8")
-print(f"FIGC_ROWS={len(figc_rows)} FIGC_EXACT_ROSTER_MATCHES={figc_matched} FIGC_NAME_AND_CLUB_MATCHES={figc_club_matched}")
-print(f"INTER_INDEX_ROWS={len(cleaned)} INTER_EXACT_TITLE_MATCHES={inter_matched}")
+print(f"FIGC_ROWS={len(figc_rows)} FIGC_EXACT_ROSTER_MATCHES={figc_matched} FIGC_NAME_AND_CLUB_MATCHES={figc_club_matched} FIGC_UNIQUE_IDS={len(figc_unique_ids)} FIGC_CLUB_UNIQUE_IDS={len(figc_club_unique_ids)}")
+print(f"INTER_INDEX_ROWS={len(cleaned)} INTER_EXACT_TITLE_MATCHES={inter_matched} INTER_UNIQUE_IDS={len(inter_unique_ids)}")
