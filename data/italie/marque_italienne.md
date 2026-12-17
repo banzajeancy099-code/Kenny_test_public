@@ -777,3 +777,46 @@ Les 5 métadonnées multi-saisons sont : le journal de collecte historique (2023
 Les 6 lignes DataFC sont trois types de fichiers (rapport pilote, résultat de recherche, signature de fonctions) présents dans deux artefacts du même run 49897710313. Il s'agit de deux copies de traces du même pilote, pas de deux collectes saisonnières indépendantes. Le fournisseur a répondu HTTP 403 après une requête ; aucun jeu de saison n'a été récupéré. Le périmètre « Italy / Serie A » décrit seulement la découverte visée, pas une saison de données.
 
 Le rapport détaillé est AUDIT_COMPLEMENTAIRE_11_METADONNEES_ITALIE.md. Bilan des 334 inchangé : 323 saisons uniques, 5 métadonnées multi-saisons documentées, 6 métadonnées non saisonnières documentées, 0 non examinée. Certification H-3 : 0. Aucune donnée brute modifiée, aucun entraînement, aucune écriture Neon, aucun déploiement et aucun nouvel appel Bzzoiro ou DataFC.
+
+
+## 22. Audit croisé — rattachement saisonnier des 11 métadonnées
+
+Un audit croisé des six artefacts sources a été réalisé pour déterminer comment relier les 11 métadonnées sans saison unique aux données saisonnières existantes. Les ZIP ont été téléchargés et les fichiers internes contrôlés ; les chemins, champs de saison, identifiants de saison et inventaires ont été rapprochés. Aucun appel fournisseur supplémentaire n'a été effectué.
+
+### 22.1 Décision de rattachement
+
+| Métadonnée | Périmètre vérifié | Mode de rattachement |
+|---|---|---|
+| Journal de collecte historique — artifact 17029916498 | 2023/24 (season_id 356), 2024/25 (357), 2025/26 (358) ; 380 événements par saison | Une entrée documentaire unique reliée aux trois nœuds saisonniers. Les événements individuels restent rattachés selon leur payload saisonnier. |
+| Journal de récupération équipe-joueur — artifact 17039559991 | 2024/25 (357) et 2025/26 (358) ; 20 fichiers équipe par saison | Une entrée documentaire unique reliée aux deux saisons. Les 40 fichiers d'équipe sous-jacents sont rattachés individuellement à leur saison. Aucun rattachement 2023/24. |
+| Rapport d'audit typé — artifact 17045287054 | Trois saisons ; 380 matchs et 760 observations équipe-match par saison | Rapport lié aux trois saisons comme synthèse. Les CSV d'inventaire gardent leur propre saison, match, équipe et métrique. |
+| Rapport Football Charts — artifact 17049769296 | 380 résultats par saison sur les trois saisons | Liens au niveau agrégat de saison uniquement. Pas de jointure match par match : identifiant stable absent sur les 1 140 lignes. |
+| Journal Football Charts — artifact 17049769296 | Même audit et mêmes trois saisons | Pièce jointe du rapport JSON, pas une source indépendante ni une seconde collecte. |
+| Six fichiers DataFC — artifacts 17045228366 et 17046341561 | Découverte Italy / Serie A ; aucune saison récupérée | Rattachement au registre de découverte du championnat uniquement. Aucun lien saisonnier. Les deux artefacts sont des copies du même pilote (run 49897710313), bloqué HTTP 403. |
+
+### 22.2 Contrôles détaillés
+
+- L'archive historique contient 1 140 fichiers événement JSON : 380 dans chacun des dossiers 2023/24, 2024/25 et 2025/26. Les payloads contrôlés concordent sur `league_id=4`, `season_id` et `season_label`.
+- L'archive équipe-joueur contient 40 fichiers équipe : 20 pour 2024/25 et 20 pour 2025/26. Les chemins et les payloads concordent sur les identifiants 357 et 358. Les rapports restent `COLLECTED_EXPLORATORY_NOT_CERTIFIED` et rétrospectifs.
+- L'audit typé couvre 380 matchs et 760 observations équipe-match par saison, avec 67, 69 et 73 clés statistiques distinctes. Son contrôle xG 2025/26 échoue à 759/760 pour `xg.estimated` et `xg.actual` ; l'intégrité globale n'est pas validée.
+- Football Charts décrit 1 140 résultats, 380 par saison, mais sans identifiant stable, score HT, temps de but, statistiques détaillées ou date de publication. Le rattachement reste agrégé par saison.
+- DataFC a renvoyé HTTP 403 à la recherche Serie A. Aucun `tournament_id`, `season_id` ni dataset saisonnier n'a été récupéré. Les signatures de fonctions ne sont pas des données saisonnières.
+
+### 22.3 Règle de modélisation des liens
+
+Ne pas forcer une saison unique dans le champ `season` d'un document multi-saisons. Utiliser un lien relationnel avec :
+- `season` pour une observation réellement mono-saison ;
+- `season_scope` pour la liste des saisons couvertes par un rapport ou journal ;
+- `season_status` : `SINGLE_SEASON`, `MULTI_SEASON` ou `NOT_RETRIEVED` ;
+- `attachment_level` : `MATCH`, `TEAM_SEASON`, `SEASON_SUMMARY` ou `COMPETITION_DISCOVERY` ;
+- les références d'artefact, workflow et chemin source conservées sans altération.
+
+Un rapport multi-saisons reste une seule source avec plusieurs liens saisonniers ; ne pas le dupliquer en plusieurs observations. Les six fichiers DataFC restent attachés à une entrée de découverte du championnat avec `season_scope=[]` et `season_status=NOT_RETRIEVED`.
+
+Registre ligne par ligne : [REGISTRE_RATTACHEMENT_11_METADONNEES_SAISONS_ITALIE.csv](REGISTRE_RATTACHEMENT_11_METADONNEES_SAISONS_ITALIE.csv). Rapport détaillé : [AUDIT_CROISE_RATTACHEMENT_11_METADONNEES_SAISONS_ITALIE.md](AUDIT_CROISE_RATTACHEMENT_11_METADONNEES_SAISONS_ITALIE.md).
+
+### 22.4 Bilan et limites
+
+Les 5 métadonnées multi-saisons sont maintenant reliées aux saisons effectivement couvertes, au bon niveau documentaire. Les 6 métadonnées DataFC restent sans saison, car aucune donnée de saison n'a été reçue. Les 11/11 ont un mode de rattachement défini ; aucune observation sportive supplémentaire n'a été créée.
+
+Cette classification n'établit pas de disponibilité pré-match et ne change pas la certification H-3 : **0 variable certifiée H-3**. Aucun payload brut n'a été modifié ; aucun entraînement KTE, aucune écriture Neon, aucun déploiement et aucun nouvel appel Bzzoiro/DataFC n'ont été effectués.
