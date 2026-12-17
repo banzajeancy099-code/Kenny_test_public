@@ -452,3 +452,39 @@ L'effectif AC Milan 2023/24 fournit une preuve primaire de liste de joueurs du c
 7. Ces sources publiques ne démontrent aucune disponibilité H-3 pour les prédicteurs d'un match ; H-3 certifié reste **0**.
 
 **État de l'opération :** inventaire des références externes établi ; corroboration nominative exhaustive non encore effectuée. Les CSV d'affiliations et de mouvements demeurent des registres de contrôle, pas des données historiques certifiées. Aucun entraînement KTE, aucune écriture Neon, aucun appel Bzzoiro, aucun déploiement et aucune fusion de PR.
+
+
+## 17. Corroboration externe FIGC et annonces officielles (GitHub Actions)
+
+- Workflow : [Corroborate Italy roster records with official FIGC and Inter sources](https://github.com/banzajeancy099-code/Kenny_test_public/actions/runs/50026625554).
+- Artefact : [italy-official-source-corroboration](https://github.com/banzajeancy099-code/Kenny_test_public/actions/runs/50026625554/artifacts/17102287510).
+- Commit des résultats : `7ed86b2`.
+- Registre des sources et URL vérifiées : [REGISTRE_SOURCES_EXTERNES_CORROBORATION.csv](REGISTRE_SOURCES_EXTERNES_CORROBORATION.csv).
+- Rapport : [CORROBORATION_EXTERNE_ITALIE_RAPPORT.md](CORROBORATION_EXTERNE_ITALIE_RAPPORT.md).
+
+### Résultats FIGC
+
+Les PDF officiels « Serie A Transazioni » 2023, 2024 et 2025 ont été téléchargés et extraits en lecture seule.
+
+- **2 401 lignes datées** extraites au total.
+- **1 238 lignes** comportent une correspondance exacte de nom avec au moins un joueur des snapshots.
+- **1 166 lignes** comportent une correspondance exacte du nom et du club FIGC avec au moins un snapshot.
+- Les décomptes sont des lignes de documents, pas des joueurs distincts ni des transferts uniques ; les doublons présents dans les PDF sont conservés.
+- Les textes extraits des trois PDF sont conservés dans les fichiers `FIGC_SERIE_A_TRANSAZIONI_2023_EXTRACTED.txt`, `FIGC_SERIE_A_TRANSAZIONI_2024_EXTRACTED.txt` et `FIGC_SERIE_A_TRANSAZIONI_2025_EXTRACTED.txt`.
+- Le registre détaillé est [FIGC_MANDATE_CORROBORATION_CANDIDATES.csv](FIGC_MANDATE_CORROBORATION_CANDIDATES.csv).
+
+**Limite sémantique :** les dates des PDF sont explicitement des dates de souscription de mandat d'agent sportif. Elles ne sont pas des dates effectives de transfert ni des dates d'inscription fédérale. Même une correspondance nom + club ne certifie pas à elle seule l'affiliation historique.
+
+### Annonces officielles Inter
+
+- **114 entrées datées** indexées après dédoublonnage URL/titre.
+- **50 titres** comportent une correspondance exacte avec un nom de joueur des snapshots Inter.
+- Périmètre limité aux deux premières pages de résultats de chacune des archives 2023/24, 2024/25 et 2025/26 ; ce registre est partiel, non exhaustif.
+- Les dates sont des dates de publication/annonce et non automatiquement des dates effectives de transfert.
+- Registre : [INTER_OFFICIAL_TRANSFER_NEWS_INDEX.csv](INTER_OFFICIAL_TRANSFER_NEWS_INDEX.csv).
+
+### Décision
+
+Ces données sont ajoutées comme **indices de corroboration**, pas comme historique de transferts certifié. Aucune date de mandat FIGC ou date d'annonce Inter n'est convertie en date effective de mouvement. Les affiliations des 2 531 joueurs restent non certifiées dans leur ensemble. Une extraction exhaustive des archives officielles de chaque club et des registres fédéraux reste nécessaire.
+
+H-3 certifié : **0**. Aucun entraînement KTE, aucune écriture Neon, aucun appel Bzzoiro, aucun déploiement et aucune fusion de PR.
