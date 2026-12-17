@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "league": "Italy Serie A",
+  "league_id": 4,
+  "seasons": [
+    "2023/24",
+    "2024/25",
+    "2025/26"
+  ],
+  "match_coverage": {
+    "matches_per_season": 380,
+    "clubs_per_season": 20,
+    "matchdays_per_season": 38,
+    "total_matches": 1140
+  },
+  "transfer_duplicate_decision": {
+    "raw_transfer_rows": 9247,
+    "candidate_groups": 389,
+    "excess_rows": 411,
+    "groups_by_season": {
+      "2023/24": 39,
+      "2024/25": 44,
+      "2025/26": 306
+    },
+    "excess_rows_by_season": {
+      "2023/24": 39,
+      "2024/25": 44,
+      "2025/26": 328
+    },
+    "keep_all_groups": true,
+    "preserve_raw_rows": true,
+    "delete_candidate_rows": false,
+    "delete_matches": false,
+    "delete_matchdays": false,
+    "status": "CANDIDATE_ONLY_PENDING_SOURCE_SEMANTICS_VERIFICATION"
+  },
+  "team_season_statistics": {
+    "files": 60,
+    "teams_per_season": 20,
+    "player_team_rows": {
+      "2023/24": 788,
+      "2024/25": 812,
+      "2025/26": 803
+    },
+    "total_player_team_rows": 2403,
+    "structural_validation": "PASSED",
+    "match_log_reconciliation": "REPORTED_CONSISTENT",
+    "temporal_certification": "NOT_ESTABLISHED",
+    "kte_pre_match_eligibility": "EXCLUDED_PENDING_TEMPORAL_PROOF"
+  },
+  "sources": [
+    {
+      "run_id": 49833693697,
+      "artifact_id": 17029916498,
+      "artifact_name": "kte-italy-bzzoiro-historical-collection"
+    },
+    {
+      "run_id": 49986012644,
+      "artifact_id": 17084998349,
+      "artifact_name": "kte-italy-player-season-recovery",
+      "sha256": "bc331f7000d92c541a65f6a12880279d4a44dc6ace824e6e061acf2a57996627"
+    }
+  ],
+  "prohibited_or_not_performed": [
+    "new Bzzoiro API calls",
+    "Neon writes",
+    "KTE training",
+    "deployment",
+    "raw-data deletion",
+    "match or matchday deletion"
+  ]
+}
