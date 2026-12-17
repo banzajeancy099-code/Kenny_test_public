@@ -43,3 +43,17 @@ Lancer manuellement le workflow **Build H-3 pending data queue** depuis GitHub A
 - Les accès DataFC testés ont retourné HTTP 403.
 - Les 389 groupes / 411 lignes excédentaires de transferts restent des candidats à vérifier, pas des doublons confirmés.
 - Aucun entraînement KTE, écriture Neon ou déploiement n'est autorisé par ce travail.
+
+
+## Mise à jour de périmètre — audit GitHub du 2026-12-17
+
+L'audit étendu est publié ici :
+`docs/audits/H3_GITHUB_DISCOVERY_AUDIT_2026-12-17.md`.
+
+Il a retrouvé des artifacts supplémentaires dans le dépôt source privé `Kenny_football_v4` : recensement Bzzoiro de 4 649 événements, 154 champs de statistiques, ressources joueurs/compositions, lots historiques Grèce/Italie/Japon/Turquie, archives Transfermarkt, ainsi que des preuves OpenFootball et des audits Football Charts.
+
+**Blocage : ne pas lancer le workflow actuel.** Le générateur présent ne lit que cinq artifacts du dépôt public ; il n'intègre pas les artifacts privés ni les ZIP imbriqués. Il doit d'abord être étendu pour lire le dépôt source via `KENNY_SOURCE_REPO_TOKEN`, conserver la provenance, déplier les tableaux JSON, exclure H2H/cotes et les champs financiers, puis séparer les observations post-match des candidates pré-match.
+
+Le recensement de disponibilité Bzzoiro n'est pas une preuve H-3. Les statistiques de match sont post-match ; elles ne peuvent devenir des variables historiques que pour des matchs ultérieurs et après preuve de disponibilité au plus tard à H-3. Les datasets préparés 73 colonnes contiennent des colonnes H2H et une chaîne `temporal_cutoff` déclarative : ils ne doivent pas être réutilisés tels quels.
+
+Aucun run de compilation n'a été lancé pendant l'audit. Aucune API, Neon, entraînement ou déploiement n'a été utilisé.
