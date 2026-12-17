@@ -540,3 +540,213 @@ La phase suivante doit donc vérifier les URL individuellement, classifier le ty
 Cette découverte vient s'ajouter aux audits antérieurs : 1 140 matchs contrôlés sur les trois saisons ; index match-équipe/saison de 160 189 lignes avec contrôles des liens et des clés ; 2 531 profils de joueurs examinés ; 4 214 objets arrivée/départ examinés sans champ de date de mouvement exploitable ; corroboration FIGC et Inter conservée comme indices de portée limitée. Les résultats détaillés et leurs réserves restent ceux des sections antérieures et des rapports/CSV liés ci-dessus.
 
 **H-3 certifié : 0.** La découverte de sitemaps ne modifie pas ce résultat. Aucun entraînement KTE, aucune écriture Neon, aucun appel Bzzoiro, aucun déploiement et aucune fusion de PR n'ont été effectués dans cette étape.
+
+---
+
+## 19. Réconciliation documentaire — données déjà collectées mais insuffisamment décrites dans le registre maître
+
+**Mise à jour : 2026-12-17.** Cette section rapproche le registre maître des audits détaillés, inventaires et artifacts déjà présents dans les dépôts GitHub. Elle complète les sections précédentes sans remplacer les fichiers sources ni additionner des représentations qui décrivent les mêmes événements.
+
+### 19.1 Règle de lecture et prévention des doubles comptes
+
+Les nombres ci-dessous décrivent des objets de nature différente : matchs, observations équipe-match, lignes joueur-match, lignes joueur-club-saison, fichiers, mouvements de mercato ou candidats de rapprochement. Ils ne doivent pas être additionnés pour annoncer un volume global de données.
+
+Statuts à conserver :
+- `COLLECTED_NOT_CERTIFIED` : donnée présente dans une archive, mais non certifiée pour un usage pré-match.
+- `DERIVED_OR_DUPLICATE_VIEW` : représentation dérivée ou autre vue d'une donnée déjà présente ; elle sert au contrôle, pas à compter une nouvelle observation indépendante.
+- `MISSING_NOT_RECOVERED` : valeur absente de toutes les représentations indépendantes effectivement contrôlées.
+- `CANDIDATE_NEEDS_REVIEW` : rapprochement, date ou identité plausible qui exige une validation.
+- `CERTIFIED_H3` : réservé à une donnée dont la disponibilité avant H-3 est démontrée par une preuve indépendante. Aucun élément de ce dossier n'a reçu ce statut.
+
+Les sources brutes, les lignes répétées et les valeurs nulles sont conservées. Aucun doublon candidat n'est supprimé et aucune valeur absente n'est transformée en zéro.
+
+### 19.2 Statistiques équipe-match : inventaire typé déjà collecté
+
+L'audit qualité détaillé `docs/audits/italy_serie_a/data_quality_audit.md` confirme :
+- 1 140 matchs, soit 380 par saison ;
+- 760 observations équipe-match par saison, soit 2 280 observations attendues sur les trois saisons ;
+- 67 clés statistiques aplaties distinctes en 2023/24, 69 en 2024/25 et 73 en 2025/26 ;
+- 158 840 lignes dans le CSV typé multi-registres comparé aux JSON bruts ; aucune divergence de valeur n'a été constatée pour les champs présents dans les deux supports.
+
+Le CSV typé est une représentation de contrôle des JSON, et non une seconde collecte indépendante. Les 21 094 lignes `MISSING_KEY` correspondent à des clés absentes des JSON ; elles ne constituent pas des valeurs récupérées.
+
+Exemples de couverture sur 760 observations équipe-match par saison :
+
+| Métrique | 2023/24 | 2024/25 | 2025/26 |
+|---|---:|---:|---:|
+| `penalty_saves` | 8 | 34 | 44 |
+| `errors_lead_to_a_goal` | 30 | 200 | 210 |
+| `errors_lead_to_a_shot` | 34 | 402 | 442 |
+| `punches` | 72 | 418 | 402 |
+| `high_claims` | 100 | 582 | 584 |
+| `through_balls` | 422 | 480 | 410 |
+
+Les champs `number_of_sprints` et `distance_covered_by_outfield_players` ne sont présents que dans deux observations chacun en 2023/24. En 2025/26, `attack`, `ball_safe` et `dangerous_attack` ne sont présents que dans 100 observations chacun. Les métriques de course et certains champs changent de nom ou de structure selon la saison : leur homogénéité n'est pas établie.
+
+Distinction obligatoire :
+- clé absente du payload ;
+- clé présente avec valeur `null` ;
+- valeur numérique égale à zéro ;
+- valeur booléenne ;
+- valeur textuelle.
+
+Ces états ne sont pas interchangeables. Les 46, 36 et 50 valeurs nulles explicites du champ `offsides` en 2023/24, 2024/25 et 2025/26 restent des nulls.
+
+### 19.3 xG équipe : anomalie isolée déjà localisée
+
+L'audit typé indique :
+- `xg.actual` numérique : 760/760 en 2023/24, 760/760 en 2024/25 et 759/760 en 2025/26 ;
+- `xg.estimated` booléen : 760/760, 760/760 et 759/760 respectivement.
+
+Une seule observation équipe-match est manquante en 2025/26 pour les deux champs : `event_id=1428`, côté extérieur. Le booléen `xg.estimated` est un indicateur et ne doit pas être interprété comme une valeur xG. Aucune autre copie indépendante de la valeur manquante n'a été retrouvée dans les archives contrôlées. Statut : `MISSING_NOT_RECOVERED`, à conserver null.
+
+### 19.4 Journaux individuels et rapprochements joueur-équipe
+
+L'audit qualité confirme les volumes suivants :
+
+| Saison | Fichiers/journaux joueurs | Lignes joueur-match | Joueurs distincts |
+|---|---:|---:|---:|
+| 2023/24 | 753 | 17 698 | 753 |
+| 2024/25 | 765 | 17 704 | 765 |
+| 2025/26 | 772 | 17 775 | 772 |
+| **Total** | **2 290** | **53 177** | — |
+
+Les ensembles de paires `(player_id, event_id)` des journaux et des statistiques individuelles incluses dans les 1 140 matchs correspondent exactement. Aucun doublon de paire joueur-match n'a été trouvé dans les contrôles documentés.
+
+Les 60 fichiers équipe-saison couvrent 20 équipes par saison. Leurs 2 403 paires `(player_id, team_id)` correspondent aux paires joueur-équipe observées dans les journaux :
+- 2023/24 : 788 paires ;
+- 2024/25 : 812 paires ;
+- 2025/26 : 803 paires.
+
+Les agrégats équipe-saison concordent avec les journaux sur les principaux compteurs entiers vérifiés. Les décimales xG/xA peuvent différer à cause des arrondis et exigent une tolérance documentée. Les 60 fichiers équipe-saison, les journaux joueur-match et les statistiques individuelles dans les JSON sont des vues qui se recoupent ; ils ne constituent pas trois collections indépendantes à additionner.
+
+Valeurs nulles importantes dans les journaux :
+- `expected_goals` : 10 794/17 698 en 2023/24, 12 407/17 704 en 2024/25, 12 426/17 775 en 2025/26 ;
+- `expected_assists` : 5 999, 6 032 et 6 123 lignes nulles respectivement.
+
+Les champs avancés de gardien et certaines valeurs normalisées sont nuls sur la totalité ou presque d'une saison. Les valeurs nulles peuvent dépendre du poste, de la couverture du fournisseur ou de la disponibilité du champ ; ne pas les convertir en zéro.
+
+### 19.5 Collecte distincte de statistiques joueur-club par Bzzoiro
+
+Le rapport `docs/KTE_PLAYER_AND_TEAM_IMPACT_2023_24.md` documente une collecte Bzzoiro saisonnière exploratoire multi-championnats, effectuée par 55 requêtes en lecture seule :
+- Italie Serie A : 20/20 clubs, 788 lignes joueur-club, 1 427 mouvements mercato dans le registre rapproché ;
+- Grèce : 14/14 clubs, 478 lignes joueur-club, 605 mouvements ;
+- Turquie — 1. Lig : 18/18 clubs, 687 lignes joueur-club, 1 172 mouvements ;
+- total : 52/52 clubs, 1 953 lignes joueur-club et 3 204 mouvements.
+
+Les 1 953 lignes comportent 1 876 identifiants Bzzoiro distincts. Champs disponibles selon le joueur : apparitions, minutes, note moyenne, buts, passes décisives, tirs, tirs cadrés, passes clés, passes, passes réussies, duels, duels aériens, tacles, interceptions, dégagements, récupérations, fautes, cartons, grosses occasions, xG et xA. La note moyenne est présente pour 1 626 lignes sur 1 953 ; xG et xA sont renvoyés pour les 1 953 lignes. Les zéros restent tels que fournis.
+
+Rapprochement joueur + club exact avec le registre de mouvements :
+- Italie : 542/1 427 (38,0 %) ;
+- Grèce : 292/605 (48,3 %) ;
+- Turquie : 487/1 172 (41,6 %) ;
+- total : 1 321/3 204 (41,2 %), concernant 992 identifiants Transfermarkt distincts.
+
+1 060 lignes statistiques joueur-club sont liées à au moins un mouvement ; 893 ne disposent pas de mouvement exact correspondant dans le registre examiné ; 152 rapprochements proches sont en revue manuelle. Les non-correspondances ne prouvent pas une absence d'impact. Les identifiants Bzzoiro et Transfermarkt restent propres à leurs fournisseurs et ne sont pas interchangeables.
+
+**Limite de périmètre :** ces nombres décrivent le rapport exploratoire 2023/24 multi-championnats et ne doivent pas être présentés comme une nouvelle collecte de 788 lignes pour chacune des trois saisons italiennes. Les 788 lignes italiennes recoupent les données joueur-équipe déjà inventoriées. Totaux de saison rétrospectifs : pas des prédicteurs pré-match tels quels.
+
+### 19.6 Mercato : corpus historique étendu déjà archivé
+
+L'audit qualité des archives de transferts historiques recense 9 247 lignes brutes :
+| Saison de l'archive | Lignes brutes | IDs de transfert uniques | Groupes de répétitions candidates | Lignes excédentaires candidates |
+|---|---:|---:|---:|---:|
+| 2023/24 | 2 889 | 2 889 | 39 | 39 |
+| 2024/25 | 2 930 | 2 930 | 44 | 44 |
+| 2025/26 | 3 428 | 3 428 | 306 | 328 |
+| **Total** | **9 247** | **9 247** | **389** | **411** |
+
+Les groupes candidats sont définis par joueur, date, identifiants de clubs source/destination et type de mouvement. Dans 384 groupes, les noms de clubs diffèrent alors que les identifiants correspondent ; cinq groupes ont aussi des noms normalisés identiques. Ces répétitions restent à examiner, pas à supprimer.
+
+Champs de club incomplets :
+- `from_team_id` manquant : 204 / 207 / 195 lignes par saison ;
+- `to_team_id` manquant : 133 / 88 / 127 lignes ;
+- `from_team_name` vide/manquant : 15 / 17 / 18 lignes ;
+- `to_team_name` vide/manquant : 12 / 11 / 18 lignes.
+
+Les noms de clubs parfois présents sans ID peuvent servir à une recherche de correspondance documentée. Les sorties vers la retraite ou hors du football doivent être distinguées d'un transfert vers un autre club. Ne pas compléter un ID par intuition.
+
+L'audit des profils joueurs et dates de transfert a aussi contrôlé 2 531 profils :
+- 749 identifiants `current_club` concordent avec le club parent de l'instantané ;
+- 1 782 diffèrent ; cette différence ne prouve ni que le profil est erroné ni l'affiliation historique exacte ;
+- 2 200 profils ont un champ `joined`, qui n'est pas accepté comme date effective de transfert ;
+- 4 214 objets d'arrivée/départ examinés, sans champ de date de mouvement exploitable dans ces objets.
+
+Une collecte croisée distincte documentée dans l'audit H-3 a ciblé 5 600 joueurs uniques, 9 414 lignes d'effectif et 5 620 lignes traitées. Elle a produit 1 029 dates d'arrivée candidates et 4 591 dates nulles ou non confirmées. Ce lot multi-championnats est incomplet ; les 1 029 dates ne sont ni toutes italiennes, ni des dates d'annonce prouvées, ni des dates effectives certifiées. Une date `joined` ou une date d'arrivée effective ne doit jamais être confondue avec la date de publication d'une information.
+
+### 19.7 Compositions et statistiques de joueurs par match : ressources déjà recensées
+
+Le recensement Bzzoiro multi-compétitions signale pour l'Italie 1 140/1 140 événements avec statistiques d'équipe, compositions, statistiques joueurs, xG et incidents disponibles dans le recensement. Il s'agit d'indicateurs de disponibilité du fournisseur, pas de preuves de publication historique.
+
+Les données effectivement archivées comprennent :
+- 2 290 journaux individuels italiens de match dans les archives 2023/24–2025/26 ;
+- un audit ciblé distinct sur 27 matchs et 54 appels, contenant des données joueurs et compositions (run 49988324436, artifact 17086666010) ;
+- 60 fichiers de statistiques joueur-équipe-saison.
+
+Les compositions `confirmed` du lot ciblé n'ont pas de timestamp de première publication. Les statistiques joueur-match sont post-match. Aucun de ces éléments ne certifie H-3. Le recensement de disponibilité ne doit pas être compté comme 1 140 nouveaux payloads archivés si les payloads ne sont pas présents dans les artifacts consultés.
+
+### 19.8 Archives mercato officielles : preuves de nature différente
+
+Le registre externe et le rapport de corroboration déjà décrits en section 17 contiennent les documents FIGC 2023, 2024 et 2025 et des index de nouvelles officielles de l'Inter.
+
+L'audit de corroboration a extrait 2 401 lignes datées FIGC, dont 1 238 correspondances exactes de noms et 1 166 correspondances exactes nom + club. Ce sont des lignes de documents, pas des transferts uniques. La date FIGC est la date de signature du mandat d'agent, et non automatiquement la date d'annonce publique, d'enregistrement fédéral ou d'effet du transfert.
+
+L'index Inter comporte 114 entrées datées après déduplication et 50 correspondances exactes de noms. Seules les deux premières pages de chaque archive saisonnière ont été examinées : couverture partielle. La date d'une nouvelle Inter est une date de publication, pas la date effective du mouvement.
+
+Ces sources apportent des indices de corroboration. Elles ne certifient pas à elles seules une affiliation joueur-club sur toute une période ni une disponibilité H-3.
+
+### 19.9 Calendriers, résultats et fournisseurs externes déjà examinés
+
+- **OpenFootball :** 1 140 matchs recensés sur trois saisons, mais 10 scores FT et 104 scores HT manquants dans l'audit. Aucun identifiant stable de match ni statistique avancée. Les horaires de deux saisons ne déclarent pas explicitement le fuseau dans les fichiers contrôlés ; la politique de snapshot historique observée est T-1h, pas H-3.
+- **Football Charts :** 1 140 lignes, 380 par saison ; aucun identifiant stable de match, HT, temps de but, statistique avancée ou `published_at` dans le CSV examiné.
+- **DataFC/SofaScore :** tentative de découverte bloquée par HTTP 403 ; aucune saison exploitable récupérée.
+- **Bzzoiro :** les statistiques de match sont post-match et peuvent être corrigées après le coup de sifflet final. Un payload statistique d'un match source ne peut devenir historique pour un match cible ultérieur qu'après preuve de disponibilité avant le cutoff H-3 du match cible.
+
+Ces constats complètent les sections précédentes sans changer la couverture officielle des 1 140 matchs Serie A.
+
+### 19.10 Jeux pré-calculés et analyses descriptives : usage limité
+
+Des datasets pré-calculés existent pour la Grèce, l'Italie, le Japon et la Turquie, avec calendrier, progression/phases de saison, forme et résultats antérieurs. Ils contiennent aussi des colonnes H2H interdites et des cibles post-match. Leur champ `temporal_cutoff` est une chaîne déclarative, pas un horodatage indépendant.
+
+L'audit collectif 2023/24 porte sur 931 matchs multi-championnats, dont 380 italiens, 20 clubs italiens et 760 observations équipe-match. Il calcule buts, différence de buts, points, victoires/nuls/défaites et clean sheets par club et phase de saison. Ces agrégats sont descriptifs et rétrospectifs ; la comparaison des phases n'est pas ajustée à la force des adversaires et ne démontre aucune causalité.
+
+Sur 102 variables candidates examinées dans cet audit multi-championnats, 0 est certifiée pré-match. Les résultats et scores post-match restent des cibles, jamais des prédicteurs du même match. Les colonnes H2H doivent être exclues de toute reprise.
+
+### 19.11 Découverte des archives officielles des clubs : avancement et limite
+
+Le workflow de découverte des sitemaps des clubs italiens a réussi (run 50029567099, artifact 17104528141) :
+- 25 domaines inspectés ;
+- 20 domaines avec au moins un sitemap lisible ;
+- 21 188 URL candidates relevées.
+
+Ces URL sont des candidates de sitemap, pas des pages dont le contenu a été validé. La découverte n'a pas certifié une affiliation, une date de transfert, une composition ou une donnée H-3. Les résultats de la vérification HTTP/HTML ultérieure doivent être documentés séparément après fin du run et inspection de l'artefact. Ne pas présenter une exécution encore en attente comme terminée.
+
+### 19.12 Tableau consolidé : ce qui existe et ce qui manque encore
+
+| Domaine | Déjà collecté / contrôlé | Manque ou validation encore nécessaire |
+|---|---|---|
+| Matchs | 1 140 matchs, 380 par saison ; JSON, dates, équipes et scores contrôlés | Résolution des identifiants incohérents et métadonnées à compléter |
+| Stats équipe-match | 158 840 lignes typées dérivées ; 2 280 observations équipe-match ; 67/69/73 clés par saison | Valeurs absentes, normalisation inter-saisons, unités et sémantique |
+| xG équipe | 1 139 observations avec valeurs xG équipe présentes | Une valeur équipe extérieure manquante, event_id 1428 |
+| Joueurs par match | 53 177 lignes, 2 290 journaux ; paires joueur-match rapprochées | Valeurs nulles, couverture des champs et preuves de disponibilité |
+| Joueur-équipe-saison | 60 fichiers, 2 403 paires joueur-équipe | Ne pas confondre agrégats rétrospectifs et données disponibles avant match |
+| Joueur-club Bzzoiro | 788 lignes Italie dans le rapport exploratoire multi-ligues | Jointures exactes limitées ; 152 rapprochements proches en revue ; couverture de saison à ne pas extrapoler |
+| Transferts | 9 247 lignes, 9 247 IDs uniques | 389 groupes/411 lignes excédentaires candidates ; IDs de clubs incomplets |
+| Profils et affiliations | 2 531 profils contrôlés ; snapshots et champs `joined` | Affiliation historique et dates effectives non certifiées |
+| Dates candidates d'arrivée | Lot croisé multi-ligues : 1 029 candidates, 4 591 nulles/non confirmées | Identifier la part italienne, confirmer l'identité, la sémantique et les dates effectives/publication séparément |
+| Compositions | Disponibilité recensée pour 1 140 événements ; audit ciblé de 27 matchs | Payload exhaustif archivé, source officielle et timestamp de première publication |
+| Sources externes | FIGC, Inter, OpenFootball, Football Charts, tentative DataFC | Couverture partielle, sémantique des dates, fuseaux et preuve H-3 |
+| Preuves temporelles | Champs et références attendus définis ; audits de disponibilité effectués | 0 variable certifiée H-3 ; preuve indépendante par source, valeur et match cible |
+
+### 19.13 Décision documentaire et prochaines étapes
+
+1. Considérer les archives et inventaires cités dans cette section comme déjà collectés ; ne pas relancer une collecte identique avant d'avoir contrôlé leurs fichiers et leur couverture exacte.
+2. Produire un index de provenance par artifact, fichier, saison, match, équipe, joueur et métrique, en gardant les représentations dérivées liées à leur source.
+3. Rapprocher les 9 247 mouvements, les 60 snapshots d'effectifs, les profils joueurs et les preuves FIGC/Inter sans inférer d'affiliation ni de date effective.
+4. Séparer explicitement les dates d'annonce/publication, dates d'enregistrement fédéral, dates effectives et dates de collecte.
+5. Vérifier les compositions officielles et leur première publication ; ne pas assimiler `confirmed` à H-3.
+6. Compléter uniquement les champs réellement absents après rapprochement ; préserver nulls, répétitions candidates et payloads originaux.
+7. Poursuivre la vérification du contenu des URL officielles candidates ; la découverte de sitemap n'est pas une validation de page.
+8. Construire ensuite le registre H-3 match/variable/source avec preuve indépendante.
+
+**Statut final inchangé : 0 variable certifiée H-3.** Cette réconciliation documentaire n'autorise ni entraînement KTE, ni écriture Neon, ni déploiement, ni appel Bzzoiro. Les cotes, le H2H, les amicaux, les coupes et les données financières de mercato restent exclus.
