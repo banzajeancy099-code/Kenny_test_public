@@ -73,3 +73,10 @@
 ## Limite
 
 La présence d'une lacune dans l'archive ne prouve pas que Bzzoiro dispose de la métrique. La disponibilité réelle doit être confirmée sur un lot contrôlé avant d'engager la collecte à grande échelle.
+
+
+## Précisions sur les types de données
+
+- `xg.actual` est une valeur numérique de xG ; son unique lacune identifiée est dans la saison 2025/26.
+- `xg.estimated` est un indicateur booléen dans l'archive auditée, et non une deuxième mesure numérique de xG. Ne pas le convertir en valeur de xG.
+- `distance_covered` et `distance_covered_by_outfield_players` sont conservées comme deux noms de champs distincts tant qu'une preuve de correspondance de schéma n'est pas établie.
