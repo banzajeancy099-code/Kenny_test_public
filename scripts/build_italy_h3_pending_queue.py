@@ -215,7 +215,7 @@ def main():
             "live_tracking_season": "2026/27",
             "h3_rule": "source_available_at_utc <= target_fixture_kickoff_utc - 3 hours",
             "missing_evidence": "null", "default_temporal_eligibility": "NOT_CERTIFIED",
-            "raw_rows_preserved": True, "automatic_deduplication": False,
+            "source_records_preserved_without_merging": True, "prohibited_fields_redacted": True, "automatic_deduplication": False,
             "json_arrays_expanded": True, "nested_zip_recursion": True,
             "forbidden_fields_removed": ["odds", "cotes", "bookmaker", "H2H",
                 "transfer fees", "market values", "spending", "income", "balances"],
