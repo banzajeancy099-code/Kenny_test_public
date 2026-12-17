@@ -417,3 +417,36 @@ Cette réserve s'applique aux 183 enregistrements indexés et doit être conserv
 - Les affiliations historiques restent non certifiées ; les candidats temporels exigent une validation sémantique et une preuve de publication. H-3 certifié : 0.
 - Rapports : [AUDIT_AFFILIATIONS_ET_DATES_TRANSFERTS_ITALIE.md](AUDIT_AFFILIATIONS_ET_DATES_TRANSFERTS_ITALIE.md), [AUDIT_AFFILIATIONS_JOUEURS_ITALIE.csv](AUDIT_AFFILIATIONS_JOUEURS_ITALIE.csv), [AUDIT_DATES_TRANSFERTS_ITALIE.csv](AUDIT_DATES_TRANSFERTS_ITALIE.csv).
 - Aucun entraînement KTE, aucune écriture Neon, aucun appel Bzzoiro, aucun déploiement.
+
+
+## 16. Registre des sources externes pour corroboration historique
+
+Une première recherche de sources externes a identifié des références officielles utiles, mais elle ne constitue pas encore une corroboration ligne par ligne des 2 531 joueurs ni des 4 214 mouvements.
+
+### Sources officielles et portée réelle
+
+| Source | Couverture / contenu | Usage autorisé | Limite |
+|---|---|---|---|
+| FIGC, archivio 2023 — [page](https://www.figc.it/it/full-html?path=/federazione/federazione-trasparente/dati-agenti-sportivi/archivio-2023), [PDF Serie A Transazioni 2023](https://www.figc.it/media/229562/serie-a-transazioni-2023.pdf) | Liste annuelle des transactions pour lesquelles des agents sportifs ont exercé une activité en faveur de clubs de Serie A | Indice daté de relation club/joueur/agent à recouper | Ce n'est pas un registre complet des transferts ou des dates d'enregistrement des joueurs |
+| FIGC, archivio 2024 — [page](https://www.figc.it/it/full-html?path=/federazione/federazione-trasparente/dati-agenti-sportivi/archivio-2024), [PDF Serie A Transazioni 2024](https://www.figc.it/media/265319/serie-a-transazioni-2024.pdf) | Le PDF précise que la liste concerne l'activité des agents sportifs pour les clubs de Serie A pendant 2024 | Indice daté indépendant pour contrôler certains noms et clubs | La date est celle de la transaction/du mandat d'agent ; elle ne doit pas être assimilée automatiquement à la date effective du transfert |
+| FIGC, archivio 2025 — [page](https://www.figc.it/it/full-html?path=/federazione/federazione-trasparente/dati-agenti-sportivi/archivio-2025) | Archive annuelle avec rubrique Serie A Transazioni 2025 | Source à extraire pour la période 2025 | Même réserve de sémantique : mandat d'agent, pas preuve suffisante de transfert effectif |
+| AC Milan — [effectif officiel 2023/24](https://www.acmilan.com/en/roster-archive/men-first-team-archive/acmilan-2023-roster) | Liste officielle de l'effectif de première équipe 2023/24 | Corroborer la présence d'un joueur dans la liste publiée par le club | Une liste d'effectif ne prouve pas la date d'arrivée, le statut d'inscription à chaque journée ou les minutes jouées |
+| Inter — [archives officielles 2023/24, actualités mercato](https://www.inter.it/en/archive/2023-2024?category=transfer-news) | Publications du club datées, incluant annonces de joueurs entrants et sortants | Preuve primaire d'une annonce publiée par le club à la date de l'article | Date d'annonce distincte de la date d'effet/inscription ; couverture propre à l'Inter |
+
+### Exemple de sémantique contrôlée
+
+Le PDF FIGC 2024 se définit explicitement comme une liste des transactions dans lesquelles les agents sportifs ont fourni leurs services aux clubs de Serie A pendant l'année. Il contient des dates, clubs et joueurs. Ces dates sont donc des dates d'activité/mandat d'agent selon la définition FIGC, et non automatiquement des dates de transfert. Elles peuvent servir de signal de corroboration secondaire, jamais de date effective sans une deuxième preuve indépendante.
+
+L'effectif AC Milan 2023/24 fournit une preuve primaire de liste de joueurs du club pour cette saison. Il peut aider à tester les snapshots AC Milan, mais ne doit pas être extrapolé aux autres clubs ni aux autres saisons.
+
+### Règles d'intégration pour la suite
+
+1. Conserver chaque référence avec URL, organisme, type de preuve, date de publication si connue, joueur, club, saison, et extrait/localisateur.
+2. Séparer strictement : date d'annonce, date de mandat d'agent, date d'enregistrement fédéral, date effective du mouvement et date du snapshot.
+3. Une liste de joueurs valide la présence dans une liste à une date/période donnée, pas toute l'affiliation historique de la saison.
+4. Pour certifier une affiliation historique, exiger une preuve primaire du club ou de la ligue/fédération qui couvre la période pertinente, ou deux preuves indépendantes concordantes.
+5. Ne jamais convertir une date FIGC de mandat d'agent en date de transfert sans validation.
+6. Ne pas collecter ni intégrer de montants, salaires, valeurs marchandes, dépenses ou recettes.
+7. Ces sources publiques ne démontrent aucune disponibilité H-3 pour les prédicteurs d'un match ; H-3 certifié reste **0**.
+
+**État de l'opération :** inventaire des références externes établi ; corroboration nominative exhaustive non encore effectuée. Les CSV d'affiliations et de mouvements demeurent des registres de contrôle, pas des données historiques certifiées. Aucun entraînement KTE, aucune écriture Neon, aucun appel Bzzoiro, aucun déploiement et aucune fusion de PR.
