@@ -41,7 +41,7 @@ jobs:
           test -d data/raw/bzzoiro_historical/italy_serie_a/2023_24/events
           test -d data/raw/bzzoiro_historical/italy_serie_a/2024_25/events
           test -d data/raw/bzzoiro_historical/italy_serie_a/2025_26/events
-      - name: Collect missing metric observations for all remaining historical matches
+      - name: Collect missing metric observations for all 1,116 remaining historical matches
         run: |
           set -euo pipefail
           python scripts/collect_italy_serie_a_missing_metrics_mass.py 2>&1 | tee mass_collection.log
