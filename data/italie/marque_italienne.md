@@ -178,3 +178,11 @@ Extraction autonome vérifiée le 2026-12-17. La copie complète est conservée 
 - **334 enregistrements restent non classés** : 5 audits dérivés sans saison structurée, 208 archives sources, 60 instantanés d'effectifs, 60 observations de transfert et 1 journal post-match.
 - Aucune saison n'a été inférée à partir d'un nom de fichier, d'un chemin ou d'un simple nombre d'année. Les originaux n'ont pas été réécrits ; la récupération est documentée dans le rapport. L'index ligne-par-ligne reste à générer comme artefact dérivé.
 - Cette récupération d'identifiants ne certifie aucune variable H-3 : **0 donnée H-3 certifiée**. Aucun entraînement KTE, aucune écriture Neon, aucun appel Bzzoiro et aucun déploiement.
+
+## 12. Audit complémentaire des 334 enregistrements sans saison
+
+Le contrôle du champ supérieur `season` vide a identifié 334 enregistrements. La lecture des payloads permet de retrouver une saison explicite pour 183 d'entre eux : 60 snapshots d'effectifs, 60 observations de transferts et 63 archives sources (60 fiches de club et 3 fiches de compétition). Les 151 autres restent sans saison attribuée : 145 archives sources, 5 rapports/journaux d'audit et 1 journal de récupération post-match.
+
+Rapport détaillé : [AUDIT_334_ENREGISTREMENTS_SANS_SAISON.md](AUDIT_334_ENREGISTREMENTS_SANS_SAISON.md).
+
+Cette récupération est une classification de provenance uniquement. Elle ne certifie pas la disponibilité H-3. Le total de données certifiées H-3 reste à 0. Aucun entraînement, écriture Neon, appel Bzzoiro ou déploiement n'a été effectué.
