@@ -1133,9 +1133,9 @@ Le maître intègre maintenant le fait que les artefacts mercato de 23 dépôts 
 
 Cette section complète les sections 14 à 16; elle ne remplace ni les registres détaillés précédents ni les archives sources et ne constitue pas une certification du mercato historique.
 
-## 20. Récupération transversale du mercato italien — 17 décembre 2026
+## 21. Récupération transversale du mercato italien — 17 décembre 2026
 
-### 20.1 Résultat consolidé GitHub
+### 21.1 Résultat consolidé GitHub
 
 Le workflow [Recover all Italian mercato data from GitHub — run 50092358745](https://github.com/banzajeancy099-code/Kenny_test_public/actions/runs/50092358745) s'est terminé avec `success`. Il a examiné les 23 dépôts répertoriés dans son périmètre et téléchargé 65 archives Actions non expirées dont le nom indiquait un lien possible avec l'Italie, les transferts, le mercato, les arrivées, les affiliations, les effectifs ou les statistiques de joueurs.
 
@@ -1165,7 +1165,7 @@ Répartition telle que fournie par le traitement, sans fusionner artificiellemen
 
 Ces six libellés sont maintenus tels quels dans le compte-rendu. Ils ne doivent pas être fusionnés en trois saisons normalisées sans contrôler chaque ligne et sa provenance.
 
-### 20.2 Fichiers de données intégrés au dépôt
+### 21.2 Fichiers de données intégrés au dépôt
 
 Répertoire : [data/italie/mercato_global/](https://github.com/banzajeancy099-code/Kenny_test_public/tree/audit/italy-serie-a-2023-2026-consolidation/data/italie/mercato_global)
 
@@ -1187,7 +1187,7 @@ Contrôles du dépôt au moment de la mise à jour :
 
 La récupération a identifié des archives dans les deux dépôts contributeurs ci-dessus. Le périmètre n'est pas une preuve que chaque branche, chaque commit historique, chaque dépôt non répertorié ou chaque artefact expiré de GitHub a été inspecté.
 
-### 20.3 Schéma des occurrences et provenance
+### 21.3 Schéma des occurrences et provenance
 
 Le CSV des occurrences expose notamment les champs :
 `season`, `competition`, `direction`, `player_id`, `player_name`, `from_team_id`, `from_team_name`, `to_team_id`, `to_team_name`, `transfer_date_declared`, `date_semantics`, `transfer_type`, `source_repo`, `artifact_id`, `artifact_name`, `source_path`, `source_sha256`, `dedup_key` et `record_json`.
@@ -1196,7 +1196,7 @@ Chaque occurrence doit rester traçable jusqu'au dépôt, à l'artefact, au chem
 
 La vue `transfers_unique.csv` est une vue technique de regroupement, pas une vérité métier certifiée. Les 275 regroupements doivent être considérés comme des occurrences candidates répétées. Avant toute fusion métier définitive, vérifier notamment l'identité du joueur, les identifiants de clubs, la compétition, le sens du mouvement, la saison, le type et les champs de date. Les lignes sans identifiant joueur ou avec clé incomplète exigent un contrôle renforcé.
 
-### 20.4 Sens des dates et statut des mouvements
+### 21.4 Sens des dates et statut des mouvements
 
 Toutes les dates récupérées restent des dates déclarées par les fournisseurs. Le traitement n'a pas démontré que chaque date correspond à :
 - la date d'annonce ou de publication ;
@@ -1205,7 +1205,7 @@ Toutes les dates récupérées restent des dates déclarées par les fournisseur
 
 Ces notions restent séparées. Un champ `joined`, une date ISO, une date de transfert fournie par un agrégateur ou une date d'archive ne devient pas une date effective sans source indépendante et preuve de sémantique. Les données d'effectif instantané ne suffisent pas non plus à reconstituer toutes les affiliations historiques.
 
-### 20.5 Utilisation pour l'analyse des joueurs et des équipes
+### 21.5 Utilisation pour l'analyse des joueurs et des équipes
 
 Ces données servent d'abord à construire la mémoire documentaire du mercato :
 1. établir les mouvements candidats et leur provenance ;
@@ -1216,7 +1216,7 @@ Ces données servent d'abord à construire la mémoire documentaire du mercato :
 
 Un transfert ne prouve pas à lui seul une amélioration, un déclin ou un changement de style collectif. Les statistiques individuelles ou collectives post-match restent des observations rétrospectives : elles ne doivent pas être réutilisées comme variables pré-match du même match.
 
-### 20.6 Certification, exclusions et état opérationnel
+### 21.6 Certification, exclusions et état opérationnel
 
 - Certification H-3 issue de cette récupération mercato : **0**.
 - Dates effectives certifiées par ce seul traitement : **0**.
@@ -1233,7 +1233,7 @@ Un transfert ne prouve pas à lui seul une amélioration, un déclin ou un chang
 ---
 Mise à jour documentaire : 2026-12-17.
 
-### 20.7 Vérification directe des fichiers GitHub lors de la mise à jour du maître
+### 21.7 Vérification directe des fichiers GitHub lors de la mise à jour du maître
 
 Une relecture directe des fichiers de la branche a confirmé le résumé et la réserve de qualité :
 - `summary.json` confirme 12 052 occurrences, 11 777 lignes dédoublonnées, 275 regroupements, 2 469 documents justificatifs, 65 archives et zéro erreur de récupération/lecture.
