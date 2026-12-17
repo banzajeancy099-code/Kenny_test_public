@@ -164,7 +164,7 @@ def process_zip(out, blob, *, repo, aid, aname, runid, archive_label,
             if suffix == "zip" or raw[:4] == b"PK\x03\x04":
                 count += process_zip(out, raw, repo=repo, aid=aid, aname=aname,
                                      runid=runid, archive_label=path,
-                                     chain=chain + (path,), depth=depth+1, budget=budget)
+                                     chain=chain + (archive_label,), depth=depth+1, budget=budget)
             elif suffix == "json":
                 count += emit_json(out, repo, aid, aname, runid, path, raw,
                                    chain + (archive_label,), digest)
