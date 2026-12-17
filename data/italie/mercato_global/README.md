@@ -9,6 +9,6 @@ Produits par le workflow GitHub Actions de récupération des artefacts existant
 - `summary.json` : volumes et limites.
 - `recovery_errors.csv` : erreurs de récupération/lecture.
 
-Les montants, frais, valeurs marchandes, dépenses, recettes et salaires sont exclus récursivement des dérivés. Les dates restent des dates déclarées par le fournisseur, sans certification automatique de date effective. Les snapshots d'effectifs, annonces officielles, mandats FIGC et transferts sont des catégories distinctes et ne prouvent pas à eux seuls une affiliation historique. Aucune preuve H-3 n'est accordée par ce registre.
+Les champs financiers identifiés par leur nom sont filtrés. Un contrôle a toutefois détecté un montant dans une chaîne libre imbriquée (`signed_from.detail`) dans les fichiers actuellement publiés. Le script a été corrigé pour redacter ces textes, mais les fichiers dérivés doivent encore être régénérés et vérifiés avant de les considérer comme exempts de toute donnée financière. Les dates restent des dates déclarées par le fournisseur, sans certification automatique de date effective. Les snapshots d'effectifs, annonces officielles, mandats FIGC et transferts sont des catégories distinctes et ne prouvent pas à eux seuls une affiliation historique. Aucune preuve H-3 n'est accordée par ce registre.
 
 Les archives sources GitHub restent immuables. Aucun entraînement, écriture Neon, déploiement, collecte API additionnelle ou promotion de production n'est effectué.
