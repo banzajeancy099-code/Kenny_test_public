@@ -1,0 +1,54 @@
+name: KTE Italy event 1428 xG and exhaustive team-stat audit
+on:
+  push:
+    paths:
+      - ".github/workflows/kte-italy-event-1428-and-team-audit.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: kte-italy-event-1428-team-audit
+  cancel-in-progress: false
+jobs:
+  targeted-recovery-and-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      BZZOIRO_API_KEY_5: ${{ secrets.BZZOIRO_API_KEY_5 }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          ref: audit/italy-serie-a-2023-2026-consolidation
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: "3.12"
+      - name: Download immutable original Serie A archive
+        uses: actions/download-artifact@v4
+        with:
+          name: kte-italy-bzzoiro-historical-collection
+          github-token: ${{ github.token }}
+          repository: ${{ github.repository }}
+          run-id: 49833693697
+          path: .
+      - name: Compile audit scripts
+        run: python -m py_compile scripts/probe_italy_event_1428_xg.py scripts/audit_italy_team_match_metric_states.py
+      - name: Targeted event 1428 probe (maximum 2 API calls)
+        run: |
+          set -euo pipefail
+          test -n "$BZZOIRO_API_KEY_5"
+          python scripts/probe_italy_event_1428_xg.py --root data/raw/bzzoiro_historical/italy_serie_a --out artifacts/italy_event_1428_xg
+      - name: Exhaustive offline team-match metric audit
+        run: |
+          set -euo pipefail
+          python scripts/audit_italy_team_match_metric_states.py --root data/raw/bzzoiro_historical/italy_serie_a --out artifacts/italy_team_match_metric_audit
+      - name: Upload reports and raw-response comparison
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kte-italy-event-1428-and-team-stat-audit
+          path: |
+            artifacts/italy_event_1428_xg/
+            artifacts/italy_team_match_metric_audit/
+          if-no-files-found: warn
+          retention-days: 90
