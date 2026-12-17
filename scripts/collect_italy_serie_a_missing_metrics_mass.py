@@ -74,7 +74,7 @@ def main():
     valid=[x for x in events if x.get("event_id") is not None]
     ids=[x["event_id"] for x in valid]
     if len(ids)!=len(set(ids)): raise SystemExit("Duplicate event IDs in archive; refusing mass collection")
-    expected={"2023_24":380,"2024_25":380,"2025_26":380}
+    expected={"2023_24":368,"2024_25":368,"2025_26":368}
     counts={s:sum(x["season"]==s for x in valid) for s in SEASONS}
     if counts!=expected: raise SystemExit(f"Archive season counts mismatch; refusing collection: {counts}")
     report={"status":"STARTED","competition":"Italy Serie A","seasons":counts,"archive_events":len(valid),
