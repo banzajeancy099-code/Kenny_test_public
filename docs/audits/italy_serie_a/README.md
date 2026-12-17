@@ -9,7 +9,7 @@ Ce dossier regroupe les décisions et constats des audits de données de la Seri
 - Transferts : 9 247 enregistrements bruts et 389 groupes de répétitions candidates.
 
 ## Inventaire complet des fichiers de données
-Voir [l'inventaire détaillé des deux artefacts GitHub Actions](data_inventory.md) : catégories de fichiers, chemins exacts, volumes par saison, rapports et limites probatoires.
+Voir [l'inventaire détaillé des deux artefacts GitHub Actions](data_inventory.md) : catégories de fichiers, chemins exacts, volumes par saison, rapports et limites probatoires.\n\nVoir aussi le [rapport d'audit qualité des données](data_quality_audit.md) : couverture métrique match par match, xG, rapprochement intégral des journaux joueurs, transferts, doublons candidats et données récupérables dans les archives.
 
 ## Décisions en vigueur
 1. Les 389 groupes de transferts sont conservés.
