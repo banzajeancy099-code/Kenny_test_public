@@ -45,9 +45,9 @@ def main():
    try:
     values=locs(fetch(sm)); sitemap_ok+=1
     for value in values:
-     if value.endswith(".xml") and len(seen)+len(queue)<12 and urlparse(value).netloc.endswith(domain):
+     if value.endswith(".xml") and len(seen)+len(queue)<12 and (urlparse(value).hostname or "").lower() == domain or (urlparse(value).hostname or "").lower().endswith("." + domain):
       queue.append(value)
-     elif urlparse(value).netloc.endswith(domain):
+     elif (urlparse(value).hostname or "").lower() == domain or (urlparse(value).hostname or "").lower().endswith("." + domain):
       page_urls.add(value)
    except Exception as e: errors.append(f"{sm}: {type(e).__name__}")
    time.sleep(0.15)
