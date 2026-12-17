@@ -766,3 +766,14 @@ Les 180 objets de squad/transferts/archives ont été classés à partir de payl
 Ce classement ne transforme pas les snapshots en preuves de présence effective d'un joueur à une date précise, ni les lignes de transferts en dates légales de transfert. Les statistiques collectives restent rétrospectives et descriptives. Aucune variable n'est certifiée H-3 par ce classement ; H-3 reste à zéro. Aucun entraînement KTE, aucune écriture Neon, aucun appel Bzzoiro et aucun déploiement.
 
 Fichiers de preuve : REGISTRE_CLASSEMENT_334_SAISONS_ITALIE.csv, REGISTRE_CLASSEMENT_334_SAISONS_ITALIE_SUMMARY.json et REGISTRE_CLASSEMENT_334_SAISONS_ITALIE.md.
+
+
+## 21. Audit complémentaire des 11 métadonnées sans saison unique
+
+Les 11 lignes non attribuées à une saison unique dans le lot de 334 ont été réexaminées à partir de leurs artefacts sources. Le résultat confirme leur nature documentaire : 5 métadonnées couvrent plusieurs saisons et 6 décrivent un pilote DataFC de découverte sans saison récupérée. Elles ne sont pas des observations sportives incomplètes auxquelles il faudrait imposer une saison.
+
+Les 5 métadonnées multi-saisons sont : le journal de collecte historique (2023/24–2025/26), le journal de récupération équipe-joueur (2024/25–2025/26), le rapport d'audit typé (trois saisons), le rapport Football Charts (trois saisons) et son journal. Le contrôle typé indique 67/69/73 clés statistiques distinctes par saison et un contrôle xG incomplet en 2025/26 (759/760 observations pour les champs concernés) ; l'intégrité globale est donc non validée. Les données équipe-joueur sont explicitement exploratoires et rétrospectives. Football Charts contient 1 140 résultats (380 par saison), sans identifiant de match stable, mi-temps, temps de but, statistiques détaillées ou date de publication ; H-3 n'est pas établi.
+
+Les 6 lignes DataFC sont trois types de fichiers (rapport pilote, résultat de recherche, signature de fonctions) présents dans deux artefacts du même run 49897710313. Il s'agit de deux copies de traces du même pilote, pas de deux collectes saisonnières indépendantes. Le fournisseur a répondu HTTP 403 après une requête ; aucun jeu de saison n'a été récupéré. Le périmètre « Italy / Serie A » décrit seulement la découverte visée, pas une saison de données.
+
+Le rapport détaillé est AUDIT_COMPLEMENTAIRE_11_METADONNEES_ITALIE.md. Bilan des 334 inchangé : 323 saisons uniques, 5 métadonnées multi-saisons documentées, 6 métadonnées non saisonnières documentées, 0 non examinée. Certification H-3 : 0. Aucune donnée brute modifiée, aucun entraînement, aucune écriture Neon, aucun déploiement et aucun nouvel appel Bzzoiro ou DataFC.
