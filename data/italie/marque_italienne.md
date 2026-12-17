@@ -423,6 +423,8 @@ Cette réserve s'applique aux 183 enregistrements indexés et doit être conserv
 
 Une première recherche de sources externes a identifié des références officielles utiles, mais elle ne constitue pas encore une corroboration ligne par ligne des 2 531 joueurs ni des 4 214 mouvements.
 
+Registre structuré des références : [REGISTRE_SOURCES_EXTERNES_CORROBORATION.csv](REGISTRE_SOURCES_EXTERNES_CORROBORATION.csv).
+
 ### Sources officielles et portée réelle
 
 | Source | Couverture / contenu | Usage autorisé | Limite |
