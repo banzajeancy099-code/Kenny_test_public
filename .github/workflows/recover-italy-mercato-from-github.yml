@@ -1,0 +1,41 @@
+name: Recover all Italian mercato data from GitHub artifacts
+
+on:
+  push:
+    branches:
+      - audit/italy-serie-a-2023-2026-consolidation
+    paths:
+      - "scripts/recover_italy_mercato_from_github.py"
+      - ".github/workflows/recover-italy-mercato-from-github.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: recover-italy-mercato-from-github
+  cancel-in-progress: false
+
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout audit branch
+        uses: actions/checkout@v4
+        with:
+          ref: audit/italy-serie-a-2023-2026-consolidation
+          fetch-depth: 0
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install HTTP client
+        run: python -m pip install --disable-pip-version-check requests==2.32.3
+      - name: Validate script
+        run: python -m py_compile scripts/recover_italy_mercato_from_github.py
+      - name: Download, filter, preserve and index Italian mercato records from all accessible repositories
+        env:
+          KENNY_SOURCE_REPO_TOKEN: ${{ secrets.KENNY_SOURCE_REPO_TOKEN }}
+        run: python scripts/recover_italy_mercato_from_github.py
