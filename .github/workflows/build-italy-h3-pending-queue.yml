@@ -2,6 +2,12 @@ name: Build H-3 pending data queue
 
 on:
   workflow_dispatch:
+    inputs:
+      target_ref:
+        description: "Branch containing the builder script"
+        required: true
+        default: "audit/italy-serie-a-2023-2026-consolidation"
+        type: string
 
 permissions:
   actions: read
@@ -14,6 +20,10 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.target_ref }}
+      - name: Confirm builder exists
+        run: test -f scripts/build_italy_h3_pending_queue.py
       - name: Build loss-preserving queue from public and private artifacts
         env:
           GITHUB_TOKEN: ${{ github.token }}
