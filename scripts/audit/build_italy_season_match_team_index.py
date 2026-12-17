@@ -118,7 +118,7 @@ def main():
             raise SystemExit(f"{season}: an event does not have exactly two teams")
         if len(team_ids[season]) != 20:
             raise SystemExit(f"{season}: expected 20 team IDs, got {len(team_ids[season])}")
-        if any((season, eid) not in match_inventory for s, eid in event_teams if s == season):
+        if any((season_key, eid) not in match_inventory for s, eid in event_teams if s == season):
             raise SystemExit(f"{season}: a team-match row has no match inventory record")
 
     manifest = {
