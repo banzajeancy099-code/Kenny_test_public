@@ -457,7 +457,7 @@ L'effectif AC Milan 2023/24 fournit une preuve primaire de liste de joueurs du c
 ## 17. Corroboration externe FIGC et annonces officielles (GitHub Actions)
 
 - Workflow : [Corroborate Italy roster records with official FIGC and Inter sources](https://github.com/banzajeancy099-code/Kenny_test_public/actions/runs/50027145006).
-- Artefact : [italy-official-source-corroboration](https://github.com/banzajeancy099-code/Kenny_test_public/actions/runs/50026625554/artifacts/17103210330).
+- Artefact : [italy-official-source-corroboration](https://github.com/banzajeancy099-code/Kenny_test_public/actions/runs/50027145006/artifacts/17103210330).
 - Commit des résultats : `1200dd5`.
 - Registre des sources et URL vérifiées : [REGISTRE_SOURCES_EXTERNES_CORROBORATION.csv](REGISTRE_SOURCES_EXTERNES_CORROBORATION.csv).
 - Rapport : [CORROBORATION_EXTERNE_ITALIE_RAPPORT.md](CORROBORATION_EXTERNE_ITALIE_RAPPORT.md).
