@@ -165,3 +165,16 @@ Extraction autonome vérifiée le 2026-12-17. La copie complète est conservée 
 - Les partitions sont classées par `record_type` : matchs, observations post-match, audits dérivés, archives sources, transferts, effectifs et agrégats rétrospectifs.
 - ZIP et tous les flux GZIP vérifiés ; 164 066 lignes relues au total.
 - Aucune ligne H-3 certifiée ; cette opération est une segmentation de la file d'audit existante, pas une nouvelle collecte de sources.
+
+
+## 11. Récupération des saisons et relations match/équipe (GitHub)
+
+- Rapport de contrôle : [RECUPERATION_SAISONS_MATCHS_EQUIPES.md](RECUPERATION_SAISONS_MATCHS_EQUIPES.md).
+- Artefact source GitHub vérifié : `17045287054`, workflow `49896488398`.
+- Le SHA-256 du fichier source `team_match_field_inventory.csv` a été recalculé après téléchargement et correspond au SHA enregistré dans la file consolidée.
+- Parmi les 160 194 audits dérivés sans saison supérieure, **160 189 portent une saison structurée dans `payload.season`** : 158 840 lignes d'inventaire métrique match/équipe, 1 140 lignes d'inventaire match et 209 lignes de couverture métrique.
+- Répartition des 160 189 lignes : 51 367 en 2023/24, 52 889 en 2024/25 et 55 933 en 2025/26.
+- Contrôles : 1 140 matchs, 380 par saison ; exactement deux équipes par match ; chaque ligne métrique correspond à un match de l'inventaire ; aucune clé composite dupliquée sur saison/match/équipe/métrique.
+- **334 enregistrements restent non classés** : 5 audits dérivés sans saison structurée, 208 archives sources, 60 instantanés d'effectifs, 60 observations de transfert et 1 journal post-match.
+- Aucune saison n'a été inférée à partir d'un nom de fichier, d'un chemin ou d'un simple nombre d'année. Les originaux n'ont pas été réécrits ; la récupération concerne un index dérivé documenté.
+- Cette récupération d'identifiants ne certifie aucune variable H-3 : **0 donnée H-3 certifiée**. Aucun entraînement KTE, aucune écriture Neon, aucun appel Bzzoiro et aucun déploiement.
