@@ -55,10 +55,51 @@ def dump_csv(p,rows):
         w=csv.DictWriter(f,fieldnames=keys);w.writeheader()
         for x in rows:w.writerow({k:json.dumps(v,ensure_ascii=False) if isinstance(v,(dict,list)) else v for k,v in x.items()})
 
+def normalize_lineup(payload, match, source_url, source_sha, observed):
+    """Extraction prudente des structures de feuilles de match courantes."""
+    rows=[]
+    starter_keys=("starters","startingXI","starting_xi","startingPlayers","starting_players","titulares")
+    bench_keys=("substitutes","substitutePlayers","substitute_players","bench","reserves","substitutesList")
+    def player_row(obj, team, forced_status=None):
+        if not isinstance(obj,dict):return
+        p=obj.get("player") if isinstance(obj.get("player"),dict) else obj
+        name=next((p.get(k) for k in ("displayName","display_name","player_name","name","fullName","shortName") if p.get(k)),None)
+        pid=next((p.get(k) for k in ("playerId","player_id","id","providerId") if p.get(k) is not None),None)
+        if not name and not pid:return
+        starter=obj.get("is_starter",obj.get("isStarter",obj.get("starter")))
+        status=forced_status or ("starter" if starter is True else "substitute" if starter is False else "NOT_CLASSIFIED")
+        rows.append({"match_id":mid(match),"season":season(match),"club_id":team,
+            "player_id":str(pid) if pid is not None else None,"player_name_raw":name,
+            "status":status,"position":obj.get("position") or p.get("position"),
+            "shirt_number":obj.get("shirt_number") or obj.get("shirtNumber") or p.get("shirtNumber"),
+            "formation":None,"source_url":source_url,"source_hash_sha256":source_sha,
+            "observed_at_utc":observed,"validation_status":"REQUIRES_SCHEMA_REVIEW"})
+    def walk(node,team=None):
+        if isinstance(node,list):
+            for item in node:walk(item,team)
+        elif isinstance(node,dict):
+            team=node.get("teamId") or node.get("team_id") or node.get("club_id") or team
+            for key in starter_keys:
+                if isinstance(node.get(key),list):
+                    for item in node[key]:player_row(item,team,"starter")
+            for key in bench_keys:
+                if isinstance(node.get(key),list):
+                    for item in node[key]:player_row(item,team,"substitute")
+            if any(k in node for k in ("is_starter","isStarter","starter")):
+                player_row(node,team)
+            for key,value in node.items():
+                if isinstance(value,(dict,list)):walk(value,team)
+    walk(payload)
+    unique={}
+    for row in rows:
+        key=(row["match_id"],row["club_id"],row["player_id"],row["player_name_raw"],row["status"])
+        unique[key]=row
+    return list(unique.values())
+
 def lineup_run(fixtures,template,out,delay,limit):
     selected=[m for m in fixtures if season(m) in SEASONS and mid(m)]
     if limit:selected=selected[:limit]
-    raw=[];status=[]
+    raw=[];status=[];normalized_all=[]
     for i,m in enumerate(selected,1):
         ident=mid(m);url=template.format(match_id=urllib.parse.quote(ident,safe=""),
             season=urllib.parse.quote(season(m),safe=""),
@@ -68,18 +109,24 @@ def lineup_run(fixtures,template,out,delay,limit):
             p=out/"raw"/"lineups"/(ident+".json");p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(body)
             try:payload=json.loads(body.decode("utf-8-sig"));state="JSON_PARSED"
             except Exception:payload=None;state="NON_JSON_RESPONSE"
+            observed=now()
+            normalized=normalize_lineup(payload,m,final,sha,observed) if payload is not None else []
             raw.append({"match_id":ident,"season":season(m),"source_url":final,"source_hash_sha256":sha,
                 "archive_path":str(p),"payload":payload,"data_state":"VALUE" if payload is not None else "INVALID",
                 "http_date":h.get("date"),"http_last_modified":h.get("last-modified"),
-                "source_available_at_utc":None,"observed_at_utc":now(),"validation_status":"NOT_CERTIFIED_H3",
+                "source_available_at_utc":None,"observed_at_utc":observed,"validation_status":"NOT_CERTIFIED_H3",
                 "review_note":"Date/Last-Modified HTTP ne prouve pas la première disponibilité."})
-            status.append({"match_id":ident,"season":season(m),"status":state,"source_url":final})
+            status.append({"match_id":ident,"season":season(m),"status":state,"source_url":final,
+                           "normalized_player_rows":len(normalized)})
+            normalized_all.extend(normalized)
         except Exception as e:
             status.append({"match_id":ident,"season":season(m),"status":"FETCH_ERROR","source_url":url,
                            "error":type(e).__name__+": "+str(e)})
         print(f"[lineups] {i}/{len(selected)} {ident}: {status[-1]['status']}",flush=True)
         if delay and i<len(selected):time.sleep(delay)
     dump_jsonl(out/"compositions_sources_raw.jsonl",raw)
+    dump_jsonl(out/"compositions_normalisees.jsonl",normalized_all)
+    dump_csv(out/"compositions_normalisees.csv",normalized_all)
     dump_jsonl(out/"compositions_fetch_status.jsonl",status);dump_csv(out/"compositions_fetch_status.csv",status)
 
 class VisibleText(HTMLParser):
