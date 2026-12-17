@@ -4,6 +4,8 @@ import argparse
 import collections
 import gzip
 import hashlib
+import io
+from contextlib import ExitStack
 import json
 import os
 import zipfile
@@ -17,7 +19,7 @@ SEASONS = {"2023_24": "2023/24", "2024_25": "2024/25", "2025_26": "2025/26"}
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--zip", required=True)
+    ap.add_argument("--source", required=True, help="Extracted artifact directory, artifact ZIP, or JSONL.GZ file")
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
     os.makedirs(args.out, exist_ok=True)
@@ -32,15 +34,28 @@ def main():
     match_inventory = set()
     output_rows = 0
 
-    with zipfile.ZipFile(args.zip) as archive:
-        members = [n for n in archive.namelist() if n.endswith("kte_h3_pending_data_queue.jsonl.gz")]
-        if len(members) != 1:
-            raise SystemExit(f"Expected one queue JSONL.GZ member, found {len(members)}")
-        with archive.open(members[0]) as compressed:
-            with gzip.GzipFile(fileobj=compressed) as source:
-                out_path = os.path.join(args.out, "italy_season_match_team_index.jsonl.gz")
-                with gzip.open(out_path, "wt", encoding="utf-8") as target:
-                    for line_no, line in enumerate(source, 1):
+    with ExitStack() as stack:
+        if os.path.isdir(args.source):
+            candidates = []
+            for root, _, files in os.walk(args.source):
+                candidates.extend(os.path.join(root, name) for name in files if name.endswith("kte_h3_pending_data_queue.jsonl.gz"))
+            if len(candidates) != 1:
+                raise SystemExit(f"Expected one extracted queue JSONL.GZ file, found {len(candidates)}")
+            source = stack.enter_context(gzip.open(candidates[0], "rt", encoding="utf-8"))
+        elif zipfile.is_zipfile(args.source):
+            archive = stack.enter_context(zipfile.ZipFile(args.source))
+            members = [n for n in archive.namelist() if n.endswith("kte_h3_pending_data_queue.jsonl.gz")]
+            if len(members) != 1:
+                raise SystemExit(f"Expected one queue JSONL.GZ member, found {len(members)}")
+            compressed = stack.enter_context(archive.open(members[0]))
+            gz = stack.enter_context(gzip.GzipFile(fileobj=compressed))
+            source = stack.enter_context(io.TextIOWrapper(gz, encoding="utf-8"))
+        else:
+            source = stack.enter_context(gzip.open(args.source, "rt", encoding="utf-8"))
+
+        out_path = os.path.join(args.out, "italy_season_match_team_index.jsonl.gz")
+        with gzip.open(out_path, "wt", encoding="utf-8") as target:
+            for line_no, line in enumerate(source, 1):
                         record = json.loads(line)
                         if record.get("league") != "Italy" or record.get("record_type") != "DERIVED_AUDIT_RECORD":
                             continue
