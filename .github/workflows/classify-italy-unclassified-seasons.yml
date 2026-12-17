@@ -1,0 +1,97 @@
+name: Classify 334 Italy season records
+on:
+  push:
+    branches:
+      - audit/italy-serie-a-2023-2026-consolidation
+    paths:
+      - scripts/audit/classify_italy_unclassified_seasons.py
+      - .github/workflows/classify-italy-unclassified-seasons.yml
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: write
+
+concurrency:
+  group: classify-italy-unclassified-seasons
+  cancel-in-progress: false
+
+jobs:
+  classify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout audit branch
+        uses: actions/checkout@v4
+        with:
+          ref: audit/italy-serie-a-2023-2026-consolidation
+          fetch-depth: 0
+
+      - name: Download immutable source queue
+        uses: actions/download-artifact@v4
+        with:
+          name: kte-h3-pending-data-queue
+          repository: banzajeancy099-code/Kenny_test_public
+          run-id: 50011002561
+          github-token: \${{ github.token }}
+          path: input
+
+      - name: Download 2023/24 collective scope evidence
+        uses: actions/download-artifact@v4
+        with:
+          name: kte-2023-24-collective-and-pre-match-audit
+          repository: banzajeancy099-code/Kenny_test_public
+          run-id: 49342066826
+          github-token: \${{ github.token }}
+          path: evidence_collective
+
+      - name: Download historical collection scope evidence
+        uses: actions/download-artifact@v4
+        with:
+          name: kte-italy-bzzoiro-historical-collection
+          repository: banzajeancy099-code/Kenny_test_public
+          run-id: 49833693697
+          github-token: \${{ github.token }}
+          path: evidence_collection
+
+      - name: Download recovery scope evidence
+        uses: actions/download-artifact@v4
+        with:
+          name: kte-italy-team-player-stats-recovery
+          repository: banzajeancy099-code/Kenny_test_public
+          run-id: 49889088657
+          github-token: \${{ github.token }}
+          path: evidence_recovery
+
+      - name: Build and validate classification register
+        run: |
+          python scripts/audit/classify_italy_unclassified_seasons.py \
+            --source input \
+            --evidence-collective evidence_collective \
+            --evidence-collection evidence_collection \
+            --evidence-recovery evidence_recovery \
+            --out output
+
+      - name: Upload classification files
+        uses: actions/upload-artifact@v4
+        with:
+          name: italy-334-season-classification
+          path: output/
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: Commit derived registers only
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p data/italie
+          cp output/REGISTRE_CLASSEMENT_334_SAISONS_ITALIE.csv data/italie/
+          cp output/REGISTRE_CLASSEMENT_334_SAISONS_ITALIE_SUMMARY.json data/italie/
+          git add data/italie/REGISTRE_CLASSEMENT_334_SAISONS_ITALIE.csv data/italie/REGISTRE_CLASSEMENT_334_SAISONS_ITALIE_SUMMARY.json
+          if git diff --cached --quiet; then
+            echo "No derived-register changes."
+          else
+            git commit -m "Classify 334 Italy season records with evidence"
+            git push origin audit/italy-serie-a-2023-2026-consolidation
+          fi
