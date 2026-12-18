@@ -103,5 +103,19 @@
     "2023/24 comparison is match identity and final-score comparison; it does not certify any predictor feature's pre-kickoff availability.",
     "2024/25 and 2025/26 currently have Kenny raw OpenFootball archives but no structured Kenny training_dataset_model.csv in their season folders.",
     "The 2024/25 football.json export omits all 10 Matchday 38 FT scores; the upstream Football.TXT archive in the Kenny repository contains them. The separate patch preserves that discrepancy and the source line references."
-  ]
+  ],
+  "results_only_reference": {
+    "path": "data/training/italy_openfootball_results_reference_2023-24_to_2025-26.json",
+    "total_matches": 1140,
+    "seasons": {
+      "2023-24": 380,
+      "2024-25": 380,
+      "2025-26": 380
+    },
+    "missing_full_time_scores": 0,
+    "duplicate_fixtures": 0,
+    "recovered_scores_from_upstream_txt": 10,
+    "classification": "RESULTS_ONLY_REFERENCE_NOT_TRAINING_DATA",
+    "readback_verified": true
+  }
 }
