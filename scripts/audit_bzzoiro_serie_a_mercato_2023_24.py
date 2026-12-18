@@ -58,7 +58,7 @@ def normalize_identifier(value):
     altering non-numeric identifiers or genuinely fractional values.
     """
     raw = str(value or "").strip()
-    if re.fullmatch(r"[0-9]+\\.0+", raw):
+    if re.fullmatch(r"[0-9]+\.0+", raw):
         return raw.split(".", 1)[0]
     return raw
 
