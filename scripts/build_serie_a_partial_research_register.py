@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
-import csv, io, json, zipfile
+import csv, json
 from pathlib import Path
 
-archive = Path("input-artifact/bzzoiro-serie-a-2023-24-readonly-audit.zip")
+source_csv = Path("input-artifact/bzzoiro_serie_a_2023_24_859_rows.csv")
 sources = json.loads(Path("data/research/serie_a_2023_24_partial_sources.json").read_text(encoding="utf-8"))
-with zipfile.ZipFile(archive) as z:
-    with z.open("bzzoiro_serie_a_2023_24_859_rows.csv") as f:
-        rows = list(csv.DictReader(io.TextIOWrapper(f, encoding="utf-8-sig")))
+with source_csv.open(encoding="utf-8-sig", newline="") as f:
+    rows = list(csv.DictReader(f))
 partial = [r for r in rows if r.get("bzzoiro_audit_status") == "PARTIAL"]
 if len(partial) != 137:
     raise SystemExit(f"Expected 137 PARTIAL rows, found {len(partial)}")
