@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "created_at": "2026-12-18",
+  "competition": "Italy Serie A",
+  "source": "OpenFootball Italy",
+  "source_repository": "https://github.com/openfootball/italy",
+  "license": "CC0-1.0",
+  "target_repository": "banzajeancy099-code/Kenny_test_public",
+  "branch": "kte-training-engines-test",
+  "status": "RAW_ARCHIVES_IMPORTED_AND_READBACK_VERIFIED",
+  "seasons": [
+    {
+      "season": "2023-24",
+      "source_path": "2023-24/1-seriea.txt",
+      "archive_path": "data/training/2023-24/italy/raw/openfootball_serie_a_2023-24.txt",
+      "expected_matches": 380,
+      "match_lines_detected": 380,
+      "characters": 24936,
+      "source_git_blob_sha": "eaefd06daf945d3b8a58c87e90e9fb5794a118d6",
+      "repository_git_blob_sha": "eaefd06daf945d3b8a58c87e90e9fb5794a118d6",
+      "readback_verified": true
+    },
+    {
+      "season": "2024-25",
+      "source_path": "2024-25/1-seriea.txt",
+      "archive_path": "data/training/2024-25/italy/raw/openfootball_serie_a_2024-25.txt",
+      "expected_matches": 380,
+      "match_lines_detected": 380,
+      "characters": 30360,
+      "source_git_blob_sha": "18945c20673ca42b2d985251c2d353744c3104d7",
+      "repository_git_blob_sha": "18945c20673ca42b2d985251c2d353744c3104d7",
+      "readback_verified": true
+    },
+    {
+      "season": "2025-26",
+      "source_path": "2025-26/1-seriea.txt",
+      "archive_path": "data/training/2025-26/italy/raw/openfootball_serie_a_2025-26.txt",
+      "expected_matches": 380,
+      "match_lines_detected": 380,
+      "characters": 45983,
+      "source_git_blob_sha": "1846786ceeab4ed796e3e253f8f9ab82b38fbaa8",
+      "repository_git_blob_sha": "1846786ceeab4ed796e3e253f8f9ab82b38fbaa8",
+      "readback_verified": true
+    }
+  ],
+  "totals": {
+    "expected_matches": 1140,
+    "match_lines_detected": 1140,
+    "readback_verified_files": 3
+  },
+  "verification_notes": [
+    "GitHub source Git blob SHA matches the imported repository blob SHA for each raw file.",
+    "Match-line count is a structural count, not a full semantic audit of every field.",
+    "No SHA-256 was calculated in this step; Git blob SHA is not SHA-256.",
+    "No odds, H2H, friendlies, or cup files were requested or imported.",
+    "No derived training table or imputation was created."
+  ],
+  "controls": {
+    "training": false,
+    "evaluation": false,
+    "neon_writes": false,
+    "deployment": false,
+    "production_promotion": false,
+    "temporal_status": "TEMPORAL_UNVERIFIED",
+    "training_ready": false,
+    "player_statistics_complete": false,
+    "advanced_team_statistics_complete": false
+  },
+  "next_step": "Run a parser-based structural audit for date/time validity, duplicate fixtures, score availability, team normalization, rounds, and postponed/replayed fixtures. Then inspect expanded 2025-26 JSON separately; do not infer expanded fields exist for prior seasons."
+}
