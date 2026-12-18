@@ -9,7 +9,7 @@
   "row_count": 380,
   "feature_count": 88,
   "validation_rule": "All 88 registered candidate features are expected numeric aggregates. Empty or whitespace-only cells count as missing. Non-empty cells that cannot be parsed as finite numbers count as invalid. Zero is a present value. No range/semantic validation is claimed.",
-  "temporal_rule": "Every feature remains TEMPORAL_UNVERIFIED because the evidence registry contains no independent H-3 evidence records. Completeness does not establish pre-kickoff availability.",
+  "temporal_rule": "H-3 evidence is partial and match-specific. Only features with explicit evidence records are partially verified; no full-season or full-feature certification is implied.",
   "features": [
     {
       "feature": "home_prior_matches",
@@ -17,7 +17,9 @@
       "missing": 0,
       "completeness_pct": 100,
       "invalid": 0,
-      "temporal_status": "TEMPORAL_UNVERIFIED"
+      "temporal_status": "PARTIALLY_H3_VERIFIED",
+      "h3_verified_rows": 6,
+      "h3_unverified_rows": 374
     },
     {
       "feature": "home_prior_points_avg",
@@ -25,7 +27,9 @@
       "missing": 10,
       "completeness_pct": 97.37,
       "invalid": 0,
-      "temporal_status": "TEMPORAL_UNVERIFIED"
+      "temporal_status": "PARTIALLY_H3_VERIFIED",
+      "h3_verified_rows": 6,
+      "h3_unverified_rows": 374
     },
     {
       "feature": "home_prior_goals_for_avg",
@@ -33,7 +37,9 @@
       "missing": 10,
       "completeness_pct": 97.37,
       "invalid": 0,
-      "temporal_status": "TEMPORAL_UNVERIFIED"
+      "temporal_status": "PARTIALLY_H3_VERIFIED",
+      "h3_verified_rows": 6,
+      "h3_unverified_rows": 374
     },
     {
       "feature": "home_prior_goals_against_avg",
@@ -41,7 +47,9 @@
       "missing": 10,
       "completeness_pct": 97.37,
       "invalid": 0,
-      "temporal_status": "TEMPORAL_UNVERIFIED"
+      "temporal_status": "PARTIALLY_H3_VERIFIED",
+      "h3_verified_rows": 6,
+      "h3_unverified_rows": 374
     },
     {
       "feature": "home_prior_goal_diff_avg",
@@ -49,7 +57,9 @@
       "missing": 10,
       "completeness_pct": 97.37,
       "invalid": 0,
-      "temporal_status": "TEMPORAL_UNVERIFIED"
+      "temporal_status": "PARTIALLY_H3_VERIFIED",
+      "h3_verified_rows": 6,
+      "h3_unverified_rows": 374
     },
     {
       "feature": "home_prior_win_rate",
@@ -57,7 +67,9 @@
       "missing": 10,
       "completeness_pct": 97.37,
       "invalid": 0,
-      "temporal_status": "TEMPORAL_UNVERIFIED"
+      "temporal_status": "PARTIALLY_H3_VERIFIED",
+      "h3_verified_rows": 6,
+      "h3_unverified_rows": 374
     },
     {
       "feature": "home_prior_draw_rate",
@@ -65,7 +77,9 @@
       "missing": 10,
       "completeness_pct": 97.37,
       "invalid": 0,
-      "temporal_status": "TEMPORAL_UNVERIFIED"
+      "temporal_status": "PARTIALLY_H3_VERIFIED",
+      "h3_verified_rows": 6,
+      "h3_unverified_rows": 374
     },
     {
       "feature": "home_prior5_duels_avg",
@@ -73,7 +87,9 @@
       "missing": 10,
       "completeness_pct": 97.37,
       "invalid": 0,
-      "temporal_status": "TEMPORAL_UNVERIFIED"
+      "temporal_status": "TEMPORAL_UNVERIFIED",
+      "h3_verified_rows": 0,
+      "h3_unverified_rows": 380
     },
     {
       "feature": "home_prior5_fouls_avg",
@@ -81,7 +97,9 @@
       "missing": 10,
       "completeness_pct": 97.37,
       "invalid": 0,
-      "temporal_status": "TEMPORAL_UNVERIFIED"
+      "temporal_status": "TEMPORAL_UNVERIFIED",
+      "h3_verified_rows": 0,
+      "h3_unverified_rows": 380
     },
     {
       "feature": "home_prior5_passes_avg",
@@ -89,7 +107,9 @@
       "missing": 10,
       "completeness_pct": 97.37,
       "invalid": 0,
-      "temporal_status": "TEMPORAL_UNVERIFIED"
+      "temporal_status": "TEMPORAL_UNVERIFIED",
+      "h3_verified_rows": 0,
+      "h3_unverified_rows": 380
     },
     {
       "feature": "home_prior5_tackles_avg",
@@ -97,7 +117,9 @@
       "missing": 10,
       "completeness_pct": 97.37,
       "invalid": 0,
-      "temporal_status": "TEMPORAL_UNVERIFIED"
+      "temporal_status": "TEMPORAL_UNVERIFIED",
+      "h3_verified_rows": 0,
+      "h3_unverified_rows": 380
     },
     {
       "feature": "home_prior5_offsides_avg",
@@ -105,7 +127,9 @@
       "missing": 10,
       "completeness_pct": 97.37,
       "invalid": 0,
-      "temporal_status": "TEMPORAL_UNVERIFIED"
+      "temporal_status": "TEMPORAL_UNVERIFIED",
+      "h3_verified_rows": 0,
+      "h3_unverified_rows": 380
     },
     {
       "feature": "home_prior5_clearances_avg",
@@ -113,7 +137,9 @@
       "missing": 10,
       "completeness_pct": 97.37,
       "invalid": 0,
-      "temporal_status": "TEMPORAL_UNVERIFIED"
+      "temporal_status": "TEMPORAL_UNVERIFIED",
+      "h3_verified_rows": 0,
+      "h3_unverified_rows": 380
     },
     {
       "feature": "home_prior5_recoveries_avg",
@@ -121,7 +147,9 @@
       "missing": 10,
       "completeness_pct": 97.37,
       "invalid": 0,
-      "temporal_status": "TEMPORAL_UNVERIFIED"
+      "temporal_status": "TEMPORAL_UNVERIFIED",
+      "h3_verified_rows": 0,
+      "h3_unverified_rows": 380
     },
     {
       "feature": "home_prior5_big_chances_avg",
@@ -129,7 +157,9 @@
       "missing": 10,
       "completeness_pct": 97.37,
       "invalid": 0,
-      "temporal_status": "TEMPORAL_UNVERIFIED"
+      "temporal_status": "TEMPORAL_UNVERIFIED",
+      "h3_verified_rows": 0,
+      "h3_unverified_rows": 380
     },
     {
       "feature": "home_prior5_total_saves_avg",
@@ -137,7 +167,9 @@
       "missing": 10,
       "completeness_pct": 97.37,
       "invalid": 0,
-      "temporal_status": "TEMPORAL_UNVERIFIED"
+      "temporal_status": "TEMPORAL_UNVERIFIED",
+      "h3_verified_rows": 0,
+      "h3_unverified_rows": 380
     },
     {
       "feature": "home_prior5_total_shots_avg",
@@ -145,7 +177,9 @@
       "missing": 10,
       "completeness_pct": 97.37,
       "invalid": 0,
-      "temporal_status": "TEMPORAL_UNVERIFIED"
+      "temporal_status": "TEMPORAL_UNVERIFIED",
+      "h3_verified_rows": 0,
+      "h3_unverified_rows": 380
     },
     {
       "feature": "home_prior5_corner_kicks_avg",
@@ -153,7 +187,9 @@
       "missing": 10,
       "completeness_pct": 97.37,
       "invalid": 0,
-      "temporal_status": "TEMPORAL_UNVERIFIED"
+      "temporal_status": "TEMPORAL_UNVERIFIED",
+      "h3_verified_rows": 0,
+      "h3_unverified_rows": 380
     },
     {
       "feature": "home_prior5_interceptions_avg",
@@ -161,7 +197,9 @@
       "missing": 10,
       "completeness_pct": 97.37,
       "invalid": 0,
-      "temporal_status": "TEMPORAL_UNVERIFIED"
+      "temporal_status": "TEMPORAL_UNVERIFIED",
+      "h3_verified_rows": 0,
+      "h3_unverified_rows": 380
     },
     {
       "feature": "home_prior5_expected_goals_avg",
@@ -169,7 +207,9 @@
       "missing": 10,
       "completeness_pct": 97.37,
       "invalid": 0,
-      "temporal_status": "TEMPORAL_UNVERIFIED"
+      "temporal_status": "TEMPORAL_UNVERIFIED",
+      "h3_verified_rows": 0,
+      "h3_unverified_rows": 380
     },
     {
       "feature": "home_prior5_accurate_passes_avg",
@@ -177,7 +217,9 @@
       "missing": 10,
       "completeness_pct": 97.37,
       "invalid": 0,
-      "temporal_status": "TEMPORAL_UNVERIFIED"
+      "temporal_status": "TEMPORAL_UNVERIFIED",
+      "h3_verified_rows": 0,
+      "h3_unverified_rows": 380
     },
     {
       "feature": "home_prior5_ball_possession_avg",
@@ -185,7 +227,9 @@
       "missing": 10,
       "completeness_pct": 97.37,
       "invalid": 0,
-      "temporal_status": "TEMPORAL_UNVERIFIED"
+      "temporal_status": "TEMPORAL_UNVERIFIED",
+      "h3_verified_rows": 0,
+      "h3_unverified_rows": 380
     },
     {
       "feature": "home_prior5_shots_on_target_avg",
@@ -193,7 +237,9 @@
       "missing": 10,
       "completeness_pct": 97.37,
       "invalid": 0,
-      "temporal_status": "TEMPORAL_UNVERIFIED"
+      "temporal_status": "TEMPORAL_UNVERIFIED",
+      "h3_verified_rows": 0,
+      "h3_unverified_rows": 380
     },
     {
       "feature": "home_prior5_goalkeeper_saves_avg",
@@ -201,7 +247,9 @@
       "missing": 10,
       "completeness_pct": 97.37,
       "invalid": 0,
-      "temporal_status": "TEMPORAL_UNVERIFIED"
+      "temporal_status": "TEMPORAL_UNVERIFIED",
+      "h3_verified_rows": 0,
+      "h3_unverified_rows": 380
     },
     {
       "feature": "home_prior5_final_third_entries_avg",
@@ -209,7 +257,9 @@
       "missing": 10,
       "completeness_pct": 97.37,
       "invalid": 0,
-      "temporal_status": "TEMPORAL_UNVERIFIED"
+      "temporal_status": "TEMPORAL_UNVERIFIED",
+      "h3_verified_rows": 0,
+      "h3_unverified_rows": 380
     },
     {
       "feature": "home_prior5_red_cards_avg",
@@ -217,7 +267,9 @@
       "missing": 10,
       "completeness_pct": 97.37,
       "invalid": 0,
-      "temporal_status": "TEMPORAL_UNVERIFIED"
+      "temporal_status": "TEMPORAL_UNVERIFIED",
+      "h3_verified_rows": 0,
+      "h3_unverified_rows": 380
     },
     {
       "feature": "home_prior5_yellow_cards_avg",
@@ -225,7 +277,9 @@
       "missing": 10,
       "completeness_pct": 97.37,
       "invalid": 0,
-      "temporal_status": "TEMPORAL_UNVERIFIED"
+      "temporal_status": "TEMPORAL_UNVERIFIED",
+      "h3_verified_rows": 0,
+      "h3_unverified_rows": 380
     },
     {
       "feature": "home_prior5_player_rows",
@@ -233,7 +287,9 @@
       "missing": 0,
       "completeness_pct": 100,
       "invalid": 0,
-      "temporal_status": "TEMPORAL_UNVERIFIED"
+      "temporal_status": "TEMPORAL_UNVERIFIED",
+      "h3_verified_rows": 0,
+      "h3_unverified_rows": 380
     },
     {
       "feature": "home_prior5_player_minutes_avg",
@@ -241,7 +297,9 @@
       "missing": 10,
       "completeness_pct": 97.37,
       "invalid": 0,
-      "temporal_status": "TEMPORAL_UNVERIFIED"
+      "temporal_status": "TEMPORAL_UNVERIFIED",
+      "h3_verified_rows": 0,
+      "h3_unverified_rows": 380
     },
     {
       "feature": "home_prior5_player_minutes_played_sum",
@@ -249,7 +307,9 @@
       "missing": 10,
       "completeness_pct": 97.37,
       "invalid": 0,
-      "temporal_status": "TEMPORAL_UNVERIFIED"
+      "temporal_status": "TEMPORAL_UNVERIFIED",
+      "h3_verified_rows": 0,
+      "h3_unverified_rows": 380
     },
     {
       "feature": "home_prior5_player_goals_sum",
@@ -257,7 +317,9 @@
       "missing": 10,
       "completeness_pct": 97.37,
       "invalid": 0,
-      "temporal_status": "TEMPORAL_UNVERIFIED"
+      "temporal_status": "TEMPORAL_UNVERIFIED",
+      "h3_verified_rows": 0,
+      "h3_unverified_rows": 380
     },
     {
       "feature": "home_prior5_player_goal_assist_sum",
@@ -265,7 +327,9 @@
       "missing": 10,
       "completeness_pct": 97.37,
       "invalid": 0,
-      "temporal_status": "TEMPORAL_UNVERIFIED"
+      "temporal_status": "TEMPORAL_UNVERIFIED",
+      "h3_verified_rows": 0,
+      "h3_unverified_rows": 380
     },
     {
       "feature": "home_prior5_player_expected_goals_sum",
@@ -273,7 +337,9 @@
       "missing": 10,
       "completeness_pct": 97.37,
       "invalid": 0,
-      "temporal_status": "TEMPORAL_UNVERIFIED"
+      "temporal_status": "TEMPORAL_UNVERIFIED",
+      "h3_verified_rows": 0,
+      "h3_unverified_rows": 380
     },
     {
       "feature": "home_prior5_player_expected_assists_sum",
@@ -281,7 +347,9 @@
       "missing": 10,
       "completeness_pct": 97.37,
       "invalid": 0,
-      "temporal_status": "TEMPORAL_UNVERIFIED"
+      "temporal_status": "TEMPORAL_UNVERIFIED",
+      "h3_verified_rows": 0,
+      "h3_unverified_rows": 380
     },
     {
       "feature": "home_prior5_player_total_shots_sum",
@@ -289,7 +357,9 @@
       "missing": 10,
       "completeness_pct": 97.37,
       "invalid": 0,
-      "temporal_status": "TEMPORAL_UNVERIFIED"
+      "temporal_status": "TEMPORAL_UNVERIFIED",
+      "h3_verified_rows": 0,
+      "h3_unverified_rows": 380
     },
     {
       "feature": "home_prior5_player_shots_on_target_sum",
@@ -297,7 +367,9 @@
       "missing": 10,
       "completeness_pct": 97.37,
       "invalid": 0,
-      "temporal_status": "TEMPORAL_UNVERIFIED"
+      "temporal_status": "TEMPORAL_UNVERIFIED",
+      "h3_verified_rows": 0,
+      "h3_unverified_rows": 380
     },
     {
       "feature": "home_prior5_player_key_pass_sum",
@@ -305,7 +377,9 @@
       "missing": 10,
       "completeness_pct": 97.37,
       "invalid": 0,
-      "temporal_status": "TEMPORAL_UNVERIFIED"
+      "temporal_status": "TEMPORAL_UNVERIFIED",
+      "h3_verified_rows": 0,
+      "h3_unverified_rows": 380
     },
     {
       "feature": "home_prior5_player_total_pass_sum",
@@ -313,7 +387,9 @@
       "missing": 10,
       "completeness_pct": 97.37,
       "invalid": 0,
-      "temporal_status": "TEMPORAL_UNVERIFIED"
+      "temporal_status": "TEMPORAL_UNVERIFIED",
+      "h3_verified_rows": 0,
+      "h3_unverified_rows": 380
     },
     {
       "feature": "home_prior5_player_duel_won_sum",
@@ -321,7 +397,9 @@
       "missing": 10,
       "completeness_pct": 97.37,
       "invalid": 0,
-      "temporal_status": "TEMPORAL_UNVERIFIED"
+      "temporal_status": "TEMPORAL_UNVERIFIED",
+      "h3_verified_rows": 0,
+      "h3_unverified_rows": 380
     },
     {
       "feature": "home_prior5_player_total_tackle_sum",
@@ -329,7 +407,9 @@
       "missing": 10,
       "completeness_pct": 97.37,
       "invalid": 0,
-      "temporal_status": "TEMPORAL_UNVERIFIED"
+      "temporal_status": "TEMPORAL_UNVERIFIED",
+      "h3_verified_rows": 0,
+      "h3_unverified_rows": 380
     },
     {
       "feature": "home_prior5_player_interception_sum",
@@ -337,7 +417,9 @@
       "missing": 10,
       "completeness_pct": 97.37,
       "invalid": 0,
-      "temporal_status": "TEMPORAL_UNVERIFIED"
+      "temporal_status": "TEMPORAL_UNVERIFIED",
+      "h3_verified_rows": 0,
+      "h3_unverified_rows": 380
     },
     {
       "feature": "home_prior5_player_ball_recovery_sum",
@@ -345,7 +427,9 @@
       "missing": 10,
       "completeness_pct": 97.37,
       "invalid": 0,
-      "temporal_status": "TEMPORAL_UNVERIFIED"
+      "temporal_status": "TEMPORAL_UNVERIFIED",
+      "h3_verified_rows": 0,
+      "h3_unverified_rows": 380
     },
     {
       "feature": "home_prior5_player_big_chance_created_sum",
@@ -353,7 +437,9 @@
       "missing": 10,
       "completeness_pct": 97.37,
       "invalid": 0,
-      "temporal_status": "TEMPORAL_UNVERIFIED"
+      "temporal_status": "TEMPORAL_UNVERIFIED",
+      "h3_verified_rows": 0,
+      "h3_unverified_rows": 380
     },
     {
       "feature": "home_prior5_player_big_chance_missed_sum",
@@ -361,7 +447,9 @@
       "missing": 10,
       "completeness_pct": 97.37,
       "invalid": 0,
-      "temporal_status": "TEMPORAL_UNVERIFIED"
+      "temporal_status": "TEMPORAL_UNVERIFIED",
+      "h3_verified_rows": 0,
+      "h3_unverified_rows": 380
     },
     {
       "feature": "away_prior_matches",
@@ -369,7 +457,9 @@
       "missing": 0,
       "completeness_pct": 100,
       "invalid": 0,
-      "temporal_status": "TEMPORAL_UNVERIFIED"
+      "temporal_status": "PARTIALLY_H3_VERIFIED",
+      "h3_verified_rows": 6,
+      "h3_unverified_rows": 374
     },
     {
       "feature": "away_prior_points_avg",
@@ -377,7 +467,9 @@
       "missing": 10,
       "completeness_pct": 97.37,
       "invalid": 0,
-      "temporal_status": "TEMPORAL_UNVERIFIED"
+      "temporal_status": "PARTIALLY_H3_VERIFIED",
+      "h3_verified_rows": 6,
+      "h3_unverified_rows": 374
     },
     {
       "feature": "away_prior_goals_for_avg",
@@ -385,7 +477,9 @@
       "missing": 10,
       "completeness_pct": 97.37,
       "invalid": 0,
-      "temporal_status": "TEMPORAL_UNVERIFIED"
+      "temporal_status": "PARTIALLY_H3_VERIFIED",
+      "h3_verified_rows": 6,
+      "h3_unverified_rows": 374
     },
     {
       "feature": "away_prior_goals_against_avg",
@@ -393,7 +487,9 @@
       "missing": 10,
       "completeness_pct": 97.37,
       "invalid": 0,
-      "temporal_status": "TEMPORAL_UNVERIFIED"
+      "temporal_status": "PARTIALLY_H3_VERIFIED",
+      "h3_verified_rows": 6,
+      "h3_unverified_rows": 374
     },
     {
       "feature": "away_prior_goal_diff_avg",
@@ -401,7 +497,9 @@
       "missing": 10,
       "completeness_pct": 97.37,
       "invalid": 0,
-      "temporal_status": "TEMPORAL_UNVERIFIED"
+      "temporal_status": "PARTIALLY_H3_VERIFIED",
+      "h3_verified_rows": 6,
+      "h3_unverified_rows": 374
     },
     {
       "feature": "away_prior_win_rate",
@@ -409,7 +507,9 @@
       "missing": 10,
       "completeness_pct": 97.37,
       "invalid": 0,
-      "temporal_status": "TEMPORAL_UNVERIFIED"
+      "temporal_status": "PARTIALLY_H3_VERIFIED",
+      "h3_verified_rows": 6,
+      "h3_unverified_rows": 374
     },
     {
       "feature": "away_prior_draw_rate",
@@ -417,7 +517,9 @@
       "missing": 10,
       "completeness_pct": 97.37,
       "invalid": 0,
-      "temporal_status": "TEMPORAL_UNVERIFIED"
+      "temporal_status": "PARTIALLY_H3_VERIFIED",
+      "h3_verified_rows": 6,
+      "h3_unverified_rows": 374
     },
     {
       "feature": "away_prior5_duels_avg",
@@ -425,7 +527,9 @@
       "missing": 10,
       "completeness_pct": 97.37,
       "invalid": 0,
-      "temporal_status": "TEMPORAL_UNVERIFIED"
+      "temporal_status": "TEMPORAL_UNVERIFIED",
+      "h3_verified_rows": 0,
+      "h3_unverified_rows": 380
     },
     {
       "feature": "away_prior5_fouls_avg",
@@ -433,7 +537,9 @@
       "missing": 10,
       "completeness_pct": 97.37,
       "invalid": 0,
-      "temporal_status": "TEMPORAL_UNVERIFIED"
+      "temporal_status": "TEMPORAL_UNVERIFIED",
+      "h3_verified_rows": 0,
+      "h3_unverified_rows": 380
     },
     {
       "feature": "away_prior5_passes_avg",
@@ -441,7 +547,9 @@
       "missing": 10,
       "completeness_pct": 97.37,
       "invalid": 0,
-      "temporal_status": "TEMPORAL_UNVERIFIED"
+      "temporal_status": "TEMPORAL_UNVERIFIED",
+      "h3_verified_rows": 0,
+      "h3_unverified_rows": 380
     },
     {
       "feature": "away_prior5_tackles_avg",
@@ -449,7 +557,9 @@
       "missing": 10,
       "completeness_pct": 97.37,
       "invalid": 0,
-      "temporal_status": "TEMPORAL_UNVERIFIED"
+      "temporal_status": "TEMPORAL_UNVERIFIED",
+      "h3_verified_rows": 0,
+      "h3_unverified_rows": 380
     },
     {
       "feature": "away_prior5_offsides_avg",
@@ -457,7 +567,9 @@
       "missing": 10,
       "completeness_pct": 97.37,
       "invalid": 0,
-      "temporal_status": "TEMPORAL_UNVERIFIED"
+      "temporal_status": "TEMPORAL_UNVERIFIED",
+      "h3_verified_rows": 0,
+      "h3_unverified_rows": 380
     },
     {
       "feature": "away_prior5_clearances_avg",
@@ -465,7 +577,9 @@
       "missing": 10,
       "completeness_pct": 97.37,
       "invalid": 0,
-      "temporal_status": "TEMPORAL_UNVERIFIED"
+      "temporal_status": "TEMPORAL_UNVERIFIED",
+      "h3_verified_rows": 0,
+      "h3_unverified_rows": 380
     },
     {
       "feature": "away_prior5_recoveries_avg",
@@ -473,7 +587,9 @@
       "missing": 10,
       "completeness_pct": 97.37,
       "invalid": 0,
-      "temporal_status": "TEMPORAL_UNVERIFIED"
+      "temporal_status": "TEMPORAL_UNVERIFIED",
+      "h3_verified_rows": 0,
+      "h3_unverified_rows": 380
     },
     {
       "feature": "away_prior5_big_chances_avg",
@@ -481,7 +597,9 @@
       "missing": 10,
       "completeness_pct": 97.37,
       "invalid": 0,
-      "temporal_status": "TEMPORAL_UNVERIFIED"
+      "temporal_status": "TEMPORAL_UNVERIFIED",
+      "h3_verified_rows": 0,
+      "h3_unverified_rows": 380
     },
     {
       "feature": "away_prior5_total_saves_avg",
@@ -489,7 +607,9 @@
       "missing": 10,
       "completeness_pct": 97.37,
       "invalid": 0,
-      "temporal_status": "TEMPORAL_UNVERIFIED"
+      "temporal_status": "TEMPORAL_UNVERIFIED",
+      "h3_verified_rows": 0,
+      "h3_unverified_rows": 380
     },
     {
       "feature": "away_prior5_total_shots_avg",
@@ -497,7 +617,9 @@
       "missing": 10,
       "completeness_pct": 97.37,
       "invalid": 0,
-      "temporal_status": "TEMPORAL_UNVERIFIED"
+      "temporal_status": "TEMPORAL_UNVERIFIED",
+      "h3_verified_rows": 0,
+      "h3_unverified_rows": 380
     },
     {
       "feature": "away_prior5_corner_kicks_avg",
@@ -505,7 +627,9 @@
       "missing": 10,
       "completeness_pct": 97.37,
       "invalid": 0,
-      "temporal_status": "TEMPORAL_UNVERIFIED"
+      "temporal_status": "TEMPORAL_UNVERIFIED",
+      "h3_verified_rows": 0,
+      "h3_unverified_rows": 380
     },
     {
       "feature": "away_prior5_interceptions_avg",
@@ -513,7 +637,9 @@
       "missing": 10,
       "completeness_pct": 97.37,
       "invalid": 0,
-      "temporal_status": "TEMPORAL_UNVERIFIED"
+      "temporal_status": "TEMPORAL_UNVERIFIED",
+      "h3_verified_rows": 0,
+      "h3_unverified_rows": 380
     },
     {
       "feature": "away_prior5_expected_goals_avg",
@@ -521,7 +647,9 @@
       "missing": 10,
       "completeness_pct": 97.37,
       "invalid": 0,
-      "temporal_status": "TEMPORAL_UNVERIFIED"
+      "temporal_status": "TEMPORAL_UNVERIFIED",
+      "h3_verified_rows": 0,
+      "h3_unverified_rows": 380
     },
     {
       "feature": "away_prior5_accurate_passes_avg",
@@ -529,7 +657,9 @@
       "missing": 10,
       "completeness_pct": 97.37,
       "invalid": 0,
-      "temporal_status": "TEMPORAL_UNVERIFIED"
+      "temporal_status": "TEMPORAL_UNVERIFIED",
+      "h3_verified_rows": 0,
+      "h3_unverified_rows": 380
     },
     {
       "feature": "away_prior5_ball_possession_avg",
@@ -537,7 +667,9 @@
       "missing": 10,
       "completeness_pct": 97.37,
       "invalid": 0,
-      "temporal_status": "TEMPORAL_UNVERIFIED"
+      "temporal_status": "TEMPORAL_UNVERIFIED",
+      "h3_verified_rows": 0,
+      "h3_unverified_rows": 380
     },
     {
       "feature": "away_prior5_shots_on_target_avg",
@@ -545,7 +677,9 @@
       "missing": 10,
       "completeness_pct": 97.37,
       "invalid": 0,
-      "temporal_status": "TEMPORAL_UNVERIFIED"
+      "temporal_status": "TEMPORAL_UNVERIFIED",
+      "h3_verified_rows": 0,
+      "h3_unverified_rows": 380
     },
     {
       "feature": "away_prior5_goalkeeper_saves_avg",
@@ -553,7 +687,9 @@
       "missing": 10,
       "completeness_pct": 97.37,
       "invalid": 0,
-      "temporal_status": "TEMPORAL_UNVERIFIED"
+      "temporal_status": "TEMPORAL_UNVERIFIED",
+      "h3_verified_rows": 0,
+      "h3_unverified_rows": 380
     },
     {
       "feature": "away_prior5_final_third_entries_avg",
@@ -561,7 +697,9 @@
       "missing": 10,
       "completeness_pct": 97.37,
       "invalid": 0,
-      "temporal_status": "TEMPORAL_UNVERIFIED"
+      "temporal_status": "TEMPORAL_UNVERIFIED",
+      "h3_verified_rows": 0,
+      "h3_unverified_rows": 380
     },
     {
       "feature": "away_prior5_red_cards_avg",
@@ -569,7 +707,9 @@
       "missing": 10,
       "completeness_pct": 97.37,
       "invalid": 0,
-      "temporal_status": "TEMPORAL_UNVERIFIED"
+      "temporal_status": "TEMPORAL_UNVERIFIED",
+      "h3_verified_rows": 0,
+      "h3_unverified_rows": 380
     },
     {
       "feature": "away_prior5_yellow_cards_avg",
@@ -577,7 +717,9 @@
       "missing": 10,
       "completeness_pct": 97.37,
       "invalid": 0,
-      "temporal_status": "TEMPORAL_UNVERIFIED"
+      "temporal_status": "TEMPORAL_UNVERIFIED",
+      "h3_verified_rows": 0,
+      "h3_unverified_rows": 380
     },
     {
       "feature": "away_prior5_player_rows",
@@ -585,7 +727,9 @@
       "missing": 0,
       "completeness_pct": 100,
       "invalid": 0,
-      "temporal_status": "TEMPORAL_UNVERIFIED"
+      "temporal_status": "TEMPORAL_UNVERIFIED",
+      "h3_verified_rows": 0,
+      "h3_unverified_rows": 380
     },
     {
       "feature": "away_prior5_player_minutes_avg",
@@ -593,7 +737,9 @@
       "missing": 10,
       "completeness_pct": 97.37,
       "invalid": 0,
-      "temporal_status": "TEMPORAL_UNVERIFIED"
+      "temporal_status": "TEMPORAL_UNVERIFIED",
+      "h3_verified_rows": 0,
+      "h3_unverified_rows": 380
     },
     {
       "feature": "away_prior5_player_minutes_played_sum",
@@ -601,7 +747,9 @@
       "missing": 10,
       "completeness_pct": 97.37,
       "invalid": 0,
-      "temporal_status": "TEMPORAL_UNVERIFIED"
+      "temporal_status": "TEMPORAL_UNVERIFIED",
+      "h3_verified_rows": 0,
+      "h3_unverified_rows": 380
     },
     {
       "feature": "away_prior5_player_goals_sum",
@@ -609,7 +757,9 @@
       "missing": 10,
       "completeness_pct": 97.37,
       "invalid": 0,
-      "temporal_status": "TEMPORAL_UNVERIFIED"
+      "temporal_status": "TEMPORAL_UNVERIFIED",
+      "h3_verified_rows": 0,
+      "h3_unverified_rows": 380
     },
     {
       "feature": "away_prior5_player_goal_assist_sum",
@@ -617,7 +767,9 @@
       "missing": 10,
       "completeness_pct": 97.37,
       "invalid": 0,
-      "temporal_status": "TEMPORAL_UNVERIFIED"
+      "temporal_status": "TEMPORAL_UNVERIFIED",
+      "h3_verified_rows": 0,
+      "h3_unverified_rows": 380
     },
     {
       "feature": "away_prior5_player_expected_goals_sum",
@@ -625,7 +777,9 @@
       "missing": 10,
       "completeness_pct": 97.37,
       "invalid": 0,
-      "temporal_status": "TEMPORAL_UNVERIFIED"
+      "temporal_status": "TEMPORAL_UNVERIFIED",
+      "h3_verified_rows": 0,
+      "h3_unverified_rows": 380
     },
     {
       "feature": "away_prior5_player_expected_assists_sum",
@@ -633,7 +787,9 @@
       "missing": 10,
       "completeness_pct": 97.37,
       "invalid": 0,
-      "temporal_status": "TEMPORAL_UNVERIFIED"
+      "temporal_status": "TEMPORAL_UNVERIFIED",
+      "h3_verified_rows": 0,
+      "h3_unverified_rows": 380
     },
     {
       "feature": "away_prior5_player_total_shots_sum",
@@ -641,7 +797,9 @@
       "missing": 10,
       "completeness_pct": 97.37,
       "invalid": 0,
-      "temporal_status": "TEMPORAL_UNVERIFIED"
+      "temporal_status": "TEMPORAL_UNVERIFIED",
+      "h3_verified_rows": 0,
+      "h3_unverified_rows": 380
     },
     {
       "feature": "away_prior5_player_shots_on_target_sum",
@@ -649,7 +807,9 @@
       "missing": 10,
       "completeness_pct": 97.37,
       "invalid": 0,
-      "temporal_status": "TEMPORAL_UNVERIFIED"
+      "temporal_status": "TEMPORAL_UNVERIFIED",
+      "h3_verified_rows": 0,
+      "h3_unverified_rows": 380
     },
     {
       "feature": "away_prior5_player_key_pass_sum",
@@ -657,7 +817,9 @@
       "missing": 10,
       "completeness_pct": 97.37,
       "invalid": 0,
-      "temporal_status": "TEMPORAL_UNVERIFIED"
+      "temporal_status": "TEMPORAL_UNVERIFIED",
+      "h3_verified_rows": 0,
+      "h3_unverified_rows": 380
     },
     {
       "feature": "away_prior5_player_total_pass_sum",
@@ -665,7 +827,9 @@
       "missing": 10,
       "completeness_pct": 97.37,
       "invalid": 0,
-      "temporal_status": "TEMPORAL_UNVERIFIED"
+      "temporal_status": "TEMPORAL_UNVERIFIED",
+      "h3_verified_rows": 0,
+      "h3_unverified_rows": 380
     },
     {
       "feature": "away_prior5_player_duel_won_sum",
@@ -673,7 +837,9 @@
       "missing": 10,
       "completeness_pct": 97.37,
       "invalid": 0,
-      "temporal_status": "TEMPORAL_UNVERIFIED"
+      "temporal_status": "TEMPORAL_UNVERIFIED",
+      "h3_verified_rows": 0,
+      "h3_unverified_rows": 380
     },
     {
       "feature": "away_prior5_player_total_tackle_sum",
@@ -681,7 +847,9 @@
       "missing": 10,
       "completeness_pct": 97.37,
       "invalid": 0,
-      "temporal_status": "TEMPORAL_UNVERIFIED"
+      "temporal_status": "TEMPORAL_UNVERIFIED",
+      "h3_verified_rows": 0,
+      "h3_unverified_rows": 380
     },
     {
       "feature": "away_prior5_player_interception_sum",
@@ -689,7 +857,9 @@
       "missing": 10,
       "completeness_pct": 97.37,
       "invalid": 0,
-      "temporal_status": "TEMPORAL_UNVERIFIED"
+      "temporal_status": "TEMPORAL_UNVERIFIED",
+      "h3_verified_rows": 0,
+      "h3_unverified_rows": 380
     },
     {
       "feature": "away_prior5_player_ball_recovery_sum",
@@ -697,7 +867,9 @@
       "missing": 10,
       "completeness_pct": 97.37,
       "invalid": 0,
-      "temporal_status": "TEMPORAL_UNVERIFIED"
+      "temporal_status": "TEMPORAL_UNVERIFIED",
+      "h3_verified_rows": 0,
+      "h3_unverified_rows": 380
     },
     {
       "feature": "away_prior5_player_big_chance_created_sum",
@@ -705,7 +877,9 @@
       "missing": 10,
       "completeness_pct": 97.37,
       "invalid": 0,
-      "temporal_status": "TEMPORAL_UNVERIFIED"
+      "temporal_status": "TEMPORAL_UNVERIFIED",
+      "h3_verified_rows": 0,
+      "h3_unverified_rows": 380
     },
     {
       "feature": "away_prior5_player_big_chance_missed_sum",
@@ -713,7 +887,9 @@
       "missing": 10,
       "completeness_pct": 97.37,
       "invalid": 0,
-      "temporal_status": "TEMPORAL_UNVERIFIED"
+      "temporal_status": "TEMPORAL_UNVERIFIED",
+      "h3_verified_rows": 0,
+      "h3_unverified_rows": 380
     }
   ],
   "totals": {
@@ -724,6 +900,9 @@
     "partially_missing_features": 84,
     "fully_missing_features": 0,
     "features_with_invalid_values": 0,
-    "temporal_unverified_features": 88
+    "temporal_unverified_features": 74,
+    "h3_verified_cells": 84,
+    "h3_verified_matches": 6,
+    "partially_h3_verified_features": 14
   }
 }
