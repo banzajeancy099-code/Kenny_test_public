@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "status": "SOURCE_DISCOVERY_CANDIDATES_FOUND_NO_2022_23_DATA_INGESTED",
+  "scope": "Recovery of 840 missing historical feature cells in Italy Serie A 2023/24 first-round fixtures",
+  "missing_cells": 840,
+  "missing_features": 84,
+  "affected_fixtures": 10,
+  "previous_season": "2022/23",
+  "overlap": {
+    "2022_23_teams": [
+      "Napoli",
+      "Lazio",
+      "Inter",
+      "Juventus",
+      "AC Milan",
+      "Atalanta",
+      "Roma",
+      "Fiorentina",
+      "Bologna",
+      "Torino",
+      "Monza",
+      "Udinese",
+      "Sassuolo",
+      "Empoli",
+      "Salernitana",
+      "Lecce",
+      "Hellas Verona",
+      "Spezia",
+      "Cremonese",
+      "Sampdoria"
+    ],
+    "2023_24_teams": [
+      "Empoli",
+      "Frosinone",
+      "Genoa",
+      "Inter",
+      "Monza",
+      "Roma",
+      "Salernitana",
+      "Sassuolo",
+      "Atalanta",
+      "Lecce",
+      "Lazio",
+      "Udinese",
+      "Juventus",
+      "Torino",
+      "Cagliari",
+      "Bologna",
+      "AC Milan",
+      "Fiorentina",
+      "Napoli",
+      "Hellas Verona"
+    ],
+    "shared_teams_count": 17,
+    "promoted_teams_without_2022_23_serie_a_history": [
+      "Frosinone",
+      "Genoa",
+      "Cagliari"
+    ],
+    "relegated_2022_23_teams": [
+      "Spezia",
+      "Cremonese",
+      "Sampdoria"
+    ],
+    "implication": "Potentially 17 of the 20 club sides have same-championship 2022/23 history. The three promoted clubs must not receive Serie B features in a Serie A-only model."
+  },
+  "candidates": [
+    {
+      "name": "Lega Serie A official match-report PDFs",
+      "url": "https://img.legaseriea.it/",
+      "evidence_urls": [
+        "https://img.legaseriea.it/vimages/63288ad6/2022-23_A_UNICO_UNI_1_MONTOR.pdf",
+        "https://img.legaseriea.it/vimages/63f359d7/2022-23_A_UNICO_UNI_23_ROMVER.pdf",
+        "https://img.legaseriea.it/vimages/63ea1b53/2022-23_A_UNICO_UNI_22_JUVFIO_ENG.pdf"
+      ],
+      "observed_content": "Official match reports expose player match statistics such as minutes, goals, assists, attempts, attempts on target, passes, key passes, possessions gained and cards, plus match details and some team statistics.",
+      "status": "PROMISING_OFFICIAL_SOURCE_SAMPLE_ONLY",
+      "missing_validation": [
+        "complete inventory of all 380 matches",
+        "consistent field coverage by match and player",
+        "PDF printed/publication timestamp for every required source",
+        "field-by-field mapping to Kenny's 84 missing features",
+        "source-use and redistribution terms"
+      ],
+      "caveat": "Do not infer that all 84 Kenny fields are available. xG/xA, duels, tackles, recoveries and some team metrics may not be represented consistently."
+    },
+    {
+      "name": "11footy football dataset",
+      "url": "https://github.com/fm-devlab/11footy-dataset",
+      "status": "TECHNICALLY_RELEVANT_LICENSE_RESTRICTED",
+      "coverage": "Repository describes top-five leagues including Serie A, matches, team statistics, match players, player match statistics and shots since 2001.",
+      "license": "CC BY-NC 4.0 (non-commercial only; attribution required)",
+      "decision": "Do not ingest into Kenny pending confirmation that the intended use is strictly non-commercial and compatible with this license."
+    },
+    {
+      "name": "xGTables Understat archive, Serie A 2022/23",
+      "url": "https://www.xgtables.io/understat-archive/serie-a/2022-23/",
+      "status": "PARTIAL_METRIC_CANDIDATE_NOT_EQUIVALENT",
+      "coverage": "Page reports 380 results, 380 shot maps and 9,675 shots, with downloadable player match stats and shot-level xG.",
+      "decision": "Do not merge Understat xG/xA with Bzzoiro values as equivalent sources; retain as a separate audited source only if the user authorizes a distinct source layer."
+    },
+    {
+      "name": "football-data.co.uk",
+      "url": "https://football-data.co.uk/italym.php",
+      "status": "EXCLUDED_FOR_KTE_TRAINING",
+      "reason": "The site states its data is intended for private individuals, not commercial data-training products using automated bots/scrapers/AI."
+    },
+    {
+      "name": "FootyStats downloads",
+      "url": "https://footystats.org/italy/serie-a/datasets",
+      "status": "LICENSE_AND_FIELD_PROVENANCE_UNVERIFIED",
+      "coverage": "Season listings include 2022/23 match, team, team-match and player files.",
+      "decision": "Do not ingest until license, exact schemas, match-level coverage and timestamps are established."
+    }
+  ],
+  "recovery_decision": {
+    "ingested_rows": 0,
+    "restored_cells": 0,
+    "still_missing_cells": 840,
+    "no_zero_fill": true,
+    "no_league_average_fill": true,
+    "no_same_season_future_fill": true,
+    "no_cross_league_fill": true,
+    "no_serie_b_fill_for_promoted_clubs": true,
+    "bzzoiro_calls": 0,
+    "neon_writes": 0,
+    "training_or_evaluation": false,
+    "deployment": false
+  },
+  "next_required_steps": [
+    "Inventory all 2022/23 official Lega Serie A match-report PDFs, with one row per match and exact source URL.",
+    "Record report printed_at/publication timestamp and verify it predates each 2023/24 target kickoff by at least three hours.",
+    "Extract a schema sample from the final five 2022/23 Serie A matches for each of the 17 returning clubs.",
+    "Map each Kenny feature to an exact report field; leave unsupported features missing.",
+    "Check whether the existing adapter can accept prior-season history without leaking future data or silently mixing competitions.",
+    "Keep Frosinone, Genoa and Cagliari's prior Serie A features explicitly unavailable; never substitute Serie B."
+  ]
+}
