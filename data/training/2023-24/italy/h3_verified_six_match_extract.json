@@ -1,0 +1,232 @@
+{
+  "schema_version": "1.0",
+  "status": "SIX_MATCHES_RECOVERED_PARTIAL_H3_ONLY",
+  "source_dataset_path": "data/training/2023-24/italy/training_dataset_model.csv",
+  "source_dataset_blob_sha": "58a11259788f0a5137ef08fede56cf48d0140de5",
+  "h3_audit_path": "data/training/2023-24/italy/h3_partial_validation_audit.json",
+  "h3_audit_blob_sha": "65d8a231e294d40b7063fe23f16d1f4c2671c56d",
+  "match_count": 6,
+  "verified_feature_cells": 84,
+  "verified_feature_names_per_side": 7,
+  "training_authorized_by_request": true,
+  "training_ready": false,
+  "training_block_reason": "Only six target matches and 84 feature cells have H-3 evidence; the full 380-match season is not H-3 certified. Six rows are insufficient for a meaningful season model and cannot substitute for the missing 374 match proofs.",
+  "matches": [
+    {
+      "event_id": "313124",
+      "season": "2023_24",
+      "competition": "Italy Serie A",
+      "kickoff_utc": "2024-05-26T16:00:00+00:00",
+      "home_team": "Atalanta",
+      "away_team": "Torino",
+      "target": {
+        "home_goals": 3,
+        "away_goals": 0,
+        "result": "H",
+        "over_2_5": 1
+      },
+      "h3_verified_features": {
+        "home": {
+          "prior_matches": 5,
+          "prior_points_avg": 3,
+          "prior_goals_for_avg": 2,
+          "prior_goals_against_avg": 0.6,
+          "prior_goal_diff_avg": 1.4,
+          "prior_win_rate": 1,
+          "prior_draw_rate": 0
+        },
+        "away": {
+          "prior_matches": 5,
+          "prior_points_avg": 1.6,
+          "prior_goals_for_avg": 1,
+          "prior_goals_against_avg": 0.8,
+          "prior_goal_diff_avg": 0.2,
+          "prior_win_rate": 0.4,
+          "prior_draw_rate": 0.4
+        }
+      },
+      "evidence_status": "H3_PASS_FOR_14_FEATURE_CELLS_ONLY",
+      "training_eligible": false
+    },
+    {
+      "event_id": "313125",
+      "season": "2023_24",
+      "competition": "Italy Serie A",
+      "kickoff_utc": "2024-05-26T16:00:00+00:00",
+      "home_team": "SSC Napoli",
+      "away_team": "Lecce",
+      "target": {
+        "home_goals": 0,
+        "away_goals": 0,
+        "result": "D",
+        "over_2_5": 0
+      },
+      "h3_verified_features": {
+        "home": {
+          "prior_matches": 5,
+          "prior_points_avg": 0.6,
+          "prior_goals_for_avg": 1,
+          "prior_goals_against_avg": 1.6,
+          "prior_goal_diff_avg": -0.6,
+          "prior_win_rate": 0,
+          "prior_draw_rate": 0.6
+        },
+        "away": {
+          "prior_matches": 5,
+          "prior_points_avg": 1,
+          "prior_goals_for_avg": 1,
+          "prior_goals_against_avg": 1.2,
+          "prior_goal_diff_avg": -0.2,
+          "prior_win_rate": 0.2,
+          "prior_draw_rate": 0.4
+        }
+      },
+      "evidence_status": "H3_PASS_FOR_14_FEATURE_CELLS_ONLY",
+      "training_eligible": false
+    },
+    {
+      "event_id": "313126",
+      "season": "2023_24",
+      "competition": "Italy Serie A",
+      "kickoff_utc": "2024-05-26T18:45:00+00:00",
+      "home_team": "Empoli",
+      "away_team": "AS Roma",
+      "target": {
+        "home_goals": 2,
+        "away_goals": 1,
+        "result": "H",
+        "over_2_5": 1
+      },
+      "h3_verified_features": {
+        "home": {
+          "prior_matches": 5,
+          "prior_points_avg": 1,
+          "prior_goals_for_avg": 0.4,
+          "prior_goals_against_avg": 1,
+          "prior_goal_diff_avg": -0.6,
+          "prior_win_rate": 0.2,
+          "prior_draw_rate": 0.4
+        },
+        "away": {
+          "prior_matches": 5,
+          "prior_points_avg": 1.6,
+          "prior_goals_for_avg": 1.4,
+          "prior_goals_against_avg": 1.2,
+          "prior_goal_diff_avg": 0.2,
+          "prior_win_rate": 0.4,
+          "prior_draw_rate": 0.4
+        }
+      },
+      "evidence_status": "H3_PASS_FOR_14_FEATURE_CELLS_ONLY",
+      "training_eligible": false
+    },
+    {
+      "event_id": "313127",
+      "season": "2023_24",
+      "competition": "Italy Serie A",
+      "kickoff_utc": "2024-05-26T18:45:00+00:00",
+      "home_team": "Frosinone",
+      "away_team": "Udinese",
+      "target": {
+        "home_goals": 0,
+        "away_goals": 1,
+        "result": "A",
+        "over_2_5": 0
+      },
+      "h3_verified_features": {
+        "home": {
+          "prior_matches": 5,
+          "prior_points_avg": 1.6,
+          "prior_goals_for_avg": 0.8,
+          "prior_goals_against_avg": 1,
+          "prior_goal_diff_avg": -0.2,
+          "prior_win_rate": 0.4,
+          "prior_draw_rate": 0.4
+        },
+        "away": {
+          "prior_matches": 5,
+          "prior_points_avg": 1.2,
+          "prior_goals_for_avg": 1.2,
+          "prior_goals_against_avg": 1,
+          "prior_goal_diff_avg": 0.2,
+          "prior_win_rate": 0.2,
+          "prior_draw_rate": 0.6
+        }
+      },
+      "evidence_status": "H3_PASS_FOR_14_FEATURE_CELLS_ONLY",
+      "training_eligible": false
+    },
+    {
+      "event_id": "313128",
+      "season": "2023_24",
+      "competition": "Italy Serie A",
+      "kickoff_utc": "2024-05-26T18:45:00+00:00",
+      "home_team": "Hellas Verona",
+      "away_team": "Inter",
+      "target": {
+        "home_goals": 2,
+        "away_goals": 2,
+        "result": "D",
+        "over_2_5": 1
+      },
+      "h3_verified_features": {
+        "home": {
+          "prior_matches": 5,
+          "prior_points_avg": 1.8,
+          "prior_goals_for_avg": 1.2,
+          "prior_goals_against_avg": 1,
+          "prior_goal_diff_avg": 0.2,
+          "prior_win_rate": 0.6,
+          "prior_draw_rate": 0
+        },
+        "away": {
+          "prior_matches": 5,
+          "prior_points_avg": 2,
+          "prior_goals_for_avg": 2,
+          "prior_goals_against_avg": 0.6,
+          "prior_goal_diff_avg": 1.4,
+          "prior_win_rate": 0.6,
+          "prior_draw_rate": 0.2
+        }
+      },
+      "evidence_status": "H3_PASS_FOR_14_FEATURE_CELLS_ONLY",
+      "training_eligible": false
+    },
+    {
+      "event_id": "313129",
+      "season": "2023_24",
+      "competition": "Italy Serie A",
+      "kickoff_utc": "2024-05-26T18:45:00+00:00",
+      "home_team": "Lazio",
+      "away_team": "Sassuolo",
+      "target": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "result": "D",
+        "over_2_5": 0
+      },
+      "h3_verified_features": {
+        "home": {
+          "prior_matches": 5,
+          "prior_points_avg": 2.2,
+          "prior_goals_for_avg": 1.4,
+          "prior_goals_against_avg": 0.6,
+          "prior_goal_diff_avg": 0.8,
+          "prior_win_rate": 0.6,
+          "prior_draw_rate": 0.4
+        },
+        "away": {
+          "prior_matches": 5,
+          "prior_points_avg": 0.6,
+          "prior_goals_for_avg": 0.6,
+          "prior_goals_against_avg": 2.4,
+          "prior_goal_diff_avg": -1.8,
+          "prior_win_rate": 0.2,
+          "prior_draw_rate": 0
+        }
+      },
+      "evidence_status": "H3_PASS_FOR_14_FEATURE_CELLS_ONLY",
+      "training_eligible": false
+    }
+  ]
+}
