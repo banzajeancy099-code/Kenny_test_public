@@ -28,3 +28,5 @@ class IdentifierNormalizationTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+# Dedicated offline preflight coverage; intentionally makes no network requests.
