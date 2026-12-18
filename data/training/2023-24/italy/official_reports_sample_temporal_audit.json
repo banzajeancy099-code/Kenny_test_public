@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "status": "OFFICIAL_REPORT_SAMPLE_TEMPORAL_CHECK_PASSED_INDIVIDUAL_FIXTURE_ONLY",
+  "source_exception_authorized_by_user": true,
+  "source": "Lega Serie A official match-report PDFs",
+  "competition": "Italy Serie A",
+  "season": "2022/23",
+  "sample": {
+    "fixture": "Roma vs Spezia",
+    "round": 38,
+    "fixture_kickoff_local": "2023-06-04T21:00:00+02:00",
+    "report_url": "https://img.legaseriea.it/vimages/6478b8f1/2022-23_A_UNICO_UNI_38_ROMSPE.pdf",
+    "report_printed_at_local": "2023-06-01T17:26:27+02:00",
+    "report_printed_at_utc": "2023-06-01T15:26:27Z",
+    "fixture_kickoff_utc": "2023-06-04T19:00:00Z",
+    "lead_time_hours": 75.56,
+    "h3_check": "PASS_FOR_THIS_REPORT_AND_FIXTURE_ONLY",
+    "observed_fields": [
+      "fixture identity and scheduled kickoff",
+      "recent results for both teams",
+      "league table snapshot",
+      "player and match context in report pages"
+    ],
+    "source_print_timestamp_observed": true,
+    "same_fixture_final_score_present_in_this_pre_match_report_sample": false
+  },
+  "validation_limits": {
+    "complete_380_report_inventory": false,
+    "consistent_field_coverage_all_matches": false,
+    "all_84_kenny_features_mapped": false,
+    "source_license_and_model_use_terms_reviewed": false,
+    "player_registration_roster_proof": false,
+    "h3_certification_all_required_source_fields": false
+  },
+  "recovery": {
+    "ingested_match_reports": 0,
+    "restored_missing_cells": 0,
+    "remaining_missing_cells": 840,
+    "data_mutated": false,
+    "training_started": false,
+    "evaluation_started": false,
+    "neon_written": false,
+    "deployment": false
+  },
+  "decisions": [
+    "Treat each PDF as a distinct source artifact with its own URL, hash, printed timestamp, match identity and extraction status.",
+    "A report timestamp may establish H-3 only for fields actually present in that exact report and only for the associated target fixture.",
+    "Do not infer H-3 availability for other matches from this one sample.",
+    "Do not fill unsupported fields; preserve missingness.",
+    "Do not use final-match statistics from a target match as predictors for that same match.",
+    "Keep the 17 returning Serie A clubs separate from the three promoted clubs; do not substitute Serie B history.",
+    "Review source-use terms before using extracted data in a potentially commercial model."
+  ],
+  "next_steps": [
+    "Build a fixture-to-official-PDF inventory for all 380 Serie A 2022/23 matches.",
+    "Capture each PDF's printed timestamp and compare it with the corresponding 2023/24 target fixture kickoff minus three hours.",
+    "Extract a small, representative schema sample from official reports and map exact fields to Kenny's 84 missing features.",
+    "Only after inventory and field mapping, recover values for the 17 returning clubs where provenance and chronology are valid."
+  ],
+  "evidence": [
+    {
+      "ref": "turn335718search23",
+      "supports": "Official Lega Serie A match report for Roma-Spezia, round 38, with printed timestamp 01/06/2023 17:26:27 and fixture scheduled 04/06/2023 21:00."
+    },
+    {
+      "ref": "turn335718search24",
+      "supports": "Same official report includes recent results for Roma and Spezia from preceding rounds."
+    }
+  ]
+}
