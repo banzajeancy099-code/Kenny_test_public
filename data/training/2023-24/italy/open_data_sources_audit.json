@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0",
+  "audit_id": "italy_open_data_source_inventory_2026-12-18",
+  "created_at": "2026-12-18",
+  "repository_target": "banzajeancy099-code/Kenny_test_public",
+  "branch": "kte-training-engines-test",
+  "scope": {
+    "competition": "Italy Serie A",
+    "seasons": ["2023-24", "2024-25", "2025-26"],
+    "purpose": "source inventory and rights/coverage assessment only",
+    "explicit_exclusions": ["odds", "friendlies", "cup competitions", "cross-competition mixing"]
+  },
+  "sources": [
+    {
+      "source": "OpenFootball Italy",
+      "repository": "https://github.com/openfootball/italy",
+      "license": "CC0-1.0",
+      "license_status": "repository declares CC0-1.0",
+      "seasons": {
+        "2023-24": {
+          "url": "https://openfootball.github.io/italy/2023-24_1-seriea.json",
+          "availability": "FOUND",
+          "observed_fields": ["round", "date", "time", "home_team", "away_team", "half_time_score_when_present", "full_time_score_when_present"],
+          "coverage_note": "schedule and results JSON; exact row count and completeness still require local machine validation"
+        },
+        "2024-25": {
+          "url": "https://openfootball.github.io/italy/2024-25_1-seriea.json",
+          "availability": "FOUND",
+          "observed_fields": ["round", "date", "time", "home_team", "away_team", "half_time_score_when_present", "full_time_score_when_present"],
+          "coverage_note": "schedule and results JSON; exact row count and completeness still require local machine validation"
+        },
+        "2025-26": {
+          "url": "https://openfootball.github.io/italy/2025-26_1-seriea-full.json",
+          "availability": "FOUND",
+          "observed_fields": ["round", "date", "time", "home_team", "away_team", "half_time_score", "full_time_score", "scorers", "goals_minutes", "stadium", "attendance", "starting_lineups", "bench", "substitutions", "bookings", "referees"],
+          "coverage_note": "expanded match JSON observed; exact row count and field completeness still require local machine validation"
+        }
+      },
+      "allowed_next_step": "download and validate the CC0 source files; preserve raw files and hashes; normalize without adding derived or missing values",
+      "not_provided_or_not_verified": ["xG", "xA", "player minutes", "player shots", "key passes", "duels", "injury periods", "effective transfer dates", "pre-kickoff availability timestamps"]
+    },
+    {
+      "source": "DataHub Italian Serie A",
+      "url": "https://datahub.io/football/italian-serie-a",
+      "underlying_source": "Football-data.co.uk",
+      "observed_seasons": ["2023-24", "2024-25", "2025-26"],
+      "observed_fields": ["date", "home_team", "away_team", "full_time_goals", "full_time_result", "half_time_goals", "half_time_result", "shots", "shots_on_target", "fouls", "corners", "yellow_cards", "red_cards"],
+      "license_displayed_by_DataHub": "ODC-PDDL-1.0",
+      "upstream_use_restriction": "Football-data.co.uk states its free data is for private individuals only and not for commercial or data-training products using automated bots/scrapers/AI.",
+      "decision": "QUARANTINED_NOT_INGESTED",
+      "reason": "The upstream terms expressly exclude data-training products using automated bots/scrapers/AI. A downstream DataHub license label does not resolve that upstream restriction for Kenny. Obtain written permission or a separately licensed feed before use.",
+      "odds_policy": "No odds columns may be imported or used."
+    }
+  ],
+  "project_controls": {
+    "no_training": true,
+    "no_evaluation": true,
+    "no_neon_writes": true,
+    "no_deployment": true,
+    "no_production_promotion": true,
+    "no_bzzoiro_calls": true,
+    "no_odds": true,
+    "no_h2h_features": true,
+    "no_friendlies": true,
+    "no_cup_competitions": true,
+    "temporal_status": "TEMPORAL_UNVERIFIED",
+    "missing_data_policy": "preserve missing values; never zero-fill, infer, or substitute from future or other competitions"
+  },
+  "current_result": {
+    "source_inventory_completed": true,
+    "raw_files_downloaded_in_this_step": false,
+    "raw_files_hash_verified": false,
+    "match_rows_validated": false,
+    "player_level_archive_complete": false,
+    "team_match_statistics_complete": false,
+    "training_ready": false,
+    "next_step": "Fetch only OpenFootball CC0 JSON for the three seasons, verify match counts, duplicates, date/time/score fields, and produce immutable raw archives with SHA-256 manifests. Keep DataHub/Football-data quarantined pending written permission."
+  }
+}
