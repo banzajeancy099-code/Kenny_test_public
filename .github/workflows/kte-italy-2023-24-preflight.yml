@@ -1,0 +1,38 @@
+name: KTE Italy 2023-24 fail-closed preflight
+on:
+  push:
+    branches:
+      - kte-training-engines-test
+    paths:
+      - "data/training/2023-24/italy/**"
+      - "scripts/kte_training_preflight.py"
+      - ".github/workflows/kte-italy-2023-24-preflight.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  italy-preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout test engine branch
+        uses: actions/checkout@v4
+        with:
+          ref: kte-training-engines-test
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run fail-closed Italy preflight only
+        run: |
+          python scripts/kte_training_preflight.py \
+            --input data/training/2023-24/italy/training_dataset_model.csv \
+            --evidence data/training/2023-24/italy/feature_evidence_registry.json \
+            --season 356 \
+            --output artifacts/italy_2023_24_preflight_report.json
+      - name: Upload preflight report
+        uses: actions/upload-artifact@v4
+        with:
+          name: kte-italy-2023-24-preflight-report
+          path: artifacts/italy_2023_24_preflight_report.json
+          if-no-files-found: error
