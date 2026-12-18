@@ -1,0 +1,69 @@
+{
+  "status": "PARTIAL_NOT_CERTIFIED",
+  "input": "kte_italie_serie_a_2023_24_dates_pass6_frosinone_verified.csv",
+  "output": "kte_italie_serie_a_2023_24_dates_pass7_genoa_verona_atalanta.csv",
+  "rows": 1427,
+  "dates_populated": 568,
+  "dates_null": 859,
+  "coverage_percent": 39.8,
+  "new_rows_filled": 5,
+  "applied": [
+    {
+      "pid": 568559,
+      "player": "Radu Drăgușin",
+      "club": "Genoa CFC",
+      "direction": "departure",
+      "other": "Tottenham Hotspur",
+      "date": "2024-01-11",
+      "source": "Tottenham Hotspur official announcement"
+    },
+    {
+      "pid": 88909,
+      "player": "Riccardo Saponara",
+      "club": "Hellas Verona",
+      "direction": "arrival",
+      "other": "ACF Fiorentina",
+      "date": "2023-07-21",
+      "source": "Hellas Verona official announcement"
+    },
+    {
+      "pid": 88909,
+      "player": "Riccardo Saponara",
+      "club": "ACF Fiorentina",
+      "direction": "departure",
+      "other": "Hellas Verona",
+      "date": "2023-07-21",
+      "source": "Hellas Verona official announcement"
+    },
+    {
+      "pid": 88909,
+      "player": "Riccardo Saponara",
+      "club": "Hellas Verona",
+      "direction": "departure",
+      "other": "MKE Ankaragücü",
+      "date": "2024-01-30",
+      "source": "Hellas Verona official announcement"
+    },
+    {
+      "pid": 546880,
+      "player": "Brandon Soppy",
+      "club": "Atalanta BC",
+      "direction": "departure",
+      "other": "Torino FC",
+      "date": "2023-08-31",
+      "source": "Atalanta official announcement"
+    }
+  ],
+  "skipped": [],
+  "club_null_counts_after": {
+    "Genoa CFC": 80,
+    "Hellas Verona": 62,
+    "Atalanta BC": 61
+  },
+  "limitations": [
+    "Only exact Transfermarkt player ID, club, movement direction and counterparty matches were eligible.",
+    "Announcement dates are not necessarily legal registration/effective dates.",
+    "Ambiguous duplicate rows (including Malinovskyi and Suslov) were left NULL.",
+    "No Neon writes, model training, deployment, or production approval."
+  ]
+}
