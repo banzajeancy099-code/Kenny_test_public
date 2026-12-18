@@ -23,7 +23,11 @@
     "all_values_match_kenny_csv": true,
     "all_prior_samples_exactly_five": true,
     "minimum_h3_margin_hours": 4.5581,
-    "maximum_h3_margin_hours": 7.3081
+    "maximum_h3_margin_hours": 7.3081,
+    "full_season_h3_certified": false,
+    "h3_verified_feature_match_cells": 84,
+    "total_candidate_feature_match_cells": 33440,
+    "verified_cell_share_pct": 0.2512
   },
   "targets": [
     {
@@ -105,7 +109,16 @@
       "player tackles",
       "player interceptions",
       "player recoveries"
-    ]
+    ],
+    "opening_round_source_history": {
+      "source_repository": "openfootball/italy",
+      "source_path": "2022-23/1-seriea.txt",
+      "first_commit_sha": "3b3e0f9cdb80cc4d0922854c31ab920cfe6a06ab",
+      "first_commit_at": "2024-05-26T11:26:31Z",
+      "first_commit_url": "https://github.com/openfootball/italy/commit/3b3e0f9cdb80cc4d0922854c31ab920cfe6a06ab",
+      "first_2023_24_kickoff": "2023-08-19T16:30:00Z",
+      "implication": "This OpenFootball repository cannot prove that its 2022/23 match-result archive was available before the 2023/24 opening fixtures; the file first appears in repository history roughly 281 days after the opening kickoff."
+    }
   },
   "safeguards": {
     "csv_modified": false,
@@ -116,7 +129,9 @@
     "neon_writes": false,
     "deployment": false,
     "odds": false,
-    "h2h": false
+    "h2h": false,
+    "full_season_h3_certified": false,
+    "training_authorized": false
   },
   "evidence_records": [
     {
@@ -2135,5 +2150,6 @@
         "313113"
       ]
     }
-  ]
+  ],
+  "full_season_h3_certified": false
 }
