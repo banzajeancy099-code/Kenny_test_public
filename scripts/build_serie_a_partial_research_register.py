@@ -3,7 +3,8 @@ import csv, json
 from pathlib import Path
 
 source_csv = Path("input-artifact/bzzoiro_serie_a_2023_24_859_rows.csv")
-sources = json.loads(Path("data/research/serie_a_2023_24_partial_sources.json").read_text(encoding="utf-8"))\nprint(f"external_source_map_entries={len(sources)}")
+sources = json.loads(Path("data/research/serie_a_2023_24_partial_sources.json").read_text(encoding="utf-8"))
+print(f"external_source_map_entries={len(sources)}")
 with source_csv.open(encoding="utf-8-sig", newline="") as f:
     rows = list(csv.DictReader(f))
 partial = [r for r in rows if r.get("bzzoiro_audit_status") == "PARTIAL"]
