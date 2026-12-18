@@ -1,0 +1,186 @@
+{
+  "schema_version": "1.0",
+  "competition": "Italy Serie A",
+  "season": "2024-25",
+  "purpose": "Reconcile 10 missing full-time scores in openfootball/football.json 2024-25/it.1.json using the upstream OpenFootball Italy Football.TXT archive already preserved in this repository.",
+  "source": {
+    "repository": "openfootball/italy",
+    "path": "2024-25/1-seriea.txt",
+    "license": "CC0-1.0",
+    "repository_archive_path": "data/training/2024-25/italy/raw/openfootball_serie_a_2024-25.txt",
+    "source_git_blob_sha": "18945c20673ca42b2d985251c2d353744c3104d7"
+  },
+  "comparison_source": {
+    "repository": "openfootball/football.json",
+    "path": "2024-25/it.1.json",
+    "git_blob_sha": "5c1cb89a7b676eee1db06d79b65773220b599e96",
+    "matches": 380,
+    "full_time_scores_present": 370,
+    "full_time_scores_missing": 10
+  },
+  "patch_policy": "Patch is additive and separate. Do not overwrite either raw archive. These are post-match target results, not pre-kickoff predictor evidence.",
+  "matches": [
+    {
+      "date": "2025-05-23",
+      "round": "Matchday 38",
+      "home": "Como 1907",
+      "away": "FC Internazionale Milano",
+      "ft": [
+        0,
+        2
+      ],
+      "ht": [
+        0,
+        1
+      ],
+      "source_line": 633
+    },
+    {
+      "date": "2025-05-23",
+      "round": "Matchday 38",
+      "home": "SSC Napoli",
+      "away": "Cagliari Calcio",
+      "ft": [
+        2,
+        0
+      ],
+      "ht": [
+        1,
+        0
+      ],
+      "source_line": 634
+    },
+    {
+      "date": "2025-05-24",
+      "round": "Matchday 38",
+      "home": "Bologna FC 1909",
+      "away": "Genoa CFC",
+      "ft": [
+        1,
+        3
+      ],
+      "ht": [
+        0,
+        3
+      ],
+      "source_line": 636
+    },
+    {
+      "date": "2025-05-24",
+      "round": "Matchday 38",
+      "home": "AC Milan",
+      "away": "AC Monza",
+      "ft": [
+        2,
+        0
+      ],
+      "ht": [
+        0,
+        0
+      ],
+      "source_line": 637
+    },
+    {
+      "date": "2025-05-25",
+      "round": "Matchday 38",
+      "home": "Atalanta BC",
+      "away": "Parma Calcio 1913",
+      "ft": [
+        2,
+        3
+      ],
+      "ht": [
+        2,
+        0
+      ],
+      "source_line": 639
+    },
+    {
+      "date": "2025-05-25",
+      "round": "Matchday 38",
+      "home": "Empoli FC",
+      "away": "Hellas Verona FC",
+      "ft": [
+        1,
+        2
+      ],
+      "ht": [
+        1,
+        1
+      ],
+      "source_line": 640
+    },
+    {
+      "date": "2025-05-25",
+      "round": "Matchday 38",
+      "home": "SS Lazio",
+      "away": "US Lecce",
+      "ft": [
+        0,
+        1
+      ],
+      "ht": [
+        0,
+        1
+      ],
+      "source_line": 641
+    },
+    {
+      "date": "2025-05-25",
+      "round": "Matchday 38",
+      "home": "Torino FC",
+      "away": "AS Roma",
+      "ft": [
+        0,
+        2
+      ],
+      "ht": [
+        0,
+        1
+      ],
+      "source_line": 642
+    },
+    {
+      "date": "2025-05-25",
+      "round": "Matchday 38",
+      "home": "Udinese Calcio",
+      "away": "ACF Fiorentina",
+      "ft": [
+        2,
+        3
+      ],
+      "ht": [
+        1,
+        0
+      ],
+      "source_line": 643
+    },
+    {
+      "date": "2025-05-25",
+      "round": "Matchday 38",
+      "home": "Venezia FC",
+      "away": "Juventus FC",
+      "ft": [
+        2,
+        3
+      ],
+      "ht": [
+        1,
+        2
+      ],
+      "source_line": 644
+    }
+  ],
+  "independent_cross_check_urls": [
+    "https://www.datasport.it/calcio/serie-a2024-2025/risultati.html",
+    "https://www.repubblica.it/sport/dirette/calcio/serie-a-2024/"
+  ],
+  "status": "PATCH_PREPARED_FROM_UPSTREAM_RAW_ARCHIVE_AND_CROSS_CHECKED",
+  "not_authorized": [
+    "training",
+    "evaluation",
+    "Neon writes",
+    "deployment",
+    "production promotion"
+  ]
+}
