@@ -144,7 +144,14 @@ class Client:
                 return data
             except HTTPError as e:
                 self.statuses[str(e.code)] += 1
-                last = f"http_{e.code}"
+                # Preserve API diagnostic detail without exposing headers or credentials.
+                try:
+                    body = e.read().decode("utf-8", errors="replace")
+                    payload = json.loads(body) if body else {}
+                    detail = (payload.get("detail") or payload.get("message")) if isinstance(payload, dict) else None
+                except Exception:
+                    detail = None
+                last = f"http_{e.code}" + (f": {str(detail)[:500]}" if detail else "")
                 if e.code == 429:
                     retry = e.headers.get("Retry-After")
                     try: wait = min(180, max(2, int(retry))) if retry else min(90, 10 * (attempt + 1))
@@ -275,8 +282,8 @@ def main():
     }
     client = Client(key)
 
-    # Resolve Serie A by the league list, then collect the complete date-window feed.
-    league_rows, league_page = client.collect(client.get("leagues/", {"country_code": "IT", "limit": 200}), ("results", "leagues"))
+    # BSD v2 documents country-name filtering on /leagues/; country_code is rejected.
+    league_rows, league_page = client.collect(client.get("leagues/", {"country": "Italy", "limit": 200}), ("results", "leagues"))
     league_hits = [x for x in league_rows if norm(x.get("name")) in {"serie a", "italy serie a", "serie a italy"}]
     if len(league_hits) != 1:
         report["status"] = "BLOCKED_LEAGUE_ID_UNRESOLVED"
