@@ -1,0 +1,107 @@
+{
+  "schema_version": "1.0",
+  "created_at": "2026-12-18",
+  "competition": "Italy Serie A",
+  "repository": "banzajeancy099-code/Kenny_test_public",
+  "branch": "kte-training-engines-test",
+  "source": "OpenFootball (CC0-1.0)",
+  "overall_status": "STRUCTURAL_COMPARISON_COMPLETE_RAW_ARCHIVES_PRESERVED",
+  "seasons": [
+    {
+      "season": "2023-24",
+      "openfootball_txt": {
+        "expected_matches": 380,
+        "fixture_lines": 380,
+        "scored_lines": 380,
+        "git_blob_sha": "eaefd06daf945d3b8a58c87e90e9fb5794a118d6"
+      },
+      "openfootball_json": {
+        "matches": 380,
+        "finished": 380,
+        "missing_ft": 0,
+        "teams": 20,
+        "rounds": 38,
+        "dates": 135,
+        "duplicate_date_home_away": 0
+      },
+      "kenny_existing_dataset": {
+        "path": "data/training/2023-24/italy/training_dataset_model.csv",
+        "rows": 380,
+        "columns": 105,
+        "exact_fixture_matches_after_team_alias_normalization": 380,
+        "unmatched_source_fixtures": 0,
+        "unmatched_kenny_rows": 0,
+        "full_time_score_mismatches": 0
+      },
+      "decision": "EXISTING_KENNY_MATCH_TARGETS_MATCH_OPENFOOTBALL_380_OF_380; DO_NOT_REPLACE"
+    },
+    {
+      "season": "2024-25",
+      "openfootball_txt": {
+        "expected_matches": 380,
+        "fixture_lines": 380,
+        "scored_lines": 380,
+        "git_blob_sha": "18945c20673ca42b2d985251c2d353744c3104d7"
+      },
+      "openfootball_json": {
+        "matches": 380,
+        "finished": 370,
+        "missing_ft": 10,
+        "teams": 20,
+        "rounds": 38,
+        "dates": 135,
+        "duplicate_date_home_away": 0
+      },
+      "kenny_existing_dataset": {
+        "structured_training_dataset_present": false,
+        "raw_openfootball_archive_present": true
+      },
+      "reconciliation": {
+        "missing_scores_recovered_from_upstream_txt": 10,
+        "patch_path": "data/training/2024-25/italy/reconciliation/openfootball_football_json_missing_ft_patch.json",
+        "independent_web_cross_checks": 2
+      },
+      "decision": "USE_UPSTREAM_TXT_AS_COMPLETE_RAW_SOURCE; KEEP_10_SCORE_PATCH_SEPARATE_FROM_JSON"
+    },
+    {
+      "season": "2025-26",
+      "openfootball_txt": {
+        "expected_matches": 380,
+        "fixture_lines": 380,
+        "scored_lines": 380,
+        "git_blob_sha": "1846786ceeab4ed796e3e253f8f9ab82b38fbaa8"
+      },
+      "openfootball_json": {
+        "matches": 380,
+        "finished": 380,
+        "missing_ft": 0,
+        "teams": 20,
+        "rounds": 38,
+        "dates": 132,
+        "duplicate_date_home_away": 0
+      },
+      "kenny_existing_dataset": {
+        "structured_training_dataset_present": false,
+        "raw_openfootball_archive_present": true
+      },
+      "decision": "RAW_FIXTURES_AND_RESULTS_COMPLETE; NO_KENNY_STRUCTURED_DATASET_TO_COMPARE_YET"
+    }
+  ],
+  "common_controls": {
+    "friendlies_or_cups_imported": false,
+    "odds_imported": false,
+    "h2h_imported": false,
+    "raw_archives_modified": false,
+    "training_performed": false,
+    "evaluation_performed": false,
+    "neon_writes": false,
+    "deployment": false,
+    "temporal_predictor_evidence": "NOT_ESTABLISHED_BY_FIXTURE_RESULT_ARCHIVES",
+    "missing_predictor_values_filled": false
+  },
+  "caveats": [
+    "2023/24 comparison is match identity and final-score comparison; it does not certify any predictor feature's pre-kickoff availability.",
+    "2024/25 and 2025/26 currently have Kenny raw OpenFootball archives but no structured Kenny training_dataset_model.csv in their season folders.",
+    "The 2024/25 football.json export omits all 10 Matchday 38 FT scores; the upstream Football.TXT archive in the Kenny repository contains them. The separate patch preserves that discrepancy and the source line references."
+  ]
+}
