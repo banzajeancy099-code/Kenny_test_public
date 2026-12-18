@@ -1,6 +1,6 @@
 # KTE — cinq mémoires et apprentissage longitudinal
 
-**Statut : adaptateurs et règles de périmètre implémentés ; apprentissage prédictif et persistance durable non activés.**
+**Statut : architecture des cinq mémoires implémentée ; premier constructeur descriptif championnat/clubs ajouté pour l'Italie 2023/24 ; comparaison multi-saison, complétion des lots métier et apprentissage prédictif non activés.**
 
 ## Architecture des mémoires
 
@@ -348,3 +348,22 @@ Les tests couvrent les événements synthétiques joueurs/mercato, l'absence de
 certification indépendante, les dates tardives, les sources incohérentes, les
 coupes/amicaux, les dimensions de cotes, les doublons et la lecture limitée aux
 runs explicitement fournis.
+
+
+## Premier moteur opérationnel de caractère championnat / clubs
+
+`seasonal_character_engine.py` introduit `build_season_character_memory()`. Contrairement au classificateur Over 2.5, ce moteur n'utilise pas la cible Over/Under : il apprend une mémoire descriptive à partir des résultats de championnat terminés.
+
+Pour la première expérimentation Italie Serie A 2023/24, il construit :
+
+- le profil du championnat : buts, répartition domicile/extérieur, victoires domicile/nuls/victoires extérieur et fréquence des deux équipes qui marquent ;
+- les six profils de phase du championnat, sans remplir les phases vides ;
+- une mémoire individuelle par club : bilan, attaque, défense, régularité, matchs à domicile et à l'extérieur ;
+- les profils de chaque club dans chacune des six phases ;
+- une trajectoire chronologique cumulative par club, conservée comme observation rétrospective et non comme feature pré-match.
+
+Le script `scripts/build_italy_2023_24_season_character_memory.py` produit un JSON de mémoire et un rapport de couverture. Le workflow `.github/workflows/kte-italy-season-character-memory.yml` exécute les tests, construit les artefacts et les conserve comme artefacts GitHub Actions. Aucune écriture Neon ni aucun déploiement n'est réalisé.
+
+Cette première mémoire ne prétend pas apprendre ce que les données ne contiennent pas : mercato, identité et contribution individuelle des joueurs, changements d'entraîneur et faits tactiques sont explicitement marqués comme indisponibles dans cet input. Les comparaisons 2024/25 et 2025/26 attendent des matrices structurées correspondantes. Une seule saison ne suffit pas à qualifier une évolution de durable.
+
+Le statut `EXPERIMENTAL_DESCRIPTIVE_MEMORY_NOT_CERTIFIED` rappelle que l'usage expérimental autorisé des données existantes n'est pas une certification indépendante des horodatages H-3. Aucun classificateur Over 2.5 n'est entraîné par ce moteur et aucune prédiction n'est activée.
