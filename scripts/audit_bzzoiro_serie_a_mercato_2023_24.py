@@ -53,6 +53,16 @@ def norm(v):
     return re.sub(r"[^a-z0-9]+", " ", s).strip()
 
 
+def normalize_identifier(value):
+    """Normalize integer-like CSV IDs (for example 850.0 -> 850) without
+    altering non-numeric identifiers or genuinely fractional values.
+    """
+    raw = str(value or "").strip()
+    if re.fullmatch(r"[0-9]+\\.0+", raw):
+        return raw.split(".", 1)[0]
+    return raw
+
+
 def aliases(v):
     n = norm(v)
     return {norm(x) for x in ALIASES.get(n, {str(v or "")})}
@@ -211,11 +221,9 @@ def main():
     ap.add_argument("--input", required=True)
     ap.add_argument("--out", default="bzzoiro_serie_a_2023_24_859_audit.json")
     ap.add_argument("--rows-out", default="bzzoiro_serie_a_2023_24_859_rows.csv")
+    ap.add_argument("--preflight-only", action="store_true",
+                    help="Validate input and print counts without making any API request.")
     args = ap.parse_args()
-    key = os.getenv("BZZOIRO_API_KEY_5", "").strip()
-    if not key:
-        print(json.dumps({"fatal": "missing_BZZOIRO_API_KEY_5"})); return 2
-
     with open(args.input, newline="", encoding="utf-8-sig") as f:
         all_rows = list(csv.DictReader(f))
     if not all_rows or "transfer_date_source" not in all_rows[0]:
@@ -224,11 +232,30 @@ def main():
     known = defaultdict(list)
     unknown = {}
     for r in pending:
-        bid = (r.get("bzzoiro_player_id") or "").strip()
+        bid = normalize_identifier(r.get("bzzoiro_player_id"))
         if bid:
             known[bid].append(r)
         else:
             unknown[(r.get("transfermarkt_player_id") or "", norm(r.get("transfermarkt_player_name"))) ] = r
+
+    if args.preflight_only:
+        print(json.dumps({
+            "status": "PRE_API_PREFLIGHT_OK",
+            "api_requests": 0,
+            "input_rows": len(all_rows),
+            "undated_rows": len(pending),
+            "undated_rows_with_bzzoiro_id": sum(len(v) for v in known.values()),
+            "unique_normalized_bzzoiro_ids": len(known),
+            "undated_rows_without_bzzoiro_id": sum(
+                1 for r in pending if not normalize_identifier(r.get("bzzoiro_player_id"))
+            ),
+            "sample_normalized_ids": sorted(known)[:10],
+        }, ensure_ascii=False, indent=2))
+        return 0
+
+    key = os.getenv("BZZOIRO_API_KEY_5", "").strip()
+    if not key:
+        print(json.dumps({"fatal": "missing_BZZOIRO_API_KEY_5"})); return 2
 
     report = {
         "scope": {"league": "Italy Serie A", "date_from": DATE_FROM, "date_to": DATE_TO,
@@ -280,8 +307,8 @@ def main():
             def scan_ids(obj):
                 if isinstance(obj, dict):
                     for k, v in obj.items():
-                        if "transfermarkt" in str(k).lower() and isinstance(v, (str, int)):
-                            tm_ids.add(str(v).strip())
+                        if "transfermarkt" in str(k).lower() and isinstance(v, (str, int, float)):
+                            tm_ids.add(normalize_identifier(v))
                         elif isinstance(v, (dict, list)):
                             scan_ids(v)
                 elif isinstance(obj, list):
@@ -301,7 +328,7 @@ def main():
     # Reconcile all undated rows. Global feed is a discovery source; player histories are primary.
     for ix, row in enumerate(pending, 1):
         tm_id = str(row.get("transfermarkt_player_id") or "")
-        bid = (row.get("bzzoiro_player_id") or "").strip()
+        bid = normalize_identifier(row.get("bzzoiro_player_id"))
         candidates = []
         source = "global_feed"
         history_error = None
@@ -344,7 +371,7 @@ def main():
         # Compare against existing transfer-date source only if present (not expected for pending rows).
         if exact:
             dates = sorted({p["date"] for p, _ in exact if re.fullmatch(r"\d{4}-\d{2}-\d{2}", p["date"])})
-            api_player_ids = {p["player_id"] for p, _ in exact if p["player_id"]}
+            api_player_ids = {normalize_identifier(p["player_id"]) for p, _ in exact if p["player_id"]}
             id_match = bool(bid and api_player_ids and api_player_ids == {bid})
             type_complete = all(p["type"] not in (None, "") for p, _ in exact)
             if len(dates) > 1:
@@ -353,9 +380,9 @@ def main():
             elif not dates:
                 status = "PARTIAL"
                 reason = "matching_clubs_but_api_date_missing_or_invalid"
-            elif bid and explicit_tm_id_match and identity_ok and type_complete and history_complete:
+            elif bid and id_match and explicit_tm_id_match and identity_ok and type_complete and history_complete:
                 status = "CONFIRMED"
-                reason = "explicit_transfermarkt_id_in_bzzoiro_profile_plus_identity_clubs_date_and_type_match"
+                reason = "bzzoiro_player_id_plus_explicit_transfermarkt_id_crosswalk_identity_clubs_date_and_type_match"
             else:
                 status = "PARTIAL"
                 reason = "move_match_found_but_explicit_transfermarkt_id_crosswalk_or_identity_or_type_not_fully_proven"
