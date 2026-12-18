@@ -367,3 +367,7 @@ Le script `scripts/build_italy_2023_24_season_character_memory.py` produit un JS
 Cette première mémoire ne prétend pas apprendre ce que les données ne contiennent pas : mercato, identité et contribution individuelle des joueurs, changements d'entraîneur et faits tactiques sont explicitement marqués comme indisponibles dans cet input. Les comparaisons 2024/25 et 2025/26 attendent des matrices structurées correspondantes. Une seule saison ne suffit pas à qualifier une évolution de durable.
 
 Le statut `EXPERIMENTAL_DESCRIPTIVE_MEMORY_NOT_CERTIFIED` rappelle que l'usage expérimental autorisé des données existantes n'est pas une certification indépendante des horodatages H-3. Aucun classificateur Over 2.5 n'est entraîné par ce moteur et aucune prédiction n'est activée.
+
+### Séparation stricte du classificateur Over 2.5
+
+Le fichier `scripts/train_italy_2023_24_experimental.py` et son workflow historique entraînent un classificateur binaire Over 2.5. Ils ne constituent pas le moteur central de connaissance KTE et leur exécution ne doit jamais être présentée comme l'apprentissage du caractère d'un championnat ou d'un club. Le moteur central est `seasonal_character_engine.py` et ses mémoires descriptives ; la cible Over 2.5 pourra être raccordée ultérieurement comme consommateur de ces connaissances, dans un pipeline distinct.
