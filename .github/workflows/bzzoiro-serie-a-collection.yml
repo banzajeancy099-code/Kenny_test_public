@@ -1,0 +1,59 @@
+name: Bzzoiro Serie A 2023-24 read-only collection
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_collection:
+        description: "Confirm live read-only Bzzoiro API collection (uses BZZOIRO_API_KEY_5 quota)"
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bzzoiro-serie-a-2023-24-readonly
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    if: inputs.confirm_collection == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      BZZOIRO_API_KEY_5: ${{ secrets.BZZOIRO_API_KEY_5 }}
+      BZZOIRO_PAUSE_SECONDS: "0.5"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: kte-training-engines-test
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check secret is configured (never print it)
+        run: |
+          if [ -z "$BZZOIRO_API_KEY_5" ]; then
+            echo "::error::Repository secret BZZOIRO_API_KEY_5 is missing."
+            exit 1
+          fi
+          echo "BZZOIRO_API_KEY_5 is configured."
+      - name: Run read-only collection and audit
+        run: |
+          mkdir -p reports
+          python scripts/audit_bzzoiro_serie_a_mercato_2023_24.py \
+            --input input/kte_italie_serie_a_2023_24_dates_pass7.csv \
+            --out reports/bzzoiro_serie_a_2023_24_859_audit.json \
+            --rows-out reports/bzzoiro_serie_a_2023_24_859_rows.csv
+      - name: Upload audit outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bzzoiro-serie-a-2023-24-readonly-audit
+          path: |
+            reports/bzzoiro_serie_a_2023_24_859_audit.json
+            reports/bzzoiro_serie_a_2023_24_859_rows.csv
+          if-no-files-found: warn
+          retention-days: 30
