@@ -1,0 +1,46 @@
+name: Build Serie A partial 137 research register
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "data/research/serie_a_2023_24_partial_sources.json"
+      - "scripts/build_serie_a_partial_research_register.py"
+      - ".github/workflows/serie-a-partial-research-register.yml"
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  build-register:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Download original read-only audit artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: bzzoiro-serie-a-2023-24-readonly-audit
+          repository: banzajeancy099-code/Kenny_test_public
+          run-id: 50378535617
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: input-artifact
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build register offline
+        run: python scripts/build_serie_a_partial_research_register.py
+      - name: Upload research register
+        uses: actions/upload-artifact@v4
+        with:
+          name: serie-a-2023-24-partial-137-research-register
+          path: |
+            reports/bzzoiro_serie_a_2023_24_partial_137_research_register.csv
+            reports/bzzoiro_serie_a_2023_24_partial_137_research_summary.json
+          retention-days: 90
