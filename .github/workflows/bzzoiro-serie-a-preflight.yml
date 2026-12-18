@@ -1,0 +1,33 @@
+name: Bzzoiro Serie A offline preflight
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - kte-training-engines-test
+    paths:
+      - "input/kte_italie_serie_a_2023_24_dates_pass7.csv"
+      - "scripts/audit_bzzoiro_serie_a_mercato_2023_24.py"
+      - "tests/test_bzzoiro_id_normalization.py"
+      - ".github/workflows/bzzoiro-serie-a-preflight.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  offline-preflight:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Unit tests (no API calls)
+        run: python -m unittest discover -s tests -v
+      - name: Validate CSV and normalized IDs (no API calls)
+        run: |
+          python scripts/audit_bzzoiro_serie_a_mercato_2023_24.py \
+            --input input/kte_italie_serie_a_2023_24_dates_pass7.csv \
+            --preflight-only
