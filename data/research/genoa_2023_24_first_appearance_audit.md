@@ -262,3 +262,10 @@ Les fenêtres identiques pour plusieurs joueurs qui débutent le même jour ne s
 Ces différences ne prouvent pas un effet des joueurs. Les résultats sont ceux du club, et non les résultats lorsque le joueur était effectivement sur le terrain. Les minutes, blessures, disponibilités, force des adversaires, entraîneur, domicile/extérieur, calendrier et changements d'effectif ne sont pas contrôlés. Les fenêtres se chevauchent et ne sont pas indépendantes. Les dates de première apparition ne prouvent pas les dates légales d'enregistrement. Les périmètres source 704 et legacy 859 restent distincts.
 
 **Statut maintenu : PARTIEL — descriptif seulement, non causal, non certifié, non autorisé pour KTE.** Aucun entraînement, aucune écriture Neon, aucun déploiement.
+
+
+### Fichiers persistés dans le dépôt après exécution
+- `data/research/genoa_2023_24_serie_a_match_log.csv` — 38 matchs Serie A de Genoa.
+- `data/research/genoa_2023_24_five_match_windows.csv` — 11 lignes joueurs/fenêtres avant-après.
+- `data/research/genoa_2023_24_five_match_windows_summary.json` — résumé de l'exécution et limites.
+- Workflow réussi : https://github.com/banzajeancy099-code/Kenny_test_public/actions/runs/50462976944
