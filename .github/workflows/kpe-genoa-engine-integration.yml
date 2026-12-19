@@ -8,6 +8,7 @@ on:
       - "scripts/normalize_genoa_bzzoiro_archive.py"
       - "scripts/prepare_kpe_genoa_engine_inputs.py"
       - "scripts/run_kpe_genoa_engine.py"
+      - "scripts/audit_genoa_zero_minute_vs_mercato.py"
       - "src/kenny_player_evaluation/**"
       - "src/kenny_engines/kpe/**"
       - "tests/test_kpe_role_taxonomy.py"
@@ -39,6 +40,22 @@ jobs:
           unzip -t genoa-raw-artifact.zip
       - name: Normalize the complete 2023/24 source archive offline
         run: python scripts/normalize_genoa_bzzoiro_archive.py --input genoa-raw-artifact.zip --out normalized
+      - name: Download archived 859-row Serie A mercato audit (no API calls)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p mercato_source
+          curl -fL -H "Authorization: Bearer ${GH_TOKEN}" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/artifacts/17262093816/zip" \
+            -o mercato_source/mercato-859.zip
+          unzip -o mercato_source/mercato-859.zip -d mercato_source
+      - name: Reconcile Genoa zero-minute rows with mercato and first appearances
+        run: |
+          python scripts/audit_genoa_zero_minute_vs_mercato.py \
+            --matches normalized/player_match_metrics_corrected.csv \
+            --mercato mercato_source/bzzoiro_serie_a_2023_24_859_rows.csv \
+            --first-appearances data/research/genoa_2023_24_first_serie_a_appearances_verified.csv \
+            --out zero_minute_mercato_audit
       - name: Audit supervised-training readiness without fitting a supervised model
         run: |
           python scripts/audit_kpe_training_readiness.py \
@@ -72,5 +89,6 @@ jobs:
             experimental_training/
             engine_inputs/
             kpe_engine_output/
+            zero_minute_mercato_audit/
           if-no-files-found: error
           retention-days: 90
