@@ -254,6 +254,7 @@ def build_report(team: str, season: str, input_dir: str | Path) -> dict[str, Any
             "name": player.get("name", ""),
             "listed_position": player.get("position", ""),
             "dominant_role_group": dominant_role,
+            "dominant_specialised_position": dominant_role,
             "position_family": role_resolution["position_family"],
             "dominant_role_confidence_pct": role_resolution["dominant_role_confidence_pct"],
             "role_resolution_status": role_resolution["role_resolution_status"],
