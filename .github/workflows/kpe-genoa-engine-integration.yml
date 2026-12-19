@@ -4,6 +4,7 @@ on:
     branches: [kpe-bzzoiro-genoa-bench-audit]
     paths:
       - "scripts/train_kpe_genoa_experimental.py"
+      - "scripts/audit_kpe_training_readiness.py"
       - ".github/workflows/kpe-genoa-engine-integration.yml"
   workflow_dispatch:
 permissions:
@@ -24,6 +25,11 @@ jobs:
           unzip -t genoa-raw-artifact.zip
       - name: Normalize source archive offline
         run: python scripts/normalize_genoa_bzzoiro_archive.py --input genoa-raw-artifact.zip --out normalized
+      - name: Audit supervised-training readiness (no model fitting)
+        run: |
+          python scripts/audit_kpe_training_readiness.py \\
+            --input normalized/player_match_metrics_corrected.csv \\
+            --out training_readiness
       - name: Run experimental KPE cohort calibration
         run: |
           python scripts/train_kpe_genoa_experimental.py \
@@ -35,6 +41,7 @@ jobs:
           name: kpe-genoa-2023-24-experimental-training
           path: |
             normalized/normalization_audit.json
+            training_readiness/
             experimental_training/
           if-no-files-found: error
           retention-days: 90
