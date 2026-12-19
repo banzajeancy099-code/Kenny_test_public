@@ -177,6 +177,7 @@ def main():
     payload={
         "engine":"KPE experimental cohort calibration","version":"0.1.0",
         "status":"EXPERIMENTAL_QUARANTINED_NOT_CERTIFIED",
+        "source_approval":{"provider":"Bzzoiro","status":"APPROVED_BY_PROJECT_OWNER_FOR_EXPERIMENTAL_KPE_TRAINING","semantic_certification":"PENDING_FOR_PROVIDER_EVENT_RULES_AND_HISTORICAL_MODEL_PROVENANCE"},
         "dataset":{"team":"Genoa","team_id":59,"competition":"Serie A","league_id":4,
                    "season":"2023/24","source_rows":len(rows),"matches":38,
                    "players":len(players),"positive_minute_players":sum(p["minutes"]>0 for p in players),
