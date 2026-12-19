@@ -1,21 +1,20 @@
-name: KPE Genoa Bzzoiro integration (quarantined)
+name: KPE Genoa Bzzoiro experimental calibration (quarantined)
 on:
   push:
     branches: [kpe-bzzoiro-genoa-bench-audit]
     paths:
-      - "src/kenny_player_evaluation/engine.py"
-      - "src/kenny_player_evaluation/adapt_bzzoiro_archive.py"
+      - "scripts/train_kpe_genoa_experimental.py"
       - ".github/workflows/kpe-genoa-engine-integration.yml"
   workflow_dispatch:
 permissions:
   contents: read
   actions: read
 jobs:
-  integrate-offline:
+  experimental-calibration:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Download immutable raw Bzzoiro archive
+      - name: Download immutable archived Bzzoiro capture (no API calls)
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -23,25 +22,19 @@ jobs:
             "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/artifacts/17322195784/zip" \
             -o genoa-raw-artifact.zip
           unzip -t genoa-raw-artifact.zip
-      - name: Normalize original archive offline
+      - name: Normalize source archive offline
+        run: python scripts/normalize_genoa_bzzoiro_archive.py --input genoa-raw-artifact.zip --out normalized
+      - name: Run experimental KPE cohort calibration
         run: |
-          python scripts/normalize_genoa_bzzoiro_archive.py --input genoa-raw-artifact.zip --out normalized
-      - name: Adapt and run KPE descriptively (no training or database writes)
-        env:
-          PYTHONPATH: src
-        run: |
-          python -m kenny_player_evaluation.adapt_bzzoiro_archive --input normalized/player_match_metrics_corrected.csv --out kpe_output
-      - name: Run KPE regression tests
-        env:
-          PYTHONPATH: src
-        run: |
-          python -m unittest discover -s tests -p 'test_kpe*.py' -v
-      - name: Upload quarantined KPE report
+          python scripts/train_kpe_genoa_experimental.py \
+            --input normalized/player_match_metrics_corrected.csv \
+            --out experimental_training
+      - name: Upload quarantined experimental training evidence
         uses: actions/upload-artifact@v4
         with:
-          name: kpe-genoa-2023-24-integration-quarantined
+          name: kpe-genoa-2023-24-experimental-training
           path: |
-            normalized/
-            kpe_output/
+            normalized/normalization_audit.json
+            experimental_training/
           if-no-files-found: error
           retention-days: 90
