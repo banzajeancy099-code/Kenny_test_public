@@ -191,16 +191,29 @@ def collect_genoa_season(client, team_name="Genoa", league_id=4):
         opponent = away if event.get("home_team_id") == team_id else home
         for row in rows:
             if not isinstance(row, dict): raise BzzoiroError(f"Joueur invalide dans événement {event_id}")
-            pid, name, position = _player_fields(row)
+            # Bzzoiro returns the whole matchday squad, including unused
+            # substitutes (minutes_played == 0). They are not appearances and
+            # must be filtered before requiring an evaluable player identity.
             minutes = row.get("minutes_played")
-            if pid is None or not name:
-                raise BzzoiroError(f"Identité joueur absente dans événement {event_id}")
             if minutes is None:
-                raise BzzoiroError(f"minutes_played absent pour joueur {pid}, événement {event_id}")
+                raise BzzoiroError(
+                    f"minutes_played absent dans une ligne player-stats de l'événement {event_id}; "
+                    f"clés={sorted(row.keys())}"
+                )
             try: minutes = float(minutes)
-            except (TypeError, ValueError): raise BzzoiroError(f"minutes_played invalide pour joueur {pid}, événement {event_id}")
-            if minutes < 0 or minutes > 140: raise BzzoiroError(f"minutes_played hors plage pour joueur {pid}, événement {event_id}")
-            if minutes == 0: continue
+            except (TypeError, ValueError):
+                raise BzzoiroError(f"minutes_played invalide dans événement {event_id}")
+            if minutes < 0 or minutes > 140:
+                raise BzzoiroError(f"minutes_played hors plage dans événement {event_id}")
+            if minutes == 0:
+                continue
+            pid, name, position = _player_fields(row)
+            if pid is None or not name:
+                raise BzzoiroError(
+                    f"Identité joueur absente pour une participation de {minutes} minutes "
+                    f"dans événement {event_id}; clés={sorted(row.keys())}; "
+                    f"player={json.dumps(row.get('player'), ensure_ascii=False, default=str)[:500]}"
+                )
             pid = str(pid)
             players.setdefault(pid, {"player_id": pid, "name": name, "position": position or ""})
             if not players[pid]["position"] and position: players[pid]["position"] = position
