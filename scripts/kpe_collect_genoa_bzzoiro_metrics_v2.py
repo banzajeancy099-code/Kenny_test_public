@@ -228,6 +228,7 @@ def main():
 
     raw_players, raw_match_stats, raw_lineups = [], [], []
     normalized = []
+    unresolved_player_rows = []
     metric_counts = Counter()
     for index, event in enumerate(events, 1):
         eid = event["id"]
@@ -246,7 +247,17 @@ def main():
                 pid, name, row_team_id = player_identity(row)
                 if row_team_id is not None and str(row_team_id) != str(TEAM_ID):
                     continue
+                if row_team_id is None:
+                    unresolved_player_rows.append({
+                        **meta, "player_id": pid, "player_name": name,
+                        "reason": "missing_team_id", "raw_player_row": row,
+                    })
+                    continue
                 if pid is None and not name:
+                    unresolved_player_rows.append({
+                        **meta, "reason": "missing_player_identity",
+                        "raw_player_row": row,
+                    })
                     continue
                 flat = scalar_flatten(row)
                 out = {
@@ -301,7 +312,8 @@ def main():
     (OUT / "bzzoiro_player_stats_raw.json").write_text(json.dumps(raw_players, ensure_ascii=False, indent=2), encoding="utf-8")
     (OUT / "bzzoiro_match_stats_shotmap_raw.json").write_text(json.dumps(raw_match_stats, ensure_ascii=False, indent=2), encoding="utf-8")
     (OUT / "bzzoiro_lineups_raw.json").write_text(json.dumps(raw_lineups, ensure_ascii=False, indent=2), encoding="utf-8")
-    (OUT / "unresolved_player_rows.json").write_text(json.dumps(unresolved_player_rows, ensure_ascii=False, indent=2), encoding="utf-8")\n    (OUT / "player_match_metrics.json").write_text(json.dumps(normalized, ensure_ascii=False, indent=2), encoding="utf-8")
+    (OUT / "unresolved_player_rows.json").write_text(json.dumps(unresolved_player_rows, ensure_ascii=False, indent=2), encoding="utf-8")
+    (OUT / "player_match_metrics.json").write_text(json.dumps(normalized, ensure_ascii=False, indent=2), encoding="utf-8")
 
     if normalized:
         fields = sorted({key for row in normalized for key in row if key != "raw_player_row"})
@@ -318,7 +330,8 @@ def main():
         "player_stats_matches_captured": len(raw_players),
         "match_stats_matches_captured": len(raw_match_stats),
         "lineup_matches_captured": len(raw_lineups),
-        "player_match_rows": len(normalized),\n        "unresolved_player_rows_quarantined": len(unresolved_player_rows),
+        "player_match_rows": len(normalized),
+        "unresolved_player_rows_quarantined": len(unresolved_player_rows),
         "metric_non_null_row_counts": dict(metric_counts),
         "shotmap_shots_excluding_shootouts": shotmap_rows,
         "shotmap_player_match_pairs": len(shotmap_totals),
