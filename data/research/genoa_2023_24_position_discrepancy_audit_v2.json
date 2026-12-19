@@ -1,0 +1,70 @@
+{
+  "audit": "Genoa 2023/24 match-level position-code discrepancy audit",
+  "source": {
+    "repository": "banzajeancy099-code/Kenny_test_public",
+    "branch": "kpe-bzzoiro-genoa-bench-audit",
+    "artifact_run_id": 50544970909,
+    "artifact_id": 17332731364,
+    "archive_member": "normalized/player_match_metrics_corrected.csv"
+  },
+  "scope": "Genoa, Serie A, 2023/24",
+  "verified_counts": {
+    "discrepant_players": 13,
+    "rows_for_these_players": 375,
+    "played_rows": 302,
+    "unused_substitute_rows": 73
+  },
+  "players": [
+    {"id": 2596, "name": "Aarón Martín", "played_rows": 22, "starter_rows": 17, "played_codes": {"D": 7, "M": 15}},
+    {"id": 2114, "name": "Alan Matturro", "played_rows": 6, "starter_rows": 1, "played_codes": {"D": 5, "M": 1}},
+    {"id": 1333, "name": "Albert Guðmundsson", "played_rows": 35, "starter_rows": 34, "played_codes": {"F": 31, "M": 4}},
+    {"id": 3281, "name": "Alessandro Vogliacco", "played_rows": 20, "starter_rows": 14, "played_codes": {"D": 19, "M": 1}},
+    {"id": 735, "name": "Djed Spence", "played_rows": 16, "starter_rows": 8, "played_codes": {"D": 8, "M": 8}},
+    {"id": 2591, "name": "Johan Vásquez", "played_rows": 37, "starter_rows": 32, "played_codes": {"D": 35, "M": 2}},
+    {"id": 4031, "name": "Junior Messias", "played_rows": 18, "starter_rows": 13, "played_codes": {"M": 10, "F": 8}},
+    {"id": 2004, "name": "Koni De Winter", "played_rows": 29, "starter_rows": 26, "played_codes": {"D": 28, "M": 1}},
+    {"id": 2594, "name": "Morten Frendrup", "played_rows": 37, "starter_rows": 36, "played_codes": {"M": 36, "D": 1}},
+    {"id": 29746, "name": "Ridgeciano Haps", "played_rows": 16, "starter_rows": 7, "played_codes": {"D": 9, "M": 7}},
+    {"id": 2593, "name": "Ruslan Malinovskyi", "played_rows": 28, "starter_rows": 18, "played_codes": {"M": 25, "F": 3}},
+    {"id": 12147, "name": "Silvan Hefti", "played_rows": 6, "starter_rows": 1, "played_codes": {"D": 5, "M": 1}},
+    {"id": 2601, "name": "Stefano Sabelli", "played_rows": 32, "starter_rows": 30, "played_codes": {"M": 27, "D": 5}}
+  ],
+  "important_source_correction": {
+    "finding": "The 68-column normalized CSV contains no roster_position, role, or tactical_role field.",
+    "impact": "Any roster_position values shown in the earlier audit JSON are unsupported by this CSV and must not be treated as certified source evidence.",
+    "action": "Use raw match-level position_code only; preserve the discrepancy and require independent lineup/formation evidence before assigning tactical roles."
+  },
+  "external_match_sheet_evidence": [
+    {
+      "match": "Genoa-Milan, 2023-10-07",
+      "source": "Lega Serie A official match sheet",
+      "url": "https://img.legaseriea.it/vimages/652256a3/2023-24_A_UNICO_UNI_8_GENMIL.pdf#page=2"
+    },
+    {
+      "match": "Genoa-Inter, 2023-12-29",
+      "source": "Lega Serie A official match sheet",
+      "url": "https://img.legaseriea.it/vimages/658fd45d/2023-24_A_UNICO_UNI_18_GENINT.pdf#page=2"
+    },
+    {
+      "match": "Genoa-Bologna, 2024-05-24",
+      "source": "Lega Serie A official match sheet",
+      "url": "https://img.legaseriea.it/vimages/6651a8ba/2023-24_A_UNICO_UNI_38_GENBOL.pdf#page=2"
+    }
+  ],
+  "interpretation": "A D/M/F change is a provider-category discrepancy, not proof of a tactical switch or a data error. Official lineup diagrams establish formation and starting placement for specific matches, but do not establish each player's exact role for all 38 matches.",
+  "certification": {
+    "minutes_participation": "STRUCTURAL_CHECKS_PASSED",
+    "broad_position_code": "PARTIALLY_VALIDATED",
+    "tactical_role": "NOT_CERTIFIED",
+    "role_based_kpe": "BLOCKED_PENDING_MATCH_LEVEL_ROLE_EVIDENCE"
+  },
+  "safeguards": {
+    "bzzoiro_api_calls": false,
+    "neon_writes": false,
+    "training": false,
+    "production_changes": false,
+    "odds_used": false,
+    "h2h_used": false,
+    "imputation": false
+  }
+}
