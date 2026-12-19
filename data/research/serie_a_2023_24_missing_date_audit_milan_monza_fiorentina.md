@@ -682,3 +682,72 @@ Sources de recoupement :
 - https://www.ansa.it/sito/notizie/sport/2024/02/01/dai-colpi-napoli-a-quello-della-roma-ecco-la-nuova-serie-a_e243b075-e5c7-40a9-bab2-927669977e4f.html
 - https://sport.sky.it/calcio/serie-a/napoli-2023-2024-serie-a-guida-fantacalcio
 
+
+
+## Lazio — rapprochement avec le CSV original (indices 617–647)
+
+Source de travail récupérée : artefact GitHub Actions `bzzoiro-serie-a-2023-24-readonly-audit`, run `50378535617`, artefact `17262093816`; fichier `bzzoiro_serie_a_2023_24_859_rows.csv`. Les indices ci-dessous sont les index pandas (zéro-based) du CSV, pas les numéros de ligne Excel.
+
+### Lignes et corrections
+- 617 Luigi Sepe ← Salernitana : prêt entrant 2023/24; date candidate 2023-08-25. Candidat à rapprocher de l'annonce et du dépôt FIGC; pas une date légale certifiée.
+- 618 Saná Fernandes → Lazio U20 et 619 Valerio Crespi → Lazio U20 : mouvements internes/jeunes, ne pas les assimiler à des arrivées externes de l'équipe première.
+- 620–631 (Acerbi, Escalante, Akpa Akpro, André Anderson, Kamenović, Jony, Cicerelli, Durmisi, Armini, Lombardi, Marino, Rossi) : l'étiquette `arrival` ne correspond pas à une nouvelle arrivée 2023/24 de Lazio; ces lignes reflètent des joueurs déjà sous contrat / retours ou des séquences de prêts, pour plusieurs antérieures à la saison. Elles doivent être reconstituées en chronologie plutôt que datées comme nouvelles acquisitions.
+- 632 Francesco Acerbi → Inter : cession définitive en 2023 après prêt à Inter en 2022/23; distincte de la ligne 620 et à traiter comme départ, non comme arrivée.
+- 633 Gonzalo Escalante → Cádiz : cession après prêt; la ligne 621 est un retour/étape de chaîne, pas une arrivée 2023/24.
+- 634 Matteo Cancellieri → Empoli : prêt sortant 2023/24; la ligne 647 vers Hellas Verona est une étape antérieure/retour de prêt et ne doit pas être fusionnée avec celle-ci.
+- 635 Jony → Cartagena : sortie définitive; la ligne 625 vers Sporting Gijón est une étape de prêt précédente.
+- 636 Cicerelli → Catania et 637 Armini → Potenza : sorties à distinguer des mouvements antérieurs des lignes 626/628; la date et le statut précis doivent être confirmés par pièce de registre.
+- 638 Raúl Moro → Valladolid, 639 Marius Adamonis → Perugia (candidate 2023-08-30), 640 Andrea Marino → Foggia, 641 Marco Bertini → SPAL, 642 Valerio Crespi → Cosenza : prêts sortants; le candidat de 639 n'est pas certifié légalement.
+- 643 Ștefan Radu : fin de carrière/contrat, pas transfert vers un club tiers.
+- 644 Riza Durmisi et 645 Alessandro Rossi : statut sans club/fin de contrat; ne pas inventer un club de destination ni une date de transfert.
+- 646 Luca Pellegrini → Juventus : retour contractuel/fin de prêt puis réintégration administrative, pas un départ sportif de Lazio vers Juventus à considérer isolément; le joueur était ensuite prêté à Lazio par Juventus.
+- 647 Matteo Cancellieri → Hellas Verona : chaîne de prêt antérieure; ne pas confondre avec son prêt à Empoli en 2023/24.
+
+### Preuves et statut
+- Le récapitulatif mercato Lazio confirme les arrivées/départs principaux et distingue achats, prêts et retours; la liste Lega de numéros de maillot montre la composition déclarée, mais aucune de ces sources ne donne le dépôt individuel FIGC et son visa d'exécutivité.
+- Le PDF FIGC des transactions d'intermédiaires cite notamment Castellanos, Isaksen, Pellegrini et Raul Moro, mais ce document ne constitue pas le registre des dépôts de contrats et ne prouve pas les dates légales d'enregistrement.
+- Lignes 617 et 639 : dates candidates conservées comme candidates seulement. Toutes les autres dates non prouvées restent NULL.
+- Dépôts FIGC individuels certifiés : 0; visas certifiés : 0; lignes autorisées pour KTE : 0. Statut Lazio : QUARANTAINE.
+
+Sources :
+- https://www.calcioefinanza.it/2023/09/02/quanto-ha-speso-lazio-mercato-2023/
+- https://www.tuttomercatoweb.com/serie-a/focus-tmw-tabella-trasferimenti-serie-a-2023-2024-parte-2-1874149
+- https://www.transfermarkt.com/ss-lazio/transfers/verein/398/saison_id/2023
+- https://img.legaseriea.it/vimages/64e09b27/C.S.%205%20-%20Numerazioni%20Maglie%20Serie%20A%20TIM%202023-2024%20%281%29.pdf
+- https://www.figc.it/media/229562/serie-a-transazioni-2023.pdf
+
+## Napoli — rapprochement avec le CSV original (indices 648–673)
+
+Les indices sont les index pandas (zéro-based) du CSV original de 859 lignes.
+
+### Lignes et corrections
+- 648 Leander Dendoncker ← Aston Villa : arrivée en prêt initial annoncée le 26/01/2024. Le CSV porte un candidat 2024-01-26 et un statut PARTIAL : identité/mouvement à compléter par correspondance explicite et preuve du dépôt; la date publique n'est pas une date FIGC certifiée.
+- 649 Andrea Petagna → Monza : prêt sortant 2022/23 prolongé/converti dans la chronologie antérieure; ne pas traiter comme nouvelle arrivée Napoli en 2023/24.
+- 650 Sebastiano Luperto → Empoli : mouvement antérieur (cession à Empoli en 2021), pas une arrivée Napoli de 2023/24; direction/chronologie à corriger.
+- 651 Nikita Contini → Reggina : prêt sortant/chaîne de prêts, pas arrivée sportive Napoli 2023/24.
+- 652 Antonio Cioffi → Pontedera, 653 Filippo Costa → Foggia, 654 Leonardo Candellone → Pordenone, 655 Giuseppe D'Agostino → Monopoli, 656 D'Agostino → Juve Stabia, 657 Coli Saco → Pro Vercelli, 658 Antonio Vergara → Pro Vercelli, 659 Valerio Labriola → Taranto, 660 Lorenzo Sgarbi → Pro Sesto et 661 Davide Costanzo → Pro Vercelli : mouvements de prêts/équipes de développement ou étapes de chaîne, pas des acquisitions de l'équipe première Napoli. Les paires D'Agostino 655/656 et Vergara 658/sa prolongation de prêt doivent être séquencées; aucune date ne doit être déduite du seul nom du club.
+- 662 Valerio Labriola → Giugliano, 663 Davide Marfella → Casertana, 664 Davide Costanzo → Portici : sorties/cessions à confirmer par leurs actes individuels; elles ne justifient pas des arrivées à Napoli.
+- 665 Antonio Cioffi → Ancona, 666 Giuseppe D'Agostino → AZ Picerno, 667 D'Agostino → Monopoli, 668 Coli Saco → Ancona, 669 Lorenzo Sgarbi → Avellino : prêts sortants. Les lignes 655–656 et 666–667 pour D'Agostino correspondent à des étapes différentes et doivent être gardées séparées.
+- 670 Giacomo Raspadori → Sassuolo et 672 Giovanni Simeone → Hellas Verona : retours administratifs/fin de prêt suivis d'acquisitions définitives par Napoli; ce ne sont pas des départs sportifs de 2023/24.
+- 671 Tanguy Ndombélé → Tottenham : fin du prêt, retour au club propriétaire; pas une vente Napoli.
+- 673 Bartosz Bereszyński → Sampdoria : fin de prêt, retour au club propriétaire; pas une vente Napoli.
+
+### Contrôle des opérations de la fenêtre 2023/24
+- La page officielle Napoli confirme Gollini (nouveau prêt, 16/07/2023), Cajuste (définitif, 10/08/2023), Lindstrøm (définitif, 29/08/2023), Lozano vers PSV (01/09/2023), Mazzocchi (05/01/2024), Zanoli en prêt à Salernitana (17/01/2024), Traorè en prêt initial (17/01/2024), Ngonge (19/01/2024), Zerbin en prêt à Monza (25/01/2024) et Dendoncker en prêt initial (26/01/2024).
+- La liste officielle ne montre pas une annonce de Natan dans cette page d'archives; sa présence dans l'effectif ne remplace pas la preuve de date de dépôt. Raspadori et Simeone sont des rachats après prêts précédents, non des premières arrivées sportives de la saison.
+- Le tableau FIGC des transactions d'intermédiaires ne prouve pas les dates de dépôt d'enregistrement des joueurs.
+- Seule date candidate actuellement visible dans ces lignes : 648, 2024-01-26, PARTIAL. Elle reste candidate et ne peut pas être promue en date légale sans pièce individuelle.
+- Dépôts FIGC individuels certifiés : 0; visas certifiés : 0; lignes autorisées pour KTE : 0. Statut Napoli : QUARANTAINE.
+
+Sources :
+- https://sscnapoli.it/en/category/transfer-market/page/3/
+- https://legacy.sscnapoli.it/category/calciomercato/page/3/
+- https://www.ansa.it/sito/notizie/sport/2024/02/01/dai-colpi-napoli-a-quello-della-roma-ecco-la-nuova-serie-a_e243b075-e5c7-40a9-bab2-927669977e4f.html
+- https://sport.sky.it/calcio/serie-a/napoli-2023-2024-serie-a-guida-fantacalcio
+- https://www.figc.it/media/229562/serie-a-transazioni-2023.pdf
+
+### Bilan Lazio + Napoli après rapprochement du CSV
+- Lignes CSV contrôlées : Lazio 617–647 (31); Napoli 648–673 (26), soit 57 lignes.
+- Les lignes de ces deux clubs sont désormais rapprochées du fichier original; cette passe corrige surtout les directions, prêts, retours et séquences de transferts. Elle ne certifie pas juridiquement les dates.
+- Dates candidates conservées : Lazio 617 (2023-08-25), Lazio 639 (2023-08-30), Napoli 648 (2024-01-26); aucune n'est promue en date légale.
+- Dépôts FIGC individuels certifiés : 0; visas certifiés : 0; lignes autorisées KTE : 0.
