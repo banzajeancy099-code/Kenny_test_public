@@ -215,7 +215,12 @@ def build_report(team: str, season: str, input_dir: str | Path) -> dict[str, Any
         for match in matches:
             match_roles[match["role"]] += 1
         dominant_role = role_resolution["dominant_role"]
-        role_dimensions = ROLE_METRICS.get(dominant_role, {})
+        # A broad goalkeeper family is sufficient to select the goalkeeper
+        # relevance template, but never invents a specialised or tactical role.
+        profile_template_key = dominant_role if dominant_role != "unclassified" else (
+            "goalkeeper" if role_resolution["position_family"] == "goalkeeper" else "unclassified"
+        )
+        role_dimensions = ROLE_METRICS.get(profile_template_key, {})
         role_profile = {
             dimension: {
                 "metrics": {
@@ -254,6 +259,8 @@ def build_report(team: str, season: str, input_dir: str | Path) -> dict[str, Any
             "name": player.get("name", ""),
             "listed_position": player.get("position", ""),
             "dominant_role_group": dominant_role,
+            "evaluation_template_role": profile_template_key,
+            "evaluation_template_status": "GOALKEEPER_FAMILY_TEMPLATE_ONLY" if profile_template_key == "goalkeeper" and dominant_role == "unclassified" else "SPECIALISED_POSITION_TEMPLATE" if profile_template_key != "unclassified" else "NO_ROLE_TEMPLATE_AVAILABLE",
             "dominant_specialised_position": dominant_role,
             "position_family": role_resolution["position_family"],
             "dominant_role_confidence_pct": role_resolution["dominant_role_confidence_pct"],
