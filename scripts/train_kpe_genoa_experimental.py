@@ -1,0 +1,181 @@
+#!/usr/bin/env python3
+"""Experimental, quarantined KPE cohort calibration for Genoa 2023/24.
+
+This is an unsupervised descriptive reference calibration, NOT supervised prediction.
+It never uses provider ratings/BSD ratings as input features, odds, H2H, friendlies,
+or imputation of missing source values.
+"""
+from __future__ import annotations
+import argparse, csv, json, math, statistics
+from collections import defaultdict
+from pathlib import Path
+
+GROUPS = {
+    "G": {"label": "goalkeeper", "dimensions": {}},
+    "D": {"label": "defender", "dimensions": {
+        "defending": ["tackles", "tackles_won", "interceptions", "clearances",
+                      "blocked_scoring_attempt", "outfielder_blocks", "ball_recoveries"],
+        "duels": ["duels_won", "duels_total", "aerial_duels_won", "aerial_duels_total"],
+        "passing": ["passes_completed", "passes_total", "long_balls_completed", "long_balls_total"],
+        "security": ["dispossessed", "possession_lost", "errors_lead_to_goal", "errors_lead_to_shot"],
+    }},
+    "M": {"label": "midfielder", "dimensions": {
+        "creation": ["key_passes", "assists", "xa", "big_chances_created"],
+        "passing": ["passes_completed", "passes_total", "long_balls_completed", "long_balls_total"],
+        "defending": ["tackles", "tackles_won", "interceptions", "ball_recoveries"],
+        "duels": ["duels_won", "duels_total"],
+        "security": ["dispossessed", "possession_lost", "errors_lead_to_goal", "errors_lead_to_shot"],
+    }},
+    "F": {"label": "forward", "dimensions": {
+        "finishing": ["goals", "shots", "shots_on_target", "xg", "xgot"],
+        "creation": ["assists", "key_passes", "xa", "big_chances_created"],
+        "duels": ["duels_won", "duels_total", "aerial_duels_won", "aerial_duels_total"],
+        "security": ["dispossessed", "possession_lost", "errors_lead_to_goal", "errors_lead_to_shot"],
+    }},
+}
+LOWER_IS_BETTER = {"dispossessed", "possession_lost", "errors_lead_to_goal", "errors_lead_to_shot"}
+COUNT_FIELDS = {
+    "goals","shots","shots_on_target","xgot","assists","key_passes","big_chances_created",
+    "passes_completed","passes_total","long_balls_completed","long_balls_total",
+    "tackles","tackles_won","interceptions","clearances","blocked_scoring_attempt",
+    "outfielder_blocks","ball_recoveries","duels_won","duels_total","aerial_duels_won",
+    "aerial_duels_total","dispossessed","possession_lost","errors_lead_to_goal","errors_lead_to_shot"
+}
+RATE_FIELDS = {"xg","xa"}
+
+def num(v):
+    if v is None or str(v).strip() == "": return None
+    try:
+        x=float(v)
+        return x if math.isfinite(x) else None
+    except (TypeError,ValueError): return None
+
+def read_csv(path):
+    with Path(path).open(encoding="utf-8-sig", newline="") as f:
+        return list(csv.DictReader(f))
+
+def percentile(value, peers, lower=False):
+    # Mid-rank empirical percentile; peers exclude the evaluated player.
+    vals=sorted(peers, reverse=lower)
+    less=sum(v < value for v in vals)
+    equal=sum(v == value for v in vals)
+    return 100.0*(less + 0.5*equal)/len(vals)
+
+def main():
+    ap=argparse.ArgumentParser()
+    ap.add_argument("--input",required=True)
+    ap.add_argument("--out",required=True)
+    args=ap.parse_args()
+    rows=read_csv(args.input)
+    if len(rows)!=858: raise ValueError(f"Expected 858 source rows, got {len(rows)}")
+    if len({r["event_id"] for r in rows})!=38: raise ValueError("Expected 38 matches")
+    if any(r.get("league_id")!="4" or r.get("team_id")!="59" for r in rows):
+        raise ValueError("Unexpected competition/team")
+    if any((r.get("status") or "").casefold()!="finished" for r in rows):
+        raise ValueError("Non-finished event in source")
+    if any((r.get("lineup_status") or "").casefold()!="confirmed" for r in rows):
+        raise ValueError("Unconfirmed lineup")
+    seen=set()
+    grouped={}
+    for r in rows:
+        key=(str(r["player_id"]),str(r["event_id"]))
+        if key in seen: raise ValueError(f"Duplicate player-match {key}")
+        seen.add(key)
+        pid=str(r["player_id"])
+        g=(r.get("position_code") or "").upper()
+        if g not in GROUPS: g="UNKNOWN"
+        p=grouped.setdefault(pid,{"player_id":pid,"name":r.get("player_name",""),"position_group":g,"rows":[]})
+        if p["position_group"]!=g: raise ValueError(f"Position group changed for {pid}")
+        p["rows"].append(r)
+    players=[]
+    for p in grouped.values():
+        played=[r for r in p["rows"] if (num(r.get("minutes")) or 0)>0]
+        mins=sum(num(r.get("minutes")) or 0 for r in played)
+        features={}
+        coverage={}
+        for metric in COUNT_FIELDS | RATE_FIELDS:
+            observed=[num(r.get(metric)) for r in played]
+            present=[v for v in observed if v is not None]
+            coverage[metric]=len(present)/len(played) if played else 0.0
+            if mins>0 and present and coverage[metric]>=0.5:
+                # Sum event counters and rate metrics; normalize all to 90 minutes.
+                features[metric]=sum(present)*90.0/mins
+            else:
+                features[metric]=None
+        players.append({**{k:p[k] for k in ("player_id","name","position_group")},
+                        "matches":len(played),"minutes":round(mins,1),
+                        "features_per90":features,"coverage":coverage})
+    group_members=defaultdict(list)
+    for p in players:
+        if p["position_group"] in GROUPS and p["position_group"]!="G":
+            group_members[p["position_group"]].append(p)
+    # Leave-one-player-out percentiles avoid self-inclusion in each reference.
+    player_results=[]
+    for p in players:
+        spec=GROUPS.get(p["position_group"],{"label":"unclassified","dimensions":{}})
+        dimension_results={}
+        for dim,metrics in spec["dimensions"].items():
+            scored=[]
+            metric_details={}
+            for metric in metrics:
+                val=p["features_per90"].get(metric)
+                peers=[q["features_per90"].get(metric) for q in group_members[p["position_group"]]
+                       if q["player_id"]!=p["player_id"] and q["features_per90"].get(metric) is not None]
+                if val is None or len(peers)<4: continue
+                score=percentile(val,peers,lower=metric in LOWER_IS_BETTER)
+                scored.append(score)
+                metric_details[metric]={"per90":round(val,4),"peer_count":len(peers),
+                                        "percentile":round(score,2),"coverage_pct":round(100*p["coverage"][metric],1)}
+            dimension_results[dim]={
+                "score":round(statistics.mean(scored),2) if len(scored)>=2 else None,
+                "metrics_scored":len(scored),"metrics":metric_details,
+                "status":"EXPERIMENTAL_COHORT_REFERENCE" if len(scored)>=2 else "INSUFFICIENT_COMPARABLE_METRICS"
+            }
+        valid=[d["score"] for d in dimension_results.values() if d["score"] is not None]
+        player_results.append({
+            "player_id":p["player_id"],"name":p["name"],"position_group":p["position_group"],
+            "position_group_label":spec["label"],"matches":p["matches"],"minutes":p["minutes"],
+            "dimension_scores":dimension_results,
+            "experimental_index":round(statistics.mean(valid),2) if len(valid)>=2 else None,
+            "scored_dimensions":len(valid),
+            "status":"EXPERIMENTAL_NOT_CERTIFIED" if len(valid)>=2 else "INSUFFICIENT_DATA_OR_COHORT"
+        })
+    group_summary={}
+    for code,members in group_members.items():
+        group_summary[code]={"label":GROUPS[code]["label"],"players":len(members),
+                             "minimum_peer_rule":"4 other players per metric",
+                             "dimensions":list(GROUPS[code]["dimensions"])}
+    out=Path(args.out); out.mkdir(parents=True,exist_ok=True)
+    payload={
+        "engine":"KPE experimental cohort calibration","version":"0.1.0",
+        "status":"EXPERIMENTAL_QUARANTINED_NOT_CERTIFIED",
+        "dataset":{"team":"Genoa","team_id":59,"competition":"Serie A","league_id":4,
+                   "season":"2023/24","source_rows":len(rows),"matches":38,
+                   "players":len(players),"positive_minute_players":sum(p["minutes"]>0 for p in players),
+                   "positive_minute_appearances":sum(1 for r in rows if (num(r.get("minutes")) or 0)>0),
+                   "zero_minute_rows":sum(1 for r in rows if (num(r.get("minutes")) or 0)==0)},
+        "method":{"type":"unsupervised_leave_one_player_out_empirical_percentile_calibration",
+                  "unit":"per 90 minutes","position_resolution":"provider broad groups G/D/M/F only",
+                  "minimum_peer_count":4,"minimum_metrics_per_dimension":2,
+                  "ratings_excluded":["rating","bsd_rating","bsd_rating_breakdown"],
+                  "null_policy":"null values are omitted; no imputation",
+                  "limitations":["Not supervised ML: no independent ground-truth target exists.",
+                    "No tactical roles can be inferred from broad G/D/M/F labels.",
+                    "Goalkeepers are not scored because goalkeeper-specific metrics are absent.",
+                    "Cohort is one team/one season; scores are internal exploratory comparisons only.",
+                    "Small cohorts can make percentiles unstable.",
+                    "Provider event semantics and source certification remain pending."],
+                  "odds_used":False,"h2h_used":False,"friendlies_included":False,
+                  "api_calls":False,"neon_writes":False,"production_model":False},
+        "cohorts":group_summary,"players":player_results
+    }
+    (out/"kpe_experimental_training_report.json").write_text(json.dumps(payload,ensure_ascii=False,indent=2),encoding="utf-8")
+    with (out/"kpe_experimental_player_scores.csv").open("w",encoding="utf-8",newline="") as f:
+        fields=["player_id","name","position_group","position_group_label","matches","minutes","experimental_index","scored_dimensions","status"]
+        w=csv.DictWriter(f,fieldnames=fields);w.writeheader()
+        for p in player_results:
+            w.writerow({k:p.get(k) for k in fields})
+    print(json.dumps({"status":payload["status"],"players":len(players),
+        "scored_players":sum(p["experimental_index"] is not None for p in player_results),
+        "cohorts":group_summary,"report":"kpe_experimental_training_report.json"},ensure_ascii=False,indent=2))
+if __name__=="__main__": main()
