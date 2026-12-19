@@ -37,7 +37,7 @@ jobs:
       - name: Build Genoa-only KPE sidecar and compare overlapping values
         run: |
           python scripts/build_kte_genoa_player_bridge_v2.py \
-            --archive artifacts/genoa/*.zip \
+            --archive artifacts/genoa \
             --kte data/training/2023-24/italy/training_dataset_model.csv \
             --out artifacts/kte_genoa_kpe_bridge.csv \
             --audit artifacts/kte_genoa_kpe_bridge_audit.json
