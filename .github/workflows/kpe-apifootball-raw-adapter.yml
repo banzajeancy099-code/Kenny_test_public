@@ -1,0 +1,75 @@
+name: KPE API-Football raw adapter audit
+on:
+  workflow_dispatch:
+    inputs:
+      source_run_id:
+        description: "Run ID containing the existing raw artifact"
+        required: true
+        default: "50494358978"
+      artifact_name:
+        description: "Exact artifact name"
+        required: true
+        default: "kpe-apifootball-genoa-2023-24-raw"
+permissions:
+  actions: read
+  contents: read
+jobs:
+  adapt-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: kpe-role-engine-v2
+      - name: Download existing archive (no API calls)
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ inputs.artifact_name }}
+          run-id: ${{ inputs.source_run_id }}
+          github-token: ${{ github.token }}
+          path: raw
+      - name: Extract source JSON files
+        run: |
+          find raw -type f -maxdepth 3 -print
+          ZIP="$(find raw -type f -name '*.zip' -print -quit)"
+          if [ -n "$ZIP" ]; then
+            mkdir -p raw/extracted
+            unzip -q "$ZIP" -d raw/extracted
+            ROOT=raw/extracted
+          else
+            ROOT=raw
+          fi
+          SOURCE="$(find "$ROOT" -type f -name 'player_match_stats_raw.json' -print -quit)"
+          FIXTURES="$(find "$ROOT" -type f -name 'fixtures_genoa.json' -print -quit)"
+          test -n "$SOURCE"
+          test -n "$FIXTURES"
+          echo "SOURCE=$SOURCE" >> "$GITHUB_ENV"
+          echo "FIXTURES=$FIXTURES" >> "$GITHUB_ENV"
+      - name: Run normalization adapter with fixture join
+        run: |
+          PYTHONPATH=src python -m kenny_player_evaluation.adapt_apifootball_raw \
+            --input "$SOURCE" --fixtures "$FIXTURES" \
+            --output-dir data/player_evaluation/normalized/genoa_2023_24 --team-id 495
+      - name: Run descriptive engine only
+        env:
+          INPUT_DIR: data/player_evaluation/normalized/genoa_2023_24
+          OUTPUT_DIR: data/player_evaluation/engine_output/genoa_2023_24
+        run: |
+          PYTHONPATH=src python - <<'PY'
+          import os
+          from kenny_player_evaluation.engine import build_report, write_report
+          report=build_report("Genoa","2023-24",os.environ["INPUT_DIR"])
+          write_report(report,os.environ["OUTPUT_DIR"])
+          print("status:",report["status"])
+          print("players:",len(report["players"]))
+          print("appearances:",report["quality"]["appearances_loaded"])
+          print("quality:",report["quality"])
+          PY
+      - name: Upload normalized data and engine output
+        uses: actions/upload-artifact@v4
+        with:
+          name: kpe-genoa-2023-24-normalized-adapter-audit
+          path: |
+            data/player_evaluation/normalized/genoa_2023_24/
+            data/player_evaluation/engine_output/genoa_2023_24/
+          if-no-files-found: error
