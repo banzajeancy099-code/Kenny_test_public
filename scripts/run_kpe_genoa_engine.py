@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run the KPE facade against Genoa 2023/24 and attach its cohort reference."""
+"""Run the KPE facade against the full archived Genoa 2023/24 season and attach its cohort reference."""
 from __future__ import annotations
 import argparse, json
 from pathlib import Path
