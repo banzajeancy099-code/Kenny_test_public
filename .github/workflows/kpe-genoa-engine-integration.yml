@@ -7,6 +7,7 @@ on:
       - "scripts/audit_kpe_training_readiness.py"
       - "src/kenny_player_evaluation/**"
       - "tests/test_kpe_role_taxonomy.py"
+      - "tests/test_kpe_training_integration.py"
       - ".github/workflows/kpe-genoa-engine-integration.yml"
   workflow_dispatch:
 permissions:
@@ -18,7 +19,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Test position taxonomy and role resolution
-        run: python -m unittest tests.test_kpe_role_taxonomy -v
+        run: PYTHONPATH=src python -m unittest tests.test_kpe_role_taxonomy -v
+      - name: Test individual-evaluation and collective-calibration integration
+        run: PYTHONPATH=src python -m unittest discover -s tests -p "test_kpe_training_integration.py" -v
       - name: Download immutable archived Bzzoiro capture (no API calls)
         env:
           GH_TOKEN: ${{ github.token }}
