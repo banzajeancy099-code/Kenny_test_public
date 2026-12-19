@@ -1,4 +1,3 @@
-"""KTE player position and tactical-role taxonomy, ported from KPE."""
 """KPE position taxonomy: family, specialised position and tactical role are separate."""
 from __future__ import annotations
 import re, unicodedata
