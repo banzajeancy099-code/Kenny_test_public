@@ -96,7 +96,7 @@ def main():
     lineups_saved=[]; incidents_saved=[]; report=[]; failures=[]
     for i, fixture in enumerate(fixtures,1):
         api_fid=str(fixture["fixture_id"])
-        key=(str(fixture.get("date",""))[:10),norm(fixture.get("home_team")),norm(fixture.get("away_team")))
+        key=(str(fixture.get("date",""))[:10],norm(fixture.get("home_team")),norm(fixture.get("away_team")))
         matches=event_index.get(key,[])
         if len(matches)!=1:
             failures.append({"api_fixture_id":api_fid,"mapping_key":key,"matches_found":len(matches),"error":"Bzzoiro match mapping not unique"})
