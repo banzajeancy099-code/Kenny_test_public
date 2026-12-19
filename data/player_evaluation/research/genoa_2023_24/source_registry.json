@@ -1,0 +1,115 @@
+{
+  "project": "KPE",
+  "team": "Genoa CFC",
+  "season": "2023/24",
+  "competition_scope": [
+    "Serie A",
+    "Coppa Italia"
+  ],
+  "status": "SOURCE_DISCOVERY_IN_PROGRESS",
+  "policy": {
+    "no_odds": true,
+    "no_friendlies": true,
+    "no_inferred_minutes": true,
+    "no_zero_imputation": true,
+    "preserve_source_conflicts": true,
+    "do_not_merge_competitions": true,
+    "require_match_level_minutes": true
+  },
+  "sources": [
+    {
+      "provider": "FBref",
+      "kind": "team_season_overview",
+      "scope": "Serie A",
+      "url": "https://fbref.com/en/squads/658bf2de/2023-2024/",
+      "purpose": "Roster, positions, appearances, starts and season minutes; aggregate control totals only."
+    },
+    {
+      "provider": "FBref",
+      "kind": "team_all_competitions",
+      "scope": "Serie A and Coppa Italia",
+      "url": "https://fbref.com/en/squads/658bf2de/2023-2024/all_comps/Genoa-Stats-All-Competitions",
+      "purpose": "Separate competition totals and aggregate control totals."
+    },
+    {
+      "provider": "Lega Serie A",
+      "kind": "official_matchday_report",
+      "scope": "Serie A matchday 12",
+      "url": "https://img.legaseriea.it/vimages/654cb203/2023-24_A_UNICO_UNI_12_GENVER_ENG.pdf",
+      "purpose": "Official roster and cumulative appearances/minutes snapshot, generated 2023-11-09; not match-by-match minutes."
+    },
+    {
+      "provider": "Lega Serie A",
+      "kind": "official_matchday_report",
+      "scope": "Serie A matchday 36",
+      "url": "https://img.legaseriea.it/vimages/663ca49d/2023-24_A_UNICO_UNI_36_GENSAS_ENG.pdf",
+      "purpose": "Official roster and cumulative appearances/minutes snapshot, generated 2024-05-09; not match-by-match minutes."
+    },
+    {
+      "provider": "Lega Serie A",
+      "kind": "official_matchday_report",
+      "scope": "Serie A matchday 38",
+      "url": "https://img.legaseriea.it/vimages/6651a8ba/2023-24_A_UNICO_UNI_38_GENBOL.pdf",
+      "purpose": "Official final-day lineups and match report; use to verify match participation."
+    },
+    {
+      "provider": "FBref",
+      "kind": "player_match_logs",
+      "scope": "Morten Frendrup, all competitions",
+      "url": "https://fbref.com/en/players/f4d60499/matchlogs/2023-2024/Morten-Frendrup-Match-Logs",
+      "purpose": "Player-level match log; match date, competition, opponent, start status, position, minutes and selected actions."
+    },
+    {
+      "provider": "FBref",
+      "kind": "player_match_logs",
+      "scope": "Morten Frendrup, Serie A",
+      "url": "https://fbref.com/en/players/f4d60499/matchlogs/2023-2024/c11/Morten-Frendrup-Match-Logs",
+      "purpose": "League-only player match log."
+    },
+    {
+      "provider": "FBref",
+      "kind": "player_match_logs",
+      "scope": "Josep Martinez, Serie A goalkeeper",
+      "url": "https://fbref.com/en/players/11d8aff0/matchlogs/2023-2024/c11/keeper/Josep-Martinez-Match-Logs",
+      "purpose": "Goalkeeper-specific match log including minutes, shots on target faced, goals conceded, saves and clean sheets."
+    },
+    {
+      "provider": "FBref",
+      "kind": "player_match_logs",
+      "scope": "Albert Gudmundsson, all competitions",
+      "url": "https://fbref.com/en/players/b79858d5/matchlogs/2023-2024/Albert-Gudmundsson-Match-Logs",
+      "purpose": "Player-level match log; cross-check player identity and season participation."
+    }
+  ],
+  "observed_controls": {
+    "SerieA_team_record": "12 wins, 13 draws, 13 losses; 49 points; 11th place",
+    "SerieA_matches": 38,
+    "selected_players": [
+      {
+        "name": "Josep Martínez",
+        "serie_a_appearances": 36,
+        "serie_a_minutes": 3239,
+        "source": "FBref team season overview"
+      },
+      {
+        "name": "Morten Frendrup",
+        "serie_a_appearances": 37,
+        "serie_a_minutes": 3145,
+        "source": "FBref team season overview"
+      },
+      {
+        "name": "Albert Guðmundsson",
+        "serie_a_appearances": 35,
+        "serie_a_minutes": 3016,
+        "source": "FBref team season overview"
+      }
+    ]
+  },
+  "limitations": [
+    "No complete player-by-player match log has yet been harvested into the KPE CSV contract.",
+    "Team aggregate minutes are validation controls, not substitutes for individual match minutes.",
+    "Official Lega Serie A PDFs provide cumulative snapshots at selected rounds; they do not by themselves establish every player's minutes in every match.",
+    "FBref search results currently establish direct match-log pages for the listed sample players only; full squad coverage remains to be collected and cross-checked.",
+    "No season-wide performance evaluation should be marked complete until all relevant players and match appearances are reconciled."
+  ]
+}
