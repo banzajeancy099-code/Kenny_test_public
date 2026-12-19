@@ -1,11 +1,15 @@
-name: KPE Genoa Bzzoiro experimental calibration (quarantined)
+name: KPE Genoa Bzzoiro experimental calibration and player-engine integration (quarantined)
 on:
   push:
     branches: [kpe-bzzoiro-genoa-bench-audit]
     paths:
       - "scripts/train_kpe_genoa_experimental.py"
       - "scripts/audit_kpe_training_readiness.py"
+      - "scripts/normalize_genoa_bzzoiro_archive.py"
+      - "scripts/prepare_kpe_genoa_engine_inputs.py"
+      - "scripts/run_kpe_genoa_engine.py"
       - "src/kenny_player_evaluation/**"
+      - "src/kenny_engines/kpe/**"
       - "tests/test_kpe_role_taxonomy.py"
       - "tests/test_kpe_training_integration.py"
       - ".github/workflows/kpe-genoa-engine-integration.yml"
@@ -14,13 +18,13 @@ permissions:
   contents: read
   actions: read
 jobs:
-  experimental-calibration:
+  genoa-full-season-kpe:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - name: Test position taxonomy and role resolution
         run: PYTHONPATH=src python -m unittest tests.test_kpe_role_taxonomy -v
-      - name: Test individual-evaluation and collective-calibration integration
+      - name: Test individual-evaluation and cohort-calibration integration
         run: PYTHONPATH=src python -m unittest discover -s tests -p "test_kpe_training_integration.py" -v
       - name: Download immutable archived Bzzoiro capture (no API calls)
         env:
@@ -30,25 +34,40 @@ jobs:
             "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/artifacts/17322195784/zip" \
             -o genoa-raw-artifact.zip
           unzip -t genoa-raw-artifact.zip
-      - name: Normalize source archive offline
+      - name: Normalize the complete 2023/24 source archive offline
         run: python scripts/normalize_genoa_bzzoiro_archive.py --input genoa-raw-artifact.zip --out normalized
-      - name: Audit supervised-training readiness (no model fitting)
+      - name: Audit supervised-training readiness without fitting a supervised model
         run: |
-          python scripts/audit_kpe_training_readiness.py \\
-            --input normalized/player_match_metrics_corrected.csv \\
+          python scripts/audit_kpe_training_readiness.py \
+            --input normalized/player_match_metrics_corrected.csv \
             --out training_readiness
-      - name: Run experimental KPE cohort calibration
+      - name: Train the experimental full-season cohort reference
         run: |
           python scripts/train_kpe_genoa_experimental.py \
             --input normalized/player_match_metrics_corrected.csv \
             --out experimental_training
-      - name: Upload quarantined experimental training evidence
+      - name: Prepare all-season inputs for the individual KPE engine
+        run: |
+          python scripts/prepare_kpe_genoa_engine_inputs.py \
+            --input normalized/player_match_metrics_corrected.csv \
+            --out engine_inputs
+      - name: Run individual KPE evaluation and attach cohort calibration
+        env:
+          PYTHONPATH: src
+        run: |
+          python scripts/run_kpe_genoa_engine.py \
+            --input-dir engine_inputs \
+            --training-report experimental_training/kpe_experimental_training_report.json \
+            --out kpe_engine_output
+      - name: Upload full-season KPE evidence and player reports
         uses: actions/upload-artifact@v4
         with:
-          name: kpe-genoa-2023-24-experimental-training
+          name: kpe-genoa-2023-24-full-season-engine-output
           path: |
-            normalized/normalization_audit.json
+            normalized/
             training_readiness/
             experimental_training/
+            engine_inputs/
+            kpe_engine_output/
           if-no-files-found: error
           retention-days: 90
