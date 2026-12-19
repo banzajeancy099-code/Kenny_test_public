@@ -47,7 +47,7 @@ COUNT_METRICS = {
     "line_breaking_passes", "shot_assists", "key_passes", "crosses",
     "aerial_duels_won", "aerial_duels_total", "ground_duels_won",
     "ground_duels_total", "passes_completed", "passes_attempted",
-    "saves", "goals_conceded", "claims", "sweeper_actions",
+    "saves", "goals_conceded", "claims", "sweeper_actions", "shots_on_target_faced",
 }
 RATE_METRICS = {"xg", "xg_assisted"}
 ALL_METRICS = COUNT_METRICS | RATE_METRICS
@@ -147,6 +147,7 @@ def build_report(team: str, season: str, input_dir: str | Path) -> dict[str, Any
     appearance_map: dict[tuple[str, str], dict[str, str]] = {}
     duplicate_appearances: list[dict[str, str]] = []
     invalid_minutes: list[dict[str, str]] = []
+    excluded_non_playing_rows: list[dict[str, str]] = []
     for app in appearances:
         key = ((app.get("player_id") or "").strip(), (app.get("match_id") or "").strip())
         if not all(key):
@@ -158,6 +159,9 @@ def build_report(team: str, season: str, input_dir: str | Path) -> dict[str, Any
         mins = number(app.get("minutes"))
         if mins is None or mins < 0 or mins > 130:
             invalid_minutes.append({"player_id": key[0], "match_id": key[1], "reason": "INVALID_OR_MISSING_MINUTES"})
+        if mins is None or mins <= 0 or mins > 130:
+            excluded_non_playing_rows.append({"player_id": key[0], "match_id": key[1], "minutes": str(app.get("minutes") or "")})
+            continue
         appearance_map[key] = app
 
     stats_map: dict[tuple[str, str], dict[str, str]] = {}
@@ -298,6 +302,7 @@ def build_report(team: str, season: str, input_dir: str | Path) -> dict[str, Any
             "duplicate_player_match_pairs": duplicate_appearances,
             "duplicate_stat_player_match_pairs": duplicate_stats,
             "invalid_or_missing_minutes": invalid_minutes,
+            "excluded_non_playing_or_invalid_rows": excluded_non_playing_rows,
             "appearances_for_unknown_players": unknown_players,
             "stats_without_appearance": [
                 {"player_id": pid, "match_id": mid}
