@@ -351,7 +351,15 @@ def main():
                         and any(norm(p.get("name")) == norm(candidate["player_name"])
                                 for p in matches_in_lineup[0][2])
                     ),
-                    "substitution_incoming_name_match": name_key in incoming,\n                    "bzzoiro_player_id_match": bool(\n                        len(matches_in_lineup) == 1\n                        and any(\n                            p.get("id") is not None and "id:" + str(p.get("id")) in incoming\n                            for p in matches_in_lineup[0][2]\n                            if norm(p.get("name")) == norm(candidate["player_name"])\n                        )\n                    ),
+                    "substitution_incoming_name_match": name_key in incoming,
+                    "bzzoiro_player_id_match": bool(
+                        len(matches_in_lineup) == 1
+                        and any(
+                            p.get("id") is not None and "id:" + str(p.get("id")) in incoming
+                            for p in matches_in_lineup[0][2]
+                            if norm(p.get("name")) == norm(candidate["player_name"])
+                        )
+                    ),
                     "incident_feed_valid": incident_ok,
                     "incident_feed_note": incident_note,
                     "verdict": verdict,
