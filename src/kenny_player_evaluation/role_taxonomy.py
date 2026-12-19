@@ -75,9 +75,8 @@ def normalize_tactical_role(value: Any) -> str:
  return "unclassified"
 def classify_position(value: Any) -> dict[str,str|None]:
  raw=_clean(value)
- tactical=normalize_tactical_role(value)
- if tactical!="unclassified":
-  return {"position_family":TACTICAL_ROLE_FAMILY[tactical],"specialised_position":None,"tactical_role":tactical}
+ # This parser is for player-card/position labels only. Tactical-role evidence
+ # must come from a match-level tactical_role field and is parsed separately.
  if raw.upper() in FAMILY_CODES:
   return {"position_family":FAMILY_CODES[raw.upper()],"specialised_position":None,"tactical_role":None}
  for role,aliases in ROLE_ALIASES.items():
