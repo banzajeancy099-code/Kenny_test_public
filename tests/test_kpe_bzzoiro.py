@@ -100,3 +100,27 @@ def test_unused_substitute_without_identity_is_ignored_before_identity_check():
  assert len(players)==1 and players[0]["player_id"]=="1"
  assert len(apps)==1 and apps[0]["minutes"]==90
 
+
+def test_player_id_is_resolved_from_player_profile_when_match_row_has_no_name():
+ calls=[]
+ def opener(req,timeout=0):
+  url=req.full_url
+  calls.append(url)
+  if "/teams/?" in url: return Response({"count":1,"results":[{"id":10,"name":"Genoa"}]})
+  if "/events/?" in url: return Response({"count":1,"results":[
+   {"id":77,"status":"finished","league_id":4,"home_team_id":10,"away_team_id":20,
+    "home_team_name":"Genoa","away_team_name":"Roma","event_date":"2023-08-19T18:30:00Z"}
+  ]})
+  if "/player-stats/" in url: return Response({"players":[
+   {"id":9001,"player_id":501,"minutes_played":90,"team_id":10,"total_pass":42}
+  ]})
+  if "/players/501/" in url:
+   return Response({"id":501,"name":"Verified Player","specific_position":"CM"})
+  raise AssertionError(url)
+ client=BzzoiroClient(api_key="test",opener=opener,sleep=lambda _:None)
+ team,matches,players,apps,stats=collect_genoa_season(client)
+ assert players==[{"player_id":"501","name":"Verified Player","position":"CM"}]
+ assert apps[0]["player_id"]=="501" and apps[0]["minutes"]==90
+ assert stats[0]["player_id"]=="501"
+ assert any("/players/501/" in url for url in calls)
+
