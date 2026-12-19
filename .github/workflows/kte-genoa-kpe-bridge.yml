@@ -1,5 +1,10 @@
 name: KTE quarantined Genoa KPE bridge
 on:
+  push:
+    branches: [kte-training-engines-test]
+    paths:
+      - '.github/workflows/kte-genoa-kpe-bridge.yml'
+      - 'scripts/build_kte_genoa_player_bridge.py'
   workflow_dispatch:
     inputs:
       source_run_id:
