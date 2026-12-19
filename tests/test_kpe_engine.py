@@ -28,4 +28,7 @@ def test_absent_stats_not_zero(tmp_path):
  write(tmp_path/"players.csv",[{"player_id":"p1","name":"Player One","position":"striker"}])
  write(tmp_path/"appearances.csv",[{"player_id":"p1","match_id":"m1","date":"2023-08-01","competition":"League","opponent":"A","minutes":"20","started":"false","source_url":"x","observed_at":"2023-08-02T00:00:00Z"}])
  r=build_report("Team","2023/24",tmp_path)
- assert r["players"][0]["season_totals"]=={}
+ totals = r["players"][0]["season_totals"]
+ assert totals
+ assert all(value is None for value in totals.values())
+ assert r["players"][0]["role_profile"]["passes_completed_pct"] is None
