@@ -158,8 +158,11 @@ def build_report(team: str, season: str, input_dir: str | Path) -> dict[str, Any
         listed_classification = classify_position(listed_raw)
         # A player-card position may identify the specialised position, but it
         # must never be promoted to a match-level tactical role.
-        role = match_role
-        role_source = "MATCH_LEVEL_SPECIALISED_POSITION_EVIDENCE" if match_role != "unclassified" else "NO_MATCH_LEVEL_SPECIALISED_POSITION_EVIDENCE"
+        role = match_role if match_role != "unclassified" else listed_role
+        role_source = (
+            "MATCH_LEVEL_SPECIALISED_POSITION_EVIDENCE" if match_role != "unclassified"
+            else ("PROVIDER_LISTED_SPECIALISED_POSITION_ONLY" if listed_role != "unclassified" else "NO_SPECIALISED_POSITION_EVIDENCE")
+        )
         grouped[pid].append({
             "match_id": mid,
             "date": app.get("date", ""),
