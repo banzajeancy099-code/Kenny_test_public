@@ -135,11 +135,37 @@ class BzzoiroClient:
             return payload["stats"]
         raise BzzoiroError(f"Réponse player-stats non reconnue pour événement {event_id}.")
 
-def _player_fields(row):
+    def get_player_detail(self, player_id):
+        """Resolve a stable player id to its canonical name and position."""
+        cache = getattr(self, "_player_detail_cache", None)
+        if cache is None:
+            self._player_detail_cache = {}
+            cache = self._player_detail_cache
+        key = str(player_id)
+        if key not in cache:
+            payload = self.get(f"/players/{key}/")
+            detail = payload.get("player") if isinstance(payload.get("player"), dict) else payload
+            if not isinstance(detail, dict):
+                raise BzzoiroError(f"Profil joueur invalide pour player_id={key}.")
+            returned_id = detail.get("id", detail.get("player_id"))
+            if returned_id is not None and str(returned_id) != key:
+                raise BzzoiroError(
+                    f"Identifiant incohérent pour profil joueur demandé {key}: {returned_id}"
+                )
+            cache[key] = detail
+        return cache[key]
+
+def _player_fields(row, detail=None):
     player = row.get("player") if isinstance(row.get("player"), dict) else {}
-    player_id = row.get("player_id", player.get("id", row.get("id")))
-    name = row.get("player_name", player.get("name", row.get("name", "")))
-    position = row.get("position", row.get("specific_position", player.get("specific_position", player.get("position", ""))))
+    detail = detail if isinstance(detail, dict) else {}
+    # row["id"] identifies the statistics record, not necessarily the player.
+    player_id = row.get("player_id", player.get("id"))
+    name = row.get("player_name") or player.get("name") or row.get("name") or detail.get("name") or ""
+    position = (
+        row.get("position") or row.get("specific_position")
+        or player.get("specific_position") or player.get("position")
+        or detail.get("specific_position") or detail.get("position") or ""
+    )
     return player_id, name, position
 
 def collect_genoa_season(client, team_name="Genoa", league_id=4):
@@ -208,10 +234,14 @@ def collect_genoa_season(client, team_name="Genoa", league_id=4):
             if minutes == 0:
                 continue
             pid, name, position = _player_fields(row)
+            if pid is not None and not name:
+                detail = client.get_player_detail(pid)
+                pid, name, position = _player_fields(row, detail)
             if pid is None or not name:
                 raise BzzoiroError(
                     f"Identité joueur absente pour une participation de {minutes} minutes "
-                    f"dans événement {event_id}; clés={sorted(row.keys())}; "
+                    f"dans événement {event_id}; player_id={pid}; "
+                    f"clés={sorted(row.keys())}; "
                     f"player={json.dumps(row.get('player'), ensure_ascii=False, default=str)[:500]}"
                 )
             pid = str(pid)
