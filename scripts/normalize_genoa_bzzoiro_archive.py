@@ -6,17 +6,38 @@ from pathlib import Path
 TEAM_ID = 59
 EXPECTED_MATCHES = 38
 METRICS = {
-    "minutes":"minutes_played","rating":"rating","goals":"goals","assists":"goal_assist",
-    "xg":"expected_goals","xa":"expected_assists","shots":"total_shots","shots_on_target":"shots_on_target",
-    "key_passes":"key_pass","passes_total":"total_pass","passes_completed":"accurate_pass",
-    "duels_won":"duel_won","duels_lost":"duel_lost","aerial_duels_won":"aerial_won","aerial_duels_lost":"aerial_lost",
-    "tackles":"total_tackle","tackles_won":"won_tackle","interceptions":"interception",
-    "blocked_scoring_attempt":"blocked_scoring_attempt","outfielder_blocks":"outfielder_block",
-    "fouls_committed":"fouls","fouls_drawn":"was_fouled","yellow_cards":"yellow_card","red_cards":"red_card",
-    "big_chances_created":"big_chance_created","total_contests":"total_contest","contests_won":"won_contest",
-    "clearances":"total_clearance","ball_recoveries":"ball_recovery","dispossessed":"dispossessed",
-    "possession_lost":"possession_lost","offsides":"total_offside","errors_lead_to_goal":"error_lead_to_a_goal"
+    "minutes":"minutes_played",
+    "rating":"rating",
+    "bsd_rating":"bsd_rating",
+    "goals":"goals","assists":"goal_assist",
+    "xg":"expected_goals","xa":"expected_assists",
+    "xgot":"expected_goals_on_target",
+    "shots":"total_shots","shots_on_target":"shots_on_target",
+    "key_passes":"key_pass",
+    "passes_total":"total_pass","passes_completed":"accurate_pass",
+    "long_balls_total":"total_long_balls","long_balls_completed":"accurate_long_balls",
+    "crosses_total":"total_cross","crosses_completed":"accurate_cross",
+    "duels_won":"duel_won","duels_lost":"duel_lost",
+    "aerial_duels_won":"aerial_won","aerial_duels_lost":"aerial_lost",
+    "tackles":"total_tackle","tackles_won":"won_tackle",
+    "interceptions":"interception",
+    "blocked_scoring_attempt":"blocked_scoring_attempt",
+    "outfielder_blocks":"outfielder_block",
+    "fouls_committed":"fouls","fouls_drawn":"was_fouled",
+    "yellow_cards":"yellow_card","red_cards":"red_card",
+    "big_chances_created":"big_chance_created",
+    "big_chances_missed":"big_chance_missed",
+    "total_contests":"total_contest","contests_won":"won_contest",
+    "clearances":"total_clearance","ball_recoveries":"ball_recovery",
+    "dispossessed":"dispossessed","possession_lost":"possession_lost",
+    "offsides":"total_offside",
+    "errors_lead_to_goal":"error_lead_to_a_goal",
+    "errors_lead_to_shot":"error_lead_to_a_shot"
 }
+BSD_BREAKDOWN_FIELDS = (
+    "baseline","passing","attacking","duels","defending",
+    "goalkeeping","possession","discipline","team"
+)
 def read_json(z, name):
     return json.loads(z.read(name))
 def main():
@@ -78,6 +99,9 @@ def main():
             })
             for target,source in METRICS.items():
                 row[target]=raw.get(source)
+            breakdown=raw.get("bsd_rating_breakdown") or {}
+            for component in BSD_BREAKDOWN_FIELDS:
+                row["bsd_rating_"+component]=breakdown.get(component)
             row["duels_total"]=(raw.get("duel_won")+raw.get("duel_lost")) if isinstance(raw.get("duel_won"),(int,float)) and isinstance(raw.get("duel_lost"),(int,float)) else None
             row["aerial_duels_total"]=(raw.get("aerial_won")+raw.get("aerial_lost")) if isinstance(raw.get("aerial_won"),(int,float)) and isinstance(raw.get("aerial_lost"),(int,float)) else None
             row.update(shot_totals.get((eid,pid),{"xg_measured":None,"xg_estimated":None,"xgot":None}))
@@ -122,7 +146,12 @@ def main():
             "aerial_duels_total":"aerial_won + aerial_lost when both numeric",
             "xg":"player-stats expected_goals; distinct from shotmap xg_measured/xg_estimated",
             "dribbles":"Not present as player-level raw metrics; not inferred from contests",
-            "blocks":"blocked_scoring_attempt and outfielder_block retained separately",
+            "blocks":"blocked_scoring_attempt and outfielder_block retained separately; never summed",
+            "rating":"provider rating retained separately from bsd_rating",
+            "bsd_rating":"provider BSD positional rating retained separately; breakdown components flattened without recomputation",
+            "xgot":"expected_goals_on_target retained separately from player xg and shotmap xgot",
+            "possession":"dispossessed and possession_lost retained as distinct provider counters",
+            "errors":"error_lead_to_a_goal and error_lead_to_a_shot retained separately",
             "position_code":"Provider lineup category only (G/D/M/F), not a granular tactical role"
         },
         "unmatched_players":unmatched,"api_calls":False,"training":False,"neon_writes":False
