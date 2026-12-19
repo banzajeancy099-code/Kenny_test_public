@@ -78,11 +78,19 @@ def main():
     ap.add_argument("--audit", required=True)
     args=ap.parse_args()
 
-    with zipfile.ZipFile(args.archive) as z:
-        member="normalized/player_match_metrics_corrected.csv"
-        if member not in z.namelist():
-            raise SystemExit("BLOCKED: normalized KPE CSV missing")
-        source=read_csv_text(z.read(member).decode("utf-8-sig"))
+    archive_path=Path(args.archive)
+    member="normalized/player_match_metrics_corrected.csv"
+    if archive_path.is_dir():
+        source_path=archive_path / member
+        if not source_path.exists():
+            raise SystemExit(f"BLOCKED: normalized KPE CSV missing at {source_path}")
+        source_text=source_path.read_text(encoding="utf-8-sig")
+    else:
+        with zipfile.ZipFile(archive_path) as z:
+            if member not in z.namelist():
+                raise SystemExit("BLOCKED: normalized KPE CSV missing in archive")
+            source_text=z.read(member).decode("utf-8-sig")
+    source=read_csv_text(source_text)
     with open(args.kte, newline="", encoding="utf-8-sig") as f:
         kte=list(csv.DictReader(f))
     if not source or not kte:
