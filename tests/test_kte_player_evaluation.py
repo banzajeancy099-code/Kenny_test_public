@@ -79,3 +79,19 @@ def test_generic_cohort_calibration_uses_leave_one_player_out_peers():
     first = next(p for p in report["players"] if p["player_id"] == "d0")
     assert first["dimension_scores"]["defense"]["score"] is not None
     assert first["dimension_scores"]["defense"]["metrics"]["tackles"]["peer_count"] == 4
+
+def test_kte_player_engine_can_build_and_attach_cohort_scores(tmp_path):
+    from kenny.kte.player_engine import build_player_report
+    players = [{"player_id":f"p{i}","name":f"Player {i}","position":"centre-back"} for i in range(5)]
+    appearances = [{"player_id":f"p{i}","match_id":f"m{i}","date":"2023-08-01",
+                    "competition":"Serie A","opponent":"A","minutes":"90","started":"true"} for i in range(5)]
+    stats = [{"player_id":f"p{i}","match_id":f"m{i}","tackles":str(i+1),
+              "tackles_won":str(i),"interceptions":str(i+2),"clearances":str(i+3),
+              "blocked_scoring_attempt":str(i),"outfielder_blocks":str(i)} for i in range(5)]
+    _write(tmp_path / "players.csv", players)
+    _write(tmp_path / "appearances.csv", appearances)
+    _write(tmp_path / "player_match_stats.csv", stats)
+    wrapped = build_player_report("Genoa","2023/24",tmp_path,build_cohort_scores=True)
+    assert wrapped["engine_id"] == "KTE_PLAYER_EVALUATION"
+    assert wrapped["result"]["collective_calibration"]["status"] == "EXPERIMENTAL_COHORT_CALIBRATION_ATTACHED"
+    assert wrapped["result"]["players"][0]["performance_scoring_status"] == "EXPERIMENTAL_COHORT_PERCENTILES_ATTACHED"
