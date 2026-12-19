@@ -13,7 +13,7 @@ SPEC = EngineSpec(
                 "A model cannot pass without independent validation evidence."),
 )
 
-REQUIRED_SAFEGUARDS = ("no_odds", "no_h2h", "no_friendlies", "no_imputation", "no_neon_writes")
+REQUIRED_SAFEGUARDS = ("no_odds", "no_h2h", "no_friendlies", "no_imputation", "no_neon_writes", "no_production_training")
 
 def audit_engine_reports(reports: Any) -> dict[str, Any]:
     if not isinstance(reports, list):
