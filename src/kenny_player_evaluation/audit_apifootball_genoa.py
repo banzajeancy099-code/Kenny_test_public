@@ -104,3 +104,5 @@ def main():
     (OUT/"audit_report.json").write_text(json.dumps(summary,ensure_ascii=False,indent=2),encoding="utf-8")
     print(json.dumps(summary,ensure_ascii=False,indent=2))
 if __name__=="__main__": main()
+
+# Audit policy: source nulls remain null; no training or database writes.
