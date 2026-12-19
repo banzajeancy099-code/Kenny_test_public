@@ -132,3 +132,71 @@ Sources de recoupement :
 - AS Roma, Angeliño acheté définitivement le 31/05/2024 : https://www.asroma.com/en/news/71311/angelino-bought-outright-from-leipzig-the-player-joins-the-club-permanently
 - Guide des opérations officielles estivales : https://www.vocegiallorossa.it/guida-al-calciomercato-della-roma/i-guida-al-calciomercato-della-roma-i-le-operazioni-ufficiali-241800
 - Rapport financier annuel AS Roma 2023/24 : https://media.asroma.com/prod/files/file/gm-9112e6b6-c88a-41d4-ad2e-8d77f7d04094-1romafinancialreportfy24itsigned.pdf
+
+
+## Atalanta BC — première passe de contrôle des lignes 251–311
+
+### Arrivées externes confirmées
+- El Bilal Touré — Almería → Atalanta, transfert définitif.
+- Gianluca Scamacca — West Ham → Atalanta, transfert définitif.
+- Isak Hien — Hellas Verona → Atalanta, transfert définitif en janvier 2024.
+- Mitchel Bakker — Bayer Leverkusen → Atalanta, transfert définitif.
+- Charles De Ketelaere — Milan → Atalanta, prêt en 2023/24; son achat définitif est une étape ultérieure (juin 2024), à ne pas antidater.
+- Emil Holm — Spezia → Atalanta, prêt en 2023/24.
+- Sead Kolašinac — Marseille → Atalanta, arrivée comme joueur libre.
+- Michel Adopo — Torino → Atalanta, arrivée libre/fin de contrat; le contrat Atalanta commence au 01/07/2023 dans les états financiers.
+Les listes publiques de mercato confirment ces opérations. Le roster Lega du 19/08/2023 confirme l'inscription de plusieurs joueurs (dont Touré, De Ketelaere, Bakker, Kolašinac, Adopo et Scamacca), mais cette liste n'est pas le justificatif individuel de dépôt et de visa FIGC.
+
+### Retours de prêt et lignes d'arrivée à ne pas compter comme nouveaux transferts
+- 259 Ruslan Malinovskyi : direction erronée. Il a quitté Atalanta pour Marseille en janvier 2023; il ne revient pas de Marseille en 2023/24.
+- 260 Matteo Pessina : direction erronée. Il est joueur de Monza depuis 2022; ne pas enregistrer Monza → Atalanta comme arrivée 2023/24.
+- 261 Marco Carnesecchi : retour de prêt de Cremonese, pas nouvelle acquisition.
+- 262 Aleksey Miranchuk : retour de prêt de Torino, pas nouvelle acquisition; il reste dans l'effectif Atalanta.
+- 263 Brandon Soppy : retour de prêt de Torino puis nouveau prêt à Torino; étapes à distinguer, pas une arrivée externe.
+- 264 Roberto Piccoli : retour de prêt d'Empoli puis prêt sortant à Lecce; ne pas compter comme nouvelle arrivée.
+- 265 Ebrima Colley : retour de prêt de Karagümrük puis transfert/prêt sortant vers Young Boys; étapes à distinguer.
+- 266 Giorgio Cittadini : retour de prêt de Modena puis prêt sortant à Monza; ce n'est pas une acquisition externe.
+- 267 Sam Lammers : retour de prêt d'Empoli puis départ vers Rangers; pas une nouvelle arrivée.
+- 268 Nadir Zortea : retour de prêt de Sassuolo; pas une nouvelle acquisition.
+- 269 Viktor Kovalenko : retour de prêt de Spezia, puis transfert vers Empoli; ne pas compter comme nouvelle arrivée.
+- 270 Emmanuel Latte Lath : retour de prêt de St. Gallen puis transfert vers Middlesbrough; pas une nouvelle arrivée externe.
+- 271 Moustapha Cissé : retour de prêt de Südtirol; joueur sous contrat Atalanta, pas une nouvelle acquisition.
+- 272 Salvatore Elia : retour de prêt de Palermo puis prêt à Spezia; séparer les étapes.
+- 273 Alassane Sidibe : retour de prêt d'Ascoli; joueur Atalanta, pas une nouvelle acquisition.
+- 274 Luca Vido : retour de prêt de Palermo puis départ en prêt vers Reggiana; pas une nouvelle arrivée.
+- 275 Alessandro Cortinovis : retour de prêt de Verona; pas une acquisition externe.
+- 276–296 : plusieurs retours de prêts de joueurs sous contrat Atalanta et mouvements de jeunes (Carraro, Mazzocchi, Gyabuaa, Oliveri, Mallamo, Panada, Varnier, Zuccon, Heidenreich, Capone, Peli, Ghislandi, Brogni, Gelmi, Renault, Solcia, Mora, Italeng, Bonfanti, Mazzini). Ils ne doivent pas être transformés automatiquement en acquisitions externes; chaque joueur doit être classé comme retour, prêt sortant, transfert définitif, promotion ou mouvement interne.
+- 295 Giovanni Bonfanti : la ligne depuis Pontedera paraît être un retour/une réintégration dans l'effectif, non une acquisition indépendante.
+
+### Départs à distinguer
+- 297 Rasmus Højlund — départ définitif à Manchester United.
+- 298 Jérémie Boga — départ définitif à Nice.
+- 299 Merih Demiral — départ vers Al-Ahli; vérifier le statut exact (cession/prêt avec option) avant d'étiqueter définitivement.
+- 300 Joakim Maehle — départ définitif à Wolfsburg.
+- 301 Matteo Pessina — doublon/contradiction avec ligne 260; son transfert à Monza est antérieur à 2023/24.
+- 302 Ruslan Malinovskyi — doublon/chronologie erronée : départ à Marseille en janvier 2023, hors de la fenêtre 2023/24.
+- 303 Emmanuel Latte Lath — départ définitif à Middlesbrough; l'arrivée 270 doit être traitée comme retour de prêt préalable.
+- 304 Sam Lammers — départ à Rangers; distinguer nature définitive et éventuelles clauses de l'opération.
+- 305 Luis Muriel — départ à Orlando City en février 2024; date d'annonce/effet à vérifier individuellement.
+- 306 Salvatore Elia — prêt sortant à Spezia.
+- 307 Ebrima Colley — départ vers Young Boys; distinguer prêt/cession et son retour de Karagümrük.
+- 308 Caleb Okoli — prêt sortant à Frosinone, pas vente définitive sur la seule base de cette ligne.
+- 309 David Heidenreich — départ/fin de prêt à vérifier; ne pas conclure à une cession définitive.
+- 310 Marco Sportiello — départ libre vers Milan à l'expiration du contrat.
+- 311 Marco Carraro — départ à SPAL; vérifier s'il s'agit d'une cession définitive ou d'un prêt.
+
+### Contrôles de sources et limites
+- Le récapitulatif de Repubblica liste les principales arrivées et sorties officielles, mais ne fournit pas les dates de dépôt FIGC.
+- Le rapport financier Atalanta (état des droits pluriannuels) donne des dates contractuelles/comptables utiles, par exemple Bakker acquis le 06/07/2023 et De Ketelaere le 15/06/2024; ces dates comptables ne doivent pas être assimilées automatiquement au dépôt FIGC ou au visa d'exécutivité.
+- Le communiqué Lega Serie A du 19/08/2023 sur les numéros de maillot confirme une liste de joueurs tesserati à cette date, mais ne constitue pas un relevé de la date de tesseramento de chaque joueur.
+- Le tableau FIGC des transactions d'intermédiaires reste une source d'activité d'agents, pas une preuve d'enregistrement.
+- Dépôts FIGC individuels certifiés : 0.
+- Visas d'exécutivité certifiés : 0.
+- Lignes libérées pour KTE : 0.
+- Statut du lot Atalanta : QUARANTAINE.
+
+Sources de recoupement :
+- Repubblica, liste des opérations officielles Serie A : https://www.repubblica.it/sport/calcio/mercato/2023/09/01/news/calciomercato_acquisti_cessioni_delle_squadre_di_serie_a-412995615/
+- Lega Serie A, numérotation des maillots et liste des joueurs tesserati au 19/08/2023 : https://img.legaseriea.it/vimages/64e09b27/C.S.%205%20-%20Numerazioni%20Maglie%20Serie%20A%20TIM%202023-2024%20%281%29.pdf
+- Rapport financier Atalanta, droits pluriannuels des joueurs : https://images.atalanta.it/image/private/t_q-good/prd/euz4eqyzu9l5sct6wbwy.pdf
+- FIGC, tableau des transactions d'intermédiaires 2023 : https://www.figc.it/media/229562/serie-a-transazioni-2023.pdf
