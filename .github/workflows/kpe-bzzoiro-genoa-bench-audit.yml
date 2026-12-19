@@ -61,7 +61,7 @@ jobs:
         run: |
           PYTHONPATH=src python -m kenny_player_evaluation.audit_bzzoiro_genoa_bench \
             --fixtures "$ROOT/fixtures_genoa.json" \
-            --raw-player-stats "$ROOT/player_match_stats_raw.json" \
+            --raw-player-stats "$ROOT/fixtures_player_stats_raw.json" \
             --output-dir data/player_evaluation/audits/bzzoiro_genoa_bench_2023_24
 
       - name: Upload independent-source audit
