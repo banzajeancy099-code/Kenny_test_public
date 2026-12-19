@@ -85,10 +85,13 @@ def main():
         g=(r.get("position_code") or "").upper()
         if g not in GROUPS: g="UNKNOWN"
         p=grouped.setdefault(pid,{"player_id":pid,"name":r.get("player_name",""),"position_group":g,"rows":[]})
-        if p["position_group"]!=g: raise ValueError(f"Position group changed for {pid}")
         p["rows"].append(r)
+        p.setdefault("position_group_counts",{}).setdefault(g,0)
+        p["position_group_counts"][g]+=1
     players=[]
     for p in grouped.values():
+        # Use the most frequent broad provider group; retain all changes for audit.
+        p["position_group"]=sorted(p["position_group_counts"].items(),key=lambda kv:(-kv[1],kv[0]))[0][0]
         played=[r for r in p["rows"] if (num(r.get("minutes")) or 0)>0]
         mins=sum(num(r.get("minutes")) or 0 for r in played)
         features={}
@@ -104,6 +107,7 @@ def main():
                 features[metric]=None
         players.append({**{k:p[k] for k in ("player_id","name","position_group")},
                         "matches":len(played),"minutes":round(mins,1),
+                        "position_group_counts":p["position_group_counts"],
                         "features_per90":features,"coverage":coverage})
     group_members=defaultdict(list)
     for p in players:
@@ -152,6 +156,7 @@ def main():
         "dataset":{"team":"Genoa","team_id":59,"competition":"Serie A","league_id":4,
                    "season":"2023/24","source_rows":len(rows),"matches":38,
                    "players":len(players),"positive_minute_players":sum(p["minutes"]>0 for p in players),
+            "players_with_multiple_provider_position_groups":sum(len(p["position_group_counts"])>1 for p in grouped.values()),
                    "positive_minute_appearances":sum(1 for r in rows if (num(r.get("minutes")) or 0)>0),
                    "zero_minute_rows":sum(1 for r in rows if (num(r.get("minutes")) or 0)==0)},
         "method":{"type":"unsupervised_leave_one_player_out_empirical_percentile_calibration",
