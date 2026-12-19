@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Train the existing Italy KTE baseline and a Genoa-only KPE-enriched experiment.
+"""Train the existing Italy KTE baseline and a Genoa-only KPE-enriched experiment (corrected artifact extraction).
 
 No imputation. The all-Italy model remains on its established 14 features because
 Genoa-only player metrics are not available for the other Italian clubs.
