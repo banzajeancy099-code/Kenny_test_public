@@ -1,0 +1,35 @@
+name: KPE Genoa offline normalization audit
+on:
+  push:
+    branches:
+      - kpe-bzzoiro-genoa-bench-audit
+    paths:
+      - "scripts/normalize_genoa_bzzoiro_archive.py"
+      - ".github/workflows/kpe-genoa-offline-normalization.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  normalize-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download archived Bzzoiro capture (no API calls)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          curl -fL -H "Authorization: Bearer ${GH_TOKEN}" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/artifacts/17322195784/zip" \
+            -o genoa-raw-artifact.zip
+          unzip -t genoa-raw-artifact.zip
+      - name: Normalize and audit without rounding
+        run: |
+          python scripts/normalize_genoa_bzzoiro_archive.py --input genoa-raw-artifact.zip --out audit_output
+      - name: Upload normalized dataset and audit
+        uses: actions/upload-artifact@v4
+        with:
+          name: kpe-genoa-normalized-precision-audit
+          path: audit_output/
+          if-no-files-found: error
+          retention-days: 90
