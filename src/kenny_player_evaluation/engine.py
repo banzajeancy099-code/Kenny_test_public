@@ -151,14 +151,14 @@ def build_report(team: str, season: str, input_dir: str | Path) -> dict[str, Any
             continue
         stat = stats_map.get((pid, mid), {})
         mins = number(app.get("minutes"))
-        match_role = normalize_role(app.get("role") or app.get("role_override") or app.get("tactical_role"))
+        match_role = normalize_role(app.get("tactical_role") or app.get("role_override") or app.get("role"))
         listed_raw = player_map[pid].get("position")
         listed_role = normalize_role(listed_raw)
         listed_classification = classify_position(listed_raw)
-        role = match_role if match_role != "unclassified" else listed_role
-        role_source = "MATCH_LEVEL_ROLE" if match_role != "unclassified" else (
-            "PROVIDER_LISTED_SPECIALISED_POSITION_NOT_TACTICAL" if listed_role != "unclassified" else "UNCLASSIFIED"
-        )
+        # A player-card position may identify the specialised position, but it
+        # must never be promoted to a match-level tactical role.
+        role = match_role
+        role_source = "MATCH_LEVEL_ROLE_EVIDENCE" if match_role != "unclassified" else "NO_MATCH_LEVEL_ROLE_EVIDENCE"
         grouped[pid].append({
             "match_id": mid,
             "date": app.get("date", ""),
@@ -169,7 +169,7 @@ def build_report(team: str, season: str, input_dir: str | Path) -> dict[str, Any
             "role": role,
             "role_source": role_source,
             "position_family": listed_classification["position_family"],
-            "specialised_position": role if role != "unclassified" else listed_classification["specialised_position"],
+            "specialised_position": listed_role if listed_role != "unclassified" else (role if role != "unclassified" else listed_classification["specialised_position"]),
             "source_url": app.get("source_url", ""),
             "observed_at": app.get("observed_at", ""),
             "context": {
@@ -268,7 +268,7 @@ def build_report(team: str, season: str, input_dir: str | Path) -> dict[str, Any
             "role_profile": role_profile,
             "match_to_match_consistency": stability,
             "data_coverage": coverage,
-            "evaluation_status": "ROLE_REVIEW_REQUIRED" if dominant_role == "unclassified" or role_source_counts.get("PROVIDER_LISTED_SPECIALISED_POSITION_NOT_TACTICAL", 0) else "DESCRIPTIVE_ROLE_PROFILE_ONLY",
+            "evaluation_status": "ROLE_REVIEW_REQUIRED" if dominant_role == "unclassified" else "DESCRIPTIVE_ROLE_PROFILE_ONLY",
         })
 
     quality_blockers = bool(duplicate_player_ids or duplicate_appearances or duplicate_stats or invalid_minutes or unknown_players)
