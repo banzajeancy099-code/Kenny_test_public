@@ -1,0 +1,42 @@
+name: KPE Genoa semantic consistency certification
+on:
+  push:
+    branches: [kpe-bzzoiro-genoa-bench-audit]
+    paths:
+      - "scripts/audit_genoa_bzzoiro_semantics.py"
+      - ".github/workflows/kpe-genoa-semantic-certification.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  semantic-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download immutable raw Bzzoiro archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          curl -fL -H "Authorization: Bearer ${GH_TOKEN}" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/artifacts/17322195784/zip" \
+            -o genoa-raw-artifact.zip
+          unzip -t genoa-raw-artifact.zip
+      - name: Normalize from original provider payloads
+        run: python scripts/normalize_genoa_bzzoiro_archive.py --input genoa-raw-artifact.zip --out normalized
+      - name: Run independent semantic consistency audit
+        run: |
+          python scripts/audit_genoa_bzzoiro_semantics.py \
+            --archive genoa-raw-artifact.zip \
+            --normalized normalized/player_match_metrics_corrected.csv \
+            --out semantic_audit
+      - name: Upload reproducible audit evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kpe-genoa-semantic-consistency-audit
+          path: |
+            normalized/
+            semantic_audit/
+          if-no-files-found: warn
+          retention-days: 90
