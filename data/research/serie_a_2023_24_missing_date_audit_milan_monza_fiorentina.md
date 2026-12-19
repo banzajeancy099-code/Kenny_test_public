@@ -825,3 +825,102 @@ Sources publiques : effectif officiel Udinese 2023/24 (https://www.udinese.it/ne
 - Les deux clubs ont été rapprochés du CSV original; les corrections distinguent annonces, prêts, retours, mouvements antérieurs et mouvements internes.
 - Les dates candidates ne sont pas des dates légales certifiées et ne peuvent pas être utilisées comme preuve d'information disponible avant un coup d'envoi.
 - Dépôts FIGC individuels certifiés : 0; visas certifiés : 0; lignes autorisées KTE : 0.
+
+
+## Audit de rapprochement — US Lecce (lignes CSV 744–780)
+
+37 lignes examinées directement dans le CSV original.
+
+### Corrections et séquences retenues
+- **Hamza Rafia** : arrivée depuis Pescara en juillet 2023; la candidate CSV 2023-07-18 reste une date publique à recouper avec le dossier individuel.
+- **Zinedin Smajlović** : arrivée depuis Täby FK en juillet 2023; départ en prêt à Lecco en janvier 2024. La candidate 2023-07-19 n'est pas une date légale certifiée.
+- **Nicola Sansone** : arrivée comme joueur libre en septembre 2023; annonce du club et inscription sportive à distinguer de la date juridique effective.
+- **Rareș Burnete et Jeppe Corfitzen** : promotions/mouvements internes depuis Lecce Primavera; ne pas les traiter comme transferts externes sans preuve d'un nouveau contrat/inscription.
+- **Pablo Rodríguez** : prêt à Ascoli; la ligne d'arrivée depuis Brescia correspond à une étape de prêt antérieure ou à une chaîne de prêt, à ne pas dater comme recrutement 2023/24 sans chronologie complète.
+- **Gianluca Frabotta, Fabio Lucioni, John Björkengren, Ilario Monterisi** : mouvements/retours liés aux prêts antérieurs; les lignes ne démontrent pas de nouvelles arrivées sportives dans la fenêtre considérée.
+- **Marcin Listkowski** : retour/fin d'étape puis prêt à Lecco en janvier 2024; la date candidate 2024-01-18 doit rester non certifiée.
+- **Youssef Maleh** : arrivée initiale de Fiorentina à Lecce en janvier 2023, puis prêt à Empoli en août 2023. La ligne CSV d'arrivée depuis Empoli est inversée/chronologiquement incorrecte pour la saison; l'annonce officielle de Lecce confirme le prêt sortant vers Empoli le 31 août 2023.
+- **Joel Voelkerling Persson** : prêt sortant à Vitesse en août 2023; candidate 2023-08-29 à vérifier sur la pièce individuelle.
+- **Assan Ceesay, Lorenzo Colombo, Wladimiro Falcone, Fabio Lucioni, Roberto Pierno, Cristian Macrì, Alessio Piazza, Eetu Mömmö, Alessandro Tuia, Samuel Umtiti, Rémi Oudin, Marin Pongračić, Giuseppe Pezzella, Kristoffer Askildsen, Pietro Ceccaroni et Gianluca Frabotta** : sorties de fin de prêt, prêts sortants, retours ou opérations antérieures; aucune date ne doit être inventée à partir de la seule ligne agrégée.
+- **Marcin Listkowski / Zinedin Smajlović** : sorties vers Lecco en janvier 2024, deux opérations distinctes à contrôler individuellement.
+
+### Dates candidates Lecce
+- 2023-07-18 — Hamza Rafia, arrivée : candidate publique.
+- 2023-07-19 — Zinedin Smajlović, arrivée : candidate publique.
+- 2023-09-11 — Nicola Sansone, arrivée libre : candidate publique.
+- 2023-08-29 — Joel Voelkerling Persson, prêt sortant : candidate publique.
+- 2023-08-31 — Youssef Maleh, prêt sortant à Empoli : date d'annonce officielle.
+- 2024-01-18 — Marcin Listkowski et Zinedin Smajlović, prêts sortants à Lecco : candidates publiques.
+Ces dates ne constituent pas des dépôts FIGC individuels ni des visas d'exécutivité.
+
+Sources publiques : communiqué officiel de cession de Maleh à Empoli (https://uslecce.it/cessione-maleh-2/); communiqué officiel de son arrivée antérieure depuis Fiorentina (https://uslecce.it/maleh-e-un-calciatore-del-lecce/); effectif officiel publié le 1er septembre 2023 (https://uslecce.it/la-rosa-della-prima-squadra/); relevé FIGC des transactions d'intermédiaires (https://www.figc.it/media/229562/serie-a-transazioni-2023.pdf). Le relevé d'intermédiaires ne prouve pas le dépôt ou le visa individuel du contrat.
+
+- Dépôts FIGC individuels certifiés : 0; visas d'exécutivité certifiés : 0; lignes KTE autorisées : 0. Statut Lecce : QUARANTAINE.
+
+## Audit de rapprochement — US Salernitana 1919 (lignes CSV 781–798)
+
+18 lignes examinées directement dans le CSV original.
+
+### Corrections et séquences retenues
+- **Simy** : ligne d'arrivée depuis Benevento correspondant à un prêt/retour antérieur, pas à une nouvelle arrivée démontrée pour 2023/24.
+- **Paweł Jaroszyński** : retour/fin de prêt puis sortie vers Cracovia; distinguer les deux étapes.
+- **Reda Boultam** : la ligne d'arrivée depuis Istra est à replacer dans l'historique de prêt; elle ne suffit pas à démontrer une nouvelle inscription 2023/24.
+- **Julian Kristoffersen, Francesco Orlando, Kaleb Jiménez, Andrei Motoc, Jacopo De Matteis** : dossiers de prêts et mouvements de joueurs de profondeur/jeunes; la ligne isolée ne prouve pas une arrivée dans l'effectif de Serie A 2023/24.
+- **Boulaye Dia** : opération de prêt 2022/23 convertie en acquisition définitive par exercice de l'option le 30 juin / 1er juillet 2023. Le communiqué de Villarreal confirme l'exercice de l'option le 30 juin 2023; le communiqué Salernitana du 1er juillet confirme les contrats. Ne pas confondre avec une première arrivée en 2023/24.
+- **Lorenzo Pirola** : conversion de l'option après le prêt antérieur, officialisée le 1er juillet 2023; ce n'est pas une première arrivée dans l'équipe cette saison.
+- **Krzysztof Piątek, Tonny Vilhena, Jovane Cabral, William Troost-Ekong, Hans Nicolussi Caviglia, Antonio Candreva et Domen Črnigoj** : mouvements de prêt/fin de prêt ou retour à leur club d'origine; la date et le type juridique doivent être établis pour chaque contrat.
+- **Jovane Cabral** : prêt initial annoncé le 24 août 2023; prêt résilié avant terme le 1er février 2024. La candidate CSV 2024-01-30 est à corriger/mettre en conflit avec le communiqué officiel du 1er février (date d'annonce de résiliation).
+- **Boulaye Dia** : la ligne de départ vers Villarreal est erronée pour 2023/24; l'option avait été exercée à l'été 2023 et le joueur est resté à Salernitana jusqu'à son transfert ultérieur à Lazio en août 2024.
+- **Lorenzo Pirola** : la ligne de départ vers Inter est également une représentation trompeuse du rachat de son prêt; il était sous contrat Salernitana après l'option de juillet 2023.
+- **Mamadou Coulibaly et Mateusz Łęgowski** ne figurent pas dans cet extrait des 18 lignes; ne pas compléter artificiellement l'inventaire à partir de sources externes.
+
+### Dates candidates Salernitana
+- 2023-08-24 — Jovane Cabral, prêt entrant : annonce officielle.
+- 2024-02-01 — Jovane Cabral, résiliation anticipée : annonce officielle.
+- 2023-07-01 — Boulaye Dia et Lorenzo Pirola, options exercées : confirmation officielle club; opérations de conversion d'options et non premières arrivées 2023/24.
+La candidate CSV 2024-01-30 pour Cabral ne doit pas être retenue comme date d'annonce officielle de résiliation.
+
+Sources publiques : annonce Salernitana de l'exercice des options sur Ochoa, Pirola et Dia (https://salernitana.it/news/ochoa-pirola-e-dia-sono-giocatori-della-salernitana/); confirmation Villarreal de l'option Dia (https://villarrealcf.es/es/la-unione-sportiva-salernitana-ejerce-la-opcion-de-compra-sobre-boulaye-dia/); annonce officielle de l'arrivée de Cabral (https://salernitana.it/news/jovane-cabral-e-un-nuovo-giocatore-della-salernitana/); annonce de résiliation anticipée du prêt (https://salernitana.it/news/risoluzione-del-prestito-per-jovane-cabral/); relevé FIGC des transactions d'intermédiaires (https://www.figc.it/media/229562/serie-a-transazioni-2023.pdf). Les sources établissent des annonces/étapes contractuelles, pas le visa FIGC individuel.
+
+- Dépôts FIGC individuels certifiés : 0; visas d'exécutivité certifiés : 0; lignes KTE autorisées : 0. Statut Salernitana : QUARANTAINE.
+
+## Audit de rapprochement — US Sassuolo (lignes CSV 799–858)
+
+60 lignes examinées directement dans le CSV original.
+
+### Corrections et séquences retenues
+- **Uroš Račić** : arrivée de Valencia en août 2023; candidate CSV 2023-08-16 à conserver comme date publique à vérifier individuellement.
+- **Marcus Pedersen** : prêt entrant de Feyenoord en août 2023; candidate 2023-08-22, à ne pas traiter comme date légale.
+- **Samu Castillejo** : prêt entrant de Valencia en septembre 2023; candidate 2023-09-01.
+- **Kevin Miranda** : sortie en prêt vers Catanzaro en septembre 2023; la ligne d'arrivée depuis Sassuolo Primavera relève d'un mouvement interne/formation et ne doit pas être confondue avec une acquisition externe.
+- **Gioele Zacchi, Edoardo Pieragnolo** : mouvements internes depuis la Primavera, pas des transferts externes établis.
+- **Giacomo Raspadori** : départ vers Napoli effectué en 2022, avec conversion ultérieure du prêt en transfert définitif en 2023; la ligne d'arrivée depuis Napoli est une fausse direction pour la saison 2023/24.
+- **Manuel Locatelli** : prêt à Juventus devenu définitif en 2023 selon les conditions antérieures; aucune nouvelle arrivée sportive à Sassuolo en 2023/24.
+- **Hamed Traorè** : transfert définitif à Bournemouth en janvier 2023; la ligne d'arrivée 2023/24 est hors période et de sens incorrect.
+- **Stefano Turati** : prêt à Frosinone; ligne d'arrivée depuis Frosinone à traiter comme retour administratif/fin de prêt, pas comme nouveau recrutement.
+- **Georgios Kyriakopoulos** : prêt à Bologna antérieur, puis opération vers Monza; l'arrivée 2023/24 depuis Bologna ne correspond pas à une nouvelle arrivée au club.
+- **Kaan Ayhan** : transfert à Galatasaray devenu définitif après prêt en 2023; ne pas le réintroduire comme arrivée Sassuolo en 2023/24.
+- **Janis Antiste, Luca Moro, Ryan Flamingo, Riccardo Ciervo, Marco Sala, Brian Oddei, Yeferson Paz, Jacopo Pellegrini, Giacomo Manzari, Andrei Mărginean, Matteo Saccani, Christian Aucelli, Alessandro Mercati, Giacomo Satalino, Luigi Samele, Samuele Vitale, Michele Forchignone, Bryan Bonucci, Matteo Campani, Matteo Pinelli et Alessandro Barbetta** : séquences de prêts, retours, transferts de jeunes et mouvements entre clubs de divisions inférieures. Les entrées/sorties multiples d'un même joueur doivent rester des événements distincts; aucun transfert ne doit être déduit d'une simple présence dans l'effectif.
+- **Andrea Pinamonti** : la ligne de départ vers Inter est erronée; il était déjà joueur de Sassuolo après le transfert antérieur depuis Inter.
+- **Nedim Bajrami** : arrivé depuis Empoli en janvier 2023; conversion de prêt/obligation antérieure, pas une nouvelle arrivée 2023/24.
+- **Nadir Zortea** : prêt entrant depuis Atalanta en janvier 2023, puis départ à Frosinone en 2023; la ligne d'arrivée 2023/24 est hors période.
+- **Filippo Romagna** : départ en prêt vers Reggiana, à distinguer de son retour administratif.
+- **Alessio Cragno et Matías Viña** apparaissent dans le récapitulatif des acquisitions 2023/24 mais ne sont pas inclus dans les 60 lignes de ce sous-ensemble de CSV; ne pas leur créer de lignes ni attribuer une date dans ce rapport.
+
+### Dates candidates Sassuolo
+- 2023-08-16 — Uroš Račić, arrivée : candidate publique.
+- 2023-08-22 — Marcus Pedersen, prêt entrant : candidate publique.
+- 2023-09-01 — Samu Castillejo, prêt entrant : candidate publique.
+- 2023-09-01 — Kevin Miranda, prêt sortant vers Catanzaro : candidate publique.
+Ces dates demeurent candidates publiques et ne prouvent pas le dépôt individuel ni le visa d'exécutivité. Les lignes d'autres joueurs marquées NOT_FOUND ne reçoivent aucune date inventée.
+
+Sources publiques : récapitulatif des mouvements de Serie A à la clôture du mercato 2023 (https://www.repubblica.it/sport/calcio/mercato/2023/09/01/news/calciomercato_acquisti_cessioni_delle_squadre_di_serie_a-412995615/); relevé FIGC des transactions d'intermédiaires 2023 (https://www.figc.it/media/229562/serie-a-transazioni-2023.pdf); bilan officiel Sassuolo (https://www.sassuolocalcio.it/). Les documents d'intermédiaires et les listes de marché ne remplacent pas les pièces FIGC individuelles de dépôt et visa.
+
+- Dépôts FIGC individuels certifiés : 0; visas d'exécutivité certifiés : 0; lignes KTE autorisées : 0. Statut Sassuolo : QUARANTAINE.
+
+## Bilan final des trois derniers clubs
+- Lignes contrôlées dans le CSV : Lecce 744–780 (37); Salernitana 781–798 (18); Sassuolo 799–858 (60), soit 115 lignes.
+- Les 20 clubs de Serie A 2023/24 ont désormais fait l'objet d'un rapprochement de leurs lignes du sous-ensemble CSV « dates manquantes ».
+- Ce travail est un audit documentaire de premier passage : il corrige les directions, distingue les prêts/retours/options/promotions internes et conserve les dates publiques comme candidates. Il ne certifie pas les dates légales FIGC.
+- Dépôts FIGC individuels certifiés sur ces trois clubs : 0; visas d'exécutivité certifiés : 0; lignes KTE autorisées : 0.
+- Aucun entraînement, aucune écriture Neon, aucun déploiement, aucune validation production.
