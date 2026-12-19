@@ -1,0 +1,32 @@
+name: Genoa 2023-24 player debut windows (read-only)
+on:
+  push:
+    paths:
+      - "scripts/genoa_2023_24_player_windows.py"
+      - ".github/workflows/genoa-2023-24-player-windows.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build descriptive five-match windows
+        run: python scripts/genoa_2023_24_player_windows.py
+      - name: Validate outputs
+        run: |
+          test -s artifacts/genoa_2023_24_windows/genoa_serie_a_match_log.csv
+          test -s artifacts/genoa_2023_24_windows/player_five_match_windows.csv
+          test -s artifacts/genoa_2023_24_windows/audit_summary.json
+      - name: Upload audit outputs only
+        uses: actions/upload-artifact@v4
+        with:
+          name: genoa-2023-24-five-match-windows
+          path: artifacts/genoa_2023_24_windows/
+          if-no-files-found: error
+          retention-days: 30
