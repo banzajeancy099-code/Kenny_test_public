@@ -312,3 +312,115 @@ Sources de recoupement :
 - Dépôts FIGC certifiés : 0; visas d'exécutivité certifiés : 0.
 - Lignes autorisées pour KTE : 0.
 - Les deux clubs restent en QUARANTAINE.
+
+
+## FC Empoli — première passe de contrôle des lignes 459–544
+
+### Arrivées externes et mouvements de première équipe
+- Sebastian Walukiewicz : la ligne 459 le présente comme Cagliari → Empoli en 2023/24, mais le rachat définitif par Empoli a été annoncé le 14/06/2023, avant le début de la saison. Il ne faut donc pas le compter comme une nouvelle arrivée de la fenêtre 2023/24.
+- Sebastiano Luperto — Napoli → Empoli; Emmanuel Gyasi — Spezia → Empoli; Francesco Caputo — Sampdoria → Empoli; Matteo Cancellieri — Lazio → Empoli (prêt); Elia Caprile — Napoli → Empoli (prêt); Filippo Ranocchia — Juventus → Empoli (prêt); Giuseppe Pezzella — Parma → Empoli; Alberto Grassi — Parma → Empoli; Etrit Berisha — Torino → Empoli; Simone Bastoni — Spezia → Empoli (prêt); Youssef Maleh — Lecce → Empoli (prêt puis acquisition/option à distinguer); Daniel Maldini — Milan → Empoli (prêt); Szymon Żurkowski — Spezia → Empoli; Alberto Cerri — Como → Empoli (prêt janvier 2024); Bartosz Bereszyński — Sampdoria → Empoli (prêt); Viktor Kovalenko — Atalanta → Empoli (prêt); Stiven Shpendi — Cesena → Empoli; M'Baye Niang — Adana Demirspor → Empoli en janvier 2024.
+- Saba Goglichidze (Torpedo Kutaisi) et plusieurs joueurs des lignes 468–500 correspondent à des mouvements de jeunes, prêts, retours ou enregistrements dont le statut équipe première n'est pas établi par les listes générales; ne pas les agréger aux renforts principaux sans preuve individuelle.
+- La ligne 474 Daniel Maldini est une opération temporaire; elle ne doit pas être fusionnée avec ses étapes ultérieures à Monza.
+- Les lignes 475 Żurkowski et 476 Cerri correspondent à des mouvements/retours de joueurs déjà connus du club ou à des prêts hivernaux; les dates et la nature juridique doivent rester distinctes.
+
+### Départs, retours et anomalies
+- 501 Guglielmo Vicario — départ définitif à Tottenham.
+- 502 Kristjan Asllani — transfert à Inter antérieur à la saison 2023/24; ligne de départ à replacer dans la chronologie, pas une nouvelle cession de cette fenêtre.
+- 503 Tommaso Baldanzi — départ à Roma en janvier 2024.
+- 504 Fabiano Parisi — départ définitif à Fiorentina.
+- 505 Nedim Bajrami — départ à Sassuolo, antérieur à la fenêtre 2023/24; ne pas dater en 2023/24.
+- 506 Filippo Bandinelli — départ à Spezia; 507 Leo Stulac et 508 Andrea La Mantia : prêts/cessions à reconstituer, pas à assimiler sans distinction à des ventes.
+- 509–516 : plusieurs sorties de jeunes, prêts et changements de club de joueurs de l'effectif élargi; vérifier les actes et séparer les étapes.
+- 517 Liam Henderson — prêt à Palermo; 518 Petar Stojanović — prêt à Sampdoria; 519 Nicolas Haas — départ à Luzern à qualifier; 520 Gabriele Guarino — prêt à Modena.
+- 521–530 : prêts/affectations de jeunes, pas des sorties de première équipe comparables aux transferts majeurs.
+- 532 Martín Satriano — retour à Inter à l'issue du prêt; 533 Koni De Winter — retour à Juventus à l'issue du prêt; 534 Roberto Piccoli — retour à Atalanta; 535 Sebastiano Luperto — ligne de départ à Napoli à vérifier, car il reste à Empoli durant la saison; 536 Walukiewicz — direction erronée pour la saison, son rachat par Empoli date de juin 2023.
+- 537 Daniel Maldini — fin du prêt/retour à Milan après l'étape Empoli; 538 Alberto Grassi — retour à Parma/fin de prêt à distinguer; 539 Sam Lammers — retour à Atalanta; 540 Filippo Ranocchia — retour à Juventus après prêt; 541 Emanuel Vignato — prêt à Bologna; 542 Marko Pjaca — retour à Juventus; 543 Francesco Caputo — retour à Sampdoria; 544 Jean-Daniel Akpa Akpro — retour à Lazio.
+- Les lignes 459 et 536 sur Walukiewicz ne constituent pas deux opérations indépendantes : l'option a été exercée avant la saison 2023/24.
+
+### Contrôle des preuves
+- Les récapitulatifs du mercato 2023 identifient les principales arrivées et sorties, mais ne donnent pas les horodatages individuels de dépôt fédéral.
+- L'article du 14/06/2023 sur l'exercice de l'option Walukiewicz démontre que cette opération est antérieure à la saison auditée; le tableau FIGC 2023/2024 relatif aux transactions d'intermédiaires ne prouve pas le tesseramento.
+- La liste Lega Serie A du 02/02/2024 mentionne Niang comme joueur tesserato, mais ne donne pas la date individuelle du dépôt et du visa.
+- Dépôts FIGC individuels certifiés : 0.
+- Visas d'exécutivité certifiés : 0.
+- Lignes libérées pour KTE : 0.
+- Statut Empoli : QUARANTAINE.
+
+Sources de recoupement :
+- Récapitulatif des opérations Serie A 2023 : https://www.calciolecce.it/2023/09/02/calciomercato-estivo-2023-24-il-tabellone-conclusivo-degli-acquisti-e-delle-cessioni-in-serie-a/
+- Empoli, rachat de Walukiewicz annoncé le 14/06/2023 : https://www.corrieredellosport.it/news/calcio/calcio-mercato/empoli/2023/06/14-109045930/empoli_prima_mossa_di_mercato_riscattato_walukiewicz_dal_cagliari
+- Sky Sport, Niang attendu pour visite et signature, 30/01/2024 : https://sport.sky.it/calciomercato/2024/01/30/niang-empoli-calciomercato-news
+- FIGC, tableau des transactions d'intermédiaires 2023/2024 : https://www.figc.it/media/229562/serie-a-transazioni-2023.pdf
+- Lega Serie A, mise à jour des numéros de maillot du 02/02/2024 : https://img.legaseria.it/vimages/65bd0872/C.S.%2096%20-%20Aggiornamento%20Numerazioni%20Maglie%20Serie%20A%20TIM%202023-2024.pdf
+
+## Frosinone Calcio — première passe de contrôle des lignes 545–631
+
+### Arrivées principales
+- Marco Brescianini — Milan → Frosinone, transfert définitif.
+- Riccardo Marchizza — Sassuolo → Frosinone, transfert définitif.
+- Marvin Çuni — Bayern Munich II → Frosinone.
+- Abdou Harroui — Sassuolo → Frosinone.
+- Walid Cheddira — Napoli → Frosinone (prêt).
+- Ilario Monterisi — Lecce → Frosinone.
+- Farès Ghedjemis — Rouen → Frosinone, annoncé officiellement le 02/01/2024 avec contrat jusqu'au 30/06/2026.
+- Mateus Lusuardi — Criciúma → Frosinone.
+- Caleb Okoli — Atalanta → Frosinone (prêt).
+- Simone Romagnoli — Lecce → Frosinone.
+- Emanuele Valeri — Cremonese → Frosinone; arrivée annoncée dans la fenêtre hivernale.
+- Mehdi Bourabia — Spezia → Frosinone.
+- Michele Cerofolini — Fiorentina → Frosinone.
+- Luca Mazzitelli — Monza → Frosinone, opération définitive/rachat à distinguer de son prêt antérieur.
+- Stefano Turati — Sassuolo → Frosinone (prêt).
+- Matías Soulé, Kaio Jorge et Enzo Barrenechea — Juventus → Frosinone (prêts); les trois opérations sont des prêts et non des transferts définitifs.
+- Demba Seck — Torino → Frosinone (prêt janvier 2024); Kevin Bonifazi — Bologna → Frosinone (prêt janvier 2024); Nadir Zortea — Atalanta → Frosinone (prêt janvier 2024).
+- Arijon Ibrahimović — Bayern → Frosinone (prêt); Giorgi Kvernadze — Kolkheti → Frosinone (prêt).
+- Pierluigi Frattali et Isak Vural apparaissent comme acquisitions, mais leur contribution sportive/statut équipe première est faible ou non établie dans les données de la saison; ne pas les confondre avec les renforts titulaires.
+
+### Retours, départs et lignes à corriger
+- 546 Isak Vural : opération d'arrivée de janvier 2024; ne pas confondre sa présence avec un volume sportif significatif (une seule apparition dans les données).
+- 552 Gennaro Borrelli : le tableau de mercato 2023 le liste depuis Pescara, mais la ligne de départ de 2023/24 doit être reconstituée selon la séquence contractuelle et le prêt vers Brescia; ne pas compter deux fois les mouvements.
+- 555 Caleb Okoli : prêt depuis Atalanta, non transfert définitif.
+- 557 Emanuele Valeri : arrivée de janvier; la ligne ne fournit pas à elle seule le dépôt FIGC.
+- 560 Luca Mazzitelli : la ligne d'arrivée doit distinguer l'exercice de l'option/rachat de la période de prêt antérieure.
+- 562 Stefano Turati : prêt depuis Sassuolo; ligne de départ 618 = fin de prêt/retour, pas vente.
+- 563 Matías Soulé, 564 Kaio Jorge, 571 Enzo Barrenechea : prêts Juventus; retour au club propriétaire en fin de saison, pas cessions définitives.
+- 565 Demba Seck et 566 Kevin Bonifazi : prêts de janvier, pas achats définitifs.
+- 567 Pol Lirola, 568 Nadir Zortea et 569 Reinier : prêts; vérifier les éventuelles options et les dates séparément.
+- 570 Arijon Ibrahimović : prêt du Bayern, non transfert définitif.
+- 572 Giorgi Kvernadze : prêt, non transfert définitif.
+- 573–589 : retours de prêts, mouvements de jeunes, résiliations et joueurs de l'effectif élargi. Les lignes d'arrivée depuis des clubs de prêt ou les promotions Primavera (Palmisani, Bracaglia) ne doivent pas être assimilées à des acquisitions externes.
+- 590 Daniel Boloca — départ définitif à Sassuolo.
+- 591 Matteo Ricci — départ définitif à Sampdoria.
+- 592 Samuele Mulattieri — retour à Inter selon la fin de prêt, puis transfert/affectation à Sassuolo dans une opération distincte; ne pas enregistrer comme une simple vente de Frosinone.
+- 593 Roberto Insigne — départ définitif à Palermo.
+- 594 Marcus Rohdén et 595 Matteo Cotali : départs libres/fin de contrat, à distinguer des ventes.
+- 596 Lukas Klitten, 597 Thomas Vettorel, 598 Alexander Satariano, 599 Michele Volpe, 600 Federico Bevilacqua : départs/fin de contrat ou prêts; qualifier individuellement.
+- 601 Mehdi Bourabia — départ vers Kayserispor, nature exacte à contrôler.
+- 602 Karlo Lulić — départ vers Bari; opération de janvier à distinguer de la fin de saison.
+- 604 Luigi Canotto et 605 Przemysław Szymiński : prêts sortants; 606 Gennaro Borrelli : prêt à Brescia; 607 Michele Avella : prêt à Brescia; 608 Lorenzo Palmisani : prêt/retour de prêt à clarifier; 609 Hamza Haoudi et 610 Kalifa Kujabi : prêts sortants.
+- 611–617 : joueurs de jeunes, fins de contrat ou affectations; pas des transferts majeurs de première équipe.
+- 618 Turati : retour à Sassuolo à l'issue du prêt; 619 Mazzitelli : ligne de retour à Monza à vérifier contre l'exercice de l'option; 620 Luca Moro : fin de prêt de Sassuolo; 621 Luca Ravanelli : fin de prêt de Cremonese; 622 Gianluca Frabotta : fin de prêt/retour à Juventus; 623 Ben Lhassine Koné : fin de prêt de Torino; 624 Mario Sampirisi : fin de prêt de Monza; 625 Fabio Lucioni : fin de prêt de Lecce; 626 Borrelli : doublon/étape de prêt à Pescara à vérifier; 627 Andrea Oliveri : fin de prêt Atalanta; 628 Giacomo Manzari : fin de prêt Sassuolo; 629 Ilario Monterisi : ne pas traiter comme départ vers Lecce, la ligne contredit sa présence à Frosinone; 630 Leonardo Loria et 631 Miloš Bočić : fins de prêt/affectations à vérifier.
+- La base mélange parfois le club propriétaire, le club de prêt, la date d'arrivée en première équipe et le retour au club propriétaire. Ces étapes doivent être séparées avant toute utilisation.
+
+### Contrôle des preuves
+- Le site officiel de Frosinone confirme l'accord pour Farès Ghedjemis dans un communiqué daté du 02/01/2024; cela prouve la date de communication publique, pas le dépôt fédéral ni le visa d'exécutivité.
+- Les récapitulatifs estivaux et hivernaux du club détaillent les opérations et leurs modalités annoncées, mais ne publient pas les reçus individuels FIGC.
+- Le rapport historique officiel du club décrit le renouvellement de l'effectif et confirme le contexte des prêts Juventus et des autres recrues; il ne donne pas les horodatages de dépôt.
+- Dépôts FIGC individuels certifiés : 0.
+- Visas d'exécutivité certifiés : 0.
+- Lignes libérées pour KTE : 0.
+- Statut Frosinone : QUARANTAINE.
+
+Sources de recoupement :
+- Frosinone, tableau mercato été 2023 : https://www.calciofrosinone.it/2023/09/01/calciomercato-frosinone-il-tabellone-acquisti-cessioni-dellestate-2023/
+- Frosinone, tableau mercato hiver 2024 : https://www.calciofrosinone.it/2024/02/01/frosinone-tabellone-calciomercato-invernale-2024/
+- Frosinone, communiqué officiel Farès Ghedjemis du 02/01/2024 : https://www.frosinonecalcio.com/ghedjemis-e-giallazzurro/
+- Frosinone, historique officiel de la saison 2023/24 : https://www.frosinonecalcio.com/la-storia/
+- Sky Sport, guide Frosinone 2023/24 : https://sport.sky.it/calcio/serie-a/frosinone-2023-2024-serie-a-guida-fantacalcio
+
+### Bilan combiné Empoli + Frosinone
+- Lignes contrôlées : Empoli 459–544 (86 lignes); Frosinone 545–631 (87 lignes).
+- Ces deux audits sont des premières passes de correction de chronologie, de direction et de nature des mouvements, non des certifications juridiques individuelles.
+- Dépôts FIGC individuels certifiés : 0; visas d'exécutivité certifiés : 0.
+- Lignes autorisées pour KTE : 0.
+- Les deux clubs restent en QUARANTAINE.
