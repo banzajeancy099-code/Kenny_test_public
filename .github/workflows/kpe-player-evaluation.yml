@@ -1,0 +1,50 @@
+name: KPE Player Evaluation
+on:
+  workflow_dispatch:
+    inputs:
+      team:
+        description: "Nom de l'équipe"
+        required: true
+        type: string
+      season:
+        description: "Saison, ex. 2023/24"
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  validate-and-evaluate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Resolve input directory
+        env:
+          TEAM: ${{ inputs.team }}
+          SEASON: ${{ inputs.season }}
+        run: |
+          TEAM_SLUG="$(echo "$TEAM" | tr '[:upper:]' '[:lower:]' | sed 's/[^a-z0-9]/_/g; s/^_*//; s/_*$//')"
+          SEASON_SLUG="$(echo "$SEASON" | tr '/ ' '__' | tr -cd '[:alnum:]_-.')"
+          echo "TEAM_SLUG=$TEAM_SLUG" >> "$GITHUB_ENV"
+          echo "SEASON_SLUG=$SEASON_SLUG" >> "$GITHUB_ENV"
+      - name: Require verified source exports
+        run: |
+          INPUT="data/player_evaluation/input/${TEAM_SLUG}_${SEASON_SLUG}"
+          test -s "$INPUT/players.csv" && test -s "$INPUT/appearances.csv" || {
+            echo "Données match par match sourcées absentes pour ${{ inputs.team }} / ${{ inputs.season }}."
+            echo "KPE refuse d'inventer effectif, apparitions ou minutes. Voir docs/kpe-player-evaluation.md."
+            exit 2
+          }
+      - name: Install tests
+        run: python -m pip install pytest
+      - name: Test engine
+        run: PYTHONPATH=src python -m pytest -q tests/test_kpe_engine.py
+      - name: Build reports
+        run: |
+          python -m kenny_player_evaluation.cli --team "${{ inputs.team }}" --season "${{ inputs.season }}" --input-dir "data/player_evaluation/input/${TEAM_SLUG}_${SEASON_SLUG}" --output-dir "data/player_evaluation/output/${TEAM_SLUG}_${SEASON_SLUG}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kpe-player-evaluation
+          path: data/player_evaluation/output/
