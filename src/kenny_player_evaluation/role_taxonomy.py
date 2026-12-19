@@ -100,7 +100,10 @@ def resolve_dominant_role(matches: list[dict[str,Any]], threshold: float=.60) ->
    tactical_roles[m["tactical_role"]]+=mins
    fam=TACTICAL_ROLE_FAMILY.get(m["tactical_role"])
    if fam: families[fam]+=mins
-  if m.get("position_family"): families[m["position_family"]]+=mins
+  if m.get("position_family") and not (
+   (m.get("role") and m["role"]!="unclassified" and ROLE_FAMILY.get(m["role"])) or
+   (m.get("tactical_role") and m["tactical_role"]!="unclassified" and TACTICAL_ROLE_FAMILY.get(m["tactical_role"]))
+  ): families[m["position_family"]]+=mins
  ranked=sorted(roles.items(),key=lambda x:(-x[1],x[0]))
  tactical_ranked=sorted(tactical_roles.items(),key=lambda x:(-x[1],x[0]))
  tactical_top,tactical_mins=tactical_ranked[0] if tactical_ranked else ("unclassified",0.0)
