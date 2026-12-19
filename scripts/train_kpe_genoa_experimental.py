@@ -157,7 +157,7 @@ def main():
                 "score":round(statistics.mean(scored),2) if len(scored)>=(1 if dim=="recoveries" else 2) else None,
                 "metrics_scored":len(scored),"metrics":metric_details,
                 "minimum_metrics_required":1 if dim=="recoveries" else 2,
-                "status":"EXPERIMENTAL_COHORT_REFERENCE_SINGLE_INDICATOR" if dim=="recoveries" and len(scored)==1 else ("EXPERIMENTAL_COHORT_REFERENCE" if len(scored)>=(1 if dim=="recoveries" else 2) else "INSUFFICIENT_COMPARABLE_METRICS"
+                "status":"EXPERIMENTAL_COHORT_REFERENCE_SINGLE_INDICATOR" if dim=="recoveries" and len(scored)==1 else ("EXPERIMENTAL_COHORT_REFERENCE" if len(scored)>=(1 if dim=="recoveries" else 2) else "INSUFFICIENT_COMPARABLE_METRICS")
             }
         valid=[d["score"] for d in dimension_results.values() if d["score"] is not None]
         player_results.append({
