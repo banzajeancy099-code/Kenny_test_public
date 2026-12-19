@@ -6,6 +6,7 @@ on:
       - '.github/workflows/kte-genoa-kpe-bridge.yml'
       - 'scripts/build_kte_genoa_player_bridge_v2.py'
       - 'scripts/build_kte_genoa_player_features.py'
+      - 'scripts/build_kte_genoa_compact_training_matrix.py'
   workflow_dispatch:
     inputs:
       source_run_id:
@@ -47,6 +48,13 @@ jobs:
             --players artifacts/kte_genoa_kpe_player_history.csv \
             --out artifacts/kte_genoa_kpe_training_features.csv \
             --audit artifacts/kte_genoa_kpe_feature_coverage.json
+      - name: Build compact Genoa-only KTE candidate matrix
+        run: |
+          python scripts/build_kte_genoa_compact_training_matrix.py \
+            --kte data/training/2023-24/italy/training_dataset_model.csv \
+            --features artifacts/kte_genoa_kpe_training_features.csv \
+            --out artifacts/kte_genoa_kte_compact_candidate.csv \
+            --audit artifacts/kte_genoa_kte_compact_candidate_audit.json
       - name: Upload bridge, feature matrix, and audits only (training intentionally not started)
         uses: actions/upload-artifact@v4
         with:
@@ -57,4 +65,6 @@ jobs:
             artifacts/kte_genoa_kpe_training_features.csv
             artifacts/kte_genoa_kpe_bridge_audit.json
             artifacts/kte_genoa_kpe_feature_coverage.json
+            artifacts/kte_genoa_kte_compact_candidate.csv
+            artifacts/kte_genoa_kte_compact_candidate_audit.json
           if-no-files-found: error
