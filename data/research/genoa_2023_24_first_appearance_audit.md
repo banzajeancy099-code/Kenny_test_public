@@ -1,0 +1,57 @@
+# Genoa CFC — premières apparitions en Serie A, saison 2023/24
+
+## Portée et état
+Cette note est un registre de travail documentaire. Elle ne certifie ni la date de signature, ni le dépôt FIGC, ni le visa d'exécutivité, ni la première date légale d'éligibilité.
+
+Le précédent audit de la liste de 704 arrivées a isolé pour Genoa 50 lignes de mouvement correspondant à 45 identifiants joueurs distincts. Les lignes répétées sont conservées comme événements source, mais ne sont pas comptées comme joueurs supplémentaires. **Limite de reproductibilité :** le fichier source de ces 704 lignes et le classeur qui a servi au décompte ne sont pas présents aux chemins GitHub contrôlés pendant cette passe. Le chiffre 50/45 est donc repris de l'audit antérieur et devra être recalculé depuis un fichier source versionné dans ce dépôt.
+
+## Règles appliquées
+- Compétition cible : Serie A 2023/24 uniquement.
+- Coppa Italia, amicaux, Primavera et autres compétitions restent séparés.
+- Première apparition = premier match de Serie A où le joueur a effectivement joué, avec minutes positives.
+- Une annonce de transfert, une date Transfermarkt ou une date de mercato ne prouve pas la date de dépôt ou de visa FIGC.
+- La première apparition prouve une participation sportive au match concerné, mais ne remplace pas le dossier fédéral individuel.
+- Les statistiques d'un match ne sont pas des variables pré-match pour ce même match.
+- Aucun champ manquant n'est imputé. Les doublons source sont conservés et réconciliés par identifiant joueur + événement.
+- Aucune cote, aucune donnée Bzzoiro, aucune écriture Neon, aucun entraînement, aucun déploiement.
+
+## Premières apparitions actuellement rapprochées
+
+| Joueur | Première apparition Genoa en Serie A | Minutes | État |
+|---|---|---:|---|
+| Mateo Retegui | 2023-08-19 vs Fiorentina | 90 | Match log FBref |
+| Aarón Martín | 2023-08-19 vs Fiorentina | 58 | Match log FBref |
+| Morten Thorsby | 2023-08-19 vs Fiorentina | 90 | Match log FBref |
+| Ruslan Malinovskyi | 2023-08-27 vs Lazio | 69 | Match log à conserver avec recoupement primaire |
+| Junior Messias | 2023-09-28 vs Roma | 15 | Match log FBref |
+| Vitinha | 2024-02-03 vs Empoli | 14 | Date de début corroborée par Serie A; minutes à recouper avec le match log primaire |
+
+### Références des journaux de match
+- Mateo Retegui : https://fbref.com/en/players/ (rechercher le journal 2023/24 de Retegui; l'URL individuelle doit être ajoutée après récupération vérifiable).
+- Aarón Martín : https://fbref.com/en/players/2f3e911a/matchlogs/2023-2024/c11/summary/Aaron-Martin-Match-Logs
+- Morten Thorsby : https://fbref.com/en/players/d1b49282/matchlogs/2023-2024/c11/Morten-Thorsby-Match-Logs
+- Junior Messias : https://fbref.com/en/players/f49c4ae9/matchlogs/2023-2024/summary/Junior-Messias-Match-Logs
+- Ruslan Malinovskyi : match log FBref 2023/24 à joindre lors du contrôle primaire final; une source secondaire antérieure indiquait 70 minutes, valeur non retenue ici comme certifiée.
+- Vitinha : https://www.youtube.com/watch?v=YWwFXBwb_Mo (vidéo officielle Serie A identifiant ses débuts à Genoa contre Empoli; ne suffit pas à elle seule pour certifier les 14 minutes).
+
+**Contrôle correctif important :** Morten Thorsby a joué contre Fiorentina le 19 août 2023; il ne faut pas le déplacer à son match contre Lazio. Les 90 minutes de Fiorentina sont retenues dans son journal de match.
+
+## Joueurs sans apparition en Serie A et cas en attente
+L'état de travail antérieur répartissait les 45 joueurs distincts ainsi :
+- 6 premières apparitions renseignées ci-dessus;
+- 8 joueurs signalés sans apparition en Serie A dans les listes de saison consultées;
+- 31 dossiers restant à rapprocher individuellement.
+
+Cette répartition est **provisoire** tant que le fichier source complet des 45 identifiants et les journaux individuels ne sont pas versionnés dans le dépôt. « Sans apparition en Serie A » ne signifie pas absence de participation en Coppa Italia, Primavera ou autre compétition. Aucun zéro ne doit être propagé à ces compétitions.
+
+## Étapes nécessaires pour clôturer Genoa
+1. Versionner dans le dépôt le CSV source des 50 lignes Genoa, avec les 45 identifiants joueurs distincts et les événements source conservés.
+2. Pour chaque identifiant, parcourir les journaux de match Serie A 2023/24 et retenir le premier match avec minutes strictement positives.
+3. Vérifier les six lignes ci-dessus contre les journaux primaires; corriger Malinovskyi et Vitinha seulement après récupération du journal exact.
+4. Pour les joueurs sans apparition, conserver un statut explicite « aucun match Serie A trouvé dans le périmètre vérifié », avec preuve et périmètre de recherche; ne pas assimiler cela à zéro minutes toutes compétitions.
+5. Construire ensuite les statistiques individuelles après première apparition, match par match, en séparant Serie A et coupe.
+6. Comparer l'évolution collective de Genoa avant/après les intégrations sans attribuer automatiquement une variation à un joueur. Distinguer changement immédiat, progressif, bref, persistant, stagnation ou déclin, et consigner les changements d'entraîneur/effectif comme contexte.
+
+## Décision
+**Genoa : PARTIEL — non certifié, non autorisé pour KTE.**
+Les six premières apparitions constituent un point de départ de rapprochement, pas une clôture de l'audit des 45 joueurs. Aucun entraînement, aucune écriture Neon, aucun déploiement, aucune validation de production.
