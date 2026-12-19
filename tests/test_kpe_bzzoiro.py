@@ -46,3 +46,35 @@ def test_pagination_uses_offset():
  c=BzzoiroClient(api_key="test",opener=opener,sleep=lambda _:None)
  rows=c.list_all("/teams/",{})
  assert [x["id"] for x in rows]==[1,2] and len(calls)==2
+
+def test_duplicate_team_name_resolved_by_competition_participation():
+ calls=[]
+ def opener(req,timeout=0):
+  url=req.full_url
+  calls.append(url)
+  if "/teams/?" in url:
+   return Response({"count":2,"results":[
+    {"id":10,"name":"Genoa","country_name":"Italy"},
+    {"id":11,"name":"Genoa","country_name":"Other"}
+   ]})
+  if "/events/?" in url:
+   if "team_id=10" in url:
+    return Response({"count":1,"results":[
+     {"id":77,"status":"finished","league_id":4,"home_team_id":10,
+      "away_team_id":20,"home_team_name":"Genoa","away_team_name":"Roma",
+      "event_date":"2023-08-19T18:30:00Z"}
+    ]})
+   return Response({"count":0,"results":[]})
+  if "/player-stats/" in url:
+   return Response({"players":[
+    {"player_id":1,"player_name":"Starter","position":"CM","minutes_played":90}
+   ]})
+  raise AssertionError(url)
+ client=BzzoiroClient(api_key="test",opener=opener,sleep=lambda _:None)
+ team,matches,players,apps,stats=collect_genoa_season(client)
+ assert team["id"]==10
+ assert [m["id"] for m in matches]==[77]
+ assert apps[0]["minutes"]==90
+ assert any("team_id=10" in url for url in calls)
+ assert any("team_id=11" in url for url in calls)
+
