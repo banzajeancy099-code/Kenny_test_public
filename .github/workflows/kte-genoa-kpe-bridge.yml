@@ -24,9 +24,9 @@ jobs:
           ref: kte-training-engines-test
       - uses: actions/download-artifact@v4
         with:
-          github-token: \${{ secrets.GITHUB_TOKEN }}
-          repository: \${{ github.repository }}
-          run-id: \${{ inputs.source_run_id || '50544970909' }}
+          github-token: ${{ secrets.KENNY_SOURCE_REPO_TOKEN }}
+          repository: ${{ github.repository }}
+          run-id: ${{ inputs.source_run_id || '50544970909' }}
           name: kpe-genoa-2023-24-full-season-engine-output
           path: artifacts/genoa
       - uses: actions/setup-python@v5
