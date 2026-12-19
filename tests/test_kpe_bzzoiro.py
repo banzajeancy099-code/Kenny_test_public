@@ -91,9 +91,10 @@ def test_unused_substitute_without_identity_is_ignored_before_identity_check():
      "away_team_id":20,"home_team_name":"Genoa","away_team_name":"Roma",
      "event_date":"2023-08-19T18:30:00Z"}
    ]})
+  if "/lineups/" in url: return Response({"lineup_status":"unavailable","lineups":None})
   if "/player-stats/" in url:
    return Response({"players":[
-    {"player_id":1,"player_name":"Starter","position":"CM","minutes_played":90},
+    {"player_id":1,"player_name":"Starter","position":"CM","team_id":10,"minutes_played":90},
     {"minutes_played":0,"team_id":10,"player":None}
    ]})
   raise AssertionError(url)
