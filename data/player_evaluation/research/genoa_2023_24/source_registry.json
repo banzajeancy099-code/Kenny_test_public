@@ -6,7 +6,7 @@
     "Serie A",
     "Coppa Italia"
   ],
-  "status": "SOURCE_DISCOVERY_IN_PROGRESS",
+  "status": "BZZOIRO_COLLECTOR_IMPLEMENTED_AWAITING_REAL_RUN",
   "policy": {
     "no_odds": true,
     "no_friendlies": true,
@@ -17,6 +17,27 @@
     "require_match_level_minutes": true
   },
   "sources": [
+    {
+      "provider": "Bzzoiro",
+      "kind": "team_identity",
+      "scope": "Genoa CFC",
+      "url": "https://sports.bzzoiro.com/api/v2/teams/?name=Genoa&gender=M",
+      "purpose": "Resolve stable team ID before fixture collection."
+    },
+    {
+      "provider": "Bzzoiro",
+      "kind": "team_match_discovery",
+      "scope": "Genoa, Serie A 2023/24",
+      "url": "https://sports.bzzoiro.com/api/v2/events/?team_id={team_id}&league_id=4&date_from=2023-08-01&date_to=2024-06-30&status=finished",
+      "purpose": "Resolve the finished Serie A fixtures for Genoa across the 2023/24 season."
+    },
+    {
+      "provider": "Bzzoiro",
+      "kind": "match_player_stats",
+      "scope": "Genoa, Serie A 2023/24",
+      "url": "https://sports.bzzoiro.com/api/v2/events/{event_id}/player-stats/",
+      "purpose": "Primary match-by-match source for player minutes_played and individual match statistics; zero-minute unused substitutes excluded."
+    },
     {
       "provider": "FBref",
       "kind": "team_season_overview",
@@ -106,10 +127,9 @@
     ]
   },
   "limitations": [
-    "No complete player-by-player match log has yet been harvested into the KPE CSV contract.",
-    "Team aggregate minutes are validation controls, not substitutes for individual match minutes.",
-    "Official Lega Serie A PDFs provide cumulative snapshots at selected rounds; they do not by themselves establish every player's minutes in every match.",
-    "FBref search results currently establish direct match-log pages for the listed sample players only; full squad coverage remains to be collected and cross-checked.",
-    "No season-wide performance evaluation should be marked complete until all relevant players and match appearances are reconciled."
+    "The collector now uses Bzzoiro's documented minutes_played field per event; real collection and full-squad coverage still require a successful GitHub Actions run with configured secrets.",
+    "The current pilot is Serie A only (league_id=4); Coppa Italia must be collected and stored as a separate competition.",
+    "FBref team totals and official Lega Serie A reports are validation controls, not replacements for match-by-match source rows.",
+    "No season-wide performance evaluation should be marked complete until the actual export is collected, duplicate-checked and reconciled against independent sources."
   ]
 }
