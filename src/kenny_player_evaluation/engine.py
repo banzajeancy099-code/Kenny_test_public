@@ -66,7 +66,7 @@ def build_report(team,season,input_dir):
   if pid not in by_id: continue
   s=stat_map.get((pid,mid),{})
   metrics={k:number(s.get(k)) for k in ALL_METRICS}
-  grouped[pid].append({"match_id":mid,"date":a.get("date",""),"competition":a.get("competition",""),"opponent":a.get("opponent",""),"minutes":number(a.get("minutes")),"started":str(a.get("started","")).lower() in {"1","true","yes"},"source_url":a.get("source_url",""),"observed_at":a.get("observed_at",""),"metrics":metrics})
+  grouped[pid].append({"match_id":mid,"date":a.get("date",""),"competition":a.get("competition",""),"opponent":a.get("opponent",""),"minutes":number(a.get("minutes")),"started":(str(a.get("started","")).lower() in {"1","true","yes"}) if str(a.get("started","")).strip() else None,"source_url":a.get("source_url",""),"observed_at":a.get("observed_at",""),"metrics":metrics})
  output=[]
  for pid,p in by_id.items():
   matches=sorted(grouped[pid],key=lambda x:(x["date"],x["match_id"]))
@@ -80,18 +80,18 @@ def build_report(team,season,input_dir):
   totals["passes_completed_pct"]=pct(totals.get("passes_completed"),totals.get("passes_attempted"))
   per90={k:round(v*90/minutes,3) for k,v in totals.items() if k in ALL_METRICS and v is not None and minutes>0}
   role=normalize_role(p.get("position",""))
-  output.append({"player_id":pid,"name":p.get("name",""),"listed_position":p.get("position",""),"role_group":role,"matches_played":len(matches),"starts":sum(x["started"] for x in matches),"total_minutes":round(minutes,1),"average_minutes_per_appearance":round(minutes/len(matches),1) if matches else None,"per_match":matches,"season_totals":totals,"per_90":per90,"role_profile":{k:totals.get(k) for k in ROLE_METRICS.get(role,[]) },"evaluation_status":"DESCRIPTIVE_ONLY" if role!="unclassified" else "ROLE_REVIEW_REQUIRED","data_coverage":{"appearances_with_source":sum(bool(x["source_url"]) for x in matches),"stat_lines":sum(any(v is not None for v in x["metrics"].values()) for x in matches)}})
- return {"engine":"KPE","version":"0.1.0","team":team,"season":season,"status":"DESCRIPTIVE_ONLY_NOT_TRAINING","players":output,"quality":{"players_loaded":len(by_id),"appearances_loaded":len(apps),"unique_player_match_pairs":len(unique),"duplicate_player_match_pairs":duplicates,"invalid_or_missing_minutes":invalid,"stats_rows_loaded":len(stats),"integrity":{"odds_used":False,"friendlies_included":False,"database_writes":False,"model_training":False},"limitations":["Une donnée manquante reste null, jamais zéro.","Les rôles sont une première classification à confirmer match par match.","Les taux et valeurs par 90 sont descriptifs et dépendent de définitions de source comparables.","Aucun score global unique ni attribution causale.","Aucune écriture Neon, aucun entraînement KTE, aucun déploiement."]}}
+  output.append({"player_id":pid,"name":p.get("name",""),"listed_position":p.get("position",""),"role_group":role,"matches_played":len(matches),"starts":sum(x["started"] is True for x in matches),"starts_known":sum(x["started"] is not None for x in matches),"total_minutes":round(minutes,1),"average_minutes_per_appearance":round(minutes/len(matches),1) if matches else None,"per_match":matches,"season_totals":totals,"per_90":per90,"role_profile":{k:totals.get(k) for k in ROLE_METRICS.get(role,[]) },"evaluation_status":"DESCRIPTIVE_ONLY" if role!="unclassified" else "ROLE_REVIEW_REQUIRED","data_coverage":{"appearances_with_source":sum(bool(x["source_url"]) for x in matches),"stat_lines":sum(any(v is not None for v in x["metrics"].values()) for x in matches),"metric_coverage":{k:sum(x["metrics"][k] is not None for x in matches) for k in ALL_METRICS}}})
+ return {"engine":"KPE","version":"0.1.0","team":team,"season":season,"status":"DESCRIPTIVE_ONLY_NOT_TRAINING","players":output,"quality":{"players_loaded":len(by_id),"appearances_loaded":len(apps),"team_ids_in_appearances":sorted({str(a.get("team_id","")) for a in apps}),"confirmed_lineup_appearances":sum(str(a.get("started","")).strip()!="" for a in apps),"unique_player_match_pairs":len(unique),"duplicate_player_match_pairs":duplicates,"invalid_or_missing_minutes":invalid,"metric_coverage_by_appearance":{k:sum(number(s.get(k)) is not None for s in stats) for k in ALL_METRICS},"stats_rows_loaded":len(stats),"integrity":{"odds_used":False,"friendlies_included":False,"database_writes":False,"model_training":False},"limitations":["Une donnée manquante reste null, jamais zéro.","Les rôles sont une première classification à confirmer match par match.","Les taux et valeurs par 90 sont descriptifs et dépendent de définitions de source comparables.","Aucun score global unique ni attribution causale.","Aucune écriture Neon, aucun entraînement KTE, aucun déploiement."]}}
 
 def write_report(report,output_dir):
  out=Path(output_dir); out.mkdir(parents=True,exist_ok=True)
  (out/"player_evaluation_report.json").write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding="utf-8")
  with (out/"player_match_minutes.csv").open("w",encoding="utf-8",newline="") as f:
-  fields=["player_id","player_name","date","competition","opponent","minutes","started","source_url","observed_at"]
+  fields=["player_id","player_name","date","competition","team_id","opponent","minutes","started","started_source","source_url","observed_at"]
   w=csv.DictWriter(f,fieldnames=fields); w.writeheader()
   for p in report["players"]:
    for m in p["per_match"]: w.writerow({"player_id":p["player_id"],"player_name":p["name"],**{k:m.get(k) for k in fields[2:]}})
- lines=[f"# KPE — {report['team']} — {report['season']}","","**Statut : DESCRIPTIF UNIQUEMENT**","","| Joueur | Rôle | Matchs | Titularisations | Minutes |","|---|---|---:|---:|---:|"]
- for p in report["players"]: lines.append(f"| {p['name']} | {p['role_group']} | {p['matches_played']} | {p['starts']} | {p['total_minutes']} |")
+ lines=[f"# KPE — {report['team']} — {report['season']}","","**Statut : DESCRIPTIF UNIQUEMENT**","","| Joueur | Rôle | Matchs | Titularisations (connues) | Minutes |","|---|---|---:|---:|---:|"]
+ for p in report["players"]: lines.append(f"| {p['name']} | {p['role_group']} | {p['matches_played']} | {p['starts']}/{p['starts_known']} | {p['total_minutes']} |")
  lines += ["","## Limites",*[f"- {x}" for x in report["quality"]["limitations"]]]
  (out/"player_evaluation_report.md").write_text("\n".join(lines)+"\n",encoding="utf-8")
