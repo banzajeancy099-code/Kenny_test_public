@@ -82,3 +82,53 @@ Le règlement FIGC 2023/24 indique que la date de dépôt de la demande de tesse
 - Dates de visa d'exécutivité certifiées : 0.
 - Lignes libérées pour KTE : 0.
 - Statut du lot Fiorentina : QUARANTAINE.
+
+
+## AS Roma — première passe de contrôle des lignes 205–250
+
+### Entrées externes confirmées comme opérations de mercato
+- Tommaso Baldanzi — Empoli → Roma, transfert définitif en janvier 2024.
+- Romelu Lukaku — Chelsea → Roma, prêt.
+- Leandro Paredes — PSG → Roma, transfert définitif.
+- Renato Sanches — PSG → Roma, prêt avec conditions d'achat.
+- Dean Huijsen — Juventus → Roma, prêt en janvier 2024.
+- Evan Ndicka — Eintracht Frankfurt → Roma, joueur libre.
+- Houssem Aouar — Lyon → Roma, joueur libre.
+- Rasmus Kristensen — Leeds → Roma, prêt.
+- Sardar Azmoun — Bayer Leverkusen → Roma, prêt avec option.
+- Angeliño — RB Leipzig → Roma, prêt en janvier 2024. La ligne 214 doit être associée à l'annonce officielle du 30 janvier 2024.
+Le tableau des opérations officielles de la Roma confirme aussi Diego Llorente, absent des lignes d'arrivée examinées dans cet extrait : vérifier si la ligne correspondante est manquante du fichier plutôt que d'inventer une ligne.
+
+### Lignes à corriger ou séparer
+- 215 Justin Kluivert : direction inversée. Il quitte définitivement Roma pour Bournemouth en juin 2023; il ne rejoint pas Roma depuis Valencia pendant la saison 2023/24.
+- 216–217 Matías Viña : séquence inversée/incomplète. Il revient de prêt de Bournemouth puis est prêté à Sassuolo (et non l'inverse); il quitte ensuite Roma pour Flamengo. Les étapes et leurs dates doivent être séparées.
+- 218 Eldor Shomurodov : retour de prêt de Spezia, puis prêt sortant à Cagliari. La ligne d'arrivée ne représente pas une nouvelle acquisition externe.
+- 219 Carles Pérez : retour de prêt de Celta Vigo à distinguer de la cession définitive à Celta; ne pas compter comme nouvel entrant 2023/24.
+- 220 Bryan Reynolds : sortie définitive vers Westerlo, pas arrivée depuis Westerlo.
+- 221 Ola Solbakken : retour de prêt d'Olympiacos, puis prêt à Urawa Reds; la ligne arrivée depuis Olympiacos ne constitue pas une nouvelle acquisition.
+- 222 Gonzalo Villar : retour de prêt de Getafe puis transfert vers Granada; ne pas compter comme nouvel entrant.
+- 223 Ebrima Darboe : retour de prêt de LASK puis prêt à Sampdoria; étapes successives à distinguer.
+- 224 Ruben Providence : cession définitive à Hartberg annoncée avant la saison 2023/24; la ligne d'arrivée depuis Hartberg est inversée/erronée.
+- 225 Davide Mastrantonio : mouvement de prêt/retour à reconstituer; la ligne ne doit pas être classée arrivée externe sans preuve.
+- 226–250 : départs à vérifier par nature juridique. Les cessions définitives de Roger Ibañez, Justin Kluivert, Cristian Volpato, Benjamin Tahirović, Carles Pérez, Bryan Reynolds, Nemanja Matić, Filippo Missori et Gonzalo Villar sont à distinguer des prêts (Viña, Shomurodov, Solbakken, Darboe) et des fins de prêt/contrat (Wijnaldum, Camara, Llorente, etc.).
+- 236, 242 et 221 Ola Solbakken : doublons/étapes successives probables; ne pas compter deux fois la même sortie.
+- 240–241 Matías Viña et Marash Kumbulla : prêt(s) à Sassuolo, pas cession définitive; conserver la nature temporaire.
+- 243–244 Ebrima Darboe : deux clubs successifs (LASK puis Sampdoria) et deux prêts; ne pas fusionner.
+- 245–246 Davide Mastrantonio : deux destinations/étapes indiquées; exiger une chronologie officielle.
+- 249 Mady Camara et 250 Georginio Wijnaldum : fins de prêts/retours au club propriétaire, pas des transferts sortants définitifs de Roma.
+
+### Preuves et limites
+- Les annonces officielles de Roma pour Angeliño (30/01/2024) et Baldanzi (01/02/2024) établissent la nature et la date de communication publique, pas le dépôt fédéral ni le visa d'exécutivité.
+- Le rapport financier annuel de Roma pour l'exercice clos au 30/06/2024 confirme plusieurs catégories d'opérations (acquisitions définitives/temporaires et cessions temporaires), mais ne remplace pas les justificatifs FIGC individuels.
+- Le tableau FIGC des transactions d'intermédiaires identifie des activités d'agents; il n'est pas une preuve de tesseramento.
+- Dépôts FIGC individuels certifiés : 0.
+- Visas d'exécutivité certifiés : 0.
+- Lignes libérées pour KTE : 0.
+- Statut du lot Roma : QUARANTAINE.
+
+Sources de recoupement :
+- AS Roma, Angeliño, annonce du prêt du 30/01/2024 : https://www.asroma.com/en/news/70393/angelino-is-a-new-roma-player
+- AS Roma, Tommaso Baldanzi, annonce du 01/02/2024 : https://www.asroma.com/en/news/70418/tommaso-baldanzi-completes-roma-move
+- AS Roma, Angeliño acheté définitivement le 31/05/2024 : https://www.asroma.com/en/news/71311/angelino-bought-outright-from-leipzig-the-player-joins-the-club-permanently
+- Guide des opérations officielles estivales : https://www.vocegiallorossa.it/guida-al-calciomercato-della-roma/i-guida-al-calciomercato-della-roma-i-le-operazioni-ufficiali-241800
+- Rapport financier annuel AS Roma 2023/24 : https://media.asroma.com/prod/files/file/gm-9112e6b6-c88a-41d4-ad2e-8d77f7d04094-1romafinancialreportfy24itsigned.pdf
