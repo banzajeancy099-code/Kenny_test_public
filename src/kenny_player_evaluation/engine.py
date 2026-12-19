@@ -8,7 +8,7 @@ from collections import defaultdict
 from pathlib import Path
 from typing import Any
 
-from .role_taxonomy import ROLE_METRICS, classify_position, normalize_role, resolve_dominant_role
+from .role_taxonomy import ROLE_METRICS, classify_position, normalize_role, normalize_tactical_role, resolve_dominant_role
 
 VERSION = "0.3.0"
 
@@ -151,14 +151,15 @@ def build_report(team: str, season: str, input_dir: str | Path) -> dict[str, Any
             continue
         stat = stats_map.get((pid, mid), {})
         mins = number(app.get("minutes"))
-        match_role = normalize_role(app.get("tactical_role") or app.get("role_override") or app.get("role"))
+        match_role = normalize_role(app.get("role_override") or app.get("role"))
+        match_tactical_role = normalize_tactical_role(app.get("tactical_role"))
         listed_raw = player_map[pid].get("position")
         listed_role = normalize_role(listed_raw)
         listed_classification = classify_position(listed_raw)
         # A player-card position may identify the specialised position, but it
         # must never be promoted to a match-level tactical role.
         role = match_role
-        role_source = "MATCH_LEVEL_ROLE_EVIDENCE" if match_role != "unclassified" else "NO_MATCH_LEVEL_ROLE_EVIDENCE"
+        role_source = "MATCH_LEVEL_SPECIALISED_POSITION_EVIDENCE" if match_role != "unclassified" else "NO_MATCH_LEVEL_SPECIALISED_POSITION_EVIDENCE"
         grouped[pid].append({
             "match_id": mid,
             "date": app.get("date", ""),
@@ -167,6 +168,7 @@ def build_report(team: str, season: str, input_dir: str | Path) -> dict[str, Any
             "minutes": mins,
             "started": parse_bool(app.get("started")),
             "role": role,
+            "tactical_role": match_tactical_role,
             "role_source": role_source,
             "position_family": listed_classification["position_family"],
             "specialised_position": listed_role if listed_role != "unclassified" else (role if role != "unclassified" else listed_classification["specialised_position"]),
@@ -252,6 +254,10 @@ def build_report(team: str, season: str, input_dir: str | Path) -> dict[str, Any
             "position_family": role_resolution["position_family"],
             "dominant_role_confidence_pct": role_resolution["dominant_role_confidence_pct"],
             "role_resolution_status": role_resolution["role_resolution_status"],
+            "dominant_tactical_role": role_resolution["dominant_tactical_role"],
+            "tactical_role_confidence_pct": role_resolution["tactical_role_confidence_pct"],
+            "tactical_role_resolution_status": role_resolution["tactical_role_resolution_status"],
+            "tactical_role_minutes_distribution": role_resolution["tactical_role_minutes"],
             "role_resolution_threshold_pct": role_resolution["threshold_pct"],
             "role_minutes_distribution": role_resolution["role_minutes"],
             "family_minutes_distribution": role_resolution["family_minutes"],
@@ -305,7 +311,8 @@ def build_report(team: str, season: str, input_dir: str | Path) -> dict[str, Any
             "limitations": [
                 "Les statistiques absentes restent null et leur couverture est affichée.",
                 "Les codes G/D/M/F ne sont jamais convertis en rôles tactiques.",
-                "Le rôle dominant est résolu par minutes jouées (seuil expérimental 60 %), pas par nombre d'apparitions.",
+                "Le poste spécialisé et le rôle tactique sont résolus séparément par minutes jouées (seuil expérimental 60 %).",
+                "Un poste indiqué sur la fiche joueur ne suffit pas à certifier un rôle tactique de match.",
                 "Les priorités métriques par rôle sont des gabarits descriptifs, pas des poids validés ni un score.",
                 "Les rôles par match nécessitent une preuve de composition ou une validation vidéo/documentaire.",
                 "La stabilité affichée est une régularité descriptive, pas une fiabilité statistique test-retest.",
