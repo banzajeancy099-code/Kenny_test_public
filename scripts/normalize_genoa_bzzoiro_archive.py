@@ -132,7 +132,7 @@ def main():
         }
     coverage={m:sum(r.get(m) is not None for r in rows) for m in METRICS}
     report={
-        "status":"NORMALIZED_AWAITING_SEMANTIC_CERTIFICATION","team":"Genoa","team_id":TEAM_ID,
+        "status":"SOURCE_APPROVED_FOR_EXPERIMENTAL_KPE_TRAINING","source_approval":{"provider":"Bzzoiro","status":"APPROVED_BY_PROJECT_OWNER_FOR_EXPERIMENTAL_KPE_TRAINING","scope":"Genoa Serie A 2023/24 archived player-match dataset"},"semantic_status":"PARTIALLY_RESOLVED_OFFICIAL_DOCS_AND_RAW_SCHEMA; PROVIDER_EVENT_RULES_PENDING","team":"Genoa","team_id":TEAM_ID,
         "league_id":4,"season":"2023/24","matches":len(player_packs),
         "confirmed_lineups":sum(x.get("payload",{}).get("lineup_status")=="confirmed" for x in lineup_packs),
         "player_match_rows":len(rows),"distinct_players":len({r["player_id"] for r in rows}),
