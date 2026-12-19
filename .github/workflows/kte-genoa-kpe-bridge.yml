@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/kte-genoa-kpe-bridge.yml'
       - 'scripts/build_kte_genoa_player_bridge_v2.py'
+      - 'scripts/build_kte_genoa_player_features.py'
   workflow_dispatch:
     inputs:
       source_run_id:
@@ -23,9 +24,9 @@ jobs:
           ref: kte-training-engines-test
       - uses: actions/download-artifact@v4
         with:
-          github-token: ${{ github.token }}
-          repository: ${{ github.repository }}
-          run-id: ${{ inputs.source_run_id || '50544970909' }}
+          github-token: \${{ github.token }}
+          repository: \${{ github.repository }}
+          run-id: \${{ inputs.source_run_id || '50544970909' }}
           name: kpe-genoa-2023-24-full-season-engine-output
           path: artifacts/genoa
       - uses: actions/setup-python@v5
@@ -39,12 +40,21 @@ jobs:
             --out artifacts/kte_genoa_kpe_match_bridge.csv \
             --players-out artifacts/kte_genoa_kpe_player_history.csv \
             --audit artifacts/kte_genoa_kpe_bridge_audit.json
-      - name: Upload bridge and audit only (training intentionally not started)
+      - name: Build KTE-ready player-derived features and coverage audit
+        run: |
+          python scripts/build_kte_genoa_player_features.py \
+            --matches artifacts/kte_genoa_kpe_match_bridge.csv \
+            --players artifacts/kte_genoa_kpe_player_history.csv \
+            --out artifacts/kte_genoa_kpe_training_features.csv \
+            --audit artifacts/kte_genoa_kpe_feature_coverage.json
+      - name: Upload bridge, feature matrix, and audits only (training intentionally not started)
         uses: actions/upload-artifact@v4
         with:
-          name: kte-genoa-kpe-season-player-bridge-audit
+          name: kte-genoa-kpe-season-player-feature-audit
           path: |
             artifacts/kte_genoa_kpe_match_bridge.csv
             artifacts/kte_genoa_kpe_player_history.csv
+            artifacts/kte_genoa_kpe_training_features.csv
             artifacts/kte_genoa_kpe_bridge_audit.json
+            artifacts/kte_genoa_kpe_feature_coverage.json
           if-no-files-found: error
