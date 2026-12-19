@@ -140,3 +140,38 @@ Sources complémentaires :
 - Calvani, la Repubblica : https://www.repubblica.it/sport/dirette/calcio/serie-a-2023/rosa/genoa-t990/
 
 Le total provisoire du périmètre 25 joueurs est désormais : 7 apparitions repérées, 8 sans apparition rapportée/repérée, 1 dossier contradictoire et 9 non résolus. Les statuts ne sont pas une certification exhaustive des 25 joueurs.
+
+
+## Clôture du premier passage sur les 25 identifiants du périmètre alternatif
+
+La vérification individuelle des neuf dossiers restants est terminée au niveau du premier tri documentaire. Résultat du périmètre 25 identifiants :
+
+- **7 apparitions Genoa en Serie A repérées** : Malinovskyi, Pușcaș, Junior Messias, Vásquez, Biraschi, Galdames, Strootman.
+- **17 sans apparition Genoa en Serie A dans les sources consultées** : Zennaro, Buksa, Calò, Cassata, Parigini, Melegoni, Boci, Calvani, Yeboah, Besaggio, Rizzo, Fossati, Valietti, Petrelli, Parodi, Zielski, Gjini.
+- **1 anomalie de périmètre** : Yayah Kallon. Son match de Serie A 2023/24 est pour Hellas Verona contre Inter le 06/01/2024 (4 minutes), pas pour Genoa. La ligne candidate ne doit pas être traitée comme une arrivée sportive de Genoa en 2023/24.
+
+Éléments importants de réconciliation :
+- Simone Calvani : la Repubblica donne 0 apparition en équipe première; Opta Analyst distingue 0 match de Serie A, 28 matches de Primavera 1 et 0 en Coppa Italia. Le conflit initial est résolu en faveur de 0 Serie A.
+- Michele Besaggio : FBref le situe à Brescia en Serie B en 2023/24.
+- Nicholas Rizzo : la Triestina annonce son arrivée définitive depuis Genoa le 13/07/2023; la ligne de candidat arrivée Genoa est donc incohérente avec la chronologie.
+- Daniel Fossati : prêté par Genoa à Pontedera en juillet 2023, puis redirigé vers Sestri Levante en janvier 2024; aucun match Serie A Genoa repéré.
+- Federico Valietti : journal de saison consulté ne montre qu'une apparition de Coppa Italia avec Vicenza; ne pas la mélanger à la Serie A Genoa.
+- Elia Petrelli : prêté à Pro Sesto puis Fermana en Serie C; pas d'apparition Genoa en Serie A repérée.
+- Gianluca Parodi : retour administratif à Genoa début juillet, puis transfert à Lumezzane le 27/08/2023; aucun match Genoa Serie A repéré.
+- Kacper Zielski : l'historique de transfert indique fin du prêt Genoa au 30/06/2023 et passage à Raków II à partir du 01/07/2023; l'entrée candidate 2023/24 est une anomalie de date/périmètre.
+- Elmando Gjini : aucun match de Serie A Genoa repéré; ses activités seniors identifiées sont hors Genoa.
+
+Sources supplémentaires :
+- Kallon, FBref : https://fbref.com/en/players/f95f49d2/matchlogs/2023-2024/c11/summary/Yayah-Kallon-Match-Logs
+- Besaggio, FBref : https://fbref.com/en/players/6fcfe7e8/Michele-Besaggio
+- Rizzo, annonce Triestina : https://www.friuligol.it/articolo/triestina---un-biennale-per-rizzo
+- Fossati, prêt Pontedera : https://www.calciotoscano.it/pontedera/2023-07-pontedera-il-punto-su-entrate-e-uscite-di-luglio.html
+- Valietti, FBref : https://fbref.com/en/players/97e52135/matchlogs/2023-2024/Federico-Valietti-Match-Logs
+- Petrelli, Opta Analyst : https://theanalyst.com/players/6221/elia-petrelli/career
+- Parodi, Datasport : https://www.datasport.it/calcio/calciatori/Parodi-Gianluca-31200.html
+- Zielski, Sofascore : https://www.sofascore.com/football/player/kacper-zielski/1068992
+- Gjini, fiche de carrière : https://en.wikipedia.org/wiki/Elmando_Gjini
+- Calvani, la Repubblica : https://www.repubblica.it/sport/dirette/calcio/serie-a-2023/rosa/genoa-t990/
+- Calvani, Opta Analyst : https://theanalyst.com/players/6283/simone-calvani/career
+
+**Limite persistante :** ce tri ferme le premier contrôle des identifiants de l'extrait 859, pas l'audit de la liste historique 704/50/45. Les mouvements d'arrivée de l'archive 859 ne prouvent pas les enregistrements légaux ni la date réelle d'intégration à l'équipe première.
