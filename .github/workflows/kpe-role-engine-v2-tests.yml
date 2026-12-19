@@ -1,0 +1,31 @@
+name: KPE role engine v2 tests
+
+on:
+  push:
+    branches:
+      - kpe-role-engine-v2
+    paths:
+      - "src/kenny_player_evaluation/engine.py"
+      - "tests/test_kpe_role_engine_v2.py"
+      - ".github/workflows/kpe-role-engine-v2-tests.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout isolated KPE improvement branch
+        uses: actions/checkout@v4
+        with:
+          ref: kpe-role-engine-v2
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run KPE role engine regression tests
+        run: |
+          PYTHONPATH=src python -m unittest discover -s tests -p "test_kpe_role_engine_v2.py" -v
