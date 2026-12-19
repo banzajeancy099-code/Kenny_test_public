@@ -45,3 +45,5 @@ def main():
     print(json.dumps(report,ensure_ascii=False,indent=2))
     if failures: sys.exit(2)
 if __name__=="__main__": main()
+
+# Workflow trigger after secret interpolation correction.
