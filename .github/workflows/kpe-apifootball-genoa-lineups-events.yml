@@ -1,0 +1,51 @@
+name: KPE API-Football Genoa lineups and events cross-check
+
+on:
+  push:
+    branches:
+      - kpe-apifootball-genoa-2023-24
+    paths:
+      - "src/kenny_player_evaluation/collect_apifootball_lineups_events.py"
+      - ".github/workflows/kpe-apifootball-genoa-lineups-events.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  collect-and-audit-inputs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: kpe-apifootball-genoa-2023-24
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install HTTP client
+        run: python -m pip install requests
+      - name: Download original raw capture
+        uses: actions/download-artifact@v4
+        with:
+          name: kpe-apifootball-genoa-2023-24-raw
+          repository: banzajeancy099-code/Kenny_test_public
+          run-id: 50494358978
+          github-token: \${{ secrets.KENNY_SOURCE_REPO_TOKEN }}
+          path: data/raw
+      - name: Collect lineups and events with quota guard
+        env:
+          NOM_DU_SECRET: \${{ secrets.NOM_DU_SECRET }}
+        run: python src/kenny_player_evaluation/collect_apifootball_lineups_events.py
+      - name: Upload independent endpoint captures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kpe-apifootball-genoa-lineups-events
+          path: |
+            data/raw/fixtures_lineups_independent_endpoint.json
+            data/raw/fixtures_events_raw.json
+            data/player_evaluation/audits/apifootball_genoa_2023_24/
+          if-no-files-found: warn
+          retention-days: 30
