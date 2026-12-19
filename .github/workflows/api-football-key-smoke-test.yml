@@ -29,7 +29,7 @@ jobs:
       - name: Install HTTP client
         run: python -m pip install --disable-pip-version-check requests==2.32.3
 
-      - name: Test API-Football authentication and account status
+      - name: Test API-Football Serie A leagues endpoint
         run: |
           python - <<'PY'
           import os
@@ -40,10 +40,12 @@ jobs:
               raise SystemExit("FAIL: GitHub secret NOM_DU_SECRET is unavailable to this workflow.")
 
           response = requests.get(
-              "https://v3.football.api-sports.io/status",
+              "https://v3.football.api-sports.io/leagues",
+              params={"id": 135, "season": 2023},
               headers={"x-apisports-key": key},
               timeout=25,
           )
+          print("ENDPOINT: GET /leagues?id=135&season=2023")
           print("HTTP_STATUS:", response.status_code)
 
           try:
@@ -54,21 +56,27 @@ jobs:
           errors = payload.get("errors")
           if response.status_code != 200:
               print("API_ERRORS:", errors if errors else "not supplied")
-              raise SystemExit("FAIL: API-Football did not return HTTP 200.")
+              raise SystemExit("FAIL: leagues endpoint did not return HTTP 200.")
 
-          print("AUTHENTICATION: HTTP 200")
-          response_data = payload.get("response", {})
-          account = response_data.get("account", {}) if isinstance(response_data, dict) else {}
-          subscription = response_data.get("subscription", {}) if isinstance(response_data, dict) else {}
-          requests_info = response_data.get("requests", {}) if isinstance(response_data, dict) else {}
+          if errors:
+              print("API_ERRORS:", errors)
+              raise SystemExit("FAIL: API returned application-level errors.")
 
-          if account:
-              print("ACCOUNT_STATUS:", account.get("status", "not supplied"))
-          if subscription:
-              print("SUBSCRIPTION_PLAN:", subscription.get("plan", "not supplied"))
-              print("SUBSCRIPTION_ACTIVE:", subscription.get("active", "not supplied"))
-          if requests_info:
-              print("REQUESTS_CURRENT:", requests_info.get("current", "not supplied"))
-              print("REQUESTS_LIMIT_DAY:", requests_info.get("limit_day", "not supplied"))
+          items = payload.get("response") or []
+          print("RESULTS_COUNT:", len(items))
+          for item in items[:3]:
+              league = item.get("league") or {}
+              country = item.get("country") or {}
+              seasons = item.get("seasons") or []
+              season_match = next((s for s in seasons if s.get("year") == 2023), None)
+              print("LEAGUE_ID:", league.get("id"))
+              print("LEAGUE_NAME:", league.get("name"))
+              print("COUNTRY:", country.get("name"))
+              print("SEASON_2023_PRESENT:", season_match is not None)
+              if season_match:
+                  coverage = season_match.get("coverage") or {}
+                  fixtures = coverage.get("fixtures") or {}
+                  print("PLAYER_STATS_COVERAGE:", fixtures.get("statistics_players", "not supplied"))
+                  print("FIXTURE_STATS_COVERAGE:", fixtures.get("statistics_fixtures", "not supplied"))
           print("SECRET_VALUE: never displayed")
           PY
