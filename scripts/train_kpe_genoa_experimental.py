@@ -84,16 +84,28 @@ def main():
         pid=str(r["player_id"])
         g=(r.get("position_code") or "").upper()
         if g not in GROUPS: g="UNKNOWN"
-        p=grouped.setdefault(pid,{"player_id":pid,"name":r.get("player_name",""),"position_group":g,"rows":[]})
+        p=grouped.setdefault(pid,{"player_id":pid,"name":r.get("player_name",""),"position_group":"UNKNOWN","rows":[]})
         p["rows"].append(r)
-        p.setdefault("position_group_counts",{}).setdefault(g,0)
-        p["position_group_counts"][g]+=1
+        minutes=num(r.get("minutes")) or 0
+        if minutes>0:
+            p.setdefault("position_group_counts",{}).setdefault(g,0)
+            p["position_group_counts"][g]+=1
+            p.setdefault("position_group_minutes",{}).setdefault(g,0.0)
+            p["position_group_minutes"][g]+=minutes
     players=[]
     for p in grouped.values():
-        # Use the most frequent broad provider group; retain all changes for audit.
-        p["position_group"]=sorted(p["position_group_counts"].items(),key=lambda kv:(-kv[1],kv[0]))[0][0]
         played=[r for r in p["rows"] if (num(r.get("minutes")) or 0)>0]
         mins=sum(num(r.get("minutes")) or 0 for r in played)
+        # Resolve broad position from actual playing time, not unused-sub lineup
+        # labels. Require a unique >=60% minutes majority; otherwise quarantine
+        # the player from positional cohorts instead of guessing.
+        pos_minutes=p.get("position_group_minutes",{})
+        total_pos_minutes=sum(pos_minutes.values())
+        ranked=sorted(pos_minutes.items(),key=lambda kv:(-kv[1],kv[0]))
+        if ranked and (len(ranked)==1 or ranked[0][1]>ranked[1][1]) and total_pos_minutes>0 and ranked[0][1]/total_pos_minutes>=0.60:
+            p["position_group"]=ranked[0][0]
+        else:
+            p["position_group"]="AMBIGUOUS"
         features={}
         coverage={}
         for metric in COUNT_FIELDS | RATE_FIELDS:
@@ -107,7 +119,8 @@ def main():
                 features[metric]=None
         players.append({**{k:p[k] for k in ("player_id","name","position_group")},
                         "matches":len(played),"minutes":round(mins,1),
-                        "position_group_counts":p["position_group_counts"],
+                        "position_group_counts":p.get("position_group_counts",{}),
+                        "position_group_minutes":{k:round(v,1) for k,v in p.get("position_group_minutes",{}).items()},
                         "features_per90":features,"coverage":coverage})
     group_members=defaultdict(list)
     for p in players:
@@ -156,11 +169,12 @@ def main():
         "dataset":{"team":"Genoa","team_id":59,"competition":"Serie A","league_id":4,
                    "season":"2023/24","source_rows":len(rows),"matches":38,
                    "players":len(players),"positive_minute_players":sum(p["minutes"]>0 for p in players),
-            "players_with_multiple_provider_position_groups":sum(len(p["position_group_counts"])>1 for p in grouped.values()),
+            "players_with_multiple_provider_position_groups":sum(len(p.get("position_group_counts",{}))>1 for p in grouped.values()),
+            "players_with_ambiguous_position_group":sum(p["position_group"]=="AMBIGUOUS" for p in players),
                    "positive_minute_appearances":sum(1 for r in rows if (num(r.get("minutes")) or 0)>0),
                    "zero_minute_rows":sum(1 for r in rows if (num(r.get("minutes")) or 0)==0)},
         "method":{"type":"unsupervised_leave_one_player_out_empirical_percentile_calibration",
-                  "unit":"per 90 minutes","position_resolution":"provider broad groups G/D/M/F only",
+                  "unit":"per 90 minutes","position_resolution":"provider broad groups G/D/M/F only; dominant positive-minute position requires >=60% of player minutes; ambiguous players excluded from positional cohorts",
                   "minimum_peer_count":4,"minimum_metrics_per_dimension":2,
                   "ratings_excluded":["rating","bsd_rating","bsd_rating_breakdown"],
                   "null_policy":"null values are omitted; no imputation",
