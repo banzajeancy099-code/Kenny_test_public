@@ -94,3 +94,16 @@ Sources :
 Ces trois lignes sont marquées `LEGACY_859_SCOPE` dans le CSV : elles ne doivent pas être fusionnées silencieusement avec le périmètre historique 704/50/45 tant que le fichier source 704 n'est pas retrouvé.
 
 Le journal de Yayah Kallon montre une apparition de 4 minutes avec Hellas Verona contre Inter le 06/01/2024, et non une apparition avec Genoa. Cette ligne suggère une direction/counterparty à réconcilier; elle ne constitue pas une première apparition de Kallon pour Genoa. Source : https://fbref.com/en/players/f95f49d2/matchlogs/2023-2024/c11/summary/Yayah-Kallon-Match-Logs
+
+
+### Vérifications supplémentaires depuis les journaux de saison — périmètre 859
+
+- Kevin Strootman : première apparition Serie A avec Genoa le 27/08/2023 contre Lazio, 69 minutes. Son match de Coppa Italia du 11/08 est distinct.
+- Mattia Zennaro : journal 2023/24 observé à FeralpiSalò (Serie B), aucune apparition Genoa en Serie A repérée.
+- Aleksander Buksa : journal 2023/24 observé à WSG Tirol puis Stal Rzeszów, aucune apparition Genoa en Serie A repérée.
+- Giacomo Calò : journal 2023/24 observé à Cosenza (Serie B), aucune apparition Genoa en Serie A repérée.
+- Francesco Cassata : journal 2023/24 observé à Spezia (Serie B), aucune apparition Genoa en Serie A repérée.
+- Vittorio Parigini : journal 2023/24 observé à FeralpiSalò (Serie B), aucune apparition Genoa en Serie A repérée.
+- Filippo Melegoni : journal 2023/24 observé à Reggiana (Serie B); ses matches de Coppa Italia restent hors du relevé Serie A.
+
+Ces six lignes sont des contrôles de périmètre basés sur les journaux de saison consultés. Elles ne valent pas preuve de non-participation dans toutes les compétitions et ne doivent pas être converties en minutes nulles toutes compétitions.
