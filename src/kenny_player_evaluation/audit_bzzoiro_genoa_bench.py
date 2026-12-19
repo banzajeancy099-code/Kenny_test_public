@@ -85,15 +85,15 @@ def main():
         fid=str(f["fixture_id"])
         try:
             lu=client.get(f"/events/{fid}/lineups/")
-            lineup_saved.append({"fixture_id":fid,"payload":lu})
+            lineup_saved.append({"fixture_id":fid,"api_fixture_id":api_fid,"payload":lu})
             time.sleep(0.25)
             inc=client.get(f"/events/{fid}/incidents/")
-            incidents_saved.append({"fixture_id":fid,"payload":inc})
+            incidents_saved.append({"fixture_id":fid,"api_fixture_id":api_fid,"payload":inc})
             status=lu.get("lineup_status")
             home_id=(lu.get("lineups") or {}).get("home",{}).get("team_id")
             away_id=(lu.get("lineups") or {}).get("away",{}).get("team_id")
             incoming,outgoing=incident_players(inc)
-            for c in [x for x in candidates if x["fixture_id"]==fid]:
+            for c in [x for x in candidates if x["fixture_id"]==api_fid]:
                 # Player ids are provider-specific; exact names are used only as a cautious crosswalk.
                 key="name:"+norm(c["player_name"])
                 found_sides=[]
@@ -118,7 +118,7 @@ def main():
                         verdict="SUBSTITUTE_ENTERED"
                     else:
                         verdict="UNUSED_SUBSTITUTE_CANDIDATE"
-                report.append({**c,"bzzoiro_event_id":fid,"lineup_status":status,
+                report.append({**c,"bzzoiro_event_id":fid,"api_fixture_id":api_fid,"lineup_status":status,
                     "bzzoiro_side":found_sides[0][0] if len(found_sides)==1 else None,
                     "bench_name_match":bool(len(found_sides)==1 and any(norm(p.get("name"))==norm(c["player_name"]) for p in found_sides[0][2])),
                     "substitution_incoming_name_match":("name:"+norm(c["player_name"])) in incoming,
@@ -132,7 +132,7 @@ def main():
     (out/"missing_minutes_280_audit.json").write_text(json.dumps(report,ensure_ascii=False,indent=2))
     counts={}
     for row in report: counts[row["verdict"]]=counts.get(row["verdict"],0)+1
-    summary={"provider":"Bzzoiro","fixtures_expected":len(fixtures),"lineups_captured":len(lineup_saved),
+    summary={"provider":"Bzzoiro","fixtures_expected":len(fixtures),"bzzoiro_events_mapped":len(bzz_events),"lineups_captured":len(lineup_saved),
       "incidents_captured":len(incidents_saved),"api_football_missing_minute_candidates":len(candidates),
       "audit_rows":len(report),"verdict_counts":counts,"failures":failures,
       "odds_requested":False,"h2h_requested":False,"database_writes":False,"model_training":False,
