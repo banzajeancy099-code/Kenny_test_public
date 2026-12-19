@@ -424,3 +424,109 @@ Sources de recoupement :
 - Dépôts FIGC individuels certifiés : 0; visas d'exécutivité certifiés : 0.
 - Lignes autorisées pour KTE : 0.
 - Les deux clubs restent en QUARANTAINE.
+
+
+## Genoa CFC — première passe de contrôle des lignes 632–735
+
+### Arrivées et opérations à distinguer
+- Mateo Retegui : Tigre (la ligne de l'inventaire cite Tigre; certaines rétrospectives citent Boca/Tigre). Transfert définitif; ne pas traiter les dates de communication et d'enregistrement comme équivalentes.
+- Radu Drăgușin : Juventus → Genoa, transfert avec droits économiques partagés/clauses à vérifier; départ à Tottenham en janvier 2024. Les lignes 633 et 727 décrivent deux étapes opposées, pas un doublon d'un même mouvement.
+- Ruslan Malinovskyi : Marseille → Genoa en prêt avec option; la ligne 634 est l'arrivée et 726 le retour à Marseille en fin de prêt.
+- Josep Martínez : arrivée depuis RB Leipzig, transfert définitif/rachat à distinguer d'une simple arrivée prêtée.
+- George Pușcaș : Reading → Genoa; arrivée/rachat après la période précédente, puis départ à Bari en janvier. La ligne 638 et la ligne 687 correspondent à deux étapes distinctes.
+- Mattia Aramu : Venezia → Genoa en prêt; prêt sortant vers Bari en septembre (ligne 707). Ne pas le classer comme vente définitive.
+- David Ankeye : Sheriff → Genoa, arrivée hivernale; faible temps de jeu initial, date de communication distincte du dépôt.
+- Junior Messias : Milan → Genoa en prêt avec obligation/conditions; les lignes 641 et 642 sont un doublon d'inventaire et doivent être dédupliquées.
+- Morten Thorsby : Union Berlin → Genoa en prêt avec obligation conditionnelle; l'obligation ne doit pas être traitée comme achat effectif avant preuve de réalisation.
+- Berkan Kutlu : Galatasaray → Genoa en prêt avec option; retour à Galatasaray (ligne 728).
+- Aarón Martín : Mainz → Genoa; Kevin Strootman : Marseille → Genoa, deux opérations distinctes.
+- Koni De Winter : Juventus → Genoa, prêt/cession temporaire avec option; ne pas présenter comme achat définitif de l'été.
+- Emil Bohinen (Salernitana), Giorgio Cittadini (Monza), Djed Spence (Tottenham, prêt), Vitinha (Marseille, prêt) et autres opérations hivernales : vérifier chaque formule et date individuellement.
+- Johan Vásquez : retour à Genoa après prêt à Cremonese; ne pas compter comme nouvel achat externe de l'été.
+- Nicola Leali et Daniele Sommariva : arrivées de gardiens, mais l'inventaire n'établit pas leur date légale d'enregistrement.
+- Plusieurs lignes (655–681) concernent les U20, les fins de prêts ou les joueurs de réserve; elles ne doivent pas être agrégées à l'effectif première équipe sans preuve de statut et d'éligibilité.
+
+### Départs, prêts et erreurs de séquence
+- Radu Drăgușin → Tottenham (janvier 2024) : départ majeur, à séparer du retour hypothétique à Juventus qui apparaît aussi en ligne 727 et qui ne correspond pas à l'issue réelle de la saison.
+- Luca Lipani → Sassuolo; Adrian Semper → Como; Pablo Galdames → Vasco da Gama; George Pușcaș → Bari; Kelvin Yeboah → Standard Liège/Montpellier selon les étapes; Silvan Hefti → Montpellier : vérifier les dates et séquences avant dédoublonnage.
+- Yayah Kallon : retour/fin d'étape Genoa puis prêt à Verona, et plus tard prêt à Bari; les lignes 662/684/803/821 décrivent des étapes et des directions différentes. Ne pas compter plusieurs arrivées indépendantes.
+- Davide Biraschi : retour de prêt à Genoa puis nouvelle sortie; ligne 663/696 reflète des phases différentes.
+- Mattia Aramu : prêt entrant puis prêt sortant à Bari; lignes 639/707/733 doivent être séparées.
+- Massimo Coda, Sturaro, Abdoulaye Touré, Biraschi, Parigini, Zennaro, Rizzo, Vodisek, Parodi, Zielski, Gjini, Masini, Marcandalli, Boci, Fossati, Petrelli, Chierico et autres lignes 683–725 : mélangent transferts, fins de prêts, prêts sortants, jeunes et fins de contrat. Les statuts doivent être vérifiés individuellement; aucune date ne doit être déduite du seul club de destination.
+- La ligne 729 Josep Martínez vers Leipzig ne constitue pas une cession 2023/24 : le joueur est resté au Genoa jusqu'à l'été 2024. Ligne à corriger/requalifier.
+- La ligne 730 Junior Messias vers Milan est le retour de prêt, non une vente.
+- Ligne 735 Kevin Strootman vers Marseille : fin de contrat/prêt et retour au club propriétaire à qualifier, pas transfert vers Marseille nouvellement conclu.
+- Les lignes 636 (Malinovskyi), 642 (Messias) et 726–735 doivent être vérifiées contre les doublons et les retours de prêts.
+
+### Contrôle des preuves
+- Le tableau de Calcio Genoa récapitule les formules de plusieurs arrivées et départs estivaux; Repubblica fournit une liste d'opérations annoncées. Ces sources permettent la correction de sens et de nature, pas la preuve de dépôt FIGC.
+- Le document FIGC sur les transactions d'intermédiaires cite notamment des dates et noms d'agents pour Genoa, mais ce n'est pas un registre individuel de tesseramento ni un reçu de visa.
+- Dépôts FIGC individuels certifiés : 0.
+- Visas d'exécutivité certifiés : 0.
+- Lignes libérées pour KTE : 0.
+- Statut Genoa : QUARANTAINE.
+
+Sources de recoupement :
+- Calcio Genoa, tableau estival 2023 : https://www.calciogenoa.it/2023/09/01/calciomercato-genoa-tutti-i-movimenti-della-sessione-estiva/
+- Calcio Genoa, récapitulatif de l'été 2023 : https://www.calciogenoa.it/2023/06/23/calcio-mercato-genoa/
+- la Repubblica, tableau Serie A 2023 : https://www.repubblica.it/sport/calcio/mercato/2023/09/01/news/calciomercato_acquisti_cessioni_delle_squadre_di_serie_a-412995615/
+- FIGC, tableau des transactions d'intermédiaires 2023/2024 : https://www.figc.it/media/229562/serie-a-transazioni-2023.pdf
+- Soccerbase, Genoa 2023/24 transfers (source secondaire de comparaison, non probante pour FIGC) : https://www.soccerbase.com/teams/team.sd?season_id=156&teamTabs=transfers&team_id=1082
+
+## Hellas Verona — première passe de contrôle des lignes 736–824
+
+### Arrivées et opérations à distinguer
+- Ondrej Duda : prêt antérieur depuis Köln devenu transfert/rachat; la ligne 736 ne doit pas être interprétée comme une arrivée neuve de la fenêtre 2023/24.
+- Tijjani Noslin : Fortuna Sittard → Verona, transfert définitif en janvier 2024.
+- Yayah Kallon : Genoa → Verona, prêt; ensuite prêt à Bari. Lignes 738 et 803/821 à traiter comme étapes.
+- Dani Silva : Vitória Guimarães → Verona, transfert définitif en janvier.
+- Stefan Mitrović : Red Star Belgrade → Verona, transfert définitif.
+- Tomáš Suslov : Groningen → Verona, prêt avec obligation/rachat conditionnel; distinguer l'arrivée en prêt et l'exercice éventuel de l'obligation.
+- Elayis Tavşan : NEC Nijmegen → Verona, transfert définitif en janvier.
+- Reda Belahyane : Nice → Verona, transfert définitif en janvier.
+- Michael Folorunsho : Napoli → Verona, prêt; ne pas classer comme achat.
+- Riccardo Saponara et Jordi Mboula : arrivées libres (fin de contrat), à distinguer d'un transfert payant.
+- Juan Manuel Cruz : Banfield → Verona, transfert définitif.
+- Karol Świderski : Charlotte → Verona, prêt avec option/conditions.
+- Suat Serdar : Hertha → Verona, prêt avec option.
+- Federico Bonazzoli : Salernitana → Verona, prêt avec obligation conditionnelle; pas achat définitif sans preuve de réalisation.
+- Fabien Centonze et Rúben Vinagre : prêts entrants; formules et éventuelles options à conserver.
+- Jackson Tchatchoua et Charlys : prêts avec options/conditions selon le récapitulatif de l'été; ne pas les classer comme achats définitifs sur la seule base des apparitions.
+- Bruno Amione, Martin Hongla et autres retours de prêts : lignes 764/763 et le tableau d'été indiquent des fins de prêts/retours, pas de nouvelles acquisitions externes comparables aux recrues.
+- Jayden Braaf, Saponara, Mboula, Bonazzoli, Folorunsho et Serdar : distinguer arrivée, durée du contrat/prêt et éventuelle sortie ultérieure.
+
+### Départs et corrections de chronologie
+- Cyril Ngonge → Napoli (janvier 2024), Isak Hien → Atalanta (janvier 2024), Josh Doig → Sassuolo (janvier 2024), Filippo Terracciano → Milan (janvier 2024) : départs majeurs à dater individuellement.
+- Ivan Ilić, Giovanni Simeone, Matteo Cancellieri, Gianluca Caprari, Koray Günter, Mert Çetin, Kevin Rüegg, Ajdin Hrustić, Panagiotis Retsos, Ivor Pandur et autres lignes 781–807 : plusieurs mouvements sont antérieurs à la saison ou correspondent à des retours/cessions de la saison précédente. Ne pas les présenter automatiquement comme ventes de 2023/24.
+- Ibrahim Sulemana → Cagliari, Adrien Tameze → Torino, Martin Hongla → Granada, Milan Đurić → Monza, Davide Faraoni → Fiorentina (prêt), Federico Ceccherini → Karagümrük (prêt), Kevin Lasagna → Karagümrük (prêt) : sorties distinctes, avec modalités différentes.
+- Yayah Kallon : prêt à Bari en janvier, non transfert définitif; ligne 803.
+- Bruno Amione → Santos Laguna, Jordi Mboula → Racing Santander, Riccardo Saponara → Ankaragücü, Christian Pierobon → Triestina/Juve Stabia, David Flakus → De Graafschap, Philip Yeboah → Lucchese : opérations à séparer entre prêts, ventes, et mouvements de jeunes.
+- Les lignes 757 et 769–779 contiennent des joueurs de Primavera, des prêts ou des retours. La ligne 757 Joselito est une promotion/interne, non une acquisition externe.
+- Ligne 754 Suslov correspond à l'exercice/rachat éventuel et ne doit pas être doublée avec l'arrivée de la ligne 741.
+- L'inventaire présente plusieurs contradictions de club de provenance ou de destination (ex. lignes 758–766) et des étapes historiques (Simeone, Cancellieri, Caprari) qui ne sont pas des opérations de la fenêtre auditée.
+- Les lignes 815–824 (retours de prêts et fins de prêts) ne sont pas toutes des cessions nouvelles : Abildgaard, Verdi, Depaoli, Zeefuik, Gaich et autres retours doivent être reclassés comme fin de prêt ou fin de contrat, pas comme transferts définitifs.
+
+### Contrôle des preuves
+- Le récapitulatif estival de Calcio Hellas distingue les retours de prêt, les transferts libres et les prêts avec options; il indique explicitement que certaines obligations dépendent de conditions.
+- Le récapitulatif hivernal Hellastory détaille les opérations de janvier et leurs formules. La liste officielle des numéros de maillot de Verona donne une photographie de l'effectif, mais ne prouve pas les dates individuelles de dépôt et de visa.
+- Le communiqué officiel du 19/07/2023 confirme certains prêts de jeunes (Florio, Bernardi, Boseggia, Caia), utile pour ne pas les confondre avec des transferts de l'équipe première.
+- Le document FIGC sur les intermédiaires ne constitue pas une preuve individuelle de dépôt ou de visa.
+- Dépôts FIGC individuels certifiés : 0.
+- Visas d'exécutivité certifiés : 0.
+- Lignes libérées pour KTE : 0.
+- Statut Hellas Verona : QUARANTAINE.
+
+Sources de recoupement :
+- Calcio Hellas, tableau estival 2023 : https://www.calciohellas.it/2023/09/02/calciomercato-il-tabellone-della-sessione-estiva-2023-del-verona/
+- Hellastory, tableau hivernal janvier 2024 : https://www.hellastory.net/verona/le_ultimissime/i_movimenti_del_verona_nel_mercato_di_gennaio-2024-02-05-0900/
+- Hellas Verona, numéros officiels 2023/24 du 11/08/2023 : https://www.hellasverona.it/en/news/2023-24-season-squad-numbers
+- Hellas Verona, opérations officielles du secteur jeunes du 19/07/2023 : https://www.hellasverona.it/en/news/official-transactions-florio-to-pro-sesto-bernardi-boseggia-to-arzignano-and-caia-to-pergolettese
+- la Repubblica, tableau Serie A 2023 : https://www.repubblica.it/sport/calcio/mercato/2023/09/01/news/calciomercato_acquisti_cessioni_delle_squadre_di_serie_a-412995615/
+- FIGC, tableau des transactions d'intermédiaires 2023/2024 : https://www.figc.it/media/229562/serie-a-transazioni-2023.pdf
+
+### Bilan combiné Genoa + Hellas Verona
+- Lignes contrôlées : Genoa 632–735 (104 lignes); Hellas Verona 736–824 (89 lignes).
+- Ces deux audits sont des premières passes de correction de chronologie, de direction et de nature des mouvements, non des certifications juridiques individuelles.
+- Dépôts FIGC individuels certifiés : 0; visas d'exécutivité certifiés : 0.
+- Lignes autorisées pour KTE : 0.
+- Les deux clubs restent en QUARANTAINE.
