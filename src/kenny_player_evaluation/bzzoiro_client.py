@@ -126,6 +126,12 @@ class BzzoiroClient:
             clean.append(row)
         return clean
 
+    def get_match_lineups(self, event_id):
+        payload = self.get(f"/events/{event_id}/lineups/")
+        if not isinstance(payload, dict):
+            raise BzzoiroError(f"Réponse lineups invalide pour événement {event_id}.")
+        return payload
+
     def get_match_player_stats(self, event_id):
         payload = self.get(f"/events/{event_id}/player-stats/")
         for key in ("results", "players", "player_stats"):
@@ -168,6 +174,35 @@ def _player_fields(row, detail=None):
     )
     return player_id, name, position
 
+def _confirmed_starter_ids(lineup_payload, side):
+    """Return starter IDs only from an explicitly confirmed Bzzoiro teamsheet."""
+    if lineup_payload.get("lineup_status") != "confirmed":
+        return None
+    lineups = lineup_payload.get("lineups")
+    if not isinstance(lineups, dict):
+        raise BzzoiroError("lineup_status=confirmed sans objet lineups exploitable.")
+    side_data = lineups.get(side)
+    if not isinstance(side_data, dict):
+        raise BzzoiroError(f"Composition confirmée sans côté {side}.")
+    starters = None
+    for key in ("starting", "starting_xi", "starting_players", "xi"):
+        if isinstance(side_data.get(key), list):
+            starters = side_data[key]
+            break
+    if starters is None:
+        raise BzzoiroError(f"Composition confirmée sans liste de titulaires ({side}).")
+    ids = set()
+    for item in starters:
+        if not isinstance(item, dict):
+            raise BzzoiroError(f"Entrée titulaire invalide ({side}).")
+        player = item.get("player") if isinstance(item.get("player"), dict) else {}
+        pid = item.get("player_id", item.get("id", player.get("id")))
+        if pid is None:
+            raise BzzoiroError(f"Titulaire sans player_id ({side}).")
+        ids.add(str(pid))
+    return ids
+
+
 def collect_genoa_season(client, team_name="Genoa", league_id=4):
     """Collect Serie A match-by-match minutes for the 2023/24 season."""
     candidates = client.find_team_candidates(team_name)
@@ -208,10 +243,28 @@ def collect_genoa_season(client, team_name="Genoa", league_id=4):
         matches = client.list_team_matches(team_id, league_id, "2023-08-01", "2024-06-30")
     players, appearances, stats = {}, [], []
     observed_at = datetime.now(timezone.utc).isoformat()
+    event_ids = set()
     for event in matches:
         event_id = event["id"]
+        if str(event_id) in event_ids:
+            raise BzzoiroError(f"Match dupliqué dans la collecte: {event_id}")
+        event_ids.add(str(event_id))
+        if event.get("league_id") != league_id:
+            raise BzzoiroError(f"Match {event_id} sans preuve de league_id={league_id}.")
+        event_date_full = str(event.get("event_date", event.get("date", "")))
+        event_date = event_date_full[:10]
+        if not ("2023-08-01" <= event_date <= "2024-06-30"):
+            raise BzzoiroError(f"Match {event_id} hors période 2023/24: {event_date_full}")
+        if event.get("status") not in ("finished", "FT", "full_time"):
+            raise BzzoiroError(f"Match {event_id} non terminé: {event.get('status')}")
+        home_id, away_id = event.get("home_team_id"), event.get("away_team_id")
+        if team_id not in (home_id, away_id):
+            raise BzzoiroError(f"Match {event_id} ne contient pas le Genoa {team_id}.")
+        team_side = "home" if home_id == team_id else "away"
+        lineup_payload = client.get_match_lineups(event_id)
+        starter_ids = _confirmed_starter_ids(lineup_payload, team_side)
         rows = client.get_match_player_stats(event_id)
-        event_date = str(event.get("event_date", event.get("date", "")))[:10]
+        event_date = event_date
         home = event.get("home_team_name", event.get("home_team", ""))
         away = event.get("away_team_name", event.get("away_team", ""))
         opponent = away if event.get("home_team_id") == team_id else home
@@ -233,6 +286,14 @@ def collect_genoa_season(client, team_name="Genoa", league_id=4):
                 raise BzzoiroError(f"minutes_played hors plage dans événement {event_id}")
             if minutes == 0:
                 continue
+            row_team_id = row.get("team_id")
+            if row_team_id is None:
+                raise BzzoiroError(
+                    f"team_id absent pour une participation de {minutes} minutes "
+                    f"dans événement {event_id}; filtrage d'équipe impossible."
+                )
+            if str(row_team_id) != str(team_id):
+                continue
             pid, name, position = _player_fields(row)
             if pid is not None and not name:
                 detail = client.get_player_detail(pid)
@@ -249,8 +310,9 @@ def collect_genoa_season(client, team_name="Genoa", league_id=4):
             if not players[pid]["position"] and position: players[pid]["position"] = position
             appearances.append({
                 "player_id": pid, "match_id": str(event_id), "date": event_date,
-                "competition": "Serie A", "opponent": opponent, "minutes": minutes,
-                "started": str(row.get("started", row.get("is_starter", False))).lower() in {"1","true","yes"},
+                "competition": "Serie A", "team_id": team_id, "opponent": opponent, "minutes": minutes,
+                "started": (pid in starter_ids) if starter_ids is not None else None,
+                "started_source": "bzzoiro_confirmed_lineup" if starter_ids is not None else "",
                 "source_url": f"{BASE_URL}/events/{event_id}/player-stats/",
                 "observed_at": observed_at,
             })
