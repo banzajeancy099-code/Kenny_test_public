@@ -34,7 +34,7 @@ jobs:
           name: kpe-apifootball-genoa-2023-24-raw
           repository: banzajeancy099-code/Kenny_test_public
           run-id: 50494358978
-          github-token: \${{ github.token }}
+          github-token: ${{ secrets.KENNY_SOURCE_REPO_TOKEN }}
           path: data/raw
 
       - name: Run read-only identity, minutes, positions and metric audit
