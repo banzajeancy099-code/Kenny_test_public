@@ -174,7 +174,7 @@ def _player_fields(row, detail=None):
     )
     return player_id, name, position
 
-def _confirmed_starter_ids(lineup_payload, side):
+def _confirmed_starter_ids(lineup_payload, side, expected_team_id=None):
     """Return starter IDs only from an explicitly confirmed Bzzoiro teamsheet."""
     if lineup_payload.get("lineup_status") != "confirmed":
         return None
@@ -184,8 +184,13 @@ def _confirmed_starter_ids(lineup_payload, side):
     side_data = lineups.get(side)
     if not isinstance(side_data, dict):
         raise BzzoiroError(f"Composition confirmée sans côté {side}.")
+    side_team_id = side_data.get("team_id")
+    if expected_team_id is not None and side_team_id is not None and str(side_team_id) != str(expected_team_id):
+        raise BzzoiroError(
+            f"Équipe de composition incohérente ({side}): {side_team_id}, attendu {expected_team_id}."
+        )
     starters = None
-    for key in ("starting", "starting_xi", "starting_players", "starting_eleven", "startXI", "startingXI", "xi", "lineup"):
+    for key in ("starting", "starting_xi", "starting_players", "starting_eleven", "startXI", "startingXI", "xi", "lineup", "players"):
         if isinstance(side_data.get(key), list):
             starters = side_data[key]
             break
@@ -262,7 +267,7 @@ def collect_genoa_season(client, team_name="Genoa", league_id=4):
             raise BzzoiroError(f"Match {event_id} ne contient pas le Genoa {team_id}.")
         team_side = "home" if home_id == team_id else "away"
         lineup_payload = client.get_match_lineups(event_id)
-        starter_ids = _confirmed_starter_ids(lineup_payload, team_side)
+        starter_ids = _confirmed_starter_ids(lineup_payload, team_side, team_id)
         rows = client.get_match_player_stats(event_id)
         home = event.get("home_team_name", event.get("home_team", ""))
         away = event.get("away_team_name", event.get("away_team", ""))
