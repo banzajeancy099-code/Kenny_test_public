@@ -196,7 +196,7 @@ def main():
                    "positive_minute_appearances":sum(1 for r in rows if (num(r.get("minutes")) or 0)>0),
                    "zero_minute_rows":sum(1 for r in rows if (num(r.get("minutes")) or 0)==0)},
         "method":{"type":"unsupervised_leave_one_player_out_empirical_percentile_calibration",
-                  "unit":"per 90 minutes","position_resolution":"provider broad groups G/D/M/F only; dominant positive-minute position requires >=60% of player minutes; ambiguous players excluded from positional cohorts",
+                  "unit":"per 90 minutes","position_resolution":"provider broad groups G/D/M/F only; dominant positive-minute position requires a unique strict majority >=50%; zero-minute roster labels are display-only and excluded from peer cohorts; ambiguous distributions remain excluded",
                   "minimum_peer_count":4,"minimum_metrics_per_dimension":2,
                   "single_indicator_dimension":"recoveries; shown with an explicit single-indicator warning",
                   "ratings_excluded":["rating","bsd_rating","bsd_rating_breakdown"],
