@@ -35,3 +35,50 @@ Ces sources secondaires et tableaux d'intermédiaires ne remplacent pas les piè
 
 ## État global
 Recherche provisoire uniquement. Aucune écriture Neon, aucun entraînement, aucun déploiement.
+
+
+## ACF Fiorentina — seconde passe de contrôle des lignes 120–185
+
+### Entrées réelles à conserver comme mouvements externes
+- Lucas Beltrán — River Plate → Fiorentina, transfert définitif.
+- M'Bala Nzola — Spezia → Fiorentina, transfert définitif.
+- Fabiano Parisi — Empoli → Fiorentina, transfert définitif.
+- Oliver Christensen — Hertha BSC → Fiorentina, transfert définitif.
+- Gino Infantino — Rosario Central → Fiorentina, transfert définitif.
+- Arthur Melo — Juventus → Fiorentina, prêt.
+- Maxime López — Sassuolo → Fiorentina, prêt avec option.
+- Yerry Mina — joueur libre → Fiorentina.
+- Davide Faraoni — Hellas Verona → Fiorentina, prêt en janvier 2024.
+- Andrea Belotti — Roma → Fiorentina, prêt en janvier 2024.
+Ces mouvements sont confirmés comme opérations de mercato par les récapitulatifs consultés, mais les dates de dépôt FIGC et de visa d'exécutivité ne sont pas établies.
+
+### Lignes à reclasser ou à isoler
+- 130–137 : Kayode, Amatucci, Distefano, Krastev, Favasuli, Martinelli, Lucchesi et Comuzzo sont des joueurs issus de la structure Fiorentina/Primavera. Une promotion sportive ou inscription dans l'équipe première ne doit pas être enregistrée comme arrivée interclub.
+- 138 Youssef Maleh : direction inversée. Maleh était prêté à Lecce depuis janvier 2023; la clause de maintien a déclenché le rachat par Lecce à l'été 2023. C'est une sortie/levée d'option, pas une arrivée depuis Lecce.
+- 139 Szymon Żurkowski : direction inversée. Son transfert définitif à Spezia appartient au cycle janvier 2023; ne pas l'enregistrer comme une arrivée 2023/24 depuis Spezia.
+- 140 Jacob Rasmussen : direction inversée. Il quitte Fiorentina pour Brøndby; il ne rejoint pas Fiorentina depuis Feyenoord pendant cette saison.
+- 141 Abdelhamid Sabiri : l'arrivée à Fiorentina est liée à son transfert depuis Sampdoria en janvier 2023, puis prêt à Sampdoria; l'été 2023 correspond au retour administratif/fin du prêt, suivi du prêt à Al-Fayha. Ne pas traiter cela comme une nouvelle acquisition estivale indépendante.
+- 142 Toni Fruk : la ligne « arrivée depuis HNK Gorica » ne doit pas être prise comme une arrivée 2023/24 sans reconstituer l'étape antérieure. Le mouvement de sortie Fiorentina → Rijeka est documenté dans les récapitulatifs; enregistrer séparément les dates et statuts contractuels des étapes.
+- 143 Niccolò Pierozzi : retour de prêt après Reggina puis mouvement sortant vers Salernitana; deux étapes à distinguer, et non une arrivée nouvelle de Reggina dans l'équipe première.
+- 144 Marco Benassi : retour de prêt de Cremonese, pas une nouvelle acquisition; vérifier ensuite son éventuel prêt/départ.
+- 145 Aleksandr Kokorin : retour de prêt d'Aris Limassol, puis prêt sortant à Aris; ne pas compter comme nouvelle arrivée externe.
+- 146 Christian Dalle Mura : ligne d'arrivée depuis SPAL à vérifier comme retour de prêt; la sortie vers Ternana doit être traitée séparément. La chronologie et le statut doivent être prouvés individuellement.
+- 148 Gabriele Ferrarini : direction d'arrivée depuis Monza suspecte/inversée. Les récapitulatifs identifient sa sortie de Fiorentina vers FeralpiSalò; isoler la ligne jusqu'à preuve du prêt intermédiaire exact.
+- 153–162 : plusieurs lignes sont des prêts sortants de jeunes (Krastev, Fiorini, Agostinelli, Toci, Duțu, Frison, Prati, Egharevba, etc.) ou des retours/étapes de prêts. Ne pas classer automatiquement comme arrivées externes.
+- 163–170 et 173–185 : départs à relier à leurs opérations propres. Attention aux dates d'effet différentes pour les transferts définitifs, prêts, fins de contrat et options de rachat. Les lignes de joueurs déjà transférés lors d'une fenêtre antérieure ne doivent pas être dupliquées comme opérations 2023/24.
+- 172 Yerry Mina : la ligne de départ vers Cagliari est une étape ultérieure à son arrivée libre à Fiorentina; conserver la séquence arrivée puis départ, sans fusionner les dates.
+- 175 Sabiri : prêt sortant à Al-Fayha après son retour de prêt; séparer de son transfert initial depuis Sampdoria.
+- 181 Niccolò Pierozzi : sortie vers Salernitana; la ligne d'arrivée 143 est une étape distincte.
+- 184 Lorenzo Amatucci : prêt sortant à Ternana; ce n'est pas une arrivée externe.
+
+### Règle de certification FIGC appliquée
+Le règlement FIGC 2023/24 indique que la date de dépôt de la demande de tesseramento sur la plateforme fédérale fixe en principe la prise d'effet; la variation devient effective, sauf exceptions, avec le visa d'exécutivité communiqué par la Ligue, et le joueur ne peut être utilisé qu'à partir du lendemain du visa. En conséquence, une annonce du club, un article de presse, un tableau financier ou une ligne de transactions d'intermédiaires ne suffit pas à certifier la date juridique ni la première date d'éligibilité. Source réglementaire : https://files.figc.it/version/c%3AMmIzMDIwODMtMTk5YS00%3AYTBkOGY3YWYtZTNlNi00/186-termini-e-disposizioni-regolamentari-tesseramento-societ%C3%A0-professi.pdf
+
+### Bilan de cette passe
+- Plusieurs inversions de sens ou confusions de saison sont détectées dans les lignes 138–143 et 148.
+- Les lignes de jeunes du centre et les retours de prêt doivent être séparés des arrivées externes.
+- Les récapitulatifs de mercato confirment les opérations mais ne fournissent pas la preuve fédérale individualisée nécessaire.
+- Dates de dépôt FIGC certifiées : 0.
+- Dates de visa d'exécutivité certifiées : 0.
+- Lignes libérées pour KTE : 0.
+- Statut du lot Fiorentina : QUARANTAINE.
