@@ -33,7 +33,8 @@ class KennyEngineRegistryTests(unittest.TestCase):
     def test_kve_accepts_structurally_safe_report(self):
         report = {"engine_id": "KPE", "safeguards": {
             "no_odds": True, "no_h2h": True, "no_friendlies": True,
-            "no_imputation": True, "no_neon_writes": True}}
+            "no_imputation": True, "no_neon_writes": True,
+            "no_production_training": True}}
         result = audit_engine_reports([report])
         self.assertEqual(result["audit_status"], "PASS_STRUCTURAL_ONLY")
 
