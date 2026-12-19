@@ -21,7 +21,7 @@ from pathlib import Path
 
 BASE = "https://sports.bzzoiro.com/api/v2"
 OUT = Path("artifacts/kpe_genoa_bzzoiro_metrics_v2")
-TEAM_ID = int(os.getenv("BZZOIRO_GENOA_TEAM_ID", "495"))
+TEAM_ID = int(os.getenv("BZZOIRO_GENOA_TEAM_ID", "59"))
 LEAGUE_ID = 4
 DATE_FROM = "2023-08-01"
 DATE_TO = "2024-06-30"
