@@ -29,7 +29,7 @@ jobs:
 
       - name: Collect raw API-Football player-match data
         env:
-          API_FOOTBALL_KEY: \${{ secrets.API_FOOTBALL_KEY }}
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_API_KEY }}
         run: |
           PYTHONPATH=src python -m kenny_player_evaluation.collect_apifootball_raw
 
