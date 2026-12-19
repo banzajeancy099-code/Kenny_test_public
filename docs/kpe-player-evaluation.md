@@ -53,3 +53,11 @@ Séparer exécution des tâches du rôle et efficacité/stabilité. Montrer volu
 
 ## Statut
 Le client et le collecteur Bzzoiro sont implémentés et testés sur réponses simulées. Le vrai export Genoa n'est pas encore certifié tant que le workflow n'a pas été exécuté avec les secrets et que les totaux ne sont pas rapprochés des sources indépendantes.
+
+
+## Correctifs de qualité — filtre d'équipe, compositions et couverture
+- Chaque ligne de joueur ayant `minutes_played > 0` doit porter un `team_id`. Une ligne sans équipe bloque la collecte ; les joueurs de l'adversaire sont exclus avant création des joueurs, apparitions et statistiques.
+- Chaque match est contrôlé sur `league_id`, statut terminé, période 2023-08-01 à 2024-06-30, présence du Genoa et unicité de l'identifiant. Le contrôle de saison attend 38 matchs ; tout autre nombre garde un statut de revue obligatoire.
+- Les titularisations ne sont plus déduites d'un champ absent ou d'une valeur par défaut. Elles sont établies uniquement à partir de `/events/{id}/lineups/` lorsque `lineup_status=confirmed`. Si la composition n'est pas confirmée, `started` reste vide/inconnu.
+- Le rapport expose la couverture de chaque métrique, la couverture des compositions confirmées et les identifiants d'équipe présents. Les métriques absentes restent vides/null et ne sont pas converties en zéro.
+- Le statut demeure descriptif et exige un rapprochement indépendant ; aucun entraînement, écriture Neon ou déploiement n'est autorisé.
