@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run the KPE facade against the full archived Genoa 2023/24 season and attach its cohort reference."""
+"""Run the full archived Genoa 2023/24 season through KPE.\n\nGoalkeeper output is descriptive only when source shot-stopping fields are absent.\n"""
 from __future__ import annotations
 import argparse, json
 from pathlib import Path
