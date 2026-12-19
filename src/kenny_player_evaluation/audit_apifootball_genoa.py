@@ -106,3 +106,5 @@ def main():
 if __name__=="__main__": main()
 
 # Audit policy: source nulls remain null; no training or database writes.
+
+# Workflow trigger after artifact authentication correction.
