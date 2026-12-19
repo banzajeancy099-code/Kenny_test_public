@@ -105,6 +105,14 @@ def main():
             p["position_group"]=ranked[0][0]
         else:
             p["position_group"]="AMBIGUOUS"
+        p["position_resolution_confidence_pct"]=round((ranked[0][1]/total_pos_minutes)*100,2) if ranked and total_pos_minutes else None
+        p["position_resolution_method"]="STRICT_MINUTE_MAJORITY_50_PERCENT" if p["position_group"]!="AMBIGUOUS" else "AMBIGUOUS_MINUTE_DISTRIBUTION"
+        if mins<=0:
+            listed={str(r.get("position_code") or "").upper() for r in p["rows"] if str(r.get("position_code") or "").upper() in GROUPS}
+            if len(listed)==1:
+                p["position_group"]=next(iter(listed))
+                p["position_resolution_method"]="CONFIRMED_LINEUP_LISTING_ONLY_NO_MINUTES"
+                p["position_resolution_confidence_pct"]=None
         features={}
         coverage={}
         for metric in COUNT_FIELDS | RATE_FIELDS:
@@ -131,6 +139,8 @@ def main():
                         "matches":len(played),"minutes":round(mins,1),
                         "position_group_counts":p.get("position_group_counts",{}),
                         "position_group_minutes":{k:round(v,1) for k,v in p.get("position_group_minutes",{}).items()},
+                        "position_resolution_confidence_pct":p.get("position_resolution_confidence_pct"),
+                        "position_resolution_method":p.get("position_resolution_method"),
                         "features_per90":features,"coverage":coverage})
     group_members=defaultdict(list)
     for p in players:
