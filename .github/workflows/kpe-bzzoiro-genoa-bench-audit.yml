@@ -48,7 +48,7 @@ jobs:
             ROOT=raw
           fi
           test -f "$ROOT/fixtures_genoa.json"
-          test -f "$ROOT/player_match_stats_raw.json"
+          test -f "$ROOT/fixtures_player_stats_raw.json"
           echo "ROOT=$ROOT" >> "$GITHUB_ENV"
 
       - name: Install runtime dependency
