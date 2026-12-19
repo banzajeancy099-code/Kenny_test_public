@@ -14,9 +14,10 @@ def test_client_uses_minutes_played_and_ignores_zero_minute_bench():
   url=req.full_url
   if "/teams/?" in url: return Response({"count":1,"results":[{"id":10,"name":"Genoa"}]})
   if "/events/?" in url: return Response({"count":1,"results":[{"id":77,"status":"finished","league_id":4,"home_team_id":10,"away_team_id":20,"home_team_name":"Genoa","away_team_name":"Roma","event_date":"2023-08-19T18:30:00Z"}]})
+  if "/lineups/" in url: return Response({"lineup_status":"confirmed","lineups":{"home":{"starting":[{"player_id":1}]},"away":{"starting":[{"player_id":3}]}}})
   if "/player-stats/" in url: return Response({"event_id":77,"players":[
-   {"player_id":1,"player_name":"Starter","position":"CM","minutes_played":90,"started":True,"passes_completed":40},
-   {"player_id":2,"player_name":"Unused","position":"FW","minutes_played":0}
+   {"player_id":1,"player_name":"Starter","position":"CM","team_id":10,"minutes_played":90,"passes_completed":40},
+   {"player_id":2,"player_name":"Unused","position":"FW","team_id":10,"minutes_played":0}
   ]})
   raise AssertionError(url)
  client=BzzoiroClient(api_key="test",opener=opener,sleep=lambda _:None)
@@ -24,6 +25,7 @@ def test_client_uses_minutes_played_and_ignores_zero_minute_bench():
  assert team["id"]==10 and len(matches)==1
  assert len(players)==1 and players[0]["name"]=="Starter"
  assert apps[0]["minutes"]==90 and apps[0]["match_id"]=="77"
+ assert apps[0]["started"] is True and apps[0]["team_id"]==10
  assert stats[0]["passes_completed"]==40
  assert all("odds" not in url and "h2h" not in url for url in calls)
 
@@ -67,7 +69,7 @@ def test_duplicate_team_name_resolved_by_competition_participation():
    return Response({"count":0,"results":[]})
   if "/player-stats/" in url:
    return Response({"players":[
-    {"player_id":1,"player_name":"Starter","position":"CM","minutes_played":90}
+    {"player_id":1,"player_name":"Starter","position":"CM","team_id":10,"minutes_played":90}
    ]})
   raise AssertionError(url)
  client=BzzoiroClient(api_key="test",opener=opener,sleep=lambda _:None)
@@ -92,7 +94,7 @@ def test_unused_substitute_without_identity_is_ignored_before_identity_check():
   if "/player-stats/" in url:
    return Response({"players":[
     {"player_id":1,"player_name":"Starter","position":"CM","minutes_played":90},
-    {"minutes_played":0,"player":None}
+    {"minutes_played":0,"team_id":10,"player":None}
    ]})
   raise AssertionError(url)
  client=BzzoiroClient(api_key="test",opener=opener,sleep=lambda _:None)
@@ -111,6 +113,7 @@ def test_player_id_is_resolved_from_player_profile_when_match_row_has_no_name():
    {"id":77,"status":"finished","league_id":4,"home_team_id":10,"away_team_id":20,
     "home_team_name":"Genoa","away_team_name":"Roma","event_date":"2023-08-19T18:30:00Z"}
   ]})
+  if "/lineups/" in url: return Response({"lineup_status":"unavailable","lineups":None})
   if "/player-stats/" in url: return Response({"players":[
    {"id":9001,"player_id":501,"minutes_played":90,"team_id":10,"total_pass":42}
   ]})
@@ -124,3 +127,33 @@ def test_player_id_is_resolved_from_player_profile_when_match_row_has_no_name():
  assert stats[0]["player_id"]=="501"
  assert any("/players/501/" in url for url in calls)
 
+
+
+def test_opponent_rows_are_excluded_and_starters_require_confirmed_lineup():
+ def opener(req,timeout=0):
+  url=req.full_url
+  if "/teams/?" in url: return Response({"count":1,"results":[{"id":10,"name":"Genoa"}]})
+  if "/events/?" in url: return Response({"count":1,"results":[{"id":77,"status":"finished","league_id":4,"home_team_id":10,"away_team_id":20,"home_team_name":"Genoa","away_team_name":"Roma","event_date":"2023-08-19T18:30:00Z"}]})
+  if "/lineups/" in url: return Response({"lineup_status":"confirmed","lineups":{"home":{"starting":[{"player_id":1}],"substitutes":[]},"away":{"starting":[{"player_id":2}],"substitutes":[]}}})
+  if "/player-stats/" in url: return Response({"players":[
+   {"player_id":1,"player_name":"Genoa Player","team_id":10,"minutes_played":90},
+   {"player_id":2,"player_name":"Roma Player","team_id":20,"minutes_played":90}
+  ]})
+  raise AssertionError(url)
+ c=BzzoiroClient(api_key="test",opener=opener,sleep=lambda _:None)
+ _,_,players,apps,_=collect_genoa_season(c)
+ assert [p["name"] for p in players]==["Genoa Player"]
+ assert len(apps)==1 and apps[0]["team_id"]==10 and apps[0]["started"] is True
+
+
+def test_missing_team_id_for_playing_row_fails_closed():
+ def opener(req,timeout=0):
+  url=req.full_url
+  if "/teams/?" in url: return Response({"count":1,"results":[{"id":10,"name":"Genoa"}]})
+  if "/events/?" in url: return Response({"count":1,"results":[{"id":77,"status":"finished","league_id":4,"home_team_id":10,"away_team_id":20,"event_date":"2023-08-19T18:30:00Z"}]})
+  if "/lineups/" in url: return Response({"lineup_status":"unavailable","lineups":None})
+  return Response({"players":[{"player_id":1,"player_name":"No team","minutes_played":90}]})
+ c=BzzoiroClient(api_key="test",opener=opener,sleep=lambda _:None)
+ try: collect_genoa_season(c)
+ except BzzoiroError as e: assert "team_id absent" in str(e)
+ else: assert False, "missing team_id must fail closed"
