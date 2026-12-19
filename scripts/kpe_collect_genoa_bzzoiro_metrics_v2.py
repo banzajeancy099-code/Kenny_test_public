@@ -31,12 +31,12 @@ TIMEOUT = 30
 PAUSE = float(os.getenv("BZZOIRO_PAUSE_SECONDS", "0.35"))
 
 METRIC_ALIASES = {
-    "minutes": ("minutes_played", "minutes"),
-    "rating": ("rating", "performance_rating"),
+    "minutes": ("minutes_played", "minutes", "games_minutes"),
+    "rating": ("rating", "performance_rating", "games_rating"),
     "goals": ("goals", "goals_total"),
     "assists": ("assists", "goal_assists"),
     "shots": ("shots", "total_shots", "shots_total"),
-    "shots_on_target": ("shots_on_target", "on_target", "shots_on_goal"),
+    "shots_on_target": ("shots_on_target", "on_target", "shots_on_goal", "shots_on"),
     "key_passes": ("key_passes", "shot_assists", "passes_key"),
     "passes_total": ("passes_total", "total_passes", "passes"),
     "passes_completed": ("passes_completed", "accurate_passes"),
@@ -49,7 +49,7 @@ METRIC_ALIASES = {
     "aerial_duels_won": ("aerial_duels_won",),
     "ground_duels_total": ("ground_duels_total", "ground_duels"),
     "ground_duels_won": ("ground_duels_won",),
-    "dribbles_attempted": ("dribbles_attempted", "dribbles", "dribble_attempts"),
+    "dribbles_attempted": ("dribbles_attempted", "dribbles", "dribble_attempts", "dribbles_attempts"),
     "dribbles_successful": ("dribbles_successful", "successful_dribbles", "dribbles_completed"),
     "fouls_committed": ("fouls_committed", "fouls"),
     "fouls_drawn": ("fouls_drawn",),
@@ -188,7 +188,7 @@ def safe_event_meta(event):
 
 def player_identity(row):
     player = row.get("player") if isinstance(row.get("player"), dict) else {}
-    pid = row.get("player_id") or player.get("id") or row.get("id")
+    pid = row.get("player_id") or player.get("id")
     name = row.get("player_name") or player.get("name") or row.get("name")
     team = row.get("team") if isinstance(row.get("team"), dict) else {}
     team_id = row.get("team_id") or team.get("id")
@@ -301,7 +301,7 @@ def main():
     (OUT / "bzzoiro_player_stats_raw.json").write_text(json.dumps(raw_players, ensure_ascii=False, indent=2), encoding="utf-8")
     (OUT / "bzzoiro_match_stats_shotmap_raw.json").write_text(json.dumps(raw_match_stats, ensure_ascii=False, indent=2), encoding="utf-8")
     (OUT / "bzzoiro_lineups_raw.json").write_text(json.dumps(raw_lineups, ensure_ascii=False, indent=2), encoding="utf-8")
-    (OUT / "player_match_metrics.json").write_text(json.dumps(normalized, ensure_ascii=False, indent=2), encoding="utf-8")
+    (OUT / "unresolved_player_rows.json").write_text(json.dumps(unresolved_player_rows, ensure_ascii=False, indent=2), encoding="utf-8")\n    (OUT / "player_match_metrics.json").write_text(json.dumps(normalized, ensure_ascii=False, indent=2), encoding="utf-8")
 
     if normalized:
         fields = sorted({key for row in normalized for key in row if key != "raw_player_row"})
@@ -318,7 +318,7 @@ def main():
         "player_stats_matches_captured": len(raw_players),
         "match_stats_matches_captured": len(raw_match_stats),
         "lineup_matches_captured": len(raw_lineups),
-        "player_match_rows": len(normalized),
+        "player_match_rows": len(normalized),\n        "unresolved_player_rows_quarantined": len(unresolved_player_rows),
         "metric_non_null_row_counts": dict(metric_counts),
         "shotmap_shots_excluding_shootouts": shotmap_rows,
         "shotmap_player_match_pairs": len(shotmap_totals),
