@@ -1,14 +1,9 @@
 name: KPE Genoa Bzzoiro missing player metrics collection
 on:
-  push:
-    branches:
-      - kpe-bzzoiro-genoa-bench-audit
-    paths:
-      - "scripts/kpe_collect_genoa_bzzoiro_metrics.py"
-      - ".github/workflows/kpe-genoa-bzzoiro-metrics.yml"
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: kpe-genoa-bzzoiro-metrics
   cancel-in-progress: false
@@ -17,8 +12,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
-      BZZOIRO_API_KEY_5: \${{ secrets.BZZOIRO_API_KEY_5 }}
-      BZZOIRO_API_KEY: \${{ secrets.BZZOIRO_API_KEY }}
+      BZZOIRO_API_KEY_5: ${{ secrets.BZZOIRO_API_KEY_5 }}
+      BZZOIRO_API_KEY: ${{ secrets.BZZOIRO_API_KEY }}
       BZZOIRO_PAUSE_SECONDS: "0.25"
     steps:
       - uses: actions/checkout@v4
@@ -34,18 +29,50 @@ jobs:
             exit 1
           fi
           echo "Bzzoiro credential configured."
-      - name: Compile collector
+      - name: Restore immutable API-Football source artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          python -m py_compile src/kenny_player_evaluation/bzzoiro_client.py scripts/kpe_collect_genoa_bzzoiro_metrics.py
-      - name: Collect only Genoa 2023/24 player stats and shotmaps
+          mkdir -p artifacts/apifootball_raw artifacts/kpe_genoa_apifootball_normalized
+          gh run download 50494358978 --repo banzajeancy099-code/Kenny_test_public --name kpe-apifootball-genoa-2023-24-raw --dir artifacts/apifootball_raw
+          test -s artifacts/apifootball_raw/player_match_stats_raw.json
+          test -s artifacts/apifootball_raw/fixtures_genoa.json
+      - name: Rebuild normalized API-Football baseline (read-only)
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m py_compile src/kenny_player_evaluation/adapt_apifootball_raw.py
+          python -m kenny_player_evaluation.adapt_apifootball_raw \
+            --input artifacts/apifootball_raw/player_match_stats_raw.json \
+            --fixtures artifacts/apifootball_raw/fixtures_genoa.json \
+            --output-dir artifacts/kpe_genoa_apifootball_normalized \
+            --team-id 495
+          cp artifacts/apifootball_raw/fixtures_genoa.json artifacts/kpe_genoa_apifootball_normalized/fixtures_genoa.json
+      - name: Compile Bzzoiro collector and missing-only merger
+        run: |
+          python -m py_compile src/kenny_player_evaluation/bzzoiro_client.py scripts/kpe_collect_genoa_bzzoiro_metrics.py scripts/kpe_merge_bzzoiro_missing_only.py
+      - name: Collect Genoa 2023/24 Bzzoiro player stats and shotmaps
         env:
           PYTHONPATH: src
         run: python scripts/kpe_collect_genoa_bzzoiro_metrics.py
-      - name: Upload raw data and audit
+      - name: Merge only missing metrics; never overwrite API-Football values
+        if: success()
+        run: |
+          TEAM_ID=$(python -c 'import json; print(json.load(open("artifacts/kpe_genoa_bzzoiro_metrics/collection_summary.json"))["team"]["id"])')
+          python scripts/kpe_merge_bzzoiro_missing_only.py \
+            --base-dir artifacts/kpe_genoa_apifootball_normalized \
+            --bzzoiro-dir artifacts/kpe_genoa_bzzoiro_metrics \
+            --output artifacts/kpe-genoa-2023-24-missing-only-merged.zip \
+            --genoa-team-id "$TEAM_ID"
+      - name: Upload raw sources, normalized baseline, and merge audit
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: kpe-genoa-bzzoiro-missing-player-metrics
-          path: artifacts/kpe_genoa_bzzoiro_metrics/
+          name: kpe-genoa-bzzoiro-missing-only-merge
+          path: |
+            artifacts/kpe_genoa_bzzoiro_metrics/
+            artifacts/kpe_genoa_apifootball_normalized/
+            artifacts/kpe-genoa-2023-24-missing-only-merged.zip
+            artifacts/merge_audit.json
           if-no-files-found: warn
           retention-days: 30
