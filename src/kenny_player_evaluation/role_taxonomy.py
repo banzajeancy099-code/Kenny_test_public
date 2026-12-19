@@ -56,7 +56,10 @@ def resolve_dominant_role(matches: list[dict[str,Any]], threshold: float=.60) ->
   mins=float(m.get("minutes") or 0)
   if mins<=0: continue
   total+=mins
-  if m.get("role") and m["role"]!="unclassified": roles[m["role"]]+=mins
+  if m.get("role") and m["role"]!="unclassified":
+   roles[m["role"]]+=mins
+   fam=ROLE_FAMILY.get(m["role"])
+   if fam: families[fam]+=mins
   elif m.get("position_family"): families[m["position_family"]]+=mins
  ranked=sorted(roles.items(),key=lambda x:(-x[1],x[0]))
  top,mins=ranked[0] if ranked else ("unclassified",0.0)
