@@ -25,6 +25,13 @@ def main():
     if len(source)!=858: raise ValueError(f"Expected 858 source rows, got {len(source)}")
     keys=[(r["event_id"],r["player_id"]) for r in source]
     if len(keys)!=len(set(keys)): raise ValueError("Duplicate event/player keys")
+    if len({str(r["event_id"]) for r in source})!=38: raise ValueError("Expected exactly 38 distinct Serie A fixtures")
+    if any(str(r.get("league_id"))!="4" or str(r.get("team_id"))!="59" for r in source):
+        raise ValueError("Unexpected league/team identity in source rows")
+    if any(str(r.get("status","")).casefold()!="finished" for r in source):
+        raise ValueError("Non-finished match row found")
+    if any(str(r.get("lineup_status","")).casefold()!="confirmed" for r in source):
+        raise ValueError("Unconfirmed lineup row found")
     players={}
     appearances=[]
     stats=[]
