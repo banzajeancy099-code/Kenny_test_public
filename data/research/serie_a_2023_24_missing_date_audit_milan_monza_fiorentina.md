@@ -637,3 +637,48 @@ Sources de recoupement :
 - Dépôts FIGC individuels certifiés : 0; visas d'exécutivité certifiés : 0.
 - Lignes autorisées pour KTE : 0.
 - Les deux clubs restent en QUARANTAINE.
+
+
+## Lazio — recherche préparatoire (saison 2023/24)
+
+**Limite de portée :** les lignes du CSV source de 859 candidats ne sont pas disponibles dans le contexte de travail actuel. Cette section consigne les opérations publiques à utiliser pour le rapprochement; elle ne prétend pas avoir contrôlé un intervalle de lignes ni classé chaque ligne du CSV. Aucun statut ancien NOT_FOUND/PARTIAL/CONFLICT n'est repris comme preuve.
+
+### Opérations à distinguer lors du rapprochement
+- Arrivées principales annoncées à l'été 2023 : Valentín Castellanos (définitif), Gustav Isaksen (définitif), Daichi Kamada (libre), Christos Mandas (définitif), Mattéo Guendouzi (prêt avec obligation conditionnelle), Nicolò Rovella (prêt avec obligation conditionnelle), Luca Pellegrini (prêt avec obligation conditionnelle) et Luigi Sepe (prêt).
+- Les retours de prêt et mouvements internes — notamment Kamenović, Durmisi, Armini, André Anderson, Akpa-Akpro, Cancellieri, Diego González et les jeunes — doivent être séparés des arrivées externes sportives. Les acquisitions définitives de Cancellieri et Diego González peuvent correspondre à des étapes de prêts antérieurs, pas à une première arrivée en 2023/24.
+- Départs notables : Sergej Milinković-Savić vers Al-Hilal; Francesco Acerbi vers Inter après prêt; Gonzalo Escalante vers Cádiz après prêt; cessions temporaires de Maximiano, Cancellieri, Akpa-Akpro, Marcos Antônio, Fares, Adamonis et Raúl Moro; fins de contrat/retraite à distinguer des transferts.
+- Fenêtre hivernale 2024 : le tableau ANSA consulté n'identifie pas de nouvelle arrivée première équipe pour Lazio; Cicerelli et Basic figurent parmi les sorties. À rapprocher des lignes individuelles avant toute correction.
+
+### Contrôle des preuves
+- Les récapitulatifs de mercato et listes d'effectif établissent la nature sportive annoncée de plusieurs opérations, mais pas les horodatages individuels de dépôt FIGC ni les visas d'exécutivité.
+- Dépôts FIGC individuels certifiés : 0; visas certifiés : 0; lignes libérées pour KTE : 0.
+- Statut : recherche préparatoire seulement; aucune ligne CSV n'est certifiée ou autorisée pour KTE.
+
+Sources de recoupement :
+- https://www.calcioefinanza.it/2023/09/02/quanto-ha-speso-lazio-mercato-2023/
+- https://www.repubblica.it/sport/calcio/mercato/2023/09/01/news/calciomercato_acquisti_cessioni_delle_squadre_di_serie_a-412995615/
+- https://www.tuttomercatoweb.com/serie-a/focus-tmw-tabella-trasferimenti-serie-a-2023-2024-parte-2-1874149
+- https://www.ansa.it/sito/notizie/sport/2024/02/01/dai-colpi-napoli-a-quello-della-roma-ecco-la-nuova-serie-a_e243b075-e5c7-40a9-bab2-927669977e4f.html
+
+## Napoli — recherche préparatoire (saison 2023/24)
+
+**Limite de portée :** comme pour Lazio, le CSV source des 859 candidats n'est pas présent dans le contexte de travail actuel. Cette section prépare le rapprochement des opérations publiques; aucun intervalle ni nombre de lignes n'est revendiqué et aucune ligne du CSV n'est réputée vérifiée.
+
+### Opérations à distinguer lors du rapprochement
+- Arrivées/retours annoncés à l'été 2023 : Jens Cajuste (définitif), Natan (définitif), Jesper Lindstrøm (définitif), Pierluigi Gollini (nouveau prêt). Les cas de Giacomo Raspadori et Giovanni Simeone sont des rachats après prêts antérieurs; ne pas les traiter comme premières arrivées 2023/24.
+- Elia Caprile et Walid Cheddira doivent être suivis selon leur inscription sportive effective et leurs prêts sortants immédiats/ultérieurs, et non assimilés automatiquement à des renforts ayant joué pour Napoli.
+- Départs : Kim Min-jae vers Bayern, Hirving Lozano vers PSV, Eljif Elmas vers Leipzig (hiver), et les prêts de Zanoli, Zerbin, Gaetano, ainsi que d'autres mouvements de jeunes. Fin de prêt de Bereszyński et Ndombele et départs antérieurs à la saison à exclure des transferts nouveaux.
+- Arrivées hivernales 2024 documentées par les pages officielles Napoli : Pasquale Mazzocchi (définitif), Cyril Ngonge (définitif), Hamed Traorè (prêt initial), Leander Dendoncker (prêt initial). Les sorties hivernales incluent Elmas (définitif), Zanoli, Zerbin et Gaetano (prêts). Popović doit être traité comme une opération suivie de prêt, pas comme un renfort durable de l'équipe première.
+
+### Contrôle des preuves
+- Les pages officielles Napoli donnent les dates d'annonce publique et la formule déclarée de certaines opérations; elles ne remplacent pas les pièces FIGC individuelles de dépôt et de visa.
+- Le tableau FIGC des transactions d'intermédiaires n'est pas un registre de dépôts d'enregistrement des joueurs et ne certifie donc pas leur date d'effet.
+- Dépôts FIGC individuels certifiés : 0; visas certifiés : 0; lignes libérées pour KTE : 0.
+- Statut : recherche préparatoire seulement; aucune ligne CSV n'est certifiée ou autorisée pour KTE.
+
+Sources de recoupement :
+- https://sscnapoli.it/en/category/transfer-market/page/3/
+- https://legacy.sscnapoli.it/en/category/transfer-market/page/3/
+- https://www.ansa.it/sito/notizie/sport/2024/02/01/dai-colpi-napoli-a-quello-della-roma-ecco-la-nuova-serie-a_e243b075-e5c7-40a9-bab2-927669977e4f.html
+- https://sport.sky.it/calcio/serie-a/napoli-2023-2024-serie-a-guida-fantacalcio
+
