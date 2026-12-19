@@ -8,39 +8,11 @@ from collections import defaultdict
 from pathlib import Path
 from typing import Any
 
-VERSION = "0.2.0"
+from .role_taxonomy import ROLE_METRICS, classify_position, normalize_role, resolve_dominant_role
+
+VERSION = "0.3.0"
 
 # A role is an on-pitch function, not merely the provider's broad position code.
-ROLE_ALIASES = {
-    "goalkeeper": {"goalkeeper", "keeper", "gk", "gardien"},
-    "centre_back": {"centre-back", "center-back", "cb", "dc", "défenseur central", "central defender"},
-    "left_centre_back": {"left centre-back", "left center-back", "lcb", "défenseur central gauche"},
-    "right_centre_back": {"right centre-back", "right center-back", "rcb", "défenseur central droit"},
-    "full_back": {"full-back", "fullback", "right-back", "left-back", "rb", "lb", "latéral"},
-    "wing_back": {"wing-back", "right wing-back", "left wing-back", "rwb", "lwb", "piston"},
-    "defensive_midfielder": {"defensive midfielder", "dm", "mdf", "milieu défensif", "holding midfielder", "sentinelle"},
-    "central_midfielder": {"central midfielder", "cm", "milieu relayeur", "box-to-box", "relayeur"},
-    "attacking_midfielder": {"attacking midfielder", "am", "cam", "moc", "milieu offensif", "number 10"},
-    "winger": {"winger", "lw", "rw", "ailier", "wide forward"},
-    "second_striker": {"second striker", "ss", "support striker", "second attaquant"},
-    "striker": {"striker", "centre-forward", "center-forward", "cf", "st", "avant-centre", "forward"},
-}
-
-ROLE_METRICS = {
-    "goalkeeper": ["saves", "goals_conceded", "save_pct", "claims", "sweeper_actions", "passes_completed_pct"],
-    "centre_back": ["aerial_duels_won_pct", "ground_duels_won_pct", "interceptions", "clearances", "passes_completed_pct", "progressive_passes"],
-    "left_centre_back": ["aerial_duels_won_pct", "ground_duels_won_pct", "interceptions", "clearances", "passes_completed_pct", "progressive_passes"],
-    "right_centre_back": ["aerial_duels_won_pct", "ground_duels_won_pct", "interceptions", "clearances", "passes_completed_pct", "progressive_passes"],
-    "full_back": ["ground_duels_won_pct", "successful_dribbles", "progressive_carries", "crosses", "shot_assists", "interceptions"],
-    "wing_back": ["ground_duels_won_pct", "successful_dribbles", "progressive_carries", "crosses", "shot_assists", "interceptions"],
-    "defensive_midfielder": ["interceptions", "ground_duels_won_pct", "passes_completed_pct", "progressive_passes", "line_breaking_passes"],
-    "central_midfielder": ["progressive_passes", "line_breaking_passes", "passes_completed_pct", "progressive_carries", "shot_assists", "ground_duels_won_pct"],
-    "attacking_midfielder": ["shot_assists", "xg_assisted", "successful_dribbles", "progressive_passes", "line_breaking_passes", "key_passes"],
-    "winger": ["successful_dribbles", "progressive_carries", "shot_assists", "shots", "xg", "crosses"],
-    "second_striker": ["shots", "xg", "goals", "shot_assists", "successful_dribbles", "key_passes"],
-    "striker": ["goals", "shots", "xg", "aerial_duels_won_pct", "shot_assists", "key_passes"],
-}
-
 COUNT_METRICS = {
     "goals", "assists", "shots", "shots_on_target", "interceptions", "clearances",
     "successful_dribbles", "progressive_carries", "progressive_passes",
@@ -89,14 +61,6 @@ def parse_bool(value: Any) -> bool | None:
     if raw in BOOLEAN_FALSE:
         return False
     return None
-
-
-def normalize_role(value: str | None) -> str:
-    raw = " ".join((value or "").strip().lower().replace("_", " ").split())
-    for role, aliases in ROLE_ALIASES.items():
-        if raw == role.replace("_", " ") or raw in aliases:
-            return role
-    return "unclassified"
 
 
 def ratio(numerator: float | None, denominator: float | None) -> float | None:
@@ -188,10 +152,12 @@ def build_report(team: str, season: str, input_dir: str | Path) -> dict[str, Any
         stat = stats_map.get((pid, mid), {})
         mins = number(app.get("minutes"))
         match_role = normalize_role(app.get("role") or app.get("role_override") or app.get("tactical_role"))
-        listed_role = normalize_role(player_map[pid].get("position"))
+        listed_raw = player_map[pid].get("position")
+        listed_role = normalize_role(listed_raw)
+        listed_classification = classify_position(listed_raw)
         role = match_role if match_role != "unclassified" else listed_role
         role_source = "MATCH_LEVEL_ROLE" if match_role != "unclassified" else (
-            "PROVIDER_LISTED_POSITION_NOT_TACTICAL" if listed_role != "unclassified" else "UNCLASSIFIED"
+            "PROVIDER_LISTED_SPECIALISED_POSITION_NOT_TACTICAL" if listed_role != "unclassified" else "UNCLASSIFIED"
         )
         grouped[pid].append({
             "match_id": mid,
@@ -202,6 +168,8 @@ def build_report(team: str, season: str, input_dir: str | Path) -> dict[str, Any
             "started": parse_bool(app.get("started")),
             "role": role,
             "role_source": role_source,
+            "position_family": listed_classification["position_family"],
+            "specialised_position": role if role != "unclassified" else listed_classification["specialised_position"],
             "source_url": app.get("source_url", ""),
             "observed_at": app.get("observed_at", ""),
             "context": {
@@ -237,20 +205,27 @@ def build_report(team: str, season: str, input_dir: str | Path) -> dict[str, Any
             for metric, value in totals.items()
             if metric in COUNT_METRICS and total_minutes > 0
         }
+        role_resolution = resolve_dominant_role(matches)
         match_roles = defaultdict(int)
         for match in matches:
             match_roles[match["role"]] += 1
-        dominant_role = max(match_roles, key=match_roles.get) if match_roles else "unclassified"
-        role_metrics = ROLE_METRICS.get(dominant_role, [])
+        dominant_role = role_resolution["dominant_role"]
+        role_dimensions = ROLE_METRICS.get(dominant_role, {})
         role_profile = {
-            metric: {
-                "season_total": totals.get(metric),
-                "per90": per90.get(metric),
-                "rate_pct": rates.get(metric),
-                "coverage": coverage.get(metric),
+            dimension: {
+                "metrics": {
+                    metric: {
+                        "season_total": totals.get(metric),
+                        "per90": per90.get(metric),
+                        "rate_pct": rates.get(metric),
+                        "coverage": coverage.get(metric),
+                    } for metric in metrics
+                },
+                "status": "ROLE_RELEVANCE_TEMPLATE_NOT_VALIDATED_WEIGHTS",
             }
-            for metric in role_metrics
+            for dimension, metrics in role_dimensions.items()
         }
+        role_metrics = [metric for metrics in role_dimensions.values() for metric in metrics]
 
         stability: dict[str, Any] = {}
         for metric in role_metrics:
@@ -274,6 +249,12 @@ def build_report(team: str, season: str, input_dir: str | Path) -> dict[str, Any
             "name": player.get("name", ""),
             "listed_position": player.get("position", ""),
             "dominant_role_group": dominant_role,
+            "position_family": role_resolution["position_family"],
+            "dominant_role_confidence_pct": role_resolution["dominant_role_confidence_pct"],
+            "role_resolution_status": role_resolution["role_resolution_status"],
+            "role_resolution_threshold_pct": role_resolution["threshold_pct"],
+            "role_minutes_distribution": role_resolution["role_minutes"],
+            "family_minutes_distribution": role_resolution["family_minutes"],
             "role_distribution_by_match": dict(match_roles),
             "role_source_counts": dict(role_source_counts),
             "matches_played_in_input": len(matches),
@@ -287,7 +268,7 @@ def build_report(team: str, season: str, input_dir: str | Path) -> dict[str, Any
             "role_profile": role_profile,
             "match_to_match_consistency": stability,
             "data_coverage": coverage,
-            "evaluation_status": "ROLE_REVIEW_REQUIRED" if dominant_role == "unclassified" or role_source_counts.get("PROVIDER_LISTED_POSITION_NOT_TACTICAL", 0) else "DESCRIPTIVE_ROLE_PROFILE_ONLY",
+            "evaluation_status": "ROLE_REVIEW_REQUIRED" if dominant_role == "unclassified" or role_source_counts.get("PROVIDER_LISTED_SPECIALISED_POSITION_NOT_TACTICAL", 0) else "DESCRIPTIVE_ROLE_PROFILE_ONLY",
         })
 
     quality_blockers = bool(duplicate_player_ids or duplicate_appearances or duplicate_stats or invalid_minutes or unknown_players)
@@ -323,7 +304,9 @@ def build_report(team: str, season: str, input_dir: str | Path) -> dict[str, Any
             },
             "limitations": [
                 "Les statistiques absentes restent null et leur couverture est affichée.",
-                "Le poste fourni par le fournisseur n'est pas assimilé à un rôle tactique confirmé.",
+                "Les codes G/D/M/F ne sont jamais convertis en rôles tactiques.",
+                "Le rôle dominant est résolu par minutes jouées (seuil expérimental 60 %), pas par nombre d'apparitions.",
+                "Les priorités métriques par rôle sont des gabarits descriptifs, pas des poids validés ni un score.",
                 "Les rôles par match nécessitent une preuve de composition ou une validation vidéo/documentaire.",
                 "La stabilité affichée est une régularité descriptive, pas une fiabilité statistique test-retest.",
                 "Aucun score global, classement inter-postes ou percentile n'est calculé sans population de référence comparable.",
