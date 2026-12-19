@@ -751,3 +751,77 @@ Sources :
 - Les lignes de ces deux clubs sont désormais rapprochées du fichier original; cette passe corrige surtout les directions, prêts, retours et séquences de transferts. Elle ne certifie pas juridiquement les dates.
 - Dates candidates conservées : Lazio 617 (2023-08-25), Lazio 639 (2023-08-30), Napoli 648 (2024-01-26); aucune n'est promue en date légale.
 - Dépôts FIGC individuels certifiés : 0; visas certifiés : 0; lignes autorisées KTE : 0.
+
+
+## Audit de rapprochement — Torino FC (lignes CSV 674–714)
+
+41 lignes examinées à partir du CSV original de 859 lignes. Les statuts historiques de l'audit source (NOT_FOUND/PARTIAL) restent des indications techniques, jamais des preuves de date.
+
+### Corrections et séquences retenues
+- **Nemanja Radonjić** : déjà joueur du Torino avant la saison 2023/24; ne pas traiter comme une nouvelle arrivée de cette saison. Son départ en prêt à Majorque est annoncé le 31/01/2024. La ligne d'arrivée depuis Marseille relève d'un cycle antérieur.
+- **Brandon Soppy** : prêt entrant depuis l'Atalanta annoncé le 31/08/2023; prêt résilié le 01/02/2024. Ce sont deux événements distincts.
+- **Adam Masina** : prêt entrant depuis Udinese annoncé le 01/02/2024. La date candidate CSV 2024-02-01 est cohérente avec l'annonce, mais reste une date d'annonce, pas une date de dépôt FIGC certifiée.
+- **Uroš Kabić** : prêt entrant depuis l'Étoile rouge annoncé le 01/02/2024; distinguer l'arrivée à l'équipe première de son affectation initiale éventuelle à la Primavera.
+- **David Zima** : transfert définitif au Slavia Prague annoncé le 31/01/2024; la candidate CSV 2024-01-31 est cohérente comme date publique.
+- **Emirhan İlkhan** : prêt sortant à Başakşehir annoncé le 30/08/2023; la candidate CSV 2023-08-30 correspond à l'annonce publique.
+- **Brian Bayeye** : prêt à Ascoli à la fin de l'été 2023; ne pas confondre avec le prêt ultérieur de Kevin Haveri à Ascoli.
+- **Ange N'Guessan** : prêt à Ternana annoncé le 09/01/2024; mouvement distinct d'une arrivée interne de la Primavera.
+- **Pietro Passador** : retour de prêt au Torino annoncé le 05/01/2024, pas une acquisition externe nouvelle.
+- **Kevin Haveri** : la séquence Ascoli / Catania et la provenance Rimini doivent être dissociées; les lignes d'arrivée et de départ du CSV ne démontrent pas seules la date ni le type juridique exact. À conserver en quarantaine.
+- **Simone Verdi, Armando Izzo, Magnus Warming, Krisztofer Horváth, Matthew Garbett, Giorgio Savini, Christian Celesia, Samuele Vianni, Ben Kone, Matteo Fiorenza, Ivan Ilić, Nikola Vlašić, Aleksey Miranchuk, Valentino Lazaro, Andreaw Gravillon et Ronaldo Vieira** : plusieurs lignes correspondent à des prêts antérieurs, retours, prêts sortants, mouvements de jeunes ou mouvements déjà réalisés avant 2023/24. Ne pas les convertir automatiquement en nouvelles arrivées de saison.
+- Les lignes de joueurs de Primavera et les mouvements de contrats/retours doivent rester séparés des transferts de l'effectif professionnel.
+
+### Dates candidates Torino
+- 2023-08-30 — Emirhan İlkhan, départ en prêt : candidate publique, non certifiée juridiquement.
+- 2023-08-31 — Brandon Soppy, arrivée en prêt : date de l'annonce du club.
+- 2024-01-31 — David Zima, départ définitif : date de l'annonce du club.
+- 2024-01-31 — Nemanja Radonjić, départ en prêt à Majorque : date de l'annonce du club.
+- 2024-02-01 — Adam Masina, arrivée en prêt : date de l'annonce du club.
+- 2024-02-01 — Uroš Kabić, arrivée en prêt : date de l'annonce du club.
+Aucune de ces dates n'est promue en date d'effet légale ou en preuve de disponibilité pré-coup d'envoi.
+
+Sources publiques de rapprochement : archives officielles Torino FC (https://www.torinofc.it/taxonomy/term/53), annonce officielle de l'effectif 2023/24 (https://www.torinofc.it/news/11/08/2023/i-numeri-di-maglia-202324_22640), et récapitulatif de marché d'hiver (https://www.toro.it/calciomercato/calciomercato-torino-gennaio-2024-trattative/1336521). Les annonces/archives ne remplacent pas les pièces individuelles FIGC.
+
+- Dépôts FIGC individuels certifiés : 0; visas d'exécutivité certifiés : 0; lignes KTE autorisées : 0. Statut Torino : QUARANTAINE.
+
+## Audit de rapprochement — Udinese Calcio (lignes CSV 715–743)
+
+29 lignes examinées à partir du CSV original.
+
+### Corrections et séquences retenues
+- **Étienne Camara** : arrivée depuis Huddersfield Town en juillet 2023; départ définitif vers Charleroi pendant la fenêtre de janvier 2024. Les candidates CSV 2023-07-14 et 2024-02-01 doivent être conservées comme dates publiques à vérifier sur les pièces individuelles, pas comme dates légales certifiées.
+- **Antonio Tikvić** : arrivée depuis Bayern Munich II en septembre 2023. Le rapprochement de la contrepartie doit être contrôlé : la source club l'identifie comme joueur de l'Udinese dans l'effectif 2023/24, mais la candidate CSV 2023-09-01 n'est pas une preuve de dépôt.
+- **Roberto Pereyra** : retour à Udinese comme joueur libre en septembre 2023; la candidate CSV 2023-09-11 correspond à la date publique rapportée. Distinguer ce nouvel engagement de ses saisons précédentes au club.
+- **Domingos Quina** : déjà présent à Udinese avant la saison 2023/24; son prêt à Vizela en janvier 2024 est un départ, pas une nouvelle arrivée estivale. La ligne d'arrivée depuis Watford est antérieure au cycle de saison.
+- **Adam Masina** : déjà joueur d'Udinese avant 2023/24 après son passage à Watford; prêt sortant au Torino en février 2024. La candidate 2024-02-01 est une date publique, sans certification FIGC individuelle.
+- **Sekou Diawara** : mouvement de jeune/Primavera et prêt à Beerschot en janvier 2024; ne pas confondre l'arrivée interne avec un recrutement externe.
+- **David Pejičić** : mouvement interne depuis la Primavera, pas une arrivée externe démontrée.
+- **Martin Palumbo, Marco Ballarini, Simone Ianesi, Mattia Damiani et Edoardo Piana** : prêts successifs et mouvements entre clubs de divisions inférieures; chaque étape doit être traitée séparément. Les lignes jumelles d'arrivée/départ ne suffisent pas à établir les dates.
+- **Cristo** : distinguer le prêt entrant depuis Sporting Gijón de son départ ultérieur vers Arouca; l'identité exacte et la date doivent être vérifiées avant toute réconciliation.
+- **Ilija Nestorovski** : départ vers Ascoli après la fin de son engagement avec Udinese; ne pas assimiler à un transfert entrant de 2023/24.
+- **Filip Benković** : mouvement de prêt à Trabzonspor à contrôler comme séquence de prêt/retour; la ligne seule ne prouve pas la date.
+- **Hassane Kamara** : déjà sous contrat Udinese; pas une nouvelle arrivée de 2023/24 depuis Watford.
+- **Destiny Udogie** : transfert à Tottenham conclu avant la saison 2023/24, avec prêt de retour à Udinese en 2022/23; exclure comme nouvelle opération de cette saison.
+- **Axel Guessand** : prêt sortant à Volendam en janvier 2024; distinguer le dossier du joueur de celui de son frère/jeune homonyme éventuel et vérifier l'identifiant individuel.
+- **Marvin Zeegelaar** : fin de contrat/sortie antérieure, aucune date d'arrivée 2023/24 à inférer.
+
+### Dates candidates Udinese
+- 2023-07-14 — Étienne Camara, arrivée : candidate publique.
+- 2023-09-01 — Antonio Tikvić, arrivée : candidate publique.
+- 2023-09-11 — Roberto Pereyra, arrivée comme joueur libre : candidate publique.
+- 2024-01-19 — Axel Guessand, prêt sortant : candidate publique.
+- 2024-01-25 — Sekou Diawara, prêt sortant : candidate publique.
+- 2024-01-29 — Domingos Quina, prêt sortant : candidate publique.
+- 2024-02-01 — Étienne Camara, départ vers Charleroi : candidate publique.
+- 2024-02-01 — Adam Masina, prêt sortant au Torino : candidate publique.
+Ces dates restent des repères de publication/mercato. Elles ne prouvent ni dépôt individuel, ni visa d'exécutivité, ni disponibilité à une heure antérieure au coup d'envoi.
+
+Sources publiques : effectif officiel Udinese 2023/24 (https://www.udinese.it/news/squad/udinese-squad-numbers), convocations officielles confirmant la présence de Masina, Tikvić, Quina et Pereyra en automne 2023 (https://www.udinese.it/news/squadra/i-convocati-per-la-trasferta-di-monza), et bilan de marché hivernal (https://www.udineseblog.it/udinese/mercato-bianconero/mercato-di-riparazione-i-movimenti-in-casa-udinese/). Le PDF FIGC des transactions d'intermédiaires (https://www.figc.it/media/229562/serie-a-transazioni-2023.pdf) mentionne certains dossiers mais n'est pas un registre de dépôt/visa du contrat du joueur et ne peut pas servir de certification de date.
+
+- Dépôts FIGC individuels certifiés : 0; visas d'exécutivité certifiés : 0; lignes KTE autorisées : 0. Statut Udinese : QUARANTAINE.
+
+## Bilan Torino + Udinese après rapprochement du CSV
+- Lignes contrôlées : Torino 674–714 (41); Udinese 715–743 (29), soit 70 lignes.
+- Les deux clubs ont été rapprochés du CSV original; les corrections distinguent annonces, prêts, retours, mouvements antérieurs et mouvements internes.
+- Les dates candidates ne sont pas des dates légales certifiées et ne peuvent pas être utilisées comme preuve d'information disponible avant un coup d'envoi.
+- Dépôts FIGC individuels certifiés : 0; visas certifiés : 0; lignes autorisées KTE : 0.
