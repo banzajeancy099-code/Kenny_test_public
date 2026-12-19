@@ -48,8 +48,22 @@ INTEGER = {
 }
 def num(v):
     if v is None or isinstance(v,bool): return None
-    if isinstance(v,(int,float)) and math.isfinite(v): return float(v)
-    return None
+    try:
+        result=float(v)
+    except (TypeError,ValueError):
+        return None
+    return result if math.isfinite(result) else None
+
+def same_source_value(raw, normalized):
+    # CSV serializes numeric values as text and nulls as empty cells.
+    if raw is None:
+        return normalized in (None, "")
+    if isinstance(raw, bool):
+        return str(normalized).strip().lower() == str(raw).lower()
+    if isinstance(raw, (int, float)):
+        parsed=num(normalized)
+        return parsed is not None and parsed == float(raw)
+    return str(normalized) == str(raw)
 def load(z,n): return json.loads(z.read(n))
 def main():
     ap=argparse.ArgumentParser()
@@ -128,11 +142,8 @@ def main():
         for dest,src in FIELD_MAP.items():
             if src not in raw: missing_source_fields[src]+=1
             rv=raw.get(src)
-            if row.get(dest) != rv:
-                # CSV/JSON serialization may stringify the numeric; compare numerically if possible.
-                rn=num(row.get(dest)); sn=num(rv)
-                if rn is None or sn is None or rn!=sn:
-                    field_mismatch.append({"key":key,"normalized":dest,"source":src,"raw":rv,"normalized_value":row.get(dest)})
+            if not same_source_value(rv, row.get(dest)):
+                field_mismatch.append({"key":key,"normalized":dest,"source":src,"raw":rv,"normalized_value":row.get(dest)})
             if rv is not None: coverage[dest]+=1
             v=num(rv)
             if rv is not None and v is None:
