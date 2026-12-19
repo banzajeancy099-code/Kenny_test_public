@@ -1,0 +1,32 @@
+name: KPE External Player Data — Genoa 2023/24
+
+on:
+  push:
+    branches:
+      - kpe-external-player-data-genoa-2023-24
+    paths:
+      - "src/kenny_player_evaluation/collect_fotmob_raw.py"
+      - ".github/workflows/kpe-external-player-data.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  collect-fotmob:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: kpe-external-player-data-genoa-2023-24
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Collect FotMob raw match and player data
+        run: python -m src.kenny_player_evaluation.collect_fotmob_raw
+      - name: Upload raw source capture and audit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kpe-fotmob-genoa-2023-24-raw
+          path: data/player_evaluation/external/fotmob_genoa_2023_24/
+          if-no-files-found: warn
