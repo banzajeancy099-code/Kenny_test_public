@@ -55,3 +55,25 @@ Cette répartition est **provisoire** tant que le fichier source complet des 45 
 ## Décision
 **Genoa : PARTIEL — non certifié, non autorisé pour KTE.**
 Les six premières apparitions constituent un point de départ de rapprochement, pas une clôture de l'audit des 45 joueurs. Aucun entraînement, aucune écriture Neon, aucun déploiement, aucune validation de production.
+
+
+## Réconciliation du périmètre GitHub — 19/12/2026
+
+Une archive GitHub Actions historique a été retrouvée :
+- workflow run : `50378535617`
+- artifact : `bzzoiro-serie-a-2023-24-readonly-audit`
+- contenu : `bzzoiro_serie_a_2023_24_859_rows.csv` et son JSON d'audit.
+
+Pour éviter de réutiliser Bzzoiro comme source de vérité, seul un sous-ensemble des colonnes candidates de mouvement (club Transfermarkt, identifiant Transfermarkt, joueur, club précédent/counterparty, sens, prêt, saison) a été extrait. Aucune colonne de statistiques, d'identifiant Bzzoiro, de statut Bzzoiro ou de date issue de l'audit Bzzoiro n'a été conservée.
+
+Le sous-ensemble Genoa de cette archive donne :
+- 30 lignes d'arrivée candidates ;
+- 25 identifiants Transfermarkt distincts ;
+- les répétitions et contreparties multiples restent visibles ;
+- fichier : `data/research/genoa_2023_24_legacy_859_arrival_candidates_source_only.csv`.
+
+**Écart de périmètre non résolu :** ce résultat (30/25) ne correspond pas au décompte antérieur de 50 lignes/45 joueurs issu du classeur des 1 427 mouvements et de la liste de 704 arrivées. Ces sources ne sont pas interchangeables. Le CSV 30/25 est un extrait d'archive historique de recherche, pas le remplacement du registre initial de 704 arrivées.
+
+Le fichier source original du classeur 1 427 mouvements / liste 704 arrivées n'a pas encore été retrouvé dans l'arborescence GitHub contrôlée. Il faut le retrouver ou le versionner avant de prétendre clôturer les 45 dossiers du Genoa. En attendant, les 30 lignes/25 joueurs sont uniquement un périmètre alternatif documenté et restent non certifiés.
+
+**Décision maintenue : PARTIEL — aucune ligne autorisée KTE.**
