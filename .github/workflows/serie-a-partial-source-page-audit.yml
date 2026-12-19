@@ -1,0 +1,46 @@
+name: Serie A 2023-24 audit 137 partial moves against source pages
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "data/research/serie_a_2023_24_partial_sources.json"
+      - "scripts/audit_serie_a_partial_source_pages.py"
+      - ".github/workflows/serie-a-partial-source-page-audit.yml"
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  source-page-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Download original read-only audit artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: bzzoiro-serie-a-2023-24-readonly-audit
+          repository: banzajeancy099-code/Kenny_test_public
+          run-id: 50378535617
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: input-artifact
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Audit all mapped source pages
+        run: python scripts/audit_serie_a_partial_source_pages.py
+      - name: Upload source-page audit and quarantine register
+        uses: actions/upload-artifact@v4
+        with:
+          name: serie-a-2023-24-partial-137-source-page-audit
+          path: |
+            reports/serie_a_2023_24_partial_137_source_page_audit.csv
+            reports/serie_a_2023_24_partial_137_source_page_audit_summary.json
+          retention-days: 90
