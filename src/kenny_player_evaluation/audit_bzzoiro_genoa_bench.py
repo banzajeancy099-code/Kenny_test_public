@@ -316,11 +316,20 @@ def main():
                     verdict, reason = "UNRESOLVED", "player_not_found_uniquely_in_confirmed_lineup"
                 else:
                     side, starters, bench = matches_in_lineup[0]
-                    bench_match = any(norm(p.get("name")) == norm(candidate["player_name"]) for p in bench)
+                    bench_players = [
+                        p for p in bench
+                        if norm(p.get("name")) == norm(candidate["player_name"])
+                    ]
+                    bench_match = len(bench_players) == 1
+                    bzz_player_id = bench_players[0].get("id") if bench_match else None
+                    incoming_match = (
+                        name_key in incoming
+                        or (bzz_player_id is not None and "id:" + str(bzz_player_id) in incoming)
+                    )
                     if not bench_match:
-                        verdict, reason = "UNRESOLVED", "player_not_on_confirmed_bench"
-                    elif name_key in incoming:
-                        verdict, reason = "SUBSTITUTE_ENTERED", "incoming_substitution_incident_found"
+                        verdict, reason = "UNRESOLVED", "player_not_on_confirmed_bench_or_duplicate"
+                    elif incoming_match:
+                        verdict, reason = "SUBSTITUTE_ENTERED", "incoming_substitution_incident_found_by_name_or_bzzoiro_id"
                     elif not incident_ok:
                         verdict, reason = "UNRESOLVED", "incident_feed_not_structurally_valid"
                     else:
@@ -342,7 +351,7 @@ def main():
                         and any(norm(p.get("name")) == norm(candidate["player_name"])
                                 for p in matches_in_lineup[0][2])
                     ),
-                    "substitution_incoming_name_match": name_key in incoming,
+                    "substitution_incoming_name_match": name_key in incoming,\n                    "bzzoiro_player_id_match": bool(\n                        len(matches_in_lineup) == 1\n                        and any(\n                            p.get("id") is not None and "id:" + str(p.get("id")) in incoming\n                            for p in matches_in_lineup[0][2]\n                            if norm(p.get("name")) == norm(candidate["player_name"])\n                        )\n                    ),
                     "incident_feed_valid": incident_ok,
                     "incident_feed_note": incident_note,
                     "verdict": verdict,
