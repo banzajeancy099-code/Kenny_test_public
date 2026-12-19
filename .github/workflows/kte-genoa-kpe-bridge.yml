@@ -1,11 +1,10 @@
-name: KTE Italy training with Genoa KPE enrichment
+name: KTE Genoa KPE season and player bridge audit
 on:
   push:
     branches: [kte-training-engines-test]
     paths:
       - '.github/workflows/kte-genoa-kpe-bridge.yml'
       - 'scripts/build_kte_genoa_player_bridge_v2.py'
-      - 'scripts/train_kte_italy_genoa_experimental.py'
   workflow_dispatch:
     inputs:
       source_run_id:
@@ -16,7 +15,7 @@ permissions:
   actions: read
   contents: read
 jobs:
-  build-and-train:
+  build-bridge-audit:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -24,36 +23,28 @@ jobs:
           ref: kte-training-engines-test
       - uses: actions/download-artifact@v4
         with:
-          github-token: ${{ secrets.KENNY_SOURCE_REPO_TOKEN }}
-          repository: ${{ github.repository }}
-          run-id: ${{ inputs.source_run_id || '50544970909' }}
+          github-token: \${{ secrets.KENNY_SOURCE_REPO_TOKEN }}
+          repository: \${{ github.repository }}
+          run-id: \${{ inputs.source_run_id || '50544970909' }}
           name: kpe-genoa-2023-24-full-season-engine-output
           path: artifacts/genoa
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Install training dependencies
-        run: python -m pip install --upgrade pip numpy scikit-learn joblib
-      - name: Build Genoa-only KPE sidecar and compare overlapping values
+      - name: Build season cumulative, recent-five, and player-level bridge
         run: |
-          python scripts/build_kte_genoa_player_bridge_v2.py \
-            --archive artifacts/genoa \
-            --kte data/training/2023-24/italy/training_dataset_model.csv \
-            --out artifacts/kte_genoa_kpe_bridge.csv \
+          python scripts/build_kte_genoa_player_bridge_v2.py \\
+            --archive artifacts/genoa \\
+            --kte data/training/2023-24/italy/training_dataset_model.csv \\
+            --out artifacts/kte_genoa_kpe_match_bridge.csv \\
+            --players-out artifacts/kte_genoa_kpe_player_history.csv \\
             --audit artifacts/kte_genoa_kpe_bridge_audit.json
-      - name: Train Italy baseline and Genoa-enriched experimental model
-        run: |
-          python scripts/train_kte_italy_genoa_experimental.py \
-            --kte data/training/2023-24/italy/training_dataset_model.csv \
-            --sidecar artifacts/kte_genoa_kpe_bridge.csv \
-            --report artifacts/kte_training_report.json \
-            --models artifacts/models
-      - uses: actions/upload-artifact@v4
+      - name: Upload bridge and audit only (training intentionally not started)
+        uses: actions/upload-artifact@v4
         with:
-          name: kte-italy-genoa-kpe-training-experimental
+          name: kte-genoa-kpe-season-player-bridge-audit
           path: |
-            artifacts/kte_genoa_kpe_bridge.csv
+            artifacts/kte_genoa_kpe_match_bridge.csv
+            artifacts/kte_genoa_kpe_player_history.csv
             artifacts/kte_genoa_kpe_bridge_audit.json
-            artifacts/kte_training_report.json
-            artifacts/models/*.joblib
           if-no-files-found: error
