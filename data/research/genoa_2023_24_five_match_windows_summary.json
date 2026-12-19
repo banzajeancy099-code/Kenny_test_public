@@ -1,0 +1,32 @@
+{
+  "status": "DESCRIPTIVE_ONLY_NOT_TRAINING",
+  "season": "2023/24",
+  "club": "Genoa",
+  "competition": "Serie A",
+  "workflow_run_id": 50462976944,
+  "workflow_url": "https://github.com/banzajeancy099-code/Kenny_test_public/actions/runs/50462976944",
+  "source": "https://www.football-data.co.uk/mmz4281/2324/I1.csv",
+  "genoa_matches_loaded": 38,
+  "players_with_debut_date_checked": 11,
+  "players_with_windows": 11,
+  "window_definition": {
+    "before": "Five immediately preceding Genoa Serie A matches, strictly before the debut fixture",
+    "debut_fixture": "Reported separately",
+    "after": "Five immediately following Genoa Serie A matches, strictly after the debut fixture"
+  },
+  "limitations": [
+    "Team results are not player-on-pitch exposure; minutes, injuries, and availability are not controlled.",
+    "Windows overlap and are not independent observations.",
+    "Opponent strength, coach, venue mix, schedule congestion, and squad changes are not adjusted.",
+    "Debut dates are sporting markers, not proof of legal registration dates.",
+    "The 704 and legacy-859 source scopes remain separate."
+  ],
+  "integrity": {
+    "odds_used": false,
+    "h2h_used": false,
+    "friendlies_used": false,
+    "database_writes": false,
+    "model_training": false,
+    "deployment": false
+  }
+}
