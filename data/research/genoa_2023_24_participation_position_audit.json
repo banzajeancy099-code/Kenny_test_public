@@ -1,0 +1,86 @@
+{
+  "audit": "genoa_2023_24_participation_and_position",
+  "status": "STRUCTURAL_PARTICIPATION_CHECKS_PASS_POSITION_SEMANTICS_BLOCKED",
+  "source": {
+    "repository": "banzajeancy099-code/Kenny_test_public",
+    "branch": "kpe-bzzoiro-genoa-bench-audit",
+    "artifact_run_id": 50544970909,
+    "artifact_id": 17332731364,
+    "archive_member": "normalized/player_match_metrics_corrected.csv",
+    "scope": {
+      "team": "Genoa",
+      "team_id": 59,
+      "competition": "Serie A",
+      "league_id": 4,
+      "season": "2023/24"
+    }
+  },
+  "dataset": {
+    "rows": 858,
+    "columns": 68,
+    "unique_players": 41,
+    "matches": 38,
+    "played_rows": 578,
+    "unused_substitute_rows": 280,
+    "starter_rows": 418,
+    "position_code_counts": {
+      "M": 314,
+      "D": 268,
+      "F": 163,
+      "G": 113
+    }
+  },
+  "validated_checks": {
+    "unique_player_match_rows": true,
+    "all_rows_have_minutes": true,
+    "all_rows_have_position_code": true,
+    "all_rows_lineup_status_confirmed": true,
+    "played_rows_have_positive_minutes": true,
+    "zero_minute_rows_are_unused_substitutes": true,
+    "zero_minute_rows_are_not_starters": true,
+    "exactly_11_starters_per_match": true,
+    "negative_minutes": 0,
+    "minutes_above_90": 0,
+    "duplicate_player_match_rows": 0
+  },
+  "position_findings": {
+    "players_with_multiple_position_codes": 13,
+    "players_with_multiple_position_codes_details": [
+      {"player_id": 2596, "player_name": "Aarón Martín", "roster_position": "M", "match_codes": ["D", "M"]},
+      {"player_id": 2114, "player_name": "Alan Matturro", "roster_position": "M", "match_codes": ["D", "M"]},
+      {"player_id": 1333, "player_name": "Albert Guðmundsson", "roster_position": "F", "match_codes": ["F", "M"]},
+      {"player_id": 3281, "player_name": "Alessandro Vogliacco", "roster_position": "D", "match_codes": ["D", "M"]},
+      {"player_id": 735, "player_name": "Djed Spence", "roster_position": "M", "match_codes": ["D", "M"]},
+      {"player_id": 2591, "player_name": "Johan Vásquez", "roster_position": "D", "match_codes": ["D", "M"]},
+      {"player_id": 4031, "player_name": "Junior Messias", "roster_position": "M", "match_codes": ["F", "M"]},
+      {"player_id": 2004, "player_name": "Koni De Winter", "roster_position": "D", "match_codes": ["D", "M"]},
+      {"player_id": 2594, "player_name": "Morten Frendrup", "roster_position": "M", "match_codes": ["D", "M"]},
+      {"player_id": 29746, "player_name": "Ridgeciano Haps", "roster_position": "M", "match_codes": ["D", "M"]},
+      {"player_id": 2593, "player_name": "Ruslan Malinovskyi", "roster_position": "M", "match_codes": ["F", "M"]},
+      {"player_id": 12147, "player_name": "Silvan Hefti", "roster_position": "D", "match_codes": ["D", "M"]},
+      {"player_id": 2601, "player_name": "Stefano Sabelli", "roster_position": "M", "match_codes": ["D", "M"]}
+    ],
+    "appearances_role_non_null": 0,
+    "appearances_tactical_role_non_null": 0,
+    "individual_minutes_role_source": {
+      "NO_SPECIALISED_POSITION_EVIDENCE": 578
+    },
+    "interpretation": "position_code is a broad match-row category, not a certified tactical role. Multi-category player codes must not be treated as errors or silently collapsed to a single permanent position."
+  },
+  "certification_decision": {
+    "minutes_and_participation": "STRUCTURAL_CHECKS_PASSED_PENDING_EXTERNAL_SOURCE_SEMANTIC_CONFIRMATION",
+    "starting_lineups": "STRUCTURAL_CHECKS_PASSED_PENDING_EXTERNAL_SOURCE_SEMANTIC_CONFIRMATION",
+    "broad_position_code": "PARTIALLY_VALIDATED",
+    "tactical_position": "BLOCKED_NO_SPECIALISED_ROLE_EVIDENCE",
+    "kpe_role_based_evaluation": "DO_NOT_CERTIFY_YET"
+  },
+  "safeguards": {
+    "bzzoiro_api_calls": false,
+    "neon_writes": false,
+    "training": false,
+    "production_changes": false,
+    "odds_used": false,
+    "h2h_used": false,
+    "imputation": false
+  }
+}
