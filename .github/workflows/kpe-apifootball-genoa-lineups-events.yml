@@ -32,11 +32,11 @@ jobs:
           name: kpe-apifootball-genoa-2023-24-raw
           repository: banzajeancy099-code/Kenny_test_public
           run-id: 50494358978
-          github-token: \${{ secrets.KENNY_SOURCE_REPO_TOKEN }}
+          github-token: ${{ secrets.KENNY_SOURCE_REPO_TOKEN }}
           path: data/raw
       - name: Collect lineups and events with quota guard
         env:
-          NOM_DU_SECRET: \${{ secrets.NOM_DU_SECRET }}
+          NOM_DU_SECRET: ${{ secrets.NOM_DU_SECRET }}
         run: python src/kenny_player_evaluation/collect_apifootball_lineups_events.py
       - name: Upload independent endpoint captures
         if: always()
