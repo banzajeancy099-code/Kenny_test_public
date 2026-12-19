@@ -77,3 +77,20 @@ Le sous-ensemble Genoa de cette archive donne :
 Le fichier source original du classeur 1 427 mouvements / liste 704 arrivées n'a pas encore été retrouvé dans l'arborescence GitHub contrôlée. Il faut le retrouver ou le versionner avant de prétendre clôturer les 45 dossiers du Genoa. En attendant, les 30 lignes/25 joueurs sont uniquement un périmètre alternatif documenté et restent non certifiés.
 
 **Décision maintenue : PARTIEL — aucune ligne autorisée KTE.**
+
+
+## Premières apparitions supplémentaires — périmètre alternatif 859 lignes
+
+Le rapprochement des journaux FBref a permis d'ajouter trois joueurs présents dans l'extrait alternatif 30 lignes / 25 joueurs :
+- Johan Vásquez : 19/08/2023 contre Fiorentina, 32 minutes.
+- Davide Biraschi : 19/08/2023 contre Fiorentina, 90 minutes.
+- Pablo Galdames : 26/11/2023 contre Frosinone, 3 minutes. Le journal indique qu'il était dans le groupe mais n'avait pas joué contre Roma le 28/09; le 26/11 est sa première apparition avec minutes positives dans ce journal.
+
+Sources :
+- Vásquez : https://fbref.com/en/players/5eaed77a/matchlogs/2023-2024/c11/summary/Johan-Vasquez-Match-Logs
+- Biraschi : https://fbref.com/en/players/64cd167d/matchlogs/2023-2024/Davide-Biraschi-Match-Logs
+- Galdames : https://fbref.com/en/players/dd403465/matchlogs/2023-2024/c11/summary/Pablo-Galdames-Millan-Match-Logs
+
+Ces trois lignes sont marquées `LEGACY_859_SCOPE` dans le CSV : elles ne doivent pas être fusionnées silencieusement avec le périmètre historique 704/50/45 tant que le fichier source 704 n'est pas retrouvé.
+
+Le journal de Yayah Kallon montre une apparition de 4 minutes avec Hellas Verona contre Inter le 06/01/2024, et non une apparition avec Genoa. Cette ligne suggère une direction/counterparty à réconcilier; elle ne constitue pas une première apparition de Kallon pour Genoa. Source : https://fbref.com/en/players/f95f49d2/matchlogs/2023-2024/c11/summary/Yayah-Kallon-Match-Logs
