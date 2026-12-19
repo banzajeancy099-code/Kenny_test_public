@@ -1,0 +1,53 @@
+name: KPE API-Football Genoa identity and metrics audit
+
+on:
+  push:
+    branches:
+      - kpe-apifootball-genoa-2023-24
+    paths:
+      - "src/kenny_player_evaluation/audit_apifootball_genoa.py"
+      - ".github/workflows/kpe-apifootball-genoa-audit.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout isolated API-Football branch
+        uses: actions/checkout@v4
+        with:
+          ref: kpe-apifootball-genoa-2023-24
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Download the successful raw API-Football capture
+        uses: actions/download-artifact@v4
+        with:
+          name: kpe-apifootball-genoa-2023-24-raw
+          repository: banzajeancy099-code/Kenny_test_public
+          run-id: 50494358978
+          github-token: \${{ github.token }}
+          path: data/raw
+
+      - name: Run read-only identity, minutes, positions and metric audit
+        env:
+          KPE_RAW_DIR: data/raw
+          KPE_AUDIT_OUT: data/player_evaluation/audits/apifootball_genoa_2023_24
+        run: python src/kenny_player_evaluation/audit_apifootball_genoa.py
+
+      - name: Upload audit reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kpe-apifootball-genoa-2023-24-audit
+          path: data/player_evaluation/audits/apifootball_genoa_2023_24/
+          if-no-files-found: warn
+          retention-days: 30
