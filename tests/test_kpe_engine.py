@@ -36,3 +36,12 @@ def test_absent_stats_not_zero(tmp_path):
  assert player["role_profile"]
  assert all(value is None for value in player["role_profile"].values())
  assert "passes_completed_pct" not in player["role_profile"]
+
+
+def test_unknown_starter_status_is_not_false(tmp_path):
+ write(tmp_path/"players.csv",[{"player_id":"p1","name":"Player One","position":"striker"}])
+ write(tmp_path/"appearances.csv",[{"player_id":"p1","match_id":"m1","date":"2023-08-01","competition":"Serie A","team_id":"10","opponent":"A","minutes":"20","started":"","source_url":"x","observed_at":"2023-08-02T00:00:00Z"}])
+ r=build_report("Team","2023/24",tmp_path)
+ p=r["players"][0]
+ assert p["starts"]==0 and p["starts_known"]==0
+ assert r["quality"]["confirmed_lineup_appearances"]==0
