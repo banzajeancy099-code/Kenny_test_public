@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Convert the complete archived Genoa player-match matrix into KPE engine inputs.
 
-All 858 source rows are retained in the cohort-training dataset. The descriptive
+All 858 source rows are retained in the cohort-training dataset. Confirmed lineup position is used for roster display only when a player logged zero minutes. The descriptive
 player engine receives all 858 appearance records (including unused substitutes)
 and only positive-minute stat rows, so its own integrity checks do not mislabel
 unused substitutes as missing appearances.
@@ -52,6 +52,11 @@ def main():
         position="UNKNOWN"
         if ranked and total and ranked[0][1]/total>=0.50 and (len(ranked)==1 or ranked[0][1]>ranked[1][1]):
             position=ranked[0][0]
+        elif total == 0:
+            listed={str(x.get("position_code") or "").upper() for x in rows
+                    if str(x["player_id"])==pid and str(x.get("position_code") or "").upper() in {"G","D","M","F"}}
+            if len(listed)==1:
+                position=next(iter(listed))
         player_rows.append({"player_id":pid,"name":r.get("player_name") or "",
                             "position":position,"team_id":"59"})
 
