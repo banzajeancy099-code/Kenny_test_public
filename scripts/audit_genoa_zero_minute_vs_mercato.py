@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Offline reconciliation of Genoa 2023/24 zero-minute rows with mercato/debut records."""
+"""Offline reconciliation of Genoa 2023/24 zero-minute rows with mercato/debut records.
+
+The audit is descriptive only; it does not certify registration or authorize training.
+"""
 from __future__ import annotations
 import argparse,csv,json,re,unicodedata
 from collections import defaultdict,Counter
