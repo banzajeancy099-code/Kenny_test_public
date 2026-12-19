@@ -1,0 +1,39 @@
+name: KTE quarantined Genoa KPE bridge
+on:
+  workflow_dispatch:
+    inputs:
+      source_run_id:
+        description: Existing KPE Genoa artifact run ID
+        required: true
+        default: "50544970909"
+permissions:
+  actions: read
+  contents: read
+jobs:
+  build-bridge:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: kte-training-engines-test
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
+          run-id: ${{ inputs.source_run_id }}
+          name: kpe-genoa-2023-24-full-season-engine-output
+          path: artifacts/genoa
+      - name: Build quarantined KPE-to-KTE sidecar
+        run: |
+          python scripts/build_kte_genoa_player_bridge.py \
+            --archive artifacts/genoa/*.zip \
+            --kte data/training/2023-24/italy/training_dataset_model.csv \
+            --out artifacts/kte_genoa_kpe_bridge.csv \
+            --audit artifacts/kte_genoa_kpe_bridge_audit.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kte-genoa-kpe-bridge-quarantined
+          path: |
+            artifacts/kte_genoa_kpe_bridge.csv
+            artifacts/kte_genoa_kpe_bridge_audit.json
+          if-no-files-found: error
