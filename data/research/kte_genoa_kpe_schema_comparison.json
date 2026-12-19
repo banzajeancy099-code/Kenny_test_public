@@ -1,0 +1,106 @@
+{
+  "status": "SCHEMA_COMPARISON_COMPLETE_VALUE_LEVEL_VALIDATION_PENDING",
+  "branch": "kte-training-engines-test",
+  "kte_source": "data/training/2023-24/italy/training_dataset_model.csv",
+  "kte_rows": 380,
+  "kte_columns": 105,
+  "genoa_fixtures_matched": 38,
+  "bridge_rows": 38,
+  "bridge_metrics": 18,
+  "exact_existing_feature_mappings": [
+    [
+      "minutes",
+      "home/away_prior5_player_minutes_played_sum"
+    ],
+    [
+      "goals",
+      "home/away_prior5_player_goals_sum"
+    ],
+    [
+      "assists",
+      "home/away_prior5_player_goal_assist_sum"
+    ],
+    [
+      "shots",
+      "home/away_prior5_player_total_shots_sum"
+    ],
+    [
+      "shots_on_target",
+      "home/away_prior5_player_shots_on_target_sum"
+    ],
+    [
+      "key_passes",
+      "home/away_prior5_player_key_pass_sum"
+    ],
+    [
+      "duels_won",
+      "home/away_prior5_player_duel_won_sum"
+    ],
+    [
+      "tackles",
+      "home/away_prior5_player_total_tackle_sum"
+    ],
+    [
+      "interceptions",
+      "home/away_prior5_player_interception_sum"
+    ],
+    [
+      "ball_recoveries",
+      "home/away_prior5_player_ball_recovery_sum"
+    ],
+    [
+      "big_chances_created",
+      "home/away_prior5_player_big_chance_created_sum"
+    ],
+    [
+      "big_chances_missed",
+      "home/away_prior5_player_big_chance_missed_sum"
+    ],
+    [
+      "xg",
+      "home/away_prior5_player_expected_goals_sum"
+    ],
+    [
+      "xa",
+      "home/away_prior5_player_expected_assists_sum"
+    ],
+    [
+      "passes_total",
+      "home/away_prior5_player_total_pass_sum"
+    ]
+  ],
+  "candidate_new_features": [
+    {
+      "source": "passes_completed",
+      "status": "CANDIDATE_NEW",
+      "note": "KTE has no equivalent player-level completed-pass sum; do not alias to team accurate passes without semantic validation."
+    },
+    {
+      "source": "tackles_won",
+      "status": "CANDIDATE_NEW",
+      "note": "KTE has total tackles but no player-level tackles-won sum."
+    },
+    {
+      "source": "clearances",
+      "status": "CANDIDATE_NEW",
+      "note": "KTE has team-level clearances average but no player-level clearances sum."
+    }
+  ],
+  "important_non_equivalences": [
+    "player passes_completed is not automatically equivalent to team accurate_passes_avg",
+    "player clearances sum is not equivalent to team clearances average",
+    "KPE lookback sums across player rows may differ from KTE's provider/source aggregation and must be compared numerically before replacement",
+    "xG/xA null coverage is not evidence of zero"
+  ],
+  "decisions": {
+    "do_not_append_duplicate_15_features": true,
+    "do_not_overwrite_existing_kte_features": true,
+    "preserve_original_380_match_rows": true,
+    "no_training": true,
+    "no_neon_writes": true,
+    "no_provider_api_calls": true,
+    "temporal_h3_certified": false,
+    "value_level_comparison_pending": true
+  },
+  "next_gate": "Obtain a value-level comparison of the 38 Genoa rows for all 15 overlapping metrics; resolve source definitions and H-3 availability before any merge."
+}
