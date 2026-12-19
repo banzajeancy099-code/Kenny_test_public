@@ -530,3 +530,110 @@ Sources de recoupement :
 - Dépôts FIGC individuels certifiés : 0; visas d'exécutivité certifiés : 0.
 - Lignes autorisées pour KTE : 0.
 - Les deux clubs restent en QUARANTAINE.
+
+
+## FC Internazionale Milano — première passe de contrôle des lignes 825–925
+
+### Arrivées et statut contractuel
+- Benjamin Pavard — Bayern → Inter, acquisition définitive (annonce officielle 30/08/2023).
+- Yann Aurel Bisseck — Aarhus → Inter, acquisition définitive.
+- Yann Sommer — Bayern → Inter, acquisition définitive.
+- Davide Frattesi — Sassuolo → Inter : prêt initial avec obligation d'achat conditionnelle; les états financiers Inter indiquent que les conditions se sont réalisées après le 02/02/2024. Ne pas coder comme achat définitif dès la première date d'annonce.
+- Marcus Thuram — arrivée libre, pas de transfert payant.
+- Davy Klaassen — Ajax → Inter, arrivée libre/acquisition sans indemnité de transfert.
+- Juan Cuadrado et Alexis Sánchez — arrivées libres; ne pas les confondre avec les transferts payants.
+- Francesco Acerbi et Kristjan Asllani — leur présence dans l'inventaire comme arrivées de 2023/24 correspond à la conversion/confirmation définitive d'une période antérieure, non à leur première arrivée sportive au club.
+- Carlos Augusto — Monza → Inter en prêt avec obligation conditionnelle; les comptes annuels précisent que la condition s'est réalisée en fin de saison.
+- Marko Arnautović — Bologna → Inter en prêt avec obligation conditionnelle déclenchée au premier point obtenu après le 05/02/2024; ne pas coder achat définitif avant cette condition.
+- Emil Audero — Sampdoria → Inter en prêt avec obligation conditionnelle; les comptes annuels indiquent que les conditions ne se sont pas réalisées.
+- Raffaele Di Gennaro — enregistrement libre depuis Gubbio; opération à distinguer des transferts payants.
+- Tajon Buchanan — Club Brugge → Inter, acquisition définitive le 05/01/2024.
+- Samuele Mulattieri, Pinamonti, Pirola, Satriano, Fabbian, Lazaro, Males, Vanheusden, Colidio, Radu, Esposito, Salcedo, Stanković, Oristanio et autres joueurs des lignes 832, 842–872 : plusieurs sont des retours de prêt, des droits déjà détenus par Inter, des prêts sortants/retours ou des opérations de l'équipe de jeunes; ne pas les assimiler à des arrivées première équipe 2023/24 sans reconstruire chaque chaîne.
+- La ligne 843 Stefano Sensi depuis Monza est erronée comme arrivée permanente : il est resté sous contrat Inter et a été prêté à Monza en 2023/24; la ligne doit être requalifiée.
+- La ligne 845 Martín Satriano depuis Empoli est un retour de prêt puis un nouveau prêt à Brest; ne pas le compter comme recrue de l'équipe première.
+- Les lignes 856 Eddie Salcedo depuis Eldense et 861 Gabriel Brazão depuis Ternana contiennent des provenances/étapes incompatibles avec le statut de joueur appartenant à Inter; à reconstituer.
+
+### Départs et corrections
+- André Onana → Manchester United; Marcelo Brozović → Al-Nassr; Robin Gosens → Union Berlin; Milan Škriniar → PSG; Edin Džeko → Fenerbahçe; Roberto Gagliardini et Danilo D'Ambrosio → Monza (départs libres); Dalbert → Internacional; Alex Cordaz et Samir Handanović : fins de contrat/retraite ou départs libres, pas transferts payants.
+- Giovanni Fabbian → Bologna, Samuele Mulattieri → Sassuolo, Lorenzo Pirola → Salernitana, Facundo Colidio → River Plate, Valentino Lazaro → Torino, Darian Males → Young Boys : cessions définitives selon les états financiers d'Inter; plusieurs lignes sont mal associées à des saisons précédentes et doivent être distinguées des fins de prêt.
+- Joaquín Correa → Marseille : prêt, non vente définitive.
+- Lucien Agoumé → Sevilla (janvier 2024), Eddie Salcedo → Lecco (janvier 2024), Tajon Buchanan arrive en janvier, Franco Carboni → Ternana et Filip Stanković → Sampdoria : mouvements d'hiver; conserver la date et le type de chaque opération.
+- Valentín Carboni → Monza : prêt, non transfert définitif.
+- Ionuț Radu → Bournemouth : prêt, pas cession définitive.
+- Sebastiano Esposito → Sampdoria et Filip Stanković → Sampdoria : prêts; la ligne 904 ne doit pas être confondue avec une vente.
+- Gaetano Oristanio → Cagliari : prêt; il s'agit d'une sortie temporaire.
+- La ligne 923 Kristjan Asllani vers Empoli est une direction erronée : Asllani est joueur de l'Inter durant 2023/24.
+- Les lignes 918–921 décrivent des fins de contrat/départs libres, non des ventes; les lignes 907–917 sont majoritairement des prêts et mouvements de jeunes.
+- Les lignes 924–925 sur Bellanova et Acerbi sont des séquences antérieures/retours et ne doivent pas être considérées comme départ/retour de la saison sans dates précises.
+
+### Contrôle des preuves
+- L'archive officielle Inter liste les communiqués de transfert, dont Buchanan (05/01/2024), Klaassen (01/09/2023), Pavard (30/08/2023) et Alexis Sánchez (26/08/2023). Ces dates sont des dates de communication publique.
+- Les états financiers consolidés Inter au 30/06/2024 distinguent explicitement les acquisitions définitives, les prêts conditionnels et les conditions devenues ou non réalisées pour Frattesi, Carlos Augusto, Arnautović et Audero. Ils ne donnent pas les reçus individuels de dépôt FIGC.
+- Le tableau FIGC des transactions d'intermédiaires contient des dates liées à des intermédiaires (ex. Pavard, Arnautović, Carlos Augusto), mais ne constitue pas le registre individuel de tesseramento ni la preuve du visa d'exécutivité.
+- Dépôts FIGC individuels certifiés : 0.
+- Visas d'exécutivité certifiés : 0.
+- Lignes libérées pour KTE : 0.
+- Statut Inter : QUARANTAINE.
+
+Sources de recoupement :
+- Inter, archive officielle des mouvements 2023/24 : https://www.inter.it/en/archive/2023-2024?category=transfer-news
+- Inter, états financiers consolidés au 30/06/2024 : https://www.inter.it/media/downloads/2024/2024_10_29_13_30_335.%20FC%20Inter%20Group_%20FY24%20Annual%20Financial%20Statements_ENG%20Translation.pdf
+- UEFA, récapitulatif de l'effectif et du mercato Inter 2023/24 : https://www.uefa.com/news-media/mediaservices/informationkits/competitions/uefachampionsleague/2024/match/2039105/
+- FIGC, tableau des transactions d'intermédiaires 2023/2024 : https://www.figc.it/media/229562/serie-a-transazioni-2023.pdf
+
+## Juventus FC — première passe de contrôle des lignes 926–980
+
+### Arrivées et statut contractuel
+- Timothy Weah — Lille → Juventus, acquisition définitive de l'été 2023.
+- Facundo González — Valencia Mestalla → Juventus, acquisition définitive; prêt à Sampdoria ensuite.
+- Tiago Djaló — Lille → Juventus, acquisition définitive en janvier 2024 (communiqué officiel du club).
+- Carlos Alcaraz — Southampton → Juventus, prêt avec option en janvier 2024.
+- Manuel Locatelli — Sassuolo → Juventus : l'inventaire le traite comme arrivée de 2023/24, mais il était déjà au club depuis 2021 en prêt; 2023 correspond à l'exercice de l'option/achat définitif, pas à sa première arrivée.
+- Arkadiusz Milik — Marseille → Juventus : option d'achat définitif exercée en 2023, après le prêt de 2022/23; conversion contractuelle, pas nouvelle arrivée sportive.
+- Moise Kean — Everton → Juventus : retour de prêt/achat antérieur, pas une recrue de la fenêtre 2023/24.
+- Hans Nicolussi Caviglia, Kenan Yıldız et Dean Huijsen : promotions/intégrations depuis la structure Juventus Next Gen, non transferts externes. Huijsen est prêté à Roma en janvier 2024.
+- Marley Aké, Filippo Ranocchia, Gianluca Frabotta, Stefano Gori, Marko Pjaca et autres lignes 945–952 : retours de prêts ou séquences de prêts; ne pas les compter comme nouveaux renforts première équipe.
+- La ligne 936 Dejan Kulusevski est une mauvaise arrivée 2023/24 : il était à Tottenham depuis 2022 et le transfert définitif a été conclu en 2023; c'est une opération antérieure à la saison auditée.
+- Denis Zakaria et Weston McKennie : retours/cessions de prêts, puis McKennie reste dans l'effectif 2023/24; ne pas les traiter comme nouvelles recrues externes.
+- Nicolò Rovella, Arthur, Andrea Cambiaso, Radu Drăgușin, Koni De Winter : lignes qui reflètent des retours ou des joueurs déjà sous contrat, immédiatement prêtés/affectés ailleurs; distinguer la propriété des droits, l'inscription à l'effectif et le prêt sortant.
+- La ligne 942 Drăgușin depuis Genoa est fausse pour 2023/24 : le joueur a quitté Juventus définitivement pour Genoa en 2022, puis Genoa l'a transféré à Tottenham en janvier 2024.
+- La ligne 943 Luca Pellegrini depuis Lazio correspond à un retour administratif avant prêt/cession à Lazio; ne pas compter comme renfort sportif.
+- La ligne 945/946 Filippo Ranocchia depuis Empoli/Monza décrit une chaîne de prêt et de retour; le communiqué Juventus de janvier 2024 confirme ensuite la cession définitive à Palermo.
+- Les lignes 947/949 Marley Aké décrivent des étapes distinctes (retour de Dijon, prêt à Udinese, puis transfert temporaire à Yverdon); pas deux acquisitions.
+- Les lignes 950/951 Frabotta décrivent les retours de prêt depuis Lecce/Bari et ne doivent pas être comptées comme acquisitions 2023/24.
+
+### Départs et corrections
+- Leonardo Bonucci → Union Berlin, Denis Zakaria → Monaco, Dejan Kulusevski → Tottenham, Marko Pjaca → Rijeka, Ángel Di María → Benfica, Juan Cuadrado → Inter et Leandro Paredes → PSG : départs à dater selon la fenêtre réelle; plusieurs sont des opérations de l'été 2023, d'autres des contrats arrivés à terme.
+- Nicolò Rovella et Luca Pellegrini → Lazio : prêts/cessions temporaires avec obligation, pas ventes ordinaires; Juventus les a explicitement décrits comme prêts de deux ans avec obligation d'achat.
+- Enzo Barrenechea, Matías Soulé et Kaio Jorge → Frosinone : prêts; les communiqués officiels Juventus les qualifient de cessions temporaires.
+- Dean Huijsen → Roma : prêt en janvier 2024.
+- Arthur → Fiorentina : prêt avec option, pas vente définitive.
+- Filippo Ranocchia → Empoli puis retour/cession définitive à Palermo en janvier : deux étapes séparées, pas un départ simple à Empoli sur toute la saison.
+- Koni De Winter → Genoa : transfert/cession définitive en 2023, mais le joueur avait été prêté à Empoli en 2022/23; ne pas reconstruire la ligne comme un départ direct depuis l'équipe première 2023/24 sans date.
+- Facundo González → Sampdoria : prêt, non vente définitive.
+- Gianluca Frabotta → Bari puis Cosenza : étapes successives de prêt, non doublon de vente.
+- Moise Kean vers Everton, Manuel Locatelli vers Sassuolo, Arkadiusz Milik vers Marseille et les lignes 977–980 sont des directions inversées/retours contractuels incorrects : ces joueurs appartiennent à Juventus durant 2023/24.
+- Les lignes 953–980 contiennent ainsi des transferts réels, des prêts sortants, des retours et plusieurs destinations erronées; ne pas les utiliser sans reconstitution matchée à la date.
+
+### Contrôle des preuves
+- Juventus publie un récapitulatif officiel de la fenêtre estivale 2023, qui identifie explicitement les prêts de Soulé, Barrenechea, Kaio Jorge, les opérations de Weah, et les départs de Bonucci, Zakaria et Pjaca.
+- Le récapitulatif officiel de la fenêtre hivernale du 02/02/2024 identifie Alcaraz en prêt avec option, Djaló en acquisition définitive, Huijsen en prêt à Roma et Ranocchia définitivement à Palermo après fin de prêt à Empoli.
+- Ces listes officielles établissent les modalités annoncées, pas l'horodatage individuel du dépôt FIGC et du visa d'exécutivité.
+- Dépôts FIGC individuels certifiés : 0.
+- Visas d'exécutivité certifiés : 0.
+- Lignes libérées pour KTE : 0.
+- Statut Juventus : QUARANTAINE.
+
+Sources de recoupement :
+- Juventus, récapitulatif officiel du mercato estival 2023 : https://www.juventus.com/en/news/articles/2023-2024-transfer-window-re-cap
+- Juventus, récapitulatif officiel du mercato hivernal 2024 : https://www.juventus.com/en/news/articles/recap-of-2023-24-s-winter-transfer-market
+- Juventus, récapitulatif officiel italien été 2023 : https://www.juventus.com/it/news/articoli/recap-tutti-i-movimenti-del-mercato-maschile-2023-2024
+- Juventus, récapitulatif officiel italien hiver 2024 : https://www.juventus.com/it/news/articoli/mercato-juventus-tutti-i-movimenti
+- FIGC, tableau des transactions d'intermédiaires 2023/2024 : https://www.figc.it/media/229562/serie-a-transazioni-2023.pdf
+
+### Bilan combiné Inter + Juventus
+- Lignes contrôlées : Inter 825–925 (101 lignes); Juventus 926–980 (55 lignes).
+- Ces deux audits sont des premières passes de correction de chronologie, de direction et de nature des mouvements, non des certifications juridiques individuelles.
+- Dépôts FIGC individuels certifiés : 0; visas d'exécutivité certifiés : 0.
+- Lignes autorisées pour KTE : 0.
+- Les deux clubs restent en QUARANTAINE.
