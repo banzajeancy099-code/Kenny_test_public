@@ -293,7 +293,9 @@ def main():
         "ambiguous_players": ambiguous_players,
         "unresolved": unresolved,
     }
-    (outdir / "bzzoiro_missing_only_merge_audit.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    report_json = json.dumps(report, ensure_ascii=False, indent=2)
+    (outdir / "bzzoiro_missing_only_merge_audit.json").write_text(report_json, encoding="utf-8")
+    (args.output.parent / "merge_audit.json").write_text(report_json, encoding="utf-8")
     with zipfile.ZipFile(args.output, "w", compression=zipfile.ZIP_DEFLATED) as z:
         for path in sorted(outdir.iterdir()):
             if path.is_file():
