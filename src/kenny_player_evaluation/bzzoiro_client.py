@@ -90,12 +90,23 @@ class BzzoiroClient:
             offset += len(results)
             self.sleep(0.05)
 
-    def find_team(self, team_name):
+    def find_team_candidates(self, team_name):
         rows = self.list_all("/teams/", {"name": team_name, "gender": "M"})
         exact = [r for r in rows if str(r.get("name","")).casefold() == team_name.casefold()]
-        matches = exact or rows
+        return exact or rows
+
+    def find_team(self, team_name):
+        matches = self.find_team_candidates(team_name)
         if len(matches) != 1:
-            raise BzzoiroError(f"Équipe non résolue sans ambiguïté pour '{team_name}' : {len(matches)} correspondances.")
+            candidates = [
+                {"id": row.get("id"), "name": row.get("name"),
+                 "country": row.get("country"), "country_name": row.get("country_name")}
+                for row in matches
+            ]
+            raise BzzoiroError(
+                f"Équipe non résolue sans ambiguïté pour '{team_name}' : "
+                f"{len(matches)} correspondances; candidats={json.dumps(candidates, ensure_ascii=False)}"
+            )
         return matches[0]
 
     def list_team_matches(self, team_id, league_id, date_from, date_to):
@@ -133,11 +144,42 @@ def _player_fields(row):
 
 def collect_genoa_season(client, team_name="Genoa", league_id=4):
     """Collect Serie A match-by-match minutes for the 2023/24 season."""
-    team = client.find_team(team_name)
+    candidates = client.find_team_candidates(team_name)
+    if not candidates:
+        raise BzzoiroError(f"Aucune équipe trouvée pour '{team_name}'.")
+    if len(candidates) == 1:
+        team = candidates[0]
+        matches = None
+    else:
+        # Resolve duplicate names only through actual participation in the
+        # requested competition and season. Never select the first API result.
+        eligible = []
+        for candidate in candidates:
+            candidate_id = candidate.get("id")
+            if not isinstance(candidate_id, int):
+                continue
+            candidate_matches = client.list_team_matches(
+                candidate_id, league_id, "2023-08-01", "2024-06-30"
+            )
+            if candidate_matches:
+                eligible.append((candidate, candidate_matches))
+        if len(eligible) != 1:
+            details = [
+                {"id": row.get("id"), "name": row.get("name"),
+                 "matches_in_requested_competition": len(rows)}
+                for row, rows in eligible
+            ]
+            raise BzzoiroError(
+                f"Impossible de départager '{team_name}' pour league_id={league_id}, "
+                f"saison 2023/24 : {len(eligible)} candidat(s) avec matchs. "
+                f"Détails={json.dumps(details, ensure_ascii=False)}"
+            )
+        team, matches = eligible[0]
     team_id = team.get("id")
     if not isinstance(team_id, int):
-        raise BzzoiroError("Identifiant Genoa invalide.")
-    matches = client.list_team_matches(team_id, league_id, "2023-08-01", "2024-06-30")
+        raise BzzoiroError("Identifiant équipe invalide.")
+    if matches is None:
+        matches = client.list_team_matches(team_id, league_id, "2023-08-01", "2024-06-30")
     players, appearances, stats = {}, [], []
     observed_at = datetime.now(timezone.utc).isoformat()
     for event in matches:
