@@ -1,0 +1,191 @@
+from __future__ import annotations
+import json, os, time, urllib.error, urllib.parse, urllib.request
+from datetime import datetime, timezone
+
+BASE_URL = "https://sports.bzzoiro.com/api/v2"
+PAGE_SIZE = 200
+TIMEOUT = 30
+
+class BzzoiroError(RuntimeError):
+    pass
+
+class BzzoiroClient:
+    """Read-only Bzzoiro v2 client. Never requests odds or prediction endpoints."""
+    def __init__(self, api_key=None, backup_key=None, opener=None, sleep=time.sleep):
+        self.api_key = api_key or os.environ.get("BZZOIRO_API_KEY_5") or os.environ.get("BZZOIRO_API_KEY")
+        self.backup_key = backup_key or os.environ.get("BZZOIRO_API_KEY")
+        self.opener = opener or urllib.request.urlopen
+        self.sleep = sleep
+        if not self.api_key:
+            raise BzzoiroError("Clé Bzzoiro absente : BZZOIRO_API_KEY_5 ou BZZOIRO_API_KEY.")
+
+    def get(self, path, params=None):
+        query = urllib.parse.urlencode(params or {})
+        url = BASE_URL + path + (("?" + query) if query else "")
+        keys = [self.api_key]
+        if self.backup_key and self.backup_key != self.api_key:
+            keys.append(self.backup_key)
+        last = None
+        for key in keys:
+            for attempt in range(5):
+                req = urllib.request.Request(url, headers={
+                    "Authorization": "Token " + key,
+                    "Accept": "application/json",
+                    "User-Agent": "Kenny-KPE/0.1",
+                })
+                try:
+                    with self.opener(req, timeout=TIMEOUT) as response:
+                        payload = json.loads(response.read().decode("utf-8"))
+                    if not isinstance(payload, dict):
+                        raise BzzoiroError("Réponse JSON non-objet.")
+                    return payload
+                except urllib.error.HTTPError as exc:
+                    last = exc
+                    if exc.code in (401, 403):
+                        break
+                    if exc.code == 429 or 500 <= exc.code <= 599:
+                        if exc.code == 429 and key != keys[-1]:
+                            break
+                        if attempt < 4:
+                            retry = exc.headers.get("Retry-After") if exc.headers else None
+                            try: delay = float(retry) if retry else min(30, 2 ** attempt)
+                            except (TypeError, ValueError): delay = min(30, 2 ** attempt)
+                            self.sleep(max(0.2, min(60, delay)))
+                            continue
+                    raise BzzoiroError(f"Bzzoiro HTTP {exc.code} sur {path}") from exc
+                except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as exc:
+                    last = exc
+                    if attempt < 4:
+                        self.sleep(min(30, 2 ** attempt))
+                        continue
+                    break
+        if isinstance(last, urllib.error.HTTPError):
+            raise BzzoiroError(f"Bzzoiro HTTP {last.code} après tentatives") from last
+        raise BzzoiroError("Communication Bzzoiro impossible après tentatives") from last
+
+    def list_all(self, path, params=None):
+        rows, seen = [], set()
+        offset, expected = 0, None
+        while True:
+            query = dict(params or {})
+            query.update({"limit": PAGE_SIZE, "offset": offset})
+            page = self.get(path, query)
+            count = page.get("count")
+            results = page.get("results")
+            if type(count) is not int or count < 0 or not isinstance(results, list):
+                raise BzzoiroError(f"Pagination invalide pour {path} à offset={offset}")
+            if expected is None: expected = count
+            elif count != expected: raise BzzoiroError(f"Le count a changé pendant la pagination de {path}")
+            if not results and offset < expected:
+                raise BzzoiroError(f"Page vide avant la fin annoncée pour {path}")
+            for row in results:
+                if not isinstance(row, dict) or row.get("id") is None:
+                    raise BzzoiroError(f"Enregistrement invalide dans {path}")
+                identity = str(row["id"])
+                if identity in seen: raise BzzoiroError(f"Doublon {identity} dans {path}")
+                seen.add(identity); rows.append(row)
+            if len(rows) > expected: raise BzzoiroError(f"Sur-collecte dans {path}")
+            if len(rows) == expected: return rows
+            if not results: return rows
+            offset += len(results)
+            self.sleep(0.05)
+
+    def find_team(self, team_name):
+        rows = self.list_all("/teams/", {"name": team_name, "gender": "M"})
+        exact = [r for r in rows if str(r.get("name","")).casefold() == team_name.casefold()]
+        matches = exact or rows
+        if len(matches) != 1:
+            raise BzzoiroError(f"Équipe non résolue sans ambiguïté pour '{team_name}' : {len(matches)} correspondances.")
+        return matches[0]
+
+    def list_team_matches(self, team_id, league_id, date_from, date_to):
+        if date_from > date_to: raise ValueError("Période inversée.")
+        rows = self.list_all("/events/", {
+            "team_id": team_id, "league_id": league_id,
+            "date_from": date_from, "date_to": date_to, "status": "finished",
+        })
+        clean = []
+        for row in rows:
+            if row.get("status") not in ("finished", "FT", "full_time", None):
+                continue
+            if team_id not in (row.get("home_team_id"), row.get("away_team_id")):
+                raise BzzoiroError(f"Match {row.get('id')} retourné pour une autre équipe.")
+            if row.get("league_id") not in (None, league_id):
+                raise BzzoiroError(f"Match {row.get('id')} hors compétition demandée.")
+            clean.append(row)
+        return clean
+
+    def get_match_player_stats(self, event_id):
+        payload = self.get(f"/events/{event_id}/player-stats/")
+        for key in ("results", "players", "player_stats"):
+            if isinstance(payload.get(key), list):
+                return payload[key]
+        if isinstance(payload.get("stats"), list):
+            return payload["stats"]
+        raise BzzoiroError(f"Réponse player-stats non reconnue pour événement {event_id}.")
+
+def _player_fields(row):
+    player = row.get("player") if isinstance(row.get("player"), dict) else {}
+    player_id = row.get("player_id", player.get("id", row.get("id")))
+    name = row.get("player_name", player.get("name", row.get("name", "")))
+    position = row.get("position", row.get("specific_position", player.get("specific_position", player.get("position", ""))))
+    return player_id, name, position
+
+def collect_genoa_season(client, team_name="Genoa", league_id=4):
+    """Collect Serie A match-by-match minutes for the 2023/24 season."""
+    team = client.find_team(team_name)
+    team_id = team.get("id")
+    if not isinstance(team_id, int):
+        raise BzzoiroError("Identifiant Genoa invalide.")
+    matches = client.list_team_matches(team_id, league_id, "2023-08-01", "2024-06-30")
+    players, appearances, stats = {}, [], []
+    observed_at = datetime.now(timezone.utc).isoformat()
+    for event in matches:
+        event_id = event["id"]
+        rows = client.get_match_player_stats(event_id)
+        event_date = str(event.get("event_date", event.get("date", "")))[:10]
+        home = event.get("home_team_name", event.get("home_team", ""))
+        away = event.get("away_team_name", event.get("away_team", ""))
+        opponent = away if event.get("home_team_id") == team_id else home
+        for row in rows:
+            if not isinstance(row, dict): raise BzzoiroError(f"Joueur invalide dans événement {event_id}")
+            pid, name, position = _player_fields(row)
+            minutes = row.get("minutes_played")
+            if pid is None or not name:
+                raise BzzoiroError(f"Identité joueur absente dans événement {event_id}")
+            if minutes is None:
+                raise BzzoiroError(f"minutes_played absent pour joueur {pid}, événement {event_id}")
+            try: minutes = float(minutes)
+            except (TypeError, ValueError): raise BzzoiroError(f"minutes_played invalide pour joueur {pid}, événement {event_id}")
+            if minutes < 0 or minutes > 140: raise BzzoiroError(f"minutes_played hors plage pour joueur {pid}, événement {event_id}")
+            if minutes == 0: continue
+            pid = str(pid)
+            players.setdefault(pid, {"player_id": pid, "name": name, "position": position or ""})
+            if not players[pid]["position"] and position: players[pid]["position"] = position
+            appearances.append({
+                "player_id": pid, "match_id": str(event_id), "date": event_date,
+                "competition": "Serie A", "opponent": opponent, "minutes": minutes,
+                "started": str(row.get("started", row.get("is_starter", False))).lower() in {"1","true","yes"},
+                "source_url": f"{BASE_URL}/events/{event_id}/player-stats/",
+                "observed_at": observed_at,
+            })
+            stat = {"player_id": pid, "match_id": str(event_id)}
+            aliases = {
+                "goals":("goals",), "assists":("assists",), "shots":("shots", "total_shots"),
+                "interceptions":("interceptions",), "successful_dribbles":("successful_dribbles","dribbles_successful"),
+                "progressive_carries":("progressive_carries","ball_carries_progressive"),
+                "progressive_passes":("progressive_passes",), "line_breaking_passes":("line_breaking_passes",),
+                "shot_assists":("shot_assists","key_passes"), "crosses":("crosses",),
+                "aerial_duels_won":("aerial_duels_won",), "aerial_duels_total":("aerial_duels_total",),
+                "ground_duels_won":("ground_duels_won",), "ground_duels_total":("ground_duels_total",),
+                "passes_completed":("passes_completed",), "passes_attempted":("passes_attempted",),
+                "xg":("xg",), "xg_assisted":("xg_assisted","xa"),
+            }
+            for target, keys in aliases.items():
+                for key in keys:
+                    if key in row and row[key] is not None:
+                        stat[target] = row[key]; break
+            stats.append(stat)
+    if not matches: raise BzzoiroError("Aucun match Serie A trouvé pour Genoa entre les dates demandées.")
+    if not appearances: raise BzzoiroError("Aucune participation avec minutes positives trouvée; collecte refusée.")
+    return team, matches, list(players.values()), appearances, stats
