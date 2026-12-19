@@ -46,10 +46,14 @@ COUNT_METRICS = {
     "successful_dribbles", "progressive_carries", "progressive_passes",
     "line_breaking_passes", "shot_assists", "key_passes", "crosses",
     "aerial_duels_won", "aerial_duels_total", "ground_duels_won",
-    "ground_duels_total", "passes_completed", "passes_attempted",
+    "ground_duels_total", "duels_won", "duels_total", "tackles", "tackles_won",
+    "blocked_scoring_attempt", "outfielder_blocks", "fouls_committed", "fouls_drawn",
+    "yellow_cards", "red_cards", "big_chances_created", "total_contests", "contests_won",
+    "ball_recoveries", "dispossessed", "possession_lost", "offsides", "errors_lead_to_goal",
+    "passes_completed", "passes_attempted",
     "saves", "goals_conceded", "claims", "sweeper_actions", "shots_on_target_faced",
 }
-RATE_METRICS = {"xg", "xg_assisted"}
+RATE_METRICS = {"xg", "xa", "xg_assisted"}
 ALL_METRICS = COUNT_METRICS | RATE_METRICS
 PAIR_RATES = {
     "aerial_duels_won_pct": ("aerial_duels_won", "aerial_duels_total"),
