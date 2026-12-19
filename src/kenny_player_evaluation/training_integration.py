@@ -22,7 +22,7 @@ def _normalise(value: Any) -> str:
 
 
 def _profile_conclusion(dimensions: dict[str, dict[str, Any]]) -> str | None:
-    scored = [(key, value["score"]) for key, value in dimensions.items()
+    scored = [(key, value["score_0_100"]) for key, value in dimensions.items()
               if isinstance(value.get("score_0_100"), (int, float))]
     if not scored:
         return None
