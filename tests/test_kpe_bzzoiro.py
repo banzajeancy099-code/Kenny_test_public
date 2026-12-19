@@ -78,3 +78,25 @@ def test_duplicate_team_name_resolved_by_competition_participation():
  assert any("team_id=10" in url for url in calls)
  assert any("team_id=11" in url for url in calls)
 
+def test_unused_substitute_without_identity_is_ignored_before_identity_check():
+ def opener(req,timeout=0):
+  url=req.full_url
+  if "/teams/?" in url:
+   return Response({"count":1,"results":[{"id":10,"name":"Genoa"}]})
+  if "/events/?" in url:
+   return Response({"count":1,"results":[
+    {"id":77,"status":"finished","league_id":4,"home_team_id":10,
+     "away_team_id":20,"home_team_name":"Genoa","away_team_name":"Roma",
+     "event_date":"2023-08-19T18:30:00Z"}
+   ]})
+  if "/player-stats/" in url:
+   return Response({"players":[
+    {"player_id":1,"player_name":"Starter","position":"CM","minutes_played":90},
+    {"minutes_played":0,"player":None}
+   ]})
+  raise AssertionError(url)
+ client=BzzoiroClient(api_key="test",opener=opener,sleep=lambda _:None)
+ team,matches,players,apps,stats=collect_genoa_season(client)
+ assert len(players)==1 and players[0]["player_id"]=="1"
+ assert len(apps)==1 and apps[0]["minutes"]==90
+
