@@ -60,10 +60,10 @@ def main():
                 continue
             shot_count+=1
             key=(eid,str(shot["player_id"]))
-            values=shot_totals.setdefault(key,{"xg_measured":None,"xg_estimated":None,"xgot":None})
+            values=shot_totals.setdefault(key,{"xg_measured":None,"xg_estimated":None,"shotmap_xgot":None})
             xg_dest=("xg_measured" if shot.get("xg_estimated") is False else
                      "xg_estimated" if shot.get("xg_estimated") is True else None)
-            for source,dest in (("xg",xg_dest),("xgot","xgot")):
+            for source,dest in (("xg",xg_dest),("xgot","shotmap_xgot")):
                 value=shot.get(source)
                 if value is not None and dest:
                     values[dest]=(values[dest] or 0.0)+float(value)
@@ -104,7 +104,7 @@ def main():
                 row["bsd_rating_"+component]=breakdown.get(component)
             row["duels_total"]=(raw.get("duel_won")+raw.get("duel_lost")) if isinstance(raw.get("duel_won"),(int,float)) and isinstance(raw.get("duel_lost"),(int,float)) else None
             row["aerial_duels_total"]=(raw.get("aerial_won")+raw.get("aerial_lost")) if isinstance(raw.get("aerial_won"),(int,float)) and isinstance(raw.get("aerial_lost"),(int,float)) else None
-            row.update(shot_totals.get((eid,pid),{"xg_measured":None,"xg_estimated":None,"xgot":None}))
+            row.update(shot_totals.get((eid,pid),{"xg_measured":None,"xg_estimated":None,"shotmap_xgot":None}))
             rows.append(row)
     keys=[(str(r["event_id"]),str(r["player_id"])) for r in rows]
     assert len(keys)==len(set(keys)), "Duplicate event/player keys"
