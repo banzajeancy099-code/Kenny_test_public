@@ -1,0 +1,59 @@
+from __future__ import annotations
+
+import csv
+from pathlib import Path
+
+from kenny.kte.player_evaluation import build_report, ratio
+from kenny.kte.player_role_taxonomy import classify_position, normalize_role, normalize_tactical_role, resolve_dominant_role
+
+
+def _write(path: Path, rows: list[dict[str, str]]) -> None:
+    with path.open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=list(rows[0]))
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+def test_kte_player_engine_preserves_nulls_and_calculates_per90(tmp_path):
+    _write(tmp_path / "players.csv", [{"player_id":"p1","name":"Player","position":"centre-back"}])
+    _write(tmp_path / "appearances.csv", [
+        {"player_id":"p1","match_id":"m1","date":"2023-08-01","competition":"Serie A","opponent":"A","minutes":"90","started":"true"},
+        {"player_id":"p1","match_id":"m2","date":"2023-08-08","competition":"Serie A","opponent":"B","minutes":"45","started":"false"},
+    ])
+    _write(tmp_path / "player_match_stats.csv", [
+        {"player_id":"p1","match_id":"m1","interceptions":"2","passes_completed":"40","passes_attempted":"50"},
+        {"player_id":"p1","match_id":"m2","interceptions":"1","passes_completed":"20","passes_attempted":"25"},
+    ])
+    player = build_report("Genoa", "2023/24", tmp_path)["players"][0]
+    assert player["per90"]["interceptions"] == 2.0
+    assert player["efficiency_rates"]["passes_completed_pct"] == 80.0
+    assert player["data_coverage"]["xg"]["observed_matches"] == 0
+    assert "xg" not in player["season_observed_totals"]
+
+
+def test_kte_player_engine_quality_blocks_duplicate_appearances(tmp_path):
+    _write(tmp_path / "players.csv", [{"player_id":"p1","name":"Player","position":"ST"}])
+    app = {"player_id":"p1","match_id":"m1","minutes":"90"}
+    _write(tmp_path / "appearances.csv", [app, app])
+    _write(tmp_path / "player_match_stats.csv", [{"player_id":"p1","match_id":"m1","goals":"1"}])
+    report = build_report("Genoa", "2023/24", tmp_path)
+    assert report["status"] == "DATA_QUALITY_REVIEW_REQUIRED"
+    assert len(report["quality"]["duplicate_player_match_pairs"]) == 1
+
+
+def test_kte_role_taxonomy_separates_family_specialised_and_tactical():
+    assert classify_position("M")["position_family"] == "midfielder"
+    assert normalize_role("milieu défensif") == "defensive_midfielder"
+    assert normalize_role("regista") == "unclassified"
+    assert normalize_tactical_role("regista") == "deep_lying_playmaker"
+    resolved = resolve_dominant_role([
+        {"role":"central_midfielder","tactical_role":"deep_lying_playmaker","minutes":900}
+    ])
+    assert resolved["dominant_role"] == "central_midfielder"
+    assert resolved["dominant_tactical_role"] == "deep_lying_playmaker"
+
+
+def test_kte_ratio_requires_valid_denominator():
+    assert ratio(2, None) is None
+    assert ratio(2, 0) is None
+    assert ratio(2, 4) == 50.0
