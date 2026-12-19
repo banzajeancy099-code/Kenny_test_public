@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build Genoa-only prior-five KPE sidecar and compare overlaps with KTE.
+"""Build Genoa-only prior-five KPE sidecar and compare overlaps with KTE (v2.1).
 
 Uses only Genoa Serie A fixtures from the archived KPE dataset. No API calls,
 database writes, odds, H2H, or imputation. Calendar-date cutoff excludes same-day
