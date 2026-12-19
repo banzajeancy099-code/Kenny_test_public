@@ -50,7 +50,7 @@ def main():
         ranked=sorted(groups.items(), key=lambda kv:(-kv[1],kv[0]))
         total=sum(groups.values())
         position="UNKNOWN"
-        if ranked and total and ranked[0][1]/total>=0.60 and (len(ranked)==1 or ranked[0][1]>ranked[1][1]):
+        if ranked and total and ranked[0][1]/total>=0.50 and (len(ranked)==1 or ranked[0][1]>ranked[1][1]):
             position=ranked[0][0]
         player_rows.append({"player_id":pid,"name":r.get("player_name") or "",
                             "position":position,"team_id":"59"})
@@ -78,7 +78,7 @@ def main():
             "goals":r.get("goals"),"assists":r.get("assists"),
             "xg":r.get("xg"),"xa":r.get("xa"),"xgot":r.get("xgot"),
             "shots":r.get("shots"),"shots_on_target":r.get("shots_on_target"),
-            "passes_attempted":r.get("passes_total"),"passes_completed":r.get("passes_completed"),
+            "passes_attempted":r.get("passes_total"),"passes_completed":r.get("passes_completed"),\n            "long_balls_total":r.get("long_balls_total"),"long_balls_completed":r.get("long_balls_completed"),
             "key_passes":r.get("key_passes"),"crosses":r.get("crosses_total"),
             "aerial_duels_won":r.get("aerial_duels_won"),
             "aerial_duels_total":r.get("aerial_duels_total"),
@@ -109,7 +109,7 @@ def main():
         "appearance_rows_including_unused_substitutes":len(appearance_rows),
         "positive_minute_stat_rows":len(stat_rows),
         "zero_minute_rows":len(rows)-len(stat_rows),
-        "position_policy":"broad G/D/M/F family only; minute-dominant >=60%; ambiguous remains UNKNOWN",
+        "position_policy":"broad G/D/M/F family only; unique strict majority >=50% of positive minutes; zero-minute squad members may inherit a consistent confirmed-lineup family for roster display only and never receive performance scores from that label",
         "null_policy":"source nulls preserved; no imputation; no invented tactical roles",
         "excluded_from_feature_derivation":["rating","bsd_rating","bsd_rating_breakdown","total_contests_as_dribbles"],
         "no_odds":True,"no_h2h":True,"no_friendlies":True,"api_calls":False,"neon_writes":False
