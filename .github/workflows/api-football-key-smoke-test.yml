@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:
-      API_FOOTBALL_KEY: ${{ secrets.NOM_DU_SECRET }}
+      NOM_DU_SECRET: ${{ secrets.NOM_DU_SECRET }}
     steps:
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -35,7 +35,7 @@ jobs:
           import os
           import requests
 
-          key = os.environ.get("API_FOOTBALL_KEY")
+          key = os.environ.get("NOM_DU_SECRET")
           if not key:
               raise SystemExit("FAIL: GitHub secret NOM_DU_SECRET is unavailable to this workflow.")
 
