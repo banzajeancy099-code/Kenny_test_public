@@ -107,3 +107,17 @@ Le journal de Yayah Kallon montre une apparition de 4 minutes avec Hellas Verona
 - Filippo Melegoni : journal 2023/24 observé à Reggiana (Serie B); ses matches de Coppa Italia restent hors du relevé Serie A.
 
 Ces six lignes sont des contrôles de périmètre basés sur les journaux de saison consultés. Elles ne valent pas preuve de non-participation dans toutes les compétitions et ne doivent pas être converties en minutes nulles toutes compétitions.
+
+
+## État quantifié après les contrôles du 19/12/2026
+
+Pour le seul périmètre alternatif extrait de l'archive 859 :
+- 30 lignes d'arrivée candidates ;
+- 25 joueurs distincts ;
+- 4 premières apparitions Genoa en Serie A datées par match logs (Vásquez, Biraschi, Galdames, Strootman) ;
+- 6 joueurs dont le journal consulté situe la saison ailleurs et pour lesquels aucune apparition Genoa en Serie A n'a été repérée (Zennaro, Buksa, Calò, Cassata, Parigini, Melegoni) ;
+- 15 joueurs distincts restent à contrôler dans ce périmètre alternatif.
+
+Les six joueurs de la première liste antérieure (Retegui, Aarón Martín, Thorsby, Malinovskyi, Junior Messias, Vitinha) restent consignés séparément, car ils proviennent du périmètre 704/50/45 et non tous de l'extrait 859. Vitinha conserve le statut de minutes provisoires.
+
+Ces décomptes ne doivent pas être additionnés pour prétendre couvrir 45 joueurs tant que le fichier source des 704 arrivées n'est pas retrouvé.
