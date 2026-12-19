@@ -185,12 +185,12 @@ def _confirmed_starter_ids(lineup_payload, side):
     if not isinstance(side_data, dict):
         raise BzzoiroError(f"Composition confirmée sans côté {side}.")
     starters = None
-    for key in ("starting", "starting_xi", "starting_players", "xi"):
+    for key in ("starting", "starting_xi", "starting_players", "starting_eleven", "startXI", "startingXI", "xi", "lineup"):
         if isinstance(side_data.get(key), list):
             starters = side_data[key]
             break
     if starters is None:
-        raise BzzoiroError(f"Composition confirmée sans liste de titulaires ({side}).")
+        raise BzzoiroError(f"Composition confirmée sans liste de titulaires ({side}); clés={sorted(side_data.keys())}; aperçu={json.dumps(side_data, ensure_ascii=False, default=str)[:1800]}")
     ids = set()
     for item in starters:
         if not isinstance(item, dict):
