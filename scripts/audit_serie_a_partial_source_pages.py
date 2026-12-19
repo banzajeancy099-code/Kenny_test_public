@@ -69,7 +69,7 @@ def page_fetch(url):
 
 def parse_date(s):
     if not s: return ""
-    m=re.search(r"(20\\d{2})[-/](\\d{1,2})[-/](\\d{1,2})",s)
+    m=re.search(r"(20\d{2})[-/](\d{1,2})[-/](\d{1,2})",s)
     if not m: return ""
     try: return date(int(m.group(1)),int(m.group(2)),int(m.group(3))).isoformat()
     except ValueError: return ""
