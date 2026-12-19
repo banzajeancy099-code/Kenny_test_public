@@ -13,29 +13,29 @@ from pathlib import Path
 GROUPS = {
     "G": {"label": "goalkeeper", "dimensions": {}},
     "D": {"label": "defender", "dimensions": {
-        "defending": ["tackles", "tackles_won", "interceptions", "clearances",
-                      "blocked_scoring_attempt", "outfielder_blocks", "ball_recoveries"],
-        "duels": ["duels_won", "duels_total", "aerial_duels_won", "aerial_duels_total"],
-        "passing": ["passes_completed", "passes_total", "long_balls_completed", "long_balls_total"],
-        "security": ["dispossessed", "possession_lost", "errors_lead_to_goal", "errors_lead_to_shot"],
+        "defense": ["tackles", "tackles_won", "interceptions", "clearances", "blocked_scoring_attempt", "outfielder_blocks", "errors_lead_to_goal"],
+        "duels": ["duels_won", "duel_win_pct", "aerial_duels_won", "aerial_duel_win_pct"],
+        "passes": ["passes_completed", "pass_completion_pct", "long_balls_completed"],
+        "recoveries": ["ball_recoveries"],
+        "creation": ["key_passes", "assists", "xa", "big_chances_created", "crosses", "shot_assists"],
     }},
     "M": {"label": "midfielder", "dimensions": {
-        "creation": ["key_passes", "assists", "xa", "big_chances_created"],
-        "passing": ["passes_completed", "passes_total", "long_balls_completed", "long_balls_total"],
-        "defending": ["tackles", "tackles_won", "interceptions", "ball_recoveries"],
-        "duels": ["duels_won", "duels_total"],
-        "security": ["dispossessed", "possession_lost", "errors_lead_to_goal", "errors_lead_to_shot"],
+        "defense": ["tackles", "tackles_won", "interceptions", "errors_lead_to_goal"],
+        "duels": ["duels_won", "duel_win_pct", "aerial_duels_won", "aerial_duel_win_pct"],
+        "passes": ["passes_completed", "pass_completion_pct", "long_balls_completed"],
+        "recoveries": ["ball_recoveries"],
+        "creation": ["key_passes", "assists", "xa", "big_chances_created", "crosses", "shot_assists"],
     }},
     "F": {"label": "forward", "dimensions": {
+        "duels": ["duels_won", "duel_win_pct", "aerial_duels_won", "aerial_duel_win_pct"],
+        "recoveries": ["ball_recoveries"],
+        "creation": ["assists", "key_passes", "xa", "big_chances_created", "shot_assists"],
         "finishing": ["goals", "shots", "shots_on_target", "xg", "xgot"],
-        "creation": ["assists", "key_passes", "xa", "big_chances_created"],
-        "duels": ["duels_won", "duels_total", "aerial_duels_won", "aerial_duels_total"],
-        "security": ["dispossessed", "possession_lost", "errors_lead_to_goal", "errors_lead_to_shot"],
     }},
 }
 LOWER_IS_BETTER = {"dispossessed", "possession_lost", "errors_lead_to_goal", "errors_lead_to_shot"}
 COUNT_FIELDS = {
-    "goals","shots","shots_on_target","xgot","assists","key_passes","big_chances_created",
+    "goals","shots","shots_on_target","xgot","assists","key_passes","big_chances_created","crosses","shot_assists",
     "passes_completed","passes_total","long_balls_completed","long_balls_total",
     "tackles","tackles_won","interceptions","clearances","blocked_scoring_attempt",
     "outfielder_blocks","ball_recoveries","duels_won","duels_total","aerial_duels_won",
@@ -56,10 +56,9 @@ def read_csv(path):
 
 def percentile(value, peers, lower=False):
     # Mid-rank empirical percentile; peers exclude the evaluated player.
-    vals=sorted(peers, reverse=lower)
-    less=sum(v < value for v in vals)
-    equal=sum(v == value for v in vals)
-    return 100.0*(less + 0.5*equal)/len(vals)
+    better=sum(v > value for v in peers) if lower else sum(v < value for v in peers)
+    equal=sum(v == value for v in peers)
+    return 100.0*(better + 0.5*equal)/len(peers)
 
 def main():
     ap=argparse.ArgumentParser()
@@ -117,6 +116,17 @@ def main():
                 features[metric]=sum(present)*90.0/mins
             else:
                 features[metric]=None
+        # Derived efficiencies retain their observed denominators; no imputation.
+        for name, numerator, denominator in (
+            ("pass_completion_pct", "passes_completed", "passes_total"),
+            ("duel_win_pct", "duels_won", "duels_total"),
+            ("aerial_duel_win_pct", "aerial_duels_won", "aerial_duels_total"),
+        ):
+            n_values=[num(r.get(numerator)) for r in played]
+            d_values=[num(r.get(denominator)) for r in played]
+            pairs=[(n,d) for n,d in zip(n_values,d_values) if n is not None and d is not None]
+            features[name]=(100.0*sum(n for n,d in pairs)/sum(d for n,d in pairs)) if pairs and sum(d for n,d in pairs)>0 else None
+            coverage[name]=len(pairs)/len(played) if played else 0.0
         players.append({**{k:p[k] for k in ("player_id","name","position_group")},
                         "matches":len(played),"minutes":round(mins,1),
                         "position_group_counts":p.get("position_group_counts",{}),
@@ -144,9 +154,10 @@ def main():
                 metric_details[metric]={"per90":round(val,4),"peer_count":len(peers),
                                         "percentile":round(score,2),"coverage_pct":round(100*p["coverage"][metric],1)}
             dimension_results[dim]={
-                "score":round(statistics.mean(scored),2) if len(scored)>=2 else None,
+                "score":round(statistics.mean(scored),2) if len(scored)>=(1 if dim=="recoveries" else 2) else None,
                 "metrics_scored":len(scored),"metrics":metric_details,
-                "status":"EXPERIMENTAL_COHORT_REFERENCE" if len(scored)>=2 else "INSUFFICIENT_COMPARABLE_METRICS"
+                "minimum_metrics_required":1 if dim=="recoveries" else 2,
+                "status":"EXPERIMENTAL_COHORT_REFERENCE_SINGLE_INDICATOR" if dim=="recoveries" and len(scored)==1 else ("EXPERIMENTAL_COHORT_REFERENCE" if len(scored)>=(1 if dim=="recoveries" else 2) else "INSUFFICIENT_COMPARABLE_METRICS"
             }
         valid=[d["score"] for d in dimension_results.values() if d["score"] is not None]
         player_results.append({
@@ -176,12 +187,15 @@ def main():
         "method":{"type":"unsupervised_leave_one_player_out_empirical_percentile_calibration",
                   "unit":"per 90 minutes","position_resolution":"provider broad groups G/D/M/F only; dominant positive-minute position requires >=60% of player minutes; ambiguous players excluded from positional cohorts",
                   "minimum_peer_count":4,"minimum_metrics_per_dimension":2,
+                  "single_indicator_dimension":"recoveries; shown with an explicit single-indicator warning",
                   "ratings_excluded":["rating","bsd_rating","bsd_rating_breakdown"],
                   "null_policy":"null values are omitted; no imputation",
                   "limitations":["Not supervised ML: no independent ground-truth target exists.",
                     "No tactical roles can be inferred from broad G/D/M/F labels.",
                     "Goalkeepers are not scored because goalkeeper-specific metrics are absent.",
                     "Cohort is one team/one season; scores are internal exploratory comparisons only.",
+                    "Recoveries is a single-indicator dimension and is less robust than multi-indicator dimensions.",
+                    "Scores are relative percentiles, not absolute football grades or probabilities.",
                     "Small cohorts can make percentiles unstable.",
                     "Provider event semantics and source certification remain pending."],
                   "odds_used":False,"h2h_used":False,"friendlies_included":False,
