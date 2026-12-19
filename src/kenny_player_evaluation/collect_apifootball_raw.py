@@ -16,7 +16,17 @@ TEAM_NAME = "Genoa"
 OUT = Path("data/player_evaluation/external/apifootball_genoa_2023_24")
 
 
+_LAST_API_REQUEST_AT = 0.0
+MIN_REQUEST_INTERVAL_SECONDS = 6.5
+
+
 def api_get(path: str, params: dict[str, object]) -> dict:
+    global _LAST_API_REQUEST_AT
+    elapsed = time.monotonic() - _LAST_API_REQUEST_AT
+    if _LAST_API_REQUEST_AT and elapsed < MIN_REQUEST_INTERVAL_SECONDS:
+        time.sleep(MIN_REQUEST_INTERVAL_SECONDS - elapsed)
+    _LAST_API_REQUEST_AT = time.monotonic()
+
     key = os.environ.get("NOM_DU_SECRET", "").strip()
     if not key:
         raise RuntimeError("Missing NOM_DU_SECRET secret")
@@ -160,9 +170,6 @@ def main() -> None:
             # Do not keep spending calls if the provider rejects the request.
             if "HTTP Error 403" in str(exc) or "HTTP Error 429" in str(exc):
                 break
-        if index < len(fixtures):
-            time.sleep(0.8)
-
     audit["player_rows"] = len(player_rows)
     write_json(OUT / "fixtures_player_stats_raw.json", raw_player_payloads)
     write_json(OUT / "player_match_stats_raw.json", player_rows)
