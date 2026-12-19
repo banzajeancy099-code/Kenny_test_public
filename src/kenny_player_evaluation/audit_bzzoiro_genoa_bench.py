@@ -117,26 +117,29 @@ def incident_players(payload):
         if "sub" not in kind and kind not in {"player change", "player change"}:
             continue
 
-        # Support common incoming/outgoing field variants. The original
-        # Bzzoiro player/related_player convention remains a fallback only.
-        out_value = (
-            ev.get("player_out") or ev.get("player_off") or ev.get("outgoing_player")
-            or ev.get("player") or ev.get("player_id") or ev.get("player_name")
+        # Bzzoiro's observed schema uses player_in/player_out as short-name
+        # strings and player_in_id/player_out_id as provider-local IDs.
+        # Keep those fields separate: never treat a display name as an ID.
+        out_name = ev.get("player_out") or ev.get("player_off") or ev.get("outgoing_player")
+        in_name = ev.get("player_in") or ev.get("player_on") or ev.get("incoming_player")
+        out_id = (
+            ev.get("player_out_id") or ev.get("player_off_id")
+            or ev.get("outgoing_player_id") or ev.get("player_id")
         )
-        in_value = (
-            ev.get("player_in") or ev.get("player_on") or ev.get("incoming_player")
-            or ev.get("related_player") or ev.get("related_player_id")
-            or ev.get("player_in_id") or ev.get("related_player_name")
+        in_id = (
+            ev.get("player_in_id") or ev.get("player_on_id")
+            or ev.get("incoming_player_id") or ev.get("related_player_id")
         )
-        outp = player_obj(out_value) if isinstance(out_value, dict) else player_obj(
-            {"id": out_value if isinstance(out_value, (int, str)) else None,
-             "name": ev.get("player_name") if isinstance(out_value, (int, str)) else None}
-        )
-        inp = player_obj(in_value) if isinstance(in_value, dict) else player_obj(
-            {"id": in_value if isinstance(in_value, (int, str)) else None,
-             "name": ev.get("player_in_name") or ev.get("related_player_name")
-             if isinstance(in_value, (int, str)) else None}
-        )
+        out_obj = ev.get("player_out") if isinstance(ev.get("player_out"), dict) else {}
+        in_obj = ev.get("player_in") if isinstance(ev.get("player_in"), dict) else {}
+        outp = {
+            "id": out_id or out_obj.get("id"),
+            "name": out_name if isinstance(out_name, str) else out_obj.get("name"),
+        }
+        inp = {
+            "id": in_id or in_obj.get("id"),
+            "name": in_name if isinstance(in_name, str) else in_obj.get("name"),
+        }
         for p, target in ((outp, outgoing), (inp, incoming)):
             if p.get("id") is not None:
                 target.add("id:" + str(p["id"]))
