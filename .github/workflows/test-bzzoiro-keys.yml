@@ -1,0 +1,36 @@
+name: Test Bzzoiro API keys independently
+
+on:
+  push:
+    branches:
+      - kpe-bzzoiro-genoa-bench-audit
+    paths:
+      - scripts/test_bzzoiro_keys.py
+      - .github/workflows/test-bzzoiro-keys.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-credentials:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Test each key once
+        env:
+          BZZOIRO_API_KEY_5: ${{ secrets.BZZOIRO_API_KEY_5 }}
+          BZZOIRO_API_KEY: ${{ secrets.BZZOIRO_API_KEY }}
+        run: python3 scripts/test_bzzoiro_keys.py
+
+      - name: Upload sanitized report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bzzoiro-key-test-report
+          path: artifacts/bzzoiro_key_test.json
+          if-no-files-found: warn
+          retention-days: 7
