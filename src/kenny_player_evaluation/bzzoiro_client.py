@@ -264,7 +264,6 @@ def collect_genoa_season(client, team_name="Genoa", league_id=4):
         lineup_payload = client.get_match_lineups(event_id)
         starter_ids = _confirmed_starter_ids(lineup_payload, team_side)
         rows = client.get_match_player_stats(event_id)
-        event_date = event_date
         home = event.get("home_team_name", event.get("home_team", ""))
         away = event.get("away_team_name", event.get("away_team", ""))
         opponent = away if event.get("home_team_id") == team_id else home
@@ -316,7 +315,7 @@ def collect_genoa_season(client, team_name="Genoa", league_id=4):
                 "source_url": f"{BASE_URL}/events/{event_id}/player-stats/",
                 "observed_at": observed_at,
             })
-            stat = {"player_id": pid, "match_id": str(event_id)}
+            stat = {"player_id": pid, "match_id": str(event_id), "team_id": team_id}
             aliases = {
                 "goals":("goals",), "assists":("assists",), "shots":("shots", "total_shots"),
                 "interceptions":("interceptions",), "successful_dribbles":("successful_dribbles","dribbles_successful"),
