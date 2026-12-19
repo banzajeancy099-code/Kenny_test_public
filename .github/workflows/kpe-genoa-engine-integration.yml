@@ -12,6 +12,7 @@ on:
       - "src/kenny_engines/kpe/**"
       - "tests/test_kpe_role_taxonomy.py"
       - "tests/test_kpe_training_integration.py"
+      - "tests/test_kpe_goalkeeper_template.py"
       - ".github/workflows/kpe-genoa-engine-integration.yml"
   workflow_dispatch:
 permissions:
@@ -24,6 +25,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Test position taxonomy and role resolution
         run: PYTHONPATH=src python -m unittest tests.test_kpe_role_taxonomy -v
+      - name: Test goalkeeper family template remains descriptive
+        run: PYTHONPATH=src python -m unittest discover -s tests -p "test_kpe_goalkeeper_template.py" -v
       - name: Test individual-evaluation and cohort-calibration integration
         run: PYTHONPATH=src python -m unittest discover -s tests -p "test_kpe_training_integration.py" -v
       - name: Download immutable archived Bzzoiro capture (no API calls)
