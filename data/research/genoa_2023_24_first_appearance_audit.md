@@ -218,3 +218,47 @@ Sources calendrier/résultats : https://www.repubblica.it/sport/dirette/calcio/s
 - La comparaison collective doit être calculée en fenêtres fixes (par exemple 5 matchs avant/après chaque première apparition), avec points, buts pour/contre, différence de buts, niveau des adversaires, domicile/extérieur et entraîneur. Les fenêtres se chevauchent entre joueurs; elles ne constituent pas des expériences indépendantes.
 - **Statut : recherche descriptive partielle.** Aucun entraînement, aucune écriture Neon, aucune validation KTE.
 
+
+
+## Troisième phase — fenêtres collectives de cinq matchs autour des débuts (19/12/2026)
+
+### Méthode exécutée par GitHub Actions
+Le workflow `.github/workflows/genoa-2023-24-player-windows.yml` a exécuté le script `scripts/genoa_2023_24_player_windows.py` en lecture seule. Exécution réussie : [run 50462976944](https://github.com/banzajeancy099-code/Kenny_test_public/actions/runs/50462976944).
+
+- Source des résultats : Football-Data.co.uk, fichier Italie Serie A 2023/24 (`I1.csv`).
+- 38 matchs de Genoa chargés et contrôlés; aucune fixture du club manquante dans le périmètre attendu.
+- 11 dates de première apparition vérifiées ont été rapprochées d'une fixture de Genoa.
+- Fenêtre « avant » : les cinq matchs de Serie A de Genoa précédant strictement le match de début.
+- Match de début : affiché séparément, jamais ajouté aux fenêtres avant/après.
+- Fenêtre « après » : les cinq matchs de Serie A de Genoa suivant strictement le match de début.
+- Pour les cinq joueurs ayant débuté le 19/08/2023 contre Fiorentina, il n'existe aucun match de Serie A de Genoa antérieur dans la saison : la fenêtre avant contient donc 0 match, sans imputation.
+
+### Résultats agrégés
+| Joueur | Début | Match de début | Avant : matchs, points, buts pour-contre, V-N-D | Après : matchs, points, buts pour-contre, V-N-D |
+|---|---|---|---|---|
+| Mateo Retegui | 19/08/2023 | Fiorentina (défaite) | 0, non disponible | 5, 7 pts, 7-5, 2-1-2 |
+| Aarón Martín | 19/08/2023 | Fiorentina (défaite) | 0, non disponible | 5, 7 pts, 7-5, 2-1-2 |
+| Morten Thorsby | 19/08/2023 | Fiorentina (défaite) | 0, non disponible | 5, 7 pts, 7-5, 2-1-2 |
+| Johan Vásquez | 19/08/2023 | Fiorentina (défaite) | 0, non disponible | 5, 7 pts, 7-5, 2-1-2 |
+| Davide Biraschi | 19/08/2023 | Fiorentina (défaite) | 0, non disponible | 5, 7 pts, 7-5, 2-1-2 |
+| Ruslan Malinovskyi | 27/08/2023 | Lazio (victoire) | 1, 0 pt, 1-4, 0-0-1 | 5, 5 pts, 8-7, 1-2-2 |
+| Kevin Strootman | 27/08/2023 | Lazio (victoire) | 1, 0 pt, 1-4, 0-0-1 | 5, 5 pts, 8-7, 1-2-2 |
+| Junior Messias | 28/09/2023 | Roma (victoire) | 5, 4 pts, 4-8, 1-1-3 | 5, 4 pts, 4-7, 1-1-3 |
+| George Pușcaș | 01/10/2023 | Udinese (nul) | 5, 7 pts, 7-5, 2-1-2 | 5, 6 pts, 3-5, 2-0-3 |
+| Pablo Galdames | 26/11/2023 | Frosinone (défaite) | 5, 6 pts, 3-5, 2-0-3 | 5, 6 pts, 5-5, 1-3-1 |
+| Vitinha | 03/02/2024 | Empoli (nul) | 5, 9 pts, 6-4, 2-3-0 | 5, 4 pts, 7-10, 1-1-3 |
+
+Les fenêtres identiques pour plusieurs joueurs qui débutent le même jour ne sont pas des résultats individuels : elles décrivent exactement les mêmes matchs de Genoa. Les fenêtres de dates rapprochées se chevauchent également.
+
+### Interprétation autorisée
+- Les cinq matchs après le début de Retegui, Aarón Martín, Thorsby, Vásquez et Biraschi donnent collectivement 7 points et un différentiel de +2. Il n'y a pas de fenêtre avant dans la saison, donc aucune comparaison avant/après possible pour ces cinq joueurs.
+- Après les débuts de Malinovskyi et Strootman, Genoa prend 5 points sur les cinq matchs suivants, contre 0 point sur le seul match de la saison précédant leur début. La fenêtre avant n'a qu'un match : elle n'est pas comparable à une fenêtre de cinq matchs.
+- Pour Messias, les deux fenêtres de cinq matchs donnent chacune 4 points; les buts encaissés passent de 8 à 7. Le match de début contre Roma est isolé et exclu des deux fenêtres.
+- Pour Pușcaș, Genoa passe de 7 à 6 points entre les deux fenêtres; les buts marqués passent de 7 à 3.
+- Pour Galdames, les deux fenêtres donnent 6 points; le bilan passe de 3-5 à 5-5 en buts pour/contre et de 2-0-3 à 1-3-1 en victoires-nuls-défaites.
+- Pour Vitinha, les cinq matchs précédents donnent 9 points et les cinq suivants 4 points; les buts encaissés passent de 4 à 10.
+
+### Limites et décision
+Ces différences ne prouvent pas un effet des joueurs. Les résultats sont ceux du club, et non les résultats lorsque le joueur était effectivement sur le terrain. Les minutes, blessures, disponibilités, force des adversaires, entraîneur, domicile/extérieur, calendrier et changements d'effectif ne sont pas contrôlés. Les fenêtres se chevauchent et ne sont pas indépendantes. Les dates de première apparition ne prouvent pas les dates légales d'enregistrement. Les périmètres source 704 et legacy 859 restent distincts.
+
+**Statut maintenu : PARTIEL — descriptif seulement, non causal, non certifié, non autorisé pour KTE.** Aucun entraînement, aucune écriture Neon, aucun déploiement.
