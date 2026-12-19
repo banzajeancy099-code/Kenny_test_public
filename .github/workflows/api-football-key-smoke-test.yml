@@ -1,0 +1,74 @@
+name: API-Football Secret Smoke Test
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/api-football-key-smoke-test.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: api-football-secret-smoke-test
+  cancel-in-progress: false
+
+jobs:
+  test-api-football:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      API_FOOTBALL_KEY: ${{ secrets.NOM_DU_SECRET }}
+    steps:
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install HTTP client
+        run: python -m pip install --disable-pip-version-check requests==2.32.3
+
+      - name: Test API-Football authentication and account status
+        run: |
+          python - <<'PY'
+          import os
+          import requests
+
+          key = os.environ.get("API_FOOTBALL_KEY")
+          if not key:
+              raise SystemExit("FAIL: GitHub secret NOM_DU_SECRET is unavailable to this workflow.")
+
+          response = requests.get(
+              "https://v3.football.api-sports.io/status",
+              headers={"x-apisports-key": key},
+              timeout=25,
+          )
+          print("HTTP_STATUS:", response.status_code)
+
+          try:
+              payload = response.json()
+          except ValueError:
+              raise SystemExit("FAIL: API returned a non-JSON response.")
+
+          errors = payload.get("errors")
+          if response.status_code != 200:
+              print("API_ERRORS:", errors if errors else "not supplied")
+              raise SystemExit("FAIL: API-Football did not return HTTP 200.")
+
+          print("AUTHENTICATION: HTTP 200")
+          response_data = payload.get("response", {})
+          account = response_data.get("account", {}) if isinstance(response_data, dict) else {}
+          subscription = response_data.get("subscription", {}) if isinstance(response_data, dict) else {}
+          requests_info = response_data.get("requests", {}) if isinstance(response_data, dict) else {}
+
+          if account:
+              print("ACCOUNT_STATUS:", account.get("status", "not supplied"))
+          if subscription:
+              print("SUBSCRIPTION_PLAN:", subscription.get("plan", "not supplied"))
+              print("SUBSCRIPTION_ACTIVE:", subscription.get("active", "not supplied"))
+          if requests_info:
+              print("REQUESTS_CURRENT:", requests_info.get("current", "not supplied"))
+              print("REQUESTS_LIMIT_DAY:", requests_info.get("limit_day", "not supplied"))
+          print("SECRET_VALUE: never displayed")
+          PY
