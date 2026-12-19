@@ -32,7 +32,7 @@ def test_client_uses_minutes_played_and_ignores_zero_minute_bench():
 def test_missing_minutes_field_is_rejected():
  def opener(req,timeout=0):
   if "/teams/?" in req.full_url: return Response({"count":1,"results":[{"id":10,"name":"Genoa"}]})
-  if "/events/?" in req.full_url: return Response({"count":1,"results":[{"id":77,"status":"finished","league_id":4,"home_team_id":10,"away_team_id":20}]})
+  if "/events/?" in req.full_url: return Response({"count":1,"results":[{"id":77,"status":"finished","league_id":4,"home_team_id":10,"away_team_id":20,"event_date":"2023-08-19T18:30:00Z"}]})
   return Response({"players":[{"player_id":1,"player_name":"No Minutes"}]})
  c=BzzoiroClient(api_key="test",opener=opener,sleep=lambda _:None)
  try: collect_genoa_season(c)
