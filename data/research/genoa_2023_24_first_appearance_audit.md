@@ -175,3 +175,46 @@ Sources supplémentaires :
 - Calvani, Opta Analyst : https://theanalyst.com/players/6283/simone-calvani/career
 
 **Limite persistante :** ce tri ferme le premier contrôle des identifiants de l'extrait 859, pas l'audit de la liste historique 704/50/45. Les mouvements d'arrivée de l'archive 859 ne prouvent pas les enregistrements légaux ni la date réelle d'intégration à l'équipe première.
+
+## Deuxième phase — premières mesures de performances et contexte collectif
+
+### Limite méthodologique
+Les pages de saison FBref fournissent des agrégats sur toute la saison 2023/24. Ils ne sont pas automatiquement des agrégats « après première apparition » : certains joueurs ont débuté dès la première journée, d'autres sont arrivés plus tard, et les absences/blessures changent l'exposition. Les chiffres ci-dessous sont donc des **repères de saison**, pas une mesure causale ni une extraction complète des matchs post-début. Les minutes et événements par match doivent être recalculés depuis les lignes individuelles avant certification.
+
+### Repères saison disponibles — Serie A uniquement
+| Joueur | Matchs | Titularisations | Minutes | Buts | Passes décisives | Lecture prudente |
+|---|---:|---:|---:|---:|---:|---|
+| Mateo Retegui | 29 | 26 | 2 216 | 7 | 2 | Volume d'utilisation élevé; sa saison inclut des absences et des périodes sans titularisation. |
+| Ruslan Malinovskyi | 28 | 18 | 1 544 | 4 | 1 | Usage de rotation important; 4 buts dans les agrégats Serie A. |
+| Aarón Martín | 22 | 17 | 1 376 | 0 | 1 | Volume de titularisation régulier; contribution offensive directe limitée dans ces deux indicateurs. |
+| Kevin Strootman | 27 | 15 | 1 207 | 0 | 2 | Utilisation significative mais non systématiquement titulaire. |
+| Junior Messias | 18 | 13 | 1 053 | 1 | 0 | Entrée tardive dans la saison; première apparition documentée le 28/09. |
+| Morten Thorsby | 24 | 12 | 1 157 | 2 | 2 | Participation régulière, titularisations moins nombreuses que les apparitions. |
+
+Source agrégée : FBref, effectif Genoa Serie A 2023/24 : https://fbref.com/en/squads/658bf2de/2023-2024/c11/Genoa-Stats-Serie-A
+
+Ces agrégats ne donnent pas ici une valeur homogène de xG/xA pour tous les joueurs. Je ne mélange donc pas des sources ou définitions xG différentes. Les données de tirs et tirs cadrés doivent être extraites du même jeu de logs et contrôlées avant calcul.
+
+### Contrôles individuels post-première apparition déjà visibles
+- Retegui : son journal montre un but contre Lazio le 27/08, puis deux autres buts visibles contre Napoli (16/09) et Roma (28/09). La séquence ne doit pas être interprétée comme un effet du mercato sans contexte d'équipe et d'adversaire. Journal : https://fbref.com/en/players/e7695e6c/matchlogs/2023-2024/c11/summary/Mateo-Retegui-Match-Logs
+- Malinovskyi : après ses débuts contre Lazio (27/08), le journal fait apparaître notamment deux buts consécutifs contre Frosinone (26/11) et Empoli (02/12), puis un but contre Atalanta (11/02). Ce sont des événements individuels observés, pas une preuve de causalité. Journal : https://fbref.com/en/players/48d5bd33/matchlogs/2023-2024/summary/Ruslan-Malinovskyi-Match-Logs
+- Junior Messias : son entrée du 28/09 contre Roma dure 15 minutes et se conclut par un but; il apparaît ensuite de façon intermittente puis joue davantage en titulaire à partir de décembre. Journal : https://fbref.com/en/players/f49c4ae9/matchlogs/2023-2024/summary/Junior-Messias-Match-Logs
+- Johan Vásquez : le match log indique 32 minutes le 19/08; il ne réapparaît dans le relevé Serie A affiché qu'en décembre dans les lignes consultées. Il faut vérifier l'intégralité du log et les périodes d'absence avant d'évaluer sa continuité. Journal : https://fbref.com/en/players/5eaed77a/matchlogs/2023-2024/c11/summary/Johan-Vasquez-Match-Logs
+- Davide Biraschi : 90 minutes contre Fiorentina le 19/08, puis non utilisé contre Lazio; les mouvements de départ doivent être rapprochés avant de parler d'intégration durable. Journal : https://fbref.com/en/players/64cd167d/matchlogs/2023-2024/Davide-Biraschi-Match-Logs
+- Pablo Galdames : 3 minutes contre Frosinone le 26/11; sa titularisation de 90 minutes contre Lazio le 05/12 est en Coppa Italia et reste exclue des statistiques Serie A. Journal : https://fbref.com/en/players/dd403465/matchlogs/2023-2024/summary/Pablo-Galdames-Millan-Match-Logs
+- George Pușcaș : il joue notamment 12 minutes contre Udinese le 01/10 selon Datasport, puis des apparitions de rotation jusqu'en décembre. FBref et Datasport divergent sur certaines minutes; ne pas agréger avant résolution. Journal : https://www.datasport.it/calcio/calciatori/Puscas-George-722.html
+- Vitinha : la vidéo officielle Serie A confirme ses débuts de championnat contre Empoli le 03/02/2024. La minute exacte reste à confirmer par un relevé de match primaire cohérent; les logs secondaires consultés affichent aussi une première entrée ultérieure, donc le champ minutes reste provisoire. Source officielle : https://www.youtube.com/watch?v=YWwFXBwb_Mo
+
+### Évolution collective de Genoa — repères descriptifs
+Sur l'ensemble de la Serie A 2023/24, Genoa termine 11e avec 49 points, 12 victoires, 13 nuls, 13 défaites, 45 buts marqués et 45 encaissés (1,29 point par match). Ce bilan de saison ne mesure pas à lui seul une rupture associée à une arrivée.
+- Début de saison : défaite 1-4 contre Fiorentina, victoire 1-0 à Lazio, défaite 0-1 à Torino, nul 2-2 contre Napoli, défaite 0-1 à Lecce.
+- Séquence suivante : victoire 4-1 contre Roma, nul 2-2 à Udinese, défaite 0-1 contre Milan, défaite 0-2 à Atalanta, victoire 1-0 contre Salernitana.
+- La victoire 4-1 contre Roma intervient le même jour que la première apparition de Junior Messias, qui marque après être entré en jeu. Le résultat collectif ne peut pas être attribué à Messias seul : Genoa avait déjà marqué trois buts avant son entrée et d'autres joueurs ont contribué.
+Sources calendrier/résultats : https://www.repubblica.it/sport/dirette/calcio/serie-a-2023/calendario/genoa-t990/ ; https://fbref.com/en/squads/658bf2de/2023-2024/matchlogs/c11/schedule/Genoa-Scores-and-Fixtures-Serie-A
+
+### Conclusion intermédiaire
+- Il existe des contributions individuelles nettes et observables (ex. buts de Retegui, Malinovskyi, Messias), mais les volumes de saison ne suffisent pas à isoler l'effet post-intégration.
+- Les premières apparitions très courtes de Galdames et les cas Biraschi/Vásquez nécessitent un contrôle des mouvements, blessures et disponibilité.
+- La comparaison collective doit être calculée en fenêtres fixes (par exemple 5 matchs avant/après chaque première apparition), avec points, buts pour/contre, différence de buts, niveau des adversaires, domicile/extérieur et entraîneur. Les fenêtres se chevauchent entre joueurs; elles ne constituent pas des expériences indépendantes.
+- **Statut : recherche descriptive partielle.** Aucun entraînement, aucune écriture Neon, aucune validation KTE.
+
