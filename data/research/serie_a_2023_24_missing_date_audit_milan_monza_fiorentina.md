@@ -200,3 +200,115 @@ Sources de recoupement :
 - Lega Serie A, numérotation des maillots et liste des joueurs tesserati au 19/08/2023 : https://img.legaseriea.it/vimages/64e09b27/C.S.%205%20-%20Numerazioni%20Maglie%20Serie%20A%20TIM%202023-2024%20%281%29.pdf
 - Rapport financier Atalanta, droits pluriannuels des joueurs : https://images.atalanta.it/image/private/t_q-good/prd/euz4eqyzu9l5sct6wbwy.pdf
 - FIGC, tableau des transactions d'intermédiaires 2023 : https://www.figc.it/media/229562/serie-a-transazioni-2023.pdf
+
+
+## Bologna FC 1909 — audit des lignes 341–406
+
+### Opérations externes principales confirmées
+- Sam Beukema — AZ Alkmaar → Bologna.
+- Oussama El Azzouzi — Union Saint-Gilloise → Bologna.
+- Dan Ndoye — Basel → Bologna.
+- Giovanni Fabbian — Inter → Bologna (prêt avec obligation/conditions selon l'accord).
+- Jesper Karlsson — AZ Alkmaar → Bologna.
+- Riccardo Calafiori — Basel → Bologna.
+- Remo Freuler — Nottingham Forest → Bologna (prêt).
+- Alexis Saelemaekers — Milan → Bologna (prêt).
+- Victor Kristiansen — Leicester City → Bologna (prêt).
+- Santiago Castro — Vélez Sarsfield → Bologna, janvier 2024.
+- Mihajlo Ilić — Partizan → Bologna, janvier 2024; prêté en retour à Partizan pour la fin de saison.
+- Jens Odgaard — AZ Alkmaar → Bologna, janvier 2024 (prêt initial; acquisition ultérieure à ne pas antidater).
+- Stefan Posch et Nikola Moro : déjà sous contrat après des opérations de 2022/23; leur présence comme arrivées 2023/24 est une confusion de saison/fin de prêt ou d'option, à traiter avec chronologie contractuelle.
+- Sydney van Hooijdonk : retour de prêt de Heerenveen au 01/07/2023, pas nouvel entrant interclub 2023/24.
+- Tommaso Corazza : mouvement interne depuis Bologna Primavera, pas transfert externe.
+
+### Départs et anomalies
+- Jerdy Schouten — départ définitif vers PSV, opération réelle.
+- Nicolás Domínguez — départ vers Nottingham Forest, opération réelle.
+- Musa Barrow — départ vers Al-Taawoun, opération réelle.
+- Marko Arnautović — prêt à Inter, pas vente définitive.
+- Denso Kasius — départ vers AZ, cession.
+- Gary Medel, Francesco Bardi, Roberto Soriano et Nicola Sansone : départs libres/fins de contrat à distinguer d'une vente.
+- Andrea Cambiaso et Georgios Kyriakopoulos : fins de prêt/retour au club propriétaire, pas ventes Bologna.
+- Stefan Posch et Nikola Moro : lignes de départ vers les clubs propriétaires sont erronées/inversées; ils restent à Bologna après les opérations antérieures.
+- Emanuel Vignato, Denso Kasius, Luis Binks, Sebastian Breza, Gianmarco Cangiano, Andri Fannar Baldursson, Matteo Angeli, Musa Juwara et autres jeunes : lignes multiples correspondant à prêts successifs, retours ou transferts; ne pas fusionner les étapes. Breza apparaît avec plusieurs destinations et dates : doublon/chronologie à résoudre.
+- Kevin Bonifazi : prêt à Frosinone en janvier 2024, pas transfert définitif.
+- Joaquín Sosa : prêt à Dinamo Zagreb puis Montréal selon les étapes; deux destinations successives à distinguer.
+- Niklas Pyyhtiä, Antonio Raimondo et Mattia Pagliuca : prêts sortants; plusieurs lignes de destination peuvent refléter des étapes ou doublons.
+- Les joueurs issus du secteur giovanile (Annan, Ruffo Luci, Rocchi, etc.) ne sont pas des acquisitions externes du seul fait d'une promotion ou d'une inscription en équipe première.
+
+### Sources / limites
+Le récapitulatif de Repubblica et le guide Sky corroborent les principales entrées/sorties, et les historiques de transferts donnent des dates indicatives; ces sources secondaires ne prouvent pas le dépôt individuel FIGC ni le visa d'exécutivité. Le bilan officiel de Bologna est utile pour la chronologie contractuelle, mais ne remplace pas les pièces fédérales individuelles.
+- Dépôts FIGC individuels certifiés : 0.
+- Visas d'exécutivité certifiés : 0.
+- Lignes libérées pour KTE : 0.
+- Statut Bologna : QUARANTAINE.
+
+Sources de recoupement :
+- https://www.repubblica.it/sport/calcio/mercato/2023/09/01/news/calciomercato_acquisti_cessioni_delle_squadre_di_serie_a-412995615/
+- https://sport.sky.it/calcio/serie-a/bologna-2023-2024-serie-a-guida-fantacalcio
+- https://www.soccerbase.com/teams/team.sd?season_id=156&teamTabs=transfers&team_id=268
+- https://www.bolognafc.it/wp-content/uploads/2025/11/Fascicolo_completo_bilancio.pdf
+
+## Cagliari Calcio — audit des lignes 407–458
+
+### Arrivées externes principales confirmées
+- Ibrahim Sulemana — Hellas Verona → Cagliari.
+- Simone Scuffet — CFR Cluj → Cagliari.
+- Jakub Jankto — Getafe → Cagliari. La ligne source est cohérente sur la provenance; certaines listes abrégées mentionnent d'autres étapes/club précédent, à ne pas substituer sans preuve.
+- Tommaso Augello — Sampdoria → Cagliari.
+- Gaetano Oristanio — Inter → Cagliari (prêt).
+- Eldor Shomurodov — Roma → Cagliari (prêt).
+- Matteo Prati — SPAL → Cagliari.
+- Mateusz Wieteska — Clermont → Cagliari.
+- Pantelis Hatzidiakos — AZ Alkmaar → Cagliari.
+- Andrea Petagna — Monza → Cagliari (prêt).
+- Yerry Mina — Fiorentina → Cagliari, joueur libre/fin de contrat.
+- Gianluca Gaetano — Napoli → Cagliari, prêt en janvier 2024.
+- Sebastian Walukiewicz : retour de prêt puis départ vers Empoli; l'enregistrer comme séquence de retour/cession, pas arrivée nouvelle de 2023/24.
+- Alessandro Di Pardo : fin de prêt/retour de Juventus Next Gen puis maintien/option; vérifier l'acte exact avant de le classer comme acquisition.
+- Christian Travaglini, Davide Veroli, Kingstone Mutandwa et joueurs Primavera : promotions internes ou retours, pas automatiquement des arrivées interclubs.
+
+### Retours de prêt, rachats et lignes erronées
+- 423 Raoul Bellanova : retour de prêt de l'Inter au 01/07/2023, suivi d'une cession définitive à Torino; ce n'est pas une arrivée nouvelle 2023/24.
+- 424 Alessio Cragno : direction inversée. Le rachat obligatoire par Monza prend effet au 01/07/2023; c'est une sortie de Cagliari, pas une arrivée depuis Monza.
+- 425 Sebastian Walukiewicz : direction et séquence à corriger; après son prêt à Empoli, le rachat est exercé par Empoli. Ne pas présenter la ligne d'arrivée comme une nouvelle acquisition.
+- 426 Gastón Pereiro : retour de prêt de Nacional, pas arrivée externe; sa sortie ultérieure doit être séparée.
+- 427 Alberto Cerri : direction inversée/chronologie incorrecte; son transfert définitif à Como appartient à l'exercice antérieur, non une arrivée 2023/24 depuis Como.
+- 428 Jacopo Desogus : retour de prêt de Pescara, puis prêts sortants successifs; ne pas compter comme acquisition externe.
+- 429 Giuseppe Ciocci : retour de prêt de Pescara, puis nouveau prêt; séparer les destinations.
+- 430 Christian Travaglini : retour de prêt d'Olbia, puis prêt à Ternana; l'arrivée et le départ sont deux étapes.
+- 431 Gianluca Contini : retour d'Olbia, puis prêt sortant; ne pas compter comme acquisition externe.
+- 432 Salvatore Boccia : retour de prêt de Turris, puis prêt à Novara; étapes distinctes.
+- 433 Raoul Bellanova, 434 Walukiewicz et 435 Cragno : lignes de départ à conserver avec les corrections ci-dessus, en évitant le double comptage.
+- 436 Edoardo Goldaniga : prêt/cession à Como à vérifier selon l'acte, ne pas assimiler automatiquement à une vente.
+- 437 Alberto Cerri : doublon du départ antérieur vers Como; date de rachat antérieure à cette fenêtre.
+- 438 Nunzio Lella : transfert définitif à Venezia; opération à distinguer des prêts.
+- 439 Gastón Pereiro : prêt sortant à Ternana; séparer du retour de prêt depuis Nacional.
+- 440 Christos Kourfalidis : prêt à Feralpisalò, confirmé par ANSA; pas cession définitive.
+- 441 Antonio Barreca : transfert à Sampdoria.
+- 442 Vincenzo Millico : départ libre/fin de contrat vers Ascoli; vérifier la nature contractuelle.
+- 443 Elio Capradossi : fin de contrat/libération ou départ à Lecco à confirmer par pièce contractuelle.
+- 445 Marko Rog : prêt à Dinamo Zagreb; ne pas l'étiqueter comme vente définitive.
+- 446 Giorgio Altare : prêt à Venezia avec option, pas transfert définitif sur la seule base de la ligne.
+- 447 Nik Prelec : prêt à WSG Tirol.
+- 448–458 : prêts successifs de Desogus, Ciocci, Travaglini, Delpupo, Veroli, Contini, Boccia et Falco; vérifier les destinations/dates et dédoublonner. Alessandro Di Pardo vers Juventus Next Gen est une ligne de retour/affectation interne, pas preuve d'une vente.
+
+### Sources / limites
+Le récapitulatif détaillé de CalcioCasteddu liste les opérations et leurs dates annoncées; ANSA confirme notamment le prêt de Kourfalidis et le transfert définitif de Diego Marcolini à l'équipe Primavera (ce dernier ne doit pas être confondu avec l'équipe première). Soccerbase donne une vue simplifiée des opérations, mais omet plusieurs retours de prêt et jeunes.
+- Dépôts FIGC individuels certifiés : 0.
+- Visas d'exécutivité certifiés : 0.
+- Lignes libérées pour KTE : 0.
+- Statut Cagliari : QUARANTAINE.
+
+Sources de recoupement :
+- https://www.calciocasteddu.it/2023/09/01/cagliari-il-riepilogo-completo-del-mercato-estivo-operazioni-e-dettagli/
+- https://www.ansa.it/sito/notizie/sport/calcio/2023/09/02/chiusura-del-mercato-del-cagliari-senza-botti-parte-kourfalidis_708ee350-807e-470e-b87d-538eb330345b.html
+- https://www.soccerbase.com/teams/team.sd?season_id=156&teamTabs=transfers&team_id=525
+- https://www.calciomercato.it/2023/08/24/calciomercato-serie-a-2023-2024-acquisti-cessioni-e-ufficialita-tutte-le-operazioni-delle-squadre-italiane/
+
+### Bilan combiné Bologna + Cagliari
+- Lignes contrôlées : Bologna 341–406; Cagliari 407–458.
+- Les annonces et récapitulatifs de mercato permettent de corriger la nature de nombreuses opérations, mais pas de certifier les dates juridiques individuelles.
+- Dépôts FIGC certifiés : 0; visas d'exécutivité certifiés : 0.
+- Lignes autorisées pour KTE : 0.
+- Les deux clubs restent en QUARANTAINE.
