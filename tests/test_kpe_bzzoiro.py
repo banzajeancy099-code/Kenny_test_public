@@ -1,0 +1,48 @@
+import json, urllib.error
+from kenny_player_evaluation.bzzoiro_client import BzzoiroClient, collect_genoa_season, BzzoiroError
+
+class Response:
+ def __init__(self,p): self.p=p
+ def __enter__(self): return self
+ def __exit__(self,*a): return False
+ def read(self): return json.dumps(self.p).encode()
+
+def test_client_uses_minutes_played_and_ignores_zero_minute_bench():
+ calls=[]
+ def opener(req,timeout=0):
+  calls.append(req.full_url)
+  url=req.full_url
+  if "/teams/?" in url: return Response({"count":1,"results":[{"id":10,"name":"Genoa"}]})
+  if "/events/?" in url: return Response({"count":1,"results":[{"id":77,"status":"finished","league_id":4,"home_team_id":10,"away_team_id":20,"home_team_name":"Genoa","away_team_name":"Roma","event_date":"2023-08-19T18:30:00Z"}]})
+  if "/player-stats/" in url: return Response({"event_id":77,"players":[
+   {"player_id":1,"player_name":"Starter","position":"CM","minutes_played":90,"started":True,"passes_completed":40},
+   {"player_id":2,"player_name":"Unused","position":"FW","minutes_played":0}
+  ]})
+  raise AssertionError(url)
+ client=BzzoiroClient(api_key="test",opener=opener,sleep=lambda _:None)
+ team,matches,players,apps,stats=collect_genoa_season(client)
+ assert team["id"]==10 and len(matches)==1
+ assert len(players)==1 and players[0]["name"]=="Starter"
+ assert apps[0]["minutes"]==90 and apps[0]["match_id"]=="77"
+ assert stats[0]["passes_completed"]==40
+ assert all("odds" not in url and "h2h" not in url for url in calls)
+
+def test_missing_minutes_field_is_rejected():
+ def opener(req,timeout=0):
+  if "/teams/?" in req.full_url: return Response({"count":1,"results":[{"id":10,"name":"Genoa"}]})
+  if "/events/?" in req.full_url: return Response({"count":1,"results":[{"id":77,"status":"finished","league_id":4,"home_team_id":10,"away_team_id":20}]})
+  return Response({"players":[{"player_id":1,"player_name":"No Minutes"}]})
+ c=BzzoiroClient(api_key="test",opener=opener,sleep=lambda _:None)
+ try: collect_genoa_season(c)
+ except BzzoiroError as e: assert "minutes_played absent" in str(e)
+ else: assert False, "missing minutes should fail closed"
+
+def test_pagination_uses_offset():
+ calls=[]
+ def opener(req,timeout=0):
+  calls.append(req.full_url)
+  if "offset=0" in req.full_url: return Response({"count":2,"results":[{"id":1}]})
+  return Response({"count":2,"results":[{"id":2}]})
+ c=BzzoiroClient(api_key="test",opener=opener,sleep=lambda _:None)
+ rows=c.list_all("/teams/",{})
+ assert [x["id"] for x in rows]==[1,2] and len(calls)==2
