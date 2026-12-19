@@ -35,7 +35,7 @@ class PositionTaxonomyTests(unittest.TestCase):
         ]
         result = resolve_dominant_role(matches)
         self.assertEqual(result["dominant_role"], "unclassified")
-        self.assertEqual(result["role_resolution_status"], "AMBIGUOUS_ROLE_DISTRIBUTION")
+        self.assertEqual(result["role_resolution_status"], "AMBIGUOUS_POSITION_DISTRIBUTION")
 
     def test_specialised_role_produces_family(self):
         result = resolve_dominant_role([{"role": "striker", "minutes": 900}])
