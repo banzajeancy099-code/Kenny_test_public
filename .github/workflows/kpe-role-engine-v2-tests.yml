@@ -7,6 +7,8 @@ on:
     paths:
       - "src/kenny_player_evaluation/engine.py"
       - "tests/test_kpe_role_engine_v2.py"
+      - "src/kenny_player_evaluation/adapt_apifootball_raw.py"
+      - "tests/test_kpe_apifootball_adapter.py"
       - ".github/workflows/kpe-role-engine-v2-tests.yml"
   workflow_dispatch:
 
@@ -29,3 +31,4 @@ jobs:
       - name: Run KPE role engine regression tests
         run: |
           PYTHONPATH=src python -m unittest discover -s tests -p "test_kpe_role_engine_v2.py" -v
+          PYTHONPATH=src python -m unittest discover -s tests -p "test_kpe_apifootball_adapter.py" -v
