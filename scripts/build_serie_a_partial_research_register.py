@@ -21,16 +21,34 @@ def classify_movement(note, source_name):
         return "LOAN_TERMINATION_OR_EARLY_RETURN", "The source describes termination or an early end to a loan; the underlying movement needs separate treatment."
     if any(x in n for x in ("counterparty", "does not establish", "not established", "not supported", "should be cross-checked", "needs separate corroboration", "still preferred", "pending primary", "secondary corroboration", "retrospective", "announcement date not verified", "exact release status needs")):
         return "PARTIAL_OR_SECONDARY_EVIDENCE", "The source is incomplete, retrospective, secondary, or leaves a material row field unverified."
-    if any(x in n for x in ("confirms loan", "confirms permanent transfer", "confirms temporary transfer", "confirms temporary acquisition", "confirms acquisition", "confirms signing", "confirms transfer", "confirms arrival", "confirms joined", "confirms he joined", "confirms she joined", "confirms moved", "confirms a loan", "confirms the loan", "confirms the transfer", "confirms the move")):
+    # Curated source notes use several explicit move formulations. Recognize
+    # them as reported moves, while keeping date and identity checks separate.
+    if any(x in n for x in (
+        "confirms loan", "confirms permanent transfer", "confirms temporary transfer",
+        "confirms temporary acquisition", "confirms acquisition", "confirms signing",
+        "confirms transfer", "confirms arrival", "confirms temporary arrival",
+        "confirms permanent arrival", "confirms joined", "confirms he joined",
+        "confirms she joined", "confirms moved", "confirms a loan", "confirms the loan",
+        "confirms the transfer", "confirms the move", "confirms one-year loan",
+        "confirms season-long loan", "confirms loan signing", "loan signing from",
+        "permanent arrival from", "temporary arrival from", "joined from",
+        "arrived from", "acquired from", "signed from", "move from", "loan from",
+        "arrival from", "permanently acquired", "presented as its latest signing",
+        "new signing", "new arrival", "loan to", "loaned to", "was loaned to",
+        "loaned him to", "loaned her to"
+    )):
         return "MOVE_REPORTED_MATCHING_ROW_REVIEW_REQUIRED", "The note reports a move consistent with the row; primary-source and identity/date checks are still required."
     return "INSUFFICIENT_OR_UNCLEAR_EVIDENCE", "The source note does not support a reliable movement classification."
 
 def classify_source(source_name):
     s = (source_name or "").lower()
-    if "official" in s or "club" in s and ("official" in s or "announcement" in s):
-        return "CLUB_OR_TEAM_PRIMARY"
+    # Do not label a secondary outlet as primary just because it reports an official statement.
+    if any(x in s for x in ("reproduced", "reproduction", "reported by", "reporting official", "citing", "secondary outlet")):
+        return "SECONDARY_MEDIA_OR_REPRODUCTION"
     if "figc" in s or "association" in s or "federation" in s:
         return "FEDERATION_OR_ASSOCIATION"
+    if "official" in s or ("club" in s and "announcement" in s):
+        return "CLUB_OR_TEAM_PRIMARY"
     if "ansa" in s or "repubblica" in s:
         return "REPUTABLE_MEDIA"
     if "transfermarkt" in s or "datasport" in s or "profile" in s or "chronology" in s or "historical" in s:
