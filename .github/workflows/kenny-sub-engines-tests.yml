@@ -1,0 +1,27 @@
+name: Kenny sub-engine architecture tests
+
+on:
+  push:
+    branches:
+      - kpe-bzzoiro-genoa-bench-audit
+    paths:
+      - "src/kenny_engines/**"
+      - "src/kenny_player_evaluation/**"
+      - "tests/test_engine_registry.py"
+      - ".github/workflows/kenny-sub-engines-tests.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  architecture-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Test five-engine registry and safety contracts
+        run: PYTHONPATH=src python -m unittest discover -s tests -p "test_engine_registry.py" -v
