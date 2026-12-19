@@ -22,7 +22,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Collect FotMob raw match and player data
-        run: python -m src.kenny_player_evaluation.collect_fotmob_raw
+        run: PYTHONPATH=src python -m kenny_player_evaluation.collect_fotmob_raw
       - name: Upload raw source capture and audit
         if: always()
         uses: actions/upload-artifact@v4
