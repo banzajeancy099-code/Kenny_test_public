@@ -67,6 +67,7 @@ def test_duplicate_team_name_resolved_by_competition_participation():
       "event_date":"2023-08-19T18:30:00Z"}
     ]})
    return Response({"count":0,"results":[]})
+  if "/lineups/" in url: return Response({"lineup_status":"unavailable","lineups":None})
   if "/player-stats/" in url:
    return Response({"players":[
     {"player_id":1,"player_name":"Starter","position":"CM","team_id":10,"minutes_played":90}
