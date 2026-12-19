@@ -114,10 +114,29 @@ Ces six lignes sont des contrôles de périmètre basés sur les journaux de sai
 Pour le seul périmètre alternatif extrait de l'archive 859 :
 - 30 lignes d'arrivée candidates ;
 - 25 joueurs distincts ;
-- 4 premières apparitions Genoa en Serie A datées par match logs (Vásquez, Biraschi, Galdames, Strootman) ;
-- 6 joueurs dont le journal consulté situe la saison ailleurs et pour lesquels aucune apparition Genoa en Serie A n'a été repérée (Zennaro, Buksa, Calò, Cassata, Parigini, Melegoni) ;
-- 15 joueurs distincts restent à contrôler dans ce périmètre alternatif.
+- 7 joueurs avec une première apparition Genoa en Serie A repérée (Malinovskyi, Pușcaș, Junior Messias, Vásquez, Biraschi, Galdames, Strootman) ;
+- 8 joueurs sans apparition Genoa en Serie A rapportée ou repérée dans les sources consultées (Zennaro, Buksa, Calò, Cassata, Parigini, Melegoni, Boci, Yeboah) ;
+- 1 dossier contradictoire (Simone Calvani : 0 ou 1 apparition selon les tableaux de saison) ;
+- 9 joueurs restent à contrôler individuellement (Kallon, Besaggio, Rizzo, Fossati, Valietti, Petrelli, Parodi, Zielski, Gjini).
 
 Les six joueurs de la première liste antérieure (Retegui, Aarón Martín, Thorsby, Malinovskyi, Junior Messias, Vitinha) restent consignés séparément, car ils proviennent du périmètre 704/50/45 et non tous de l'extrait 859. Vitinha conserve le statut de minutes provisoires.
 
 Ces décomptes ne doivent pas être additionnés pour prétendre couvrir 45 joueurs tant que le fichier source des 704 arrivées n'est pas retrouvé.
+
+
+## Nouvelle passe — Pușcaș, Boci, Yeboah et Calvani
+
+- **George Pușcaș** : première apparition Genoa en Serie A repérée le 01/10/2023 contre Udinese. Le journal FBref indique 13 minutes, tandis que Datasport indique 12 minutes. La date est retenue; les minutes restent en conflit et ne sont pas normalisées tant que le rapport de match primaire n'est pas recoupé.
+- **Brayan Boci** : le tableau de saison de la Repubblica indique 0 apparition en Serie A pour Genoa en 2023/24. Cela ne signifie rien sur Primavera ou les autres compétitions.
+- **Kelvin Yeboah** : le récapitulatif FBref 2023/24 le situe à Montpellier puis Standard Liège; aucune apparition Genoa en Serie A n'a été repérée. Le dossier de mouvement doit encore être réconcilié avec cette trajectoire.
+- **Simone Calvani** : contradiction entre Calcio Analytics (1 apparition) et la Repubblica (0). Le match exact et les minutes ne sont pas établis. Statut conservé comme contradictoire, sans inventer une apparition.
+
+Sources complémentaires :
+- Pușcaș, FBref : https://fbref.com/en/players/c23c8e0d/matchlogs/2023-2024/passing_types/George-Puscas-Match-Logs
+- Pușcaș, Datasport : https://www.datasport.it/calcio/calciatori/Puscas-George-722.html
+- Boci, la Repubblica : https://www.repubblica.it/sport/dirette/calcio/serie-a-2023/rosa/genoa-t990/
+- Yeboah, FBref : https://fbref.com/en/players/ea0893d6/
+- Calvani, Calcio Analytics : https://football.mhdmansouri.com/squadre/genoa?season=2024
+- Calvani, la Repubblica : https://www.repubblica.it/sport/dirette/calcio/serie-a-2023/rosa/genoa-t990/
+
+Le total provisoire du périmètre 25 joueurs est désormais : 7 apparitions repérées, 8 sans apparition rapportée/repérée, 1 dossier contradictoire et 9 non résolus. Les statuts ne sont pas une certification exhaustive des 25 joueurs.
