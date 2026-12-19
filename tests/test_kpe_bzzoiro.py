@@ -136,7 +136,7 @@ def test_opponent_rows_are_excluded_and_starters_require_confirmed_lineup():
   url=req.full_url
   if "/teams/?" in url: return Response({"count":1,"results":[{"id":10,"name":"Genoa"}]})
   if "/events/?" in url: return Response({"count":1,"results":[{"id":77,"status":"finished","league_id":4,"home_team_id":10,"away_team_id":20,"home_team_name":"Genoa","away_team_name":"Roma","event_date":"2023-08-19T18:30:00Z"}]})
-  if "/lineups/" in url: return Response({"lineup_status":"confirmed","lineups":{"home":{"starting":[{"player_id":1}],"substitutes":[]},"away":{"starting":[{"player_id":2}],"substitutes":[]}}})
+  if "/lineups/" in url: return Response({"lineup_status":"confirmed","lineups":{"home":{"team_id":10,"players":[{"id":1}],"substitutes":[]},"away":{"team_id":20,"players":[{"id":2}],"substitutes":[]}}})
   if "/player-stats/" in url: return Response({"players":[
    {"player_id":1,"player_name":"Genoa Player","team_id":10,"minutes_played":90},
    {"player_id":2,"player_name":"Roma Player","team_id":20,"minutes_played":90}
