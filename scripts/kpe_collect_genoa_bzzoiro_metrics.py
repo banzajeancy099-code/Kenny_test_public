@@ -21,7 +21,10 @@ def rows_from(payload):
     return []
 
 def team_name(ev, side):
-    return ev.get(side+"_team_name") or (ev.get(side+"_team") or {}).get("name") or ev.get(side+"_team") or ""
+    value = ev.get(side + "_team")
+    if isinstance(value, dict):
+        value = value.get("name")
+    return ev.get(side + "_team_name") or value or ""
 
 def main():
     client=BzzoiroClient()
