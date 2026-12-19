@@ -57,3 +57,25 @@ def test_kte_ratio_requires_valid_denominator():
     assert ratio(2, None) is None
     assert ratio(2, 0) is None
     assert ratio(2, 4) == 50.0
+
+def test_generic_cohort_calibration_uses_leave_one_player_out_peers():
+    from kenny.kte.player_cohort_calibration import build_cohort_calibration
+    players = []
+    for i in range(5):
+        players.append({
+            "player_id": f"d{i}", "name": f"Defender {i}", "position_family": "defender",
+            "matches_played_in_input": 20, "total_minutes_observed": 1800,
+            "per90": {"tackles": float(i+1), "interceptions": float(i+2),
+                      "tackles_won": float(i+1), "clearances": float(i+3),
+                      "blocked_scoring_attempt": float(i), "outfielder_blocks": float(i)},
+            "efficiency_rates": {"ground_duels_won_pct": 50.0+i,
+                                 "aerial_duels_won_pct": 45.0+i,
+                                 "passes_completed_pct": 80.0+i},
+            "season_observed_totals": {"xg": 1.0, "xa": 1.0},
+        })
+    report = build_cohort_calibration({"team":"Genoa","season":"2023/24","players":players})
+    assert report["status"] == "EXPERIMENTAL_QUARANTINED_NOT_CERTIFIED"
+    assert report["cohorts"]["D"]["players"] == 5
+    first = next(p for p in report["players"] if p["player_id"] == "d0")
+    assert first["dimension_scores"]["defense"]["score"] is not None
+    assert first["dimension_scores"]["defense"]["metrics"]["tackles"]["peer_count"] == 4
