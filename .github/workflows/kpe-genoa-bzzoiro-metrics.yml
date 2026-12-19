@@ -1,0 +1,51 @@
+name: KPE Genoa Bzzoiro missing player metrics collection
+on:
+  push:
+    branches:
+      - kpe-bzzoiro-genoa-bench-audit
+    paths:
+      - "scripts/kpe_collect_genoa_bzzoiro_metrics.py"
+      - ".github/workflows/kpe-genoa-bzzoiro-metrics.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: kpe-genoa-bzzoiro-metrics
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      BZZOIRO_API_KEY_5: \${{ secrets.BZZOIRO_API_KEY_5 }}
+      BZZOIRO_API_KEY: \${{ secrets.BZZOIRO_API_KEY }}
+      BZZOIRO_PAUSE_SECONDS: "0.25"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: kpe-bzzoiro-genoa-bench-audit
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate credentials without printing them
+        run: |
+          if [ -z "$BZZOIRO_API_KEY_5" ] && [ -z "$BZZOIRO_API_KEY" ]; then
+            echo "::error::Bzzoiro key is missing."
+            exit 1
+          fi
+          echo "Bzzoiro credential configured."
+      - name: Compile collector
+        run: |
+          python -m py_compile src/kenny_player_evaluation/bzzoiro_client.py scripts/kpe_collect_genoa_bzzoiro_metrics.py
+      - name: Collect only Genoa 2023/24 player stats and shotmaps
+        env:
+          PYTHONPATH: src
+        run: python scripts/kpe_collect_genoa_bzzoiro_metrics.py
+      - name: Upload raw data and audit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kpe-genoa-bzzoiro-missing-player-metrics
+          path: artifacts/kpe_genoa_bzzoiro_metrics/
+          if-no-files-found: warn
+          retention-days: 30
