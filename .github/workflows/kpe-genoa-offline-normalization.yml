@@ -5,6 +5,8 @@ on:
       - kpe-bzzoiro-genoa-bench-audit
     paths:
       - "scripts/normalize_genoa_bzzoiro_archive.py"
+      - "scripts/audit_genoa_bzzoiro_semantics.py"
+      - "docs/kpe/BZZOIRO_METRIC_SEMANTICS.md"
       - ".github/workflows/kpe-genoa-offline-normalization.yml"
   workflow_dispatch:
 permissions:
