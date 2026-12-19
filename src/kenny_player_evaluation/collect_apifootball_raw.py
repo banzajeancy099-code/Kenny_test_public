@@ -17,9 +17,9 @@ OUT = Path("data/player_evaluation/external/apifootball_genoa_2023_24")
 
 
 def api_get(path: str, params: dict[str, object]) -> dict:
-    key = os.environ.get("API_FOOTBALL_KEY", "").strip()
+    key = os.environ.get("NOM_DU_SECRET", "").strip()
     if not key:
-        raise RuntimeError("Missing API_FOOTBALL_KEY secret")
+        raise RuntimeError("Missing NOM_DU_SECRET secret")
     query = urllib.parse.urlencode(params)
     request = urllib.request.Request(
         f"{BASE}/{path}?{query}",
