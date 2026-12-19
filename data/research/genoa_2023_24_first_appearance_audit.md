@@ -22,16 +22,16 @@ Le précédent audit de la liste de 704 arrivées a isolé pour Genoa 50 lignes 
 | Mateo Retegui | 2023-08-19 vs Fiorentina | 90 | Match log FBref |
 | Aarón Martín | 2023-08-19 vs Fiorentina | 58 | Match log FBref |
 | Morten Thorsby | 2023-08-19 vs Fiorentina | 90 | Match log FBref |
-| Ruslan Malinovskyi | 2023-08-27 vs Lazio | 69 | Match log à conserver avec recoupement primaire |
+| Ruslan Malinovskyi | 2023-08-27 vs Lazio | 69 | Match log FBref |
 | Junior Messias | 2023-09-28 vs Roma | 15 | Match log FBref |
 | Vitinha | 2024-02-03 vs Empoli | 14 | Date de début corroborée par Serie A; minutes à recouper avec le match log primaire |
 
 ### Références des journaux de match
-- Mateo Retegui : https://fbref.com/en/players/ (rechercher le journal 2023/24 de Retegui; l'URL individuelle doit être ajoutée après récupération vérifiable).
+- Mateo Retegui : https://fbref.com/en/players/e7695e6c/matchlogs/2023-2024/c11/summary/Mateo-Retegui-Match-Logs
 - Aarón Martín : https://fbref.com/en/players/2f3e911a/matchlogs/2023-2024/c11/summary/Aaron-Martin-Match-Logs
 - Morten Thorsby : https://fbref.com/en/players/d1b49282/matchlogs/2023-2024/c11/Morten-Thorsby-Match-Logs
 - Junior Messias : https://fbref.com/en/players/f49c4ae9/matchlogs/2023-2024/summary/Junior-Messias-Match-Logs
-- Ruslan Malinovskyi : match log FBref 2023/24 à joindre lors du contrôle primaire final; une source secondaire antérieure indiquait 70 minutes, valeur non retenue ici comme certifiée.
+- Ruslan Malinovskyi : https://fbref.com/en/players/48d5bd33/matchlogs/2023-2024/summary/Ruslan-Malinovskyi-Match-Logs (premier match de Serie A pour Genoa le 27/08/2023, 69 minutes).
 - Vitinha : https://www.youtube.com/watch?v=YWwFXBwb_Mo (vidéo officielle Serie A identifiant ses débuts à Genoa contre Empoli; ne suffit pas à elle seule pour certifier les 14 minutes).
 
 **Contrôle correctif important :** Morten Thorsby a joué contre Fiorentina le 19 août 2023; il ne faut pas le déplacer à son match contre Lazio. Les 90 minutes de Fiorentina sont retenues dans son journal de match.
