@@ -1,0 +1,47 @@
+name: KPE Player Evaluation
+on:
+  workflow_dispatch:
+    inputs:
+      team:
+        description: "Équipe (pilote : Genoa)"
+        required: true
+        default: "Genoa"
+        type: string
+      season:
+        description: "Saison (pilote : 2023/24)"
+        required: true
+        default: "2023/24"
+        type: string
+permissions:
+  contents: read
+jobs:
+  collect-and-evaluate:
+    if: ${{ inputs.team == 'Genoa' && inputs.season == '2023/24' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feature/kpe-player-evaluation-engine
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install tests
+        run: python -m pip install pytest
+      - name: Test KPE and Bzzoiro collector
+        run: PYTHONPATH=src python -m pytest -q tests/test_kpe_engine.py tests/test_kpe_bzzoiro.py
+      - name: Collect Genoa Serie A 2023/24 from Bzzoiro
+        env:
+          BZZOIRO_API_KEY_5: ${{ secrets.BZZOIRO_API_KEY_5 }}
+          BZZOIRO_API_KEY: ${{ secrets.BZZOIRO_API_KEY }}
+        run: |
+          python -m kenny_player_evaluation.collect_bzzoiro --team "${{ inputs.team }}" --league-id 4 --output-dir data/player_evaluation/input/genoa_2023_24
+      - name: Build player evaluation report
+        run: |
+          python -m kenny_player_evaluation.cli --team "Genoa" --season "2023/24" --input-dir data/player_evaluation/input/genoa_2023_24 --output-dir data/player_evaluation/output/genoa_2023_24
+      - name: Upload collection and evaluation reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: kpe-genoa-2023-24
+          path: |
+            data/player_evaluation/input/genoa_2023_24/
+            data/player_evaluation/output/genoa_2023_24/
