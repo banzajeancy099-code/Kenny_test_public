@@ -16,5 +16,20 @@ SPEC = EngineSpec(
 )
 
 def build_player_report(team: str, season: str, input_dir: str | Path) -> dict[str, Any]:
-    """Run the existing KPE descriptive report; no model fitting or persistence."""
-    return build_report(team=team, season=season, input_dir=input_dir)
+    """Run KPE and expose a standard envelope consumable by read-only KVE."""
+    report = build_report(team=team, season=season, input_dir=input_dir)
+    integrity = report.get("quality", {}).get("integrity", {})
+    return {
+        "engine_id": "KPE",
+        "engine_status": SPEC.status,
+        "analysis_status": report.get("status", "UNKNOWN"),
+        "result": report,
+        "safeguards": {
+            "no_odds": integrity.get("odds_used") is False,
+            "no_h2h": integrity.get("h2h_used") is False,
+            "no_friendlies": integrity.get("friendlies_included") is False,
+            "no_imputation": integrity.get("missing_metrics_converted_to_zero") is False,
+            "no_neon_writes": integrity.get("database_writes") is False,
+            "no_production_training": integrity.get("model_training") is False,
+        },
+    }
