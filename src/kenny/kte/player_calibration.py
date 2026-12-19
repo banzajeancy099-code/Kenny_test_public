@@ -1,4 +1,3 @@
-"""Attach experimental comparable-player percentiles to KTE player profiles."""
 """Attach quarantined cohort-calibration scores to individual KPE profiles."""
 from __future__ import annotations
 
