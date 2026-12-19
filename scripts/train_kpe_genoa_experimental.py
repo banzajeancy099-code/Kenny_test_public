@@ -11,7 +11,7 @@ from collections import defaultdict
 from pathlib import Path
 
 GROUPS = {
-    "G": {"label": "goalkeeper", "dimensions": {}},
+    "G": {"label": "goalkeeper", "dimensions": {"distribution": ["passes_completed", "pass_completion_pct", "long_balls_completed"], "shot_stopping": ["saves", "save_pct", "goals_conceded", "shots_on_target_faced"]}},
     "D": {"label": "defender", "dimensions": {
         "defense": ["tackles", "tackles_won", "interceptions", "clearances", "blocked_scoring_attempt", "outfielder_blocks", "errors_lead_to_goal"],
         "duels": ["duels_won", "duel_win_pct", "aerial_duels_won", "aerial_duel_win_pct"],
@@ -101,7 +101,7 @@ def main():
         pos_minutes=p.get("position_group_minutes",{})
         total_pos_minutes=sum(pos_minutes.values())
         ranked=sorted(pos_minutes.items(),key=lambda kv:(-kv[1],kv[0]))
-        if ranked and (len(ranked)==1 or ranked[0][1]>ranked[1][1]) and total_pos_minutes>0 and ranked[0][1]/total_pos_minutes>=0.60:
+        if ranked and (len(ranked)==1 or ranked[0][1]>ranked[1][1]) and total_pos_minutes>0 and ranked[0][1]/total_pos_minutes>=0.50:
             p["position_group"]=ranked[0][0]
         else:
             p["position_group"]="AMBIGUOUS"
@@ -134,7 +134,7 @@ def main():
                         "features_per90":features,"coverage":coverage})
     group_members=defaultdict(list)
     for p in players:
-        if p["position_group"] in GROUPS and p["position_group"]!="G":
+        if p["position_group"] in GROUPS and p["minutes"]>0:
             group_members[p["position_group"]].append(p)
     # Leave-one-player-out percentiles avoid self-inclusion in each reference.
     player_results=[]
@@ -193,7 +193,7 @@ def main():
                   "null_policy":"null values are omitted; no imputation",
                   "limitations":["Not supervised ML: no independent ground-truth target exists.",
                     "No tactical roles can be inferred from broad G/D/M/F labels.",
-                    "Goalkeepers are not scored because goalkeeper-specific metrics are absent.",
+                    "Goalkeeper shot-stopping scores are unavailable because saves, shots faced and goals conceded are absent; distribution percentiles require at least five goalkeepers and are not produced by this single-team cohort.",
                     "Cohort is one team/one season; scores are internal exploratory comparisons only.",
                     "Recoveries is a single-indicator dimension and is less robust than multi-indicator dimensions.",
                     "Scores are relative percentiles, not absolute football grades or probabilities.",
