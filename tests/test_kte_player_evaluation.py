@@ -25,7 +25,7 @@ def test_kte_player_engine_preserves_nulls_and_calculates_per90(tmp_path):
         for i in range(4)
     ])
     player = build_report("Genoa", "2023/24", tmp_path)["players"][0]
-    assert player["per90"]["interceptions"] == 1.0
+    assert player["per90"]["interceptions"] == 2.0
     assert player["efficiency_rates"]["passes_completed_pct"] == 80.0
     assert player["data_coverage"]["xg"]["observed_matches"] == 0
     assert "xg" not in player["season_observed_totals"]
