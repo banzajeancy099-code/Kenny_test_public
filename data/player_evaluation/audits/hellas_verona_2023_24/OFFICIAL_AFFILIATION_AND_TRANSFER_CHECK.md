@@ -64,3 +64,46 @@ Les dates ci-dessous sont les dates de publication des communiqués officiels du
 7. Faire relire le registre complet et son rapprochement avant toute certification KPE.
 
 **Décision :** le mercato Hellas Verona 2023/24 reste **NON CERTIFIÉ pour KPE**. Les preuves ci-dessus améliorent le registre et résolvent une partie de l'ambiguïté Joselito, mais ne remplacent pas l'audit officiel exhaustif des mouvements.
+
+
+## 5. Deuxième lot de preuves officielles retrouvé
+
+Recherche complémentaire dans les archives officielles Hellas Verona. Les dates ci-dessous sont les dates affichées par les communiqués du club. Elles prouvent une annonce officielle du mouvement, mais pas automatiquement sa date d'enregistrement fédéral.
+
+| Date d'annonce | Joueur(s) | Nature annoncée | Source officielle |
+|---|---|---|---|
+| 11/07/2023 | Jordi Mboula | Arrivée, contrat jusqu'au 30/06/2027 | https://www.hellasverona.it/en/news/welcome-jordi-mboula-new-hellas-verona-forward |
+| 19/07/2023 | Mattia Florio, Edoardo Bernardi, Elia Boseggia, Federico Caia | Départs en prêt jusqu'au 30/06/2024 | https://www.hellasverona.it/en/news/official-transactions-florio-to-pro-sesto-bernardi-boseggia-to-arzignano-and-caia-to-pergolettese |
+| 21/07/2023 | Riccardo Saponara | Arrivée, contrat jusqu'au 30/07/2024 avec option | https://www.hellasverona.it/en/news/riccardo-saponara-is-a-new-hellas-verona-player |
+| 23/07/2023 | Adrien Tameze | Départ définitif vers Torino | https://www.hellasverona.it/en/news/adrien-tameze-is-a-new-torino-player |
+| 02/08/2023 | Ibrahim Sulemana | Départ définitif vers Cagliari | https://www.hellasverona.it/en/news/ibrahim-sulemana-leaves-for-cagliari |
+| 10/08/2023 | Mateusz Praszelik | Départ en prêt vers Cosenza jusqu'au 30/06/2024 | https://www.hellasverona.it/en/news/mateusz-praszelik-transfers-to-cosenza |
+| 15/08/2023 | Federico Ceccherini, Kevin Lasagna | Départs en prêt vers Fatih Karagümrük jusqu'au 30/06/2024 | https://www.hellasverona.it/en/news/federico-ceccherini-and-kevin-lasagna-to-karagumruk |
+| 23/08/2023 | Suat Serdar | Arrivée en prêt depuis Hertha BSC jusqu'au 30/06/2024 avec option | https://www.hellasverona.it/en/news/suat-serdar-is-a-new-hellas-verona-midfielder |
+| 31/08/2023 | Jackson Tchatchoua | Arrivée en prêt depuis Charleroi jusqu'au 30/06/2024 avec option | https://www.hellasverona.it/en/news/jackson-tchatchoua-is-a-new-hellas-verona-player |
+| 02/09/2023 | Charlys Matheus Lima Pontes | Arrivée en prêt depuis Vitória SC jusqu'au 30/06/2024 avec option | https://www.hellasverona.it/en/news/charlys-is-a-new-hellas-verona-player |
+| 23/01/2024 | Elayis Tavsan | Arrivée depuis NEC Nijmegen | https://www.hellasverona.it/en/news/elayis-tavsan-is-a-new-yellow-blue-striker |
+| 30/01/2024 | Riccardo Saponara | Départ définitif vers MKE Ankaragücü | https://www.hellasverona.it/news/riccardo-saponara-si-trasferisce-allankaragucu |
+| 31/01/2024 | Tomas Suslov | Conversion du prêt en acquisition définitive, annoncée comme anticipée | https://www.hellasverona.it/en/news/tomas-suslov-is-officially-a-yellow-blue-player |
+| 01/02/2024 | Jordi Mboula | Départ définitif vers Racing Santander | https://www.hellasverona.it/news/jordi-mboula-si-trasferisce-al-racing-santander |
+| 02/02/2024 | Stefan Mitrovic | Arrivée depuis Red Star Belgrade | https://www.hellasverona.it/en/news/stefan-mitrovic-is-a-new-yellow-blue-striker |
+| 02/02/2024 | Karol Swiderski | Arrivée depuis Charlotte FC | https://www.hellasverona.it/en/news/welcome-karol-swiderski-new-yellow-blue-striker |
+| 02/02/2024 | Andrej Popovic | Arrivée explicitement destinée à l'équipe Primavera | https://www.hellasverona.it/en/news/primavera-andrej-popovic-is-a-new-yellow-blue-defender |
+| 02/02/2024 | Fabien Centonze | Arrivée depuis FC Nantes | https://www.hellasverona.it/en/news/fabien-centonze-is-a-new-yellow-blue-defender |
+
+### Conséquences de classement à ne pas manquer
+
+- Jordi Mboula apparaît avec une arrivée en juillet 2023 puis un départ définitif en février 2024 : ce sont deux opérations différentes, pas un doublon à supprimer.
+- Riccardo Saponara apparaît avec une arrivée en juillet 2023 puis un départ définitif le 30 janvier 2024 : conserver les deux événements.
+- Suslov : l'annonce du 31 janvier 2024 décrit explicitement une conversion anticipée du prêt en transfert définitif. Ce n'est ni une nouvelle arrivée depuis un club tiers ni un simple retour de prêt.
+- Popovic : le communiqué qualifie expressément l'arrivée comme destinée à la Primavera. Ne pas la mélanger automatiquement au groupe première équipe Serie A.
+- Les quatre prêts de jeunes du 19 juillet et les prêts de Ceccherini/Lasagna et Praszelik sont des départs temporaires; la date de fin contractuelle du prêt n'est pas une preuve de date de retour effectif ni de réinscription.
+- Les mouvements de fin de prêt issus de la base source doivent être rapprochés de leurs prêts initiaux. Une ligne « end of loan » n'est pas un transfert entrant indépendant sans autre preuve.
+
+## 6. Limite matérielle pour la réconciliation ligne par ligne des 89 observations
+
+Le registre de travail de 89 lignes mentionné dans l'audit précédent était un CSV local et n'a pas été retrouvé dans les fichiers indexés du dépôt GitHub `main` pendant cette reprise. Les recherches GitHub sur son nom et sur `transfers.json` n'ont retourné aucun fichier correspondant. Je ne peux donc pas attribuer honnêtement ces nouveaux communiqués à des identifiants d'observation précis, ni annoncer un nombre de lignes officiellement validées sur 89.
+
+La prochaine opération nécessaire est de remettre à disposition le CSV source complet (ou de publier sa version auditée dans le dépôt), puis de faire le rapprochement exact des 89 lignes avec les liens ci-dessus et les sources officielles des clubs partenaires. Le registre devra conserver au minimum les champs distincts `announcement_date`, `registration_date`, `loan_end_date`, `effective_date` et `date_type`; une date inconnue reste null.
+
+**État après ce lot :** davantage de mouvements sont désormais appuyés par des communiqués officiels Hellas Verona, mais l'audit des 89 observations n'est pas terminé. Aucune observation ne doit être déclarée certifiée uniquement parce qu'un communiqué concernant le même joueur a été trouvé. Le mercato reste **NON CERTIFIÉ pour KPE**.
