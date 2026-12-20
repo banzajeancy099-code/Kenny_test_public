@@ -1,6 +1,6 @@
 # KTE — Port du moteur individuel KPE
 
-Statut : `PORTÉ DANS KTE — TESTS AUTOMATISÉS EN ATTENTE`
+Statut : `PORTÉ DANS KTE — GARDE-FOUS DE COUVERTURE AJOUTÉS, TESTS À CONFIRMER`
 
 ## Pourquoi
 
@@ -34,8 +34,10 @@ KTE possédait déjà une passerelle historique Genoa vers ses variables pré-ma
 - Les percentiles sont relatifs à la cohorte de référence, pas une note absolue, une probabilité ou une prédiction.
 - Le minimum de quatre pairs par métrique et les dimensions multi-indicateurs limitent fortement les petits groupes. Le calcul générique utilise quatre autres joueurs par métrique par défaut.
 - La calibration calculée sur une seule équipe/saison reste une comparaison interne étroite ; elle ne constitue pas une norme générale de Serie A.
-- La résolution du poste spécialisé à 60 % des minutes et celle du groupe de calibration à 50 % dans le script expérimental KPE sont deux règles distinctes ; elles ne doivent pas être confondues.
+- La résolution du poste spécialisé dans KTE utilise 60 % des minutes jouées et exige un gagnant unique. Le seuil de 50 % du script KPE expérimental historique concernait une autre décision de regroupement ; il n'est pas repris comme règle de résolution du poste dans KTE.
 - Les rôles tactiques exigent une preuve au niveau du match. Les codes D/G/M/F seuls ne suffisent pas.
+- Les indicateurs per90 et taux d'efficacité exigent désormais 80 % de couverture et au moins 3 observations. Les totaux observés restent visibles séparément ; les valeurs absentes ne sont jamais remplacées par zéro.
+- La calibration exclut les métriques qui ne satisfont pas ces seuils. La calibration spécialisée/tactique reste expérimentale et doit être validée sur une cohorte multi-clubs avant usage général.
 - Les données Bzzoiro déjà archivées restent distinctes des données KTE ; ce port n'effectue aucun nouvel appel API.
 
 ## Intégration avec les features pré-match KTE
@@ -47,6 +49,14 @@ La couche collective KTE existante agrège les joueurs actifs et conserve les m�
 ## Garde-fous
 
 Aucune cote, aucun H2H, aucun match amical, aucune imputation, aucune écriture Neon, aucun appel Bzzoiro, aucun entraînement KTE et aucun déploiement ne sont exécutés par ce port. L'ordre chronologique et l'exclusion des informations postérieures au match cible restent obligatoires.
+
+## Règles de couverture et calibration
+
+- Une statistique brute reste affichée comme total observé, avec son nombre d'observations et sa couverture.
+- Une métrique insuffisamment couverte ne produit ni taux per90 ni percentile de cohorte.
+- Seuil minimal actuel : 80 % de couverture et 3 matchs observés par métrique.
+- Le percentile reste leave-one-player-out, par famille de poste, avec un minimum de quatre pairs valides par métrique.
+- Les postes spécialisés et rôles tactiques sont conservés dans le profil ; aucun rôle tactique n'est inféré à partir d'un simple code de famille.
 
 ## Validation
 
