@@ -1,6 +1,6 @@
 # KTE — Port du moteur individuel KPE
 
-Statut : `PORTÉ DANS KTE — GARDE-FOUS DE COUVERTURE AJOUTÉS, TESTS À CONFIRMER`
+Statut : `PORTÉ DANS KTE — CALIBRATION HIÉRARCHIQUE IMPLÉMENTÉE, VALIDATION AUTOMATISÉE À CONFIRMER`
 
 ## Pourquoi
 
@@ -26,7 +26,7 @@ KTE possédait déjà une passerelle historique Genoa vers ses variables pré-ma
 5. Contrôles d'identifiants, doublons, minutes invalides, joueurs inconnus et statistiques sans apparition.
 6. Famille de poste, poste spécialisé et rôle tactique séparés ; les codes génériques G/D/M/F ne sont pas transformés en rôles tactiques.
 7. Profils d'indicateurs adaptés au poste et régularité match par match avec seuil minimal d'observations.
-8. Calcul optionnel de percentiles empiriques leave-one-player-out par famille de poste, puis attachement au profil joueur.
+8. Calcul optionnel de percentiles empiriques leave-one-player-out avec hiérarchie rôle tactique → poste spécialisé → famille de poste, puis attachement au profil joueur.
 
 ## Limites à ne pas masquer
 
@@ -37,7 +37,7 @@ KTE possédait déjà une passerelle historique Genoa vers ses variables pré-ma
 - La résolution du poste spécialisé dans KTE utilise 60 % des minutes jouées et exige un gagnant unique. Le seuil de 50 % du script KPE expérimental historique concernait une autre décision de regroupement ; il n'est pas repris comme règle de résolution du poste dans KTE.
 - Les rôles tactiques exigent une preuve au niveau du match. Les codes D/G/M/F seuls ne suffisent pas.
 - Les indicateurs per90 et taux d'efficacité exigent désormais 80 % de couverture et au moins 3 observations. Les totaux observés restent visibles séparément ; les valeurs absentes ne sont jamais remplacées par zéro.
-- La calibration exclut les métriques qui ne satisfont pas ces seuils. La calibration spécialisée/tactique reste expérimentale et doit être validée sur une cohorte multi-clubs avant usage général.
+- La calibration exclut les métriques qui ne satisfont pas ces seuils. La calibration hiérarchique par rôle tactique, poste spécialisé puis famille est implémentée mais reste expérimentale ; elle doit être validée sur une cohorte multi-clubs avant usage général.
 - Les données Bzzoiro déjà archivées restent distinctes des données KTE ; ce port n'effectue aucun nouvel appel API.
 
 ## Intégration avec les features pré-match KTE
@@ -55,7 +55,7 @@ Aucune cote, aucun H2H, aucun match amical, aucune imputation, aucune écriture 
 - Une statistique brute reste affichée comme total observé, avec son nombre d'observations et sa couverture.
 - Une métrique insuffisamment couverte ne produit ni taux per90 ni percentile de cohorte.
 - Seuil minimal actuel : 80 % de couverture et 3 matchs observés par métrique.
-- Le percentile reste leave-one-player-out, par famille de poste, avec un minimum de quatre pairs valides par métrique.
+- Le percentile est leave-one-player-out et sélectionne, métrique par métrique, le niveau le plus précis disposant d’au moins quatre autres joueurs valides : rôle tactique, puis poste spécialisé, puis famille. Le niveau effectivement utilisé et le nombre de pairs sont enregistrés pour chaque métrique.
 - Les postes spécialisés et rôles tactiques sont conservés dans le profil ; aucun rôle tactique n'est inféré à partir d'un simple code de famille.
 
 ## Validation
