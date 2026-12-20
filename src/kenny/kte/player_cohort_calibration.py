@@ -71,6 +71,7 @@ def _peer_candidates(player: dict[str, Any], records: list[dict[str, Any]], metr
         peers = [
             other["features"].get(metric) for other in records
             if other["player_id"] != player["player_id"]
+            and other.get("eligible_for_cohort")
             and other.get(field) == key
             and other["features"].get(metric) is not None
         ]
@@ -94,6 +95,10 @@ def build_cohort_calibration(player_report: dict[str, Any], minimum_peer_count: 
         record = {
             "player_id":pid, "name":player.get("name",""), "position_group":group or "UNKNOWN",
             "matches":player.get("matches_played_in_input",0), "minutes":player.get("total_minutes_observed",0),
+            "dominant_specialised_position":player.get("dominant_specialised_position") or "unclassified",
+            "dominant_tactical_role":player.get("dominant_tactical_role") or "unclassified",
+            "eligible_for_cohort":bool(group and player.get("total_minutes_observed",0) and player.get("total_minutes_observed",0)>0),
+            "minimum_peer_count":minimum_peer_count,
             "features":{m:_feature(player,m) for ds in DIMENSIONS.get(group,{}).values() for m in ds},
         }
         records.append(record)
