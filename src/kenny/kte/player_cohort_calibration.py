@@ -30,12 +30,23 @@ def _percentile(value: float, peers: list[float], lower: bool) -> float:
     return 100.0 * (better + 0.5 * equal) / len(peers)
 
 def _feature(player: dict[str, Any], metric: str) -> float | None:
+    quality = player.get("metric_quality") or {}
+    status = quality.get(metric)
+    if isinstance(status, dict) and status.get("status") != "USABLE":
+        return None
     per90 = player.get("per90") or {}
     if isinstance(per90.get(metric), (int, float)):
         return float(per90[metric])
     rates = player.get("efficiency_rates") or {}
     if metric in rates and isinstance(rates[metric], (int, float)):
         return float(rates[metric])
+    # Legacy reports must independently prove adequate coverage.
+    coverage = player.get("data_coverage") or {}
+    item = coverage.get(metric)
+    if not isinstance(item, dict):
+        return None
+    if float(item.get("coverage_pct") or 0) < 80.0 or int(item.get("observed_matches") or 0) < 3:
+        return None
     if metric in {"xg","xa","xg_assisted"}:
         totals = player.get("season_observed_totals") or {}
         minutes, value = player.get("total_minutes_observed"), totals.get(metric)
@@ -99,15 +110,16 @@ def build_cohort_calibration(player_report: dict[str, Any], minimum_peer_count: 
                      "minimum_peer_rule":str(minimum_peer_count)+" other players per metric",
                      "dimensions":list(DIMENSIONS[code])} for code,members in grouped.items()}
     return {
-        "engine":"KTE player cohort calibration","version":"0.1.0",
+        "engine":"KTE player cohort calibration","version":"0.2.0",
         "status":"EXPERIMENTAL_QUARANTINED_NOT_CERTIFIED",
         "dataset":{"team":player_report.get("team"),"season":player_report.get("season"),"players":len(records)},
         "method":{
             "type":"leave_one_player_out_empirical_percentile_by_position_family",
             "minimum_peer_count":minimum_peer_count,"minimum_metrics_per_dimension":2,
+            "minimum_metric_coverage_pct":80.0,"minimum_metric_observations":3,
             "single_indicator_dimension":"recoveries",
             "unit":"per 90 minutes for counts and rate values for percentages",
-            "lower_is_better":sorted(LOWER_IS_BETTER),"null_policy":"null values are omitted; no imputation",
+            "lower_is_better":sorted(LOWER_IS_BETTER),"null_policy":"null values are omitted; no imputation; features below 80% coverage or 3 observations are excluded",
             "ratings_excluded":["rating","bsd_rating","bsd_rating_breakdown"],
             "limitations":["Descriptive cohort comparison only; no independent supervised target.",
              "Percentiles are relative to this report's broad-position cohorts, not absolute grades.",
