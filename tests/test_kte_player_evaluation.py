@@ -17,15 +17,15 @@ def _write(path: Path, rows: list[dict[str, str]]) -> None:
 def test_kte_player_engine_preserves_nulls_and_calculates_per90(tmp_path):
     _write(tmp_path / "players.csv", [{"player_id":"p1","name":"Player","position":"centre-back"}])
     _write(tmp_path / "appearances.csv", [
-        {"player_id":"p1","match_id":"m1","date":"2023-08-01","competition":"Serie A","opponent":"A","minutes":"90","started":"true"},
-        {"player_id":"p1","match_id":"m2","date":"2023-08-08","competition":"Serie A","opponent":"B","minutes":"45","started":"false"},
+        {"player_id":"p1","match_id":f"m{i}","date":f"2023-08-{i+1:02d}","competition":"Serie A","opponent":"A","minutes":"90","started":"true"}
+        for i in range(5)
     ])
     _write(tmp_path / "player_match_stats.csv", [
-        {"player_id":"p1","match_id":"m1","interceptions":"2","passes_completed":"40","passes_attempted":"50"},
-        {"player_id":"p1","match_id":"m2","interceptions":"1","passes_completed":"20","passes_attempted":"25"},
+        {"player_id":"p1","match_id":f"m{i}","interceptions":str(i+1),"passes_completed":"20","passes_attempted":"25"}
+        for i in range(4)
     ])
     player = build_report("Genoa", "2023/24", tmp_path)["players"][0]
-    assert player["per90"]["interceptions"] == 2.0
+    assert player["per90"]["interceptions"] == 1.0
     assert player["efficiency_rates"]["passes_completed_pct"] == 80.0
     assert player["data_coverage"]["xg"]["observed_matches"] == 0
     assert "xg" not in player["season_observed_totals"]
@@ -72,6 +72,9 @@ def test_generic_cohort_calibration_uses_leave_one_player_out_peers():
                                  "aerial_duels_won_pct": 45.0+i,
                                  "passes_completed_pct": 80.0+i},
             "season_observed_totals": {"xg": 1.0, "xa": 1.0},
+            "metric_quality": {m: {"status":"USABLE"} for m in
+                ["tackles","interceptions","tackles_won","clearances","blocked_scoring_attempt",
+                 "outfielder_blocks","ground_duels_won_pct","aerial_duels_won_pct","passes_completed_pct"]},
         })
     report = build_cohort_calibration({"team":"Genoa","season":"2023/24","players":players})
     assert report["status"] == "EXPERIMENTAL_QUARANTINED_NOT_CERTIFIED"
@@ -83,11 +86,12 @@ def test_generic_cohort_calibration_uses_leave_one_player_out_peers():
 def test_kte_player_engine_can_build_and_attach_cohort_scores(tmp_path):
     from kenny.kte.player_engine import build_player_report
     players = [{"player_id":f"p{i}","name":f"Player {i}","position":"centre-back"} for i in range(5)]
-    appearances = [{"player_id":f"p{i}","match_id":f"m{i}","date":"2023-08-01",
-                    "competition":"Serie A","opponent":"A","minutes":"90","started":"true"} for i in range(5)]
-    stats = [{"player_id":f"p{i}","match_id":f"m{i}","tackles":str(i+1),
-              "tackles_won":str(i),"interceptions":str(i+2),"clearances":str(i+3),
-              "blocked_scoring_attempt":str(i),"outfielder_blocks":str(i)} for i in range(5)]
+    appearances = [{"player_id":f"p{i}","match_id":f"m{i}_{j}","date":f"2023-08-{j+1:02d}",
+                    "competition":"Serie A","opponent":"A","minutes":"90","started":"true"}
+                    for i in range(5) for j in range(3)]
+    stats = [{"player_id":f"p{i}","match_id":f"m{i}_{j}","tackles":str(i+j+1),
+              "tackles_won":str(i+j),"interceptions":str(i+j+2),"clearances":str(i+j+3),
+              "blocked_scoring_attempt":str(i+j),"outfielder_blocks":str(i+j)} for i in range(5) for j in range(3)]
     _write(tmp_path / "players.csv", players)
     _write(tmp_path / "appearances.csv", appearances)
     _write(tmp_path / "player_match_stats.csv", stats)
@@ -116,7 +120,7 @@ def test_per90_and_efficiency_require_minimum_coverage(tmp_path):
     assert player["season_observed_totals"]["goals"] == 1.0
     assert "goals" not in player["per90"]
     assert player["metric_quality"]["goals"]["status"] == "INSUFFICIENT_COVERAGE"
-    assert player["per90"]["passes_completed"] == 100.0
+    assert player["per90"]["passes_completed"] == 20.0
     assert player["efficiency_rates"]["passes_completed_pct"] == 80.0
 
 
