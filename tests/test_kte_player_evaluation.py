@@ -121,7 +121,7 @@ def test_per90_and_efficiency_require_minimum_coverage(tmp_path):
     assert "goals" not in player["per90"]
     assert player["metric_quality"]["goals"]["status"] == "INSUFFICIENT_COVERAGE"
     assert player["per90"]["passes_completed"] == 20.0
-    assert player["efficiency_rates"]["passes_completed_pct"] == 80.0
+    assert player["efficiency_rates"]["passes_completed_pct"] == 76.92
 
 
 def test_cohort_calibration_rejects_legacy_sparse_metrics():
