@@ -95,3 +95,35 @@ def test_kte_player_engine_can_build_and_attach_cohort_scores(tmp_path):
     assert wrapped["engine_id"] == "KTE_PLAYER_EVALUATION"
     assert wrapped["result"]["collective_calibration"]["status"] == "EXPERIMENTAL_COHORT_CALIBRATION_ATTACHED"
     assert wrapped["result"]["players"][0]["performance_scoring_status"] == "EXPERIMENTAL_COHORT_PERCENTILES_ATTACHED"
+
+
+def test_per90_and_efficiency_require_minimum_coverage(tmp_path):
+    _write(tmp_path / "players.csv", [{"player_id":"p1","name":"Player","position":"ST"}])
+    appearances = [
+        {"player_id":"p1","match_id":f"m{i}","date":f"2023-08-{i+1:02d}","minutes":"90"}
+        for i in range(5)
+    ]
+    _write(tmp_path / "appearances.csv", appearances)
+    stats = [
+        {"player_id":"p1","match_id":"m0","goals":"1","passes_completed":"40","passes_attempted":"50"},
+        {"player_id":"p1","match_id":"m1","goals":"0","passes_completed":"30","passes_attempted":"40"},
+        {"player_id":"p1","match_id":"m2","passes_completed":"20","passes_attempted":"25"},
+        {"player_id":"p1","match_id":"m3","passes_completed":"10","passes_attempted":"15"},
+        {"player_id":"p1","match_id":"m4"},
+    ]
+    _write(tmp_path / "player_match_stats.csv", stats)
+    player = build_report("Genoa","2023/24",tmp_path)["players"][0]
+    assert player["season_observed_totals"]["goals"] == 1.0
+    assert "goals" not in player["per90"]
+    assert player["metric_quality"]["goals"]["status"] == "INSUFFICIENT_COVERAGE"
+    assert player["per90"]["passes_completed"] == 100.0
+    assert player["efficiency_rates"]["passes_completed_pct"] == 80.0
+
+
+def test_cohort_calibration_rejects_legacy_sparse_metrics():
+    from kenny.kte.player_cohort_calibration import _feature
+    player = {
+        "per90":{"tackles":3.0},
+        "data_coverage":{"tackles":{"coverage_pct":40.0,"observed_matches":2}},
+    }
+    assert _feature(player,"tackles") is None
