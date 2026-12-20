@@ -10,7 +10,9 @@ from typing import Any
 
 from .player_role_taxonomy import ROLE_METRICS, classify_position, normalize_role, normalize_tactical_role, resolve_dominant_role
 
-VERSION = "0.3.0"
+VERSION = "0.4.0"
+MIN_METRIC_COVERAGE_PCT = 80.0
+MIN_METRIC_OBSERVATIONS = 3
 
 # A role is an on-pitch function, not merely the provider's broad position code.
 COUNT_METRICS = {
@@ -204,12 +206,42 @@ def build_report(team: str, season: str, input_dir: str | Path) -> dict[str, Any
                 "coverage_pct": round(100 * len(observed) / len(matches), 2) if matches else 0.0,
             }
 
-        rates = _metric_rates(totals)
-        per90 = {
-            metric: round(value * 90 / total_minutes, 3)
-            for metric, value in totals.items()
-            if metric in COUNT_METRICS and total_minutes > 0
-        }
+        # Sparse source observations must not masquerade as complete-season rates.
+        per90: dict[str, float] = {}
+        metric_quality: dict[str, dict[str, Any]] = {}
+        for metric in sorted(ALL_METRICS):
+            observed_count = int(coverage[metric]["observed_matches"])
+            eligible_count = int(coverage[metric]["eligible_matches"])
+            coverage_pct = float(coverage[metric]["coverage_pct"])
+            enough = observed_count >= MIN_METRIC_OBSERVATIONS and coverage_pct >= MIN_METRIC_COVERAGE_PCT and total_minutes > 0
+            metric_quality[metric] = {
+                "coverage_pct": coverage_pct, "observed_matches": observed_count,
+                "eligible_matches": eligible_count, "minimum_coverage_pct": MIN_METRIC_COVERAGE_PCT,
+                "minimum_observations": MIN_METRIC_OBSERVATIONS,
+                "status": "USABLE" if enough else "INSUFFICIENT_COVERAGE",
+            }
+            value = totals.get(metric)
+            if enough and value is not None:
+                # xG/xA are accumulated match-level values and can be expressed per 90 too.
+                per90[metric] = round(value * 90 / total_minutes, 3)
+
+        rates: dict[str, float | None] = {}
+        for name, (numerator, denominator) in PAIR_RATES.items():
+            pair_matches = [m for m in matches if m["metrics"].get(numerator) is not None
+                            and m["metrics"].get(denominator) is not None and m["metrics"][denominator] > 0]
+            pair_coverage = 100.0 * len(pair_matches) / len(matches) if matches else 0.0
+            if len(pair_matches) >= MIN_METRIC_OBSERVATIONS and pair_coverage >= MIN_METRIC_COVERAGE_PCT:
+                n_total = sum(m["metrics"][numerator] for m in pair_matches)
+                d_total = sum(m["metrics"][denominator] for m in pair_matches)
+                rates[name] = ratio(n_total, d_total)
+            else:
+                rates[name] = None
+            metric_quality[name] = {
+                "coverage_pct": round(pair_coverage, 2), "observed_matches": len(pair_matches),
+                "eligible_matches": len(matches), "minimum_coverage_pct": MIN_METRIC_COVERAGE_PCT,
+                "minimum_observations": MIN_METRIC_OBSERVATIONS,
+                "status": "USABLE" if rates[name] is not None else "INSUFFICIENT_COVERAGE",
+            }
         role_resolution = resolve_dominant_role(matches)
         match_roles = defaultdict(int)
         for match in matches:
@@ -285,6 +317,7 @@ def build_report(team: str, season: str, input_dir: str | Path) -> dict[str, Any
             "role_profile": role_profile,
             "match_to_match_consistency": stability,
             "data_coverage": coverage,
+            "metric_quality": metric_quality,
             "evaluation_status": "ROLE_REVIEW_REQUIRED" if dominant_role == "unclassified" else "DESCRIPTIVE_ROLE_PROFILE_ONLY",
         })
 
@@ -321,6 +354,7 @@ def build_report(team: str, season: str, input_dir: str | Path) -> dict[str, Any
             },
             "limitations": [
                 "Les statistiques absentes restent null et leur couverture est affichée.",
+                "Les indicateurs per90 et taux d’efficacité exigent 80 % de couverture et au moins 3 observations.",
                 "Les codes G/D/M/F ne sont jamais convertis en rôles tactiques.",
                 "Le poste spécialisé et le rôle tactique sont résolus séparément par minutes jouées (seuil expérimental 60 %).",
                 "Un poste indiqué sur la fiche joueur ne suffit pas à certifier un rôle tactique de match.",
