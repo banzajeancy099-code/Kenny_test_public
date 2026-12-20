@@ -131,3 +131,39 @@ def test_cohort_calibration_rejects_legacy_sparse_metrics():
         "data_coverage":{"tackles":{"coverage_pct":40.0,"observed_matches":2}},
     }
     assert _feature(player,"tackles") is None
+
+
+def test_hierarchical_calibration_prefers_tactical_cohort():
+    from kenny.kte.player_cohort_calibration import build_cohort_calibration
+    players = []
+    for i in range(6):
+        players.append({
+            "player_id":f"cb{i}", "position_family":"defender",
+            "dominant_specialised_position":"centre_back", "dominant_tactical_role":"ball_playing_centre_back",
+            "matches_played_in_input":10, "total_minutes_observed":900,
+            "per90":{"tackles":float(i+1),"interceptions":float(i+2),"tackles_won":float(i+1),
+                     "clearances":float(i+3),"blocked_scoring_attempt":float(i),"outfielder_blocks":float(i)},
+            "metric_quality":{m:{"status":"USABLE"} for m in
+                ["tackles","interceptions","tackles_won","clearances","blocked_scoring_attempt","outfielder_blocks"]},
+        })
+    report=build_cohort_calibration({"team":"Test","season":"2023/24","players":players},minimum_peer_count=4)
+    first=next(p for p in report["players"] if p["player_id"]=="cb0")
+    detail=first["dimension_scores"]["defense"]["metrics"]["tackles"]
+    assert detail["comparison_level"]=="TACTICAL_ROLE"
+    assert detail["peer_count"]==5
+
+
+def test_hierarchical_calibration_falls_back_to_specialised_position():
+    from kenny.kte.player_cohort_calibration import build_cohort_calibration
+    players=[]
+    for i in range(5):
+        players.append({
+            "player_id":f"p{i}", "position_family":"defender",
+            "dominant_specialised_position":"centre_back",
+            "dominant_tactical_role":"ball_playing_centre_back" if i<2 else "unclassified",
+            "total_minutes_observed":900, "per90":{"tackles":float(i+1)},
+            "metric_quality":{"tackles":{"status":"USABLE"}},
+        })
+    report=build_cohort_calibration({"team":"Test","season":"2023/24","players":players},minimum_peer_count=3)
+    first=next(p for p in report["players"] if p["player_id"]=="p0")
+    assert first["dimension_scores"]["defense"]["metrics"]["tackles"]["comparison_level"]=="SPECIALISED_POSITION"
