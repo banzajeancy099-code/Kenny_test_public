@@ -57,6 +57,28 @@ def _feature(player: dict[str, Any], metric: str) -> float | None:
             return float(value) * 90.0 / float(minutes)
     return None
 
+def _peer_candidates(player: dict[str, Any], records: list[dict[str, Any]], metric: str) -> tuple[list[float], str]:
+    """Select the narrowest evidenced cohort meeting the per-metric peer floor."""
+    tiers = (
+        ("TACTICAL_ROLE", "dominant_tactical_role"),
+        ("SPECIALISED_POSITION", "dominant_specialised_position"),
+        ("POSITION_FAMILY", "position_group"),
+    )
+    for tier, field in tiers:
+        key = player.get(field)
+        if not key or key in {"unclassified", "UNKNOWN"}:
+            continue
+        peers = [
+            other["features"].get(metric) for other in records
+            if other["player_id"] != player["player_id"]
+            and other.get(field) == key
+            and other["features"].get(metric) is not None
+        ]
+        if len(peers) >= player["minimum_peer_count"]:
+            return peers, tier
+    return [], "INSUFFICIENT_COMPARABLE_PEERS"
+
+
 def build_cohort_calibration(player_report: dict[str, Any], minimum_peer_count: int = 4) -> dict[str, Any]:
     """Build a training-report payload accepted by attach_training_scores()."""
     if minimum_peer_count < 1:
@@ -85,13 +107,15 @@ def build_cohort_calibration(player_report: dict[str, Any], minimum_peer_count: 
             details, scores = {}, []
             for metric in metrics:
                 value = player["features"].get(metric)
-                peers = [q["features"].get(metric) for q in grouped[group]
-                         if q["player_id"] != player["player_id"] and q["features"].get(metric) is not None]
+                peers, comparison_level = _peer_candidates(player, records, metric)
                 if value is None or len(peers) < minimum_peer_count:
                     continue
                 score = _percentile(value, peers, metric in LOWER_IS_BETTER)
                 scores.append(score)
-                details[metric] = {"per90":round(value,4),"peer_count":len(peers),"percentile":round(score,2)}
+                details[metric] = {
+                    "per90":round(value,4), "peer_count":len(peers),
+                    "percentile":round(score,2), "comparison_level":comparison_level,
+                }
             required = 1 if dim == "recoveries" else 2
             score = statistics.mean(scores) if len(scores) >= required else None
             dimensions[dim] = {
@@ -112,12 +136,20 @@ def build_cohort_calibration(player_report: dict[str, Any], minimum_peer_count: 
     cohorts = {code:{"label":GROUP_LABELS[code],"players":len(members),
                      "minimum_peer_rule":str(minimum_peer_count)+" other players per metric",
                      "dimensions":list(DIMENSIONS[code])} for code,members in grouped.items()}
+    cohorts["hierarchy"] = {
+        "levels":["TACTICAL_ROLE","SPECIALISED_POSITION","POSITION_FAMILY"],
+        "resolved_tactical_roles":len({p["dominant_tactical_role"] for p in records if p["dominant_tactical_role"] != "unclassified"}),
+        "resolved_specialised_positions":len({p["dominant_specialised_position"] for p in records if p["dominant_specialised_position"] != "unclassified"}),
+        "minimum_other_players_per_metric":minimum_peer_count,
+    }
     return {
-        "engine":"KTE player cohort calibration","version":"0.2.0",
+        "engine":"KTE player cohort calibration","version":"0.3.0",
         "status":"EXPERIMENTAL_QUARANTINED_NOT_CERTIFIED",
         "dataset":{"team":player_report.get("team"),"season":player_report.get("season"),"players":len(records)},
         "method":{
-            "type":"leave_one_player_out_empirical_percentile_by_position_family",
+            "type":"hierarchical_leave_one_player_out_empirical_percentile",
+            "comparison_hierarchy":["TACTICAL_ROLE","SPECIALISED_POSITION","POSITION_FAMILY"],
+            "fallback_rule":"Use the narrowest evidenced cohort with at least minimum_peer_count other players for that metric; otherwise leave the metric unscored.",
             "minimum_peer_count":minimum_peer_count,"minimum_metrics_per_dimension":2,
             "minimum_metric_coverage_pct":80.0,"minimum_metric_observations":3,
             "single_indicator_dimension":"recoveries",
@@ -125,9 +157,10 @@ def build_cohort_calibration(player_report: dict[str, Any], minimum_peer_count: 
             "lower_is_better":sorted(LOWER_IS_BETTER),"null_policy":"null values are omitted; no imputation; features below 80% coverage or 3 observations are excluded",
             "ratings_excluded":["rating","bsd_rating","bsd_rating_breakdown"],
             "limitations":["Descriptive cohort comparison only; no independent supervised target.",
-             "Percentiles are relative to this report's broad-position cohorts, not absolute grades.",
+             "Percentiles are relative to the selected comparison cohort, not absolute grades.",
              "Small cohorts and incomplete coverage can make scores unavailable or unstable.",
-             "Tactical-role-specific percentiles are not computed."],
+             "Tactical and specialised cohorts require explicit resolved role evidence; no role is inferred from a broad family code.",
+             "Each metric may fall back independently to a broader cohort when its narrow cohort lacks enough valid peers."],
             "odds_used":False,"h2h_used":False,"friendlies_included":False,
             "imputation":False,"neon_writes":False,"production_model":False,
         },
