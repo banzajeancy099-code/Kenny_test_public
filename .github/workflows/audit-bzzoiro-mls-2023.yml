@@ -1,0 +1,45 @@
+name: Audit Bzzoiro MLS 2023 archive
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/audit_bzzoiro_mls_2023.py"
+      - ".github/workflows/audit-bzzoiro-mls-2023.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: audit-bzzoiro-mls-2023
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Download the original Bzzoiro collection artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: bzzoiro-mls-2023-2025-raw
+          repository: banzajeancy099-code/Kenny_test_public
+          run-id: 50912344567
+          github-token: ${{ github.token }}
+          path: audit_input
+      - name: Audit MLS 2023 only
+        run: |
+          python -m py_compile scripts/audit_bzzoiro_mls_2023.py
+          python scripts/audit_bzzoiro_mls_2023.py --input audit_input/2023 --output audit_report
+      - name: Upload MLS 2023 audit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mls-2023-audit-report
+          path: audit_report/
+          if-no-files-found: warn
+          retention-days: 90
