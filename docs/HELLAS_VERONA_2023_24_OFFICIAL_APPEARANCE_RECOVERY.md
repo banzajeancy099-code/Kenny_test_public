@@ -231,3 +231,10 @@ The following Lega Serie A PDFs were found during the missing-matchday search bu
 - MD6 Hellas Verona–Atalanta: created 2023-09-25, before the 2023-09-27 kickoff.
 
 Their squad lists and season-to-date minutes describe the state before each match. They do not establish who started, entered, remained unused, or how many minutes each player played in the match under audit. The identified Lega final-report count therefore remains 19/38.
+
+
+## Seven-matchday consolidation and structural audit — 2026-12-21
+
+The seven matchday CSVs (MD1, MD3, MD5, MD11, MD22, MD29 and MD32) have been consolidated into `data/training/2023-24/hellas_verona_2023_24/HELLAS_VERONA_2023_24_7_MATCHDAYS_PLAYER_APPEARANCES.csv` (160 rows, header excluded).
+
+A structural audit passed for all seven files: exactly 11 starters per matchday; no duplicate player rows within a matchday; every starter/entrant has a non-empty official minute value; unused substitutes have blank minutes. Row totals are MD1=20, MD3=20, MD5=24, MD11=25, MD22=25, MD29=23, MD32=23. This is a structural/provenance checkpoint, not final season certification. The full 38-match master remains incomplete; no training or Neon writes are authorized.
