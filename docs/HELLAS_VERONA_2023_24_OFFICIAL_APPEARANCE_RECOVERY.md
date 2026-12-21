@@ -15,15 +15,15 @@ This work is a source-recovery and audit task only. It does not authorize KPE ce
 | 5 | Milan 1–0 Hellas Verona | 2023-09-23 | Complete — final Lega report and official minutes |
 | 11 | Hellas Verona 1–3 Monza | 2023-11-05 | Complete — final Lega report and official minutes |
 | 22 | Hellas Verona 1–1 Frosinone | 2024-01-28 | Complete — final Lega report and official minutes |
-| 29 | Hellas Verona 1–3 Milan | 2024-03-17 | Extracted; minutes/report must be rechecked before certification |
+| 29 | Hellas Verona 1–3 Milan | 2024-03-17 | Complete — rechecked against the English final Lega report; 11 starters, 5 entrants, 7 unused substitutes and official MIN table |
 | 32 | Atalanta 2–2 Hellas Verona | 2024-04-15 | Complete — corrected final Lega report; discard earlier pre-match-sheet extract |
 | 38 | Hellas Verona 2–2 Inter | 2024-05-26 | Partial — club report gives starters, entrants and bench; official minutes not yet verified |
 
-The seven complete/extracted matchdays are 1, 3, 5, 11, 22, 29 and 32. Matchday 29 remains subject to an explicit final-report recheck. Matchday 38 is partial and must not be counted as a complete official-minutes sheet.
+The seven complete matchdays are 1, 3, 5, 11, 22, 29 and 32. Matchday 29 was rechecked against the English final Lega report `https://img.legaseriea.it/vimages/65f7fcaf/2023-24_A_UNICO_UNI_29_VERMIL_ENG.pdf`; its official player-stats table gives minutes for all 16 Verona appearances. The normalized matchday-29 CSV is now committed in the repository. Matchday 38 is partial and must not be counted as a complete official-minutes sheet.
 
 ## Current GitHub repository state
 
-The active working branch is `kte-training-engines-test`. At the time this file was added, the branch head was `873e5d11fcb81a4f3df827f9f8782a291197464d`. The appearance CSVs produced in the separate extraction session have not yet been committed to this repository; this document does not claim that they are present in GitHub.
+The active working branch is `kte-training-engines-test`. At the time this file was added, the branch head was `873e5d11fcb81a4f3df827f9f8782a291197464d`. The six appearance CSVs for MD1, MD3, MD5, MD11, MD22 and MD32 remain in the separate extraction session and have not yet been committed to this repository. The MD29 CSV is committed at `data/training/2023-24/hellas_verona_2023_24/HELLAS_VERONA_2023_24_MATCH29_OFFICIAL_PLAYER_APPEARANCES.csv`.
 
 ## Remaining work
 
