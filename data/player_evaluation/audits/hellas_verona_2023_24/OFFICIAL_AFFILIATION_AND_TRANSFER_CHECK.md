@@ -620,3 +620,42 @@ Contrôles après publication :
 Le fichier est une version enrichie de travail et de traçabilité, **pas une certification du mercato**. Il ne doit pas être chargé comme vérité terrain KPE tant que les observations et les affiliations individuelles n'ont pas passé les contrôles administratifs et temporels.
 
 **Fichier publié :** [HELLAS_VERONA_2023_24_TRANSFER_REGISTER_ENRICHED.csv](HELLAS_VERONA_2023_24_TRANSFER_REGISTER_ENRICHED.csv)
+
+
+## 18. Résolution KPE — affiliation club, inscription Serie A et participation : quatre joueurs hors snapshot
+
+L'audit distingue désormais trois objets qui ne doivent plus être confondus :
+
+1. **Affiliation au club** : relation contractuelle/sportive avec Hellas Verona, y compris les joueurs de secteur jeune et les joueurs prêtés.
+2. **Inscription/présence dans le périmètre de l'équipe première Serie A** : preuve par document officiel de compétition, liste officielle de numéros/tesserati ou feuille/roster officiel d'une journée.
+3. **Participation et performance** : présence dans une feuille de match puis minutes réellement jouées. L'absence de ligne Bzzoiro n'est jamais convertie en zéro minute sans contrôle de source.
+
+### Décision par joueur
+
+| Joueur | Preuve datée | Ce que la preuve établit | Décision KPE |
+|---|---|---|---|
+| Kevin Rüegg | Liste officielle des numéros Hellas Verona 2023/24 du 11/08/2023 (n°19) ; roster officiel Lega Serie A Verona–Roma du 26/08/2023, où il figure dans l'effectif de la journée ; prêt au FC Basel annoncé le 06/09/2023. | Présence documentée dans le périmètre de l'équipe première/Serie A au plus tard le 26/08/2023, puis prêt à Bâle en septembre. La cession définitive au Basel n'est annoncée que le 31/05/2024. | **INCLUDE_IN_SERIE_A_ROSTER_WINDOW** du début de saison jusqu'au départ en prêt de septembre (date d'effet administrative exacte non certifiée). Inclure dans le registre d'effectif; créer une ligne de performance uniquement si une feuille de match/minutes/statistiques source le justifie. |
+| Bruno Conti | Communiqué Hellas Verona reproduit le 30/08/2023 : prêt au Monterosi jusqu'au 30/06/2024. Il ne figure pas dans la liste officielle des numéros du 11/08 ni dans le roster Lega Verona–Roma du 26/08 consulté. | Départ en prêt avant la journée suivante ; aucune preuve primaire consultée ne démontre son inscription au roster Serie A de l'équipe première. | **CLUB_AFFILIATION_ONLY_SERIE_A_REGISTRATION_UNPROVEN**. Ne pas l'inclure dans le roster Serie A KPE; conserver l'événement de prêt et l'affiliation club dans l'historique séparé. |
+| Philip Yeboah | Communiqué Hellas Verona reproduit le 31/08/2023 : prêt à la Lucchese jusqu'au 30/06/2024. Il ne figure pas dans la liste officielle des numéros du 11/08 ni dans le roster Lega Verona–Roma du 26/08 consulté. | Départ en prêt à la veille de la journée suivante ; aucune preuve primaire consultée ne démontre son inscription au roster Serie A de l'équipe première. | **CLUB_AFFILIATION_ONLY_SERIE_A_REGISTRATION_UNPROVEN**. Ne pas l'inclure dans le roster Serie A KPE; conserver l'événement de prêt et l'affiliation club dans l'historique séparé. |
+| Adama Sane | Historique de transfert secondaire : départ libre vers Gżira United daté du 31/08/2023. Aucun document officiel Hellas Verona/Lega Serie A de roster ou de numéro de maillot identifié dans ce lot. | Le mouvement de sortie est plausible et daté par source secondaire ; son inscription dans l'équipe première Serie A avant le départ n'est pas démontrée. | **CLUB_AFFILIATION_ONLY_SERIE_A_REGISTRATION_UNPROVEN**. Ne pas l'inclure dans le roster Serie A KPE; conserver le mouvement comme événement secondaire à confirmer par pièce primaire. |
+
+### Sources vérifiées
+
+- Hellas Verona, liste officielle des numéros 2023/24 (11/08/2023) : https://www.hellasverona.it/en/news/2023-24-season-squad-numbers
+- Lega Serie A, roster officiel Verona–Roma, journée 2 (26/08/2023) : https://img.legaseriea.it/vimages/64e79c29/2023-24_A_UNICO_UNI_2_VERROM.pdf
+- FC Basel prêt de Kevin Rüegg, annonce datée du 06/09/2023 rapportée par SRF : https://www.srf.ch/sport/fussball/super-league/schweizer-fussball-news-basel-holt-rueegg-estnischer-innenverteidiger-fuer-gc
+- Hellas Verona, cession définitive de Kevin Rüegg au Basel (31/05/2024) : https://hellasverona.it/news/kevin-ruegg-a-titolo-definitivo-al-basilea
+- Communiqué Hellas Verona sur les prêts de Bruno Conti et Philip Yeboah, reproduit le 31/08/2023 : https://www.calciohellas.it/2023/08/31/calciomercato-ufficiali-i-prestiti-di-conti-e-yeboah/
+- Bruno Conti au Monterosi, communiqué reproduit le 30/08/2023 : https://www.calciohellas.it/2023/08/30/hellas-verona-bruno-conti-in-prestito-al-monterosi/
+- Adama Sane vers Gżira United : historique secondaire, à ne pas traiter comme preuve administrative primaire : https://www.fussballeuropa.com/team/hellas-verona/2023-24
+
+### Règle de données appliquée
+
+- Le roster Serie A KPE et le registre d'affiliation club deviennent deux tables/logiques séparées.
+- **Rüegg** est réintégré au roster Serie A documenté, même si Bzzoiro ne fournit pas de statistiques de performance correspondantes.
+- **Conti, Yeboah et Sane** restent dans l'historique d'affiliation/mouvements du club, mais pas dans le roster Serie A KPE faute de preuve de tesseramento/inscription en équipe première.
+- Aucune minute, apparition ou statistique n'est imputée à ces joueurs.
+- Le statut « registration unproven » ne signifie pas « non inscrit » : il signifie que la preuve primaire n'a pas été retrouvée dans les pièces contrôlées.
+- Les dates exactes de tesseramento restent nulles tant qu'un document administratif FIGC/Lega ne les établit pas.
+
+**Résultat :** le doute initial est résolu au niveau de la décision KPE. Un joueur (Rüegg) est retenu dans le roster Serie A attesté ; trois joueurs sont isolés dans l'historique club sans être artificiellement ajoutés au roster Serie A. Le mercato global et l'effectif complet demeurent NON CERTIFIÉS POUR KPE.
