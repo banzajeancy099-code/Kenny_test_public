@@ -260,3 +260,49 @@ Ces liens reproduisent ou citent explicitement un communiqué de club, mais l'UR
 - Aucune date individuelle d'enregistrement administratif n'est confirmée par les pièces actuellement reliées.
 
 Le nombre de lignes avec annonce directe est un statut de preuve, pas un nombre de transferts distincts ou de dates FIGC confirmées. Les six reproductions secondaires restent séparées afin de ne pas surclasser leur niveau de preuve. Le statut global reste **NON CERTIFIÉ POUR KPE**.
+
+
+## 10. Cinquième lot — vérification des 12 observations encore ouvertes
+
+Le CSV complet de 89 lignes a été repris et les douze identifiants restants contrôlés séparément. Cette passe distingue strictement annonce primaire, communiqué rapporté par média, affiliation, conversion ultérieure et événement non résolu.
+
+| ID | Joueur | Résultat | Classe de preuve |
+|---|---|---|---|
+| A01 | Ondrej Duda | Le 1.FC Köln annonce le transfert définitif le 02/07/2023; son communiqué est reproduit par Calcio Hellas. | Annonce officielle rapportée par média secondaire; pas preuve FIGC |
+| A03 | Yayah Kallon | La liste officielle Hellas du 11/08/2023 le place dans l'effectif (n°30). Son arrivée en prêt depuis Genoa remonte à août 2022. | Affiliation confirmée; aucune nouvelle arrivée 2023/24 prouvée |
+| A09 | Reda Belahyane | OGC Nice annonce directement son départ vers Verona le 25/01/2024. | Annonce officielle directe |
+| A19 | Tomas Suslov | Hellas confirme le 31/01/2024 la conversion anticipée du prêt en achat. Cette annonce ne prouve pas à elle seule la date initiale du prêt (01/09/2023). | Conversion confirmée; date du prêt initial non prouvée |
+| A39 | Christian Pierobon | Le retour Triestina → Verona du 30/01/2024 reste issu d'un historique secondaire; pas d'annonce primaire exacte retrouvée. | Non résolu |
+| D02 | Ivan Ilić | Torino confirme le 30/01/2023 le prêt avec obligation conditionnelle d'achat. Le document ne fixe pas la date d'exercice de l'achat définitif en 2023. | Opération initiale officielle; date de conversion non établie |
+| D05 | Matteo Cancellieri | Lazio confirme le 30/06/2022 le prêt avec obligation conditionnelle. Pas de date officielle exacte de conversion 2023 dans cette pièce. | Opération initiale officielle; date de conversion non établie |
+| D06 | Gianluca Caprari | Monza confirme le 21/07/2022 le prêt jusqu'au 30/06/2023 avec obligation conditionnelle. La date d'exercice n'est pas établie par le communiqué initial. | Opération initiale officielle; date de conversion non établie |
+| D16 | Panagiotis Retsos | Olympiacos confirme son retour depuis Verona le 31/08/2022. Cette annonce antérieure ne date pas la cession définitive rapportée en 2023. | Retour antérieur officiel; date de conversion non établie |
+| D20 | Adama Sane | Pas de communiqué primaire exact reliant Sane à Gzira United et à la date source du 31/08/2023 retrouvé dans cette passe. | Non résolu |
+| D30 | David Flakus | RTV Ideaal rapporte le 11/08/2023 le prêt à De Graafschap avec option; ce n'est pas le domaine officiel du club. | Annonce rapportée par média local |
+| D35 | Diego Fornari | BeSoccer rapporte le prêt vers Montebelluna; pas d'annonce primaire exacte retrouvée. | Non résolu |
+
+### Sources reliées
+
+- A01 — reproduction du communiqué Köln : https://www.calciohellas.it/2023/07/02/duda-e-del-verona-lannuncio-ufficiale-del-colonia/
+- A03 — liste officielle Hellas 2023/24 : https://www.hellasverona.it/en/news/2023-24-season-squad-numbers
+- A09 — communiqué officiel OGC Nice, 25/01/2024 : https://www.ogcnice.com/en/article/126345/belahyane-moves-to-hellas-verona.html
+- A19 — conversion officielle Suslov, 31/01/2024 : https://www.hellasverona.it/en/news/tomas-suslov-is-officially-a-yellow-blue-player
+- D02 — accord initial officiel Torino : https://www.torinofc.it/news/28/01/2023/ilic-al-toro_30231
+- D05 — prêt initial officiel Cancellieri : https://www.sslazio.it/it/news/comunicati/comunicato-30-06-2022
+- D06 — prêt initial officiel Caprari : https://www.acmonza.com/it/news/3759/
+- D16 — retour officiel Retsos : https://www.olympiacos.org/fr/2022/08/31/panagiotis-retsos-de-retour-a-l-olympiacos/
+- D30 — compte rendu local du prêt Flakus : https://www.rtvideaal.nl/nieuws/de-graafschap-huurt-sloveense-spits-van-hellas-verona
+
+### Corrections et bilan
+
+1. A03 ne doit pas être compté comme une arrivée 2023/24 : Kallon était arrivé en prêt depuis Genoa en 2022.
+2. A19 et D40 renvoient à la conversion anticipée du prêt Suslov annoncée le 31/01/2024; ne pas compter D40 comme un nouvel entrant indépendant.
+3. D02, D05, D06 et D16 ont des pièces officielles sur l'opération initiale ou le retour antérieur, mais pas de preuve officielle datée de la conversion/départ définitif décrite par l'historique secondaire.
+4. A01 et D30 sont rapportés par des médias secondaires; ils ne sont pas classés comme liens primaires directs.
+5. A39, D20 et D35 restent sans preuve primaire exacte.
+
+Le CSV local a été enrichi sur ces douze lignes avec le statut et la note correspondant à la portée réelle de chaque pièce. Tous les champs `registration_date` restent nuls : **0 date d'enregistrement administratif individuelle confirmée**.
+
+**Bilan de cette passe :** 1 annonce primaire directe (Belahyane), 1 annonce officielle rapportée par média secondaire (Duda), 1 affiliation confirmée sans transfert (Kallon), 1 conversion ultérieure confirmée sans preuve de la date du prêt initial (Suslov), 4 pièces officielles sur des opérations initiales/antérieures sans date de conversion définitive (Ilić, Cancellieri, Caprari, Retsos), 1 annonce de prêt rapportée par média local (Flakus), et 3 observations sans preuve primaire exacte (retour Pierobon, Adama Sane, Diego Fornari).
+
+Le mercato reste **NON CERTIFIÉ POUR KPE**. La suite doit rechercher les documents fédéraux ou contrats permettant de dater les conversions conditionnelles, puis résoudre les trois observations sans preuve primaire exacte.
