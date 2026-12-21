@@ -130,7 +130,7 @@ def main() -> int:
         json.dumps(summary, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
-    print(json.dumps({k: v for k, v in summary.items() if k != "records"}, indent=2))
+    print(json.dumps(summary, ensure_ascii=False, indent=2))
     # Fail CI if a manifest row could not be fetched; missing matchdays remain a
     # documented coverage gap, not a fabricated successful extraction.
     return 1 if summary["downloads_failed"] or summary["manifest_rows_invalid_or_duplicate"] else 0
