@@ -1,0 +1,47 @@
+name: Hellas Verona 2023-24 API-Football six-matchday minutes recovery
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hellas-verona-api-football-six-matchdays
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      API_FOOTBALL_KEY: ${{ secrets['NOM-DU-SECRET'] }}
+    steps:
+      - name: Checkout working branch
+        uses: actions/checkout@v4
+        with:
+          ref: kte-training-engines-test
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check secret is configured
+        run: |
+          if [ -z "$API_FOOTBALL_KEY" ]; then
+            echo "::error::GitHub Actions secret NOM-DU-SECRET is not configured."
+            exit 1
+          fi
+
+      - name: Collect six Hellas Verona matchdays from API-Football
+        run: python scripts/collect_hellas_verona_api_football_minutes.py
+
+      - name: Upload exploratory collection and audit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hellas-verona-api-football-md14-md15-md17-md18-md20-md38
+          path: artifacts/hellas_verona_api_football_2023_24/
+          if-no-files-found: warn
+          retention-days: 14
