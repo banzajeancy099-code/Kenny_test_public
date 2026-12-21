@@ -74,7 +74,9 @@ def main():
     kte_by_id={r["event_id"]:r for r in kte}
     kpe_by_id={r["event_id"]:r for r in kpe}
     # Map fixture identity by date, Genoa side and opponent; never by row order alone.
-    match_by_key={(r["date"],r["venue"],r["opponent"]):r for r in matchlog}
+    match_by_key={(r["date"],r["venue"]):r for r in matchlog}
+    aliases={"SSC Napoli":"Napoli","AC Milan":"Milan","Hellas Verona":"Verona",
+             "AS Roma":"Roma","FC Internazionale Milano":"Inter"}
     rows=[]
     ordered=sorted(kte, key=lambda r:(r["kickoff_utc"],r["event_id"]))
     geno=[r for r in ordered if r["home_team_name"]=="Genoa" or r["away_team_name"]=="Genoa"]
