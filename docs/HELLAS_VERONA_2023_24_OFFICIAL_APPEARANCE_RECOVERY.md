@@ -101,3 +101,15 @@ Two more official Lega Serie A final reports were located and inspected:
 Both PDFs were opened and checked as final reports: final score and match date are present, followed by starting lineups, bench lists, substitution chronology and player-statistics tables. MD21's player-statistics legend explicitly defines MIN as minutes played; MD27's official player table contains exact minute values for Verona players. These records have been appended to the candidate registry.
 
 The candidate registry now contains seven newly identified final reports (MD13, 19, 21, 26, 27, 30 and 35). Combined with the eight previously registered source records in the main manifest, **15 matchdays have source records identified**. This is not 15 downloaded or parsed match sheets: the seven candidate-registry additions remain source-identification evidence only. The main download manifest remains unchanged because the GitHub runner's access to the legacy PDF host is still unresolved. No master 38-match CSV has been produced in GitHub; no certification, training or Neon write has occurred.
+
+
+## Further verified final report — 2026-12-21
+
+The official final report for MD16, Fiorentina 1–0 Hellas Verona (2023-12-17), was opened and inspected:
+https://img.legaseriea.it/vimages/65800c86/2023-24_A_UNICO_UNI_16_FIOVER.pdf
+
+The PDF shows the final score, official starting lineups and bench, substitutions, and the player-statistics table with individual MIN (minutes played) values. It was printed on 2023-12-18. The source is registered in the candidate registry.
+
+The candidate registry now contains eight additional identified final reports (MD13, 16, 19, 21, 26, 27, 30 and 35). Combined with the eight earlier manifest records, **16 matchdays have source records identified**. This remains a source-discovery count, not a download, extraction or certification count. The candidate reports have not been parsed into the master appearance CSV, and the main manifest remains unchanged while the legacy PDF-host DNS issue is unresolved.
+
+During the same search, an indexed MD37 document was found to be a 13-page pre-match programme rather than a final match report, and was excluded. The indexed MD18 document returned was an Udinese–Bologna pre-match programme, not the Verona match report, and was also excluded.
