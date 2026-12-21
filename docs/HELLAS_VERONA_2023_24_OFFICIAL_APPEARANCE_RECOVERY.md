@@ -194,3 +194,19 @@ A further search pass targeted the exact 2023/24 fixtures on participating-club 
 The legacy Lega match-centre URL pattern was also tested directly for the still-missing fixtures, but the web retrieval layer returned access errors. This is an access limitation, not proof that the reports do not exist. No URL was fabricated from a guessed PDF identifier.
 
 **Registry unchanged:** 11 candidate Lega final reports (MD13, 16, 19, 21, 23, 24, 26, 27, 30, 35, 36) plus eight earlier manifest records (MD1, 3, 5, 11, 22, 29, 32, 38) = 19/38 matchdays with a Lega source record identified. The newly found club/media pages are secondary and do not change that count. No new appearance rows or minutes were added. The master 38-match CSV remains incomplete; certification remains NOT_CERTIFIED; no KPE/KTE training or Neon writes occurred.
+
+
+## Separate secondary-evidence ledger — 2026-12-21
+
+Created `data/training/2023-24/hellas_verona_2023_24/secondary_match_evidence_registry.csv` to preserve official club tabellini/match reports without misclassifying them as Lega final reports. Four sources are currently registered:
+
+- MD15 Verona–Lazio: Hellas Verona official match report; starting XI, substitutions with entry times and unused substitutes.
+- MD25 Verona–Juventus: Juventus official tabellino; final score, Verona starting XI, substitution entry times and unused substitutes.
+- MD33 Verona–Udinese: Hellas Verona official match report; final score, lineups and match events.
+- MD34 Lazio–Verona: Hellas Verona official match report; final score, lineups, substitutions and unused substitutes.
+
+These sources are suitable for secondary appearance-status corroboration where their actual match-sheet detail is present. They do **not** provide the required Lega individual MIN table and therefore cannot supply certified exact minutes. The registry explicitly labels the sources as secondary and disallows treating missing minute values as zero.
+
+A further web search reconfirmed the official Juventus MD25 tabellino, which lists the Verona XI and entry times for substitutions (e.g. Lazovic/Vinagre, Noslin/Swiderski, Dani Silva/Henry and Tchatchoua/Coppola), but does not list per-player played minutes. The indexed Lega MD22 PDF also contains a *pre-match recent-form page* listing earlier results for MD17 and MD18; it is not a post-match appearance report and was not used as player evidence.
+
+**Counts remain distinct:** 19/38 matchdays have a Lega final-report source identified (8 earlier manifest records + 11 candidate-registry records). Four matchdays now also have separately registered official-club secondary sources (MD15, 25, 33, 34); this does not increase the Lega count and does not certify any match sheet. The master 38-match CSV remains incomplete. No KPE/KTE training, certification or Neon writes occurred.
