@@ -439,3 +439,66 @@ BeSoccer indique Hellas Verona → Montebelluna en prêt au 16/08/2023 et fin de
 - Aucune date d'enregistrement administratif individuelle n'est certifiée par ce lot.
 
 **Décision :** mercato Hellas Verona 2023/24 toujours **NON CERTIFIÉ POUR KPE**. Les dates rapportées et les événements de contrat doivent être stockés séparément des dates d'enregistrement fédéral.
+
+## 13. Huitième lot — rapprochement avec les comptes annuels officiels 2023/24
+
+**Document primaire :** *Hellas Verona Football Club S.p.A. — Bilancio al 30 giugno 2024*, dont la note intégrative précise qu'il s'agit du bilan au 30/06/2024 et indique qu'il a été soumis à l'audit légal d'Audirevi S.p.A.  
+PDF officiel : https://hellas.hqcdn.it/media?f=2025%2F03%2F30.06.2024_bilancio-con-nota-hvfc_compressed.pdf
+
+### 13.1 Cessions individuelles corroborées par la comptabilité du club
+
+La note intégrative détaille les plus-values de cession avec le joueur, le club cessionnaire, la valeur comptable nette, le prix de cession et la plus-value (montants en milliers d'euros) :
+
+| Joueur | Club cessionnaire | Valeur de cession (k€) | Plus-value (k€) |
+|---|---|---:|---:|
+| Adrien Tameze | Torino | 2 436 | 1 462 |
+| Isak Hien | Atalanta | 7 710 | 5 243 |
+| Diao | Atalanta | 1 553 | 1 553 |
+| Filippo Terracciano | Milan | 4 500 | 4 477 |
+| Martin Hongla | Granada | 2 750 | 106 |
+| Josh Doig | Sassuolo | 6 316 | 4 254 |
+| Cyril Ngonge | Napoli | 20 000 | 19 383 |
+| Milan Djuric | Monza | 1 031 | 833 |
+| Christian Pierobon | Juve Stabia | 1 | 1 |
+| Bruno Amione | Santos Laguna | 3 075 | 2 373 |
+| Kevin Rüegg | Bâle | 484 | 10 |
+| Tijjani Noslin | Lazio | 7 368 | 5 729 |
+
+**Portée :** ce tableau est une preuve comptable primaire que le club a comptabilisé ces cessions avec ces contreparties et valeurs au cours de l'exercice. Il renforce particulièrement les dossiers D11 (Tameze), D04 (Hien), D08 (Terracciano), D01 (Ngonge), D13 (Djuric), A39/Destination Juve Stabia (Pierobon), D10 (Amione), D27 (Rüegg) et A02/Destination Lazio (Noslin). Il ne fournit toutefois pas, dans ce tableau, la date de signature, la date d'effet contractuel ou la date d'enregistrement fédéral de chaque opération. La valeur comptable n'est pas non plus un montant à réutiliser comme statistique sportive.
+
+### 13.2 Prêts entrants et sortants visibles dans les charges et produits
+
+Le compte de résultat distingue :
+- **200 k€** de recettes de cession temporaire, détaillées pour **Jayden Braaf → Fortuna Sittard** ;
+- **1 103 k€** de coûts d'acquisition temporaire, détaillés notamment pour **Michael Folorunsho (Napoli, 200 k€), Suat Serdar (Hertha, 300 k€) et Karol Swiderski (MLS, 550 k€)**, ainsi que d'autres opérations de moindre montant.
+
+Ces postes corroborent la nature temporaire et les contreparties de certains mouvements. Ils ne datent pas l'enregistrement individuel. Ils ne prouvent pas non plus que le total des lignes comptables corresponde exactement au nombre d'observations du registre mercato.
+
+### 13.3 Totaux comptables de gestion des joueurs
+
+Pour l'exercice clos le 30/06/2024, le bilan présente notamment :
+- plus-values sur cessions de droits pluriannuels : **45 424 013 €** ;
+- autres produits de transfert/gestion des joueurs : **5 891 619 €** ;
+- recettes de cessions temporaires : **200 000 €** ;
+- coûts d'acquisition temporaire : **1 102 929 €**.
+
+Ces montants servent de contrôle de cohérence comptable global, pas de preuve d'exhaustivité du registre des 89 observations.
+
+### 13.4 Effet sur l'audit et corrections à appliquer au registre
+
+1. Ajouter le bilan comme **source comptable officielle primaire**, avec URL et périmètre de preuve distincts des annonces de transfert.
+2. Pour les lignes correspondantes, ajouter un champ de preuve de type `accounting_confirmation` ou `accounting_counterparty_confirmed`; ne pas écraser `official_announcement_date`, `effective_date` ou `registration_date`.
+3. Utiliser les montants et contreparties du tableau comme rapprochement de transaction, sans déduire une date de tesseramento.
+4. Pour D27 Kevin Rüegg, le bilan confirme une cession à Bâle comptabilisée pendant l'exercice, mais ne résout pas à lui seul la discordance entre la date secondaire du 06/09/2023 et l'annonce officielle du 31/05/2024.
+5. Pour D02 Ilić, D05 Cancellieri et D06 Caprari, ce tableau de plus-values ne donne pas une ligne nominative qui résout les dates de conversion conditionnelle; les dates restent non certifiées.
+6. Pour A39 Pierobon, le bilan confirme la contrepartie Juve Stabia et les produits associés, mais ne prouve pas la date exacte du retour de prêt Triestina → Verona.
+
+### 13.5 Résultat de la huitième passe
+
+- Nouvelle source primaire comptable officielle identifiée et consultée.
+- Plusieurs mouvements individuels désormais corroborés par les comptes annuels, avec contreparties et valeurs comptables.
+- Les prêts Braaf, Folorunsho, Serdar et Swiderski bénéficient d'un rapprochement comptable supplémentaire.
+- **Aucune date individuelle d'enregistrement FIGC n'est établie par ce bilan.**
+- Le CSV de 89 observations n'a pas été modifié ni republié pendant cette passe; le rapprochement doit être appliqué ligne par ligne lorsque le fichier est disponible dans le dépôt.
+
+**Décision inchangée :** le mercato Hellas Verona 2023/24 reste **NON CERTIFIÉ POUR KPE**. Le bilan améliore la preuve de l'existence et de la contrepartie de plusieurs opérations, mais ne remplace ni le registre administratif fédéral ni la réconciliation complète des 89 observations.
