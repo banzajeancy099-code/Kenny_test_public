@@ -130,3 +130,17 @@ It records Verona's starting XI, five substitutions with entry times, and unused
 The official club fixture calendar confirms the matchday mapping used in this recovery, including MD14 Udinese–Verona, MD15 Verona–Lazio, MD17 Verona–Cagliari, MD18 Verona–Salernitana, MD20 Verona–Empoli, MD24 Monza–Verona, MD25 Verona–Juventus, MD28 Lecce–Verona, MD31 Verona–Genoa, MD33 Verona–Udinese, MD34 Lazio–Verona, MD36 Verona–Torino and MD37 Salernitana–Verona.
 
 Registry count is unchanged: eight candidate Lega final reports (MD13, 16, 19, 21, 26, 27, 30, 35), plus eight earlier manifest sources (MD1, 3, 5, 11, 22, 29, 32, 38). Thus 16/38 matchdays have Lega source records identified; this does not mean all 16 have been downloaded and parsed. The master 38-match CSV is still not present in GitHub. Certification remains blocked; no KPE/KTE training or Neon writes have occurred.
+
+
+## New verified final report — 2026-12-21 (MD23)
+
+The official Lega Serie A final report for **MD23, Napoli 2–1 Hellas Verona (2024-02-04)** was located and inspected:
+https://img.legaseriea.it/vimages/65c0a56d/2023-24_A_UNICO_UNI_23_NAPVER.pdf
+
+The report was printed on 2024-02-05. It contains the final score, both starting lineups and benches, the match event/substitution chronology, and the player-statistics table. The Verona section lists individual `MIN` values, and the report legend explicitly defines `MIN` as minutes played (PDF extracted lines 331–358). The source has been appended to the candidate registry as `VERIFIED_FINAL_REPORT`.
+
+The candidate registry now contains **nine** additional identified final reports (MD13, 16, 19, 21, 23, 26, 27, 30, 35). Combined with the eight earlier manifest source records (MD1, 3, 5, 11, 22, 29, 32, 38), **17/38 matchdays have a Lega source record identified**. This is a source-identification count only: the nine candidate reports have not been downloaded by the GitHub runner or parsed into the master appearance CSV. Therefore **21 matchdays still lack an identified Lega final-report source**, and the 38-match master remains incomplete.
+
+Search results for MD25, MD28, MD33 and MD36 were checked but the returned PDFs were programmes for other fixtures or pre-match material, not final Verona match reports. They were not accepted. The previously identified MD20 preview remains excluded. Secondary club reports remain corroboration only and cannot replace the official Lega MIN table.
+
+No appearance rows were fabricated from fixture results or secondary sources. The main download manifest remains unchanged while the legacy PDF-host access issue is unresolved. Certification remains `NOT_CERTIFIED`; no KPE/KTE training and no Neon writes have occurred.
