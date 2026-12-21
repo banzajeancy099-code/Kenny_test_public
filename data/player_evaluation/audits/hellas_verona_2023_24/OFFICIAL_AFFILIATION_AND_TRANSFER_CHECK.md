@@ -602,3 +602,21 @@ Cette date est postérieure à la dernière journée de Serie A 2023/24 (26/05/2
 - La ligne FIGC du 27/06/2024 est une date de mandat d'agent, pas la date d'enregistrement de la vente.
 
 Cette correction empêche de mélanger exercice financier (jusqu'au 30/06/2024) et saison sportive (jusqu'au 26/05/2024).
+
+
+## 17. Publication du registre enrichi dans le dépôt
+
+Le registre enrichi des 89 observations est maintenant publié dans le dépôt, à côté du présent rapport :
+
+`data/player_evaluation/audits/hellas_verona_2023_24/HELLAS_VERONA_2023_24_TRANSFER_REGISTER_ENRICHED.csv`
+
+Contrôles après publication :
+- 89 lignes de données (hors en-tête) ;
+- 34 colonnes ;
+- les champs de mandat FIGC et de rapprochement comptable sont présents ;
+- `registration_date` demeure vide pour les 89 observations, faute de preuve administrative directe ;
+- les dates de mandat d'agent, d'annonce, d'effet et les rapprochements comptables restent dans leurs champs distincts.
+
+Le fichier est une version enrichie de travail et de traçabilité, **pas une certification du mercato**. Il ne doit pas être chargé comme vérité terrain KPE tant que les observations et les affiliations individuelles n'ont pas passé les contrôles administratifs et temporels.
+
+**Fichier publié :** [HELLAS_VERONA_2023_24_TRANSFER_REGISTER_ENRICHED.csv](HELLAS_VERONA_2023_24_TRANSFER_REGISTER_ENRICHED.csv)
