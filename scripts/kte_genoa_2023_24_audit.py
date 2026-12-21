@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Read-only Genoa 2023/24 KTE descriptive audit; never fits a model or writes to Neon."""
-import csv, json, os, sys, zipfile, urllib.request
+import csv, json, os, subprocess, shutil
 from pathlib import Path
 from collections import defaultdict, Counter
 from datetime import datetime
@@ -15,11 +15,11 @@ REPO="banzajeancy099-code/Kenny_test_public"
 PHASES=[(0,10,"0–<10%"),(10,25,"10–<25%"),(25,50,"25–<50%"),(50,65,"50–<65%"),(65,90,"65–<90%"),(90,101,"90–100%")]
 
 def download_kpe():
-    if not TOKEN: raise RuntimeError("GH_TOKEN/GITHUB_TOKEN absent: cannot retrieve the archived KPE evidence.")
-    url=f"https://api.github.com/repos/{REPO}/actions/artifacts/{ARTIFACT_ID}/zip"
-    req=urllib.request.Request(url,headers={"Authorization":f"Bearer {TOKEN}","Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"})
-    with urllib.request.urlopen(req,timeout=60) as response:
-        return response.read()
+    target=Path("/tmp/kpe-genoa-player-metrics")
+    if target.exists(): shutil.rmtree(target)
+    target.mkdir(parents=True)
+    subprocess.run(["gh","run","download",RUN_ID,"--repo",REPO,"--name","kpe-genoa-bzzoiro-full-player-metrics-v2","--dir",str(target)],check=True)
+    return target
 
 def phase_for(index,total):
     pct=(index-1)*100/total
@@ -54,11 +54,10 @@ def main():
         if not group: continue
         gf=sum(m["genoa_goals_for"] for m in group); ga=sum(m["genoa_goals_against"] for m in group); pts=sum(m["points"] for m in group)
         phase_rows.append({"phase":label,"matchdays":f'{group[0]["matchday"]}-{group[-1]["matchday"]}',"matches":len(group),"points":pts,"points_per_match":round(pts/len(group),3),"goals_for":gf,"goals_against":ga,"goal_difference":gf-ga,"gf_per_match":round(gf/len(group),3),"ga_per_match":round(ga/len(group),3),"wins":sum(m["result"]=="W" for m in group),"draws":sum(m["result"]=="D" for m in group),"losses":sum(m["result"]=="L" for m in group),"clean_sheets":sum(m["genoa_goals_against"]==0 for m in group)})
-    raw=download_kpe()
-    with zipfile.ZipFile(__import__("io").BytesIO(raw)) as z:
-        summary=json.loads(z.read("collection_summary.json"))
-        import io
-        players=list(csv.DictReader(io.StringIO(z.read("player_match_metrics.csv").decode("utf-8"))))
+    kpe_dir=download_kpe()
+    summary=json.loads((kpe_dir/"collection_summary.json").read_text(encoding="utf-8"))
+    with (kpe_dir/"player_match_metrics.csv").open(newline="",encoding="utf-8") as f:
+        players=list(csv.DictReader(f))
     if summary.get("matches_found")!=38 or summary.get("player_match_rows")!=858 or summary.get("team_id")!=59:
         raise ValueError("KPE archive identity/count gate failed.")
     metric_names=["minutes","rating","goals","shots","shots_on_target","xa","xg","interceptions","tackles","duels_won","duels_total","blocks","key_passes","passes_total","passes_completed","dribbles_attempted","dribbles_successful"]
