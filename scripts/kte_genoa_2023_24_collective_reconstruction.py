@@ -92,7 +92,7 @@ def main():
             matches=[x for x in matchlog if x["venue"]==side and aliases.get(x["opponent"],x["opponent"])==opponent]
             if len(matches)!=1: raise SystemExit(f"BLOCKED: fixture identity unresolved for {eid} {date} {opponent}")
             m=matches[0]
-        if aliases.get(m["opponent"],m["opponent"]) != opponent:
+        if aliases.get(m["opponent"],m["opponent"]) != aliases.get(opponent,opponent):
             raise SystemExit(f"BLOCKED: opponent identity mismatch for {eid}: log={m['opponent']} KTE={opponent}")
         if m["home_team"]!=k["home_team_name"] or m["away_team"]!=k["away_team_name"]:
             raise SystemExit(f"BLOCKED: home/away mismatch for event {eid}")
