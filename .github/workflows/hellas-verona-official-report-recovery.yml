@@ -6,6 +6,7 @@ on:
     paths:
       - 'data/training/2023-24/hellas_verona_2023_24/official_report_source_manifest.csv'
       - 'scripts/collect_hellas_verona_official_reports.py'
+      - 'scripts/probe_lega_official_delivery.py'
       - '.github/workflows/hellas-verona-official-report-recovery.yml'
   workflow_dispatch:
 
@@ -30,6 +31,10 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+
+      - name: Probe current official Lega image delivery host (diagnostic only)
+        continue-on-error: true
+        run: python scripts/probe_lega_official_delivery.py
 
       - name: Download registered official reports and audit source coverage
         run: python scripts/collect_hellas_verona_official_reports.py
