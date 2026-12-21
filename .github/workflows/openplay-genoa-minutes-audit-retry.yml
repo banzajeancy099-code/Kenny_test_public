@@ -1,0 +1,39 @@
+name: openplay-genoa-2023-24-minutes-audit-retry
+
+on:
+  push:
+    branches:
+      - kpe-bzzoiro-genoa-bench-audit
+    paths:
+      - scripts/openplay_genoa_minutes_audit.py
+      - .github/workflows/openplay-genoa-minutes-audit-retry.yml
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  compare-openplay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install openplay
+        run: python -m pip install --upgrade pip openplay==0.1.0
+      - name: Download archived Bzzoiro source artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p bzzoiro-source
+          gh run download 50518176111 --repo "${GITHUB_REPOSITORY}" --name "kpe-genoa-bzzoiro-full-player-metrics-v2" --dir bzzoiro-source
+      - name: Compare Genoa player minutes
+        run: python scripts/openplay_genoa_minutes_audit.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: openplay-genoa-2023-24-minutes-comparison
+          path: artifacts/openplay_genoa_2023_24/
+          if-no-files-found: error
+          retention-days: 30
