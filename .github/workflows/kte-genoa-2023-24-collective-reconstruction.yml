@@ -1,0 +1,59 @@
+name: KTE Genoa 2023-24 chronological collective reconstruction
+on:
+  push:
+    branches: [kte-training-engines-test]
+    paths:
+      - "scripts/kte_genoa_2023_24_collective_reconstruction.py"
+      - ".github/workflows/kte-genoa-2023-24-collective-reconstruction.yml"
+      - "data/research/genoa_2023_24_serie_a_match_log.csv"
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  reconstruct:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: kte-training-engines-test
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ secrets.KENNY_SOURCE_REPO_TOKEN }}
+          repository: banzajeancy099-code/Kenny_test_public
+          run-id: 50553742854
+          name: kte-genoa-kpe-season-player-feature-audit
+          path: artifacts/kpe-bridge
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Reconstruct 38 fixtures and integrate screened KPE metrics
+        run: |
+          python scripts/kte_genoa_2023_24_collective_reconstruction.py \
+            --match-log data/research/genoa_2023_24_serie_a_match_log.csv \
+            --kte data/training/2023-24/italy/training_dataset_model.csv \
+            --kpe-features artifacts/kpe-bridge/kte_genoa_kpe_training_features.csv \
+            --kpe-bridge-audit artifacts/kpe-bridge/kte_genoa_kpe_bridge_audit.json \
+            --kpe-coverage-audit artifacts/kpe-bridge/kte_genoa_kpe_feature_coverage.json \
+            --out artifacts/kte_genoa_2023_24_collective/
+      - name: Verify outputs and safety flags
+        run: |
+          test -s artifacts/kte_genoa_2023_24_collective/genoa_2023_24_match_by_match.csv
+          test -s artifacts/kte_genoa_2023_24_collective/genoa_2023_24_collective_by_phase.csv
+          test -s artifacts/kte_genoa_2023_24_collective/genoa_2023_24_collective_report.json
+          python - <<'PY'
+          import json
+          p=json.load(open("artifacts/kte_genoa_2023_24_collective/genoa_2023_24_collective_report.json"))
+          assert p["chronology"]["matches"] == 38
+          assert p["integrity"]["model_training"] is False
+          assert p["integrity"]["neon_writes"] is False
+          assert p["integrity"]["odds_used"] is False
+          assert p["integrity"]["h2h_used"] is False
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kte-genoa-2023-24-collective-reconstruction
+          path: artifacts/kte_genoa_2023_24_collective/
+          if-no-files-found: error
+          retention-days: 90
