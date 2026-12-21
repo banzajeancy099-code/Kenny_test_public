@@ -116,7 +116,9 @@ def main():
         enriched.append(p)
         post={"played":1,"points":r["points"],"gf":gf,"ga":ga,"wins":win,"draws":draw,"losses":loss,"clean_sheets":int(ga==0)}
         b=phases[phase]; b["matches"]+=1
-        for key,val in post.items(): b[key]+=val; cumulative[key]+=val
+        for key,val in post.items():
+            if key != "played": b[key]+=val
+            cumulative[key]+=val
         b[r["venue"]+"_matches"]+=1
         if kpe is not None: hist.append(kpe[r["date"]])
     with (out/"genoa_38_match_chronology.csv").open("w",newline="",encoding="utf-8") as f:
