@@ -158,3 +158,15 @@ The candidate registry now contains **10** additional identified final reports (
 A further targeted search was made for final reports for MD14, 17, 18, 25, 28, 31, 33, 34, 36 and 37. The indexed Lega PDFs returned for MD18, MD25, MD28, MD33 and MD37 in this search were round preview/programme documents for other fixtures or pre-match schedules, not the final Hellas Verona reports. No candidate was promoted on that basis. No player rows or minutes were inferred from these search results.
 
 The legacy PDF host access issue remains unresolved for the GitHub runner, and the new master 38-match CSV is not yet produced. Certification remains `NOT_CERTIFIED`; no KPE/KTE training and no Neon writes have occurred.
+
+
+## Additional verified final report — 2026-12-21 (MD36)
+
+The official Serie A final match report for **MD36, Hellas Verona 1–2 Torino (2024-05-12)** was located on Torino FC's official website:
+https://www.torinofc.it/sites/default/files/tabellino/match-report/2023-24_A_UNICO_UNI_36_VERTOR.pdf
+
+The document is explicitly labelled `MATCH REPORT`, `Giornata 36`, `SERIE A TIM 2023-2024`, and shows the final score (PDF extracted lines 32–40). It contains the Verona starting XI and bench (lines 41–154), substitution chronology (the event table), and an individual Verona player-statistics table with `MIN` values (lines 483–500 and following). The PDF was printed on 2024-05-12. This is a Lega Serie A report hosted by the participating club, not a secondary narrative recap; it is registered as `VERIFIED_FINAL_REPORT`.
+
+The candidate registry now contains **11** additional identified final reports (MD13, 16, 19, 21, 23, 24, 26, 27, 30, 35, 36). Combined with the eight earlier manifest records (MD1, 3, 5, 11, 22, 29, 32, 38), **19/38 matchdays have a Lega final-report source identified**. Nineteen matchdays still lack an identified source. The candidate sources have not yet been downloaded by the GitHub runner or parsed into the 38-match master CSV.
+
+The previous search for MD14, 17, 18, 25, 28, 31, 33, 34 and 37 did not identify a final Hellas Verona report; indexed previews and unrelated fixture documents remain excluded. No minutes were inferred. Certification remains `NOT_CERTIFIED`; no KPE/KTE training or Neon writes have occurred.
