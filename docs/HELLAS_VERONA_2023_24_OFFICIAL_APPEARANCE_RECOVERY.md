@@ -11,7 +11,7 @@ This work is a source-recovery and audit task only. It does not authorize KPE ce
 | Matchday | Match | Date | Status |
 |---|---|---:|---|
 | 1 | Empoli 0–1 Hellas Verona | 2023-08-19 | Complete — final Lega report checked; 11 starters, 5 entrants, 7 unused substitutes, exact MIN values |
-| 3 | Sassuolo 3–1 Hellas Verona | 2023-09-01 | Recheck required — previous extraction not currently source-audited in GitHub |
+| 3 | Sassuolo 3–1 Hellas Verona | 2023-09-01 | Complete — final Lega report checked; 11 starters, 5 entrants, 6 unused substitutes, exact MIN values |
 | 5 | Milan 1–0 Hellas Verona | 2023-09-23 | Recheck required — previous extraction not currently source-audited in GitHub |
 | 11 | Hellas Verona 1–3 Monza | 2023-11-05 | Recheck required — previous extraction not currently source-audited in GitHub |
 | 22 | Hellas Verona 1–1 Frosinone | 2024-01-28 | Recheck required — previous extraction not currently source-audited in GitHub |
@@ -19,15 +19,19 @@ This work is a source-recovery and audit task only. It does not authorize KPE ce
 | 32 | Atalanta 2–2 Hellas Verona | 2024-04-15 | Recheck required — corrected final report identified; player rows/minutes not re-audited in GitHub |
 | 38 | Hellas Verona 2–2 Inter | 2024-05-26 | Partial — club report gives starters, entrants and bench; official minutes not yet verified |
 
-MD1, MD7 and MD12 now have GitHub CSVs with player rows and minutes checked directly against final official Lega reports in this recovery pass. The previously extracted MD3, MD5, MD11, MD22, MD29 and MD32 sheets remain historical work products that need a fresh row-by-row source audit before they can be reused. MD38 is partial.
+MD1, MD3, MD7 and MD12 now have GitHub CSVs with player rows and minutes checked directly against final official Lega reports in this recovery pass. The previously extracted MD5, MD11, MD22, MD29 and MD32 sheets remain historical work products that need a fresh row-by-row source audit before they can be reused. MD38 is partial.
 
 ## Current GitHub repository state
 
-The active working branch is `kte-training-engines-test`. At the time this file was added, the branch head was `873e5d11fcb81a4f3df827f9f8782a291197464d`. The current verified appearance CSVs are MD1, MD7 and MD12, plus a three-matchday consolidation file containing 70 player/bench rows. The other earlier local extracts are not treated as GitHub-verified files until re-audited.
+The active working branch is `kte-training-engines-test`. At the time this file was added, the branch head was `873e5d11fcb81a4f3df827f9f8782a291197464d`. The current verified appearance CSVs are MD1, MD3, MD7 and MD12, plus a four-matchday consolidation file containing 92 player/bench rows. The other earlier local extracts are not treated as GitHub-verified files until re-audited.
 
 ## MD1 source audit — 2026-12-21
 
 The final official Lega report for Empoli 0–1 Hellas Verona (2023-08-19) was opened and checked on page 5. The player-statistics table explicitly defines MIN as minutes played and lists exact minutes for all 16 Verona appearances. The lineup and bench on page 2, plus the substitution chronology on page 3, reconcile to 11 starters, five entrants and seven unused substitutes. The resulting 23-row CSV is `HELLAS_VERONA_2023_24_MATCH01_OFFICIAL_PLAYER_APPEARANCES.csv`. Source: https://img.legaseriea.it/vimages/64e34981/2023-24_A_UNICO_UNI_1_EMPVER.pdf. The consolidated file is now `HELLAS_VERONA_2023_24_3_MATCHDAYS_PLAYER_APPEARANCES.csv` (70 rows, including the header).
+
+## MD3 source audit — 2026-12-21
+
+The final official Lega report for Sassuolo 3–1 Hellas Verona (2023-09-01) was opened and checked on page 5. The player-statistics table explicitly defines `M` as minutes played and lists exact minutes for all 16 Verona appearances. The lineup and bench on page 2, plus the substitution chronology on page 3, reconcile to 11 starters, five entrants and six unused substitutes. The resulting 22-row CSV is `HELLAS_VERONA_2023_24_MATCH03_OFFICIAL_PLAYER_APPEARANCES.csv`. Source: https://img.legaseriea.it/vimages/64f2f9a8/2023-24_A_UNICO_UNI_3_SASVER_ENG.pdf. The consolidated file is now `HELLAS_VERONA_2023_24_4_MATCHDAYS_PLAYER_APPEARANCES.csv` (92 rows, including the header).
 
 ## Remaining work
 
