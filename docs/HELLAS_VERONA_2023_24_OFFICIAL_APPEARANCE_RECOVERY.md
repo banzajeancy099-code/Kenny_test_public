@@ -222,3 +222,12 @@ A separate file, `data/training/2023-24/hellas_verona_2023_24/secondary_player_a
 - The evidence is not yet merged into the certified master dataset. No training, certification, or Neon writes were performed.
 
 The registry `data/training/2023-24/hellas_verona_2023_24/secondary_match_evidence_registry.csv` now marks the four matchdays as `SECONDARY_EXTRACTED`.
+
+## Pre-match documents explicitly excluded
+
+The following Lega Serie A PDFs were found during the missing-matchday search but are **pre-match matchday programmes**, not final match reports. They are tracked separately in `data/training/2023-24/hellas_verona_2023_24/excluded_pre_match_report_candidates.csv` and must not be used as player-appearance or match-minute evidence:
+
+- MD2 Hellas Verona–Roma: printed 2023-08-24, before the 2023-08-26 kickoff.
+- MD6 Hellas Verona–Atalanta: created 2023-09-25, before the 2023-09-27 kickoff.
+
+Their squad lists and season-to-date minutes describe the state before each match. They do not establish who started, entered, remained unused, or how many minutes each player played in the match under audit. The identified Lega final-report count therefore remains 19/38.
