@@ -113,3 +113,20 @@ The PDF shows the final score, official starting lineups and bench, substitution
 The candidate registry now contains eight additional identified final reports (MD13, 16, 19, 21, 26, 27, 30 and 35). Combined with the eight earlier manifest records, **16 matchdays have source records identified**. This remains a source-discovery count, not a download, extraction or certification count. The candidate reports have not been parsed into the master appearance CSV, and the main manifest remains unchanged while the legacy PDF-host DNS issue is unresolved.
 
 During the same search, an indexed MD37 document was found to be a 13-page pre-match programme rather than a final match report, and was excluded. The indexed MD18 document returned was an Udinese–Bologna pre-match programme, not the Verona match report, and was also excluded.
+
+
+## Secondary club-report evidence and rejected programme leads — 2026-12-21
+
+The search did not establish any additional historical 2023/24 Lega final-report PDF beyond the eight reports already in the candidate registry. Several indexed files were checked and rejected because they are pre-match programmes:
+- MD20 Verona–Empoli: PDF dated/created 11/01/2024 for the fixture on 13/01/2024; its 13-page content is a squad/season preview, not a final report.
+- MD37 Salernitana–Verona: PDF created 17/05/2024 for the fixture on 20/05/2024; it is a 13-page preview with season squads and prior results, not a final report.
+- MD6 Verona–Atalanta: PDF created 25/09/2023 before the 27/09/2023 fixture; it is a squad preview, not a final report.
+
+A separate official Hellas Verona club match report was located for MD15, Hellas Verona 1–1 Lazio (09/12/2023):
+https://www.hellasverona.it/en/news/2023-24-serie-a-tim-carattere-hellas-al-bentegodi-i-gialloblu-fermano-la-lazio-in-rimonta?cat=669
+
+It records Verona's starting XI, five substitutions with entry times, and unused substitutes. This is useful secondary evidence for appearance status, but it is **not** a Lega final report and does not provide the official per-player MIN statistics table. It is therefore not added to the Lega final-report candidate registry and cannot replace the missing official minutes source. The club's MD33 and MD34 reports similarly provide lineups/substitution information, not the required Lega MIN table; they remain secondary corroboration only.
+
+The official club fixture calendar confirms the matchday mapping used in this recovery, including MD14 Udinese–Verona, MD15 Verona–Lazio, MD17 Verona–Cagliari, MD18 Verona–Salernitana, MD20 Verona–Empoli, MD24 Monza–Verona, MD25 Verona–Juventus, MD28 Lecce–Verona, MD31 Verona–Genoa, MD33 Verona–Udinese, MD34 Lazio–Verona, MD36 Verona–Torino and MD37 Salernitana–Verona.
+
+Registry count is unchanged: eight candidate Lega final reports (MD13, 16, 19, 21, 26, 27, 30, 35), plus eight earlier manifest sources (MD1, 3, 5, 11, 22, 29, 32, 38). Thus 16/38 matchdays have Lega source records identified; this does not mean all 16 have been downloaded and parsed. The master 38-match CSV is still not present in GitHub. Certification remains blocked; no KPE/KTE training or Neon writes have occurred.
