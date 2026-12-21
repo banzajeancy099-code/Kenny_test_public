@@ -306,3 +306,71 @@ Le CSV local a été enrichi sur ces douze lignes avec le statut et la note corr
 **Bilan de cette passe :** 1 annonce primaire directe (Belahyane), 1 annonce officielle rapportée par média secondaire (Duda), 1 affiliation confirmée sans transfert (Kallon), 1 conversion ultérieure confirmée sans preuve de la date du prêt initial (Suslov), 4 pièces officielles sur des opérations initiales/antérieures sans date de conversion définitive (Ilić, Cancellieri, Caprari, Retsos), 1 annonce de prêt rapportée par média local (Flakus), et 3 observations sans preuve primaire exacte (retour Pierobon, Adama Sane, Diego Fornari).
 
 Le mercato reste **NON CERTIFIÉ POUR KPE**. La suite doit rechercher les documents fédéraux ou contrats permettant de dater les conversions conditionnelles, puis résoudre les trois observations sans preuve primaire exacte.
+
+## 11. Sixième lot — contrôle ciblé des trois mouvements et des conversions conditionnelles
+
+**Date de recherche : 21/12/2026.** Ce lot ajoute des éléments de source primaire et corrige la formulation de certaines observations. Il ne certifie aucune date d'enregistrement FIGC qui n'est pas explicitement documentée.
+
+### A39 — Christian Pierobon : destination réelle à distinguer d'un « retour Verona »
+
+- L'US Triestina a annoncé le 27/07/2023 l'arrivée de Pierobon depuis Hellas Verona en prêt annuel, avec option de rachat et contre-option Verona. Source de reproduction du communiqué Triestina : https://www.il-meridiano.it/sport/calcio/serie-c/6643-triestina-arriva-il-centrocampista-pierobon.html
+- Le 31/01/2024, la Juve Stabia a publié sur son site officiel « S.S. Juve Stabia, ufficiale l’arrivo di Pierobon ». La page officielle est listée dans les archives d'actualités du club. La communication reprise par plusieurs médias précise que l'acquisition se fait directement depuis Hellas Verona, à titre définitif, et rappelle son passage à la Triestina. Archive officielle : https://www.ssjuvestabia.it/news/page/2/ ; reprises du communiqué : https://www.vivicentro.it/ultime-notizie/juve-stabia-ufficiale-ingaggio-del-centrocampista-pierobon/ et https://www.lavocedelvesuvio.it/2024/01/31/juve-stabia-ufficiale-lacquisto-di-pierobon/
+- La chronologie secondaire de carrière situe Triestina jusqu'au 30/01/2024 et Juve Stabia à partir du 31/01/2024 : https://www.datasport.it/calcio/calciatori/Pierobon-Christian-20429.html
+
+**Conclusion :** l'hypothèse « retour de prêt à Hellas Verona » est cohérente avec le fait que le communiqué Juve Stabia dit acquérir le joueur depuis Verona, mais la date exacte d'enregistrement du retour Triestina → Verona le 30/01/2024 n'est pas prouvée par les pièces primaires consultées. A39 doit être classée LOAN_RETURN_SECONDARY_DATE_PRIMARY_DESTINATION_CONFIRMED plutôt que « retour non documenté ». La destination finale Juve Stabia le 31/01/2024 est officiellement annoncée; ne pas compter A39 comme une arrivée nouvelle de mercato à Verona.
+
+### D20 — Adama Sane : présence à Gżira confirmée, transfert exact non prouvé
+
+- Les historiques de transfert secondaires divergent sur le club d'origine : BeSoccer affiche Hellas Verona → Gżira United au 31/08/2023 : https://fr.besoccer.com/joueur/transferts/adama-sane-427088
+- LiveSoccerTV affiche Gelbison → Gżira United au 31/08/2023 : https://www.livesoccertv.com/fr/player/a-sane/372167/
+- Des sources de carrière indiquent que Sane a joué pour Gelbison en 2022/23, puis Gżira United en 2023/24; une feuille de match maltaise du 03/12/2023 le montre dans le onze de Gżira : https://stats.maltafootball.info/event/16187
+- La recherche n'a pas retrouvé de communiqué primaire daté du 31/08/2023 publié par Gżira United ou Hellas Verona établissant la nature et la date juridique du mouvement.
+
+**Conclusion :** l'affiliation à Gżira pendant 2023/24 est corroborée, mais l'origine et la date du transfert ne sont pas établies par une preuve primaire exacte. Garder NO_EXACT_PRIMARY_TRANSFER_EVIDENCE; ne pas choisir entre Verona et Gelbison sur la seule base des bases secondaires.
+
+### D35 — Diego Fornari : prêt à Montebelluna toujours appuyé par source secondaire seulement
+
+- BeSoccer affiche Hellas Verona → Montebelluna en prêt au 16/08/2023, puis un retour de prêt au 01/06/2024 : https://www.besoccer.com/player/transfers/diego-fornari-884778
+- Une seconde page BeSoccer reprend la même chronologie : https://fr.besoccer.com/joueur/diego-fornari-884778
+- Aucun communiqué primaire exact de Hellas Verona ou de Montebelluna confirmant le prêt du 16/08/2023 n'a été retrouvé dans cette passe.
+
+**Conclusion :** conserver SECONDARY_TRANSFER_HISTORY_ONLY; le mouvement n'est pas officiellement certifié.
+
+### D02 — Ivan Ilić : la source officielle établit le prêt conditionnel, pas une date distincte de conversion
+
+Torino FC confirme le 30/01/2023 un transfert temporaire depuis Hellas Verona, avec obligation d'achat définitif au déclenchement de conditions précises : https://www.torinofc.it/news/28/01/2023/ilic-al-toro_30231. Le bilan du Torino au 31/12/2022 décrit l'opération et indique que les conditions étaient substantiellement déjà certaines à la date de signature : https://www.torinofc.it/sites/default/files/bilanci/Bilancio%20al%2031%20dicembre%202022.pdf#page=14.
+
+**Conclusion :** l'obligation conditionnelle est officiellement documentée, mais aucun document consulté ne donne une date autonome d'exercice en 2023. Ne pas inventer une date de conversion. La ligne D02 doit distinguer la date de l'accord initial du moment où l'obligation a juridiquement produit effet.
+
+### D05 — Matteo Cancellieri : condition contractuelle et prêt ultérieur à Empoli
+
+Lazio confirme le 30/06/2022 l'acquisition temporaire depuis Verona avec obligation de conversion définitive si des conditions sportives particulières sont réunies : https://www.sslazio.it/it/news/comunicati/comunicato-30-06-2022. Le 16/08/2023, Lazio annonce ensuite un nouveau prêt à Empoli avec droit d'option pour Empoli et contre-option pour Lazio : https://www.sslazio.it/it/news/comunicati/matteo-cancellieri-ceduto-a-titolo-temporaneo-all-empoli.
+
+**Conclusion :** ces pièces ne donnent pas de date explicite de conversion du prêt initial Verona → Lazio. Le prêt à Empoli ne prouve pas, à lui seul, que l'obligation initiale avait été exécutée à une date précise. Conserver la conversion comme non datée tant qu'une pièce contractuelle ou financière plus explicite n'est pas trouvée.
+
+### D06 — Gianluca Caprari : obligation conditionnelle, date de déclenchement non publiée dans les pièces retrouvées
+
+Monza confirme le 21/07/2022 le prêt depuis Hellas Verona jusqu'au 30/06/2023, avec obligation d'achat sous conditions : https://www.acmonza.com/it/news/3759/. La page officielle anglaise décrit la même formule : https://www.acmonza.com/en/news/3759/.
+
+**Conclusion :** la communication initiale ne précise pas la date à laquelle les conditions ont été satisfaites ou l'achat définitif enregistré. Ne pas transformer le 30/06/2023 (fin contractuelle annoncée du prêt) en date d'enregistrement de l'achat sans document justificatif.
+
+### D16 — Panagiotis Retsos : preuve antérieure, pas preuve d'une vente en 2023
+
+Olympiacos annonce le 31/08/2022 le retour de Retsos depuis Hellas Verona : https://www.olympiacos.org/fr/2022/08/31/panagiotis-retsos-de-retour-a-l-olympiacos/. Cette pièce confirme un retour en 2022, donc antérieur à la saison 2023/24. Elle ne prouve pas une cession définitive datée de 2023.
+
+**Conclusion :** D16 reste PRIOR_SEASON_RETURN_CONFIRMED_2022; si le registre lui attribue un départ définitif 2023, cette date et cette nature d'opération doivent être revérifiées dans la source secondaire d'origine. Ne pas considérer la publication de 2022 comme preuve de la vente 2023.
+
+### Vérification de la portée des PDF FIGC « Elenco delle transazioni »
+
+Le PDF FIGC 2022 consulté présente des lignes associant club, joueur, agent/intermédiaire et agence : https://www.figc.it/media/194806/serie-a-transazioni-2022.pdf. La structure et les colonnes observées décrivent les interventions d'agents; ce document ne peut pas être utilisé comme preuve directe de date d'enregistrement du transfert. Même réserve pour les PDF similaires des années suivantes.
+
+### Résultat de cette sixième passe
+
+- A39 : destination Juve Stabia au 31/01/2024 confirmée par l'annonce officielle; retour administratif Triestina → Verona la veille encore à confirmer.
+- D20 : présence de Sane à Gżira confirmée par les données de compétition; origine/date du transfert restent sans preuve primaire et les sources secondaires divergent.
+- D35 : prêt Fornari → Montebelluna documenté seulement par historique secondaire.
+- D02, D05, D06 : accords initiaux et clauses conditionnelles confirmés, mais dates précises de conversion non établies par les pièces retrouvées.
+- D16 : retour de Retsos à Olympiacos confirmé en 2022, donc hors saison cible; la prétendue cession définitive 2023 doit être requalifiée ou justifiée séparément.
+- Aucune date d'enregistrement administratif individuelle n'est confirmée par cette passe.
+
+**Décision inchangée :** mercato Hellas Verona 2023/24 NON CERTIFIÉ POUR KPE. Les dates d'annonce, les dates de fin de prêt, les dates de retour, les dates d'effet contractuel et les dates d'enregistrement doivent rester des champs distincts.
