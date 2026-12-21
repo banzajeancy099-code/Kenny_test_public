@@ -1,0 +1,38 @@
+name: KTE Genoa 2023-24 collective pilot audit
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "scripts/kte_genoa_2023_24_collective_pilot.py"
+      - "data/research/genoa_2023_24_serie_a_match_log.csv"
+      - ".github/workflows/kte-genoa-2023-24-collective-pilot.yml"
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile audit script
+        run: python -m py_compile scripts/kte_genoa_2023_24_collective_pilot.py
+      - name: Reconstruct Genoa season and calculate descriptive indicators
+        run: python scripts/kte_genoa_2023_24_collective_pilot.py
+      - name: Validate audit outputs
+        run: |
+          test -s artifacts/kte_genoa_2023_24/audit_report.json
+          test -s artifacts/kte_genoa_2023_24/audit_report.md
+          test -s artifacts/kte_genoa_2023_24/genoa_38_matches_chronological.csv
+          test -s artifacts/kte_genoa_2023_24/genoa_indicators_by_phase.csv
+          test -s artifacts/kte_genoa_2023_24/kpe_candidate_exclusion_register.csv
+      - name: Upload descriptive audit only
+        uses: actions/upload-artifact@v4
+        with:
+          name: kte-genoa-2023-24-collective-pilot-audit
+          path: artifacts/kte_genoa_2023_24/
+          if-no-files-found: error
+          retention-days: 90
