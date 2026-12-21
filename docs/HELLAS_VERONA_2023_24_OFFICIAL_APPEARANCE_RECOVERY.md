@@ -59,3 +59,11 @@ Run `50752176642` executed commit `c0571f34e44f90c4e8e74b0c914ab67fbc914243` wit
 Do not add CDN IP literals or substitute unofficial mirrors. A different official delivery route has been observed on current Lega match-centre pages: the official `Match Report Download` link can point to `images.legaseriea.it/raw/private/fl_attachment/...`. However, no verified 2023/24 Hellas Verona match-report links on that host have yet been identified, so this route is a lead, not a confirmed replacement. Any automated systematic retrieval should also be checked against Lega Serie A's applicable terms/permissions before proceeding.
 
 Current status remains `NOT_CERTIFIED`; `training_started=false`; `neon_written=false`.
+
+## Official image-host diagnostic probe — 2026-12-21
+
+An official Lega Serie A match page exposes its current `Match Report Download` link on `images.legaseriea.it/raw/private/fl_attachment/prd/...`. A sample PDF was opened and verified as an official Lega report (Hellas Verona–Cremonese, 15/09/2025). This confirms the new host/path format exists, but does **not** establish that historical 2023/24 report links are available there.
+
+Added `scripts/probe_lega_official_delivery.py` and a non-blocking diagnostic step in the recovery workflow. The probe requests one known official 2025/26 report solely to test runner DNS/HTTPS access to `images.legaseriea.it`; it records DNS, HTTP, PDF-signature, size and SHA-256 results in `artifacts/hellas_verona_2023_24/official_delivery_host_probe.json`. The sample report is explicitly diagnostic only and must never be included in 2023/24 training data.
+
+The next run must establish whether the GitHub runner can reach this official host. If successful, the next task is to locate and verify historical 2023/24 match-page download links; no replacement historical URLs are assumed or fabricated.
