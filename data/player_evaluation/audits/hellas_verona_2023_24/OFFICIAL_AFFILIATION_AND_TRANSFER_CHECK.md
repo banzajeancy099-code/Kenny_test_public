@@ -659,3 +659,41 @@ L'audit distingue désormais trois objets qui ne doivent plus être confondus :
 - Les dates exactes de tesseramento restent nulles tant qu'un document administratif FIGC/Lega ne les établit pas.
 
 **Résultat :** le doute initial est résolu au niveau de la décision KPE. Un joueur (Rüegg) est retenu dans le roster Serie A attesté ; trois joueurs sont isolés dans l'historique club sans être artificiellement ajoutés au roster Serie A. Le mercato global et l'effectif complet demeurent NON CERTIFIÉS POUR KPE.
+
+## 19. Rapprochement officiel des 50 joueurs — preuves de roster Serie A
+
+### Méthode et pièces examinées
+
+Le snapshot historique de 50 joueurs a été rapproché avec cinq pièces officielles couvrant plusieurs phases de la saison :
+
+- J1, Empoli–Verona (19/08/2023) : feuille officielle Lega, titulaires et banc — https://img.legaseriea.it/vimages/64e34981/2023-24_A_UNICO_UNI_1_EMPVER.pdf
+- J2, Verona–Roma (26/08/2023) : page « Rosa delle squadre » officielle Lega, avec roster et compteurs de saison — https://img.legaseriea.it/vimages/64e79c29/2023-24_A_UNICO_UNI_2_VERROM.pdf
+- J23, Napoli–Verona (04/02/2024) : feuille officielle Lega, titulaires et banc — https://img.legaseriea.it/vimages/65c0a56d/2023-24_A_UNICO_UNI_23_NAPVER.pdf
+- J27, Verona–Sassuolo (03/03/2024) : page « Rosa delle squadre » officielle Lega, avec roster et compteurs de saison — https://img.legaseriea.it/vimages/65e0c322/2023-24_A_UNICO_UNI_27_VERSAS.pdf
+- J37, Verona–Inter : convocation officielle publiée par Hellas Verona — https://www.hellasverona.it/en/news/2023-24-serie-a-tim-veronainter-squad-list
+
+Ces pièces ne représentent pas les 38 feuilles de match. Elles constituent un rapprochement multi-périodes des listes officielles et des convocations, et ne doivent pas être présentées comme un audit exhaustif de chaque journée.
+
+### Résultat sur les 50 identités
+
+- 49 joueurs ont au moins une preuve officielle de roster, de sélection sur une feuille de match ou de convocation dans les pièces examinées.
+- 1 joueur, Federico Ceccherini, est exclu du roster sportif Serie A 2023/24 : il apparaît dans la liste de numéros du club du 11/08/2023, mais le club annonce son prêt à Fatih Karagümrük le 15/08/2023, avant la première journée du 19/08/2023.
+- Juan Manuel Cruz est corroboré sous le nom court « Juan Cruz » sur la feuille officielle de J23 (banc). L'alias est explicitement enregistré dans le CSV pour éviter un faux négatif d'identité.
+- Les joueurs jeunes/titulaires de convocations tardives (notamment Giacomo Toniolo, Junior Ajayi et Christian Corradi) sont classés comme sélectionnés/convocables à la J37, pas automatiquement comme apparus en match.
+- Les joueurs présents dans le roster Lega J2 ou J27 sont prouvés dans la liste de l'effectif de compétition à la date du document; cela ne prouve pas à lui seul une apparition.
+
+### Règle KPE de séparation des faits
+
+1. ROSTER_REGISTERED_OR_SELECTED : preuve officielle de roster ou de sélection à une journée.
+2. MATCH_APPEARANCE : doit être prouvée par une feuille de match avec entrée effective sur le terrain, pas seulement par la présence sur le banc.
+3. MINUTES_PLAYED : doit provenir d'une source de match/compétition fiable et être rapprochée match par match.
+4. Une valeur Bzzoiro absente n'est jamais remplacée par zéro; un zéro minute n'est accepté que si une source établit explicitement cette valeur.
+5. Les dates joined du snapshot Transfermarkt ne remplacent pas les dates FIGC de tesseramento. Le cas de Giacomo Toniolo, convoqué par le club à la J37 alors que le snapshot indique une date d'arrivée au 01/07/2024, reste un conflit de date source à investiguer, pas une preuve d'exclusion.
+
+### Artefact publié
+
+data/player_evaluation/audits/hellas_verona_2023_24/HELLAS_VERONA_2023_24_50_PLAYER_OFFICIAL_ROSTER_RECONCILIATION.csv
+
+Le CSV contient les 50 lignes, les codes de preuve, les URLs sources et la décision de roster. Il n'attribue aucune minute et n'essaie pas de transformer les listes de convocations en apparitions.
+
+**Statut :** rapprochement officiel multi-périodes publié; audit des 38 feuilles match par match et certification finale des apparitions/minutes restent ouverts. Aucun entraînement KPE n'a été lancé.
