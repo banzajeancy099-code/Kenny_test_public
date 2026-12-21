@@ -44,3 +44,10 @@ The active working branch is `kte-training-engines-test`. At the time this file 
 - Do not infer club membership from absence on an individual match sheet.
 - Preserve source URLs and an auditable status for every row.
 - No odds, H2H, friendlies, Neon writes, certification or training.
+
+## DNS fallback change — 2026-12-21
+
+The collector now retries the Lega host after a standard resolver/network failure by querying Cloudflare DNS-over-HTTPS and, if needed, Google DNS-over-HTTPS for current A/AAAA records. The resolved addresses are used only for that request; no CDN address is hard-coded. The request URL remains the original `https://img.legaseriea.it/...` URL, so HTTPS hostname verification and certificate validation remain active. The fallback bypasses environment proxies for the Lega request to ensure the DoH-resolved destination is used.
+
+This change is committed in the collector. It has **not yet been exercised by a new Actions run**: the latest observed recovery runs still target earlier commits. A manual `workflow_dispatch` run from branch `kte-training-engines-test` is required to test the new code. Until that run produces a source audit, no improvement in download coverage is claimed.
+
