@@ -87,3 +87,17 @@ Important exclusions: the indexed MD2, MD6 and MD7 PDFs encountered during this 
 These five discoveries are **source identification only**. They have not been downloaded by the GitHub runner, parsed into appearance CSVs, or independently reconciled against the existing local extractions. The old `img.legaseriea.it` host remains unreachable from the runner; the successful probe of `images.legaseriea.it` used only a 2025/26 diagnostic report and does not provide a verified historical 2023/24 replacement URL. The main manifest has therefore not been altered, and no claim of increased downloaded coverage is made.
 
 The candidate registry is a research ledger, not training data. Certification remains `NOT_CERTIFIED`; no training or Neon writes are authorized.
+
+
+## Additional verified final reports — 2026-12-21
+
+Two more official Lega Serie A final reports were located and inspected:
+
+| MD | Fixture | Date | Official final report |
+|---:|---|---|---|
+| 21 | Roma 2–1 Hellas Verona | 2024-01-20 | https://img.legaseriea.it/vimages/65acf378/2023-24_A_UNICO_UNI_21_ROMVER.pdf |
+| 27 | Hellas Verona 1–0 Sassuolo | 2024-03-03 | https://img.legaseriea.it/vimages/65e59bed/2023-24_A_UNICO_UNI_27_VERSAS_ENG.pdf |
+
+Both PDFs were opened and checked as final reports: final score and match date are present, followed by starting lineups, bench lists, substitution chronology and player-statistics tables. MD21's player-statistics legend explicitly defines MIN as minutes played; MD27's official player table contains exact minute values for Verona players. These records have been appended to the candidate registry.
+
+The candidate registry now contains seven newly identified final reports (MD13, 19, 21, 26, 27, 30 and 35). Combined with the eight previously registered source records in the main manifest, **15 matchdays have source records identified**. This is not 15 downloaded or parsed match sheets: the seven candidate-registry additions remain source-identification evidence only. The main download manifest remains unchanged because the GitHub runner's access to the legacy PDF host is still unresolved. No master 38-match CSV has been produced in GitHub; no certification, training or Neon write has occurred.
