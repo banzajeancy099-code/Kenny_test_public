@@ -51,3 +51,11 @@ The collector now retries the Lega host after a standard resolver/network failur
 
 This change is committed in the collector. It has **not yet been exercised by a new Actions run**: the latest observed recovery runs still target earlier commits. A manual `workflow_dispatch` run from branch `kte-training-engines-test` is required to test the new code. Until that run produces a source audit, no improvement in download coverage is claimed.
 
+
+## Second recovery run — DNS-over-HTTPS also unavailable (2026-12-21)
+
+Run `50752176642` executed commit `c0571f34e44f90c4e8e74b0c914ab67fbc914243` with the DoH fallback enabled. It produced the same coverage as the first run: 1/8 downloaded (the official Hellas Verona club report for MD38), 7/8 failed, and 30 matchdays remain absent from the manifest. Each Lega PDF failure now reports `DNS-over-HTTPS could not resolve img.legaseriea.it`. Thus the fallback did not establish DNS connectivity from this runner; this is not evidence that the official PDFs are missing or invalid.
+
+Do not add CDN IP literals or substitute unofficial mirrors. A different official delivery route has been observed on current Lega match-centre pages: the official `Match Report Download` link can point to `images.legaseriea.it/raw/private/fl_attachment/...`. However, no verified 2023/24 Hellas Verona match-report links on that host have yet been identified, so this route is a lead, not a confirmed replacement. Any automated systematic retrieval should also be checked against Lega Serie A's applicable terms/permissions before proceeding.
+
+Current status remains `NOT_CERTIFIED`; `training_started=false`; `neon_written=false`.
