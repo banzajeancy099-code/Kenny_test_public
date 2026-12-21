@@ -94,7 +94,7 @@ def main():
             m=matches[0]
         if aliases.get(m["opponent"],m["opponent"]) != aliases.get(opponent,opponent):
             raise SystemExit(f"BLOCKED: opponent identity mismatch for {eid}: log={m['opponent']} KTE={opponent}")
-        if m["home_team"]!=k["home_team_name"] or m["away_team"]!=k["away_team_name"]:
+        if aliases.get(m["home_team"],m["home_team"])!=aliases.get(k["home_team_name"],k["home_team_name"]) or aliases.get(m["away_team"],m["away_team"])!=aliases.get(k["away_team_name"],k["away_team_name"]):
             raise SystemExit(f"BLOCKED: home/away mismatch for event {eid}")
         if int(m["home_goals"])!=int(k["target_home_goals"]) or int(m["away_goals"])!=int(k["target_away_goals"]):
             raise SystemExit(f"BLOCKED: score mismatch for event {eid}")
