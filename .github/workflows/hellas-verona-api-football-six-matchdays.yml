@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+      API_FOOTBALL_KEY: ${{ secrets['NOM-DU-SECRET'] }}
     steps:
       - name: Checkout working branch
         uses: actions/checkout@v4
@@ -30,7 +30,7 @@ jobs:
       - name: Check secret is configured
         run: |
           if [ -z "$API_FOOTBALL_KEY" ]; then
-            echo "::error::GitHub Actions secret API_FOOTBALL_KEY is not configured."
+            echo "::error::GitHub Actions secret NOM-DU-SECRET is not configured."
             exit 1
           fi
 
