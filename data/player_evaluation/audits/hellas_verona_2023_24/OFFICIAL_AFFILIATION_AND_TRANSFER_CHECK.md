@@ -565,3 +565,23 @@ Cette publication constitue une source fédérale primaire confirmant la nature 
 - Aucun de ces documents ne constitue le registre fédéral complet des inscriptions, radiations ou transferts des joueurs.
 
 **Décision inchangée :** aucune date individuelle d'enregistrement FIGC n'est certifiée par ces pièces. Le mercato Hellas Verona 2023/24 reste **NON CERTIFIÉ POUR KPE** jusqu'à obtention des preuves administratives de tesseramento et rapprochement final des 89 observations.
+
+
+## 15. Dixième lot — communiqué officiel Lega Serie A sur les joueurs tesserati
+
+**Document officiel :** communiqué de presse Lega Serie A n°118 du 09/03/2024, *Aggiornamento numerazioni maglie Serie A TIM 2023/2024*.  
+PDF : https://img.legaseriea.it/vimages/65ef210c/C.S.%20118%20-%20Aggiornamento%20Numerazioni%20Maglie%20Serie%20A%20TIM%202023-2024.pdf
+
+Le communiqué précise expressément que la liste concerne uniquement les numéros de maillot des joueurs **tesserati** auprès des clubs, et qu'elle ne constitue pas la liste de plafond d'effectif prévue par le communiqué FIGC 29/A. Pour Hellas Verona, il mentionne **Christian Corradi — numéro 82**.
+
+**Portée d'audit :** c'est une preuve officielle Lega Serie A de l'affiliation fédérale de Corradi à Hellas Verona à la date du communiqué (09/03/2024). Elle peut servir à corroborer son statut de joueur tesserato à cette date. Elle ne prouve pas sa date initiale d'enregistrement, le début de son contrat, ni une opération de mercato 2023/24. Il ne faut donc pas créer une date d'arrivée sur la seule base de cette liste.
+
+**Conséquence KPE :** si Christian Corradi figure dans l'effectif observé, cette pièce peut soutenir une fenêtre d'affiliation « attestée au plus tard le 09/03/2024 », avec type de preuve `LEGA_TESSERATI_SQUAD_NUMBER`; elle ne remplace pas le document d'enregistrement initial.
+
+### Résultat de la dixième passe
+
+- Une pièce Lega Serie A officielle explicitement fondée sur le statut de joueurs tesserati a été retrouvée.
+- Elle apporte une confirmation datée pour Christian Corradi.
+- Elle ne fournit pas le registre chronologique des enregistrements/cessions et ne permet pas de dater les 89 observations.
+
+**Décision inchangée :** mercato Hellas Verona 2023/24 toujours **NON CERTIFIÉ POUR KPE**. Cette preuve peut améliorer l'audit d'affiliation individuelle, mais aucune date d'enregistrement initial n'est déduite du communiqué.
