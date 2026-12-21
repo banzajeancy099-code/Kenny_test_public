@@ -31,6 +31,84 @@ def safe_name(value: str) -> str:
     return re.sub(r"[^A-Za-z0-9_.-]+", "_", value).strip("_")
 
 
+def resolve_with_doh(hostname: str) -> list[str]:
+    """Resolve A/AAAA records through public DoH; no CDN IP is hard-coded."""
+    endpoints = (
+        ("https://cloudflare-dns.com/dns-query", "application/dns-json"),
+        ("https://dns.google/resolve", "application/json"),
+    )
+    addresses: list[str] = []
+    for endpoint, accept in endpoints:
+        for record_type in ("A", "AAAA"):
+            query_url = f"{endpoint}?name={hostname}&type={record_type}"
+            req = urllib.request.Request(
+                query_url,
+                headers={"Accept": accept, "User-Agent": "Kenny-Hellas-Verona-Source-Audit/1.0"},
+            )
+            try:
+                with urllib.request.urlopen(req, timeout=15) as response:
+                    payload = json.loads(response.read().decode("utf-8"))
+                for answer in payload.get("Answer", []):
+                    value = answer.get("data", "").strip()
+                    try:
+                        import ipaddress
+                        parsed = ipaddress.ip_address(value)
+                    except ValueError:
+                        continue
+                    if (record_type == "A" and parsed.version == 4) or (
+                        record_type == "AAAA" and parsed.version == 6
+                    ):
+                        if value not in addresses:
+                            addresses.append(value)
+            except (urllib.error.URLError, TimeoutError, OSError, ValueError, json.JSONDecodeError):
+                continue
+        if addresses:
+            break
+    if not addresses:
+        raise OSError(f"DNS-over-HTTPS could not resolve {hostname}")
+    return addresses
+
+
+def download_via_doh(url: str, hostname: str) -> tuple[bytes, str]:
+    """Retry HTTPS with DoH-resolved addresses while retaining hostname/SNI/cert checks."""
+    import socket
+
+    addresses = resolve_with_doh(hostname)
+    original_getaddrinfo = socket.getaddrinfo
+
+    def doh_getaddrinfo(host, port, family=0, type=0, proto=0, flags=0):
+        if host == hostname:
+            resolved = []
+            for address in addresses:
+                try:
+                    resolved.extend(original_getaddrinfo(address, port, family, type, proto, flags))
+                except OSError:
+                    continue
+            if resolved:
+                return resolved
+            raise OSError(f"No usable DoH address for {hostname}")
+        return original_getaddrinfo(host, port, family, type, proto, flags)
+
+    request = urllib.request.Request(
+        url,
+        headers={"User-Agent": "Kenny-Hellas-Verona-Source-Audit/1.0"},
+    )
+    socket.getaddrinfo = doh_getaddrinfo
+    try:
+        # Bypass environment proxies so the resolved destination is the Lega host.
+        opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+        with opener.open(request, timeout=45) as response:
+            data = response.read(MAX_BYTES + 1)
+            content_type = response.headers.get("Content-Type", "")
+    finally:
+        socket.getaddrinfo = original_getaddrinfo
+    if len(data) > MAX_BYTES:
+        raise ValueError("Source exceeds 25 MiB safety limit")
+    if not data:
+        raise ValueError("Empty response")
+    return data, content_type
+
+
 def download(url: str) -> tuple[bytes, str]:
     parsed = urlparse(url)
     if parsed.scheme != "https" or parsed.hostname not in ALLOWED_HOSTS:
@@ -39,9 +117,15 @@ def download(url: str) -> tuple[bytes, str]:
         url,
         headers={"User-Agent": "Kenny-Hellas-Verona-Source-Audit/1.0"},
     )
-    with urllib.request.urlopen(req, timeout=45) as response:
-        data = response.read(MAX_BYTES + 1)
-        content_type = response.headers.get("Content-Type", "")
+    try:
+        with urllib.request.urlopen(req, timeout=45) as response:
+            data = response.read(MAX_BYTES + 1)
+            content_type = response.headers.get("Content-Type", "")
+    except urllib.error.URLError as first_error:
+        if parsed.hostname != "img.legaseriea.it":
+            raise
+        print(f"Standard DNS/network path failed for {parsed.hostname}; retrying via DoH: {first_error}", file=sys.stderr)
+        data, content_type = download_via_doh(url, parsed.hostname)
     if len(data) > MAX_BYTES:
         raise ValueError("Source exceeds 25 MiB safety limit")
     if not data:
