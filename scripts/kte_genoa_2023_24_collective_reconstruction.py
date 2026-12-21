@@ -15,14 +15,11 @@ PHASES = [
     (5, 0.65, 0.90, "65–<90%"),
     (6, 0.90, 1.01, "90–100%"),
 ]
+# Exact value-level mappings only; non-equivalent new fields remain excluded.
 KPE_CANDIDATES = [
     "genoa_season_goals_per90",
     "genoa_season_assists_per90",
-    "genoa_season_passes_completed_per90",
-    "genoa_season_tackles_won_per90",
-    "genoa_season_clearances_per90",
     "genoa_recent5_goals_per90",
-    "genoa_recent5_tackles_won_per90",
 ]
 MIN_COVERAGE = 0.90
 
@@ -152,7 +149,8 @@ def main():
         verified=(rate>=MIN_COVERAGE and bridge.get("overlap_mismatches")==0 and bridge.get("event_id_exact_match") is True)
         kpe_coverage[f]={"available_matches":len(vals),"total_matches":n,"coverage_rate":round(rate,4),
                          "overlap_comparison_match_rate":bridge.get("overlap_value_match_rate"),
-                         "value_level_verification":"PASS" if verified else "INSUFFICIENT",
+                         "value_level_verification":"PASS_SOURCE_VALUE_CROSSCHECK_PROVIDER_GLOSSARY_PENDING" if verified else "INSUFFICIENT",
+                         "provider_glossary":"NOT_INDEPENDENTLY_DOCUMENTED",
                          "h3_temporal_certification":"NOT_CERTIFIED",
                          "eligible_for_descriptive_history":verified,
                          "eligible_for_pre_match_model_training":False}
@@ -168,8 +166,10 @@ def main():
           "player_snapshots":bridge.get("player_level_rows"),"distinct_players":bridge.get("distinct_players"),
           "exact_overlap_values":bridge.get("exact_overlap_values"),"overlap_metric_comparisons":bridge.get("overlap_metric_comparisons"),
           "selected_metrics":selected,"coverage":kpe_coverage,
+          "excluded_non_equivalent_metrics":["genoa_season_passes_completed_per90","genoa_season_tackles_won_per90","genoa_season_clearances_per90","genoa_recent5_tackles_won_per90"],
           "xg_xa_decision":"EXCLUDED_FROM_SELECTED_FEATURES_LOW_COVERAGE",
-          "h3_temporal_certification":"NOT_CERTIFIED; strict prior calendar dates used, but independent H-3 source timestamps absent"},
+          "h3_temporal_certification":"NOT_CERTIFIED; strict prior calendar dates used, but independent H-3 source timestamps absent",
+          "provider_glossary":"NOT_INDEPENDENTLY_DOCUMENTED"},
         "integrity":{"odds_used":False,"h2h_used":False,"friendlies_included":False,"imputation":False,
           "same_match_postmatch_predictors":False,"model_training":False,"neon_writes":False,"deployment":False},
         "limitations":["KPE values are descriptive historical context, not H-3-certified model predictors.",
@@ -192,7 +192,7 @@ def main():
         f"- Points : {pts}/114 ({overall['points_efficiency_pct']} % des points possibles)",
         f"- Buts : {gf} marqués, {ga} encaissés (différence {gf-ga:+d})",
         f"- Clean sheets : {overall['clean_sheets']}/38",
-        f"- KPE : {len(selected)} variables retenues en descriptif avec couverture ≥ {int(MIN_COVERAGE*100)} % et contrôle de concordance réussi.",
+        f"- KPE : {len(selected)} variables retenues en descriptif avec couverture ≥ {int(MIN_COVERAGE*100)} % et comparaison exacte avec les agrégats KTE.",
         "- Certification H-3 : aucune variable KPE certifiée pour l'entraînement pré-match.","",
         "## Évolution par phase","",
         "| Phase | Matchs | V-N-D | Points/match | Buts marqués/match | Buts encaissés/match | Clean sheets |",
@@ -203,7 +203,7 @@ def main():
         "|---|---:|---|---|"]
     for f in KPE_CANDIDATES:
         x=kpe_coverage[f];md.append(f"| {f} | {x['available_matches']}/38 ({x['coverage_rate']*100:.1f} %) | {x['value_level_verification']} | Non certifié |")
-    md += ["","Les xG et xA sont exclus de ce premier ensemble compact en raison de leur couverture insuffisante. Les valeurs KPE ne sont pas utilisées comme prédicteurs d'entraînement : les horodatages indépendants prouvant leur disponibilité trois heures avant chaque coup d'envoi ne sont pas disponibles.","",
+    md += ["","Les xG et xA sont exclus en raison de leur couverture insuffisante. Les passes complétées, tacles gagnés et dégagements sont aussi exclus : aucune équivalence exacte avec les agrégats KTE n'a été démontrée. Le glossaire fournisseur reste à documenter. Aucune variable KPE n'est utilisée comme prédicteur d'entraînement, faute de preuve H-3 indépendante.","",
         "## Contrôles","- Ordre chronologique et correspondance exacte des 38 fixtures contrôlés.",
         "- Scores et identité domicile/extérieur rapprochés avec la matrice KTE.",
         "- Valeurs manquantes conservées; aucune imputation.",
