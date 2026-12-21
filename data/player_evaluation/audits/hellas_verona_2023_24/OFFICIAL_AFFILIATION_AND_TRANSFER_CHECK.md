@@ -107,3 +107,64 @@ Le registre de travail de 89 lignes mentionné dans l'audit précédent était u
 La prochaine opération nécessaire est de remettre à disposition le CSV source complet (ou de publier sa version auditée dans le dépôt), puis de faire le rapprochement exact des 89 lignes avec les liens ci-dessus et les sources officielles des clubs partenaires. Le registre devra conserver au minimum les champs distincts `announcement_date`, `registration_date`, `loan_end_date`, `effective_date` et `date_type`; une date inconnue reste null.
 
 **État après ce lot :** davantage de mouvements sont désormais appuyés par des communiqués officiels Hellas Verona, mais l'audit des 89 observations n'est pas terminé. Aucune observation ne doit être déclarée certifiée uniquement parce qu'un communiqué concernant le même joueur a été trouvé. Le mercato reste **NON CERTIFIÉ pour KPE**.
+
+
+## 7. Rapprochement du registre original retrouvé — contrôle par identifiant
+
+Le registre complet de travail a été retrouvé dans l'ancien environnement de conversation, sous `/mnt/data/hv_register/HELLAS_VERONA_2023_24_TRANSFER_REGISTER.csv`. Il contient **89 observations** (44 arrivées, 45 départs) et non 89 joueurs uniques. Le fichier a été enrichi localement avec des colonnes distinctes pour la date d'annonce officielle, la date d'enregistrement, l'URL officielle, le statut de preuve et la note d'audit. La colonne `registration_date` reste vide pour toutes les lignes : aucune preuve d'enregistrement administratif individuel n'a encore été établie dans ce lot.
+
+### Observations rapprochées avec une annonce officielle Hellas Verona
+
+| ID | Joueur | Date d'annonce | Classement / preuve |
+|---|---|---:|---|
+| A04 | Dani Silva | 25/01/2024 | Arrivée annoncée |
+| A05 | Stefan Mitrovic | 02/02/2024 | Arrivée annoncée |
+| A06 | Tomas Suslov | 31/01/2024 | Conversion anticipée du prêt en achat |
+| A07 | Jayden Braaf | 02/07/2023 | Arrivée définitive |
+| A08 | Elayis Tavsan | 23/01/2024 | Arrivée annoncée |
+| A10 | Michael Folorunsho | 16/08/2023 | Prêt entrant |
+| A11 | Riccardo Saponara | 21/07/2023 | Arrivée annoncée |
+| A12 | Jordi Mboula | 11/07/2023 | Arrivée annoncée |
+| A13 | Juan Manuel Cruz | 12/09/2023 | Arrivée annoncée |
+| A14 | Karol Swiderski | 02/02/2024 | Arrivée annoncée |
+| A15 | Suat Serdar | 23/08/2023 | Prêt entrant avec option |
+| A17 | Fabien Centonze | 02/02/2024 | Arrivée annoncée |
+| A18 | Ruben Vinagre | 26/01/2024 | Prêt entrant avec droit d'achat |
+| A20 | Jackson Tchatchoua | 31/08/2023 | Prêt entrant avec option |
+| A21 | Charlys | 02/09/2023 | Prêt entrant avec option |
+| D01 | Cyril Ngonge | 19/01/2024 | Départ définitif |
+| D04 | Isak Hien | 02/01/2024 | Départ définitif |
+| D07 | Josh Doig | 20/01/2024 | Départ vers Sassuolo |
+| D08 | Filippo Terracciano | 08/01/2024 | Départ définitif |
+| D09 | Ibrahim Sulemana | 01/07/2023 | Départ définitif |
+| D10 | Bruno Amione | 01/02/2024 | Départ vers Santos Laguna |
+| D11 | Adrien Tameze | 23/07/2023 | Départ définitif |
+| D12 | Martin Hongla | 12/01/2024 | Départ vers Granada |
+| D13 | Milan Djuric | 26/01/2024 | Départ vers Monza |
+| D15 | Jayden Braaf | 23/01/2024 | Prêt sortant |
+| D17 | Riccardo Saponara | 30/01/2024 | Départ vers Ankaragücü |
+| D18 | Jordi Mboula | 01/02/2024 | Départ vers Racing Santander |
+| D22 | Kevin Lasagna | 15/08/2023 | Prêt sortant vers Karagümrük |
+| D23 | Federico Ceccherini | 15/08/2023 | Prêt sortant vers Karagümrük |
+| D25 | Koray Günter | 26/01/2024 | Prêt sortant vers Karagümrük |
+
+Les liens officiels individuels sont conservés dans la colonne `official_evidence_url` du CSV de travail. Pour D22 et D23, un même communiqué officiel confirme les deux joueurs.
+
+### Cas séparés — ne pas les compter comme des transferts certifiés
+
+- **A22 — Joselito :** affiliation au groupe première équipe confirmée au plus tard le 11/08/2023 par la liste officielle des numéros. Ce n'est pas une preuve d'un transfert externe ni de la date administrative du mouvement Primavera → première équipe. Statut : `AFFILIATION_CONFIRMED_NOT_EXTERNAL_TRANSFER`.
+- **D27 — Kevin Rüegg :** l'observation source porte une date secondaire au 06/09/2023, tandis que le communiqué officiel retrouvé annonce une cession définitive à Bâle le 31/05/2024. Il peut s'agir de deux étapes juridiques distinctes. Statut : `OFFICIAL_EVENT_DATE_CONFLICT_REVIEW`; ne pas fusionner les dates.
+- **A23–A38 et D36–D45 :** 30 lignes sont des métadonnées de fin de prêt datées du 30/06/2023, donc antérieures à la saison cible. Elles sont conservées pour la traçabilité, mais ne sont pas des transferts entrants/sortants 2023/24 à compter comme opérations de mercato de la saison.
+
+### Bilan quantifié à ce stade
+
+- 89 observations conservées.
+- 30 lignes d'ancienne fin de prêt classées hors saison cible.
+- 30 observations reliées à une annonce officielle Hellas Verona.
+- 1 affiliation Joselito confirmée, sans mouvement interne daté.
+- 1 cas Kevin Rüegg à réconcilier entre la date secondaire et l'annonce officielle ultérieure.
+- 27 observations de mouvement encore sans lien officiel exact dans le registre.
+- 0 date d'enregistrement administratif confirmée dans ce lot.
+
+**Important :** « annonce officielle confirmée » ne signifie pas « date d'enregistrement confirmée ». Les 30 lignes concernées restent des dates d'annonce, et non des dates administratives. Le statut global reste **NON CERTIFIÉ POUR KPE** tant que les 27 observations restantes et les conflits de rapprochement ne sont pas résolus et que les dates d'enregistrement ne sont pas étayées.
+
