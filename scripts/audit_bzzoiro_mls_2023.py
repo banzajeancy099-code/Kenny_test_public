@@ -55,6 +55,7 @@ def audit(root: Path):
             invalid_minutes.append({"event_id": r.get("event_id"), "player_id": r.get("player_id"), "minutes": raw})
 
     lineup_status = collections.Counter()
+    player_names = collections.defaultdict(set)
     lineup_crosswalk = {"rows": 0, "matched_starter": 0, "matched_substitute": 0, "not_found": 0}
     zero_minute = {"rows": 0, "matched_substitute": 0, "matched_starter": 0, "not_found": 0}
     raw_missing = {"player-stats": [], "stats": [], "lineups": []}
@@ -70,6 +71,10 @@ def audit(root: Path):
             obj = load_json(p)
             lineup_cache[eid] = obj
             lineup_status[str(obj.get("lineup_status"))] += 1
+            for side in (obj.get("lineups") or {}).values():
+                for person in side.get("players", []) + side.get("substitutes", []):
+                    if present(person.get("id")) and present(person.get("name")):
+                        player_names[str(person["id"])].add(str(person["name"]))
 
     for row in players:
         lineup_crosswalk["rows"] += 1
@@ -109,6 +114,16 @@ def audit(root: Path):
     for field in player_fields:
         count = sum(present(r.get(field)) for r in players)
         player_coverage[field] = {"present": count, "missing": len(players) - count, "coverage_pct": pct(count, len(players))}
+
+    active_players = [r for r in players if present(r.get("minutes_played")) and float(r.get("minutes_played")) > 0]
+    active_coverage = {}
+    for field in player_fields:
+        count = sum(present(r.get(field)) for r in active_players)
+        active_coverage[field] = {"present": count, "missing": len(active_players) - count, "coverage_pct": pct(count, len(active_players))}
+    player_team_ids = collections.defaultdict(set)
+    for r in players:
+        if present(r.get("player_id")) and present(r.get("team_id")):
+            player_team_ids[str(r["player_id"])].add(str(r["team_id"]))
 
     team_stat_coverage = collections.Counter()
     team_stat_missing = collections.Counter()
@@ -172,11 +187,16 @@ def audit(root: Path):
             "duplicate_event_player_rows": duplicate_player_match_rows,
             "missing_player_ids": missing_player_ids,
             "missing_team_ids": missing_team_ids,
+            "player_ids_with_lineup_names": len(player_names),
+            "player_ids_missing_lineup_names": len({str(r.get("player_id")) for r in players if present(r.get("player_id"))} - set(player_names)),
+            "player_ids_with_multiple_names": sum(len(v) > 1 for v in player_names.values()),
+            "player_ids_with_multiple_teams": sum(len(v) > 1 for v in player_team_ids.values()),
             "minutes_positive": sum(v > 0 for v in minute_values),
             "minutes_zero": sum(v == 0 for v in minute_values),
             "minutes_missing_or_invalid": len(invalid_minutes),
             "invalid_minutes_examples": invalid_minutes[:25],
             "field_coverage": player_coverage,
+            "active_minutes_rows_field_coverage": active_coverage,
         },
         "lineup_validation": {
             "lineup_payloads": len(lineup_rows),
@@ -240,6 +260,7 @@ def main():
         "",
         "## Joueurs et minutes",
         f"- {pr['total']} lignes joueur-match; {pr['distinct_player_ids']} identifiants joueurs.",
+        f"- Identités : {pr['player_ids_with_lineup_names']} IDs avec nom; {pr['player_ids_missing_lineup_names']} sans nom; {pr['player_ids_with_multiple_names']} IDs avec plusieurs graphies; {pr['player_ids_with_multiple_teams']} IDs associés à plusieurs équipes.",
         f"- Minutes positives : {pr['minutes_positive']}; minutes nulles : {pr['minutes_zero']}; minutes invalides/manquantes : {pr['minutes_missing_or_invalid']}.",
         f"- Correspondance compositions : {lc['player_row_crosswalk']}.",
         f"- Lignes à 0 minute dans les remplaçants : {lc['zero_minute_crosswalk']}.",
@@ -248,6 +269,12 @@ def main():
     ]
     for field, values in pr["field_coverage"].items():
         lines.append(f"- {field}: {values['present']}/{pr['total']} ({values['coverage_pct']} %).")
+    lines += ["", "## Couverture parmi les joueurs ayant joué", ""]
+    for field, values in pr["active_minutes_rows_field_coverage"].items():
+        lines.append(f"- {field}: {values['present']}/{pr['minutes_positive']} ({values['coverage_pct']} %).")
+    lines += ["", "## Statistiques collectives", ""]
+    for field, values in report["team_stats"]["field_coverage"].items():
+        lines.append(f"- {field}: {values['present']}/{report['team_stats']['team_sides_checked']} ({values['coverage_pct']} %).")
     lines += ["", "## Décision", "- Aucun entraînement ni écriture base de données.", "- Données exploratoires uniquement; la saison n'est pas certifiée."]
     (args.output / "mls_2023_audit.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(json.dumps(report["checks"], ensure_ascii=False))
