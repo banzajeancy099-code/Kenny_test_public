@@ -502,3 +502,66 @@ Ces montants servent de contrôle de cohérence comptable global, pas de preuve 
 - Le CSV de 89 observations n'a pas été modifié ni republié pendant cette passe; le rapprochement doit être appliqué ligne par ligne lorsque le fichier est disponible dans le dépôt.
 
 **Décision inchangée :** le mercato Hellas Verona 2023/24 reste **NON CERTIFIÉ POUR KPE**. Le bilan améliore la preuve de l'existence et de la contrepartie de plusieurs opérations, mais ne remplace ni le registre administratif fédéral ni la réconciliation complète des 89 observations.
+
+
+## 14. Neuvième lot — documents FIGC 2023/2024 : portée exacte et dates de mandats
+
+### 14.1 Liste FIGC des transactions 2023
+
+PDF FIGC officiel : https://www.figc.it/media/229562/serie-a-transazioni-2023.pdf
+
+Le préambule précise que le document recense les transactions pour lesquelles des agents sportifs ont exercé une activité en faveur des clubs de Serie A pendant 2023, conformément à l'article 24, paragraphe 2, du règlement des agents sportifs. Les colonnes sont : date de signature du mandat, club, joueur, agent et agence.
+
+**Constat de recherche :** aucune occurrence « HELLAS VERONA » n'a été retrouvée dans le texte indexé de cette liste 2023. Cette absence ne prouve ni l'absence de transferts du club ni l'absence d'enregistrement : elle signifie seulement qu'aucune ligne Hellas Verona n'apparaît dans ce document de mandats d'agents consulté.
+
+### 14.2 Liste FIGC des transactions 2024
+
+PDF FIGC officiel : https://figc.it/media/264852/serie-a-transazioni-2024.pdf
+
+Le préambule confirme la même portée : mandats d'agents sportifs souscrits en 2024, et non registre des tesseramenti ou des transferts administrativement enregistrés.
+
+Le document contient notamment les lignes Hellas Verona suivantes (date = **date de signature du mandat**, pas date d'enregistrement du joueur) :
+
+| Date du mandat | Joueur | Observation |
+|---|---|---|
+| 03/01/2024 | Filippo Terracciano | Mandat listé sous Hellas Verona |
+| 10/01/2024 | Cyril Ngonge | Mandat listé sous Hellas Verona |
+| 12/01/2024 | Marco Davide Faraoni | Mandat listé sous Hellas Verona |
+| 13/01/2024 | Josh Doig | Mandat listé sous Hellas Verona |
+| 15/01/2024 | Tijjani Noslin | Mandat listé sous Hellas Verona |
+| 17/01/2024 | Ruben Vinagre | Mandat listé sous Hellas Verona |
+| 22/01/2024 | Reda Belahyane | Mandat listé sous Hellas Verona |
+| 22/01/2024 | Milan Djuric | Mandat listé sous Hellas Verona |
+| 22/01/2024 | Elayis Tavsan | Mandat listé sous Hellas Verona |
+| 23/01/2024 | Nicolò Calabrese | Mandat listé sous Hellas Verona |
+| 24/01/2024 | Dani Silva | Mandat listé sous Hellas Verona |
+| 24/01/2024 | Karol Swiderski | Mandat listé sous Hellas Verona |
+| 28/01/2024 | Riccardo Saponara | Mandat listé sous Hellas Verona |
+| 31/01/2024 | Stefan Mitrovic | Mandat listé sous Hellas Verona |
+| 01/02/2024 | Fabien Centonze | Mandat listé sous Hellas Verona |
+| 26/05/2024 | Kevin Rüegg | Mandat listé sous Hellas Verona |
+| 01/07/2024 | Christian Pierobon | Mandat listé sous Hellas Verona |
+
+Ces lignes sont utiles pour tracer une activité d'agent et recouper des dossiers de joueurs, mais ne doivent pas remplir `registration_date`, `effective_date` ou `official_announcement_date`. Le mandat peut précéder ou suivre l'annonce, et sa date n'est pas nécessairement celle de la transaction sportive.
+
+### 14.3 Décision FIGC du 11/12/2024 — deux dossiers explicitement identifiés
+
+La FIGC publie le 11 décembre 2024 un accord de patteggiamento concernant Maurizio Setti et Hellas Verona. Le texte identifie les négociations relatives :
+- au **tesseramento de Reda Belahyane**, avec mandat de représentation daté du **23/01/2024** ;
+- à la **cession de Bruno Amione**, avec mandat de représentation daté du **28/01/2024**.
+
+Source FIGC : https://www.figc.it/it/federazione/news/accordo-di-patteggiamento-tra-le-parti-ammenda-di-9000-euro-a-maurizio-setti-4000-euro-di-ammenda-al-verona-qdsedpks
+
+Cette publication constitue une source fédérale primaire confirmant la nature des deux dossiers et les dates de mandats cités. Elle ne donne pas les dates d'enregistrement des joueurs. Pour le registre :
+- Belahyane : conserver séparément l'annonce officielle du club (25/01/2024) et le mandat FIGC (23/01/2024).
+- Amione : conserver séparément l'annonce de cession (01/02/2024) et le mandat FIGC (28/01/2024).
+- Ne pas convertir les dates de mandat en dates de tesseramento.
+
+### 14.4 Conclusion de la neuvième passe
+
+- La liste FIGC 2023 est une liste de mandats d'agents, pas une base de transferts; aucune ligne Hellas Verona n'y a été retrouvée.
+- La liste FIGC 2024 donne plusieurs dates de mandats liées à des joueurs Verona, utiles comme jalons de négociation.
+- La décision FIGC du 11/12/2024 apporte une preuve fédérale directe des dates de mandats Belahyane et Amione.
+- Aucun de ces documents ne constitue le registre fédéral complet des inscriptions, radiations ou transferts des joueurs.
+
+**Décision inchangée :** aucune date individuelle d'enregistrement FIGC n'est certifiée par ces pièces. Le mercato Hellas Verona 2023/24 reste **NON CERTIFIÉ POUR KPE** jusqu'à obtention des preuves administratives de tesseramento et rapprochement final des 89 observations.
