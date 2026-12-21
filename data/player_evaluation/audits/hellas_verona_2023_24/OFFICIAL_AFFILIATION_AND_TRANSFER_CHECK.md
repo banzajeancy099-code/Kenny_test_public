@@ -213,3 +213,50 @@ La reprise ciblée des 26 observations non rapprochées a permis de relier deux 
 - **0 date d'enregistrement administratif confirmée.**
 
 Le total de 33 porte sur des observations liées à des annonces ou événements officiels, et non sur 33 dates d'enregistrement. Aucune de ces preuves ne suffit à certifier à elle seule la date administrative. Le statut du mercato Hellas Verona 2023/24 reste **NON CERTIFIÉ POUR KPE**.
+
+
+## 9. Quatrième lot — rapprochements supplémentaires et reclassements
+
+La reprise du CSV original a permis d'ajouter des liens à onze observations supplémentaires. Les catégories de preuve sont volontairement séparées : annonce primaire directe, communiqué officiel reproduit par une source secondaire, événement antérieur à la saison, et rapprochement nécessitant encore une revue.
+
+### Sources primaires directes
+
+| ID | Joueur | Date d'annonce | Nature et portée | Source |
+|---|---|---:|---|---|
+| D19 | Miguel Veloso | 02/08/2023 | Pisa Sporting Club annonce son acquisition définitive et indique son passage récent à Hellas Verona. | https://pisasportingclub.com/miguel-veloso-ha-firmato-per-il-pisa/ |
+| D26 | Mert Çetin | 10/07/2023 | Ankaragücü annonce son arrivée temporaire depuis Hellas Verona avec option d'achat. | https://ankaragucu.org.tr/haberler/yildirim-mert-cetin-ankaragucumuzde/ |
+| D28 | Ajdin Hrustić | 02/02/2024 | Heracles annonce que le milieu arrive de Hellas Verona. | https://www.heracles.nl/2024/02/02/heracles-almelo-versterkt-zich-met-ajdin-hrustic/ |
+| D29 | Daniele Ghilardi | 11/08/2023 | Sampdoria annonce l'acquisition temporaire depuis Verona avec obligation d'achat. | https://www.sampdoria.it/news/club/2023/08/11/ghilardi-e-blucerchiato-temporaneo-con-obbligo-dal-verona/ |
+
+### Communiqués officiels reproduits par une source secondaire
+
+Ces liens reproduisent ou citent explicitement un communiqué de club, mais l'URL liée n'est pas le domaine officiel du club. Ils ne sont donc pas classés comme preuves primaires directes dans le CSV.
+
+| ID | Joueur | Date rapportée | Nature | Source de reproduction |
+|---|---|---:|---|---|
+| D21 | Marco Davide Faraoni | 13/01/2024 | Prêt à Fiorentina avec option jusqu'au 30/06/2024; texte du communiqué Hellas reproduit. | https://www.calciofiorentina.it/2024/01/13/faraoni-alla-fiorentina-ecco-il-comunicato-ufficiale/ |
+| D24 | Yayah Kallon | 10/01/2024 | Prêt à Bari; ANSA confirme l'officialisation et une autre reprise cite le communiqué Hellas. | https://www.ansa.it/puglia/notizie/2024/01/10/calcio-colpo-bari-arriva-kallon-dal-verona_d72cd837-892d-4460-b4cb-e8329eebd764.html |
+| D31 | Christian Pierobon | 27/07/2023 | Prêt à Triestina avec option et contre-option, communiqué Triestina reproduit. | https://www.il-meridiano.it/sport/calcio/serie-c/6643-triestina-arriva-il-centrocampista-pierobon.html |
+| D32 | Christian Pierobon | 31/01/2024 | La presse locale reproduit une annonce attribuée à Juve Stabia pour une acquisition définitive; la durée contractuelle citée jusqu'au 30/06/2024 justifie une revue juridique supplémentaire. | https://www.hellaslive.it/news/hellas-verona-pierobon-a-titolo-definitivo-alla-juve-stabia |
+| D33 | Philip Yeboah | 31/08/2023 | Communiqué Hellas reproduit : prêt à Lucchese jusqu'au 30/06/2024. | https://www.calciohellas.it/2023/08/31/calciomercato-ufficiali-i-prestiti-di-conti-e-yeboah/ |
+| D34 | Bruno Conti | 31/08/2023 | Même communiqué Hellas reproduit : prêt à Monterosi Tuscia jusqu'au 30/06/2024. | https://www.calciohellas.it/2023/08/31/calciomercato-ufficiali-i-prestiti-di-conti-e-yeboah/ |
+
+### Événement antérieur à la saison et doublon de conversion
+
+- **D14 — Ivor Pandur :** Fortuna Sittard annonce le 28/04/2023 avoir activé l'option d'achat alors que le joueur est encore en prêt depuis Verona. Cette preuve est officielle, mais l'exercice de l'option précède la saison cible. Ne pas le compter comme un nouveau transfert annoncé pendant 2023/24. Source : https://fortunasittard.nl/en/news/fortuna-licht-koopoptie-in-contract-ivor-pandur
+- **D40 — Tomas Suslov :** le communiqué Hellas du 31/01/2024 annonce explicitement l'anticipation de l'achat définitif depuis Groningen. D40 ne doit pas être considéré comme un retour de prêt indépendant sans preuve supplémentaire; il est marqué comme ligne de rapprochement/doublon potentiel de la conversion décrite en A06. Source : https://hellasverona.it/news/ufficiale-tomas-suslov-riscattato-da-fc-groningen
+
+### Bilan de contrôle du CSV après le quatrième lot
+
+- 89 observations conservées.
+- 30 métadonnées de fin de prêt hors saison cible, conservées pour traçabilité.
+- 36 lignes classées avec annonce officielle directe déjà reliée.
+- 6 lignes avec communiqué officiel reproduit par une source secondaire.
+- 1 événement officiel d'option exercée avant la saison cible (Pandur).
+- 1 affiliation Joselito confirmée, sans transfert externe ni date interne.
+- 1 conflit de dates Kevin Rüegg.
+- 1 ligne Suslov marquée comme doublon potentiel de conversion anticipée, à réconcilier.
+- 12 observations actives demeurent sans lien officiel exact rattaché : A01, A03, A09, A19, A39, D02, D05, D06, D16, D20, D30 et D35.
+- Aucune date individuelle d'enregistrement administratif n'est confirmée par les pièces actuellement reliées.
+
+Le nombre de lignes avec annonce directe est un statut de preuve, pas un nombre de transferts distincts ou de dates FIGC confirmées. Les six reproductions secondaires restent séparées afin de ne pas surclasser leur niveau de preuve. Le statut global reste **NON CERTIFIÉ POUR KPE**.
