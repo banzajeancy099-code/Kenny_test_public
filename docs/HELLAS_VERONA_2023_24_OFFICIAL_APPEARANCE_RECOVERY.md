@@ -67,3 +67,23 @@ An official Lega Serie A match page exposes its current `Match Report Download` 
 Added `scripts/probe_lega_official_delivery.py` and a non-blocking diagnostic step in the recovery workflow. The probe requests one known official 2025/26 report solely to test runner DNS/HTTPS access to `images.legaseriea.it`; it records DNS, HTTP, PDF-signature, size and SHA-256 results in `artifacts/hellas_verona_2023_24/official_delivery_host_probe.json`. The sample report is explicitly diagnostic only and must never be included in 2023/24 training data.
 
 The next run must establish whether the GitHub runner can reach this official host. If successful, the next task is to locate and verify historical 2023/24 match-page download links; no replacement historical URLs are assumed or fabricated.
+
+## Historical final-report discoveries — 2026-12-21
+
+Five additional official Lega final match reports for Hellas Verona 2023/24 were located and inspected. Their PDFs contain final scores, lineups/substitutes, match event timelines and official player-statistics tables with the `MIN` (minutes played) field:
+
+| MD | Fixture | Date | Official final report |
+|---:|---|---|---|
+| 13 | Hellas Verona 2–2 Lecce | 2023-11-27 | https://img.legaseriea.it/vimages/6565a339/2023-24_A_UNICO_UNI_13_VERLEC.pdf |
+| 19 | Inter 2–1 Hellas Verona | 2024-01-06 | https://img.legaseriea.it/vimages/659a5b7a/2023-24_A_UNICO_UNI_19_INTVER.pdf |
+| 26 | Bologna 2–0 Hellas Verona | 2024-02-23 | https://img.legaseriea.it/vimages/65d9a5f1/2023-24_A_UNICO_UNI_26_BOLVER.pdf |
+| 30 | Cagliari 1–1 Hellas Verona | 2024-04-01 | https://img.legaseriea.it/vimages/660bb94f/2023-24_A_UNICO_UNI_30_CAGVER.pdf |
+| 35 | Hellas Verona 2–1 Fiorentina | 2024-05-05 | https://img.legaseriea.it/vimages/6638ae01/2023-24_A_UNICO_UNI_35_VERFIO.pdf |
+
+Evidence was inspected in the official PDFs: MD13 shows lineups, substitutions and the player MIN table; MD19 shows final lineups and substitution chronology; MD26 and MD30 explicitly label the player-statistics MIN column as minutes played; MD35 exposes individual player MIN values. The exact URLs and evidence status are registered separately in `data/training/2023-24/hellas_verona_2023_24/official_report_candidate_registry.csv`.
+
+Important exclusions: the indexed MD2, MD6 and MD7 PDFs encountered during this search are pre-match programmes (they contain pre-match squad/season information and were created before kickoff), not final match reports. They are not accepted as proof of actual appearances or minutes.
+
+These five discoveries are **source identification only**. They have not been downloaded by the GitHub runner, parsed into appearance CSVs, or independently reconciled against the existing local extractions. The old `img.legaseriea.it` host remains unreachable from the runner; the successful probe of `images.legaseriea.it` used only a 2025/26 diagnostic report and does not provide a verified historical 2023/24 replacement URL. The main manifest has therefore not been altered, and no claim of increased downloaded coverage is made.
+
+The candidate registry is a research ledger, not training data. Certification remains `NOT_CERTIFIED`; no training or Neon writes are authorized.
