@@ -19,9 +19,7 @@ COMPACT_AUDIT = BRIDGE_DIR / "kte_genoa_kte_compact_candidate_audit.json"
 OUT = Path("artifacts/kte_genoa_2023_24_collective_audit")
 MIN_COVERAGE = 0.90
 PHASES = [(0.00,0.10,"0–<10%"),(0.10,0.25,"10–<25%"),(0.25,0.50,"25–<50%"),
-          (0.50,0.65,"65–<65%"),(0.65,0.90,"65–<90%"),(0.90,1.01,"90–100%")]
-# Six bands follow Kenny's season-progress convention. Correct label for band 4 below.
-PHASES[3] = (0.50,0.65,"50–<65%")
+          (0.50,0.65,"50–<65%"),(0.65,0.90,"65–<90%"),(0.90,1.01,"90–100%")]
 KPE_FEATURES = [
     "kpe_genoa_season_goals_per90",
     "kpe_genoa_season_assists_per90",
