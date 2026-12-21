@@ -585,3 +585,20 @@ Le communiqué précise expressément que la liste concerne uniquement les numé
 - Elle ne fournit pas le registre chronologique des enregistrements/cessions et ne permet pas de dater les 89 observations.
 
 **Décision inchangée :** mercato Hellas Verona 2023/24 toujours **NON CERTIFIÉ POUR KPE**. Cette preuve peut améliorer l'audit d'affiliation individuelle, mais aucune date d'enregistrement initial n'est déduite du communiqué.
+
+
+## 16. Correction de périmètre — Tijjani Noslin : cession du 30/06/2024 après la saison sportive
+
+Les deux clubs ont publié le **30 juin 2024** un communiqué confirmant la cession définitive de Tijjani Noslin de Hellas Verona à Lazio :
+- Hellas Verona : https://www.hellasverona.it/en/news/tijjani-noslin-moves-to-lazio
+- Lazio : https://www.sslazio.it/en/news/comunicati/tijjani-noslin-e-un-nuovo-calciatore-biancoceleste
+
+Cette date est postérieure à la dernière journée de Serie A 2023/24 (26/05/2024), mais reste comprise dans l'exercice comptable clos le 30/06/2024. Elle explique pourquoi la vente de Noslin apparaît dans les comptes 2023/24, sans faire de cette vente un mouvement de mercato de la saison sportive 2023/24 au sens du registre de la compétition.
+
+**Règle de rapprochement :**
+- A02 reste l'arrivée de Noslin depuis Fortuna Sittard annoncée le 23/01/2024.
+- La vente Verona → Lazio du 30/06/2024 est un événement distinct, postérieur à la saison sportive; elle ne doit pas être attribuée à A02 ni ajoutée comme départ de la saison 2023/24 si le périmètre du registre est strictement la saison sportive.
+- La ligne comptable Noslin (Lazio) du bilan peut être utilisée comme preuve de contrepartie pour cet événement distinct, pas comme preuve de l'arrivée A02.
+- La ligne FIGC du 27/06/2024 est une date de mandat d'agent, pas la date d'enregistrement de la vente.
+
+Cette correction empêche de mélanger exercice financier (jusqu'au 30/06/2024) et saison sportive (jusqu'au 26/05/2024).
