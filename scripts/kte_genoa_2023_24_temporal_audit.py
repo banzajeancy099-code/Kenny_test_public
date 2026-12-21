@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Genoa KPE temporal provenance audit. It never trains or writes to a database."""
-import csv, json, zipfile
+import csv, json
 from pathlib import Path
 from datetime import datetime, timezone
 from collections import defaultdict
 
-RAW_ZIP=Path("artifacts/input/kpe/kpe-genoa-bzzoiro-full-player-metrics-v2.zip")
-BRIDGE_ZIP=Path("artifacts/input/bridge/kte-genoa-kpe-season-player-feature-audit.zip")
+RAW_DIR=Path("artifacts/input/kpe")
+BRIDGE_DIR=Path("artifacts/input/bridge")
 OUT=Path("artifacts/kte_genoa_2023_24_temporal_audit")
 FEATURES=[
  "kpe_genoa_season_goals_per90","kpe_genoa_season_assists_per90",
@@ -23,17 +23,21 @@ def parse_dt(s):
 
 def main():
  OUT.mkdir(parents=True,exist_ok=True)
- for p in (RAW_ZIP,BRIDGE_ZIP):
-  if not p.is_file(): raise SystemExit("Missing source archive: "+str(p))
- with zipfile.ZipFile(RAW_ZIP) as z:
-  summary=json.loads(z.read("collection_summary.json"))
-  raw=json.loads(z.read("bzzoiro_player_stats_raw.json"))
-  metrics=csv_rows(z,"player_match_metrics.csv")
- with zipfile.ZipFile(BRIDGE_ZIP) as z:
-  bridge=csv_rows(z,"kte_genoa_kpe_match_bridge.csv")
-  candidate=csv_rows(z,"kte_genoa_kte_compact_candidate.csv")
-  bridge_audit=json.loads(z.read("kte_genoa_kpe_bridge_audit.json"))
-  compact_audit=json.loads(z.read("kte_genoa_kte_compact_candidate_audit.json"))
+ required=[RAW_DIR/"collection_summary.json",RAW_DIR/"bzzoiro_player_stats_raw.json",RAW_DIR/"player_match_metrics.csv",
+           BRIDGE_DIR/"kte_genoa_kpe_match_bridge.csv",BRIDGE_DIR/"kte_genoa_kte_compact_candidate.csv",
+           BRIDGE_DIR/"kte_genoa_kpe_bridge_audit.json",BRIDGE_DIR/"kte_genoa_kte_compact_candidate_audit.json"]
+ for p in required:
+  if not p.is_file(): raise SystemExit("Missing downloaded artifact file: "+str(p))
+ summary=json.loads((RAW_DIR/"collection_summary.json").read_text(encoding="utf-8"))
+ raw=json.loads((RAW_DIR/"bzzoiro_player_stats_raw.json").read_text(encoding="utf-8"))
+ with (RAW_DIR/"player_match_metrics.csv").open(encoding="utf-8-sig",newline="") as f:
+  metrics=list(csv.DictReader(f))
+ with (BRIDGE_DIR/"kte_genoa_kpe_match_bridge.csv").open(encoding="utf-8-sig",newline="") as f:
+  bridge=list(csv.DictReader(f))
+ with (BRIDGE_DIR/"kte_genoa_kte_compact_candidate.csv").open(encoding="utf-8-sig",newline="") as f:
+  candidate=list(csv.DictReader(f))
+ bridge_audit=json.loads((BRIDGE_DIR/"kte_genoa_kpe_bridge_audit.json").read_text(encoding="utf-8"))
+ compact_audit=json.loads((BRIDGE_DIR/"kte_genoa_kte_compact_candidate_audit.json").read_text(encoding="utf-8"))
 
  raw_by_id={str(x["event_id"]):x for x in raw}
  metric_ids={str(x["event_id"]) for x in metrics}
