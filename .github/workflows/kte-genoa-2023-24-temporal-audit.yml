@@ -1,0 +1,51 @@
+name: KTE Genoa 2023-24 KPE temporal provenance audit
+on:
+  push:
+    branches: [kte-genoa-2023-24-collective-audit]
+    paths:
+      - "scripts/kte_genoa_2023_24_temporal_audit.py"
+      - ".github/workflows/kte-genoa-2023-24-temporal-audit.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  temporal-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: kte-genoa-2023-24-collective-audit
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Download Bzzoiro Genoa raw metrics
+        uses: actions/download-artifact@v4
+        with:
+          name: kpe-genoa-bzzoiro-full-player-metrics-v2
+          run-id: 50518176111
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
+          path: artifacts/input/kpe
+      - name: Download KPE-to-KTE bridge
+        uses: actions/download-artifact@v4
+        with:
+          name: kte-genoa-kpe-season-player-feature-audit
+          run-id: 50553742854
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
+          path: artifacts/input/bridge
+      - name: Normalize archive locations
+        run: |
+          find artifacts/input/kpe -maxdepth 2 -type f -name '*.zip' -exec cp {} artifacts/input/kpe/kpe-genoa-bzzoiro-full-player-metrics-v2.zip \;
+          find artifacts/input/bridge -maxdepth 2 -type f -name '*.zip' -exec cp {} artifacts/input/bridge/kte-genoa-kpe-season-player-feature-audit.zip \;
+      - name: Run temporal provenance audit
+        run: python scripts/kte_genoa_2023_24_temporal_audit.py
+      - name: Upload temporal audit
+        uses: actions/upload-artifact@v4
+        with:
+          name: kte-genoa-2023-24-temporal-provenance-audit
+          path: artifacts/kte_genoa_2023_24_temporal_audit/
+          if-no-files-found: error
+          retention-days: 90
