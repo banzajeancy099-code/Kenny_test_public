@@ -22,7 +22,7 @@ def download_kpe():
     return target
 
 def phase_for(index,total):
-    pct=(index-1)*100/total
+    pct=index*100/total
     for lo,hi,label in PHASES:
         if lo<=pct<hi: return label
     return PHASES[-1][2]
@@ -48,6 +48,12 @@ def main():
     totals["points_per_match"]=round(totals["points"]/38,3)
     totals["goals_for_per_match"]=round(totals["genoa_goals_for"]/38,3)
     totals["goals_against_per_match"]=round(totals["genoa_goals_against"]/38,3)
+    totals["failed_to_score"]=sum(m["genoa_goals_for"]==0 for m in matches)
+    totals["matches_conceding_2plus"]=sum(m["genoa_goals_against"]>=2 for m in matches)
+    totals["home"]={"matches":sum(m["venue"]=="home" for m in matches),"points":sum(m["points"] for m in matches if m["venue"]=="home"),"goals_for":sum(m["genoa_goals_for"] for m in matches if m["venue"]=="home"),"goals_against":sum(m["genoa_goals_against"] for m in matches if m["venue"]=="home")}
+    totals["away"]={"matches":sum(m["venue"]=="away" for m in matches),"points":sum(m["points"] for m in matches if m["venue"]=="away"),"goals_for":sum(m["genoa_goals_for"] for m in matches if m["venue"]=="away"),"goals_against":sum(m["genoa_goals_against"] for m in matches if m["venue"]=="away")}
+    for side in ("home","away"):
+        totals[side]["points_per_match"]=round(totals[side]["points"]/totals[side]["matches"],3)
     phase_rows=[]
     for label in [p[2] for p in PHASES]:
         group=[m for m in matches if m["phase"]==label]
