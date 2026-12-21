@@ -23,7 +23,7 @@ The seven complete matchdays are 1, 3, 5, 11, 22, 29 and 32. Matchday 29 was rec
 
 ## Current GitHub repository state
 
-The active working branch is `kte-training-engines-test`. At the time this file was added, the branch head was `873e5d11fcb81a4f3df827f9f8782a291197464d`. The six appearance CSVs for MD1, MD3, MD5, MD11, MD22 and MD32 remain in the separate extraction session and have not yet been committed to this repository. The MD29 CSV is committed at `data/training/2023-24/hellas_verona_2023_24/HELLAS_VERONA_2023_24_MATCH29_OFFICIAL_PLAYER_APPEARANCES.csv`.
+The active working branch is `kte-training-engines-test`. At the time this file was added, the branch head was `873e5d11fcb81a4f3df827f9f8782a291197464d`. The seven normalized matchday CSVs for MD1, MD3, MD5, MD11, MD22, MD29 and MD32 are now committed under `data/training/2023-24/hellas_verona_2023_24/`. Each records starters, substitutes who entered, unused substitutes, official minutes and its final Lega report URL.
 
 ## Remaining work
 
