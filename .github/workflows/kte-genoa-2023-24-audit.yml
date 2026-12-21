@@ -1,0 +1,38 @@
+name: KTE Genoa 2023-24 read-only collective audit
+on:
+  push:
+    branches: [kte-genoa-first-audit]
+    paths:
+      - "scripts/kte_genoa_2023_24_audit.py"
+      - ".github/workflows/kte-genoa-2023-24-audit.yml"
+      - "data/research/genoa_2023_24_serie_a_match_log.csv"
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run Genoa collective and KPE coverage audit
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/kte_genoa_2023_24_audit.py
+      - name: Validate audit outputs
+        run: |
+          test -s artifacts/kte_genoa_2023_24/audit_report.json
+          test -s artifacts/kte_genoa_2023_24/audit_report.md
+          test -s artifacts/kte_genoa_2023_24/genoa_match_chronology.csv
+          test -s artifacts/kte_genoa_2023_24/genoa_collective_by_phase.csv
+      - name: Upload read-only audit artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: kte-genoa-2023-24-collective-audit
+          path: artifacts/kte_genoa_2023_24/
+          if-no-files-found: error
+          retention-days: 90
