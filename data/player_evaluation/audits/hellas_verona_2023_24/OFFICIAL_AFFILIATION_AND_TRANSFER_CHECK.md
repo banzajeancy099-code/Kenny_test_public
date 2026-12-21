@@ -2,7 +2,7 @@
 
 **Statut : PARTIEL — mercato non certifié pour KPE.**  
 **Périmètre :** affiliation de Joselito et vérification ponctuelle des dates de mouvements à partir des annonces officielles de l'Hellas Verona.  
-**Date de contrôle :** 20 décembre 2026.
+**Date de contrôle :** 21 décembre 2026.
 
 ## 1. Joselito — affiliation et nature de l'observation
 
@@ -184,3 +184,32 @@ Le communiqué officiel Hellas Verona du **15 juin 2023** confirme que Napoli a 
 - Toujours 0 date d'enregistrement administratif confirmée dans ce lot.
 
 Le décompte porte sur les lignes du registre et les types de preuve, pas sur 31 transferts nécessairement effectués pendant la saison 2023/24. Le statut global demeure **NON CERTIFIÉ POUR KPE**.
+
+
+## 8. Troisième lot — deux preuves primaires supplémentaires reliées au registre
+
+La reprise ciblée des 26 observations non rapprochées a permis de relier deux nouvelles lignes à des annonces publiées directement par les clubs concernés. Les liens sont des sources primaires; les dates retenues sont des dates d'annonce, pas des dates d'enregistrement administratif.
+
+| ID du registre | Joueur | Date d'annonce | Nature et portée de la preuve | Source primaire |
+|---|---|---:|---|---|
+| A02 | Tijjani Noslin | 23/01/2024 | Fortuna Sittard annonce officiellement que Noslin rejoint Hellas Verona après finalisation des formalités et visite médicale. Confirme le départ vers Verona et la date d'annonce. | https://fortunasittard.nl/en/news/fortuna-ziet-noslin-vertrekken-naar-hellas-verona |
+| A16 | Federico Bonazzoli | 10/08/2023 | Vidéo d'annonce publiée sur la chaîne YouTube officielle Hellas Verona; elle confirme la présentation/arrivée du joueur. Le texte de l'annonce rapporté par la presse précise le prêt depuis Salernitana, mais la preuve primaire liée ici est la vidéo officielle. | https://www.youtube.com/watch?v=-xciUG2_p74 |
+
+### Ce que ces preuves ne démontrent pas
+
+- Pour Noslin, l'annonce du club d'origine ne donne pas la date d'inscription FIGC; registration_date reste null.
+- Pour Bonazzoli, la vidéo officielle confirme l'annonce d'arrivée, mais ne constitue pas un reçu d'enregistrement fédéral. La date du 10/08/2023 reste une date d'annonce.
+- Les autres dates historiques des lignes ne doivent pas être automatiquement remplacées par ces dates d'annonce.
+- Aucun document administratif individuel n'a été obtenu pour ces deux opérations.
+
+### Bilan révisé du rapprochement
+
+- 89 observations conservées.
+- 30 métadonnées de fin de prêt hors saison cible.
+- 33 observations avec une annonce officielle reliée (31 précédemment comptabilisées, plus A02 et A16).
+- 1 affiliation Joselito confirmée sans transfert externe ni date interne.
+- 1 cas Kevin Rüegg toujours en conflit de dates.
+- **24 observations de mouvement restent sans lien officiel exact rattaché.**
+- **0 date d'enregistrement administratif confirmée.**
+
+Le total de 33 porte sur des observations liées à des annonces ou événements officiels, et non sur 33 dates d'enregistrement. Aucune de ces preuves ne suffit à certifier à elle seule la date administrative. Le statut du mercato Hellas Verona 2023/24 reste **NON CERTIFIÉ POUR KPE**.
