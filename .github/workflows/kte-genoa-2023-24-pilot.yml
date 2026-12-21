@@ -23,14 +23,23 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           python - <<'PY'
-          import json, os, urllib.request
+          import json, os, urllib.request, urllib.error
+          from urllib.request import HTTPRedirectHandler, build_opener
           repo=os.environ["GITHUB_REPOSITORY"]
           headers={"Authorization":"Bearer "+os.environ["GH_TOKEN"],"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"}
           req=urllib.request.Request(f"https://api.github.com/repos/{repo}/actions/runs/50518176111/artifacts",headers=headers)
           with urllib.request.urlopen(req) as r: data=json.load(r)
           artifact=next(x for x in data["artifacts"] if x["name"]=="kpe-genoa-bzzoiro-full-player-metrics-v2" and not x["expired"])
           req=urllib.request.Request(f"https://api.github.com/repos/{repo}/actions/artifacts/{artifact['id']}/zip",headers=headers)
-          with urllib.request.urlopen(req) as r: blob=r.read()
+          class NoRedirect(HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl): return None
+          try:
+              build_opener(NoRedirect).open(req)
+              raise RuntimeError("Expected artifact download redirect")
+          except urllib.error.HTTPError as e:
+              if e.code != 302: raise
+              location=e.headers["Location"]
+          with urllib.request.urlopen(location) as r: blob=r.read()
           open("/tmp/kpe-genoa.zip","wb").write(blob)
           PY
       - name: Run Genoa chronological reconstruction, collective audit and lagged KPE integration
