@@ -63,13 +63,13 @@ def main():
                 raw=p[min_c]; val=pd.to_numeric(raw,errors="coerce")
                 rows.append({"matchday":md,"date":date,"fixture_opponent":opponent,
                   "match_id":None if not match_c else str(p[match_c]),"player":str(p[player_c]),
-                  "minutes_expanded":None if pd.isna(val) else float(val),
+                  "minutes_source_value":None if pd.isna(val) else float(val),
                   "source":"openplay","source_function":"player_match_stats",
                   "source_url":"https://github.com/nlbair/openplay-py",
                   "verification_status":"SECONDARY_NOT_LEGA_CERTIFIED",
-                  "minutes_semantics":"OPENPLAY_SOURCE_VALUE; verify definition before comparing with Lega MIN"})
+                  "minutes_semantics":"Source minutes field; semantics not yet independently verified against Lega MIN"})
             audit.setdefault("targets",{})[str(md)]={"status":"COLLECTED","rows":int(len(candidates))}
-        fields=["matchday","date","fixture_opponent","match_id","player","minutes_expanded","source","source_function","source_url","verification_status","minutes_semantics"]
+        fields=["matchday","date","fixture_opponent","match_id","player","minutes_source_value","source","source_function","source_url","verification_status","minutes_semantics"]
         with (OUT/"openplay_player_minutes.csv").open("w",newline="",encoding="utf-8") as f:
             w=csv.DictWriter(f,fieldnames=fields);w.writeheader();w.writerows(rows)
         audit["rows"]=len(rows);audit["matchdays_collected"]=sum(v.get("status")=="COLLECTED" for v in audit.get("targets",{}).values())
