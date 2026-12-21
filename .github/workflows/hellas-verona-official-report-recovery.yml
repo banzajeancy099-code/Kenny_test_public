@@ -1,0 +1,44 @@
+name: Hellas Verona 2023-24 official report source recovery
+
+on:
+  push:
+    branches: [kte-training-engines-test]
+    paths:
+      - 'data/training/2023-24/hellas_verona_2023_24/official_report_source_manifest.csv'
+      - 'scripts/collect_hellas_verona_official_reports.py'
+      - '.github/workflows/hellas-verona-official-report-recovery.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hellas-verona-official-report-recovery
+  cancel-in-progress: false
+
+jobs:
+  download-and-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout working branch
+        uses: actions/checkout@v4
+        with:
+          ref: kte-training-engines-test
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Download registered official reports and audit source coverage
+        run: python scripts/collect_hellas_verona_official_reports.py
+
+      - name: Upload immutable source evidence and audit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hellas-verona-2023-24-official-source-evidence
+          path: artifacts/hellas_verona_2023_24/
+          if-no-files-found: error
+          retention-days: 30
