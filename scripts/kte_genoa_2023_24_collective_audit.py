@@ -137,7 +137,8 @@ def main():
         event_id=b["event_id"]
         c=compact_by_id.get(event_id)
         if not c: raise SystemExit(f"No exact event_id candidate row for {event_id}")
-        if c["home_team_name"]!=r["home_team"] or c["away_team_name"]!=r["away_team"]:
+        aliases = {"Napoli":"SSC Napoli","Roma":"AS Roma","Milan":"AC Milan","Verona":"Hellas Verona"}
+        if c["home_team_name"]!=aliases.get(r["home_team"],r["home_team"]) or c["away_team_name"]!=aliases.get(r["away_team"],r["away_team"]):
             raise SystemExit(f"Home/away identity mismatch on {r['date']}")
         if b["genoa_side"]!=r["venue"]:
             raise SystemExit(f"Genoa venue mismatch on {r['date']}")
