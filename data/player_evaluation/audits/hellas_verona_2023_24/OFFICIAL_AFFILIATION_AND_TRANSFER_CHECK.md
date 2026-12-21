@@ -168,3 +168,19 @@ Les liens officiels individuels sont conservés dans la colonne `official_eviden
 
 **Important :** « annonce officielle confirmée » ne signifie pas « date d'enregistrement confirmée ». Les 30 lignes concernées restent des dates d'annonce, et non des dates administratives. Le statut global reste **NON CERTIFIÉ POUR KPE** tant que les 27 observations restantes et les conflits de rapprochement ne sont pas résolus et que les dates d'enregistrement ne sont pas étayées.
 
+
+
+### Ajout de rapprochement — Giovanni Simeone (D03)
+
+Le communiqué officiel Hellas Verona du **15 juin 2023** confirme que Napoli a exercé son option d'achat définitif pour Giovanni Simeone. Cette annonce précède le début de la saison 2023/24, alors que le registre source porte une date secondaire au 01/07/2023. Les deux dates doivent rester distinctes : annonce officielle le 15/06/2023; date d'effet/inscription administrative au 01/07 non prouvée par ce communiqué. Source officielle : https://www.hellasverona.it/news/giovanni-simeone-a-titolo-definitivo-al-napoli.
+
+### Bilan révisé après le rapprochement Simeone
+
+- 31 observations avec une annonce officielle du club reliée au mouvement ou à l'événement (dont Simeone annoncé avant le début de la saison cible).
+- 1 affiliation Joselito confirmée, mais aucun transfert externe ou date interne établie.
+- 1 cas Kevin Rüegg en conflit de dates à résoudre.
+- 26 observations de mouvement restantes sans lien officiel exact rattaché.
+- 30 métadonnées de fin de prêt hors saison cible.
+- Toujours 0 date d'enregistrement administratif confirmée dans ce lot.
+
+Le décompte porte sur les lignes du registre et les types de preuve, pas sur 31 transferts nécessairement effectués pendant la saison 2023/24. Le statut global demeure **NON CERTIFIÉ POUR KPE**.
