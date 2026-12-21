@@ -40,7 +40,7 @@ jobs:
         run: |
           find artifacts/input/kpe -maxdepth 2 -type f -name '*.zip' -exec cp {} artifacts/input/kpe/kpe-genoa-bzzoiro-full-player-metrics-v2.zip \;
           find artifacts/input/bridge -maxdepth 2 -type f -name '*.zip' -exec cp {} artifacts/input/bridge/kte-genoa-kpe-season-player-feature-audit.zip \;
-      - name: Run temporal provenance audit
+      # Artifact actions extract files directly into the input directories.\n      - name: Run temporal provenance audit
         run: python scripts/kte_genoa_2023_24_temporal_audit.py
       - name: Upload temporal audit
         uses: actions/upload-artifact@v4
