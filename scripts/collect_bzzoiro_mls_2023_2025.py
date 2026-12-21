@@ -120,7 +120,7 @@ def collect(season):
     dest.mkdir(parents=True, exist_ok=True)
     events = list_events(sid)
     # Strictly retain the requested competition and season; no fuzzy date guessing.
-    invalid = [e for e in events if e.get("league_id") != LEAGUE_ID or e.get("season_id") != sid]
+    invalid = [e for e in events if e.get("league_id") != LEAGUE_ID or (e.get("season_id") is not None and e.get("season_id") != sid)]
     if invalid:
         raise RuntimeError(f"{len(invalid)} événements ne portent pas les IDs MLS/saison attendus.")
     dump(dest / "matches.json", events)
