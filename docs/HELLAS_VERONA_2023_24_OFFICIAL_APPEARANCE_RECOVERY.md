@@ -210,3 +210,15 @@ These sources are suitable for secondary appearance-status corroboration where t
 A further web search reconfirmed the official Juventus MD25 tabellino, which lists the Verona XI and entry times for substitutions (e.g. Lazovic/Vinagre, Noslin/Swiderski, Dani Silva/Henry and Tchatchoua/Coppola), but does not list per-player played minutes. The indexed Lega MD22 PDF also contains a *pre-match recent-form page* listing earlier results for MD17 and MD18; it is not a post-match appearance report and was not used as player evidence.
 
 **Counts remain distinct:** 19/38 matchdays have a Lega final-report source identified (8 earlier manifest records + 11 candidate-registry records). Four matchdays now also have separately registered official-club secondary sources (MD15, 25, 33, 34); this does not increase the Lega count and does not certify any match sheet. The master 38-match CSV remains incomplete. No KPE/KTE training, certification or Neon writes occurred.
+
+## Extracted secondary player-appearance evidence
+
+A separate file, `data/training/2023-24/hellas_verona_2023_24/secondary_player_appearance_evidence.csv`, now records player-level evidence extracted from the official club reports/tabellini for matchdays 15, 25, 33 and 34.
+
+- 97 rows total: 44 starters, 20 substitutes who entered, and 33 unused substitutes.
+- Substitution entry times are retained as published by the source.
+- The `minutes` field is intentionally blank for every row: these secondary sources do not provide a verified official individual MIN table. Do not derive exact minutes from entry times.
+- This is secondary appearance evidence only; it does not increase the count of identified Lega final reports.
+- The evidence is not yet merged into the certified master dataset. No training, certification, or Neon writes were performed.
+
+The registry `data/training/2023-24/hellas_verona_2023_24/secondary_match_evidence_registry.csv` now marks the four matchdays as `SECONDARY_EXTRACTED`.
