@@ -1,0 +1,35 @@
+name: Hellas Verona StrikerAPI secondary minutes
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  collect-strikerapi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      STRIKERAPI_API_KEY: ${{ secrets.STRIKERAPI_API_KEY }}
+      STRIKERAPI_MAX_CALLS: "80"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: strikerapi-integration
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Collect StrikerAPI match minutes
+        id: collect
+        run: python scripts/collect_hellas_verona_strikerapi_minutes.py
+      - name: Upload exploratory evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hellas-verona-strikerapi-2023-24
+          path: artifacts/hellas_verona_strikerapi_2023_24/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Report safety status
+        if: always()
+        run: |
+          echo "StrikerAPI collector outcome: ${{ steps.collect.outcome }}"
+          echo "Secondary evidence only; no odds, certification, training, Neon or master writes."
