@@ -1,0 +1,43 @@
+name: Bzzoiro MLS historical collection 2023-2025
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_read_only:
+        description: "Confirm collection only; no training, odds, H2H or Neon writes"
+        required: true
+        type: boolean
+        default: true
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: bzzoiro-mls-historical-2023-2025
+  cancel-in-progress: false
+jobs:
+  collect:
+    if: inputs.confirm_read_only == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    env:
+      BZZOIRO_API_KEY_5: ${{ secrets.BZZOIRO_API_KEY_5 }}
+      BZZOIRO_API_KEY: ${{ secrets.BZZOIRO_API_KEY }}
+      BZZOIRO_PAUSE_SECONDS: "0.25"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: kpe-bzzoiro-genoa-bench-audit
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate collector syntax
+        run: python -m py_compile scripts/collect_bzzoiro_mls_2023_2025.py
+      - name: Collect MLS seasons 2023, 2024 and 2025
+        run: python scripts/collect_bzzoiro_mls_2023_2025.py
+      - name: Upload raw archives and coverage reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bzzoiro-mls-2023-2025-raw
+          path: artifacts/bzzoiro_mls_2023_2025/
+          if-no-files-found: warn
+          retention-days: 90
