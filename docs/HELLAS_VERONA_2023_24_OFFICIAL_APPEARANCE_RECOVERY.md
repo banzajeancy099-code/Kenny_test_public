@@ -257,4 +257,14 @@ Neither source contains the required official individual Lega `MIN` table. They 
 
 ## Current corrected counts and boundary
 
-The main manifest now has ten matchdays with a source record (MD1, 3, 5, 7, 11, 12, 22, 29, 32, 38); only MD7 and MD12 currently have newly committed, freshly source-audited player/minute CSVs. The candidate registry has eleven additional final reports (MD13, 16, 19, 21, 23, 24, 26, 27, 30, 35, 36), giving 21/38 matchdays with an identified Lega source. Six secondary sources are registered (MD8, 10, 15, 25, 33, 34); these do not increase the official-minute count. MD2 and MD6 remain excluded pre-match programmes. No complete 38-match master, certification, KPE/KTE training or Neon writes exist.
+The main manifest now has ten matchdays with a source record (MD1, 3, 5, 7, 11, 12, 22, 29, 32, 38); only MD7 and MD12 currently have newly committed, freshly source-audited player/minute CSVs. The candidate registry has eleven additional final reports (MD13, 16, 19, 21, 23, 24, 26, 27, 30, 35, 36), giving 21/38 matchdays with an identified Lega source. Eight secondary sources are registered (MD8, 9, 10, 14, 15, 25, 33, 34); these do not increase the official-minute count. MD2 and MD6 remain excluded pre-match programmes. No complete 38-match master, certification, KPE/KTE training or Neon writes exist.
+
+
+## Further official club evidence — MD9 and MD14 (2026-12-21)
+
+Two more opponent-club sources were added to the secondary registry:
+
+- MD9 Verona 1–3 Napoli (2023-10-21): SSC Napoli's official report confirms Verona's XI and substitutions with entry times. The page does not fully list Verona's unused bench, and has no individual MIN table: `https://sscnapoli.it/en/verona-napoli-1-3-gol-di-politano-e-doppietta-di-kvara-successo-azzurro-al-bentegodi/`.
+- MD14 Udinese 3–3 Hellas Verona (2023-12-03): Udinese's official post-match report lists Verona's XI, substitutions and unused substitutes, but no individual MIN table: `https://www.udinese.it/news/squadra/udinese-hellas-verona-3-3`.
+
+Both are secondary appearance corroboration only. They do not qualify as Lega final reports and cannot supply exact official minutes.
