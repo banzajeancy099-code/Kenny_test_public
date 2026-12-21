@@ -697,3 +697,10 @@ data/player_evaluation/audits/hellas_verona_2023_24/HELLAS_VERONA_2023_24_50_PLA
 Le CSV contient les 50 lignes, les codes de preuve, les URLs sources et la décision de roster. Il n'attribue aucune minute et n'essaie pas de transformer les listes de convocations en apparitions.
 
 **Statut :** rapprochement officiel multi-périodes publié; audit des 38 feuilles match par match et certification finale des apparitions/minutes restent ouverts. Aucun entraînement KPE n'a été lancé.
+### 19.1 Correction de couverture — Kevin Rüegg absent du snapshot des 50
+
+Le rapprochement a révélé que Kevin Rüegg n'est pas une ligne du snapshot Transfermarkt de 50 joueurs, alors que la page officielle « Rosa delle squadre » de la Lega pour Verona–Roma (J2, 26/08/2023) le liste explicitement, numéro 19. Il doit donc être conservé comme **joueur supplémentaire attesté dans le roster Serie A**, hors du périmètre initial des 50 identités.
+
+Conséquence de comptage : sur les 50 lignes initiales, 49 ont une preuve officielle de roster/sélection dans les pièces examinées et Ceccherini est exclu car prêté avant la J1. Rüegg constitue une 51e ligne de rapprochement, ajoutée à titre de contrôle externe. Le snapshot initial n'est donc pas un inventaire exhaustif du roster compétition.
+
+Le CSV comporte désormais 51 lignes : 50 identités du snapshot initial + Kevin Rüegg en ligne supplémentaire. Il ne certifie toujours pas les 38 feuilles match par match, les apparitions individuelles ni les minutes jouées.
