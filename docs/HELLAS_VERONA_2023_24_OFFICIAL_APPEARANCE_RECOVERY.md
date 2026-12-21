@@ -144,3 +144,17 @@ The candidate registry now contains **nine** additional identified final reports
 Search results for MD25, MD28, MD33 and MD36 were checked but the returned PDFs were programmes for other fixtures or pre-match material, not final Verona match reports. They were not accepted. The previously identified MD20 preview remains excluded. Secondary club reports remain corroboration only and cannot replace the official Lega MIN table.
 
 No appearance rows were fabricated from fixture results or secondary sources. The main download manifest remains unchanged while the legacy PDF-host access issue is unresolved. Certification remains `NOT_CERTIFIED`; no KPE/KTE training and no Neon writes have occurred.
+
+
+## Additional verified final report — 2026-12-21 (MD24)
+
+The official Lega Serie A final report for **MD24, Monza 0–0 Hellas Verona (2024-02-11)** was located and inspected:
+https://img.legaseriea.it/vimages/65c9e1dd/2023-24_A_UNICO_UNI_24_MONVER_ENG.pdf
+
+The PDF is a post-match report created on 2024-02-12. It contains the final score and lineups (PDF lines 0–75), substitutions (157–182), and the player-statistics table. The legend explicitly defines `M` as minutes played, and the Verona player rows provide individual values (lines 264–277). This source has been appended to the candidate registry with `VERIFIED_FINAL_REPORT` status.
+
+The candidate registry now contains **10** additional identified final reports (MD13, 16, 19, 21, 23, 24, 26, 27, 30, 35). Combined with the eight earlier manifest source records (MD1, 3, 5, 11, 22, 29, 32, 38), **18/38 matchdays have a Lega source record identified**. This is source identification, not download or extraction: no new match sheet has been parsed into the master CSV. Twenty matchdays still lack an identified Lega final-report source.
+
+A further targeted search was made for final reports for MD14, 17, 18, 25, 28, 31, 33, 34, 36 and 37. The indexed Lega PDFs returned for MD18, MD25, MD28, MD33 and MD37 in this search were round preview/programme documents for other fixtures or pre-match schedules, not the final Hellas Verona reports. No candidate was promoted on that basis. No player rows or minutes were inferred from these search results.
+
+The legacy PDF host access issue remains unresolved for the GitHub runner, and the new master 38-match CSV is not yet produced. Certification remains `NOT_CERTIFIED`; no KPE/KTE training and no Neon writes have occurred.
