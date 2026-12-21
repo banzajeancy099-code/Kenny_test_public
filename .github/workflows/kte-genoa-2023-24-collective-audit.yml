@@ -1,0 +1,55 @@
+name: KTE Genoa 2023-24 chronological collective + KPE candidate audit
+on:
+  push:
+    branches: [kte-genoa-2023-24-collective-audit]
+    paths:
+      - "scripts/kte_genoa_2023_24_collective_audit.py"
+      - "data/research/genoa_2023_24_serie_a_match_log.csv"
+      - ".github/workflows/kte-genoa-2023-24-collective-audit.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: kte-genoa-2023-24-collective-audit
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Download verified Bzzoiro raw archive
+        uses: actions/download-artifact@v4
+        with:
+          name: kpe-genoa-bzzoiro-full-player-metrics-v2
+          run-id: 50518176111
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
+          path: artifacts/input/kpe
+      - name: Download KPE-to-KTE bridge audit
+        uses: actions/download-artifact@v4
+        with:
+          name: kte-genoa-kpe-season-player-feature-audit
+          run-id: 50553742854
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
+          path: artifacts/input/bridge
+      - name: Run chronological collective and KPE coverage audit
+        run: python scripts/kte_genoa_2023_24_collective_audit.py
+      - name: Validate generated outputs
+        run: |
+          test -s artifacts/kte_genoa_2023_24_collective_audit/audit_report.json
+          test -s artifacts/kte_genoa_2023_24_collective_audit/audit_report.md
+          test -s artifacts/kte_genoa_2023_24_collective_audit/genoa_38_matches_chronological.csv
+          test -s artifacts/kte_genoa_2023_24_collective_audit/genoa_collective_by_phase.csv
+          test -s artifacts/kte_genoa_2023_24_collective_audit/genoa_kpe_feature_coverage.csv
+      - name: Upload descriptive audit only
+        uses: actions/upload-artifact@v4
+        with:
+          name: kte-genoa-2023-24-collective-kpe-audit
+          path: artifacts/kte_genoa_2023_24_collective_audit/
+          if-no-files-found: error
+          retention-days: 90
