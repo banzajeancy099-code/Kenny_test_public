@@ -106,7 +106,7 @@ def main():
             prior_minutes=sum(x["minutes"] for x in hist)
             prior5=hist[-5:]; prior5_minutes=sum(x["minutes"] for x in prior5)
             for name,field in KPE_FIELDS.items():
-                total=sum(x[field] for x in hist)
+                total=sum(x[name] for x in hist)
                 p["kpe_genoa_season_"+name+"_per90"]=round(total/prior_minutes*90,6) if prior_minutes else None
             for name in ("goals","tackles_won"):
                 total=sum(x[name] for x in prior5)
