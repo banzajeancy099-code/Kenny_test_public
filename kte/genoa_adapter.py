@@ -148,6 +148,10 @@ def build_genoa_2023_24_rows(
         formation = _text(team_lineup.get("formation")) or None
 
         attached_players = players_by_event.get(event_id, [])
+        attached_players = [
+            {key: (None if value == "" else value) for key, value in player.items()}
+            for player in attached_players
+        ]
         for player in attached_players:
             if _text(player.get("team_id")) != "59":
                 raise GenoaAdapterError(f"foreign_player_team:{event_id}")
