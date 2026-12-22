@@ -27,12 +27,17 @@ class KTEProgressiveEngine:
         if not rows:
             return analysis
         timeline = build_timeline(rows)
+        match_context = analyze_match_context(rows)
+        tactical_evidence = analyze_tactical_evidence(rows)
+        deep_context = analyze_deep_context(rows)
         analysis.update({
             "historical_timeline": timeline,
-            "match_context": analyze_match_context(rows),
-            "tactical_evidence": analyze_tactical_evidence(rows),
-            "historical_narrative": build_historical_narrative(rows, timeline, analysis["match_context"], analysis["tactical_evidence"], analysis["deep_context"]),
-            "deep_context": analyze_deep_context(rows),
+            "match_context": match_context,
+            "tactical_evidence": tactical_evidence,
+            "deep_context": deep_context,
+            "historical_narrative": build_historical_narrative(
+                rows, timeline, match_context, tactical_evidence, deep_context
+            ),
         })
         return analysis
 
