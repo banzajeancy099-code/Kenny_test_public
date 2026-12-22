@@ -17,9 +17,9 @@ class KTEProgressiveEngine:
 
     def prepare_team_batch(self, rows: Iterable[dict], scope: KTEScope) -> dict:
         """Prepare and incrementally retain one exact team batch, without training."""
-        self.registry.register_team(scope)
         team_rows = build_team_match_rows(rows, scope, self.registry)
         profile_update = self.profiles.append(scope, team_rows)
+        self.registry.register_team(scope)
         return {
             "status": "EXPLORATORY_PREPARATION_ONLY",
             "team_profile_key": scope.team_profile_key,
@@ -29,6 +29,7 @@ class KTEProgressiveEngine:
             "team_name": scope.team_name,
             "competition_type": scope.competition_type,
             "submitted_match_count": len(team_rows),
+            "prepared_match_count": len(team_rows),
             "profile_update": profile_update,
             "profile_summary": self.profiles.summary(scope),
             "registered_teams_in_scope": self.registry.team_count(scope),
