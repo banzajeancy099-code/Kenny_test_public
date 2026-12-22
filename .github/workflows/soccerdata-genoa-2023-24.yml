@@ -1,0 +1,48 @@
+name: SoccerData Genoa 2023-24 exploratory collection
+
+on:
+  push:
+    branches:
+      - kte-training-engines-test
+    paths:
+      - ".github/workflows/soccerdata-genoa-2023-24.yml"
+      - "scripts/soccerdata_genoa_2023_24.py"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: soccerdata-genoa-2023-24
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install SoccerData
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install soccerdata pandas
+
+      - name: Collect Genoa 2023/24 from ESPN through SoccerData
+        run: python scripts/soccerdata_genoa_2023_24.py
+
+      - name: Upload exploratory archive
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: soccerdata-genoa-2023-24
+          path: artifacts/soccerdata_genoa_2023_24/
+          if-no-files-found: warn
+          retention-days: 14
