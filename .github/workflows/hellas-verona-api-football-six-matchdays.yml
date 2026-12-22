@@ -15,7 +15,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      API_FOOTBALL_KEY: ${{ secrets['NOM_DU_SECRET'] }}
+      API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+      # Store a proxy URL such as http://user:password@fixed-ip:port
+      # as an Actions secret. Python HTTP clients (including requests) honor these.
+      HTTP_PROXY: ${{ secrets.API_FOOTBALL_PROXY_URL }}
+      HTTPS_PROXY: ${{ secrets.API_FOOTBALL_PROXY_URL }}
+      http_proxy: ${{ secrets.API_FOOTBALL_PROXY_URL }}
+      https_proxy: ${{ secrets.API_FOOTBALL_PROXY_URL }}
     steps:
       - name: Checkout working branch
         uses: actions/checkout@v4
@@ -27,12 +33,25 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Check secret is configured
+      - name: Require API key and fixed-egress proxy
+        shell: bash
         run: |
-          if [ -z "$API_FOOTBALL_KEY" ]; then
-            echo "::error::GitHub Actions secret NOM_DU_SECRET is not configured."
+          set -euo pipefail
+          if [ -z "${API_FOOTBALL_KEY:-}" ]; then
+            echo "::error::Missing Actions secret API_FOOTBALL_KEY."
             exit 1
           fi
+          if [ -z "${HTTPS_PROXY:-}" ]; then
+            echo "::error::Missing Actions secret API_FOOTBALL_PROXY_URL; refusing direct API-Football traffic."
+            exit 1
+          fi
+          case "$HTTPS_PROXY" in
+            http://*) ;;
+            *)
+              echo "::error::API_FOOTBALL_PROXY_URL must start with http:// (HTTP CONNECT proxy)."
+              exit 1
+              ;;
+          esac
 
       - name: Collect six Hellas Verona matchdays from API-Football
         run: python scripts/collect_hellas_verona_api_football_minutes.py
