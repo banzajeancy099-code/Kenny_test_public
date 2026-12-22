@@ -55,10 +55,6 @@ class KTEProgressiveRegistry:
         existing = self._teams.get(key)
         if existing is not None and existing != scope:
             raise IdentityError(f"team_identity_conflict:{key}")
-        for other_key, other in self._teams.items():
-            if other.team_id == scope.team_id and other_key != key:
-                if other.championship_id != scope.championship_id and other.source == scope.source:
-                    raise IdentityError(f"team_id_reused_across_championships:{scope.team_id}")
         self._teams[key] = scope
         return key
 
