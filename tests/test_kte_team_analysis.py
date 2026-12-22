@@ -83,8 +83,9 @@ class KTETeamAnalysisTests(unittest.TestCase):
         ]
         rows[0]["formation"] = "3-5-2"
         rows[1]["formation"] = "4-3-3"
-        self.engine.prepare_team_batch(rows, self.scope)
-        result = self.engine.analyze_team_profile(self.scope)["tactical_evolution"]
+        engine = KTEProgressiveEngine()
+        engine.prepare_team_batch(rows, self.scope)
+        result = engine.analyze_team_profile(self.scope)["tactical_evolution"]
         self.assertEqual(result["matches_with_formation"], 2)
         self.assertEqual(result["observed_formation_changes"][0]["from"], "3-5-2")
         self.assertEqual(result["observed_formation_changes"][0]["to"], "4-3-3")
@@ -111,8 +112,9 @@ class KTETeamAnalysisTests(unittest.TestCase):
                   "59", str(100 + i), 1, 0)
             for i in range(10)
         ]
-        self.engine.prepare_team_batch(rows, self.scope)
-        result = self.engine.analyze_team_profile(self.scope)["club_trajectory"]
+        engine = KTEProgressiveEngine()
+        engine.prepare_team_batch(rows, self.scope)
+        result = engine.analyze_team_profile(self.scope)["club_trajectory"]
         self.assertEqual(len(result["phases"]), 6)
         self.assertEqual(sum(p["matches_observed"] for p in result["phases"]), 10)
         self.assertEqual(result["season_points"], 30)
