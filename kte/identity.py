@@ -89,5 +89,18 @@ class KTEProgressiveRegistry:
     def team_count(self, scope: KTEScope) -> int:
         return sum(1 for item in self._teams.values() if item.season_key == scope.season_key)
 
+    def select_team_rows(self, rows: Iterable[dict], scope: KTEScope) -> list[dict]:
+        """Select only rows carrying the exact championship/competition/season/team identity."""
+        required = ("championship_id", "competition_id", "season_id", "team_id")
+        selected = []
+        for index, row in enumerate(rows):
+            missing = [field for field in required if field not in row or row[field] in (None, "")]
+            if missing:
+                raise IdentityError(f"row_{index}_missing_scope_fields:{missing}")
+            if all(str(row[field]) == str(getattr(scope, field)) for field in required):
+                selected.append(row)
+        if not selected:
+            raise IdentityError(f"no_rows_for_team_scope:{scope.team_profile_key}")
+        return selected
     def team_profiles(self) -> list[dict[str, str]]:
         return [scope.as_record() for scope in self._teams.values()]
