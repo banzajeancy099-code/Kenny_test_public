@@ -36,7 +36,9 @@ jobs:
           python -m pip install soccerdata pandas
 
       - name: Collect Genoa 2023/24 from ESPN through SoccerData
-        run: python scripts/soccerdata_genoa_2023_24.py
+        run: |
+          python -m py_compile scripts/soccerdata_genoa_2023_24.py
+          python scripts/soccerdata_genoa_2023_24.py
 
       - name: Upload exploratory archive
         if: always()
