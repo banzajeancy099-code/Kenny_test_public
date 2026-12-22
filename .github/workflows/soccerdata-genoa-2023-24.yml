@@ -35,6 +35,16 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install soccerdata pandas
 
+      - name: Preinstall the Linux TLS client binary
+        run: |
+          TLS_BIN_DIR="$(python -c 'import tls_requests, pathlib; print(pathlib.Path(tls_requests.__file__).parent / "bin")')"
+          mkdir -p "$TLS_BIN_DIR"
+          curl --fail --location --retry 5 --retry-all-errors --retry-delay 3 \
+            "https://github.com/bogdanfinn/tls-client/releases/download/v1.13.1/tls-client-linux-ubuntu-amd64-1.13.1.so" \
+            --output "$TLS_BIN_DIR/tls-client-linux-ubuntu-amd64-1.13.1.so"
+          test -s "$TLS_BIN_DIR/tls-client-linux-ubuntu-amd64-1.13.1.so"
+          file "$TLS_BIN_DIR/tls-client-linux-ubuntu-amd64-1.13.1.so"
+
       - name: Collect Genoa 2023/24 from ESPN through SoccerData
         run: |
           python -m py_compile scripts/soccerdata_genoa_2023_24.py
