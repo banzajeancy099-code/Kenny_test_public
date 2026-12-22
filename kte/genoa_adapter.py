@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from collections import defaultdict
 from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
 from typing import Iterable
 
 
@@ -18,6 +19,61 @@ class GenoaAdapterError(ValueError):
 
 def _text(value: object) -> str:
     return str(value or "").strip()
+
+
+def _canonical_team(value: object) -> str:
+    name = _text(value).casefold()
+    aliases = {
+        "ssc napoli": "napoli",
+        "as roma": "roma",
+        "ac milan": "milan",
+        "hellas verona": "verona",
+        "internazionale": "inter",
+    }
+    return aliases.get(name, name)
+
+
+def build_verified_kickoff_map(
+    lineup_rows: Iterable[dict], schedule_rows: Iterable[dict]
+) -> dict[str, str]:
+    """Join a published local-time schedule to Bzzoiro event IDs and convert Europe/Rome to UTC."""
+    schedules = list(schedule_rows)
+    lineups = list(lineup_rows)
+    schedule_by_fixture = {}
+    for row in schedules:
+        key = (_text(row.get("date")), _canonical_team(row.get("home_team")),
+               _canonical_team(row.get("away_team")))
+        if key in schedule_by_fixture:
+            raise GenoaAdapterError(f"duplicate_schedule_fixture:{key}")
+        schedule_by_fixture[key] = row
+    result = {}
+    for event in lineups:
+        key = (_text(event.get("date")), _canonical_team(event.get("home_team")),
+               _canonical_team(event.get("away_team")))
+        schedule = schedule_by_fixture.get(key)
+        if schedule is None:
+            raise GenoaAdapterError(f"missing_published_kickoff_schedule:{key}")
+        local_time = _text(schedule.get("local_time"))
+        timezone_name = _text(schedule.get("timezone"))
+        if timezone_name != "Europe/Rome":
+            raise GenoaAdapterError(f"unexpected_schedule_timezone:{timezone_name}")
+        try:
+            local = datetime.fromisoformat(f"{key[0]}T{local_time}").replace(
+                tzinfo=ZoneInfo(timezone_name)
+            )
+        except (ValueError, KeyError) as exc:
+            raise GenoaAdapterError(f"invalid_local_kickoff:{key}:{local_time}") from exc
+        event_id = _text(event.get("event_id"))
+        if not event_id or event_id in result:
+            raise GenoaAdapterError(f"missing_or_duplicate_event_id:{event_id}")
+        result[event_id] = local.astimezone(timezone.utc).isoformat(
+            timespec="seconds"
+        ).replace("+00:00", "Z")
+    if len(result) != 38 or len(schedules) != 38:
+        raise GenoaAdapterError(
+            f"expected_38_verified_schedule_matches_got:{len(result)}_events_{len(schedules)}_schedule_rows"
+        )
+    return result
 
 
 def _parse_instant(value: object, event_id: str) -> str:
@@ -57,7 +113,7 @@ def build_genoa_2023_24_rows(
 
     by_fixture: dict[tuple[str, str, str], list[dict]] = defaultdict(list)
     for item in lineups:
-        key = (_text(item.get("date")), _text(item.get("home_team")), _text(item.get("away_team")))
+        key = (_text(item.get("date")), _canonical_team(item.get("home_team")), _canonical_team(item.get("away_team")))
         by_fixture[key].append(item)
 
     players_by_event: dict[str, list[dict]] = defaultdict(list)
@@ -72,8 +128,8 @@ def build_genoa_2023_24_rows(
     output = []
     used_events: set[str] = set()
     for match in matches:
-        key = (_text(match.get("date")), _text(match.get("home_team")), _text(match.get("away_team")))
-        candidates = by_fixture.get(key, [])
+        key = (_text(match.get("date")), _canonical_team(match.get("home_team")), _canonical_team(match.get("away_team")))
+        candidates = [item for item in lineups if (_text(item.get("date")), _canonical_team(item.get("home_team")), _canonical_team(item.get("away_team"))) == key]
         if len(candidates) != 1:
             raise GenoaAdapterError(f"fixture_identity_not_unique:{key}:{len(candidates)}")
         event = candidates[0]
