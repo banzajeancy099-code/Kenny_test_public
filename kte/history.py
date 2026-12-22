@@ -134,10 +134,16 @@ def analyze_tactical_evidence(rows):
                 record["captain_selections"] += 1
             stat = player_stats.get(pid, {})
             raw = stat.get("raw_player_row") if isinstance(stat.get("raw_player_row"), dict) else stat
-            minutes = raw.get("minutes_played", stat.get("minutes"))
-            if isinstance(minutes, (int, float)):
-                record["minutes_observed"] += minutes
-                if minutes > 0:
+            minutes = raw.get("minutes_played")
+            if minutes in (None, ""):
+                minutes = stat.get("minutes")
+            try:
+                minutes_value = float(minutes) if minutes not in (None, "") else None
+            except (TypeError, ValueError):
+                minutes_value = None
+            if minutes_value is not None:
+                record["minutes_observed"] += minutes_value
+                if minutes_value > 0:
                     record["appearances_with_minutes"] += 1
             record["event_ids"].append(event_id)
             record["name"] = record["name"] or item.get("name")
