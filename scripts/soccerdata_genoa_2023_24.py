@@ -90,25 +90,33 @@ try:
             event_values = parse_qs(urlparse(str(url)).query).get("event", [])
             if not event_values:
                 return reader
+            # Read the response exactly once, then always return a fresh stream.
+            # SoccerData consumes file-like responses; returning a stream already
+            # consumed by json.load caused the downstream JSONDecodeError.
             try:
-                payload = json.load(reader)
+                raw_payload = reader.read()
+                if isinstance(raw_payload, bytes):
+                    raw_payload = raw_payload.decode("utf-8")
+                payload = json.loads(raw_payload)
                 event_id = int(event_values[0])
                 schedule_row = schedule_by_id.get(event_id)
-                if schedule_row and isinstance(payload.get("boxscore"), dict):
+                if schedule_row is not None and isinstance(payload.get("boxscore"), dict):
                     boxscore = payload["boxscore"]
-                    if not boxscore.get("form"):
+                    form = boxscore.get("form")
+                    if not isinstance(form, list) or len(form) == 0:
                         boxscore["form"] = [
                             {"team": {"displayName": str(schedule_row["home_team"])}},
                             {"team": {"displayName": str(schedule_row["away_team"])}},
                         ]
-                    return io.StringIO(json.dumps(payload))
+                return io.StringIO(json.dumps(payload))
             except Exception as exc:
                 errors.append({
                     "dataset": "espn_payload_compatibility",
                     "match_id": event_values[0],
                     "error": repr(exc),
                 })
-            return reader
+                # Preserve the original response for SoccerData's own parser.
+                return io.StringIO(raw_payload if "raw_payload" in locals() else "")
 
         espn.get = get_with_form_fallback
 
