@@ -146,6 +146,23 @@ def build_genoa_2023_24_rows(
         side = "home" if home_id == "59" else "away"
         team_lineup = lineups_payload.get(side) or {}
         formation = _text(team_lineup.get("formation")) or None
+        starters = team_lineup.get("players") or []
+        substitutes = team_lineup.get("substitutes") or []
+        def lineup_player(player: dict, status: str) -> dict:
+            return {
+                "player_id": _text(player.get("id")) or None,
+                "name": _text(player.get("name")) or None,
+                "short_name": _text(player.get("short_name")) or None,
+                "source_position_code": _text(player.get("position")) or None,
+                "jersey_number": player.get("jersey_number"),
+                "captain": player.get("captain") is True,
+                "lineup_status": status,
+                "source": "Bzzoiro API v2 confirmed lineup",
+            }
+        lineup_evidence = (
+            [lineup_player(player, "starter") for player in starters]
+            + [lineup_player(player, "substitute") for player in substitutes]
+        )
 
         attached_players = players_by_event.get(event_id, [])
         attached_players = [
@@ -170,6 +187,10 @@ def build_genoa_2023_24_rows(
             "kickoff_utc": _parse_instant(kickoff_utc_by_event.get(event_id), event_id),
             "formation": formation,
             "formation_source": "Bzzoiro API v2 lineup",
+            "lineup_players": lineup_evidence,
+            "lineup_starters_count": len(starters),
+            "lineup_substitutes_count": len(substitutes),
+            "lineup_status": _text(team_lineup.get("lineup_status")) or _text(payload.get("lineup_status")) or None,
             "kpe_player_match_rows": attached_players,
             "kpe_player_match_row_count": len(attached_players),
             "kpe_publication_verified_before_cutoff": verified,
