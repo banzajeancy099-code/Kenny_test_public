@@ -2,8 +2,9 @@ import unittest
 from kte.identity import IdentityError, KTEScope, KTEProgressiveRegistry
 from kte.ingestion import build_team_match_rows
 
-def make_scope(team_id="59", team_name="Genoa"):
-    return KTEScope("IT1", "Italy Serie A", "SERIE_A", "league", "2023-24", "2023/24", team_id, team_name, "bzzoiro")
+def make_scope(team_id="59", team_name="Genoa", competition_id="SERIE_A", competition_type="league"):
+    return KTEScope("IT1", "Italy Serie A", competition_id, competition_type,
+                    "2023-24", "2023/24", team_id, team_name, "bzzoiro")
 
 def fixture():
     return {"championship_id":"IT1","competition_id":"SERIE_A","season_id":"2023-24",
@@ -29,6 +30,12 @@ class TeamIngestionTests(unittest.TestCase):
         row=fixture(); row["home_goals"]=None
         result=build_team_match_rows([row],scope,registry)[0]
         self.assertIsNone(result["kte_goals_for"]); self.assertIsNone(result["kte_points"])
+
+    def test_absent_goal_fields_remain_null(self):
+        scope=make_scope(); registry=KTEProgressiveRegistry(); registry.register_team(scope)
+        row=fixture(); row.pop("home_goals"); row.pop("away_goals")
+        result=build_team_match_rows([row],scope,registry)[0]
+        self.assertIsNone(result["kte_goals_for"]); self.assertIsNone(result["kte_goals_against"])
 
     def test_wrong_team_scope_is_rejected(self):
         scope=make_scope("777","Other"); registry=KTEProgressiveRegistry(); registry.register_team(scope)
