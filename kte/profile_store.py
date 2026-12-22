@@ -5,6 +5,7 @@ Corrections are surfaced for explicit revision; they are never overwritten.
 """
 from __future__ import annotations
 
+from datetime import datetime, timezone
 import hashlib
 import json
 from typing import Iterable
@@ -18,6 +19,25 @@ class KTEProfileRevisionRequired(IdentityError):
 
 class KTEChronologyRebuildRequired(IdentityError):
     """A newly submitted event predates the latest stored event."""
+
+
+def _parse_kickoff(value: object) -> datetime:
+    if not isinstance(value, str) or not value.strip():
+        raise IdentityError("profile_event_requires_id_and_kickoff")
+    candidate = value.strip()
+    if candidate.endswith("Z"):
+        candidate = candidate[:-1] + "+00:00"
+    try:
+        parsed = datetime.fromisoformat(candidate)
+    except ValueError as exc:
+        raise IdentityError(f"invalid_kickoff_utc:{value}") from exc
+    if parsed.tzinfo is None or parsed.utcoffset() is None:
+        raise IdentityError("kickoff_must_include_timezone")
+    return parsed.astimezone(timezone.utc)
+
+
+def _canonical_kickoff(value: object) -> str:
+    return _parse_kickoff(value).isoformat(timespec="seconds").replace("+00:00", "Z")
 
 
 class KTEInMemoryProfileStore:
@@ -37,21 +57,23 @@ class KTEInMemoryProfileStore:
         if not submitted:
             raise IdentityError("empty_profile_batch")
 
-        # Validate the whole batch before mutating the ledger.
         incoming: dict[str, dict] = {}
-        for row in submitted:
+        for source_row in submitted:
+            if not isinstance(source_row, dict):
+                raise IdentityError("profile_event_must_be_object")
+            row = dict(source_row)
             event_id = str(row.get("event_id", "")).strip()
-            kickoff = str(row.get("kickoff_utc", "")).strip()
-            if not event_id or not kickoff:
+            if not event_id:
                 raise IdentityError("profile_event_requires_id_and_kickoff")
+            row["kickoff_utc"] = _canonical_kickoff(row.get("kickoff_utc"))
             if row.get("kte_team_profile_key") != key:
                 raise IdentityError("profile_row_scope_mismatch")
             if event_id in incoming and self._fingerprint(incoming[event_id]) != self._fingerprint(row):
                 raise KTEProfileRevisionRequired(f"conflicting_event_inside_batch:{event_id}")
-            incoming[event_id] = dict(row)
+            incoming[event_id] = row
 
-        current = self._events.setdefault(key, {})
-        new_rows = []
+        current = self._events.get(key, {})
+        new_rows: list[dict] = []
         duplicates = 0
         for event_id, row in incoming.items():
             existing = current.get(event_id)
@@ -62,19 +84,22 @@ class KTEInMemoryProfileStore:
             else:
                 new_rows.append(row)
 
-        latest_kickoff = max((str(row["kickoff_utc"]) for row in current.values()), default=None)
-        if latest_kickoff is not None:
+        latest = max((_parse_kickoff(row["kickoff_utc"]) for row in current.values()), default=None)
+        if latest is not None:
             late = [str(row["event_id"]) for row in new_rows
-                    if str(row["kickoff_utc"]) < latest_kickoff]
+                    if _parse_kickoff(row["kickoff_utc"]) < latest]
             if late:
                 raise KTEChronologyRebuildRequired(
                     f"late_events_require_rebuild:{','.join(sorted(late))}"
                 )
 
-        for row in new_rows:
-            current[str(row["event_id"])] = row
+        # Mutate only after every row, revision and chronology check has passed.
+        if new_rows:
+            ledger = self._events.setdefault(key, {})
+            for row in new_rows:
+                ledger[str(row["event_id"])] = row
 
-        ordered = sorted(current.values(), key=lambda item: (str(item["kickoff_utc"]), str(item["event_id"])))
+        ordered = self.rows(scope)
         return {
             "status": "APPENDED" if new_rows else "UNCHANGED_DUPLICATE_BATCH",
             "events_added": len(new_rows),
@@ -85,9 +110,13 @@ class KTEInMemoryProfileStore:
             "revision_required": False,
         }
 
+    def rows(self, scope: KTEScope) -> list[dict]:
+        values = self._events.get(scope.team_profile_key, {}).values()
+        return sorted((dict(row) for row in values),
+                      key=lambda row: (_parse_kickoff(row["kickoff_utc"]), str(row["event_id"])))
+
     def summary(self, scope: KTEScope) -> dict:
-        rows = sorted(self._events.get(scope.team_profile_key, {}).values(),
-                      key=lambda item: (str(item["kickoff_utc"]), str(item["event_id"])))
+        rows = self.rows(scope)
         known = [row for row in rows if row.get("kte_points") is not None]
         return {
             "team_profile_key": scope.team_profile_key,
