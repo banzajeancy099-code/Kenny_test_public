@@ -29,6 +29,23 @@ class ProgressiveEngineTests(unittest.TestCase):
         self.assertEqual(home["rows"][0]["kte_result"],"L")
         self.assertEqual(away["rows"][0]["kte_result"],"W")
 
+    def test_profile_can_be_saved_and_restored_from_local_archive(self):
+        import tempfile
+        from pathlib import Path
+        engine = KTEProgressiveEngine()
+        sc = scope("59", "Genoa")
+        engine.prepare_team_batch([match()], sc)
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "profiles" / "genoa.json"
+            saved = engine.save_profile(sc, path)
+            self.assertEqual(saved["status"], "SAVED_LOCAL_ARCHIVE")
+            self.assertTrue(path.is_file())
+            restored_engine = KTEProgressiveEngine()
+            restored = restored_engine.restore_profile(sc, path)
+            self.assertEqual(restored["status"], "RESTORED_IN_MEMORY")
+            self.assertEqual(restored_engine.profiles.summary(sc)["matches_recorded"], 1)
+            self.assertFalse(restored["database_written"])
+
     def test_competition_type_and_id_are_separate_scopes(self):
         engine=KTEProgressiveEngine()
         league=engine.prepare_team_batch([match()],scope("59","Genoa"))
