@@ -31,32 +31,38 @@ TIMEOUT = 30
 PAUSE = float(os.getenv("BZZOIRO_PAUSE_SECONDS", "0.35"))
 
 METRIC_ALIASES = {
+    # Bzzoiro v2 native field names are listed first. Earlier aliases missed
+    # these names and silently produced all-null columns in the CSV export.
     "minutes": ("minutes_played", "minutes", "games_minutes"),
     "rating": ("rating", "performance_rating", "games_rating"),
     "goals": ("goals", "goals_total"),
-    "assists": ("assists", "goal_assists"),
-    "shots": ("shots", "total_shots", "shots_total"),
+    "assists": ("goal_assist", "assists", "goal_assists"),
+    "shots": ("total_shots", "shots", "shots_total"),
     "shots_on_target": ("shots_on_target", "on_target", "shots_on_goal", "shots_on"),
-    "key_passes": ("key_passes", "shot_assists", "passes_key"),
-    "passes_total": ("passes_total", "total_passes", "passes"),
-    "passes_completed": ("passes_completed", "accurate_passes"),
-    "tackles": ("tackles", "total_tackles", "tackles_total"),
-    "interceptions": ("interceptions", "tackles_interceptions"),
-    "blocks": ("blocks", "shots_blocked"),
-    "duels_total": ("duels_total", "total_duels", "duels"),
-    "duels_won": ("duels_won", "total_duels_won", "duels_success"),
-    "aerial_duels_total": ("aerial_duels_total", "aerial_duels"),
-    "aerial_duels_won": ("aerial_duels_won",),
-    "ground_duels_total": ("ground_duels_total", "ground_duels"),
-    "ground_duels_won": ("ground_duels_won",),
-    "dribbles_attempted": ("dribbles_attempted", "dribbles", "dribble_attempts", "dribbles_attempts"),
-    "dribbles_successful": ("dribbles_successful", "successful_dribbles", "dribbles_completed"),
-    "fouls_committed": ("fouls_committed", "fouls"),
-    "fouls_drawn": ("fouls_drawn",),
-    "yellow_cards": ("yellow_cards", "yellow"),
-    "red_cards": ("red_cards", "red"),
-    "xg": ("xg", "expected_goals"),
-    "xa": ("xa", "xg_assisted", "expected_assists"),
+    "key_passes": ("key_pass", "key_passes", "shot_assists", "passes_key"),
+    "passes_total": ("total_pass", "passes_total", "total_passes", "passes"),
+    "passes_completed": ("accurate_pass", "passes_completed", "accurate_passes"),
+    "tackles": ("total_tackle", "tackles", "total_tackles", "tackles_total"),
+    "interceptions": ("interception", "interceptions", "tackles_interceptions"),
+    "blocks": ("outfielder_block", "blocks", "shots_blocked"),
+    "duels_won": ("duel_won", "duels_won", "total_duels_won"),
+    "duels_lost": ("duel_lost", "duels_lost"),
+    "aerial_duels_won": ("aerial_won", "aerial_duels_won"),
+    "aerial_duels_lost": ("aerial_lost", "aerial_duels_lost"),
+    "fouls_committed": ("fouls", "fouls_committed"),
+    "fouls_drawn": ("was_fouled", "fouls_drawn"),
+    "yellow_cards": ("yellow_card", "yellow_cards", "yellow"),
+    "red_cards": ("red_card", "red_cards", "red"),
+    "xg": ("expected_goals", "xg"),
+    "xa": ("expected_assists", "xa", "xg_assisted"),
+    "clearances": ("total_clearance", "clearances"),
+    "recoveries": ("ball_recovery", "recoveries"),
+    "dispossessed": ("dispossessed",),
+    "possession_lost": ("possession_lost",),
+    "errors_leading_to_goal": ("error_lead_to_a_goal", "errors_leading_to_goal"),
+    "errors_leading_to_shot": ("error_lead_to_a_shot", "errors_leading_to_shot"),
+    "big_chances_created": ("big_chance_created", "big_chances_created"),
+    "big_chances_missed": ("big_chance_missed", "big_chances_missed"),
 }
 
 def scalar_flatten(value, prefix=""):
@@ -276,6 +282,40 @@ def main():
             report["errors"].append({"event_id": eid, "error": str(exc)[:400]})
             print(f"[{index}/{EXPECTED_MATCHES}] match={eid}: ERROR {str(exc)[:220]}", flush=True)
         time.sleep(PAUSE)
+
+    # Resolve missing player names from the same event's confirmed lineups and substitutes.
+    # This is an event-scoped identity join; it does not rely on a name-only cross-season match.
+    event_player_names = {}
+    for pack in raw_lineups:
+        event_id = str(pack.get("event_id"))
+        sides = (pack.get("payload") or {}).get("lineups") or {}
+        for side in ("home", "away"):
+            squad = sides.get(side) or {}
+            for group in ("players", "substitutes"):
+                for person in squad.get(group) or []:
+                    if person.get("id") is not None and person.get("name"):
+                        event_player_names[(event_id, str(person["id"]))] = person["name"]
+    for row in normalized:
+        if not row.get("player_name") and row.get("player_id") is not None:
+            resolved = event_player_names.get((str(row["event_id"]), str(row["player_id"])))
+            if resolved:
+                row["player_name"] = resolved
+                row["identity_source"] = "same_match_lineup_or_substitutes"
+
+    # Keep ambiguous provider fields separate rather than relabelling them.
+    for row in normalized:
+        raw = row.get("raw_player_row") or {}
+        won, lost = raw.get("duel_won"), raw.get("duel_lost")
+        if won is not None and lost is not None:
+            row["duels_total_derived"] = won + lost
+        aerial_won, aerial_lost = raw.get("aerial_won"), raw.get("aerial_lost")
+        if aerial_won is not None and aerial_lost is not None:
+            row["aerial_duels_total_derived"] = aerial_won + aerial_lost
+        row["blocked_scoring_attempts"] = raw.get("blocked_scoring_attempt")
+        row["bsd_rating"] = raw.get("bsd_rating")
+        row["xgot_player_stats"] = raw.get("expected_goals_on_target")
+        row["total_contest_unclassified"] = raw.get("total_contest")
+        row["won_contest_unclassified"] = raw.get("won_contest")
 
     # Add per-player xG/xGOT totals from shotmaps when the provider supplies them.
     # Keep measured/estimated xG distinct; never turn missing values into zero.
