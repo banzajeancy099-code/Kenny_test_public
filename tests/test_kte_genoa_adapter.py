@@ -44,7 +44,7 @@ class GenoaAdapterTests(unittest.TestCase):
 
     def test_ambiguous_fixture_identity_is_rejected(self):
         matches, lineups, players, kickoff = self.fixture_data()
-        lineups.append(dict(lineups[0]))
+        lineups[1] = dict(lineups[0])
         with self.assertRaisesRegex(GenoaAdapterError, "fixture_identity_not_unique"):
             build_genoa_2023_24_rows(matches, lineups, players, kickoff)
 
