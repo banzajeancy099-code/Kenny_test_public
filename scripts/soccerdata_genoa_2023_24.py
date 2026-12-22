@@ -68,6 +68,50 @@ try:
         ids = [int(v) for v in genoa_schedule["game_id"].dropna().unique().tolist()]
     summary["match_ids_found"] = len(ids)
 
+    # Compatibility shim: recent ESPN summary payloads can omit boxscore.form,
+    # which SoccerData currently indexes in both read_lineup and read_matchsheet.
+    # Rebuild only that team-name mapping from the independently collected
+    # schedule; never synthesize player or performance data.
+    if ids:
+        import io
+        from urllib.parse import parse_qs, urlparse
+
+        schedule_by_id = {
+            int(row["game_id"]): row
+            for _, row in genoa_schedule.iterrows()
+            if pd.notna(row.get("game_id"))
+        }
+        original_get = espn.get
+
+        def get_with_form_fallback(url, *args, **kwargs):
+            reader = original_get(url, *args, **kwargs)
+            if "/summary?event=" not in str(url):
+                return reader
+            event_values = parse_qs(urlparse(str(url)).query).get("event", [])
+            if not event_values:
+                return reader
+            try:
+                payload = json.load(reader)
+                event_id = int(event_values[0])
+                schedule_row = schedule_by_id.get(event_id)
+                if schedule_row and isinstance(payload.get("boxscore"), dict):
+                    boxscore = payload["boxscore"]
+                    if not boxscore.get("form"):
+                        boxscore["form"] = [
+                            {"team": {"displayName": str(schedule_row["home_team"])}},
+                            {"team": {"displayName": str(schedule_row["away_team"])}},
+                        ]
+                    return io.StringIO(json.dumps(payload))
+            except Exception as exc:
+                errors.append({
+                    "dataset": "espn_payload_compatibility",
+                    "match_id": event_values[0],
+                    "error": repr(exc),
+                })
+            return reader
+
+        espn.get = get_with_form_fallback
+
     if ids:
         try:
             lineups = espn.read_lineup(match_id=ids)
@@ -89,7 +133,8 @@ try:
         summary["lineup_rows_saved"] = 0
         summary["matchsheet_rows_saved"] = 0
 
-    summary["status"] = "EXPLORATORY_COMPLETE" if len(genoa_schedule) == 38 and not errors else "EXPLORATORY_PARTIAL"
+    details_ok = summary.get("lineup_rows_saved", 0) > 0 and summary.get("matchsheet_rows_saved", 0) > 0
+    summary["status"] = "EXPLORATORY_COMPLETE" if len(genoa_schedule) == 38 and details_ok and not errors else "EXPLORATORY_PARTIAL"
 except Exception as exc:
     errors.append({"dataset": "collection", "error": repr(exc)})
 
