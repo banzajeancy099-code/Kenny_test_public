@@ -8,7 +8,7 @@ evidence only and are not promoted to KTE features without T-3h proof.
 from __future__ import annotations
 
 from collections import defaultdict
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Iterable
 
 
@@ -31,7 +31,7 @@ def _parse_instant(value: object, event_id: str) -> str:
         raise GenoaAdapterError(f"invalid_kickoff_utc:{event_id}:{raw}") from exc
     if parsed.tzinfo is None or parsed.utcoffset() is None:
         raise GenoaAdapterError(f"kickoff_timezone_required:{event_id}")
-    return parsed.astimezone().isoformat()
+    return parsed.astimezone(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
 
 
 def build_genoa_2023_24_rows(
