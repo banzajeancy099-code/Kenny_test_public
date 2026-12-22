@@ -53,6 +53,20 @@ class KTEHistoryTests(unittest.TestCase):
         self.assertEqual(tactical["formation_evidence"]["4-3-3"]["matches"], 8)
         self.assertEqual(tactical["role_evidence"]["wingback"]["observations"], 1)
 
+    def test_opponent_records_include_venue_and_goal_difference(self):
+        context = self.analysis["match_context"]
+        record = context["opponent_records"]["Opponent 1"]
+        self.assertEqual(record["matches"], 1)
+        self.assertIn("home_matches", record)
+        self.assertIn("away_matches", record)
+        self.assertIn("goal_difference", record)
+
+    def test_narrative_contains_opponent_and_tactical_chapters(self):
+        narrative = self.analysis["historical_narrative"]
+        self.assertEqual(len(narrative["opponent_chapter"]), 20)
+        self.assertIn("formation_counts", narrative["tactical_chapter"])
+        self.assertFalse(narrative["causal_claims_made"])
+
     def test_engine_remains_exploratory(self):
         self.assertFalse(self.analysis["training_started"])
         self.assertFalse(self.analysis["validation_or_certification_performed"])
