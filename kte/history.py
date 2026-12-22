@@ -80,24 +80,91 @@ def analyze_match_context(rows):
 def analyze_tactical_evidence(rows):
     ordered = _ordered(rows)
     formations, roles = defaultdict(list), defaultdict(list)
+    players = {}
+    previous = None
+    formation_changes = []
+    lineup_rows = 0
+    starter_slots = substitute_slots = 0
     for row in ordered:
+        event_id = str(row.get("event_id", ""))
         formation = row.get("formation") or row.get("team_formation")
         if formation:
-            formations[str(formation)].append(str(row.get("event_id", "")))
+            formations[str(formation)].append(event_id)
+            if previous is not None and str(formation) != previous:
+                formation_changes.append({
+                    "event_id": event_id, "from": previous, "to": str(formation)
+                })
+            previous = str(formation)
         raw_roles = row.get("team_roles") or row.get("player_roles")
         if isinstance(raw_roles, dict):
             for role, count in raw_roles.items():
-                roles[str(role)].append(str(row.get("event_id", "")))
+                roles[str(role)].append(event_id)
         elif isinstance(raw_roles, list):
             for role in raw_roles:
-                roles[str(role)].append(str(row.get("event_id", "")))
+                roles[str(role)].append(event_id)
+
+        lineup = row.get("lineup_players") or []
+        if lineup:
+            lineup_rows += 1
+        player_stats = {
+            str(p.get("player_id")): p
+            for p in (row.get("kpe_player_match_rows") or [])
+            if p.get("player_id") not in (None, "")
+        }
+        for item in lineup:
+            pid = str(item.get("player_id") or "")
+            if not pid:
+                continue
+            record = players.setdefault(pid, {
+                "player_id": pid, "name": item.get("name"),
+                "source_position_codes": defaultdict(int),
+                "starter_selections": 0, "substitute_selections": 0,
+                "appearances_with_minutes": 0, "minutes_observed": 0,
+                "captain_selections": 0, "event_ids": [],
+            })
+            code = item.get("source_position_code")
+            if code:
+                record["source_position_codes"][str(code)] += 1
+            status = item.get("lineup_status")
+            if status == "starter":
+                record["starter_selections"] += 1
+            elif status == "substitute":
+                record["substitute_selections"] += 1
+            if item.get("captain") is True:
+                record["captain_selections"] += 1
+            stat = player_stats.get(pid, {})
+            raw = stat.get("raw_player_row") if isinstance(stat.get("raw_player_row"), dict) else stat
+            minutes = raw.get("minutes_played", stat.get("minutes"))
+            if isinstance(minutes, (int, float)):
+                record["minutes_observed"] += minutes
+                if minutes > 0:
+                    record["appearances_with_minutes"] += 1
+            record["event_ids"].append(event_id)
+            record["name"] = record["name"] or item.get("name")
+            starter_slots += status == "starter"
+            substitute_slots += status == "substitute"
+
+    player_records = []
+    position_labels = {"G": "goalkeeper", "D": "defender", "M": "midfielder", "F": "forward"}
+    for pid, record in sorted(players.items(), key=lambda pair: (pair[1]["name"] or "", pair[0])):
+        codes = dict(record["source_position_codes"])
+        player_records.append({
+            **{k: v for k, v in record.items() if k != "source_position_codes"},
+            "source_position_codes": codes,
+            "observed_position_categories": sorted(position_labels.get(code, "unmapped:" + code) for code in codes),
+        })
     return {
         "formation_evidence": {name: {"matches": len(ids), "event_ids": ids} for name, ids in sorted(formations.items())},
+        "formation_changes_between_matches": formation_changes,
         "role_evidence": {name: {"observations": len(ids), "event_ids": ids} for name, ids in sorted(roles.items())},
-        "lineup_composition_rows": sum(bool(r.get("lineup_players")) for r in ordered),
-        "limits": "Roles/compositions are reported only when explicitly supplied; formation alone does not establish player roles.",
+        "lineup_coverage": {
+            "matches_with_lineup": lineup_rows, "starter_slots": starter_slots,
+            "substitute_slots": substitute_slots,
+        },
+        "player_usage_evidence": player_records,
+        "position_code_policy": "Bzzoiro source categories only: G goalkeeper, D defender, M midfielder, F forward; no finer tactical role inferred.",
+        "limits": "Lineup selection is not proof of minutes played; positive minutes require player-stat evidence. Formation alone does not establish player roles or tactical instructions.",
     }
-
 
 def build_historical_narrative(rows, timeline=None):
     ordered = _ordered(rows)
