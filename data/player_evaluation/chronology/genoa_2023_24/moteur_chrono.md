@@ -80,6 +80,7 @@ Les champs xG/xA/xGOT et les ratings restent partiellement couverts. Les valeurs
 - 30 joueurs sur 41 ont obtenu un score KPE expérimental.
 - 11 joueurs n'ont pas été scorés, en raison d'une couverture ou d'informations de rôle insuffisantes.
 - Les scores sont descriptifs et expérimentaux; ils ne constituent pas une évaluation certifiée de la valeur sportive des joueurs.
+- Ces scores ne sont pas validés par le présent audit de normalisation; ils doivent être recalculés à partir du CSV corrigé avant toute certification KPE.
 - Les catégories de poste observées peuvent varier d'une feuille de match à l'autre. Il faut conserver ces observations et ne pas inventer un rôle tactique.
 
 ## 3. Ce que la chronologie pré-match permet déjà
