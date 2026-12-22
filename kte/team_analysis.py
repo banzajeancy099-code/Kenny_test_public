@@ -93,7 +93,7 @@ def analyze_collective_behavior(rows: Iterable[dict], form_window: int = 5) -> d
         "matches_observed": len(ordered),
         "home": _record(home),
         "away": _record(away),
-        "last_form": {"window_matches": form_window, **_record(form),
+        "last_form": {"window_matches": len(form), **_record(form),
                       "event_ids": [str(r["event_id"]) for r in form]},
         "longest_result_streak": longest,
         "opponents_observed": len(opponents),
