@@ -1,0 +1,21 @@
+name: KTE progressive team analysis tests
+on:
+  push:
+    branches: [kte-progressive-team-interface]
+    paths:
+      - "kte/**"
+      - "tests/test_kte_*.py"
+      - ".github/workflows/kte-progressive-team-analysis-tests.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  kte-unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run all KTE unit tests
+        run: python -m unittest discover -s tests -p "test_kte_*.py" -v
