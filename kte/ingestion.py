@@ -27,6 +27,8 @@ def build_team_match_rows(rows: Iterable[dict], scope: KTEScope, registry: KTEPr
                for field in ("championship_id", "competition_id", "season_id")):
             continue
         home_id, away_id = str(row.get("home_team_id", "")), str(row.get("away_team_id", ""))
+        if home_id == scope.team_id and away_id == scope.team_id:
+            raise IdentityError(f"row_{index}_team_not_exactly_one_side:{scope.team_id}")
         if (home_id == scope.team_id) != (away_id == scope.team_id):
             selected.append(row)
     if not selected:
