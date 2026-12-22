@@ -8,12 +8,17 @@ from typing import Iterable
 from .identity import KTEScope, KTEProgressiveRegistry
 from .ingestion import build_team_match_rows
 from .profile_store import KTEInMemoryProfileStore
+from .team_analysis import analyze_team_identity
 
 
 class KTEProgressiveEngine:
     def __init__(self) -> None:
         self.registry = KTEProgressiveRegistry()
         self.profiles = KTEInMemoryProfileStore()
+
+    def analyze_team_profile(self, scope: KTEScope) -> dict:
+        """Return descriptive offensive, defensive and collective summaries."""
+        return analyze_team_identity(self.profiles.rows(scope))
 
     def prepare_team_batch(self, rows: Iterable[dict], scope: KTEScope) -> dict:
         """Prepare and incrementally retain one exact team batch, without training."""
