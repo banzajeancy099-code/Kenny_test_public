@@ -30,7 +30,7 @@ def is_genoa(value: object) -> bool:
 
 summary = {
     "source": "SoccerData ESPN",
-    "league": "ita.1",
+    "league": "ITA-Serie A",
     "season_parameter": "2023",
     "target_team": "Genoa",
     "collected_at_utc": datetime.now(timezone.utc).isoformat(),
@@ -43,7 +43,7 @@ summary = {
 
 try:
     espn = sd.ESPN(
-        leagues=["ita.1"],
+        leagues=["ITA-Serie A"],
         seasons=["2023"],
         no_cache=True,
         no_store=True,
