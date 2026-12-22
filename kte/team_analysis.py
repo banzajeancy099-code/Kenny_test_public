@@ -74,10 +74,13 @@ def analyze_collective_behavior(rows: Iterable[dict], form_window: int = 5) -> d
     away = [r for r in ordered if r.get("kte_venue") == "away"]
     known = [r for r in ordered if r.get("kte_points") is not None]
     form = known[-form_window:] if form_window > 0 else []
-    results = [r["kte_result"] for r in known]
     longest = {"type": None, "length": 0}
     current_type, current_len = None, 0
-    for result in results:
+    for row in ordered:
+        result = row.get("kte_result")
+        if result not in {"W", "D", "L"}:
+            current_type, current_len = None, 0
+            continue
         if result == current_type:
             current_len += 1
         else:
