@@ -14,7 +14,23 @@ def build_team_match_rows(rows: Iterable[dict], scope: KTEScope, registry: KTEPr
     materialized = list(rows)
     if not materialized:
         raise IdentityError("empty_input_rows")
-    selected = registry.select_team_rows(materialized, scope)
+    # Match-level source rows identify both participants; they do not need an
+    # artificial single team_id column. Scope the competition/season first,
+    # then select fixtures where the requested team is exactly one participant.
+    selected = []
+    for index, row in enumerate(materialized):
+        missing_scope = [field for field in ("championship_id", "competition_id", "season_id")
+                         if field not in row or row[field] in (None, "")]
+        if missing_scope:
+            raise IdentityError(f"row_{index}_missing_scope_fields:{missing_scope}")
+        if any(str(row[field]) != str(getattr(scope, field))
+               for field in ("championship_id", "competition_id", "season_id")):
+            continue
+        home_id, away_id = str(row.get("home_team_id", "")), str(row.get("away_team_id", ""))
+        if (home_id == scope.team_id) != (away_id == scope.team_id):
+            selected.append(row)
+    if not selected:
+        raise IdentityError(f"no_rows_for_team_scope:{scope.team_profile_key}")
     output = []
     for index, row in enumerate(selected):
         missing = [field for field in REQUIRED_MATCH_FIELDS if field not in row or row[field] in (None, "")]
