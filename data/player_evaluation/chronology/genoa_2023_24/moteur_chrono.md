@@ -45,23 +45,35 @@ En revanche, Kenny ne peut pas encore raconter toute l'histoire du Genoa avec un
 
 Les sept joueurs recensés à zéro minute sur toute la saison sont : Faroukou Cissé, Léandre Kuavita, Massimo Coda, Mattia Aramu, Riccardo Arboscello, Simone Calvani et Tommaso Pittino. Cette conclusion décrit l'archive disponible; elle ne prouve pas à elle seule leur statut contractuel ou leur absence de toute activité dans d'autres compétitions.
 
-### 2.2 Couverture connue de quelques métriques
+### 2.2 Couverture corrigée des métriques
 
-Sur les 858 lignes joueur-match de l'audit de référence :
+L'audit hors ligne de l'archive brute Bzzoiro v2 a révélé un défaut d'alias dans le CSV initial : plusieurs clés natives (goal_assist, key_pass, total_pass, accurate_pass, total_tackle, interception, etc.) n'étaient pas reconnues par le normaliseur. Les champs existaient dans les réponses brutes, mais le CSV initial les avait exportés comme null. Les taux ci-dessous remplacent donc les anciennes valeurs de couverture du CSV.
 
-| Métrique | Lignes renseignées | Couverture approximative |
+| Métrique | Lignes renseignées | Couverture |
 |---|---:|---:|
-| Minutes | 578 | 67,4 % |
-| Notes/ratings | 561 | 65,4 % |
-| Buts | 42 | 4,9 % |
-| Passes décisives | 57 | 6,6 % |
-| Tirs | 206 | 24,0 % |
-| Tirs cadrés | 108 | 12,6 % |
-| Passes clés | 188 | 21,9 % |
-| Interceptions | 208 | 24,2 % |
-| Dribbles réussis | 137 | 16,0 % |
+| Minutes | 858 | 100 % |
+| Rating fournisseur | 559 | 65,2 % |
+| BSD rating (distinct) | 542 | 63,2 % |
+| Buts | 858 | 100 % |
+| Passes décisives | 858 | 100 % |
+| Tirs | 858 | 100 % |
+| Tirs cadrés | 858 | 100 % |
+| Passes clés | 858 | 100 % |
+| Passes totales | 858 | 100 % |
+| Passes réussies | 858 | 100 % |
+| Tacles | 858 | 100 % |
+| Interceptions | 858 | 100 % |
+| Dégagements | 858 | 100 % |
+| Récupérations | 858 | 100 % |
+| xG joueur | 313 | 36,5 % |
+| xA joueur | 564 | 65,7 % |
+| xGOT joueur | 263 | 30,7 % |
 
-Ces pourcentages représentent la présence de valeurs dans les lignes archivées, pas la fréquence réelle de l'événement. Une valeur absente reste inconnue et ne doit jamais être interprétée comme zéro. Les définitions et la provenance de chaque métrique doivent rester attachées aux données.
+Les 858 lignes ont des minutes renseignées : 578 avec minutes positives et 280 à zéro. Un zéro est une valeur observée, pas un champ manquant. Une valeur non-null peut également être zéro; le taux de couverture ne mesure donc pas la fréquence réelle de l'événement.
+
+Les métriques centrales (passes totales, passes réussies, tacles, interceptions, dégagements, récupérations, tirs, tirs cadrés, fautes et cartons) ont été réconciliées avec les totaux d'équipe Bzzoiro pour chacun des 38 matchs : 11 métriques × 38 matchs, 418 correspondances exactes.
+
+Les champs xG/xA/xGOT et les ratings restent partiellement couverts. Les valeurs issues des stats joueur et celles du shotmap sont conservées comme familles de sources distinctes. Les dribbles, les blocks génériques et les duels au sol restent sous réserve sémantique; aucun champ ambigu n'est renommé par supposition. Les nulls réels restent null.
 
 ### 2.3 Évaluation KPE
 
