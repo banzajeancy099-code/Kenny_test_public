@@ -1,0 +1,38 @@
+name: KTE Genoa 2023-24 exploratory profile build
+on:
+  push:
+    branches: [kte-progressive-team-interface]
+    paths:
+      - "kte/genoa_adapter.py"
+      - "scripts/build_genoa_kte_profile.py"
+      - "data/research/genoa_2023_24_serie_a_match_log.csv"
+      - "data/research/genoa_2023_24_kickoff_schedule.csv"
+      - ".github/workflows/kte-genoa-exploratory-profile.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  build-exploratory-profile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Download existing Bzzoiro Genoa artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: kpe-genoa-bzzoiro-full-player-metrics-v2
+          repository: banzajeancy099-code/Kenny_test_public
+          run-id: 50518176111
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: /tmp/genoa-bzzoiro
+      - name: Build exploratory KTE profile in memory
+        run: python scripts/build_genoa_kte_profile.py --artifact-dir /tmp/genoa-bzzoiro --output reports/genoa_2023_24_kte_exploratory_profile.json
+      - name: Upload exploratory report
+        uses: actions/upload-artifact@v4
+        with:
+          name: genoa-2023-24-kte-exploratory-profile
+          path: reports/genoa_2023_24_kte_exploratory_profile.json
+          if-no-files-found: error
