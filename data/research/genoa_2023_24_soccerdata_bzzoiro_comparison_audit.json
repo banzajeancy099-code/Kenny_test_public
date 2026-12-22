@@ -1,0 +1,56 @@
+{
+  "status": "COMPARISON_COMPLETE_IDENTITY_AND_PARTICIPATION_MATCHED_MINUTES_PARTIAL",
+  "scope": "Genoa, Serie A 2023/24, 858 player-match rows",
+  "sources": {
+    "soccerdata_run_id": 51165855252,
+    "soccerdata_artifact_id": 17592831603,
+    "bzzoiro_kpe_run_id": 50544970909,
+    "bzzoiro_artifact_id": 17332731364
+  },
+  "identity": {
+    "soccerdata_rows": 858,
+    "bzzoiro_rows": 858,
+    "matched_rows": 858,
+    "unmatched_rows": 0,
+    "matches": 38,
+    "players": 41,
+    "duplicate_player_match_rows": 0
+  },
+  "participation": {
+    "played_soccerdata": 578,
+    "played_bzzoiro": 578,
+    "unused_soccerdata": 280,
+    "unused_bzzoiro": 280,
+    "participation_matches": 858,
+    "starter_status_matches": 858
+  },
+  "minutes": {
+    "compared_rows": 858,
+    "exact_matches": 790,
+    "mismatches": 68,
+    "played_rows": 578,
+    "played_exact_matches": 510,
+    "played_mismatches": 68,
+    "unused_zero_matches": 280,
+    "mean_absolute_difference_played_minutes": 0.628,
+    "maximum_absolute_difference_minutes": 54,
+    "reconstruction": "Rough estimate from SoccerData sub_in/sub_out; start=0 and end=90. Not certified."
+  },
+  "metric_comparison": {
+    "goals": {"equal": 858, "different": 0, "comparable": 858},
+    "assists": {"equal": 858, "different": 0, "comparable": 858},
+    "total_shots": {"equal": 833, "different": 25, "comparable": 858},
+    "shots_on_target": {"equal": 837, "different": 21, "comparable": 858},
+    "fouls_committed": {"equal": 829, "different": 29, "comparable": 858},
+    "yellow_cards": {"equal": 855, "different": 3, "comparable": 858},
+    "red_cards": {"equal": 858, "different": 0, "comparable": 858},
+    "offsides": {"equal": 671, "different": 74, "comparable": 745, "missing_pairs": 113}
+  },
+  "safety": {
+    "merged": false,
+    "training_started": false,
+    "neon_writes": false,
+    "certified_for_production": false
+  },
+  "decision": "Use the matched participation and identity evidence as corroboration. Do not replace Bzzoiro minutes with SoccerData-derived minutes. Investigate 68 played-minute discrepancies and metric-definition conflicts before any future merge."
+}
