@@ -1,24 +1,25 @@
 """Progressive KTE preparation facade.
 
-This facade scopes and prepares one team's batch at a time. It does not call
-the legacy championship-wide trainer, fit a model, certify data, or persist
-anything. A prepared team profile is not a claim about the whole championship.
+Team rows are retained in an in-memory, team-scoped event ledger. This is
+exploratory profile state only: it never trains, certifies, persists or deploys.
 """
 from __future__ import annotations
 from typing import Iterable
 from .identity import KTEScope, KTEProgressiveRegistry
 from .ingestion import build_team_match_rows
+from .profile_store import KTEInMemoryProfileStore
+
 
 class KTEProgressiveEngine:
     def __init__(self) -> None:
         self.registry = KTEProgressiveRegistry()
+        self.profiles = KTEInMemoryProfileStore()
 
     def prepare_team_batch(self, rows: Iterable[dict], scope: KTEScope) -> dict:
-        """Prepare one exact team/competition/season batch, without training."""
+        """Prepare and incrementally retain one exact team batch, without training."""
         self.registry.register_team(scope)
         team_rows = build_team_match_rows(rows, scope, self.registry)
-        for row in team_rows:
-            self.registry.register_event(scope, str(row["event_id"]))
+        profile_update = self.profiles.append(scope, team_rows)
         return {
             "status": "EXPLORATORY_PREPARATION_ONLY",
             "team_profile_key": scope.team_profile_key,
@@ -27,7 +28,9 @@ class KTEProgressiveEngine:
             "team_id": scope.team_id,
             "team_name": scope.team_name,
             "competition_type": scope.competition_type,
-            "prepared_match_count": len(team_rows),
+            "submitted_match_count": len(team_rows),
+            "profile_update": profile_update,
+            "profile_summary": self.profiles.summary(scope),
             "registered_teams_in_scope": self.registry.team_count(scope),
             "championship_complete_required": False,
             "training_started": False,
