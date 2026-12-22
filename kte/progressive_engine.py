@@ -11,6 +11,8 @@ from .profile_store import KTEInMemoryProfileStore
 from .team_analysis import analyze_team_identity
 from .history import build_timeline, analyze_match_context, analyze_tactical_evidence, build_historical_narrative
 from .deep_context import analyze_deep_context
+from .profile_archive import export_profile, restore_profile
+from pathlib import Path
 
 
 class KTEProgressiveEngine:
@@ -29,10 +31,33 @@ class KTEProgressiveEngine:
             "historical_timeline": timeline,
             "match_context": analyze_match_context(rows),
             "tactical_evidence": analyze_tactical_evidence(rows),
-            "historical_narrative": build_historical_narrative(rows, timeline),
+            "historical_narrative": build_historical_narrative(rows, timeline, analysis["match_context"], analysis["tactical_evidence"], analysis["deep_context"]),
             "deep_context": analyze_deep_context(rows),
         })
         return analysis
+
+    def save_profile(self, scope: KTEScope, path: str | Path) -> dict:
+        """Explicitly save one exploratory profile to a local versioned JSON archive."""
+        destination = Path(path)
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        payload = export_profile(self.profiles, scope)
+        temporary = destination.with_name(destination.name + ".tmp")
+        temporary.write_text(payload, encoding="utf-8")
+        temporary.replace(destination)
+        return {"status": "SAVED_LOCAL_ARCHIVE", "path": str(destination),
+                "profile_event_count": len(self.profiles.rows(scope)),
+                "persistent_storage": True, "database_written": False,
+                "training_started": False, "validation_or_certification_performed": False}
+
+    def restore_profile(self, scope: KTEScope, path: str | Path) -> dict:
+        """Explicitly restore a compatible local archive into this process's memory."""
+        source = Path(path)
+        if not source.is_file():
+            raise FileNotFoundError(f"profile_archive_not_found:{source}")
+        result = restore_profile(self.profiles, scope, source.read_text(encoding="utf-8"))
+        self.registry.register_team(scope)
+        return {**result, "path": str(source), "persistent_storage": True,
+                "database_written": False}
 
     def prepare_team_batch(self, rows: Iterable[dict], scope: KTEScope) -> dict:
         """Prepare and incrementally retain one exact team batch, without training."""
