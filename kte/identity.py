@@ -48,7 +48,7 @@ class KTEProgressiveRegistry:
     """In-memory identity registry; intentionally does not fit or certify."""
     def __init__(self) -> None:
         self._teams: dict[str, KTEScope] = {}
-        self._events: dict[str, str] = {}
+        self._events: dict[str, set[str]] = {}
 
     def register_team(self, scope: KTEScope) -> str:
         key = scope.team_profile_key
@@ -68,12 +68,11 @@ class KTEProgressiveRegistry:
         if not isinstance(event_id, str) or not event_id.strip():
             raise IdentityError("missing_event_id")
         event_key = f"{scope.season_key}:{event_id}"
-        previous_team = self._events.get(event_key)
-        if previous_team is not None:
-            if previous_team != scope.team_id:
-                raise IdentityError(f"event_team_conflict:{event_id}")
+        teams_for_event = self._events.setdefault(event_key, set())
+        if scope.team_id in teams_for_event:
             raise IdentityError(f"duplicate_event_for_team:{event_id}")
-        self._events[event_key] = scope.team_id
+        # One fixture legitimately belongs to both participating team profiles.
+        teams_for_event.add(scope.team_id)
 
     def add_team_batch(self, scope: KTEScope, event_ids: Iterable[str]) -> dict:
         self.register_team(scope)
