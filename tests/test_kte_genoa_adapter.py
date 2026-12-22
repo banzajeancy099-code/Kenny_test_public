@@ -1,0 +1,53 @@
+import unittest
+
+from kte.genoa_adapter import GenoaAdapterError, build_genoa_2023_24_rows
+
+
+class GenoaAdapterTests(unittest.TestCase):
+    def fixture_data(self):
+        matches, lineups, players, kickoff = [], [], [], {}
+        for i in range(38):
+            date = f"2023-08-{19 + i:02d}" if i < 12 else f"2023-09-{(i - 11):02d}"
+            home = "Genoa" if i % 2 == 0 else f"Opponent {i}"
+            away = f"Opponent {i}" if i % 2 == 0 else "Genoa"
+            event_id = str(9000 + i)
+            matches.append({"date": date, "home_team": home, "away_team": away,
+                            "home_goals": 1, "away_goals": 0})
+            lineups.append({
+                "event_id": event_id, "date": date, "home_team": home, "away_team": away,
+                "home_team_id": "59" if home == "Genoa" else str(100 + i),
+                "away_team_id": "59" if away == "Genoa" else str(100 + i),
+                "payload": {"lineups": {
+                    "home": {"formation": "3-5-2"} if home == "Genoa" else {},
+                    "away": {"formation": "3-5-2"} if away == "Genoa" else {},
+                }},
+            })
+            players.append({"event_id": event_id, "team_id": "59", "player_id": str(i + 1),
+                            "minutes": "90", "passes_completed": "35"})
+            kickoff[event_id] = f"{date}T15:00:00Z"
+        return matches, lineups, players, kickoff
+
+    def test_joins_all_38_fixtures_and_preserves_player_evidence(self):
+        matches, lineups, players, kickoff = self.fixture_data()
+        rows = build_genoa_2023_24_rows(matches, lineups, players, kickoff)
+        self.assertEqual(len(rows), 38)
+        self.assertEqual(rows[0]["kpe_player_match_row_count"], 1)
+        self.assertEqual(rows[0]["formation"], "3-5-2")
+        self.assertFalse(rows[0]["kpe_publication_verified_before_cutoff"])
+        self.assertEqual(rows[0]["kpe_metrics"], {})
+
+    def test_missing_kickoff_is_rejected_not_fabricated(self):
+        matches, lineups, players, kickoff = self.fixture_data()
+        kickoff.pop("9000")
+        with self.assertRaisesRegex(GenoaAdapterError, "missing_verified_kickoff_utc"):
+            build_genoa_2023_24_rows(matches, lineups, players, kickoff)
+
+    def test_ambiguous_fixture_identity_is_rejected(self):
+        matches, lineups, players, kickoff = self.fixture_data()
+        lineups.append(dict(lineups[0]))
+        with self.assertRaisesRegex(GenoaAdapterError, "fixture_identity_not_unique"):
+            build_genoa_2023_24_rows(matches, lineups, players, kickoff)
+
+
+if __name__ == "__main__":
+    unittest.main()
