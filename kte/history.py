@@ -65,6 +65,7 @@ def analyze_match_context(rows):
         "venue_records":{k:_summary(v) for k,v in sorted(venues.items())},
         "explicit_match_situations":{k:_summary(v) for k,v in sorted(situations.items())},
         "opponent_comparison_policy":"Compares only observed team results and goal difference; no opponent-strength rating is inferred.",
+        "situation_evidence_policy":"Only explicit match-state fields; no halftime or score-state timeline is inferred.",
         "limitations":["One or two meetings do not establish a stable matchup pattern.",
           "Opponent strength requires independently sourced opponent-season profiles.",
           "Only explicit match-state fields are used; no halftime or score-state timeline is inferred."]}
