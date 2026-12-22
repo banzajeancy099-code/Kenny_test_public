@@ -76,5 +76,47 @@ class KTETeamAnalysisTests(unittest.TestCase):
         self.assertFalse(result["deployment"])
 
 
+    def test_tactical_evolution_uses_only_explicit_formation_evidence(self):
+        rows = [
+            match("t1", "2023-08-19T16:30:00Z", "59", "10", 1, 0),
+            match("t2", "2023-08-26T16:30:00Z", "11", "59", 2, 2),
+        ]
+        rows[0]["formation"] = "3-5-2"
+        rows[1]["formation"] = "4-3-3"
+        self.engine.prepare_team_batch(rows, self.scope)
+        result = self.engine.analyze_team_profile(self.scope)["tactical_evolution"]
+        self.assertEqual(result["matches_with_formation"], 2)
+        self.assertEqual(result["observed_formation_changes"][0]["from"], "3-5-2")
+        self.assertEqual(result["observed_formation_changes"][0]["to"], "4-3-3")
+
+    def test_kpe_rows_without_publication_proof_are_excluded(self):
+        rows = [
+            match("k1", "2023-09-17T16:30:00Z", "59", "14", 1, 0),
+            match("k2", "2023-09-24T16:30:00Z", "15", "59", 0, 1),
+        ]
+        rows[0]["kpe_metrics"] = {"passes_completed_per90": 42.0}
+        rows[0]["kpe_publication_verified_before_cutoff"] = True
+        rows[1]["kpe_metrics"] = {"passes_completed_per90": 55.0}
+        rows[1]["kpe_publication_verified_before_cutoff"] = False
+        self.engine.prepare_team_batch(rows, self.scope)
+        result = self.engine.analyze_team_profile(self.scope)["kpe_contribution"]
+        self.assertEqual(result["eligible_metric_count"], 1)
+        self.assertEqual(result["metrics"]["passes_completed_per90"]["observations"], 1)
+        self.assertEqual(result["rows_excluded_without_t_minus_3h_publication_proof"], 1)
+        self.assertFalse(result["training_features_enabled"])
+
+    def test_club_trajectory_has_six_chronological_phases(self):
+        rows = [
+            match(f"p{i}", f"2023-{8 + (i // 4):02d}-{(i % 4) * 6 + 1:02d}T16:30:00Z",
+                  "59", str(100 + i), 1, 0)
+            for i in range(10)
+        ]
+        self.engine.prepare_team_batch(rows, self.scope)
+        result = self.engine.analyze_team_profile(self.scope)["club_trajectory"]
+        self.assertEqual(len(result["phases"]), 6)
+        self.assertEqual(sum(p["matches_observed"] for p in result["phases"]), 10)
+        self.assertEqual(result["season_points"], 30)
+
+
 if __name__ == "__main__":
     unittest.main()
