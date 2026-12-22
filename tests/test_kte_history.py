@@ -59,6 +59,27 @@ class KTEHistoryTests(unittest.TestCase):
         self.assertFalse(self.analysis["neon_written"])
         self.assertFalse(self.analysis["deployment"])
 
+    def test_lineup_player_minutes_accept_numeric_strings_without_inference(self):
+        row = {
+            "event_id": "lineup-1", "kickoff_utc": "2024-01-01T12:00:00Z",
+            "lineup_players": [
+                {"player_id": "p1", "name": "Starter", "source_position_code": "D", "lineup_status": "starter"},
+                {"player_id": "p2", "name": "Bench", "source_position_code": "M", "lineup_status": "substitute"},
+            ],
+            "kpe_player_match_rows": [
+                {"player_id": "p1", "minutes": "90"},
+                {"player_id": "p2", "minutes": "0"},
+            ],
+        }
+        tactical = self.engine.analyze_team_profile(self.scope)["tactical_evidence"]
+        from kte.history import analyze_tactical_evidence
+        result = analyze_tactical_evidence([row])
+        players = {p["player_id"]: p for p in result["player_usage_evidence"]}
+        self.assertEqual(players["p1"]["minutes_observed"], 90)
+        self.assertEqual(players["p1"]["appearances_with_minutes"], 1)
+        self.assertEqual(players["p2"]["appearances_with_minutes"], 0)
+        self.assertEqual(players["p1"]["observed_position_categories"], ["defender"])
+
 
 if __name__ == "__main__":
     unittest.main()
