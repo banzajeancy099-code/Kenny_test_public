@@ -4,7 +4,11 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import sys
 from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
 
 from kte.genoa_adapter import build_genoa_2023_24_rows, build_verified_kickoff_map
 from kte.identity import KTEScope
@@ -22,7 +26,7 @@ def main() -> None:
     parser.add_argument("--output", required=True, type=Path)
     args = parser.parse_args()
 
-    root = Path(__file__).resolve().parents[1]
+    root = ROOT
     match_log = read_csv(root / "data/research/genoa_2023_24_serie_a_match_log.csv")
     schedule = read_csv(root / "data/research/genoa_2023_24_kickoff_schedule.csv")
     with (args.artifact_dir / "bzzoiro_lineups_raw.json").open(encoding="utf-8") as handle:
