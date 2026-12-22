@@ -73,6 +73,14 @@ Le normaliseur utilisait des alias qui ne correspondaient pas aux clés natives 
 
 Une valeur non-null peut être zéro : la couverture mesure la présence d'une valeur, pas la fréquence de l'événement. Les nulls réels sont conservés.
 
+### Autres champs à ne pas surinterpréter
+
+- Les duels gagnés/perdus et duels aériens gagnés/perdus sont présents sous les noms natifs Bzzoiro; les totaux dérivés sont calculés uniquement lorsque les deux composantes sont renseignées.
+- Les champs de blocage `outfielder_block` et `blocked_scoring_attempt` sont présents, mais gardés séparés.
+- `total_contest` et `won_contest` sont présents sur 858 lignes, mais ne sont pas assimilés à des dribbles sans dictionnaire fournisseur.
+- Les champs `ground_duels_total` et `ground_duels_won` n'ont pas d'équivalent natif identifié dans les réponses joueur; ils restent null.
+- Les valeurs numériques contrôlées (minutes, compteurs, ratings, xG et xA) ne contiennent aucune valeur négative. Les ratings observés vont de 5,3 à 8,4; xG de 0 à 1,068 et xA de 0 à 0,761189.
+
 ## Réconciliation des totaux d'équipe
 
 Les sommes des lignes individuelles Genoa ont été comparées aux statistiques d'équipe du même match dans l'archive Bzzoiro.
