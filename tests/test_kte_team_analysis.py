@@ -13,8 +13,8 @@ def match(event_id, kickoff, home_id, away_id, hg, ag):
     return {
         "championship_id": "IT1", "competition_id": "SERIE_A", "season_id": "2023-24",
         "event_id": event_id, "home_team_id": home_id, "away_team_id": away_id,
-        "home_team_name": "Genoa" if home_id == "59" else "Opponent",
-        "away_team_name": "Genoa" if away_id == "59" else "Opponent",
+        "home_team_name": "Genoa" if home_id == "59" else f"Opponent {home_id}",
+        "away_team_name": "Genoa" if away_id == "59" else f"Opponent {away_id}",
         "home_goals": hg, "away_goals": ag, "kickoff_utc": kickoff,
     }
 
