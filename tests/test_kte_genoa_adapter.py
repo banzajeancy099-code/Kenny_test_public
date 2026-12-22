@@ -1,6 +1,6 @@
 import unittest
 
-from kte.genoa_adapter import GenoaAdapterError, build_genoa_2023_24_rows
+from kte.genoa_adapter import (GenoaAdapterError, build_genoa_2023_24_rows, build_verified_kickoff_map)
 
 
 class GenoaAdapterTests(unittest.TestCase):
@@ -35,6 +35,18 @@ class GenoaAdapterTests(unittest.TestCase):
         self.assertEqual(rows[0]["formation"], "3-5-2")
         self.assertFalse(rows[0]["kpe_publication_verified_before_cutoff"])
         self.assertEqual(rows[0]["kpe_metrics"], {})
+
+    def test_published_local_schedule_maps_to_utc_with_dst(self):
+        matches, lineups, players, _ = self.fixture_data()
+        schedule = [
+            {"date": row["date"], "home_team": row["home_team"], "away_team": row["away_team"],
+             "local_time": "20:45", "timezone": "Europe/Rome"}
+            for row in lineups
+        ]
+        kickoff = build_verified_kickoff_map(lineups, schedule)
+        self.assertEqual(len(kickoff), 38)
+        self.assertEqual(kickoff["9000"], "2023-08-19T18:45:00Z")
+        self.assertEqual(kickoff["9012"], "2023-09-01T18:45:00Z")
 
     def test_missing_kickoff_is_rejected_not_fabricated(self):
         matches, lineups, players, kickoff = self.fixture_data()
