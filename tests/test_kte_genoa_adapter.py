@@ -60,6 +60,26 @@ class GenoaAdapterTests(unittest.TestCase):
         with self.assertRaisesRegex(GenoaAdapterError, "fixture_identity_not_unique"):
             build_genoa_2023_24_rows(matches, lineups, players, kickoff)
 
+    def test_preserves_starters_substitutes_and_source_position_codes(self):
+        matches, lineups, players, kickoff = self.fixture_data()
+        lineups[0]["payload"]["lineups"]["home"]["players"] = [
+            {"id": 7, "name": "Starter A", "position": "D", "jersey_number": 4, "captain": True}
+        ]
+        lineups[0]["payload"]["lineups"]["home"]["substitutes"] = [
+            {"id": 8, "name": "Sub B", "position": "M", "jersey_number": 8, "captain": False}
+        ]
+        players.extend([
+            {"event_id": "9000", "team_id": "59", "player_id": "7", "minutes_played": 90},
+            {"event_id": "9000", "team_id": "59", "player_id": "8", "minutes_played": 20},
+        ])
+        rows = build_genoa_2023_24_rows(matches, lineups, players, kickoff)
+        evidence = rows[0]["lineup_players"]
+        self.assertEqual([x["lineup_status"] for x in evidence], ["starter", "substitute"])
+        self.assertEqual(evidence[0]["source_position_code"], "D")
+        self.assertTrue(evidence[0]["captain"])
+        self.assertEqual(rows[0]["lineup_starters_count"], 1)
+        self.assertEqual(rows[0]["lineup_substitutes_count"], 1)
+
 
 if __name__ == "__main__":
     unittest.main()
