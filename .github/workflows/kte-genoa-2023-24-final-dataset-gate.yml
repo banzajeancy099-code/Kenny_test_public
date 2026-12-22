@@ -1,0 +1,37 @@
+name: KTE Genoa 2023-24 final dataset split and integrity gate
+on:
+  push:
+    branches: [kte-genoa-2023-24-collective-audit]
+    paths:
+      - "scripts/kte_genoa_2023_24_final_dataset_gate.py"
+      - "data/research/genoa_2023_24_serie_a_match_log.csv"
+      - ".github/workflows/kte-genoa-2023-24-final-dataset-gate.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  final-dataset-gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: kte-genoa-2023-24-collective-audit
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run final dataset integrity and split gate
+        run: python scripts/kte_genoa_2023_24_final_dataset_gate.py
+      - name: Validate audit outputs
+        run: |
+          test -s artifacts/kte_genoa_2023_24_final_dataset_gate/final_dataset_gate.json
+          test -s artifacts/kte_genoa_2023_24_final_dataset_gate/final_dataset_gate.md
+          test -s artifacts/kte_genoa_2023_24_final_dataset_gate/genoa_2023_24_temporal_splits.csv
+      - name: Upload audit only
+        uses: actions/upload-artifact@v4
+        with:
+          name: kte-genoa-2023-24-final-dataset-gate
+          path: artifacts/kte_genoa_2023_24_final_dataset_gate/
+          if-no-files-found: error
+          retention-days: 90
