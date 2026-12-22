@@ -31,6 +31,21 @@ class ProgressiveIdentityTests(unittest.TestCase):
         registry = KTEProgressiveRegistry(); a = scope(); registry.register_team(a); registry.register_event(a, "m1")
         with self.assertRaisesRegex(IdentityError, "duplicate_event"): registry.register_event(a, "m1")
 
+    def test_same_fixture_can_belong_to_both_team_profiles(self):
+        registry = KTEProgressiveRegistry()
+        home, away = scope(), scope("Inter-10", "Inter")
+        registry.register_team(home); registry.register_team(away)
+        registry.register_event(home, "fixture-1")
+        registry.register_event(away, "fixture-1")
+
+    def test_rows_are_filtered_by_exact_team_scope(self):
+        registry = KTEProgressiveRegistry(); target = scope()
+        rows = [
+            {"championship_id": "IT1", "competition_id": "SERIE_A", "season_id": "2023-24", "team_id": "59", "event_id": "m1"},
+            {"championship_id": "IT1", "competition_id": "SERIE_A", "season_id": "2023-24", "team_id": "Inter-10", "event_id": "m2"},
+        ]
+        selected = registry.select_team_rows(rows, target)
+        self.assertEqual([row["event_id"] for row in selected], ["m1"])
     def test_missing_identity_is_rejected(self):
         with self.assertRaisesRegex(IdentityError, "missing_identity"): scope(team_id=" ")
 
