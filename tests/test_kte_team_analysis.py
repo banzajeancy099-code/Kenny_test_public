@@ -127,7 +127,7 @@ class KTETeamAnalysisTests(unittest.TestCase):
         row["kpe_metrics"] = {"passes_completed_per90": 48.0}
         row["kpe_publication_verified_before_cutoff"] = True
         self.engine.prepare_team_batch([row], self.scope)
-        stored = self.engine.profiles.rows(self.scope)[0]
+        stored = next(row for row in self.engine.profiles.rows(self.scope) if row["event_id"] == "meta1")
         self.assertEqual(stored["formation"], "3-4-2-1")
         self.assertEqual(stored["tactical_style"], "high_press")
         self.assertEqual(stored["kpe_metrics"]["passes_completed_per90"], 48.0)
