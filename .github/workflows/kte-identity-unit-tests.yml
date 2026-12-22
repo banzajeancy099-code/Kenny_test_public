@@ -1,0 +1,21 @@
+name: KTE identity unit tests
+on:
+  push:
+    branches: [kte-progressive-team-identity]
+    paths:
+      - "kte/**"
+      - "tests/test_kte_identity.py"
+      - ".github/workflows/kte-identity-unit-tests.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  identity-unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run identity unit tests only
+        run: python -m unittest discover -s tests -p "test_kte_identity.py" -v
