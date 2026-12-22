@@ -118,5 +118,19 @@ class KTETeamAnalysisTests(unittest.TestCase):
         self.assertEqual(result["season_points"], 30)
 
 
+    def test_ingestion_preserves_explicit_tactical_and_kpe_metadata(self):
+        row = match("meta1", "2023-10-01T16:30:00Z", "59", "20", 1, 0)
+        row["formation"] = "3-4-2-1"
+        row["tactical_style"] = "high_press"
+        row["kpe_metrics"] = {"passes_completed_per90": 48.0}
+        row["kpe_publication_verified_before_cutoff"] = True
+        self.engine.prepare_team_batch([row], self.scope)
+        stored = self.engine.profiles.rows(self.scope)[0]
+        self.assertEqual(stored["formation"], "3-4-2-1")
+        self.assertEqual(stored["tactical_style"], "high_press")
+        self.assertEqual(stored["kpe_metrics"]["passes_completed_per90"], 48.0)
+        self.assertTrue(stored["kpe_publication_verified_before_cutoff"])
+
+
 if __name__ == "__main__":
     unittest.main()
