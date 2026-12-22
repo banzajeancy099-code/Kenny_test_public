@@ -10,6 +10,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
 jobs:
   kte-unit-tests:
     runs-on: ubuntu-latest
@@ -20,3 +21,27 @@ jobs:
           python-version: "3.11"
       - name: Run all KTE unit tests
         run: python -m unittest discover -s tests -p "test_kte_*.py" -v
+
+  genoa-exploratory-profile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Download existing Bzzoiro Genoa artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: kpe-genoa-bzzoiro-full-player-metrics-v2
+          repository: banzajeancy099-code/Kenny_test_public
+          run-id: 50518176111
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: /tmp/genoa-bzzoiro
+      - name: Build exploratory Genoa KTE profile in memory
+        run: python scripts/build_genoa_kte_profile.py --artifact-dir /tmp/genoa-bzzoiro --output reports/genoa_2023_24_kte_exploratory_profile.json
+      - name: Upload exploratory report
+        uses: actions/upload-artifact@v4
+        with:
+          name: genoa-2023-24-kte-exploratory-profile
+          path: reports/genoa_2023_24_kte_exploratory_profile.json
+          if-no-files-found: error
