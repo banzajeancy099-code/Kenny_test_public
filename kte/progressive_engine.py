@@ -10,6 +10,7 @@ from .ingestion import build_team_match_rows
 from .profile_store import KTEInMemoryProfileStore
 from .team_analysis import analyze_team_identity
 from .history import build_timeline, analyze_match_context, analyze_tactical_evidence, build_historical_narrative
+from .deep_context import analyze_deep_context
 
 
 class KTEProgressiveEngine:
@@ -29,6 +30,7 @@ class KTEProgressiveEngine:
             "match_context": analyze_match_context(rows),
             "tactical_evidence": analyze_tactical_evidence(rows),
             "historical_narrative": build_historical_narrative(rows, timeline),
+            "deep_context": analyze_deep_context(rows),
         })
         return analysis
 
