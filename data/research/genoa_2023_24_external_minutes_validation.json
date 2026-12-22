@@ -1,0 +1,237 @@
+{
+  "status": "PARTIAL_EXTERNAL_VALIDATION_15_OF_68_DISCREPANCIES",
+  "scope": "Genoa, Serie A 2023/24; discrepancies in reconstructed SoccerData minutes versus Bzzoiro",
+  "baseline": {
+    "player_match_rows": 858,
+    "minutes_exact_matches": 790,
+    "minutes_discrepancies": 68,
+    "externally_checked_discrepancies": 15,
+    "remaining_for_external_check": 53,
+    "selection": "Targeted cases with a mismatch; not a random sample."
+  },
+  "methodology": {
+    "reference": "FBref player match logs where available; StatMuse or official match reports for selected cases.",
+    "interpretation": "External minutes are treated as a third reference, not absolute truth. Match-clock/substitution reconstruction can differ from credited player minutes, especially around red cards and added time.",
+    "restriction": "No source is automatically promoted to ground truth; no merge, training, or Neon write."
+  },
+  "verified_cases": [
+    {
+      "date": "2023-09-22",
+      "match": "Lecce-Genoa",
+      "player": "Aarón Martín",
+      "soccerdata_reconstructed": 90,
+      "bzzoiro": 36,
+      "external_minutes": 35,
+      "external_source": "FBref",
+      "confidence": "high",
+      "note": "Official Lecce report records dismissal at 36'; SoccerData reconstruction is clearly invalid here.",
+      "source_refs": [
+        "turn119051search7",
+        "turn119051search0"
+      ]
+    },
+    {
+      "date": "2023-10-07",
+      "match": "Genoa-AC Milan",
+      "player": "Koni De Winter",
+      "soccerdata_reconstructed": 103,
+      "bzzoiro": 89,
+      "external_minutes": 89,
+      "external_source": "FBref",
+      "confidence": "high",
+      "note": "SoccerData elapsed-clock reconstruction exceeds credited player minutes.",
+      "source_refs": [
+        "turn646174search1",
+        "turn119051search4"
+      ]
+    },
+    {
+      "date": "2023-08-27",
+      "match": "Lazio-Genoa",
+      "player": "Aarón Martín",
+      "soccerdata_reconstructed": 5,
+      "bzzoiro": 14,
+      "external_minutes": 6,
+      "external_source": "StatMuse",
+      "confidence": "medium",
+      "source_refs": [
+        "turn646174search6"
+      ]
+    },
+    {
+      "date": "2023-10-07",
+      "match": "Genoa-AC Milan",
+      "player": "George Pușcaș",
+      "soccerdata_reconstructed": 0,
+      "bzzoiro": 14,
+      "external_minutes": 1,
+      "external_source": "FBref",
+      "confidence": "high",
+      "source_refs": [
+        "turn251499search2"
+      ]
+    },
+    {
+      "date": "2024-02-11",
+      "match": "Genoa-Atalanta",
+      "player": "Junior Messias",
+      "soccerdata_reconstructed": 7,
+      "bzzoiro": 21,
+      "external_minutes": 8,
+      "external_source": "StatMuse",
+      "confidence": "medium",
+      "source_refs": [
+        "turn119051search2",
+        "turn119051search3"
+      ]
+    },
+    {
+      "date": "2024-02-17",
+      "match": "Napoli-Genoa",
+      "player": "Vitinha",
+      "soccerdata_reconstructed": 7,
+      "bzzoiro": 15,
+      "external_minutes": 8,
+      "external_source": "FBref",
+      "confidence": "high",
+      "source_refs": [
+        "turn119051search9",
+        "turn119051search10"
+      ]
+    },
+    {
+      "date": "2023-09-03",
+      "match": "Torino-Genoa",
+      "player": "Silvan Hefti",
+      "soccerdata_reconstructed": 3,
+      "bzzoiro": 12,
+      "external_minutes": 4,
+      "external_source": "FBref",
+      "confidence": "high",
+      "source_refs": [
+        "turn251499search3"
+      ]
+    },
+    {
+      "date": "2023-11-05",
+      "match": "Cagliari-Genoa",
+      "player": "Caleb Ekuban",
+      "soccerdata_reconstructed": 6,
+      "bzzoiro": 14,
+      "external_minutes": 7,
+      "external_source": "FBref",
+      "confidence": "high",
+      "source_refs": [
+        "turn251499search1",
+        "turn119051search6"
+      ]
+    },
+    {
+      "date": "2024-04-07",
+      "match": "Hellas Verona-Genoa",
+      "player": "David Ankeye",
+      "soccerdata_reconstructed": 2,
+      "bzzoiro": 8,
+      "external_minutes": 3,
+      "external_source": "FBref",
+      "confidence": "high",
+      "source_refs": [
+        "turn251499search4"
+      ]
+    },
+    {
+      "date": "2023-08-27",
+      "match": "Lazio-Genoa",
+      "player": "Albert Guðmundsson",
+      "soccerdata_reconstructed": 94,
+      "bzzoiro": 89,
+      "external_minutes": 89,
+      "external_source": "FBref",
+      "confidence": "high",
+      "source_refs": [
+        "turn646174search2",
+        "turn646174search4"
+      ]
+    },
+    {
+      "date": "2023-08-19",
+      "match": "Genoa-Fiorentina",
+      "player": "Johan Vásquez",
+      "soccerdata_reconstructed": 31,
+      "bzzoiro": 30,
+      "external_minutes": 32,
+      "external_source": "FBref",
+      "confidence": "high",
+      "source_refs": [
+        "turn839769search0",
+        "turn839769search2"
+      ]
+    },
+    {
+      "date": "2023-08-19",
+      "match": "Genoa-Fiorentina",
+      "player": "Silvan Hefti",
+      "soccerdata_reconstructed": 59,
+      "bzzoiro": 60,
+      "external_minutes": 58,
+      "external_source": "FBref",
+      "confidence": "high",
+      "source_refs": [
+        "turn944722search9"
+      ]
+    },
+    {
+      "date": "2023-10-01",
+      "match": "Udinese-Genoa",
+      "player": "Alan Matturro",
+      "soccerdata_reconstructed": 3,
+      "bzzoiro": 10,
+      "external_minutes": 4,
+      "external_source": "FBref",
+      "confidence": "high",
+      "source_refs": [
+        "turn839769search3",
+        "turn839769search4"
+      ]
+    },
+    {
+      "date": "2023-11-10",
+      "match": "Genoa-Hellas Verona",
+      "player": "Morten Thorsby",
+      "soccerdata_reconstructed": 4,
+      "bzzoiro": 9,
+      "external_minutes": 5,
+      "external_source": "FBref",
+      "confidence": "high",
+      "source_refs": [
+        "turn944722search0"
+      ]
+    },
+    {
+      "date": "2023-12-02",
+      "match": "Genoa-Empoli",
+      "player": "George Pușcaș",
+      "soccerdata_reconstructed": 7,
+      "bzzoiro": 12,
+      "external_minutes": 8,
+      "external_source": "FBref",
+      "confidence": "high",
+      "source_refs": [
+        "turn633288search5"
+      ]
+    }
+  ],
+  "findings": {
+    "soccerdata_closer_cases_in_checked_15": 11,
+    "bzzoiro_closer_cases_in_checked_15": 4,
+    "exact_ties": 0,
+    "caution": "This count is descriptive only. The checked cases were selected from the discrepancy set and include reconstructed minutes that are known to be vulnerable to substitution/red-card/added-time handling. It is not a general source-accuracy score."
+  },
+  "safety": {
+    "merged": false,
+    "training_started": false,
+    "neon_writes": false,
+    "production_certification": false
+  },
+  "decision": "Continue external verification of the remaining 53 discrepancies. Do not replace either provider's values automatically. SoccerData reconstructed minutes remain exploratory; Bzzoiro minutes remain unverified where contradicted by independent match logs."
+}
