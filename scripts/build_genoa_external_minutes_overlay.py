@@ -53,13 +53,26 @@ def main():
     ap.add_argument("--out-audit", required=True)
     a=ap.parse_args()
 
-    archive=Path(a.archive).read_bytes()
-    with zipfile.ZipFile(io.BytesIO(archive)) as z:
-        if MEMBER not in z.namelist():
-            raise SystemExit("BLOCKED: normalized KPE CSV missing from source archive")
-        source_bytes=z.read(MEMBER)
+    archive_path=Path(a.archive)
+    if archive_path.is_dir():
+        other={p.relative_to(archive_path).as_posix():p.read_bytes()
+               for p in archive_path.rglob("*") if p.is_file()}
+        if MEMBER not in other:
+            raise SystemExit("BLOCKED: normalized KPE CSV missing from downloaded artifact directory")
+        source_bytes=other[MEMBER]
         source=read_csv_bytes(source_bytes)
-        other={n:z.read(n) for n in z.namelist() if n != MEMBER}
+        source_archive_io=io.BytesIO()
+        with zipfile.ZipFile(source_archive_io,"w",zipfile.ZIP_DEFLATED) as sz:
+            for n,b in other.items(): sz.writestr(n,b)
+        archive=source_archive_io.getvalue()
+    else:
+        archive=archive_path.read_bytes()
+        with zipfile.ZipFile(io.BytesIO(archive)) as z:
+            if MEMBER not in z.namelist():
+                raise SystemExit("BLOCKED: normalized KPE CSV missing from source archive")
+            source_bytes=z.read(MEMBER)
+            source=read_csv_bytes(source_bytes)
+            other={n:z.read(n) for n in z.namelist() if n != MEMBER}
 
     cert=load_csv(a.certificate)
     register=load_csv(a.register)
@@ -173,11 +186,18 @@ def main():
     Path(a.out_overlay).write_bytes(overlay_csv)
     # Compare shotmap goal markers with the independent final-score ledger.
     # A mismatch is a coverage warning, never an automatic score correction.
-    with zipfile.ZipFile(a.raw_capture_archive) as rz:
-        raw_member="bzzoiro_match_stats_shotmap_raw.json"
-        if raw_member not in rz.namelist():
-            raise SystemExit("BLOCKED: raw Bzzoiro shotmap archive/member missing")
-        shotmap_matches=json.loads(rz.read(raw_member).decode("utf-8-sig"))
+    raw_path=Path(a.raw_capture_archive)
+    raw_member="bzzoiro_match_stats_shotmap_raw.json"
+    if raw_path.is_dir():
+        raw_file=raw_path/raw_member
+        if not raw_file.exists():
+            raise SystemExit("BLOCKED: raw Bzzoiro shotmap missing from downloaded artifact directory")
+        shotmap_matches=json.loads(raw_file.read_text(encoding="utf-8-sig"))
+    else:
+        with zipfile.ZipFile(raw_path) as rz:
+            if raw_member not in rz.namelist():
+                raise SystemExit("BLOCKED: raw Bzzoiro shotmap archive/member missing")
+            shotmap_matches=json.loads(rz.read(raw_member).decode("utf-8-sig"))
     shotmap_by_event={str(m.get("event_id")):m for m in shotmap_matches}
     kte_rows=load_csv(a.kte)
     geno_kte=[r for r in kte_rows if r.get("home_team_name")=="Genoa" or r.get("away_team_name")=="Genoa"]
