@@ -20,7 +20,7 @@ Branch: `kte-training-engines-test`
 - Unique discrepancy key: `date|player_id|match_id`.
 - Main register: 68 rows, 68 unique keys.
 - External review ledger: 44 rows, 44 unique keys; all 44 keys exist in the main register.
-- Scoped certificate: 39 rows, 39 unique keys; all 35 keys exist in the ledger.
+- Scoped certificate: 39 rows, 39 unique keys; all 39 keys exist in the ledger.
 
 ## Minute interpretation
 
@@ -32,8 +32,8 @@ The main register preserves provider values and stores external references/statu
 
 | Status | Rows | Interpretation |
 |---|---:|---|
-| `RESOLVED_EXTERNAL_AGREEMENT` | 36 | External working value recorded as resolved in the master register. |
-| `PROVISIONAL_EXTERNAL_SUPPORTED` | 9 | External support exists, but the case is not certified. |
+| `RESOLVED_EXTERNAL_AGREEMENT` | 40 | External working value recorded as resolved in the master register. |
+| `PROVISIONAL_EXTERNAL_SUPPORTED` | 5 | External support exists, but the case is not certified. |
 | `PROVISIONAL_PROVIDER_CONFLICT` | 5 | Provider/source disagreement remains. |
 | `EXTERNAL_REFERENCE_AVAILABLE_NOT_CERTIFIED` | 15 | Earlier external references have not been re-arbitrated into the certificate. |
 | `PROVISIONAL_ONE_MINUTE_CONVENTION` | 1 | One-minute convention remains open. |
@@ -53,7 +53,7 @@ Thus 39/44 (88.64%) of the reviewed cases have passed the narrow external credit
 
 ## Scoped KVE audit — 39-row certificate
 
-- Certificate path: `data/research/genoa_2023_24_minutes_certification_25.csv` (legacy filename; actual row count is 35).
+- Certificate path: `data/research/genoa_2023_24_minutes_certification_25.csv` (legacy filename; actual row count is 39).
 - KVE audit: `data/research/kve_audits/KVE_Genoa_2023_24_minutes_certificate_35_audit.md` (legacy report filename; current scope is 39 rows).
 - Decision: `PASS_WITH_WARNINGS` for the narrow certificate-integrity scope.
 - 39 unique certificate rows; all match a resolved key and exact external-minute reference in the ledger.
@@ -64,7 +64,7 @@ Thus 39/44 (88.64%) of the reviewed cases have passed the narrow external credit
 
 ## Remaining scope
 
-The 68-key master register contains 33 keys outside the 39-row certificate: nine reviewed but still provisional/conflicted cases, plus 24 other cases (15 earlier external references and nine cases documented in corrected lot 4 / lot 7 evidence). These remain outside the 35-row certificate and require separate review before any broader season-level certification.
+The 68-key master register contains 29 keys outside the 39-row certificate: five reviewed but still provisional/conflicted cases, plus 24 other cases (15 earlier external references and nine cases documented in corrected lot 4 / lot 7 evidence). These remain outside the 39-row certificate and require separate review before any broader season-level certification.
 
 ## Corrected lot 4 and final eight
 
