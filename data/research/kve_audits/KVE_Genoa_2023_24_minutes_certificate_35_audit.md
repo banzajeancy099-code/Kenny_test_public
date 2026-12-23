@@ -27,17 +27,17 @@
 | KVE-04 | Every certified key is marked `RESOLVED_EXTERNAL_AGREEMENT` in the ledger | PASS | 39/39 |
 | KVE-05 | Certified external minute value matches the ledger reference exactly | PASS | 0 value/status mismatches |
 | KVE-06 | Every certificate row has `CERTIFIED_EXTERNAL_RECONCILIATION` status | PASS | 39/39 |
-| KVE-07 | Every certificate row has high review confidence | PASS | 35/35 |
+| KVE-07 | Every certificate row has high review confidence | PASS | 39/39 |
 | KVE-08 | No certified row is marked training eligible | PASS | 0 true; all 39 false |
 | KVE-09 | Main discrepancy register integrity | PASS | 68 rows, 68 unique keys |
 | KVE-10 | Ledger completeness/status accounting | PASS | 44 rows, 44 unique keys; 39 resolved + 1 supported provisional + 4 conflicts |
 | KVE-11 | Documentation agrees with current artifacts | WARNING | README contained stale and contradictory counts/scope language; corrected in the accompanying documentation update |
-| KVE-12 | Certificate filename accurately reflects row count | WARNING | Filename still says `certification_25` while file contains 35 rows; retained to avoid breaking references |
+| KVE-12 | Certificate filename accurately reflects row count | WARNING | Filename still says `certification_25` while file contains 39 rows; retained to avoid breaking references |
 | KVE-13 | Certified reference is a single numeric minute value on every row | WARNING | 38 rows have a scalar value; Caleb Ekuban vs Salernitana (2024-01-21) retains the interval `2-3` while carrying the certified status. This is a bounded reconciliation, not a single exact minute. |
 
 ## Reconciliation summary
 
-- 39/44 reviewed discrepancy cases are certified for external credited-minute reconciliation (79.55%).
+- 39/44 reviewed discrepancy cases are certified for external credited-minute reconciliation (88.64%).
 - 5/44 remain deliberately uncertified: 1 `PROVISIONAL_EXTERNAL_SUPPORTED` and 4 `PROVISIONAL_PROVIDER_CONFLICT`.
 - The 68-row master register contains 40 `RESOLVED_EXTERNAL_AGREEMENT`, 5 `PROVISIONAL_EXTERNAL_SUPPORTED`, 5 `PROVISIONAL_PROVIDER_CONFLICT`, 15 `EXTERNAL_REFERENCE_AVAILABLE_NOT_CERTIFIED`, one `PROVISIONAL_ONE_MINUTE_CONVENTION`, one `PROVISIONAL_CLOCK_CONVENTION`, and one `UNRESOLVED_MULTI_PROVIDER_CONFLICT`.
 - The 44-row ledger is a selected review subset, not the full 68-row register.
