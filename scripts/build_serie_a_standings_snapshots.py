@@ -14,7 +14,7 @@ from pathlib import Path
 
 MONTHS = {m:i for i,m in enumerate(
     ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"], 1)}
-DATE_RE = re.compile(r"^\s*(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)\s+(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+(\d{1,2})\s*$")
+DATE_RE = re.compile(r"^\s*(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)\s+(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+(\d{1,2})(?:\s+(\d{4}))?\s*$")
 ROUND_RE = re.compile(r"^\s*[▪•]\s*(?:Matchday|Regular Season)\s*[- ]\s*(\d+)\s*$", re.I)
 V_RE = re.compile(r"^\s*(?:\d{1,2}:\d{2}\s+)?(.+?)\s+v\s+(.+?)\s+(\d+)-(\d+)(?:\s+\([^)]*\))?\s*$")
 SCORE_RE = re.compile(r"^\s*(?:\d{1,2}:\d{2}\s+)?(.+?)\s+(\d+)-(\d+)(?:\s+\([^)]*\))?\s+(.+?)\s*$")
@@ -36,7 +36,9 @@ def parse_archive(path: Path, season: str):
         dm = DATE_RE.match(line)
         if dm:
             month, day = MONTHS[dm.group(1)], int(dm.group(2))
-            if last_month is not None and month < last_month:
+            if dm.group(3):
+                current_year = int(dm.group(3))
+            elif last_month is not None and month < last_month:
                 current_year += 1
             last_month = month
             current_date = date(current_year, month, day)
@@ -135,7 +137,7 @@ def main():
                 target.extend(make_table(matches,all_teams,venue,season,rnd,cutoff,final=(rnd==38)))
         reports[season]={"matches":len(matches),"clubs":len(all_teams),
           "rounds":38,"latest_played_date":last_date,
-          "later_round_blocks":sum(1 for (rnd,occ) in groups if occ>1),
+          "later_round_blocks":sum(1 for rnd in range(1,39) if sum(1 for rr,occ in groups if rr==rnd)>1),
           "later_block_matches":sum(1 for x in delayed if x["season"]==season),
           "raw_file":str(path)}
     def write(name, rows):
