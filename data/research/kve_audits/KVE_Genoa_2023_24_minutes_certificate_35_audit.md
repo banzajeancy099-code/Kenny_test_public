@@ -33,7 +33,7 @@
 | KVE-10 | Ledger completeness/status accounting | PASS | 44 rows, 44 unique keys; 42 resolved + 1 supported provisional + 1 conflict |
 | KVE-11 | Documentation agrees with current artifacts | WARNING | README contained stale and contradictory counts/scope language; corrected in the accompanying documentation update |
 | KVE-12 | Certificate filename accurately reflects row count | WARNING | Filename still says `certification_25` while file contains 42 rows; retained to avoid breaking references |
-| KVE-13 | Certified reference is a single numeric minute value on every row | WARNING | 38 rows have a scalar value; Caleb Ekuban vs Salernitana (2024-01-21) retains the interval `2-3` while carrying the certified status. This is a bounded reconciliation, not a single exact minute. |
+| KVE-13 | Certified reference is a single numeric minute value on every row | WARNING | 41 rows have a scalar value; Caleb Ekuban vs Salernitana (2024-01-21) retains the interval `2-3` while carrying the certified status. This is a bounded reconciliation, not a single exact minute. |
 
 ## Reconciliation summary
 
@@ -71,7 +71,7 @@ Five provisional cases were rechecked against additional independent match chron
 - Johan Vásquez vs Frosinone (2023-11-26): RÉCORD reports entry at 88' and 9 minutes; FBref credits 3; official sheet confirms substitution but not the credited-minute convention. Remains provisional.
 - Alessandro Vogliacco vs Juventus (2023-12-15): Juventus, Sky Sports, Le Figaro and la Repubblica confirm entry at 84'; FBref 7 vs StatMuse 4. Remains provisional.
 
-**Disposition:** no new certificate rows. Ledger remains 44 cases: 39 resolved, 1 provisional externally supported, 4 provisional provider conflicts. The five remain outside the 42-row certificate. KVE result remains PASS_WITH_WARNINGS for the 42-row certificate's structural/referential integrity only. All training eligibility flags remain false.
+**Disposition after the Opta/Stats Perform pass:** three of the five initially provisional cases were resolved and added to the certificate. Two remain provisional: Matturro vs Verona and Vogliacco vs Juventus. Ledger: 42 resolved, 1 provisional externally supported, 1 provider conflict. Certificate: 42 rows. All training eligibility flags remain false.
 
 ## Second adjudication pass — Stats Perform/Opta minute logs (2026-12-23)
 
