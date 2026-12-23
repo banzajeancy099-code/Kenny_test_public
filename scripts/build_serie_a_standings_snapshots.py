@@ -72,7 +72,7 @@ def parse_archive(path: Path, season: str):
             "season": season, "round": current_round, "occurrence": occurrence,
             "date": current_date.isoformat(), "home": home, "away": away,
             "home_goals": hg, "away_goals": ag, "source_line": line_no,
-            "archive_listed_kickoff_time": archive_kickoff_time,
+            "archive_group_kickoff_time": archive_kickoff_time,
             "archive_kickoff_time_source": archive_kickoff_time_source
         })
     if len(matches) != 380:
