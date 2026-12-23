@@ -60,3 +60,15 @@ The warnings are documentary/naming defects plus one semantic qualification: the
 - No KPE or KTE training is authorized.
 - No Neon writes, database migration, deployment, or production certification is authorized.
 - The remaining 29 discrepancy keys outside this 39-row certificate remain outside its scope (5 in the reviewed ledger plus 24 other keys in the master register).
+
+## Supplemental external re-review — five provisional cases (2026-12-23)
+
+Five provisional cases were rechecked against additional independent match chronologies and official competition/club material. Substitution events are better corroborated, but exact credited-minute values remain unresolved:
+
+- Alan Matturro vs Hellas Verona (2023-11-10): Lega Serie A official chronology and DataSport/Mundo Deportivo place entry at 86'; FBref 5 vs other recorded values 4 and 9. Remains provisional.
+- Ruslan Malinovskyi vs Lecce (2023-09-22): US Lecce and Mundo Deportivo place entry at 89'; FBref 2 vs Torlytics 1. Remains provisional.
+- Caleb Ekuban vs Atalanta (2023-10-22): BDFutbol, la Repubblica, DataSport and BetaPi Live place exit at 90+3; FBref 89 vs Torlytics 90. Remains provisional.
+- Johan Vásquez vs Frosinone (2023-11-26): RÉCORD reports entry at 88' and 9 minutes; FBref credits 3; official sheet confirms substitution but not the credited-minute convention. Remains provisional.
+- Alessandro Vogliacco vs Juventus (2023-12-15): Juventus, Sky Sports, Le Figaro and la Repubblica confirm entry at 84'; FBref 7 vs StatMuse 4. Remains provisional.
+
+**Disposition:** no new certificate rows. Ledger remains 44 cases: 39 resolved, 1 provisional externally supported, 4 provisional provider conflicts. The five remain outside the 39-row certificate. KVE result remains PASS_WITH_WARNINGS for the 39-row certificate's structural/referential integrity only. All training eligibility flags remain false.
