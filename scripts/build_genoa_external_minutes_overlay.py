@@ -235,7 +235,7 @@ def main():
     audit={
         "status":"EXTERNAL_MINUTES_OVERLAY_BUILT_READ_ONLY",
         "team":"Genoa","competition":"Serie A","season":"2023/24",
-        "source_rows":858,"distinct_player_match_keys":len(set(source_keys)),
+        "source_rows":858,"overlay_rows":len(overlay),"distinct_player_match_keys":len(set(source_keys)),
         "certificate_rows":len(cert),"external_ledger_rows":len(ledger),
         "register_rows":len(register),"certificate_ledger_key_match":True,
         "numeric_certified_minutes_applied":numeric_applied,
