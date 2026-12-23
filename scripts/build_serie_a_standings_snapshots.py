@@ -8,7 +8,8 @@ No training, database writes, odds, or H2H predictor features.
 """
 from __future__ import annotations
 
-# Calendar audit: archive-listed kickoff times are not official initial scheduling evidence.
+# Calendar audit: carry each explicit kickoff forward within its date group; retain source mode.
+# Archive group kickoff times are not evidence of the original pre-season schedule.
 import argparse, csv, re, json
 from collections import defaultdict
 from datetime import date
