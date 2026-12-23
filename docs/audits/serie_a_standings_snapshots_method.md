@@ -40,6 +40,12 @@ Le registre contient 16 matchs repérés dans des blocs source ultérieurs. La d
 
 Limite conservée : ces pièces confirment les dates et certains motifs des rencontres citées, mais le registre de 16 lignes reste explicitement un registre de blocs ultérieurs ; il ne transforme pas automatiquement chaque occurrence en « report administratif » sans preuve propre à chaque match. Les dates de jeu restent la seule base de comptabilisation des points.
 
+## Calendrier complet des rencontres jouées
+
+Le générateur exporte aussi `calendar_fixtures.csv`, avec une ligne par rencontre jouée : saison, journée attribuée dans l'archive, date enregistrée, date réelle de jeu, domicile, extérieur, score, statut `PLAYED_FINAL` et ligne source. Le contrôle CI exige 1 140 rencontres uniques (380 par saison).
+
+Limite de provenance : les archives TXT utilisées ne conservent pas systématiquement la date initialement programmée ni l'heure de coup d'envoi. Ces deux champs restent donc vides ; ils ne sont pas reconstruits à partir de la date réelle. Le calendrier est complet pour les rencontres effectivement jouées, mais pas un historique complet des annonces de programmation et de leurs modifications. Le registre séparé des blocs ultérieurs permet de repérer les candidates à report/reprogrammation.
+
 ## Fichiers produits
 - \`standings_overall_by_matchday.csv\`
 - \`standings_home_by_matchday.csv\`
