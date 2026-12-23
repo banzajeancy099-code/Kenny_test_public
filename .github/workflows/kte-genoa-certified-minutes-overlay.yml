@@ -49,11 +49,11 @@ jobs:
       - name: Build external certified-minute overlay without mutating source archive
         run: |
           python scripts/build_genoa_external_minutes_overlay.py \
-            --archive artifacts/source-kpe/kpe-genoa-2023-24-full-season-engine-output.zip \
+            --archive artifacts/source-kpe \
             --certificate data/research/genoa_2023_24_minutes_certification_25.csv \
             --register data/research/genoa_2023_24_minutes_reconciliation_register_68.csv \
             --ledger data/research/genoa_2023_24_external_review_batches_1_5.csv \
-            --raw-capture-archive artifacts/raw-capture/kpe-genoa-bzzoiro-full-player-metrics-v2.zip \
+            --raw-capture-archive artifacts/raw-capture \
             --kte data/training/2023-24/italy/training_dataset_model.csv \
             --out-archive artifacts/derived/genoa_kpe_external_minutes_derived.zip \
             --out-overlay artifacts/derived/genoa_2023_24_minutes_overlay_858.csv \
