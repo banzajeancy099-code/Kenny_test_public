@@ -30,8 +30,8 @@ An external value is not automatically ground truth. If independent sources disa
 
 | Status | Rows | Interpretation |
 |---|---:|---|
-| `RESOLVED_EXTERNAL_AGREEMENT` | 26 | Independent sources support a working value; raw providers remain unchanged. |
-| `PROVISIONAL_EXTERNAL_SUPPORTED` | 18 | External support exists, but further confirmation or convention review is still appropriate. |
+| `RESOLVED_EXTERNAL_AGREEMENT` | 36 | Independent sources support a working value; raw providers remain unchanged. |
+| `PROVISIONAL_EXTERNAL_SUPPORTED` | 8 | External support exists, but further confirmation or convention review is still appropriate. |
 | `PROVISIONAL_PROVIDER_CONFLICT` | 6 | External sources disagree; ranges or unresolved conventions retained. |
 | `PROVISIONAL_ONE_MINUTE_CONVENTION` | 1 | One-minute discrepancy not certified. |
 | `PROVISIONAL_CLOCK_CONVENTION` | 1 | Late-clock convention discrepancy not certified. |
@@ -42,7 +42,13 @@ An external value is not automatically ground truth. If independent sources disa
 
 ## Five-batch external review result
 
-The companion ledger contains exactly 44 unique keys, all present in the main 68-row register, with no duplicates or missing matches. Across those 44 newly reviewed cases, the recorded outcomes are 25 externally agreed working values, 14 externally supported provisional values, and 5 provider/convention conflicts retained without forced resolution. The remaining 24 rows in the 68-key register are the 15 earlier references not yet re-arbitrated and the 9 cases previously documented in the corrected lot 4 / lot 7 evidence.
+The companion ledger contains exactly 44 unique keys, all present in the main 68-row register, with no duplicates or missing matches. Across those 44 newly reviewed cases, the recorded outcomes are 35 externally agreed and now scoped-certified values, 4 externally supported provisional values, and 5 provider/convention conflicts retained without forced resolution. The remaining 24 rows in the 68-key register are the 15 earlier references not yet re-arbitrated and the 9 cases previously documented in the corrected lot 4 / lot 7 evidence.
+
+## Follow-up review of the remaining 19 cases
+
+A further evidence pass reviewed all 19 non-resolved rows from the five-batch ledger. Ten rows now meet the scoped external-reconciliation threshold and were promoted to `RESOLVED_EXTERNAL_AGREEMENT` and added to the 35-row certificate. The remaining nine are deliberately not certified: four remain externally supported but require stronger independent minute confirmation; five retain provider/convention conflicts and must preserve their competing values/ranges. No original provider value was overwritten and all certificate rows remain `training_eligible=false`.
+
+Newly promoted keys: Aaron Martín vs Torino (2023-09-03); Mateo Retegui vs Torino (2023-09-03); Albert Guðmundsson vs Lecce (2023-09-22); Pablo Galdames vs Atalanta (2023-10-22); Seydou Fini vs Atalanta (2023-10-22); Ruslan Malinovskyi vs Verona (2023-11-10); Alessandro Vogliacco vs Torino (2024-01-13); Kevin Strootman vs Torino (2024-01-13); Caleb Ekuban vs Salernitana (2024-01-21); Emil Bohinen vs Juventus (2024-03-17).
 
 ## Corrected lot 4 and final eight
 
