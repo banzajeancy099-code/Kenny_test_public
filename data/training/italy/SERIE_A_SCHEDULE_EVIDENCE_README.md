@@ -14,7 +14,7 @@ This register indexes documentary sources discovered for the 1,140 archived Seri
 4. Every fixture must be matched by season, round, home and away. If exact first-programming evidence is missing, leave the initial date/time empty and mark unresolved.
 5. Preserve all amendments as separate events; do not overwrite the initial value.
 6. All times must be normalized to Europe/Rome while preserving the printed source time.
-7. This register contains a deliberately small number of URL_UNVERIFIED/PARTIAL leads. They are not admissible for filling match values until the exact document/article URL and content are checked.
+7. Sources are included only where a usable URL was verified. A source that covers only a publication window or one club's fixtures is explicitly labelled as such and must not be expanded to the full matchday.
 
 ## Current status
 - Archive kickoff-time file: 1,140 fixtures (380 per season), carrying forward repeated times within same-date archive groups.
