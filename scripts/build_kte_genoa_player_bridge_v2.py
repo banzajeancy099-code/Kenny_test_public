@@ -165,6 +165,11 @@ def main():
         recent_played = [r for pe in recent_events for r in by_event[pe]
                          if (num(r.get("minutes")) or 0) > 0 and
                          str(r.get("participation_status", "")).lower() == "played"]
+        # Preserve the original-provider basis for the historical KTE overlap check.
+        # Effective externally certified minutes still drive the rebuilt KPE history.
+        raw_recent_played = [r for pe in recent_events for r in by_event[pe]
+                             if (num(r.get("minutes_raw_bzzoiro", r.get("minutes"))) or 0) > 0 and
+                             str(r.get("participation_status_raw", r.get("participation_status", ""))).lower() == "played"]
 
         match = {
             "event_id": eid, "kickoff_utc": k["kickoff_utc"], "genoa_side": side,
@@ -233,7 +238,11 @@ def main():
         # totals, never overwritten. Incomplete source coverage is reported as unavailable.
         for metric, kte_suffix in KTE_MAP.items():
             feature = f"{side}_prior5_{kte_suffix}"
-            a = num(match[f"kpe_recent5_{metric}_sum"])
+            if metric == "minutes" and raw_recent_played:
+                raw_minutes_sum = complete_sum(raw_recent_played, "minutes_raw_bzzoiro")
+                a = num(raw_minutes_sum["sum"] if raw_minutes_sum["complete"] else None)
+            else:
+                a = num(match[f"kpe_recent5_{metric}_sum"])
             b = num(k.get(feature))
             if a is None or b is None:
                 comp["unavailable"].append(metric)
@@ -273,6 +282,13 @@ def main():
         "overlap_metric_comparisons": total, "exact_overlap_values": exact,
         "overlap_value_match_rate": round(exact/total, 6) if total else None,
         "overlap_mismatches": len(mismatches), "mismatch_examples": mismatches[:100],
+        "minutes_overlay": {
+            "numeric_certified_rows": sum(1 for r in source if r.get("minutes_basis") == "EXTERNAL_CERTIFIED_NUMERIC"),
+            "certified_interval_rows_not_applied": sum(1 for r in source if r.get("minutes_basis") == "EXTERNAL_CERTIFIED_INTERVAL_NOT_APPLIED"),
+            "effective_minutes_used_for_player_history": True,
+            "raw_bzzoiro_minutes_used_for_kte_overlap_comparison": True,
+            "raw_minutes_preserved": all("minutes_raw_bzzoiro" in r for r in source)
+        },
         "nulls_preserved": True, "partial_metric_sums_suppressed": True,
         "imputation": False, "odds_used": False, "h2h_used": False,
         "same_match_postmatch_features_used": False, "provider_api_calls": False,
