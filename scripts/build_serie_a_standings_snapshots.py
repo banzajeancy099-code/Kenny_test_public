@@ -58,7 +58,8 @@ def parse_archive(path: Path, season: str):
         matches.append({
             "season": season, "round": current_round, "occurrence": occurrence,
             "date": current_date.isoformat(), "home": home, "away": away,
-            "home_goals": hg, "away_goals": ag, "source_line": line_no,\n            "archive_listed_kickoff_time": archive_kickoff_time
+            "home_goals": hg, "away_goals": ag, "source_line": line_no,
+            "archive_listed_kickoff_time": archive_kickoff_time
         })
     if len(matches) != 380:
         raise ValueError(f"{season}: expected 380 scored fixtures, found {len(matches)}")
