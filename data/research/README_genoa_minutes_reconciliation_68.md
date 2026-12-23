@@ -6,7 +6,7 @@ Branch: `kte-training-engines-test`
 
 - Main discrepancy register: `data/research/genoa_2023_24_minutes_reconciliation_register_68.csv`
 - External evidence ledger (44 reviewed cases): `data/research/genoa_2023_24_external_review_batches_1_5.csv`
-- Scoped certificate (35 rows; legacy filename): `data/research/genoa_2023_24_minutes_certification_25.csv`
+- Scoped certificate (39 rows; legacy filename): `data/research/genoa_2023_24_minutes_certification_25.csv`
 - Formal KVE audit: `data/research/kve_audits/KVE_Genoa_2023_24_minutes_certificate_35_audit.md`
 - Prior targeted validation: `data/research/genoa_2023_24_external_minutes_validation.json`
 - Final-eight evidence: `data/research/genoa_minutes_conflicts_lot7_8.csv`
@@ -20,7 +20,7 @@ Branch: `kte-training-engines-test`
 - Unique discrepancy key: `date|player_id|match_id`.
 - Main register: 68 rows, 68 unique keys.
 - External review ledger: 44 rows, 44 unique keys; all 44 keys exist in the main register.
-- Scoped certificate: 35 rows, 35 unique keys; all 35 keys exist in the ledger.
+- Scoped certificate: 39 rows, 39 unique keys; all 35 keys exist in the ledger.
 
 ## Minute interpretation
 
@@ -45,26 +45,26 @@ The main register preserves provider values and stores external references/statu
 
 The ledger contains exactly 44 unique keys. Its current outcome is:
 
-- 35 `RESOLVED_EXTERNAL_AGREEMENT`, represented in the scoped certificate.
-- 5 `PROVISIONAL_EXTERNAL_SUPPORTED`, not certified.
+- 39 `RESOLVED_EXTERNAL_AGREEMENT`, represented in the scoped certificate.
+- 1 `PROVISIONAL_EXTERNAL_SUPPORTED`, not certified.
 - 4 `PROVISIONAL_PROVIDER_CONFLICT`, not certified.
 
-Thus 35/44 (79.55%) of the reviewed cases have passed the narrow external credited-minute reconciliation threshold. The remaining nine are deliberately not certified.
+Thus 39/44 (88.64%) of the reviewed cases have passed the narrow external credited-minute reconciliation threshold. The remaining five are deliberately not certified.
 
-## Scoped KVE audit — 35-row certificate
+## Scoped KVE audit — 39-row certificate
 
 - Certificate path: `data/research/genoa_2023_24_minutes_certification_25.csv` (legacy filename; actual row count is 35).
-- KVE audit: `data/research/kve_audits/KVE_Genoa_2023_24_minutes_certificate_35_audit.md`.
+- KVE audit: `data/research/kve_audits/KVE_Genoa_2023_24_minutes_certificate_35_audit.md` (legacy report filename; current scope is 39 rows).
 - Decision: `PASS_WITH_WARNINGS` for the narrow certificate-integrity scope.
-- 35 unique certificate rows; all match a resolved key and exact external-minute reference in the ledger.
-- All 35 rows have high review confidence and `training_eligible=false`.
+- 39 unique certificate rows; all match a resolved key and exact external-minute reference in the ledger.
+- All 39 rows have high review confidence and `training_eligible=false`.
 - No row-level key, status, or minute-reference mismatch was detected.
 - Warnings: legacy filename suffix `_25`; previous documentation count inconsistencies (now corrected); and one certified row, Caleb Ekuban vs Salernitana (2024-01-21), retains a `2-3` minute interval rather than a single exact minute. Treat that case as a bounded interval, not an exact scalar. The filename is retained to avoid breaking references.
 - The audit is structural/referential; it does not re-fetch every cited source page or certify the full 858-row dataset.
 
 ## Remaining scope
 
-The 68-key master register contains 33 keys outside the 35-row certificate: nine reviewed but still provisional/conflicted cases, plus 24 other cases (15 earlier external references and nine cases documented in corrected lot 4 / lot 7 evidence). These remain outside the 35-row certificate and require separate review before any broader season-level certification.
+The 68-key master register contains 33 keys outside the 39-row certificate: nine reviewed but still provisional/conflicted cases, plus 24 other cases (15 earlier external references and nine cases documented in corrected lot 4 / lot 7 evidence). These remain outside the 35-row certificate and require separate review before any broader season-level certification.
 
 ## Corrected lot 4 and final eight
 
@@ -79,5 +79,5 @@ The 68-key master register contains 33 keys outside the 35-row certificate: nine
 - No KPE/KTE training.
 - No Neon writes.
 - No deployment or production certification.
-- The 35 certified values are limited to external credited-minute reconciliation for those exact player-match keys. They do not certify all 858 player-match rows, the 68 discrepancies as a whole, upstream providers, other statistical fields, or the full Genoa season archive.
+- The 39 certified values are limited to external credited-minute reconciliation for those exact player-match keys. They do not certify all 858 player-match rows, the 68 discrepancies as a whole, upstream providers, other statistical fields, or the full Genoa season archive.
 - `training_eligible=false` remains in force for every row in the certificate.
