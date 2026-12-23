@@ -59,4 +59,13 @@ The companion ledger contains exactly 44 unique keys, all present in the main 68
 - No production certification.
 - The 26 externally agreed working values are review decisions, not permission to alter source records or train.
 
+## Scoped KVE certification — 25 external minute reconciliations
+
+- Certificate register: `data/research/genoa_2023_24_minutes_certification_25.csv`.
+- Exactly 25 rows previously marked `RESOLVED_EXTERNAL_AGREEMENT` in the five-batch evidence ledger were promoted to `CERTIFIED_EXTERNAL_RECONCILIATION` for the narrow purpose of external credited-minute reconciliation.
+- The certificate preserves the original SoccerData reconstruction and Bzzoiro raw minutes, the selected external reference, the source names, confidence and review note for every key.
+- Certification scope is strictly limited to reconciliation of these 25 player-match minute records. It does not certify all 858 player-match rows, the 68 discrepancies as a whole, the upstream providers, the full KPE dataset, or the Genoa season archive.
+- `training_eligible=false` for every certified row. No raw value is overwritten; no merge, KPE/KTE training, Neon write, or production certification is authorized by this certificate.
+- The remaining 19 rows from the 44-case review remain provisional or conflicted; the 15 earlier references and 9 prior lot 4/lot 7 cases remain outside this 25-row certificate.
+
 This is a complete 68-key discrepancy inventory and an external-review record for all 44 formerly pending cases. It is not a claim that all 68 minute values are production-certified.
