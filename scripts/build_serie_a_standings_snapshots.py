@@ -156,6 +156,11 @@ def main():
     for season in args.seasons:
         path=root/season/"italy"/"raw"/f"openfootball_serie_a_{season}.txt"
         matches=parse_archive(path,season)
+        for m in matches:
+            calendar.append({**m, "scheduled_date": "", "kickoff_time": "",
+                "actual_played_date": m["date"], "status": "PLAYED_FINAL",
+                "score": str(m["home_goals"]) + "-" + str(m["away_goals"]),
+                "schedule_metadata_status": "NOT_PRESENT_IN_RAW_SOURCE"})
         groups=defaultdict(list)
         for m in matches: groups[(m["round"],m["occurrence"])].append(m)
         first_group={}
