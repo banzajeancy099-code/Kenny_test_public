@@ -59,3 +59,8 @@ Ce traitement est une reconstruction descriptive des classements, pas un entraî
 
 ## Horaires visibles dans les archives de résultats — distinction importante
 Le générateur conserve désormais, séparément, le champ `archive_listed_kickoff_time` lorsqu'une heure figure dans la ligne OpenFootball d'un résultat. Ce champ n'est ni la date initialement prévue ni une preuve de la première programmation officielle. Les champs `scheduled_date` et `kickoff_time` restent vides tant qu'une communication officielle datée n'a pas été rapprochée du match. Le nom de champ `archive_listed_kickoff_time` préserve la provenance et évite de présenter une heure de l'archive de résultats comme l'historique officiel de programmation.
+
+
+## OpenFootball kickoff-time parsing correction
+
+The source prints a kickoff time once for a same-date kickoff group; subsequent fixture rows in that group may omit the repeated time. The parser carries the latest explicit time forward only until the next date heading, and records `archive_kickoff_time_source` as `EXPLICIT_LINE` or `INHERITED_SAME_DATE_GROUP`. This recovers archive-listed match kickoff times; it does not establish the original pre-season schedule date/time. The original schedule fields remain separate and blank until supported by dated official schedule notices.
