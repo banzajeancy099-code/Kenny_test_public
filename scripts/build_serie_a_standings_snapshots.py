@@ -47,12 +47,14 @@ def parse_archive(path: Path, season: str):
             continue
         m = V_RE.match(line)
         if m:
-            archive_kickoff_time = m.group(1) or ""\n            home, away, hg, ag = m.group(2).strip(), m.group(3).strip(), int(m.group(4)), int(m.group(5))
+            archive_kickoff_time = m.group(1) or ""
+            home, away, hg, ag = m.group(2).strip(), m.group(3).strip(), int(m.group(4)), int(m.group(5))
         else:
             m = SCORE_RE.match(line)
             if not m:
                 continue
-            archive_kickoff_time = m.group(1) or ""\n            home, hg, ag, away = m.group(2).strip(), int(m.group(3)), int(m.group(4)), m.group(5).strip()
+            archive_kickoff_time = m.group(1) or ""
+            home, hg, ag, away = m.group(2).strip(), int(m.group(3)), int(m.group(4)), m.group(5).strip()
         matches.append({
             "season": season, "round": current_round, "occurrence": occurrence,
             "date": current_date.isoformat(), "home": home, "away": away,
