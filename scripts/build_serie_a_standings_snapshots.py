@@ -7,6 +7,8 @@ plus a separate register of later blocks (postponed/rescheduled candidates).
 No training, database writes, odds, or H2H predictor features.
 """
 from __future__ import annotations
+
+# Calendar audit: archive-listed kickoff times are not official initial scheduling evidence.
 import argparse, csv, re, json
 from collections import defaultdict
 from datetime import date
