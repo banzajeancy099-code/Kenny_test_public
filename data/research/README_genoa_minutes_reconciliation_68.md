@@ -20,7 +20,7 @@ Branch: `kte-training-engines-test`
 - Unique discrepancy key: `date|player_id|match_id`.
 - Main register: 68 rows, 68 unique keys.
 - External review ledger: 44 rows, 44 unique keys; all 44 keys exist in the main register.
-- Scoped certificate: 44 rows, 44 unique keys; all 42 keys exist in the ledger.
+- Scoped certificate: 44 rows, 44 unique keys; all 44 keys exist in the ledger.
 
 ## Minute interpretation
 
@@ -32,9 +32,9 @@ The main register preserves provider values and stores external references/statu
 
 | Status | Rows | Interpretation |
 |---|---:|---|
-| `RESOLVED_EXTERNAL_AGREEMENT` | 43 | External working value recorded as resolved in the master register. |
-| `PROVISIONAL_EXTERNAL_SUPPORTED` | 5 | External support exists, but the case is not certified. |
-| `PROVISIONAL_PROVIDER_CONFLICT` | 2 | Provider/source disagreement remains. |
+| `RESOLVED_EXTERNAL_AGREEMENT` | 45 | External working value recorded as resolved in the master register. |
+| `PROVISIONAL_EXTERNAL_SUPPORTED` | 4 | External support exists, but the case is not certified. |
+| `PROVISIONAL_PROVIDER_CONFLICT` | 1 | Provider/source disagreement remains. |
 | `EXTERNAL_REFERENCE_AVAILABLE_NOT_CERTIFIED` | 15 | Earlier external references have not been re-arbitrated into the certificate. |
 | `PROVISIONAL_ONE_MINUTE_CONVENTION` | 1 | One-minute convention remains open. |
 | `PROVISIONAL_CLOCK_CONVENTION` | 1 | Late-clock convention remains open. |
@@ -91,7 +91,7 @@ Additional official and independent match sources were checked for all five. The
 - Vásquez vs Frosinone (2023-11-26): RÉCORD reports entry 88'/9 minutes; FBref 3; official sheet confirms event but not the credited-minute rule.
 - Vogliacco vs Juventus (2023-12-15): entry 84' confirmed by Juventus, Sky Sports, Le Figaro and la Repubblica; FBref 7 vs StatMuse 4.
 
-The two remaining provisional cases are Matturro vs Verona (Opta 4; FBref/StatMuse 5; Bzzoiro 9) and Vogliacco vs Juventus (Opta 6; FBref 7; StatMuse 4). Certificate remains at 44 rows and 44/44 reviewed cases resolved (100%). No raw values were overwritten and no training authorization is implied.
+The two cases previously provisional—Matturro vs Verona and Vogliacco vs Juventus—were subsequently resolved by Opta/Torlytics agreement. Certificate now contains 44 rows and 44/44 reviewed cases are resolved (100%). No raw values were overwritten and no training authorization is implied.
 
 ## Second adjudication pass — Opta/Stats Perform player-minute data (2026-12-23)
 
@@ -101,7 +101,7 @@ An Opta/Stats Perform Genoa season appearance table published by Bologna FC prov
 - Ekuban vs Atalanta: Opta + FBref + FootballNation + SoBase = 89 minutes; Torlytics = 90.
 - Vásquez vs Frosinone: Opta + SoBase = 2 minutes; FBref = 3; RÉCORD = 9.
 
-Matturro vs Verona remains provisional (Opta 4; FBref/StatMuse 5; Bzzoiro 9). Vogliacco vs Juventus remains provisional (Opta 6; FBref 7; StatMuse 4). The 44-case ledger now has 42 resolved and 2 provisional cases; the certificate contains 42 rows (95.45%). No raw provider value was overwritten; all 44 certificate rows remain `training_eligible=false`.
+Matturro vs Verona and Vogliacco vs Juventus were subsequently resolved in the third adjudication pass below. The 44-case ledger and certificate now contain 44 resolved cases (100%). No raw provider value was overwritten; all 44 certificate rows remain `training_eligible=false`.
 
 
 ## Third adjudication pass — final two cases resolved (2026-12-23)
