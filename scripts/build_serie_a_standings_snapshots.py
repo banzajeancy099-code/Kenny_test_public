@@ -16,8 +16,8 @@ MONTHS = {m:i for i,m in enumerate(
     ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"], 1)}
 DATE_RE = re.compile(r"^\s*(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)\s+(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+(\d{1,2})(?:\s+(\d{4}))?\s*$")
 ROUND_RE = re.compile(r"^\s*[▪•]\s*(?:Matchday|Regular Season)\s*[- ]\s*(\d+)\s*$", re.I)
-V_RE = re.compile(r"^\s*(?:\d{1,2}:\d{2}\s+)?(.+?)\s+v\s+(.+?)\s+(\d+)-(\d+)(?:\s+\([^)]*\))?\s*$")
-SCORE_RE = re.compile(r"^\s*(?:\d{1,2}:\d{2}\s+)?(.+?)\s+(\d+)-(\d+)(?:\s+\([^)]*\))?\s+(.+?)\s*$")
+V_RE = re.compile(r"^\s*(?:(\d{1,2}:\d{2})\s+)?(.+?)\s+v\s+(.+?)\s+(\d+)-(\d+)(?:\s+\([^)]*\))?\s*$")
+SCORE_RE = re.compile(r"^\s*(?:(\d{1,2}:\d{2})\s+)?(.+?)\s+(\d+)-(\d+)(?:\s+\([^)]*\))?\s+(.+?)\s*$")
 
 def parse_archive(path: Path, season: str):
     start_year = int(season[:4])
@@ -47,16 +47,16 @@ def parse_archive(path: Path, season: str):
             continue
         m = V_RE.match(line)
         if m:
-            home, away, hg, ag = m.group(1).strip(), m.group(2).strip(), int(m.group(3)), int(m.group(4))
+            archive_kickoff_time = m.group(1) or ""\n            home, away, hg, ag = m.group(2).strip(), m.group(3).strip(), int(m.group(4)), int(m.group(5))
         else:
             m = SCORE_RE.match(line)
             if not m:
                 continue
-            home, hg, ag, away = m.group(1).strip(), int(m.group(2)), int(m.group(3)), m.group(4).strip()
+            archive_kickoff_time = m.group(1) or ""\n            home, hg, ag, away = m.group(2).strip(), int(m.group(3)), int(m.group(4)), m.group(5).strip()
         matches.append({
             "season": season, "round": current_round, "occurrence": occurrence,
             "date": current_date.isoformat(), "home": home, "away": away,
-            "home_goals": hg, "away_goals": ag, "source_line": line_no
+            "home_goals": hg, "away_goals": ag, "source_line": line_no,\n            "archive_listed_kickoff_time": archive_kickoff_time
         })
     if len(matches) != 380:
         raise ValueError(f"{season}: expected 380 scored fixtures, found {len(matches)}")
