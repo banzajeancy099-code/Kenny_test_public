@@ -39,6 +39,11 @@ An external value is not automatically ground truth. If independent sources disa
 | `EXTERNAL_REFERENCE_AVAILABLE_NOT_CERTIFIED` | 15 | Earlier external references remain documented but have not yet been re-arbitrated in the five new batches. |
 | **Total** | **68** | **No row is silently overwritten.** |
 
+
+## Five-batch external review result
+
+The companion ledger contains exactly 44 unique keys, all present in the main 68-row register, with no duplicates or missing matches. Across those 44 newly reviewed cases, the recorded outcomes are 25 externally agreed working values, 14 externally supported provisional values, and 5 provider/convention conflicts retained without forced resolution. The remaining 24 rows in the 68-key register are the 15 earlier references not yet re-arbitrated and the 9 cases previously documented in the corrected lot 4 / lot 7 evidence.
+
 ## Corrected lot 4 and final eight
 
 - Corrected lot 4 replacement is Alan Matturro vs Bologna (2024-01-05), retained once as provisional.
