@@ -41,8 +41,9 @@ The repository's comparison audit JSON independently records 858 matched identit
 ## Current state
 
 - 1 row: `RESOLVED_EXTERNAL_AGREEMENT` (Ankeye vs Sassuolo).
-- 7 rows: provisional or unresolved from lot 7 / corrected lot 4.
-- 15 rows: external reference available but not certified.
+- 8 rows: the lot 7 cases (6 provisional, 1 externally resolved, 1 unresolved).
+- 1 additional row: corrected lot 4 replacement, Alan Matturro vs Bologna (provisional).
+- 15 rows: earlier external references available but not certified.
 - 44 rows: pending an individual external re-check.
 
 These categories overlap conceptually only in the source evidence history; each row has exactly one current status in the CSV. A working reference is not a certified final value.
