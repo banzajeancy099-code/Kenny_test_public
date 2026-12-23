@@ -28,6 +28,7 @@ def parse_archive(path: Path, season: str):
     current_round = None
     occurrence = 0
     current_date = None
+    current_archive_kickoff_time = ""
     matches = []
     for line_no, line in enumerate(path.read_text(encoding="utf-8-sig").splitlines(), 1):
         rm = ROUND_RE.match(line)
@@ -44,24 +45,34 @@ def parse_archive(path: Path, season: str):
                 current_year += 1
             last_month = month
             current_date = date(current_year, month, day)
+            current_archive_kickoff_time = ""
             continue
         if current_round is None or current_date is None:
             continue
         m = V_RE.match(line)
         if m:
-            archive_kickoff_time = m.group(1) or ""
+            explicit_archive_kickoff_time = m.group(1) or ""
+            if explicit_archive_kickoff_time:
+                current_archive_kickoff_time = explicit_archive_kickoff_time
+            archive_kickoff_time = current_archive_kickoff_time
+            archive_kickoff_time_source = "EXPLICIT_LINE" if explicit_archive_kickoff_time else ("INHERITED_SAME_DATE_GROUP" if archive_kickoff_time else "UNAVAILABLE")
             home, away, hg, ag = m.group(2).strip(), m.group(3).strip(), int(m.group(4)), int(m.group(5))
         else:
             m = SCORE_RE.match(line)
             if not m:
                 continue
-            archive_kickoff_time = m.group(1) or ""
+            explicit_archive_kickoff_time = m.group(1) or ""
+            if explicit_archive_kickoff_time:
+                current_archive_kickoff_time = explicit_archive_kickoff_time
+            archive_kickoff_time = current_archive_kickoff_time
+            archive_kickoff_time_source = "EXPLICIT_LINE" if explicit_archive_kickoff_time else ("INHERITED_SAME_DATE_GROUP" if archive_kickoff_time else "UNAVAILABLE")
             home, hg, ag, away = m.group(2).strip(), int(m.group(3)), int(m.group(4)), m.group(5).strip()
         matches.append({
             "season": season, "round": current_round, "occurrence": occurrence,
             "date": current_date.isoformat(), "home": home, "away": away,
             "home_goals": hg, "away_goals": ag, "source_line": line_no,
-            "archive_listed_kickoff_time": archive_kickoff_time
+            "archive_listed_kickoff_time": archive_kickoff_time,
+            "archive_kickoff_time_source": archive_kickoff_time_source
         })
     if len(matches) != 380:
         raise ValueError(f"{season}: expected 380 scored fixtures, found {len(matches)}")
