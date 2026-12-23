@@ -81,3 +81,15 @@ The 68-key master register contains 29 keys outside the 39-row certificate: five
 - No deployment or production certification.
 - The 39 certified values are limited to external credited-minute reconciliation for those exact player-match keys. They do not certify all 858 player-match rows, the 68 discrepancies as a whole, upstream providers, other statistical fields, or the full Genoa season archive.
 - `training_eligible=false` remains in force for every row in the certificate.
+
+## Supplemental re-review of the five remaining provisional cases (2026-12-23)
+
+Additional official and independent match sources were checked for all five. They corroborate substitution events, but do not settle every credited-minute discrepancy; none was promoted into the certificate:
+
+- Matturro vs Verona (2023-11-10): entry 86' confirmed by Lega Serie A official chronology, DataSport and Mundo Deportivo; FBref 5 vs other recorded 4/9.
+- Malinovskyi vs Lecce (2023-09-22): entry 89' confirmed by US Lecce and Mundo Deportivo; FBref 2 vs Torlytics 1.
+- Ekuban vs Atalanta (2023-10-22): exit 90+3 confirmed by BDFutbol, la Repubblica, DataSport and BetaPi Live; FBref 89 vs Torlytics 90.
+- Vásquez vs Frosinone (2023-11-26): RÉCORD reports entry 88'/9 minutes; FBref 3; official sheet confirms event but not the credited-minute rule.
+- Vogliacco vs Juventus (2023-12-15): entry 84' confirmed by Juventus, Sky Sports, Le Figaro and la Repubblica; FBref 7 vs StatMuse 4.
+
+These five remain provisional. Certificate remains at 39 rows and 39/44 reviewed cases resolved (88.64%). No raw values were overwritten and no training authorization is implied.
