@@ -59,7 +59,7 @@ Thus 35/44 (79.55%) of the reviewed cases have passed the narrow external credit
 - 35 unique certificate rows; all match a resolved key and exact external-minute reference in the ledger.
 - All 35 rows have high review confidence and `training_eligible=false`.
 - No row-level key, status, or minute-reference mismatch was detected.
-- Warnings: legacy filename suffix `_25` and previous documentation count inconsistencies. The filename is retained to avoid breaking references.
+- Warnings: legacy filename suffix `_25`; previous documentation count inconsistencies (now corrected); and one certified row, Caleb Ekuban vs Salernitana (2024-01-21), retains a `2-3` minute interval rather than a single exact minute. Treat that case as a bounded interval, not an exact scalar. The filename is retained to avoid breaking references.
 - The audit is structural/referential; it does not re-fetch every cited source page or certify the full 858-row dataset.
 
 ## Remaining scope
