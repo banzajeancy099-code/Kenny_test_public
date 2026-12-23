@@ -2,7 +2,7 @@
 """Build dated Serie A standings snapshots without counting unplayed fixtures.
 
 Input: preserved OpenFootball TXT result archives.
-Output: overall, home, away standings after each round's first scheduled block,
+Output: overall, home, away standings at the completion date of each round,
 plus a separate register of later blocks (postponed/rescheduled candidates).
 No training, database writes, odds, or H2H predictor features.
 """
@@ -88,21 +88,61 @@ def make_table(all_matches, teams, venue, season, round_no, cutoff, final=False)
     rows=[]
     for team in teams:
         s=stats_for(eligible, team, venue)
-        rows.append({"season":season,"snapshot_round":round_no,"as_of_date":cutoff,
-          "table_type":venue,"team":team,**s,
-          "ranking_basis":"FINAL_OFFICIAL_TIEBREAK_REVIEW_REQUIRED" if final else "PROVISIONAL_POINTS_GD_GF"})
-    # Interim snapshots use points, overall goal difference and goals scored.
-    # Final official head-to-head rules are recorded separately and must not be
-    # silently simulated as an intermediate ranking or resolved by alphabetic order.
-    rows.sort(key=lambda r:(-r["points"],-r["gd"],-r["gf"],r["team"].casefold()))
-    prior=None; rank=0
-    for i,row in enumerate(rows,1):
-        key=(row["points"],row["gd"],row["gf"])
-        if key != prior: rank=i
-        row["position_provisional"]=rank
-        row["tie_status"]="TIED_ON_PTS_GD_GF" if sum(
-            1 for x in rows if (x["points"],x["gd"],x["gf"])==key)>1 else "CLEAR_ON_PTS_GD_GF"
-        prior=key
+        row={"season":season,"snapshot_round":round_no,"as_of_date":cutoff,
+             "table_type":venue,"team":team,**s}
+        if final and venue == "overall":
+            row["h2h_points"] = 0
+            row["h2h_gd"] = 0
+            row["ranking_basis"] = "FIGC_CLASSIFICA_AVULSA"
+        else:
+            row["ranking_basis"] = "PROVISIONAL_POINTS_GD_GF"
+        rows.append(row)
+
+    if final and venue == "overall":
+        by_points=defaultdict(list)
+        for row in rows:
+            by_points[row["points"]].append(row)
+        for tied in by_points.values():
+            if len(tied) < 2:
+                continue
+            group={r["team"] for r in tied}
+            for row in tied:
+                direct=[m for m in eligible if m["home"] in group and m["away"] in group
+                        and (m["home"] == row["team"] or m["away"] == row["team"])]
+                hp=0; hgf=0; hga=0
+                for m in direct:
+                    if m["home"] == row["team"]:
+                        gf,ga=m["home_goals"],m["away_goals"]
+                    else:
+                        gf,ga=m["away_goals"],m["home_goals"]
+                    hgf += gf; hga += ga
+                    if gf > ga: hp += 3
+                    elif gf == ga: hp += 1
+                row["h2h_points"]=hp
+                row["h2h_gd"]=hgf-hga
+        rows.sort(key=lambda r:(-r["points"],-r["h2h_points"],-r["h2h_gd"],
+                                -r["gd"],-r["gf"],r["team"].casefold()))
+        rank_key=lambda r:(r["points"],r["h2h_points"],r["h2h_gd"],r["gd"],r["gf"])
+        prior=None; rank=0
+        for i,row in enumerate(rows,1):
+            key=rank_key(row)
+            if key != prior: rank=i
+            row["position_provisional"]=rank
+            row["tie_status"]=("TIED_AFTER_OFFICIAL_CRITERIA_DRAW_REQUIRED"
+                               if sum(1 for x in rows if rank_key(x)==key)>1
+                               else "RESOLVED_BY_OFFICIAL_CRITERIA")
+            prior=key
+    else:
+        rows.sort(key=lambda r:(-r["points"],-r["gd"],-r["gf"],r["team"].casefold()))
+        prior=None; rank=0
+        for i,row in enumerate(rows,1):
+            key=(row["points"],row["gd"],row["gf"])
+            if key != prior: rank=i
+            row["position_provisional"]=rank
+            row["tie_status"]=("TIED_ON_PTS_GD_GF" if sum(
+                1 for x in rows if (x["points"],x["gd"],x["gf"])==key)>1
+                else "CLEAR_ON_PTS_GD_GF")
+            prior=key
     return rows
 
 def main():
@@ -135,7 +175,7 @@ def main():
             # Serie A result actually played by that date, but never a future
             # fixture. Thus an earlier-round recovery is included only from
             # its real played date onward.
-            cutoff=max(m["date"] for m in matches if m["round"] == rnd)
+            cutoff=last_date if rnd == 38 else max(m["date"] for m in matches if m["round"] == rnd)
             for venue, target in [("overall",overall),("home",home),("away",away)]:
                 target.extend(make_table(matches,all_teams,venue,season,rnd,cutoff,final=(rnd==38)))
         reports[season]={"matches":len(matches),"clubs":len(all_teams),
@@ -155,7 +195,7 @@ def main():
       "snapshot_policy":"For each round, the snapshot date is the actual played date of the last fixture assigned to that round. It includes every league fixture actually played on or before that date, irrespective of its originally assigned round, and excludes every fixture played later. A postponed fixture therefore enters only from its real played date onward.",
       "postponement_policy":"A later source block is kept in a separate candidate register and its match contributes only from its actual played date. Earlier snapshots are not backfilled.",
       "interim_tiebreak":"Points, overall goal difference, goals scored; unresolved ties remain explicitly tied. This is a provisional snapshot ordering, not a claim that final-season head-to-head criteria are already decidable.",
-      "final_tiebreak":"Official season-specific FIGC/Lega rules must be applied to final positions. The source register preserves head-to-head results separately; no random draw is invented.",
+      "final_tiebreak":"Overall final table applies FIGC classifica avulsa: direct-match points, direct-match goal difference, overall goal difference, goals scored. Remaining exact ties are explicitly unresolved for the required draw; title and 17th/18th-place playoff outcomes remain separate sporting decisions. No draw or playoff result is invented.",
       "controls":{"odds":False,"H2H_predictor_features":False,"friendlies_or_cups":False,"training":False,"Neon_writes":False,"deployment":False}}
     (out/"standings_build_report.json").write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n")
     print(json.dumps(report,ensure_ascii=False,indent=2))
