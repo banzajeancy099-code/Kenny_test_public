@@ -128,11 +128,14 @@ def main():
         all_teams=sorted({m["home"] for m in matches}|{m["away"] for m in matches})
         last_date=max(m["date"] for m in matches)
         for rnd in range(1,39):
-            # Snapshot at the end of the first scheduled block for that round.
-            cutoff=max(m["date"] for m in first_group[rnd])
-            # Round 38 is the final championship snapshot, including any late
-            # rescheduled fixture from an earlier round.
-            if rnd == 38: cutoff=last_date
+            # Snapshot only when every fixture assigned to this matchday has
+            # actually been played. This may be later than the first source
+            # block when postponed fixtures are listed in a later block.
+            # The table is a chronological "as of" snapshot: it includes every
+            # Serie A result actually played by that date, but never a future
+            # fixture. Thus an earlier-round recovery is included only from
+            # its real played date onward.
+            cutoff=max(m["date"] for m in matches if m["round"] == rnd)
             for venue, target in [("overall",overall),("home",home),("away",away)]:
                 target.extend(make_table(matches,all_teams,venue,season,rnd,cutoff,final=(rnd==38)))
         reports[season]={"matches":len(matches),"clubs":len(all_teams),
