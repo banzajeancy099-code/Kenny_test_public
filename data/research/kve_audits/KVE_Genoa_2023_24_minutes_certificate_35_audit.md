@@ -104,3 +104,13 @@ The 38-match Bzzoiro shotmap archive contains 87 goal markers against 90 goals i
 - No KPE/KTE training, Neon write, migration, deployment or production certification is authorized.
 
 **Final KVE decision:** PASS_WITH_WARNINGS for the 44-row external credited-minute certificate structure only. The whole 858-row Genoa dataset, the 68 discrepancy register, all statistical semantics, the H-3 cutoff and the complete event feed remain uncertified.
+
+
+## External review of the 3-goal shotmap coverage gap
+
+The 38-match Bzzoiro shotmap archive contains 87 goal markers against 90 goals in the final-score ledger. A fixture-level review identifies the entire three-goal difference in two matches:
+
+- Genoa 0–1 AC Milan (2023-10-07): Pulisic scored at 87'; AC Milan's official match report confirms the goal, while the Bzzoiro shotmap has zero goal markers for the fixture.
+- Atalanta 2–0 Genoa (2023-10-22): Lookman scored at 68' and Éderson in stoppage time; Atalanta's official report and ANSA confirm both goals, while the Bzzoiro shotmap has zero goal markers for the fixture.
+
+The score and identities of the three goals are externally corroborated. The raw shotmap coverage remains incomplete; no synthetic shotmap records have been inserted. See `data/research/genoa_2023_24_shotmap_goal_gap_external_review.csv`. This does not complete the full 38-match event audit (substitutions, cards, VAR and all other events remain to be checked).
