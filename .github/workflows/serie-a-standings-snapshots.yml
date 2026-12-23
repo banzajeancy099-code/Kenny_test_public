@@ -38,11 +38,11 @@ jobs:
           assert len(calendar)==1140, len(calendar)
           assert len({(r["season"],r["round"],r["home"],r["away"]) for r in calendar})==1140
           assert all(r["status"]=="PLAYED_FINAL" and r["actual_played_date"] for r in calendar)
-          assert all("archive_listed_kickoff_time" in r for r in calendar)
+          assert all("archive_group_kickoff_time" in r for r in calendar)
           assert all("archive_kickoff_time_source" in r for r in calendar)
-          assert all(r["archive_listed_kickoff_time"] for r in calendar), "Unresolved archive kickoff time"
+          assert all(r["archive_group_kickoff_time"] for r in calendar), "Unresolved archive kickoff time"
           assert all(r["archive_kickoff_time_source"] in {"EXPLICIT_LINE", "INHERITED_SAME_DATE_GROUP"} for r in calendar)
-          print("Recovered archive kickoff times:", sum(bool(r["archive_listed_kickoff_time"]) for r in calendar), "/ 1,140")
+          print("Recovered archive kickoff times:", sum(bool(r["archive_group_kickoff_time"]) for r in calendar), "/ 1,140")
           print("Inherited within date groups:", sum(r["archive_kickoff_time_source"] == "INHERITED_SAME_DATE_GROUP" for r in calendar))
           assert all(not r["scheduled_date"] and not r["kickoff_time"] for r in calendar)
           print("PASS: standings coverage and 1,140 unique played fixtures; unavailable schedule metadata left blank")
