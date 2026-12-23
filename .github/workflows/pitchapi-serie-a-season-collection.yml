@@ -38,7 +38,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: pitchapi-serie-a-${{ inputs.season }}-collection
+          name: pitchapi-serie-a-2025-2026-collection
           path: pitchapi_serie_a_output/
           if-no-files-found: ignore
           retention-days: 30
