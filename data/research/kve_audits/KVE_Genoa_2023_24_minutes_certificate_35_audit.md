@@ -15,7 +15,7 @@
 | Certificate (44 rows; legacy filename suffix `_25`) | `data/research/genoa_2023_24_minutes_certification_25.csv` | `481656faee4e2cc92be740ee49eff7debe622248` |
 | External review ledger | `data/research/genoa_2023_24_external_review_batches_1_5.csv` | `56bf417e7c7403d3fedcaa776b8994399c80eeb5` |
 | Main 68-key discrepancy register | `data/research/genoa_2023_24_minutes_reconciliation_register_68.csv` | `f3cfc5560ce8a454ebd8e05ce128550b8749d020` |
-| README current snapshot | `data/research/README_genoa_minutes_reconciliation_68.md` | `fe7d0bf50e731471796d3c560d6912c01b7d0285` |
+| README current snapshot | `data/research/README_genoa_minutes_reconciliation_68.md` | `238b437bca4d1ab481683e64518be26707ddbcaa` |
 
 ## Formal checks
 
