@@ -1,0 +1,157 @@
+#!/usr/bin/env python3
+"""Build dated Serie A standings snapshots without counting unplayed fixtures.
+
+Input: preserved OpenFootball TXT result archives.
+Output: overall, home, away standings after each round's first scheduled block,
+plus a separate register of later blocks (postponed/rescheduled candidates).
+No training, database writes, odds, or H2H predictor features.
+"""
+from __future__ import annotations
+import argparse, csv, re, json
+from collections import defaultdict
+from datetime import date
+from pathlib import Path
+
+MONTHS = {m:i for i,m in enumerate(
+    ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"], 1)}
+DATE_RE = re.compile(r"^\s*(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)\s+(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+(\d{1,2})\s*$")
+ROUND_RE = re.compile(r"^\s*[▪•]\s*(?:Matchday|Regular Season)\s*[- ]\s*(\d+)\s*$", re.I)
+V_RE = re.compile(r"^\s*(?:\d{1,2}:\d{2}\s+)?(.+?)\s+v\s+(.+?)\s+(\d+)-(\d+)(?:\s+\([^)]*\))?\s*$")
+SCORE_RE = re.compile(r"^\s*(?:\d{1,2}:\d{2}\s+)?(.+?)\s+(\d+)-(\d+)(?:\s+\([^)]*\))?\s+(.+?)\s*$")
+
+def parse_archive(path: Path, season: str):
+    start_year = int(season[:4])
+    current_year = start_year
+    last_month = None
+    current_round = None
+    occurrence = 0
+    current_date = None
+    matches = []
+    for line_no, line in enumerate(path.read_text(encoding="utf-8-sig").splitlines(), 1):
+        rm = ROUND_RE.match(line)
+        if rm:
+            current_round = int(rm.group(1))
+            occurrence += 1
+            continue
+        dm = DATE_RE.match(line)
+        if dm:
+            month, day = MONTHS[dm.group(1)], int(dm.group(2))
+            if last_month is not None and month < last_month:
+                current_year += 1
+            last_month = month
+            current_date = date(current_year, month, day)
+            continue
+        if current_round is None or current_date is None:
+            continue
+        m = V_RE.match(line)
+        if m:
+            home, away, hg, ag = m.group(1).strip(), m.group(2).strip(), int(m.group(3)), int(m.group(4))
+        else:
+            m = SCORE_RE.match(line)
+            if not m:
+                continue
+            home, hg, ag, away = m.group(1).strip(), int(m.group(2)), int(m.group(3)), m.group(4).strip()
+        matches.append({
+            "season": season, "round": current_round, "occurrence": occurrence,
+            "date": current_date.isoformat(), "home": home, "away": away,
+            "home_goals": hg, "away_goals": ag, "source_line": line_no
+        })
+    if len(matches) != 380:
+        raise ValueError(f"{season}: expected 380 scored fixtures, found {len(matches)}")
+    teams = {m["home"] for m in matches} | {m["away"] for m in matches}
+    rounds = {m["round"] for m in matches}
+    if len(teams) != 20 or rounds != set(range(1,39)):
+        raise ValueError(f"{season}: invalid structure teams={len(teams)}, rounds={sorted(rounds)}")
+    return matches
+
+def stats_for(matches, team, venue):
+    played=won=drawn=lost=gf=ga=points=0
+    for m in matches:
+        is_home = m["home"] == team
+        is_away = m["away"] == team
+        if not (is_home or is_away): continue
+        if venue == "home" and not is_home: continue
+        if venue == "away" and not is_away: continue
+        scored = m["home_goals"] if is_home else m["away_goals"]
+        conceded = m["away_goals"] if is_home else m["home_goals"]
+        played += 1; gf += scored; ga += conceded
+        if scored > conceded: won += 1; points += 3
+        elif scored == conceded: drawn += 1; points += 1
+        else: lost += 1
+    return {"played":played,"won":won,"drawn":drawn,"lost":lost,
+            "gf":gf,"ga":ga,"gd":gf-ga,"points":points}
+
+def make_table(all_matches, teams, venue, season, round_no, cutoff, final=False):
+    eligible = [m for m in all_matches if m["date"] <= cutoff]
+    rows=[]
+    for team in teams:
+        s=stats_for(eligible, team, venue)
+        rows.append({"season":season,"snapshot_round":round_no,"as_of_date":cutoff,
+          "table_type":venue,"team":team,**s,
+          "ranking_basis":"FINAL_OFFICIAL_TIEBREAK_REVIEW_REQUIRED" if final else "PROVISIONAL_POINTS_GD_GF"})
+    # Interim snapshots use points, overall goal difference and goals scored.
+    # Final official head-to-head rules are recorded separately and must not be
+    # silently simulated as an intermediate ranking or resolved by alphabetic order.
+    rows.sort(key=lambda r:(-r["points"],-r["gd"],-r["gf"],r["team"].casefold()))
+    prior=None; rank=0
+    for i,row in enumerate(rows,1):
+        key=(row["points"],row["gd"],row["gf"])
+        if key != prior: rank=i
+        row["position_provisional"]=rank
+        row["tie_status"]="TIED_ON_PTS_GD_GF" if sum(
+            1 for x in rows if (x["points"],x["gd"],x["gf"])==key)>1 else "CLEAR_ON_PTS_GD_GF"
+        prior=key
+    return rows
+
+def main():
+    ap=argparse.ArgumentParser()
+    ap.add_argument("--root",default="data/training")
+    ap.add_argument("--out",default="artifacts/serie_a_standings")
+    ap.add_argument("--seasons",nargs="+",default=["2023-24","2024-25","2025-26"])
+    args=ap.parse_args()
+    root=Path(args.root); out=Path(args.out); out.mkdir(parents=True,exist_ok=True)
+    overall=[]; home=[]; away=[]; delayed=[]; reports={}
+    for season in args.seasons:
+        path=root/season/"italy"/"raw"/f"openfootball_serie_a_{season}.txt"
+        matches=parse_archive(path,season)
+        groups=defaultdict(list)
+        for m in matches: groups[(m["round"],m["occurrence"])].append(m)
+        first_group={}
+        for (rnd,occ), group in groups.items():
+            first_group.setdefault(rnd, group)
+            if group is not first_group[rnd]:
+                for m in group:
+                    delayed.append({**m,"classification":"RESCHEDULED_OR_SPLIT_ROUND_CANDIDATE",
+                      "counted_from":m["date"],"not_counted_before_played":True})
+        all_teams=sorted({m["home"] for m in matches}|{m["away"] for m in matches})
+        last_date=max(m["date"] for m in matches)
+        for rnd in range(1,39):
+            # Snapshot at the end of the first scheduled block for that round.
+            cutoff=max(m["date"] for m in first_group[rnd])
+            # Round 38 is the final championship snapshot, including any late
+            # rescheduled fixture from an earlier round.
+            if rnd == 38: cutoff=last_date
+            for venue, target in [("overall",overall),("home",home),("away",away)]:
+                target.extend(make_table(matches,all_teams,venue,season,rnd,cutoff,final=(rnd==38)))
+        reports[season]={"matches":len(matches),"clubs":len(all_teams),
+          "rounds":38,"latest_played_date":last_date,
+          "later_round_blocks":sum(1 for (rnd,occ) in groups if occ>1),
+          "later_block_matches":sum(1 for x in delayed if x["season"]==season),
+          "raw_file":str(path)}
+    def write(name, rows):
+        if not rows: return
+        with (out/name).open("w",newline="",encoding="utf-8") as f:
+            w=csv.DictWriter(f,fieldnames=list(rows[0].keys())); w.writeheader(); w.writerows(rows)
+    write("standings_overall_by_matchday.csv",overall)
+    write("standings_home_by_matchday.csv",home)
+    write("standings_away_by_matchday.csv",away)
+    write("rescheduled_round_matches_register.csv",delayed)
+    report={"status":"DERIVED_STANDINGS_NOT_TRAINING","seasons":reports,
+      "snapshot_policy":"For rounds 1-37, standings include only fixtures actually played on/before the end date of that round's first source block. Round 38 uses the latest actual played date in the season, including later rescheduled fixtures.",
+      "postponement_policy":"A later source block is kept in a separate candidate register and its match contributes only from its actual played date. Earlier snapshots are not backfilled.",
+      "interim_tiebreak":"Points, overall goal difference, goals scored; unresolved ties remain explicitly tied. This is a provisional snapshot ordering, not a claim that final-season head-to-head criteria are already decidable.",
+      "final_tiebreak":"Official season-specific FIGC/Lega rules must be applied to final positions. The source register preserves head-to-head results separately; no random draw is invented.",
+      "controls":{"odds":False,"H2H_predictor_features":False,"friendlies_or_cups":False,"training":False,"Neon_writes":False,"deployment":False}}
+    (out/"standings_build_report.json").write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n")
+    print(json.dumps(report,ensure_ascii=False,indent=2))
+if __name__=="__main__": main()
