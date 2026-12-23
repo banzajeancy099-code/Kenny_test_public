@@ -39,6 +39,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ secrets.KENNY_SOURCE_REPO_TOKEN }}
+          repository: banzajeancy099-code/Kenny_test_public
+          run-id: 50518176111
+          name: kpe-genoa-bzzoiro-full-player-metrics-v2
+          path: artifacts/raw-capture
       - name: Build external certified-minute overlay without mutating source archive
         run: |
           python scripts/build_genoa_external_minutes_overlay.py \
@@ -46,9 +53,12 @@ jobs:
             --certificate data/research/genoa_2023_24_minutes_certification_25.csv \
             --register data/research/genoa_2023_24_minutes_reconciliation_register_68.csv \
             --ledger data/research/genoa_2023_24_external_review_batches_1_5.csv \
+            --raw-capture-archive artifacts/raw-capture/kpe-genoa-bzzoiro-full-player-metrics-v2.zip \
+            --kte data/training/2023-24/italy/training_dataset_model.csv \
             --out-archive artifacts/derived/genoa_kpe_external_minutes_derived.zip \
             --out-overlay artifacts/derived/genoa_2023_24_minutes_overlay_858.csv \
-            --out-audit artifacts/derived/genoa_2023_24_minutes_overlay_audit.json
+            --out-audit artifacts/derived/genoa_2023_24_minutes_overlay_audit.json \
+            --out-events artifacts/derived/genoa_2023_24_shotmap_goal_coverage_38.csv
       - name: Rebuild leakage-aware KPE player and match histories
         run: |
           python scripts/build_kte_genoa_player_bridge_v2.py \
@@ -90,6 +100,9 @@ jobs:
           assert a["certificate_rows"] == 44 and a["numeric_certified_minutes_applied"] == 43
           assert a["certified_interval_rows_not_applied"] == 1
           assert a["raw_minutes_preserved"] is True and a["source_archive_modified"] is False
+          assert a["event_validation"]["fixtures"] == 38
+          assert a["event_validation"]["score_goals"] == 90
+          assert a["event_validation"]["shotmap_goal_events"] == 87
           assert b["genoa_source_events"] == 38 and b["match_level_rows"] == 38
           assert b["player_level_rows"] > 0 and b["same_match_postmatch_features_used"] is False
           assert c["selected_player_derived_features"] == [
@@ -108,6 +121,7 @@ jobs:
           path: |
             artifacts/derived/genoa_2023_24_minutes_overlay_858.csv
             artifacts/derived/genoa_2023_24_minutes_overlay_audit.json
+            artifacts/derived/genoa_2023_24_shotmap_goal_coverage_38.csv
             artifacts/bridge/
             artifacts/features/
             artifacts/collective/
