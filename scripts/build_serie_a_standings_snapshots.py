@@ -186,7 +186,8 @@ def main():
     def write(name, rows):
         if not rows: return
         with (out/name).open("w",newline="",encoding="utf-8") as f:
-            w=csv.DictWriter(f,fieldnames=list(rows[0].keys())); w.writeheader(); w.writerows(rows)
+            fieldnames=list(dict.fromkeys(k for row in rows for k in row.keys()))
+            w=csv.DictWriter(f,fieldnames=fieldnames,extrasaction="raise"); w.writeheader(); w.writerows(rows)
     write("standings_overall_by_matchday.csv",overall)
     write("standings_home_by_matchday.csv",home)
     write("standings_away_by_matchday.csv",away)
