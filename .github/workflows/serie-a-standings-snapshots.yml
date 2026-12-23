@@ -34,12 +34,17 @@ jobs:
           for name in ("standings_overall_by_matchday.csv","standings_home_by_matchday.csv","standings_away_by_matchday.csv"):
               with (p/name).open(newline="") as f: rows=list(csv.DictReader(f))
               assert len(rows)==3*38*20, (name,len(rows))
-          print("PASS: 3 seasons × 38 matchdays × 20 clubs × 3 table types")
+          with (p/"calendar_fixtures.csv").open(newline="") as f: calendar=list(csv.DictReader(f))
+          assert len(calendar)==1140, len(calendar)
+          assert len({(r["season"],r["round"],r["home"],r["away"]) for r in calendar})==1140
+          assert all(r["status"]=="PLAYED_FINAL" and r["actual_played_date"] for r in calendar)
+          assert all(not r["scheduled_date"] and not r["kickoff_time"] for r in calendar)
+          print("PASS: standings coverage and 1,140 unique played fixtures; unavailable schedule metadata left blank")
           PY
       - name: Upload standings and postponed-match register
         uses: actions/upload-artifact@v4
         with:
-          name: serie-a-standings-by-matchday-2023-2026
+          name: serie-a-standings-calendar-and-standings-2023-2026
           path: artifacts/serie_a_standings/
           if-no-files-found: error
           retention-days: 90
