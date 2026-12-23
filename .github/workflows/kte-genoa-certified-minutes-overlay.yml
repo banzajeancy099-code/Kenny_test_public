@@ -1,0 +1,115 @@
+name: Genoa KVE certified minutes overlay and KPE-KTE rebuild
+on:
+  push:
+    branches: [kte-genoa-certified-minutes-overlay]
+    paths:
+      - '.github/workflows/kte-genoa-certified-minutes-overlay.yml'
+      - 'scripts/build_genoa_external_minutes_overlay.py'
+      - 'scripts/build_kte_genoa_player_bridge_v2.py'
+      - 'scripts/build_kte_genoa_player_features.py'
+      - 'scripts/build_kte_genoa_compact_training_matrix.py'
+      - 'scripts/kte_genoa_2023_24_collective_reconstruction.py'
+      - 'data/research/genoa_2023_24_minutes_certification_25.csv'
+      - 'data/research/genoa_2023_24_minutes_reconciliation_register_68.csv'
+      - 'data/research/genoa_2023_24_external_review_batches_1_5.csv'
+  workflow_dispatch:
+    inputs:
+      source_run_id:
+        description: Immutable full-season KPE source archive workflow run
+        required: true
+        default: "50544970909"
+permissions:
+  actions: read
+  contents: read
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: kte-genoa-certified-minutes-overlay
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ secrets.KENNY_SOURCE_REPO_TOKEN }}
+          repository: banzajeancy099-code/Kenny_test_public
+          run-id: ${{ inputs.source_run_id || '50544970909' }}
+          name: kpe-genoa-2023-24-full-season-engine-output
+          path: artifacts/source-kpe
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Build external certified-minute overlay without mutating source archive
+        run: |
+          python scripts/build_genoa_external_minutes_overlay.py \
+            --archive artifacts/source-kpe/kpe-genoa-2023-24-full-season-engine-output.zip \
+            --certificate data/research/genoa_2023_24_minutes_certification_25.csv \
+            --register data/research/genoa_2023_24_minutes_reconciliation_register_68.csv \
+            --ledger data/research/genoa_2023_24_external_review_batches_1_5.csv \
+            --out-archive artifacts/derived/genoa_kpe_external_minutes_derived.zip \
+            --out-overlay artifacts/derived/genoa_2023_24_minutes_overlay_858.csv \
+            --out-audit artifacts/derived/genoa_2023_24_minutes_overlay_audit.json
+      - name: Rebuild leakage-aware KPE player and match histories
+        run: |
+          python scripts/build_kte_genoa_player_bridge_v2.py \
+            --archive artifacts/derived/genoa_kpe_external_minutes_derived.zip \
+            --kte data/training/2023-24/italy/training_dataset_model.csv \
+            --out artifacts/bridge/kte_genoa_kpe_match_bridge.csv \
+            --players-out artifacts/bridge/kte_genoa_kpe_player_history.csv \
+            --audit artifacts/bridge/kte_genoa_kpe_bridge_audit.json
+      - name: Recalculate KTE features and seven selected candidate variables
+        run: |
+          python scripts/build_kte_genoa_player_features.py \
+            --matches artifacts/bridge/kte_genoa_kpe_match_bridge.csv \
+            --players artifacts/bridge/kte_genoa_kpe_player_history.csv \
+            --out artifacts/features/kte_genoa_kpe_training_features.csv \
+            --audit artifacts/features/kte_genoa_kpe_feature_coverage.json
+          python scripts/build_kte_genoa_compact_training_matrix.py \
+            --kte data/training/2023-24/italy/training_dataset_model.csv \
+            --features artifacts/features/kte_genoa_kpe_training_features.csv \
+            --out artifacts/features/kte_genoa_kte_compact_candidate.csv \
+            --audit artifacts/features/kte_genoa_kte_compact_candidate_audit.json
+      - name: Reconstruct collective Genoa history using the revised player features
+        run: |
+          python scripts/kte_genoa_2023_24_collective_reconstruction.py \
+            --match-log data/research/genoa_2023_24_serie_a_match_log.csv \
+            --kte data/training/2023-24/italy/training_dataset_model.csv \
+            --kpe-features artifacts/features/kte_genoa_kpe_training_features.csv \
+            --kpe-bridge-audit artifacts/bridge/kte_genoa_kpe_bridge_audit.json \
+            --kpe-coverage-audit artifacts/features/kte_genoa_kpe_feature_coverage.json \
+            --out artifacts/collective
+      - name: Verify integrity and training safeguards
+        run: |
+          python - <<'PY'
+          import csv,json
+          a=json.load(open("artifacts/derived/genoa_2023_24_minutes_overlay_audit.json"))
+          b=json.load(open("artifacts/bridge/kte_genoa_kpe_bridge_audit.json"))
+          c=json.load(open("artifacts/features/kte_genoa_kte_compact_candidate_audit.json"))
+          d=json.load(open("artifacts/collective/genoa_2023_24_collective_report.json"))
+          assert a["source_rows"] == 858 and a["overlay_rows"] == 858
+          assert a["certificate_rows"] == 44 and a["numeric_certified_minutes_applied"] == 43
+          assert a["certified_interval_rows_not_applied"] == 1
+          assert a["raw_minutes_preserved"] is True and a["source_archive_modified"] is False
+          assert b["genoa_source_events"] == 38 and b["match_level_rows"] == 38
+          assert b["player_level_rows"] > 0 and b["same_match_postmatch_features_used"] is False
+          assert c["selected_player_derived_features"] == [
+            "kpe_genoa_season_goals_per90","kpe_genoa_season_assists_per90",
+            "kpe_genoa_season_passes_completed_per90","kpe_genoa_season_tackles_won_per90",
+            "kpe_genoa_season_clearances_per90","kpe_genoa_recent5_goals_per90",
+            "kpe_genoa_recent5_tackles_won_per90"]
+          assert d["chronology"]["matches"] == 38
+          assert d["integrity"]["model_training"] is False
+          assert d["integrity"]["neon_writes"] is False
+          print("PASS: overlay, bridge, seven features, collective reconstruction; no training/Neon writes")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kte-genoa-certified-minutes-kpe-kte-audit
+          path: |
+            artifacts/derived/genoa_2023_24_minutes_overlay_858.csv
+            artifacts/derived/genoa_2023_24_minutes_overlay_audit.json
+            artifacts/bridge/
+            artifacts/features/
+            artifacts/collective/
+          if-no-files-found: error
+          retention-days: 90
