@@ -23,6 +23,23 @@ Pour les photographies intermédiaires, l'ordre provisoire est : points, différ
 
 Pour la photographie finale générale, le script calcule les points et la différence de buts des confrontations directes à l'intérieur de chaque groupe à égalité de points, puis applique la différence de buts générale et les buts marqués. Une égalité complète après ces critères reste explicitement non résolue : aucun tirage au sort n'est inventé. Les éventuels barrages pour le titre ou la 17e/18e place restent un résultat sportif distinct ; le classement ne prétend pas simuler un match de barrage.
 
+
+## Contrôle externe des classements finaux
+Les rangs et points calculés pour les 20 clubs de chaque saison ont été comparés aux classements officiels publiés par la Lega Serie A :
+- 2023/24 : Comunicato Ufficiale n. 258 du 3 juin 2024.
+- 2024/25 : Comunicato Ufficiale n. 247 du 26 mai 2025.
+- 2025/26 : Comunicato Ufficiale n. 199 du 25 mai 2026.
+
+Résultat du contrôle : 20/20 clubs par saison concordent sur le rang et les points (60/60 au total). Les égalités de points sont ordonnées avec les confrontations directes et les autres critères FIGC ; aucune procédure de tirage au sort n'est simulée. Sources : [classement 2023/24](https://img.legaseriea.it/vimages/665da015/258%20-%20classifica%20Serie%20A%20TIM%202023-2024.pdf), [classement 2024/25](https://img.legaseriea.it/vimages/68347c5e/247%20-%20classifica%20Serie%20A%20Enilive%202024-2025.pdf), [classement 2025/26](https://images.legaseriea.it/image/private/fl_attachment/prd/qh1hx4kdoeqm5bxyn9lo.pdf).
+
+## Vérification officielle des matchs en blocs ultérieurs
+Le registre contient 16 matchs repérés dans des blocs source ultérieurs. La date effective est corroborée par les documents officiels disponibles, notamment :
+- 2023/24 : [CU 125 — programmation de la 21e journée](https://img.legaseriea.it/vimages/6585a109/125%20-%20anticipi%20e%20posticipi%20Serie%20A%20TIM%2023-24%20%20%2820%5E-27%5E%29.pdf), [CU 238 — récupération Atalanta–Fiorentina](https://img.legaseriea.it/vimages/663e4928/238%20-%20recupero%20Atalanta-Fiorentina%20Serie%20A%20TIM%2023-24.pdf), et [rapport officiel Udinese–Roma](https://img.legaseriea.it/vimages/663ca231/2023-24_A_UNICO_UNI_36_LECUDI.pdf).
+- 2024/25 : [CU 86 — programmation des 19e/20e journées](https://www.parmacalcio1913.com/wp-content/uploads/2024/11/86-anticipi-e-posticipi-Serie-A-Enilive-24-25-19-20%5E.pdf), [CU 155 — récupération Bologna–Milan et reprise Fiorentina–Inter](https://img.legaseriea.it/vimages/679d1d0c/155%20-%20Serie%20A%20Enilive%20Recupero%20Bologna-Milan%20%289%5Eg%29%20e%20Prosecuzione%20Fiorentina-Inter%20%2814%5Eg%29.pdf).
+- 2025/26 : [annonce officielle de la 16e journée scindée et de ses quatre récupérations](https://www.legaseriea.it/serie-a/news/16-giornata-parte-1-due-giorni-di-sfide-delicate), [récupération Milan–Como](https://www.legaseriea.it/serie-a/news/stasera-si-recupera-milan-como).
+
+Limite conservée : ces pièces confirment les dates et certains motifs des rencontres citées, mais le registre de 16 lignes reste explicitement un registre de blocs ultérieurs ; il ne transforme pas automatiquement chaque occurrence en « report administratif » sans preuve propre à chaque match. Les dates de jeu restent la seule base de comptabilisation des points.
+
 ## Fichiers produits
 - \`standings_overall_by_matchday.csv\`
 - \`standings_home_by_matchday.csv\`
