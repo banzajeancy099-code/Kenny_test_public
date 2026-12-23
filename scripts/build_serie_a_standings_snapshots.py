@@ -152,7 +152,7 @@ def main():
     ap.add_argument("--seasons",nargs="+",default=["2023-24","2024-25","2025-26"])
     args=ap.parse_args()
     root=Path(args.root); out=Path(args.out); out.mkdir(parents=True,exist_ok=True)
-    overall=[]; home=[]; away=[]; delayed=[]; reports={}
+    overall=[]; home=[]; away=[]; delayed=[]; calendar=[]; reports={}
     for season in args.seasons:
         path=root/season/"italy"/"raw"/f"openfootball_serie_a_{season}.txt"
         matches=parse_archive(path,season)
@@ -192,7 +192,13 @@ def main():
     write("standings_home_by_matchday.csv",home)
     write("standings_away_by_matchday.csv",away)
     write("rescheduled_round_matches_register.csv",delayed)
+    write("calendar_fixtures.csv",calendar)
     report={"status":"DERIVED_STANDINGS_NOT_TRAINING","seasons":reports,
+      "calendar":{"fixtures":len(calendar),"expected_fixtures":1140,
+        "status":"COMPLETE_FOR_PLAYED_FIXTURES_ONLY",
+        "fields_present":["season","round","date","actual_played_date","home","away","home_goals","away_goals","score","status","source_line"],
+        "fields_not_available_in_raw_source":["original_scheduled_date","kickoff_time","pre_match_fixture_status"],
+        "policy":"The source archive contains played fixtures and their recorded dates, not the original scheduling history or kickoff times. Missing schedule metadata remains blank and is never inferred."},
       "snapshot_policy":"For each round, the snapshot date is the actual played date of the last fixture assigned to that round. It includes every league fixture actually played on or before that date, irrespective of its originally assigned round, and excludes every fixture played later. A postponed fixture therefore enters only from its real played date onward.",
       "postponement_policy":"A later source block is kept in a separate candidate register and its match contributes only from its actual played date. Earlier snapshots are not backfilled.",
       "interim_tiebreak":"Points, overall goal difference, goals scored; unresolved ties remain explicitly tied. This is a provisional snapshot ordering, not a claim that final-season head-to-head criteria are already decidable.",
