@@ -262,7 +262,7 @@ def main() -> int:
             season_map[label] = int(raw_id)
         except ValueError:
             parser.error("Season ID must be an integer: " + raw_id)
-    league_id = league_id
+    league_id = args.league_id
     if league_id is None or set(season_map) != set(EXPECTED_SEASONS):
         leagues_data = request_json(BASE_URL + "/leagues/?" + urlencode({"country": "Italy", "limit": 200, "offset": 0}), token)
         league_rows = leagues_data.get("results", leagues_data.get("leagues", []))
