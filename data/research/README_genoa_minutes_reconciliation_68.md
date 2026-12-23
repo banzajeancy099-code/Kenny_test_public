@@ -11,6 +11,7 @@
 - Corrected KVE report: `data/research/kve_audits/KVE_Genoa_2023_24_minutes_reconciliation_v2.md`
 - Review of the 24 keys outside the certificate: `data/research/genoa_2023_24_minutes_review_remaining_24.csv`
 - Overlay builder: `scripts/build_genoa_external_minutes_overlay.py`
+- Three missing shotmap goal markers externally reviewed: `data/research/genoa_2023_24_shotmap_goal_gap_external_review.csv`
 - KPE–KTE rebuild workflow: `.github/workflows/kte-genoa-certified-minutes-overlay.yml`
 
 ## Reconciled counts
