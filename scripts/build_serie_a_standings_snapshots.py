@@ -152,7 +152,7 @@ def main():
     write("standings_away_by_matchday.csv",away)
     write("rescheduled_round_matches_register.csv",delayed)
     report={"status":"DERIVED_STANDINGS_NOT_TRAINING","seasons":reports,
-      "snapshot_policy":"For rounds 1-37, standings include only fixtures actually played on/before the end date of that round's first source block. Round 38 uses the latest actual played date in the season, including later rescheduled fixtures.",
+      "snapshot_policy":"For each round, the snapshot date is the actual played date of the last fixture assigned to that round. It includes every league fixture actually played on or before that date, irrespective of its originally assigned round, and excludes every fixture played later. A postponed fixture therefore enters only from its real played date onward.",
       "postponement_policy":"A later source block is kept in a separate candidate register and its match contributes only from its actual played date. Earlier snapshots are not backfilled.",
       "interim_tiebreak":"Points, overall goal difference, goals scored; unresolved ties remain explicitly tied. This is a provisional snapshot ordering, not a claim that final-season head-to-head criteria are already decidable.",
       "final_tiebreak":"Official season-specific FIGC/Lega rules must be applied to final positions. The source register preserves head-to-head results separately; no random draw is invented.",
