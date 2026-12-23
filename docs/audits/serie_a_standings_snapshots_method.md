@@ -55,3 +55,7 @@ Limite de provenance : les archives TXT utilisées ne conservent pas systématiq
 
 ## Séparation Kenny
 Ce traitement est une reconstruction descriptive des classements, pas un entraînement KTE. Les résultats directs sont utilisés uniquement si nécessaire au départage réglementaire de la table finale ; ils ne deviennent pas des variables H2H de prédiction. Aucun odds/cote, aucun match amical/coupe, aucune écriture Neon et aucun déploiement.
+
+
+## Horaires visibles dans les archives de résultats — distinction importante
+Le générateur conserve désormais, séparément, le champ `archive_listed_kickoff_time` lorsqu'une heure figure dans la ligne OpenFootball d'un résultat. Ce champ n'est ni la date initialement prévue ni une preuve de la première programmation officielle. Les champs `scheduled_date` et `kickoff_time` restent vides tant qu'une communication officielle datée n'a pas été rapprochée du match. Le nom de champ `archive_listed_kickoff_time` préserve la provenance et évite de présenter une heure de l'archive de résultats comme l'historique officiel de programmation.
