@@ -33,6 +33,7 @@
 | KVE-10 | Ledger completeness/status accounting | PASS | 44 rows, 44 unique keys; 35 resolved + 5 supported provisional + 4 conflicts |
 | KVE-11 | Documentation agrees with current artifacts | WARNING | README contained stale and contradictory counts/scope language; corrected in the accompanying documentation update |
 | KVE-12 | Certificate filename accurately reflects row count | WARNING | Filename still says `certification_25` while file contains 35 rows; retained to avoid breaking references |
+| KVE-13 | Certified reference is a single numeric minute value on every row | WARNING | 34 rows have a scalar value; Caleb Ekuban vs Salernitana (2024-01-21) retains the interval `2-3` while carrying the certified status. This is a bounded reconciliation, not a single exact minute. |
 
 ## Reconciliation summary
 
@@ -51,7 +52,7 @@ This audit did not re-fetch or independently re-adjudicate all cited source page
 
 **PASS_WITH_WARNINGS** for the narrow 35-row minutes-certificate integrity scope.
 
-The warnings are documentary/naming defects, not failed row-level integrity checks. The certificate may be used as an auditable reference layer for these 35 minute cases only. It must not be merged into raw provider data as an overwrite.
+The warnings are documentary/naming defects plus one semantic qualification: the Caleb Ekuban–Salernitana record preserves a 2–3 minute interval rather than a single exact value. No key/status/value mismatch exists between the certificate and ledger, but that row must not be treated as an exact scalar minute. The certificate may be used as an auditable reference layer for these 35 minute cases only. It must not be merged into raw provider data as an overwrite.
 
 ## Explicit non-authorization
 
