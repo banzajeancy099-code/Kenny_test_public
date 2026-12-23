@@ -234,9 +234,9 @@ def fetch_changes(
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Archive Bzzoiro Serie A fixtures and recent schedule changes.")
-    parser.add_argument("--league-id", type=int, required=True, help="Verified Bzzoiro Serie A league ID.")
-    parser.add_argument("--season-id", action="append", required=True, metavar="LABEL=ID",
-                        help="Repeat exactly three times, e.g. 2023-24=123.")
+    parser.add_argument("--league-id", type=int, help="Verified Bzzoiro Serie A league ID; otherwise discovered from Bzzoiro.")
+    parser.add_argument("--season-id", action="append", default=[], metavar="LABEL=ID",
+                        help="Optional verified season ID override; repeat for target seasons.")
     parser.add_argument("--out", default="data/training/italy/bzzoiro_fixture_changes",
                         help="Output root; defaults to the isolated Bzzoiro audit folder.")
     parser.add_argument("--changes-since", help="ISO timestamp; must be within the last 7 days.")
@@ -262,8 +262,32 @@ def main() -> int:
             season_map[label] = int(raw_id)
         except ValueError:
             parser.error("Season ID must be an integer: " + raw_id)
+    league_id = league_id
+    if league_id is None or set(season_map) != set(EXPECTED_SEASONS):
+        leagues_data = request_json(BASE_URL + "/leagues/?" + urlencode({"country": "Italy", "limit": 200, "offset": 0}), token)
+        league_rows = leagues_data.get("results", leagues_data.get("leagues", []))
+        matches = [x for x in league_rows if isinstance(x, dict)
+                   and str(x.get("name", "")).strip().casefold() == "serie a"
+                   and str(x.get("country", "")).strip().casefold() in ("italy", "italia", "it")]
+        if league_id is None:
+            if len(matches) != 1:
+                raise RuntimeError("Could not uniquely resolve Italy Serie A: " + json.dumps(matches, ensure_ascii=False))
+            league_id = int(matches[0]["id"])
+        seasons_data = request_json(BASE_URL + "/leagues/%d/seasons/?%s" %
+                                    (league_id, urlencode({"limit": 200, "offset": 0})), token)
+        season_rows = seasons_data.get("results", seasons_data.get("seasons", []))
+        for row in season_rows:
+            if not isinstance(row, dict):
+                continue
+            year = str(row.get("year", ""))
+            label = next((s for s in EXPECTED_SEASONS if year == s[:4]), None)
+            if label is None:
+                name = str(row.get("name", ""))
+                label = next((s for s in EXPECTED_SEASONS if s in name or s.replace("-", "/") in name), None)
+            if label and label not in season_map and row.get("id") is not None:
+                season_map[label] = int(row["id"])
     if set(season_map) != set(EXPECTED_SEASONS):
-        parser.error("Supply exactly these seasons: 2023-24, 2024-25, 2025-26")
+        raise RuntimeError("Could not resolve all target season IDs: " + json.dumps(season_map, sort_keys=True))
 
     if not (1 <= args.page_size <= 200):
         parser.error("--page-size must be between 1 and 200")
@@ -284,7 +308,7 @@ def main() -> int:
     run_meta = {
         "run_started_at": iso_z(end),
         "api_base": BASE_URL,
-        "league_id": args.league_id,
+        "league_id": league_id,
         "season_ids": season_map,
         "changes_since": iso_z(start),
         "changes_until_requested": iso_z(end),
@@ -299,7 +323,7 @@ def main() -> int:
     all_events: List[Dict[str, Any]] = []
     for season in EXPECTED_SEASONS:
         rows = paginated_events(
-            token, args.league_id, season_map[season], season,
+            token, league_id, season_map[season], season,
             raw_dir, args.page_size, args.pause,
         )
         all_events.extend(event_record(row) for row in rows)
@@ -312,7 +336,7 @@ def main() -> int:
     write_csv(out / "bzzoiro_events_current.csv", all_events, event_fields)
 
     changes = fetch_changes(
-        token, args.league_id, start, end, raw_dir,
+        token, league_id, start, end, raw_dir,
         args.change_page_limit, args.pause,
     )
     change_fields = [
