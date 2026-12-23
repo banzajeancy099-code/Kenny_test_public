@@ -1,0 +1,55 @@
+name: Bzzoiro Serie A 3-season fixture-change audit
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_read_only:
+        description: "Confirm read-only collection for Serie A 2023/24–2025/26"
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bzzoiro-serie-a-3-season-fixture-change-audit
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    if: inputs.confirm_read_only == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      BZZOIRO_API_KEY: ${{ secrets.BZZOIRO_API_KEY_5 }}
+    steps:
+      - name: Checkout audit script from working branch
+        uses: actions/checkout@v4
+        with:
+          ref: kte-training-engines-test
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check secret without exposing it
+        run: |
+          if [ -z "$BZZOIRO_API_KEY" ]; then
+            echo "::error::Repository secret BZZOIRO_API_KEY_5 is missing."
+            exit 1
+          fi
+          echo "Bzzoiro token configured."
+      - name: Compile audit script
+        run: python -m py_compile scripts/audits/bzzoiro_serie_a_fixture_changes.py
+      - name: Collect three Serie A seasons (read-only)
+        run: |
+          python scripts/audits/bzzoiro_serie_a_fixture_changes.py \
+            --out reports/bzzoiro_serie_a_fixture_changes
+      - name: Upload raw responses and audit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bzzoiro-serie-a-2023-2026-fixture-change-audit
+          path: reports/bzzoiro_serie_a_fixture_changes/
+          if-no-files-found: warn
+          retention-days: 30
