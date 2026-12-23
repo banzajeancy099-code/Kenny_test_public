@@ -20,7 +20,7 @@ Branch: `kte-training-engines-test`
 - Unique discrepancy key: `date|player_id|match_id`.
 - Main register: 68 rows, 68 unique keys.
 - External review ledger: 44 rows, 44 unique keys; all 44 keys exist in the main register.
-- Scoped certificate: 42 rows, 42 unique keys; all 39 keys exist in the ledger.
+- Scoped certificate: 42 rows, 42 unique keys; all 42 keys exist in the ledger.
 
 ## Minute interpretation
 
@@ -32,9 +32,9 @@ The main register preserves provider values and stores external references/statu
 
 | Status | Rows | Interpretation |
 |---|---:|---|
-| `RESOLVED_EXTERNAL_AGREEMENT` | 40 | External working value recorded as resolved in the master register. |
+| `RESOLVED_EXTERNAL_AGREEMENT` | 43 | External working value recorded as resolved in the master register. |
 | `PROVISIONAL_EXTERNAL_SUPPORTED` | 5 | External support exists, but the case is not certified. |
-| `PROVISIONAL_PROVIDER_CONFLICT` | 5 | Provider/source disagreement remains. |
+| `PROVISIONAL_PROVIDER_CONFLICT` | 2 | Provider/source disagreement remains. |
 | `EXTERNAL_REFERENCE_AVAILABLE_NOT_CERTIFIED` | 15 | Earlier external references have not been re-arbitrated into the certificate. |
 | `PROVISIONAL_ONE_MINUTE_CONVENTION` | 1 | One-minute convention remains open. |
 | `PROVISIONAL_CLOCK_CONVENTION` | 1 | Late-clock convention remains open. |
@@ -53,7 +53,7 @@ Thus 42/44 (95.45%) of the reviewed cases have passed the narrow external credit
 
 ## Scoped KVE audit — 42-row certificate
 
-- Certificate path: `data/research/genoa_2023_24_minutes_certification_25.csv` (legacy filename; actual row count is 39).
+- Certificate path: `data/research/genoa_2023_24_minutes_certification_25.csv` (legacy filename; actual row count is 42).
 - KVE audit: `data/research/kve_audits/KVE_Genoa_2023_24_minutes_certificate_35_audit.md` (legacy report filename; current scope is 42 rows).
 - Decision: `PASS_WITH_WARNINGS` for the narrow certificate-integrity scope.
 - 42 unique certificate rows; all match a resolved key and exact external-minute reference in the ledger.
@@ -64,7 +64,7 @@ Thus 42/44 (95.45%) of the reviewed cases have passed the narrow external credit
 
 ## Remaining scope
 
-The 68-key master register contains 29 keys outside the 42-row certificate: two reviewed but still provisional/conflicted cases, plus 24 other cases (15 earlier external references and nine cases documented in corrected lot 4 / lot 7 evidence). These remain outside the 42-row certificate and require separate review before any broader season-level certification.
+The 68-key master register contains 26 keys outside the 42-row certificate: two reviewed but still provisional/conflicted cases, plus 24 other cases (15 earlier external references and nine cases documented in corrected lot 4 / lot 7 evidence). These remain outside the 42-row certificate and require separate review before any broader season-level certification.
 
 ## Corrected lot 4 and final eight
 
@@ -82,7 +82,7 @@ The 68-key master register contains 29 keys outside the 42-row certificate: two 
 - The 42 certified values are limited to external credited-minute reconciliation for those exact player-match keys. They do not certify all 858 player-match rows, the 68 discrepancies as a whole, upstream providers, other statistical fields, or the full Genoa season archive.
 - `training_eligible=false` remains in force for every row in the certificate.
 
-## Supplemental re-review of the five remaining provisional cases (2026-12-23)
+## Supplemental re-review of the five initially provisional cases (2026-12-23)
 
 Additional official and independent match sources were checked for all five. They corroborate substitution events, but do not settle every credited-minute discrepancy; none was promoted into the certificate:
 
@@ -92,7 +92,7 @@ Additional official and independent match sources were checked for all five. The
 - Vásquez vs Frosinone (2023-11-26): RÉCORD reports entry 88'/9 minutes; FBref 3; official sheet confirms event but not the credited-minute rule.
 - Vogliacco vs Juventus (2023-12-15): entry 84' confirmed by Juventus, Sky Sports, Le Figaro and la Repubblica; FBref 7 vs StatMuse 4.
 
-These five remain provisional. Certificate remains at 42 rows and 42/44 reviewed cases resolved (95.45%). No raw values were overwritten and no training authorization is implied.
+The two remaining provisional cases are Matturro vs Verona (Opta 4; FBref/StatMuse 5; Bzzoiro 9) and Vogliacco vs Juventus (Opta 6; FBref 7; StatMuse 4). Certificate remains at 42 rows and 42/44 reviewed cases resolved (95.45%). No raw values were overwritten and no training authorization is implied.
 
 ## Second adjudication pass — Opta/Stats Perform player-minute data (2026-12-23)
 
