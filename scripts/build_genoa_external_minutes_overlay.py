@@ -45,6 +45,9 @@ def main():
     ap.add_argument("--certificate", required=True)
     ap.add_argument("--register", required=True)
     ap.add_argument("--ledger", required=True)
+    ap.add_argument("--raw-capture-archive", required=True)
+    ap.add_argument("--kte", required=True)
+    ap.add_argument("--out-events", required=True)
     ap.add_argument("--out-archive", required=True)
     ap.add_argument("--out-overlay", required=True)
     ap.add_argument("--out-audit", required=True)
@@ -168,6 +171,47 @@ def main():
     Path(a.out_archive).write_bytes(out_zip.getvalue())
     Path(a.out_overlay).parent.mkdir(parents=True,exist_ok=True)
     Path(a.out_overlay).write_bytes(overlay_csv)
+    # Compare shotmap goal markers with the independent final-score ledger.
+    # A mismatch is a coverage warning, never an automatic score correction.
+    with zipfile.ZipFile(a.raw_capture_archive) as rz:
+        raw_member="bzzoiro_match_stats_shotmap_raw.json"
+        if raw_member not in rz.namelist():
+            raise SystemExit("BLOCKED: raw Bzzoiro shotmap archive/member missing")
+        shotmap_matches=json.loads(rz.read(raw_member).decode("utf-8-sig"))
+    shotmap_by_event={str(m.get("event_id")):m for m in shotmap_matches}
+    kte_rows=load_csv(a.kte)
+    geno_kte=[r for r in kte_rows if r.get("home_team_name")=="Genoa" or r.get("away_team_name")=="Genoa"]
+    if len(geno_kte)!=38 or len(shotmap_by_event)!=38:
+        raise SystemExit(f"BLOCKED: expected 38 KTE and shotmap fixtures, got {len(geno_kte)} and {len(shotmap_by_event)}")
+    event_rows=[]
+    score_goals_total=0
+    shotmap_goals_total=0
+    for m in geno_kte:
+        eid=str(m.get("event_id"))
+        raw=shotmap_by_event.get(eid)
+        if raw is None:
+            raise SystemExit(f"BLOCKED: shotmap missing event {eid}")
+        hg=numeric(m.get("target_home_goals"))
+        ag=numeric(m.get("target_away_goals"))
+        if hg is None or ag is None:
+            raise SystemExit(f"BLOCKED: final score missing for event {eid}")
+        goals=[x for x in (raw.get("payload",{}).get("shotmap") or []) if str(x.get("type","")).lower()=="goal"]
+        total=int(hg+ag)
+        shot_count=len(goals)
+        score_goals_total+=total
+        shotmap_goals_total+=shot_count
+        event_rows.append({
+            "event_id":eid,"date":m.get("kickoff_utc","")[:10],
+            "home_team":m.get("home_team_name",""),"away_team":m.get("away_team_name",""),
+            "final_score":f"{int(hg)}-{int(ag)}","score_goal_total":total,
+            "shotmap_goal_events":shot_count,"score_minus_shotmap_goals":total-shot_count,
+            "shotmap_goal_player_ids":";".join(str(x.get("player_id","")) for x in goals),
+            "status":"SHOTMAP_COUNT_MATCH" if total==shot_count else "GAP_REQUIRES_OFFICIAL_EVENT_RECONCILIATION"
+        })
+    event_fields=list(event_rows[0].keys())
+    event_csv=csv_bytes(event_rows,event_fields)
+    Path(a.out_events).parent.mkdir(parents=True,exist_ok=True)
+    Path(a.out_events).write_bytes(event_csv)
     audit={
         "status":"EXTERNAL_MINUTES_OVERLAY_BUILT_READ_ONLY",
         "team":"Genoa","competition":"Serie A","season":"2023/24",
@@ -188,7 +232,12 @@ def main():
         "register_sha256":sha(Path(a.register).read_bytes()),
         "ledger_sha256":sha(Path(a.ledger).read_bytes()),
         "overlay_csv_sha256":sha(overlay_csv),
-        "derived_archive_sha256":sha(out_zip.getvalue())
+        "derived_archive_sha256":sha(out_zip.getvalue()),
+        "event_validation":{"fixtures":len(event_rows),"score_goals":score_goals_total,
+            "shotmap_goal_events":shotmap_goals_total,
+            "score_minus_shotmap_goal_events":score_goals_total-shotmap_goals_total,
+            "interpretation":"Shotmap goal-marker coverage only; not a complete official event feed.",
+            "event_csv_sha256":sha(event_csv)}
     }
     Path(a.out_audit).write_text(json.dumps(audit,indent=2),encoding="utf-8")
     print(json.dumps(audit,indent=2))
