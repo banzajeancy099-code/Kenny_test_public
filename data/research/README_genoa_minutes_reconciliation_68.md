@@ -2,58 +2,56 @@
 
 Branch: `kte-training-engines-test`
 
-## Register
+## Files
 
-- CSV: `data/research/genoa_2023_24_minutes_reconciliation_register_68.csv`
-- Scope: Genoa, Serie A 2023/24.
-- Rows: 68 discrepancies, reconstructed from the original SoccerData and Bzzoiro GitHub Actions artifacts.
-- Unique key: `date|player_id|match_id`.
-- Raw values are retained in separate columns: `soccerdata_minutes_reconstructed` and `bzzoiro_minutes_raw`.
+- Main register: `data/research/genoa_2023_24_minutes_reconciliation_register_68.csv`
+- External evidence ledger for the 44 formerly pending cases: `data/research/genoa_2023_24_external_review_batches_1_5.csv`
+- Prior targeted validation: `data/research/genoa_2023_24_external_minutes_validation.json`
+- Final eight review: `data/research/genoa_minutes_conflicts_lot7_8.csv`
 
-## Reproducible source reconstruction
+## Baseline and integrity
 
-The SoccerData Actions artifact `17592831603` contains `genoa_lineups.csv` and the match sheets. The KPE/Bzzoiro artifact `17332731364` contains `engine_inputs/appearances.csv` and `engine_inputs/players.csv`.
+- Genoa, Serie A 2023/24.
+- 858 original Bzzoiro player-match rows.
+- 790 exact SoccerData-reconstruction/Bzzoiro minute matches.
+- 68 discrepancies.
+- Unique discrepancy key: `date|player_id|match_id`.
+- 68 rows in the main register; 68 unique keys; no duplicate keys.
+- The 44 formerly pending rows have been reviewed in five external-source batches (10 + 10 + 10 + 10 + 4) and are recorded in the companion evidence ledger.
+- No pending row remains in the register after those five batches.
 
-The register was rebuilt by:
-1. Selecting Genoa lineup rows with `appearances = 1` (578 played rows).
-2. Reconstructing elapsed minutes from SoccerData substitution clocks: `end - start`, with `start = 0` and `end = 90`. This is an elapsed-clock estimate, not credited-minute ground truth.
-3. Joining player/date identities to the 858 Bzzoiro player-match rows using normalized player names and the original player IDs.
-4. Filling the 280 rows absent from the played SoccerData lineup with 0 only where Bzzoiro participation also records 0 minutes.
-5. Selecting rows where reconstructed SoccerData minutes differ from Bzzoiro minutes.
+## Minute interpretation
 
-Checks on the reconstructed register:
-- 858 Bzzoiro player-match rows in the source.
-- 578 played rows joined to SoccerData.
-- 280 unused rows with zero minutes.
-- 68 minute discrepancies.
-- 68 unique player/date/match keys; no duplicate keys.
-- 10 CSV columns on every data row.
+`soccerdata_minutes_reconstructed` is an elapsed-clock reconstruction from SoccerData lineup substitution times, not a credited-minute authority. It can overcount or undercount in added time, red-card cases, and late substitutions. `bzzoiro_minutes_raw` remains the provider's original value. The main register keeps both original values and a separate external reference/status; the companion ledger records source names, working reference, confidence and review notes for the 44 newly reviewed cases.
 
-The repository's comparison audit JSON independently records 858 matched identities, 790 exact minute matches and 68 discrepancies. Its mean absolute difference is a historical audit statistic; the reconstruction here should not be treated as certified credited minutes.
+An external value is not automatically ground truth. If independent sources disagree (including 1-minute conventions), the ledger preserves a range or provisional status rather than forcing a single value.
 
-## Evidence/status currently attached
+## Current status distribution (68 rows)
 
-- 15 rows have an external reference recorded in `genoa_2023_24_external_minutes_validation.json`. Those references are not automatically certified truth.
-- The eight final-lot cases retain their individual statuses and external sources from `genoa_minutes_conflicts_lot7_8.csv`.
-- The corrected lot 4 replacement, Alan Matturro vs Bologna (2024-01-05), is present once as provisional, with the cited 6-minute working reference. The erroneous lot 4 Thorsby-vs-Verona duplicate is not used as a second row; that player-match remains only once because it is a genuine discrepancy also present in the external-validation audit.
-- The prior lot 1–6 CSV exports are not all stored in this branch. Therefore their historical lot labels and detailed notes have not been fabricated or inferred for the remaining rows.
+| Status | Rows | Interpretation |
+|---|---:|---|
+| `RESOLVED_EXTERNAL_AGREEMENT` | 26 | Independent sources support a working value; raw providers remain unchanged. |
+| `PROVISIONAL_EXTERNAL_SUPPORTED` | 18 | External support exists, but further confirmation or convention review is still appropriate. |
+| `PROVISIONAL_PROVIDER_CONFLICT` | 6 | External sources disagree; ranges or unresolved conventions retained. |
+| `PROVISIONAL_ONE_MINUTE_CONVENTION` | 1 | One-minute discrepancy not certified. |
+| `PROVISIONAL_CLOCK_CONVENTION` | 1 | Late-clock convention discrepancy not certified. |
+| `UNRESOLVED_MULTI_PROVIDER_CONFLICT` | 1 | Sommariva vs Bologna: conflicting published minute values; no single value selected. |
+| `EXTERNAL_REFERENCE_AVAILABLE_NOT_CERTIFIED` | 15 | Earlier external references remain documented but have not yet been re-arbitrated in the five new batches. |
+| **Total** | **68** | **No row is silently overwritten.** |
 
-## Current state
+## Corrected lot 4 and final eight
 
-- 1 row: `RESOLVED_EXTERNAL_AGREEMENT` (Ankeye vs Sassuolo).
-- 8 rows: the lot 7 cases (6 provisional, 1 externally resolved, 1 unresolved).
-- 1 additional row: corrected lot 4 replacement, Alan Matturro vs Bologna (provisional).
-- 15 rows: earlier external references available but not certified.
-- 44 rows: pending an individual external re-check.
+- Corrected lot 4 replacement is Alan Matturro vs Bologna (2024-01-05), retained once as provisional.
+- The duplicate Thorsby-vs-Verona row from the old lot 4 export is not imported twice; the genuine Thorsby-vs-Verona discrepancy appears once in the 68-key inventory.
+- The final eight cases retain their detailed source notes in `genoa_minutes_conflicts_lot7_8.csv`.
 
-These categories overlap conceptually only in the source evidence history; each row has exactly one current status in the CSV. A working reference is not a certified final value.
+## Safety and certification
 
-## Safety
-
-- No Bzzoiro or SoccerData raw value has been overwritten.
+- No raw SoccerData or Bzzoiro value has been overwritten.
 - No merge into training data.
 - No KPE/KTE training.
 - No Neon writes.
 - No production certification.
+- The 26 externally agreed working values are review decisions, not permission to alter source records or train.
 
-This register is a complete **68-key discrepancy inventory**, not a claim that all 68 minutes are already resolved.
+This is a complete 68-key discrepancy inventory and an external-review record for all 44 formerly pending cases. It is not a claim that all 68 minute values are production-certified.
