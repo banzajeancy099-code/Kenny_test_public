@@ -1,0 +1,44 @@
+name: Build Italy Serie A dated standings
+on:
+  push:
+    branches: [kte-training-engines-test]
+    paths:
+      - "scripts/build_serie_a_standings_snapshots.py"
+      - ".github/workflows/serie-a-standings-snapshots.yml"
+      - "data/training/*/italy/raw/openfootball_serie_a_*.txt"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  standings:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: kte-training-engines-test
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build round-by-round standings
+        run: python scripts/build_serie_a_standings_snapshots.py
+      - name: Validate snapshot coverage
+        run: |
+          python - <<'PY'
+          import csv, json
+          from pathlib import Path
+          p=Path("artifacts/serie_a_standings")
+          report=json.loads((p/"standings_build_report.json").read_text())
+          assert set(report["seasons"]) == {"2023-24","2024-25","2025-26"}
+          for name in ("standings_overall_by_matchday.csv","standings_home_by_matchday.csv","standings_away_by_matchday.csv"):
+              with (p/name).open(newline="") as f: rows=list(csv.DictReader(f))
+              assert len(rows)==3*38*20, (name,len(rows))
+          print("PASS: 3 seasons × 38 matchdays × 20 clubs × 3 table types")
+          PY
+      - name: Upload standings and postponed-match register
+        uses: actions/upload-artifact@v4
+        with:
+          name: serie-a-standings-by-matchday-2023-2026
+          path: artifacts/serie_a_standings/
+          if-no-files-found: error
+          retention-days: 90
