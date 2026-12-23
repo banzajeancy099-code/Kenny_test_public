@@ -5,17 +5,17 @@
 - Repository: `banzajeancy099-code/Kenny_test_public`
 - Branch: `kte-training-engines-test`
 - Audit result: **PASS_WITH_WARNINGS**
-- Audit type: independent structural, referential, status, and eligibility audit of the existing 42-row external-minutes certificate.
+- Audit type: independent structural, referential, status, and eligibility audit of the existing 44-row external-minutes certificate.
 - This is not a fresh re-verification of every cited external website and not a certification of the full Genoa player-match dataset.
 
 ## Audited artifacts and immutable input fingerprints
 
 | Artifact | Path | Blob SHA |
 |---|---|---|
-| Certificate (44 rows; legacy filename suffix `_25`) | `data/research/genoa_2023_24_minutes_certification_25.csv` | `936ae15ac85dc852d43853813f6f7d42d2ce6d9d` |
-| External review ledger | `data/research/genoa_2023_24_external_review_batches_1_5.csv` | `49ad0a0171718f4eace067d7854d9f1977b4de3e` |
-| Main 68-key discrepancy register | `data/research/genoa_2023_24_minutes_reconciliation_register_68.csv` | `941c783f48aea86cd3dfcbe8c0b571596f82a324` |
-| README before audit correction | `data/research/README_genoa_minutes_reconciliation_68.md` | `465fa06d5e7ba1091ec4cc668456a5d6e6528523` |
+| Certificate (44 rows; legacy filename suffix `_25`) | `data/research/genoa_2023_24_minutes_certification_25.csv` | `481656faee4e2cc92be740ee49eff7debe622248` |
+| External review ledger | `data/research/genoa_2023_24_external_review_batches_1_5.csv` | `56bf417e7c7403d3fedcaa776b8994399c80eeb5` |
+| Main 68-key discrepancy register | `data/research/genoa_2023_24_minutes_reconciliation_register_68.csv` | `f3cfc5560ce8a454ebd8e05ce128550b8749d020` |
+| README current snapshot | `data/research/README_genoa_minutes_reconciliation_68.md` | `fe7d0bf50e731471796d3c560d6912c01b7d0285` |
 
 ## Formal checks
 
@@ -26,7 +26,7 @@
 | KVE-03 | Every certificate key exists in the 44-row evidence ledger | PASS | 0 missing keys |
 | KVE-04 | Every certified key is marked `RESOLVED_EXTERNAL_AGREEMENT` in the ledger | PASS | 44/44 |
 | KVE-05 | Certified external minute value matches the ledger reference exactly | PASS | 0 value/status mismatches |
-| KVE-06 | Every certificate row has `CERTIFIED_EXTERNAL_RECONCILIATION` status | PASS | 42/42 |
+| KVE-06 | Every certificate row has `CERTIFIED_EXTERNAL_RECONCILIATION` status | PASS | 44/44 |
 | KVE-07 | Every certificate row has high review confidence | PASS | 42/42 |
 | KVE-08 | No certified row is marked training eligible | PASS | 0 true; all 44 false |
 | KVE-09 | Main discrepancy register integrity | PASS | 68 rows, 68 unique keys |
@@ -86,7 +86,7 @@ Both remaining cases were subsequently resolved by independent Opta/Torlytics ag
 - Alessandro Vogliacco vs Juventus: Opta + Torlytics = 6; FBref = 7; StatMuse = 4; Bzzoiro raw = 10.
 Conflicting values remain documented; raw provider data is unchanged.
 
-Updated ledger accounting: 44 cases = 42 resolved, 1 provisional externally supported, 1 provisional provider conflict. Certificate has 42 rows; all remain `training_eligible=false`. The KVE result remains PASS_WITH_WARNINGS and the scope remains limited to these selected minute reconciliations.
+Updated ledger accounting: 44 cases = 44 resolved, 0 provisional. Certificate has 42 rows; all remain `training_eligible=false`. The KVE result remains PASS_WITH_WARNINGS and the scope remains limited to these selected minute reconciliations.
 
 
 ## Third adjudication pass — final two cases resolved (2026-12-23)
