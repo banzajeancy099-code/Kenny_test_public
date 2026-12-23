@@ -29,7 +29,7 @@ jobs:
 
       - name: Collect Serie A season from PitchAPI
         env:
-          PITCHAPI_API_KEY: ${{ secrets.PITCHAPI_API_KEY || secrets.PITCHAPI_KEY || secrets.PITCHAPI_SECRET }}
+          PITCHAPI_API_KEY: ${{ secrets.PITCHAPI_API_KEY || secrets.PITCHAPI_KEY || secrets.PITCHAPI_SECRET || secrets.PITCH_API_KEY }}
           PITCHAPI_SEASON: ${{ inputs.season }}
           PITCHAPI_OUTPUT_DIR: pitchapi_serie_a_output
         run: python scripts/audits/pitchapi_serie_a_season.py
