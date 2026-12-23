@@ -6,6 +6,7 @@ on:
       - "scripts/build_serie_a_standings_snapshots.py"
       - ".github/workflows/serie-a-standings-snapshots.yml"
       - "data/training/*/italy/raw/openfootball_serie_a_*.txt"
+      - "docs/audits/serie_a_standings_snapshots_method.md"
   workflow_dispatch:
 permissions:
   contents: read
