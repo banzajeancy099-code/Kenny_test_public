@@ -273,8 +273,9 @@ def main() -> int:
             if len(matches) != 1:
                 raise RuntimeError("Could not uniquely resolve Italy Serie A: " + json.dumps(matches, ensure_ascii=False))
             league_id = int(matches[0]["id"])
-        seasons_data = request_json(BASE_URL + "/leagues/%d/seasons/?%s" %
-                                    (league_id, urlencode({"limit": 200, "offset": 0})), token)
+        # The seasons subresource returns the complete season list and accepts
+        # no query parameters (unlike /leagues/ and /events/).
+        seasons_data = request_json(BASE_URL + "/leagues/%d/seasons/" % league_id, token)
         season_rows = seasons_data.get("results", seasons_data.get("seasons", []))
         for row in season_rows:
             if not isinstance(row, dict):
