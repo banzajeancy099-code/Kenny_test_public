@@ -1,99 +1,106 @@
-# KVE Formal Audit — Genoa 2023/24 — 44 certified minute reconciliations
+# KVE Formal Audit — Genoa 2023/24 — corrected reconciliation v2
 
-- Audit ID: KVE-GENOA-2023-24-MINUTES-044
-- Audit date: 2026-12-23
+- Audit ID: `KVE-GENOA-2023-24-MINUTES-044-V2`
+- Date: 2026-12-23
 - Repository: `banzajeancy099-code/Kenny_test_public`
-- Branch: `kte-training-engines-test`
-- Audit result: **PASS_WITH_WARNINGS**
-- Audit type: independent structural, referential, status, and eligibility audit of the existing 44-row external-minutes certificate.
-- This is not a fresh re-verification of every cited external website and not a certification of the full Genoa player-match dataset.
+- Branch: `kte-genoa-certified-minutes-overlay`
+- Decision: **PASS_WITH_WARNINGS — NARROW MINUTES-ONLY SCOPE**
+- Whole-dataset certification: **NOT GRANTED**
+- Training authorization: **NOT GRANTED**
 
-## Audited artifacts and immutable input fingerprints
+## Canonical artifacts
 
-| Artifact | Path | Blob SHA |
+| Artifact | Path | Current interpretation |
 |---|---|---|
-| Certificate (44 rows; legacy filename suffix `_25`) | `data/research/genoa_2023_24_minutes_certification_25.csv` | `481656faee4e2cc92be740ee49eff7debe622248` |
-| External review ledger | `data/research/genoa_2023_24_external_review_batches_1_5.csv` | `56bf417e7c7403d3fedcaa776b8994399c80eeb5` |
-| Main 68-key discrepancy register | `data/research/genoa_2023_24_minutes_reconciliation_register_68.csv` | `f3cfc5560ce8a454ebd8e05ce128550b8749d020` |
-| README current snapshot | `data/research/README_genoa_minutes_reconciliation_68.md` | `238b437bca4d1ab481683e64518be26707ddbcaa` |
+| Main register | `data/research/genoa_2023_24_minutes_reconciliation_register_68.csv` | 68 unique keys |
+| External ledger | `data/research/genoa_2023_24_external_review_batches_1_5.csv` | 44 unique externally reviewed keys |
+| Certificate | `data/research/genoa_2023_24_minutes_certification_25.csv` | 44 unique certified keys; legacy filename |
+| Remaining-key review | `data/research/genoa_2023_24_minutes_review_remaining_24.csv` | 24 keys outside the certificate; all NOT_CERTIFIED |
+| Overlay audit | Produced by workflow artifact | SHA-256 values calculated from exact run inputs/outputs |
 
-## Formal checks
+## Formal counts
 
-| ID | Control | Result | Evidence |
-|---|---|---|---|
-| KVE-01 | Certificate contains exactly 44 data rows | PASS | 44 rows parsed |
-| KVE-02 | Certificate keys are unique | PASS | 44 unique `player_match_key` values |
-| KVE-03 | Every certificate key exists in the 44-row evidence ledger | PASS | 0 missing keys |
-| KVE-04 | Every certified key is marked `RESOLVED_EXTERNAL_AGREEMENT` in the ledger | PASS | 44/44 |
-| KVE-05 | Certified external minute value matches the ledger reference exactly | PASS | 0 value/status mismatches |
-| KVE-06 | Every certificate row has `CERTIFIED_EXTERNAL_RECONCILIATION` status | PASS | 44/44 |
-| KVE-07 | Every certificate row has high review confidence | PASS | 44/44 |
-| KVE-08 | No certified row is marked training eligible | PASS | 0 true; all 44 false |
-| KVE-09 | Main discrepancy register integrity | PASS | 68 rows, 68 unique keys |
-| KVE-10 | Ledger completeness/status accounting | PASS | 44 rows, 44 unique keys; 44 resolved |
-| KVE-11 | Documentation agrees with current artifacts | WARNING | README contained stale and contradictory counts/scope language; corrected in the accompanying documentation update |
-| KVE-12 | Certificate filename accurately reflects row count | WARNING | Filename still says `certification_25` while file contains 44 rows; retained to avoid breaking references |
-| KVE-13 | Certified reference is a single numeric minute value on every row | WARNING | 41 rows have a scalar value; Caleb Ekuban vs Salernitana (2024-01-21) retains the interval `2-3` while carrying the certified status. This is a bounded reconciliation, not a single exact minute. |
+| Control | Result |
+|---|---:|
+| Main register rows / unique keys | 68 / 68 |
+| Ledger rows / unique keys | 44 / 44 |
+| Certificate rows / unique keys | 44 / 44 |
+| Certificate keys present in ledger | 44 / 44 |
+| Ledger keys present in register | 44 / 44 |
+| Numeric minute references in certificate | 43 |
+| Interval-valued certificate references | 1 |
+| Register rows marked resolved | 45 |
+| Resolved register rows absent from ledger/certificate | 1 |
+| Keys outside the certificate | 24 |
 
-## Reconciliation summary
+### Register status distribution
 
-- 44/44 reviewed discrepancy cases are certified for external credited-minute reconciliation (100%).
-- 0/44 remain provisional in the reviewed ledger.
-- The 68-row master register contains 43 `RESOLVED_EXTERNAL_AGREEMENT`, 5 `PROVISIONAL_EXTERNAL_SUPPORTED`, 2 `PROVISIONAL_PROVIDER_CONFLICT`, 15 `EXTERNAL_REFERENCE_AVAILABLE_NOT_CERTIFIED`, one `PROVISIONAL_ONE_MINUTE_CONVENTION`, one `PROVISIONAL_CLOCK_CONVENTION`, and one `UNRESOLVED_MULTI_PROVIDER_CONFLICT`.
-- The 44-row ledger is a selected review subset, not the full 68-row register.
+| Status | Rows |
+|---|---:|
+| `RESOLVED_EXTERNAL_AGREEMENT` | 45 |
+| `EXTERNAL_REFERENCE_AVAILABLE_NOT_CERTIFIED` | 15 |
+| `PROVISIONAL_EXTERNAL_SUPPORTED` | 4 |
+| `PROVISIONAL_ONE_MINUTE_CONVENTION` | 1 |
+| `PROVISIONAL_PROVIDER_CONFLICT` | 1 |
+| `PROVISIONAL_CLOCK_CONVENTION` | 1 |
+| `UNRESOLVED_MULTI_PROVIDER_CONFLICT` | 1 |
+| **Total** | **68** |
 
-## Audit interpretation and limitations
+## Critical reconciliation defect
 
-The certificate is internally consistent with its evidence ledger. Seven additional cases were promoted after source review: Caleb Ekuban vs Torino (17), George Pușcaș vs Atalanta (7), Silvan Hefti vs Frosinone (3), and Emil Bohinen vs Lecce (1). It preserves the raw SoccerData reconstruction and Bzzoiro minutes in separate columns and records an external reference value, sources, confidence, and review note. The certificate scope is only the 42 selected player-match credited-minute reconciliations.
+The master register contains 45 rows with `RESOLVED_EXTERNAL_AGREEMENT`, but the external evidence ledger and certificate contain 44 rows. The missing traceable case is:
 
-This audit did not re-fetch or independently re-adjudicate all cited source pages. It does not validate source authenticity beyond the recorded provenance, event-feed completeness, player identity across the entire season, all 858 player-match records, the 38-match archive, or the semantic accuracy of every other statistical field. It does not certify the Genoa season dataset as a whole.
+- David Ankeye vs Sassuolo, 2024-05-12
+- Key: `2024-05-12|76208|313104`
+- Register external reference: 3 minutes
+- Status in register: resolved
+- Ledger/certificate: absent
 
-## KVE decision
+This case is explicitly **not certified** until its source-level evidence is restored. This corrects the prior assumption that all 45 register-resolved rows were represented in the certificate.
 
-**PASS_WITH_WARNINGS** for the narrow 42-row minutes-certificate integrity scope.
+## Certificate precision
 
-The warnings are documentary/naming defects plus one semantic qualification: the Caleb Ekuban–Salernitana record preserves a 2–3 minute interval rather than a single exact value. No key/status/value mismatch exists between the certificate and ledger, but that row must not be treated as an exact scalar minute. The certificate may be used as an auditable reference layer for these 42 minute cases only. It must not be merged into raw provider data as an overwrite.
+The certificate has 43 numeric values and one `2-3` interval. The interval remains certified only as a bounded credited-minute range; it is not a numeric scalar. The derived KPE bridge therefore applies 43 numeric references and retains the original raw minute for the interval-valued row.
 
-## Explicit non-authorization
+## 24-key review disposition
 
-- `training_eligible=false` remains mandatory for all 44 rows.
-- No KPE or KTE training is authorized.
-- No Neon writes, database migration, deployment, or production certification is authorized.
-- The remaining 26 discrepancy keys outside this 42-row certificate remain outside its scope (2 in the reviewed ledger plus 24 other keys in the master register).
+See `genoa_2023_24_minutes_review_remaining_24.csv`. The 24 rows are divided into:
+- 8 single-source minute-log matches;
+- 7 official event-chronology corroboration candidates;
+- 2 provider/source conflicts;
+- 4 pending second-source checks;
+- 1 clock-convention review;
+- 1 unresolved multi-provider conflict;
+- 1 register-resolved case lacking a ledger row.
 
-## Supplemental external re-review — five initially provisional cases (2026-12-23)
+None of these 24 rows is promoted by this review. A direct minute log plus official event chronology can strengthen a case, but a second independent credited-minute source is still required before certificate promotion where the recorded provider values disagree.
 
-Five provisional cases were rechecked against additional independent match chronologies and official competition/club material. Substitution events are better corroborated, but exact credited-minute values remain unresolved:
+## Fingerprint policy
 
-- Alan Matturro vs Hellas Verona (2023-11-10): Lega Serie A official chronology and DataSport/Mundo Deportivo place entry at 86'; FBref 5 vs other recorded values 4 and 9. Remains provisional.
-- Ruslan Malinovskyi vs Lecce (2023-09-22): US Lecce and Mundo Deportivo place entry at 89'; FBref 2 vs Torlytics 1. Remains provisional.
-- Caleb Ekuban vs Atalanta (2023-10-22): BDFutbol, la Repubblica, DataSport and BetaPi Live place exit at 90+3; FBref 89 vs Torlytics 90. Remains provisional.
-- Johan Vásquez vs Frosinone (2023-11-26): RÉCORD reports entry at 88' and 9 minutes; FBref credits 3; official sheet confirms substitution but not the credited-minute convention. Remains provisional.
-- Alessandro Vogliacco vs Juventus (2023-12-15): Juventus, Sky Sports, Le Figaro and la Repubblica confirm entry at 84'; FBref 7 vs StatMuse 4. Remains provisional.
+The prior KVE report mixed Git blob SHAs with claims of current file integrity and contained stale counts (42/44/45). The rebuild workflow now computes SHA-256 for the exact bytes of the source archive, normalized source CSV, certificate, register, ledger, derived normalized CSV, overlay CSV and derived ZIP. Those fingerprints are in `genoa_2023_24_minutes_overlay_audit.json` inside the workflow artifact. They are not manually copied into this report because each run creates a new immutable output.
 
-**Disposition after the Opta/Stats Perform pass:** three of the five initially provisional cases were resolved and added to the certificate. Two remain provisional: Matturro vs Verona and Vogliacco vs Juventus. Ledger: 44 resolved, 0 provisional. Certificate: 44 rows. All training eligibility flags remain false.
+## External-minute overlay and KPE–KTE rebuild
 
-## Second adjudication pass — Stats Perform/Opta minute logs (2026-12-23)
+The workflow:
+1. Downloads the archived KPE artifact from run `50544970909` and raw Bzzoiro artifact from run `50518176111`.
+2. Builds a derived 858-row overlay, never modifying either source archive.
+3. Applies 43 numeric certified references; preserves the 1 interval case without coercion.
+4. Rebuilds the 38-match, leakage-aware player and match bridge.
+5. Recalculates seven preselected KTE candidate variables.
+6. Reconstructs the 38-match Genoa collective history.
+7. Verifies no same-match post-match predictors, no odds/H2H, no Neon writes, no training and no deployment.
 
-An Opta/Stats Perform season pack published by Bologna FC was located. Its player-appearance table gives credited minutes directly, rather than only substitution timestamps. Cross-checks against independent minute logs support three additional resolutions:
+The raw-minute overlap comparison is intentionally performed on the original Bzzoiro values to preserve comparability with the existing KTE baseline. Effective certified minutes are used for the revised KPE player histories. Both representations remain available.
 
-- Ruslan Malinovskyi vs Lecce (2023-09-22): Opta and Torlytics both credit 1 minute; FBref credits 2. Certified at 1 with the FBref disagreement retained.
-- Caleb Ekuban vs Atalanta (2023-10-22): Opta, FBref, FootballNation and SoBase credit 89; Torlytics credits 90. Certified at 89 with the Torlytics disagreement retained.
-- Johan Vásquez vs Frosinone (2023-11-26): Opta and SoBase credit 2; FBref credits 3 and RÉCORD reports 9. Certified at 2, with both conflicting reports preserved.
+## Event-feed validation
 
-Both remaining cases were subsequently resolved by independent Opta/Torlytics agreement:
-- Alan Matturro vs Verona: Opta + Torlytics = 4; FBref/StatMuse = 5; Bzzoiro raw = 9.
-- Alessandro Vogliacco vs Juventus: Opta + Torlytics = 6; FBref = 7; StatMuse = 4; Bzzoiro raw = 10.
-Conflicting values remain documented; raw provider data is unchanged.
+The 38-match Bzzoiro shotmap archive contains 87 goal markers against 90 goals in the final-score ledger. The difference is classified as an event-coverage gap. Shotmaps are not treated as a complete event feed and no score or goal event is fabricated. The 38-row coverage audit is emitted with the workflow artifact; official event reports must still be reconciled before event certification.
 
-Updated ledger accounting: 44 cases = 44 resolved, 0 provisional. Certificate has 44 rows; all remain `training_eligible=false`. The KVE result remains PASS_WITH_WARNINGS and the scope remains limited to these selected minute reconciliations.
+## Safety and decision
 
+- All 44 existing certificate rows retain `training_eligible=false`.
+- The 24 outside-certificate rows remain `NOT_CERTIFIED`.
+- No raw Bzzoiro or SoccerData source values are overwritten.
+- No KPE/KTE training, Neon write, migration, deployment or production certification is authorized.
 
-## Third adjudication pass — final two cases resolved (2026-12-23)
-
-A further independent minute-log cross-check located Torlytics player-minute tables for both remaining matches. Torlytics agrees with the Stats Perform/Opta appearance minutes in each case:
-
-- Alan Matturro vs Hellas Verona (2023-11-10): Opta = 4; Torlytics = 4. FBref and StatMuse = 5; Bzzoiro raw = 9. Lega Serie A official match report confirms entry at 86'. Certified external reference: 4.
-- Alessandro Vogliacco vs Juventus (2023-12-15): Opta = 6; Torlytics = 6. FBref = 7; StatMuse = 4; Bzzoiro raw = 10. Juventus official matchroom confirms entry at 84'. Certified external reference: 6.
-
-The reviewed ledger now contains 44/44 resolved cases. The scoped certificate contains 44 unique records. All 44 rows remain `training_eligible=false`. The result is still PASS_WITH_WARNINGS: this is a narrow structural/referential audit of the 44-row minute certificate, not validation of the complete 858-row player-match dataset or authorization for KPE/KTE training, Neon writes, or deployment.
+**Final KVE decision:** PASS_WITH_WARNINGS for the 44-row external credited-minute certificate structure only. The whole 858-row Genoa dataset, the 68 discrepancy register, all statistical semantics, the H-3 cutoff and the complete event feed remain uncertified.
