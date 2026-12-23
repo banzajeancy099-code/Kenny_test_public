@@ -12,9 +12,9 @@
 
 | Artifact | Path | Blob SHA |
 |---|---|---|
-| Certificate (42 rows; legacy filename suffix `_25`) | `data/research/genoa_2023_24_minutes_certification_25.csv` | `eaa50373111e20590649007f68801d14a72b1a9d` |
-| External review ledger | `data/research/genoa_2023_24_external_review_batches_1_5.csv` | `1e739e035e82d604ac8092d5dc5d596820ee7786` |
-| Main 68-key discrepancy register | `data/research/genoa_2023_24_minutes_reconciliation_register_68.csv` | `d9c694927457673636994b350f0f766d106833af` |
+| Certificate (42 rows; legacy filename suffix `_25`) | `data/research/genoa_2023_24_minutes_certification_25.csv` | `936ae15ac85dc852d43853813f6f7d42d2ce6d9d` |
+| External review ledger | `data/research/genoa_2023_24_external_review_batches_1_5.csv` | `49ad0a0171718f4eace067d7854d9f1977b4de3e` |
+| Main 68-key discrepancy register | `data/research/genoa_2023_24_minutes_reconciliation_register_68.csv` | `941c783f48aea86cd3dfcbe8c0b571596f82a324` |
 | README before audit correction | `data/research/README_genoa_minutes_reconciliation_68.md` | `465fa06d5e7ba1091ec4cc668456a5d6e6528523` |
 
 ## Formal checks
@@ -28,7 +28,7 @@
 | KVE-05 | Certified external minute value matches the ledger reference exactly | PASS | 0 value/status mismatches |
 | KVE-06 | Every certificate row has `CERTIFIED_EXTERNAL_RECONCILIATION` status | PASS | 42/42 |
 | KVE-07 | Every certificate row has high review confidence | PASS | 42/42 |
-| KVE-08 | No certified row is marked training eligible | PASS | 0 true; all 39 false |
+| KVE-08 | No certified row is marked training eligible | PASS | 0 true; all 42 false |
 | KVE-09 | Main discrepancy register integrity | PASS | 68 rows, 68 unique keys |
 | KVE-10 | Ledger completeness/status accounting | PASS | 44 rows, 44 unique keys; 42 resolved + 1 supported provisional + 1 conflict |
 | KVE-11 | Documentation agrees with current artifacts | WARNING | README contained stale and contradictory counts/scope language; corrected in the accompanying documentation update |
@@ -38,13 +38,13 @@
 ## Reconciliation summary
 
 - 42/44 reviewed discrepancy cases are certified for external credited-minute reconciliation (95.45%).
-- 5/44 remain deliberately uncertified: 1 `PROVISIONAL_EXTERNAL_SUPPORTED` and 4 `PROVISIONAL_PROVIDER_CONFLICT`.
+- 2/44 remain provisional: 1 `PROVISIONAL_EXTERNAL_SUPPORTED` and 1 `PROVISIONAL_PROVIDER_CONFLICT`.
 - The 68-row master register contains 43 `RESOLVED_EXTERNAL_AGREEMENT`, 5 `PROVISIONAL_EXTERNAL_SUPPORTED`, 2 `PROVISIONAL_PROVIDER_CONFLICT`, 15 `EXTERNAL_REFERENCE_AVAILABLE_NOT_CERTIFIED`, one `PROVISIONAL_ONE_MINUTE_CONVENTION`, one `PROVISIONAL_CLOCK_CONVENTION`, and one `UNRESOLVED_MULTI_PROVIDER_CONFLICT`.
 - The 44-row ledger is a selected review subset, not the full 68-row register.
 
 ## Audit interpretation and limitations
 
-The certificate is internally consistent with its evidence ledger. Seven additional cases were promoted after source review: Caleb Ekuban vs Torino (17), George Pușcaș vs Atalanta (7), Silvan Hefti vs Frosinone (3), and Emil Bohinen vs Lecce (1). It preserves the raw SoccerData reconstruction and Bzzoiro minutes in separate columns and records an external reference value, sources, confidence, and review note. The certificate scope is only the 39 selected player-match credited-minute reconciliations.
+The certificate is internally consistent with its evidence ledger. Seven additional cases were promoted after source review: Caleb Ekuban vs Torino (17), George Pușcaș vs Atalanta (7), Silvan Hefti vs Frosinone (3), and Emil Bohinen vs Lecce (1). It preserves the raw SoccerData reconstruction and Bzzoiro minutes in separate columns and records an external reference value, sources, confidence, and review note. The certificate scope is only the 42 selected player-match credited-minute reconciliations.
 
 This audit did not re-fetch or independently re-adjudicate all cited source pages. It does not validate source authenticity beyond the recorded provenance, event-feed completeness, player identity across the entire season, all 858 player-match records, the 38-match archive, or the semantic accuracy of every other statistical field. It does not certify the Genoa season dataset as a whole.
 
@@ -52,16 +52,16 @@ This audit did not re-fetch or independently re-adjudicate all cited source page
 
 **PASS_WITH_WARNINGS** for the narrow 42-row minutes-certificate integrity scope.
 
-The warnings are documentary/naming defects plus one semantic qualification: the Caleb Ekuban–Salernitana record preserves a 2–3 minute interval rather than a single exact value. No key/status/value mismatch exists between the certificate and ledger, but that row must not be treated as an exact scalar minute. The certificate may be used as an auditable reference layer for these 39 minute cases only. It must not be merged into raw provider data as an overwrite.
+The warnings are documentary/naming defects plus one semantic qualification: the Caleb Ekuban–Salernitana record preserves a 2–3 minute interval rather than a single exact value. No key/status/value mismatch exists between the certificate and ledger, but that row must not be treated as an exact scalar minute. The certificate may be used as an auditable reference layer for these 42 minute cases only. It must not be merged into raw provider data as an overwrite.
 
 ## Explicit non-authorization
 
 - `training_eligible=false` remains mandatory for all 42 rows.
 - No KPE or KTE training is authorized.
 - No Neon writes, database migration, deployment, or production certification is authorized.
-- The remaining 29 discrepancy keys outside this 42-row certificate remain outside its scope (2 in the reviewed ledger plus 24 other keys in the master register).
+- The remaining 26 discrepancy keys outside this 42-row certificate remain outside its scope (2 in the reviewed ledger plus 24 other keys in the master register).
 
-## Supplemental external re-review — five provisional cases (2026-12-23)
+## Supplemental external re-review — five initially provisional cases (2026-12-23)
 
 Five provisional cases were rechecked against additional independent match chronologies and official competition/club material. Substitution events are better corroborated, but exact credited-minute values remain unresolved:
 
