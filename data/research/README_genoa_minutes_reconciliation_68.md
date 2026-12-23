@@ -53,10 +53,10 @@ Thus 44/44 (100%) of the reviewed cases have passed the narrow external credited
 ## Scoped KVE audit — 44-row certificate
 
 - Certificate path: `data/research/genoa_2023_24_minutes_certification_25.csv` (legacy filename; actual row count is 42).
-- KVE audit: `data/research/kve_audits/KVE_Genoa_2023_24_minutes_certificate_35_audit.md` (legacy report filename; current scope is 42 rows).
+- KVE audit: `data/research/kve_audits/KVE_Genoa_2023_24_minutes_certificate_35_audit.md` (legacy report filename; current scope is 44 rows).
 - Decision: `PASS_WITH_WARNINGS` for the narrow certificate-integrity scope.
 - 44 unique certificate rows; all match a resolved key and exact external-minute reference in the ledger.
-- All 42 rows have high review confidence and `training_eligible=false`.
+- All 44 rows have high review confidence and `training_eligible=false`.
 - No row-level key, status, or minute-reference mismatch was detected.
 - Warnings: legacy filename suffix `_25`; previous documentation count inconsistencies (now corrected); and one certified row, Caleb Ekuban vs Salernitana (2024-01-21), retains a `2-3` minute interval rather than a single exact minute. Treat that case as a bounded interval, not an exact scalar. The filename is retained to avoid breaking references.
 - The audit is structural/referential; it does not re-fetch every cited source page or certify the full 858-row dataset.
