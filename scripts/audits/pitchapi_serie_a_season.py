@@ -69,7 +69,8 @@ def main():
         name = str(getv(league, "name", "title") or "").strip().lower()
         country = getv(league, "country", "country_name")
         country_name = str(getv(country, "name", "title") if isinstance(country, dict) else country or "").strip().lower()
-        if name == "serie a" and country_name in ("italy", "italie", "italia"):
+        country_code = str(getv(league, "country_code", "countryCode", "code") or "").strip().upper()
+        if name == "serie a" and (country_name in ("italy", "italie", "italia") or country_code in ("ITA", "IT")):
             candidates.append(league)
     if len(candidates) != 1:
         # Keep diagnostic catalogue without exposing credentials.
