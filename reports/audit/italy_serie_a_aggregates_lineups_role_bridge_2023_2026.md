@@ -147,3 +147,21 @@ Workflow réussi : [run 51549141115](https://github.com/banzajeancy099-code/Kenn
 Artefact : `kte-italy-kpe-tactical-roles` (ID `17753525420`, rétention jusqu'au 24 mars 2027).
 
 Les sous-rôles sont inférés à partir des formations et des positions moyennes ; ils restent exploratoires, pas certifiés. Aucun entraînement ni écriture Neon.
+
+
+## 8. Revue externe KPE et correction des rôles de remplaçants
+
+La revue externe a corrigé la confiance des rôles de remplaçants : aucun rôle inféré par proximité spatiale ne peut désormais être étiqueté confiance haute. Les profils de rôle principal et multi-rôles sont calculés uniquement à partir des titulaires confirmés.
+
+- 25 065 titulaires ; 10 525 remplaçants ; 35 observations sans lien de composition.
+- Confiance haute : 24 967 titulaires.
+- Confiance moyenne : 98 titulaires + 7 631 remplaçants.
+- Confiance faible : 2 894 remplaçants ; sous-rôle non résolu.
+- Profils joueur-équipe-saison : 890 rôles principaux, 392 multi-rôles, 321 échantillons faibles, 253 utilisés uniquement comme remplaçants, 544 sans minute, 3 non observés.
+- Dix sources officielles sont enregistrées dans `external_evidence_register.csv`, notamment trois rapports de la Lega Serie A et des publications officielles d'Inter, d'Atalanta et de l'AC Milan.
+
+Rapport : [Revue externe des sous-rôles tactiques KPE](https://github.com/banzajeancy099-code/Kenny_test_public/blob/kte-training-engines-test/reports/kpe/serie_a_tactical_external_validation_2023_2026.md).  
+Workflow : [run 51549925014](https://github.com/banzajeancy099-code/Kenny_test_public/actions/runs/51549925014).  
+Artefact : `kte-italy-kpe-tactical-roles-external-review` (ID `17753061575`).
+
+Les sources externes valident des formations et des cas de joueurs ciblés ; elles ne valident pas individuellement les 35 625 apparitions. Les 2 894 sous-rôles faibles restent ouverts. La classification reste exploratoire, sans entraînement ni écriture Neon.
