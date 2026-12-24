@@ -131,3 +131,19 @@ Les indices exploratoires DEFENSE, DUELS, PASSES, RECOVERIES et CREATION sont de
 Le générateur `scripts/build_kpe_serie_a_role_profiles.py` et le workflow `.github/workflows/kpe-serie-a-role-profiles-v2.yml` ont été ajoutés pour reproduire ces sorties depuis les trois artefacts historiques. Le workflow GitHub Actions de reproduction est terminé avec succès : [run 51546108301](https://github.com/banzajeancy099-code/Kenny_test_public/actions/runs/51546108301). L'artefact `kte-italy-kpe-crosswalk-role-profiles` (`17751376435`, 1 209 504 octets, rétention jusqu'au 24 mars 2027) a été téléchargé et contrôlé : 53 102 lignes de crosswalk, 2 403 profils et une correction officielle.
 
 **Garde-fous maintenus :** aucune modification des données brutes, aucun XI prédit utilisé, aucun entraînement, aucune écriture Neon, aucun déploiement, aucun odds/cote ni H2H.
+
+
+## 7. Sous-rôles tactiques KPE — extension exploratoire
+
+La classification des sous-rôles tactiques et des trajectoires joueur est maintenant exécutée et vérifiée :
+- 35 625 observations joueur-match ; 32 696 de confiance haute ou moyenne (91,78 %).
+- 2 403 profils joueur-équipe-saison conservés, y compris les joueurs sans minutes.
+- 963 profils avec un rôle principal stable ; 547 profils multi-rôles ; 308 échantillons faibles ; 38 profils à confiance faible uniquement ; 3 sans position moyenne ; 544 sans minute.
+- 1 385 trajectoires par ID joueur sur les trois saisons.
+- 35 observations joueur-match restent sans lien avec une entrée de composition et sont explicitement non classées.
+
+Rapport détaillé : [Sous-rôles tactiques et trajectoires KPE](https://github.com/banzajeancy099-code/Kenny_test_public/blob/kte-training-engines-test/reports/kpe/serie_a_tactical_subroles_2023_2026.md).  
+Workflow réussi : [run 51549141115](https://github.com/banzajeancy099-code/Kenny_test_public/actions/runs/51549141115).  
+Artefact : `kte-italy-kpe-tactical-roles` (ID `17753525420`, rétention jusqu'au 24 mars 2027).
+
+Les sous-rôles sont inférés à partir des formations et des positions moyennes ; ils restent exploratoires, pas certifiés. Aucun entraînement ni écriture Neon.
