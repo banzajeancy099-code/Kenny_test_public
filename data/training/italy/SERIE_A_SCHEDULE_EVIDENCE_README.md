@@ -56,3 +56,13 @@ This register indexes documentary sources discovered for the 1,140 archived Seri
 - Scope is exactly 150 fixtures. CU 215 first lists Inter-Torino for 27/04/2024 15:00; the later CU 220 change to 28/04/2024 12:30 is supplementary and does not replace first programming.
 - Match-level extraction and actual-whistle evidence for these 150 fixtures are still pending; this source discovery alone is not a certified batch.
 - No training, Neon write, or deployment is authorized.
+
+
+### Batch 2 — 2023-24 rounds 20-34 (150 fixtures; extraction in progress)
+- CU 125 (22/12/2023) was extracted directly from the official Lega PDF for rounds 20-27: 80/80 fixture rows, saved in `serie_a_schedule_validation/2023-24_rounds_20_27_first_official_programming.csv`.
+- CU 194 (20/03/2024) was used as primary official evidence for rounds 31-33: 30/30 fixture rows, saved in `serie_a_schedule_validation/2023-24_rounds_28_34_first_official_programming.csv` (within the combined 70-row file).
+- Rounds 28-30 (30 rows) are currently transcribed from contemporaneous complete schedule reproductions that explicitly report the Lega CU 174; the original CU 174 PDF is indexed in the source register but its text could not be extracted in this pass. These 30 rows are not yet primary-document cross-checked.
+- Round 34 (10 rows) is currently transcribed from contemporaneous complete schedule coverage; CU 215 is indexed as the first official bulletin and Inter-Torino is preserved at its first listed slot, 27/04/2024 15:00, before CU 220's later change. These 10 rows are not yet primary-document cross-checked.
+- Combined fixture coverage: 150/150 first-programming rows entered. Primary-PDF match-level extraction directly checked: 110/150. Secondary transcriptions pending primary cross-check: 40/150.
+- Actual observed kickoff: 0/150 independently verified in this batch so far. All actual-kickoff fields remain blank / NOT_YET_VERIFIED; archive slot times are not treated as proof of the actual whistle.
+- Missing subsequent date/time amendments do not block certification. The two required certification facts remain first detailed official programming and independently evidenced actual kickoff.
