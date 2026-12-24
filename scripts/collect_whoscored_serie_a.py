@@ -28,6 +28,12 @@ BLOCK_MARKERS = ("captcha", "verify you are human", "checking your browser",
 class SingleAttemptWhoScored(sd.WhoScored):
     """Use soccerdata's normal page/JS extraction, but never retry a blocked request."""
 
+    @classmethod
+    def _all_leagues(cls):
+        # BaseReader filters LEAGUE_DICT by cls.__name__; this subclass must
+        # retain the parent WhoScored source key rather than its own class name.
+        return sd.WhoScored._all_leagues()
+
     def _blocked_page(self):
         try:
             source = self._driver.page_source.lower()
@@ -170,6 +176,12 @@ def main():
             "h2h_used": False,
         }
 
+        available_leagues = SingleAttemptWhoScored.available_leagues()
+        if "ITA-Serie A" not in available_leagues:
+            raise RuntimeError(
+                "WHOSCORED_LEAGUE_CONFIG_MISSING: ITA-Serie A unavailable; "
+                f"available={available_leagues}"
+            )
         reader = SingleAttemptWhoScored(
             leagues="ITA-Serie A", seasons=args.season,
             no_cache=True, no_store=False, headless=True,
