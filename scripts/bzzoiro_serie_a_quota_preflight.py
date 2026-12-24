@@ -52,8 +52,8 @@ def main():
         output=os.getenv("GITHUB_OUTPUT")
         if output:
             with open(output,"a",encoding="utf-8") as f:
-                f.write(f"token_name={name}\\n")
-                f.write("preflight_passed=true\\n")
+                f.write(f"token_name={name}\n")
+                f.write("preflight_passed=true\n")
         print(json.dumps(chosen,indent=2))
         return 0
     print(json.dumps({"status":"NO_VALID_CONFIGURED_TOKEN","api_calls_made":0,"token_exposed":False}))
