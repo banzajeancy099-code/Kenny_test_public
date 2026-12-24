@@ -36,10 +36,27 @@ class APIError(RuntimeError):
     pass
 
 
+PROHIBITED_KEY = re.compile(r"(head.?to.?head|odds|cote)", re.I)
+
+
+def sanitize(value: Any) -> Any:
+    """Remove prohibited H2H/odds keys recursively before any archive write."""
+    if isinstance(value, dict):
+        return {
+            key: sanitize(item)
+            for key, item in value.items()
+            if not PROHIBITED_KEY.search(str(key))
+        }
+    if isinstance(value, list):
+        return [sanitize(item) for item in value]
+    return value
+
+
 def dump(path: Path, value: Any) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
+    clean_value = sanitize(value)
     tmp = path.with_suffix(path.suffix + ".tmp")
-    tmp.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    tmp.write_text(json.dumps(clean_value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     tmp.replace(path)
 
 
