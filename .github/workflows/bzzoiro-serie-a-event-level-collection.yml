@@ -44,7 +44,7 @@ jobs:
       - name: Run read-only event collection
         shell: bash
         env:
-          DRY_RUN_INPUT: ${{ inputs.dry_run || 'true' }}
+          DRY_RUN_INPUT: ${{ inputs.dry_run || 'false' }}
           MAX_EVENTS_INPUT: ${{ inputs.max_events || '10' }}
         run: |
           args=(--output data/raw/bzzoiro_event_level/italy_serie_a)
@@ -55,7 +55,7 @@ jobs:
           fi
           python scripts/collect_bzzoiro_event_level_data.py "${args[@]}"
       - name: Commit collected raw files
-        if: ${{ inputs.dry_run == false }}
+        if: ${{ inputs.dry_run == false || github.event_name == 'push' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
