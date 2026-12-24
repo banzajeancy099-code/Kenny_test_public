@@ -1,0 +1,57 @@
+name: WhoScored Serie A Season Collection (Permission-Gated)
+
+on:
+  workflow_dispatch:
+    inputs:
+      season:
+        description: "One Serie A season"
+        required: true
+        type: choice
+        options:
+          - "2023-24"
+          - "2024-25"
+          - "2025-26"
+          - "2026-27"
+      authorized_access:
+        description: "Confirm you have permission for automated collection and retention under WhoScored terms"
+        required: true
+        type: choice
+        options:
+          - "NO"
+          - "YES"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: whoscored-serie-a-season
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    if: ${{ inputs.authorized_access == 'YES' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          ref: kte-training-engines-test
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: "3.12"
+      - name: Install collector
+        run: |
+          python -m pip install --disable-pip-version-check soccerdata
+      - name: Validate script
+        run: python -m py_compile scripts/collect_whoscored_serie_a.py
+      - name: Collect selected season
+        run: |
+          python scripts/collect_whoscored_serie_a.py --season "${{ inputs.season }}" --permission-confirmed
+      - name: Upload season archive
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: whoscored-serie-a-${{ inputs.season }}
+          path: whoscored_serie_a/
+          if-no-files-found: warn
+          retention-days: 14
