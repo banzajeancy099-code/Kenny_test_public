@@ -25,3 +25,20 @@ This register indexes documentary sources discovered for the 1,140 archived Seri
 ## Files
 - `serie_a_schedule_evidence_sources_2023-2026.csv`: source inventory and coverage notes.
 - `serie_a_archive_kickoff_times_2023-2026.csv`: archive-listed kickoff extraction; distinct from first official programming.
+
+## Match-level audit progress (updated 2026-12-24)
+
+### Batch 1 — 2023-24 rounds 5-19
+- Match rows audited against Lega Serie A Communicato Ufficiale n. 34, published 2023-09-06: 150.
+- Fixture-specific first detailed date/time found in CU 34: 146.
+- Four round-19 fixtures were explicitly left without date/time in CU 34 because of the Supercoppa Italiana; the bulletin says their dates/times would be communicated later. These four remain unresolved for first-programming date/time pending the later official publication.
+- Match-level file: `serie_a_schedule_validation/2023-24_rounds_05_19_first_official_programming.csv`.
+- Separate official amendment example: Inter-Torino (round 34), CU 220 dated 2024-04-23, changed from 2024-04-27 15:00 to 2024-04-28 12:30. Event file is explicitly partial: `serie_a_schedule_validation/2023-24_official_schedule_change_events_partial.csv`.
+- CU 71 (2023-10-09) is indexed as a competition-window amendment for rounds 19 and 21, not as a match-level date/time record.
+
+### Certification limits
+- This batch certifies only the presence of the cited first detailed official schedule evidence for 146 fixtures; it does not establish that every subsequent change has been captured.
+- The four postponed round-19 fixtures still require their first fixture-specific official date/time publication to be traced.
+- Last official schedule before kickoff has not yet been reconstructed for all 150 fixtures.
+- Actual observed kickoff has not been independently proven for this batch.
+- No training, Neon write, or deployment is authorized.
