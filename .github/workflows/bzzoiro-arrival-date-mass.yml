@@ -2,6 +2,10 @@ name: Bzzoiro 2023-24 Mercato Corrected Full Recollection
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - scripts/bzzoiro_arrival_date_mass.py
 
 permissions:
   contents: read
