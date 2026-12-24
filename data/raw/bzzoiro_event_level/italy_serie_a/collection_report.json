@@ -1,0 +1,61 @@
+{
+  "status": "dry_run_completed",
+  "provider": "Bzzoiro Football API v2",
+  "scope": "Italy Serie A 2023/24-2025/26",
+  "read_only": true,
+  "neon_writes": false,
+  "training": false,
+  "odds_requested": false,
+  "h2h_requested": false,
+  "coordinate_semantics": {
+    "heatmaps": "player touch locations, NOT pass or recovery event coordinates",
+    "pass_recovery_actions": "not available through the documented historical REST subresources; websocket_plus is only a coverage flag"
+  },
+  "seasons": [
+    {
+      "season": "2023-24",
+      "season_id": 356,
+      "fixtures_found": 380,
+      "saved": 0,
+      "already_saved": 0,
+      "route_unavailable": {},
+      "incidents_records": 0,
+      "commentary_records": 0,
+      "heatmap_players": 0,
+      "websocket_plus_matches": 0,
+      "pass_recovery_action_coordinates": "NOT_COLLECTED_VIA_HISTORICAL_REST",
+      "status": "dry_run"
+    },
+    {
+      "season": "2024-25",
+      "season_id": 357,
+      "fixtures_found": 380,
+      "saved": 0,
+      "already_saved": 0,
+      "route_unavailable": {},
+      "incidents_records": 0,
+      "commentary_records": 0,
+      "heatmap_players": 0,
+      "websocket_plus_matches": 0,
+      "pass_recovery_action_coordinates": "NOT_COLLECTED_VIA_HISTORICAL_REST",
+      "status": "dry_run"
+    },
+    {
+      "season": "2025-26",
+      "season_id": 358,
+      "fixtures_found": 380,
+      "saved": 0,
+      "already_saved": 0,
+      "route_unavailable": {},
+      "incidents_records": 0,
+      "commentary_records": 0,
+      "heatmap_players": 0,
+      "websocket_plus_matches": 0,
+      "pass_recovery_action_coordinates": "NOT_COLLECTED_VIA_HISTORICAL_REST",
+      "status": "dry_run"
+    }
+  ],
+  "api_calls": 8,
+  "league_id": 4,
+  "league_name": "Serie A"
+}
