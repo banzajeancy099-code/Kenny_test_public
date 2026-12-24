@@ -54,3 +54,12 @@ Sources ajoutées :
 - Genoa–Fiorentina : [Sky Sport, centre de match détaillé](https://sport.sky.it/calcio/serie-a/partite/2023/giornata-1/genoa-fiorentina), conservé comme source secondaire et non comme preuve officielle.
 
 Le CSV actualisé conserve un statut distinct pour la source secondaire et les sources officielles. Il doit être utilisé comme registre de recherche, pas comme certification des rôles.
+
+
+## Complément de couverture — recherche des journées suivantes
+
+Deux rapports officiels supplémentaires ont été reliés à des matchs du registre :
+- Salernitana–Udinese : [rapport Lega, journée 2](https://img.legaseriea.it/vimages/64e79c29/2023-24_A_UNICO_UNI_2_SALUDI.pdf).
+- Roma–Milan : [rapport Lega, journée 3](https://img.legaseriea.it/vimages/64f2fb88/2023-24_A_UNICO_UNI_3_ROMMIL_ENG.pdf).
+
+Bilan consolidé du registre CSV : **11/100** matchs avec source officielle identifiée, **1/100** avec source secondaire détaillée et source officielle en attente, **88/100** sans source suffisamment établie à ce stade. Les 261 observations de joueurs restent non certifiées tactiquement.
