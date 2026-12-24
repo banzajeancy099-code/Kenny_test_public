@@ -2,6 +2,8 @@ package com.kenny.webexplorer
 
 import android.app.Activity
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.webkit.*
 import android.widget.*
 import android.view.ViewGroup
@@ -22,6 +24,8 @@ class MainActivity : Activity() {
     private lateinit var urlInput: EditText
     private lateinit var resumeButton: Button
     private var currentUrl = ""
+    private val mainHandler = Handler(Looper.getMainLooper())
+    private var waitingForHuman = false
     private val visited = linkedSetOf<String>()
     private val queue = ArrayDeque<String>()
     private val files = java.util.Collections.synchronizedMap(linkedMapOf<String, ByteArray>())
@@ -36,8 +40,8 @@ class MainActivity : Activity() {
         val root = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(16,16,16,16) }
         urlInput = EditText(this).apply { hint = "https://exemple.com"; setSingleLine(true) }
         val start = Button(this).apply { text = "Démarrer l'exploration"; setOnClickListener { begin() } }
-        val stop = Button(this).apply { text = "Arrêter et créer le ZIP"; setOnClickListener { running = false; exportZip() } }
-        resumeButton = Button(this).apply { text = "Reprendre après vérification humaine"; isEnabled = false; setOnClickListener { if (currentUrl.isNotBlank()) { running = true; isEnabled = false; capture(currentUrl) } } }
+        val stop = Button(this).apply { text = "Arrêter et créer le ZIP"; setOnClickListener { running = false; waitingForHuman = false; exportZip() } }
+        resumeButton = Button(this).apply { text = "Reprendre après vérification humaine"; isEnabled = false; setOnClickListener { if (currentUrl.isNotBlank()) { waitingForHuman = false; running = true; isEnabled = false; capture(currentUrl) } } }
         status = TextView(this).apply { text = "Prêt — archivez uniquement les sites que vous êtes autorisé à explorer." }
         web = WebView(this).apply {
             settings.javaScriptEnabled = true
@@ -83,9 +87,10 @@ class MainActivity : Activity() {
           const links=[...document.querySelectorAll('a[href]')].map(a=>a.href);
           const images=[...document.images].map(i=>i.currentSrc||i.src).filter(Boolean);
           const text=document.body?document.body.innerText:'';
-          const clues=['captcha','verify you are human','are you a robot','unusual traffic','security check'];
+          const clues=['captcha','verify you are human','are you a robot','unusual traffic','security check','checking your browser','just a moment','attention required'];
           const title=(document.title||'').toLowerCase(), body=text.toLowerCase();
-          const captcha=clues.some(x=>title.includes(x)||body.includes(x));
+          const challengeNode=!!document.querySelector('#challenge-form,#cf-challenge-running,.cf-browser-verification,iframe[src*="challenges.cloudflare.com"],input[name="cf-turnstile-response"]');
+          const captcha=challengeNode||clues.some(x=>title.includes(x)||body.includes(x));
           return JSON.stringify({title:document.title,text,html:'<!doctype html>'+document.documentElement.outerHTML,links,images,captcha});
         })();"""
         web.evaluateJavascript(script) { encoded ->
@@ -96,7 +101,9 @@ class MainActivity : Activity() {
                 val text = data.optString("text")
                 if (data.optBoolean("captcha")) {
                     running = false
-                    runOnUiThread { resumeButton.isEnabled = true; status.text = "Vérification humaine détectée. Résolvez-la dans cette page, puis appuyez sur Reprendre. Aucun contournement automatique." }
+                    waitingForHuman = true
+                    runOnUiThread { resumeButton.isEnabled = true; status.text = "Blocage / vérification détecté. La page reste ouverte : résolvez le CAPTCHA ou Cloudflare ici. Reprise automatique dès que le contrôle disparaît." }
+                    pollHumanVerification()
                     return@evaluateJavascript
                 }
                 runOnUiThread { resumeButton.isEnabled = false }
@@ -121,6 +128,38 @@ class MainActivity : Activity() {
             }
             loadNext()
         }
+    }
+
+
+    // The user completes the challenge in the visible WebView. Resume only after
+    // the challenge disappears; this does not solve or bypass the access control.
+    private fun pollHumanVerification() {
+        if (!waitingForHuman || isFinishing) return
+        mainHandler.postDelayed({
+            if (!waitingForHuman || isFinishing) return@postDelayed
+            val check = """(function(){
+              const t=((document.title||'')+' '+(document.body?document.body.innerText:'')).toLowerCase();
+              const selectors='#challenge-form,#cf-challenge-running,.cf-browser-verification,iframe[src*="challenges.cloudflare.com"],input[name="cf-turnstile-response"]';
+              const node=!!document.querySelector(selectors);
+              const words=['captcha','verify you are human','are you a robot','unusual traffic','security check','checking your browser','just a moment','attention required'];
+              return JSON.stringify({blocked:node||words.some(x=>t.includes(x)),length:document.body?document.body.innerText.length:0});
+            })();"""
+            web.evaluateJavascript(check) { value ->
+                val json = runCatching {
+                    val decoded = org.json.JSONTokener(value).nextValue() as? String ?: "{}"
+                    JSONObject(decoded)
+                }.getOrDefault(JSONObject())
+                if (!json.optBoolean("blocked", true) && json.optInt("length") > 30) {
+                    waitingForHuman = false
+                    running = true
+                    resumeButton.isEnabled = false
+                    status.text = "Vérification terminée. Reprise automatique de l'exploration…"
+                    capture(currentUrl)
+                } else {
+                    pollHumanVerification()
+                }
+            }
+        }, 2500)
     }
 
     private fun fetchImage(address: String, page: String, index: Int) {
@@ -173,6 +212,8 @@ class MainActivity : Activity() {
     }
 
     override fun onDestroy() {
+        waitingForHuman = false
+        mainHandler.removeCallbacksAndMessages(null)
         executor.shutdownNow()
         web.destroy()
         super.onDestroy()
