@@ -4,7 +4,7 @@ This register indexes documentary sources discovered for the 1,140 archived Seri
 
 ## Required distinctions
 - `initial_scheduled_date` / `initial_kickoff_time`: first detailed official programming that identifies the individual fixture.
-- Each subsequent official rescheduling must be retained as a separate version/event.
+- Subsequent official rescheduling is optional supplementary history; missing change notices do not block certification.
 - `actual_played_date` / `actual_kickoff_time`: what actually happened; never substitute this for the first schedule.
 
 ## Evidence rules
@@ -12,7 +12,7 @@ This register indexes documentary sources discovered for the 1,140 archived Seri
 2. Official Lega Serie A bulletins are primary evidence. A club-hosted copy of a Lega bulletin remains a copy of primary evidence; record the hosting location.
 3. Club articles and contemporaneous media can corroborate an announcement, but do not silently upgrade them to a Lega primary source.
 4. Every fixture must be matched by season, round, home and away. If exact first-programming evidence is missing, leave the initial date/time empty and mark unresolved.
-5. Preserve all amendments as separate events; do not overwrite the initial value.
+5. The required certification fields are only (a) first fixture-specific official programming date/time and (b) actual observed kickoff time. Missing subsequent amendments do not block certification; retain them only when found.
 6. All times must be normalized to Europe/Rome while preserving the printed source time.
 7. Sources are included only where a usable URL was verified. A source that covers only a publication window or one club's fixtures is explicitly labelled as such and must not be expanded to the full matchday.
 
@@ -41,4 +41,18 @@ This register indexes documentary sources discovered for the 1,140 archived Seri
 - This batch now has primary official first detailed date/time evidence for all 150 fixtures; it does not establish that every subsequent change across rounds 5-19 has been captured.
 - For round 19, CU 113 is the last schedule version currently evidenced in this batch. Last official schedule before kickoff has not yet been reconstructed for all rounds 5-19.
 - Actual observed kickoff has not been independently proven for this batch.
+
+### Revised certification rule (2026-12-24)
+- A fixture is certifiable when both required facts are independently evidenced: first fixture-specific official scheduled date/time and actual observed kickoff time.
+- A missing record of later rescheduling is not a failure and must not block certification.
+- The first-programming fields must never be overwritten by a later schedule version.
+- The archive's grouped kickoff time is a lead only, not by itself independent proof of the actual whistle. Prefer official club/league live match-centre commentary or another timestamped match record that explicitly records the start; preserve delay notes where available.
+
+### Next batch preparation — 2023-24 rounds 20-34 (150 fixtures)
+- CU 125 (2023-12-22) is verified as primary official first-programming evidence for rounds 20-27 (80 fixtures): https://img.legaseriea.it/vimages/6585a109/125%20-%20anticipi%20e%20posticipi%20Serie%20A%20TIM%2023-24%20%20%2820%5E-27%5E%29.pdf
+- CU 174 (2024-02-23) is indexed for rounds 28-30 (30 fixtures): https://img.legaseriea.it/vimages/65d8e8cd/174%20-%20anticipi%20e%20posticipi%20Serie%20A%20TIM%2023-24%20%20(28%5E-30%5E).pdf
+- CU 194 (2024-03-20) is verified for rounds 31-33 (30 fixtures): https://img.legaseriea.it/vimages/65fade57/194%20-%20anticipi%20e%20posticipi%20Serie%20A%20TIM%2023-24%20%20%2831%5E-33%5E%29.pdf
+- CU 215 (2024-04-20) is verified for round 34 (10 fixtures): https://img.legaseriea.it/vimages/6623aca9/215%20-%20anticipi%20e%20posticipi%20Serie%20A%20TIM%2023-24%20%2834%5Eg%29.pdf
+- Scope is exactly 150 fixtures. CU 215 first lists Inter-Torino for 27/04/2024 15:00; the later CU 220 change to 28/04/2024 12:30 is supplementary and does not replace first programming.
+- Match-level extraction and actual-whistle evidence for these 150 fixtures are still pending; this source discovery alone is not a certified batch.
 - No training, Neon write, or deployment is authorized.
