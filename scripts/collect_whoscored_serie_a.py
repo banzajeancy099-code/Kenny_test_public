@@ -21,21 +21,29 @@ import soccerdata as sd
 
 BLOCKED = re.compile(r"(h2h|head.?to.?head|odds|cote)", re.I)
 BLOCK_MARKERS = ("captcha", "verify you are human", "checking your browser",
-                 "cloudflare", "just a moment", "cf-challenge")
+                 "cloudflare", "just a moment", "cf-challenge", "ray id:",
+                 "please stand by")
 
 
 class SingleAttemptWhoScored(sd.WhoScored):
     """Use soccerdata's normal page/JS extraction, but never retry a blocked request."""
 
+    def _blocked_page(self):
+        try:
+            source = self._driver.page_source.lower()
+        except Exception:
+            return False
+        return any(marker in source for marker in BLOCK_MARKERS)
+
     def _download_and_save(self, url, filepath=None, var=None):
         self._driver.get(url)
         time.sleep(max(0, int(getattr(self, "rate_limit", 5))))
 
-        if self._is_captcha_present():
+        if self._blocked_page() or self._is_captcha_present():
             raise ConnectionError("CAPTCHA/access block detected; stopped after one attempt.")
 
         page_source = self._validate_page(url)
-        if self._is_captcha_present():
+        if self._blocked_page() or self._is_captcha_present():
             raise ConnectionError("CAPTCHA/access block detected after page validation.")
 
         if var is None:
