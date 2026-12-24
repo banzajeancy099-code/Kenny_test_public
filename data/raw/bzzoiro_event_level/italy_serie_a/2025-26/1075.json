@@ -1,0 +1,1627 @@
+{
+  "collection_status": "experimental_raw_capture",
+  "source": "Bzzoiro Football API v2",
+  "event_id": 1075,
+  "season": "2025-26",
+  "collected_at_utc": "2026-12-24T20:12:25.967760+00:00",
+  "fixture": {
+    "id": 1075,
+    "league_id": 4,
+    "season_id": 358,
+    "home_team_id": 67,
+    "home_team": "Cagliari",
+    "away_team_id": 68,
+    "away_team": "Fiorentina",
+    "home_coach_id": 236,
+    "away_coach_id": 278,
+    "home_coach": {
+      "id": 236,
+      "name": "Fabio Pisacane",
+      "short_name": "F. Pisacane",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-5-2",
+      "pressing_intensity": 0.354,
+      "defensive_line": "mid",
+      "top_styles": [
+        "park_the_bus",
+        "terrorist_fb"
+      ]
+    },
+    "away_coach": {
+      "id": 278,
+      "name": "Paolo Vanoli",
+      "short_name": "P. Vanoli",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "4-3-3",
+      "pressing_intensity": 0.419,
+      "defensive_line": "high",
+      "top_styles": [
+        "ball_dominant",
+        "total_football"
+      ]
+    },
+    "referee_id": 1763,
+    "venue_id": 67,
+    "event_date": "2025-08-24T16:30:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 1,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 1",
+    "period": "",
+    "current_minute": 96,
+    "period_started_at": null,
+    "home_score": 1,
+    "away_score": 1,
+    "home_score_ht": 0,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "realtime_odds": false,
+    "highlights": [],
+    "head_to_head": {
+      "total_matches": 87,
+      "home_wins": 24,
+      "draws": 25,
+      "away_wins": 38,
+      "home_goals": 86,
+      "away_goals": 118,
+      "avg_total_goals": 2.3448275862068964,
+      "home_win_rate": 0.27586206896551724,
+      "away_win_rate": 0.4367816091954023,
+      "recent_matches": [
+        {
+          "away": "Cagliari",
+          "date": "2026-12-07T19:45:00+00:00",
+          "home": "Fiorentina",
+          "score": "3-1",
+          "event_id": 210189,
+          "away_score": 1,
+          "home_score": 3,
+          "away_team_id": 67,
+          "home_team_id": 68
+        },
+        {
+          "away": "Cagliari",
+          "date": "2026-01-24T17:00:00+00:00",
+          "home": "Fiorentina",
+          "score": "1-2",
+          "event_id": 1289,
+          "away_score": 2,
+          "home_score": 1,
+          "away_team_id": 67,
+          "home_team_id": 68
+        },
+        {
+          "away": "Fiorentina",
+          "date": "2025-08-24T16:30:00+00:00",
+          "home": "Cagliari",
+          "score": "1-1",
+          "event_id": 1075,
+          "away_score": 1,
+          "home_score": 1,
+          "away_team_id": 68,
+          "home_team_id": 67
+        },
+        {
+          "away": "Fiorentina",
+          "date": "2025-04-23T16:30:00+00:00",
+          "home": "Cagliari",
+          "score": "1-2",
+          "event_id": 307596,
+          "away_score": 2,
+          "home_score": 1,
+          "away_team_id": 68,
+          "home_team_id": 67
+        },
+        {
+          "away": "Cagliari",
+          "date": "2024-12-08T11:30:00+00:00",
+          "home": "Fiorentina",
+          "score": "1-0",
+          "event_id": 307415,
+          "away_score": 0,
+          "home_score": 1,
+          "away_team_id": 67,
+          "home_team_id": 68
+        },
+        {
+          "away": "Fiorentina",
+          "date": "2024-05-23T18:45:00+00:00",
+          "home": "Cagliari",
+          "score": "2-3",
+          "event_id": 313120,
+          "away_score": 3,
+          "home_score": 2,
+          "away_team_id": 68,
+          "home_team_id": 67
+        },
+        {
+          "away": "Cagliari",
+          "date": "2023-10-02T18:45:00+00:00",
+          "home": "Fiorentina",
+          "score": "3-0",
+          "event_id": 312819,
+          "away_score": 0,
+          "home_score": 3,
+          "away_team_id": 67,
+          "home_team_id": 68
+        },
+        {
+          "away": "Fiorentina",
+          "date": "2022-01-23T11:30:00+00:00",
+          "home": "Cagliari",
+          "score": "1-1",
+          "event_id": 321322,
+          "away_score": 1,
+          "home_score": 1,
+          "away_team_id": 68,
+          "home_team_id": 67
+        },
+        {
+          "away": "Cagliari",
+          "date": "2021-10-24T13:00:00+00:00",
+          "home": "Fiorentina",
+          "score": "3-0",
+          "event_id": 321178,
+          "away_score": 0,
+          "home_score": 3,
+          "away_team_id": 67,
+          "home_team_id": 68
+        },
+        {
+          "away": "Fiorentina",
+          "date": "2021-05-12T16:30:00+00:00",
+          "home": "Cagliari",
+          "score": "0-0",
+          "event_id": 325341,
+          "away_score": 0,
+          "home_score": 0,
+          "away_team_id": 68,
+          "home_team_id": 67
+        }
+      ]
+    },
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "incidents": {
+    "event_id": 1075,
+    "incidents": [
+      {
+        "text": "FT",
+        "type": "period",
+        "minute": 90,
+        "is_live": false,
+        "away_score": 1,
+        "home_score": 1
+      },
+      {
+        "type": "card",
+        "minute": 90,
+        "player": "S. Kilicsoy",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 2213,
+        "added_time": 7
+      },
+      {
+        "type": "goal",
+        "assist": "G. Gaetano",
+        "minute": 90,
+        "player": "S. Luperto",
+        "is_home": true,
+        "sequence": [
+          {
+            "end": {
+              "x": 89.8,
+              "y": 54.3
+            },
+            "pid": 2212,
+            "pos": {
+              "x": 69.8,
+              "y": 41.3
+            },
+            "event": "pass",
+            "assist": true,
+            "player": "G. Gaetano"
+          },
+          {
+            "gk": {
+              "x": 99,
+              "y": 50.2
+            },
+            "gm": {
+              "x": 33.33,
+              "y": 88.33
+            },
+            "pid": 2201,
+            "pos": {
+              "x": 91.4,
+              "y": 53.2
+            },
+            "body": "head",
+            "event": "goal",
+            "player": "S. Luperto"
+          }
+        ],
+        "goal_type": "regular",
+        "player_id": 2201,
+        "added_time": 4,
+        "away_score": 1,
+        "home_score": 1
+      },
+      {
+        "type": "injuryTime",
+        "length": 6,
+        "minute": 90
+      },
+      {
+        "type": "card",
+        "minute": 82,
+        "player": "L. Mazzitelli",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 4106,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 81,
+        "is_home": true,
+        "player_in": "S. Kilicsoy",
+        "added_time": null,
+        "player_out": "G. Borrelli",
+        "player_in_id": 2213,
+        "player_out_id": 2207
+      },
+      {
+        "type": "card",
+        "minute": 79,
+        "player": "P. Marí",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 1323,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 77,
+        "is_home": false,
+        "player_in": "F. Parisi",
+        "added_time": null,
+        "player_out": "R. Gosens",
+        "player_in_id": 1329,
+        "player_out_id": 4321
+      },
+      {
+        "type": "substitution",
+        "minute": 75,
+        "is_home": true,
+        "player_in": "R. Idrissi",
+        "added_time": null,
+        "player_out": "A. Obert",
+        "player_in_id": 2210,
+        "player_out_id": 2206
+      },
+      {
+        "type": "substitution",
+        "minute": 74,
+        "is_home": true,
+        "player_in": "G. Gaetano",
+        "added_time": null,
+        "player_out": "A. Deiola",
+        "player_in_id": 2212,
+        "player_out_id": 2200
+      },
+      {
+        "type": "substitution",
+        "minute": 72,
+        "is_home": false,
+        "player_in": "J. Fazzini",
+        "added_time": null,
+        "player_out": "A. Guðmundsson",
+        "player_in_id": 3893,
+        "player_out_id": 1333
+      },
+      {
+        "type": "card",
+        "minute": 71,
+        "player": "M. Pongračić",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 1322,
+        "added_time": null
+      },
+      {
+        "type": "goal",
+        "assist": "A. Guðmundsson",
+        "minute": 68,
+        "player": "R. Mandragora",
+        "is_home": false,
+        "sequence": [
+          {
+            "end": {
+              "x": 26.8,
+              "y": 60.2
+            },
+            "pid": 1328,
+            "pos": {
+              "x": 23.2,
+              "y": 44.5
+            },
+            "event": "pass",
+            "player": "S. Sohm"
+          },
+          {
+            "end": {
+              "x": 22.6,
+              "y": 91.8
+            },
+            "pid": 1333,
+            "pos": {
+              "x": 26.8,
+              "y": 60.2
+            },
+            "event": "pass",
+            "player": "A. Guðmundsson"
+          },
+          {
+            "end": {
+              "x": 26.4,
+              "y": 85.3
+            },
+            "pid": 1326,
+            "pos": {
+              "x": 22.6,
+              "y": 91.8
+            },
+            "event": "pass",
+            "player": "Dodô"
+          },
+          {
+            "end": {
+              "x": 7.9,
+              "y": 53.3
+            },
+            "pid": 1333,
+            "pos": {
+              "x": 24.7,
+              "y": 85.4
+            },
+            "event": "cross",
+            "assist": true,
+            "player": "A. Guðmundsson"
+          },
+          {
+            "gk": {
+              "x": 1.2,
+              "y": 51.3
+            },
+            "gm": {
+              "x": 32.8,
+              "y": 72.5
+            },
+            "pid": 1327,
+            "pos": {
+              "x": 7.6,
+              "y": 51.6
+            },
+            "body": "head",
+            "event": "goal",
+            "player": "R. Mandragora"
+          }
+        ],
+        "goal_type": "regular",
+        "player_id": 1327,
+        "added_time": null,
+        "away_score": 1,
+        "home_score": 0
+      },
+      {
+        "type": "substitution",
+        "minute": 62,
+        "is_home": false,
+        "player_in": "P. Marí",
+        "added_time": null,
+        "player_out": "P. Comuzzo",
+        "player_in_id": 1323,
+        "player_out_id": 1334
+      },
+      {
+        "type": "substitution",
+        "minute": 61,
+        "is_home": true,
+        "player_in": "L. Mazzitelli",
+        "added_time": null,
+        "player_out": "M. Prati",
+        "player_in_id": 4106,
+        "player_out_id": 2209
+      },
+      {
+        "type": "substitution",
+        "minute": 61,
+        "is_home": true,
+        "player_in": "Z. Luvumbo",
+        "added_time": null,
+        "player_out": "S. Esposito",
+        "player_in_id": 2221,
+        "player_out_id": 2208
+      },
+      {
+        "type": "substitution",
+        "minute": 46,
+        "is_home": false,
+        "player_in": "R. Mandragora",
+        "added_time": null,
+        "player_out": "C. Ndour",
+        "player_in_id": 1327,
+        "player_out_id": 1335
+      },
+      {
+        "type": "substitution",
+        "minute": 46,
+        "is_home": false,
+        "player_in": "M. Viti",
+        "added_time": null,
+        "player_out": "L. Ranieri",
+        "player_in_id": 1339,
+        "player_out_id": 1324
+      },
+      {
+        "text": "HT",
+        "type": "period",
+        "minute": 45,
+        "is_live": false,
+        "away_score": 0,
+        "home_score": 0
+      },
+      {
+        "type": "card",
+        "minute": 45,
+        "player": "G. Borrelli",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 2207,
+        "added_time": 1
+      },
+      {
+        "type": "injuryTime",
+        "length": 3,
+        "minute": 45
+      },
+      {
+        "type": "card",
+        "minute": 43,
+        "player": "A. Obert",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 2206,
+        "added_time": null
+      }
+    ]
+  },
+  "commentary": {
+    "event_id": 1075,
+    "status": "finished",
+    "has_play_by_play": false,
+    "commentary": [
+      {
+        "id": "275ba4d537711c8f",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Kick-off: Cagliari vs Fiorentina.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "c0959097cf7df03a",
+        "period": 1,
+        "minute": 14,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 2207,
+          "name": "G. Borrelli"
+        },
+        "related_player": null,
+        "text": "Attempt saved. G. Borrelli (Cagliari), header from a corner. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "7087c5e5620c62b0",
+        "period": 1,
+        "minute": 19,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2208,
+          "name": "S. Esposito"
+        },
+        "related_player": null,
+        "text": "Attempt missed. S. Esposito (Cagliari), left-footed shot. xG 0.01.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "1f2c701121a918a5",
+        "period": 1,
+        "minute": 22,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 2205,
+          "name": "M. Folorunsho"
+        },
+        "related_player": null,
+        "text": "Attempt saved. M. Folorunsho (Cagliari), header from a corner. xG 0.08.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "08cc382efd38ea3e",
+        "period": 1,
+        "minute": 38,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2208,
+          "name": "S. Esposito"
+        },
+        "related_player": null,
+        "text": "Attempt missed. S. Esposito (Cagliari), right-footed shot. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "2923d479d1e28137",
+        "period": 1,
+        "minute": 43,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 2206,
+          "name": "A. Obert"
+        },
+        "related_player": null,
+        "text": "Yellow card for A. Obert (Cagliari).",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "185269528c83584e",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 3921,
+          "name": "Y. Mina"
+        },
+        "related_player": null,
+        "text": "Attempt missed. Y. Mina (Cagliari), right-footed shot. xG 0.01.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ffddcfd30f870d8a",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "3 minutes of added time.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f545a2838cb67d62",
+        "period": 1,
+        "minute": 45,
+        "added_time": 1,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 2207,
+          "name": "G. Borrelli"
+        },
+        "related_player": null,
+        "text": "Yellow card for G. Borrelli (Cagliari).",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8f22f83fcdb42d35",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Half-time. Cagliari 0-0 Fiorentina.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f4fc89adb0ae903e",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "The second half is under way.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "a31694041ff7cfee",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1335,
+          "name": "C. Ndour"
+        },
+        "related_player": {
+          "id": 1327,
+          "name": "R. Mandragora"
+        },
+        "text": "Substitution, Fiorentina: R. Mandragora comes on for C. Ndour.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "378e2506b1225341",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1324,
+          "name": "L. Ranieri"
+        },
+        "related_player": {
+          "id": 1339,
+          "name": "M. Viti"
+        },
+        "text": "Substitution, Fiorentina: M. Viti comes on for L. Ranieri.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "a2d67f33f50f4db1",
+        "period": 2,
+        "minute": 48,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 1325,
+          "name": "N. Fagioli"
+        },
+        "related_player": null,
+        "text": "Attempt missed. N. Fagioli (Fiorentina), left-footed shot. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "b459e84c4804b7ed",
+        "period": 2,
+        "minute": 56,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2207,
+          "name": "G. Borrelli"
+        },
+        "related_player": null,
+        "text": "Attempt missed. G. Borrelli (Cagliari), right-footed shot from a set piece. xG 0.26.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "65732245768ceed3",
+        "period": 2,
+        "minute": 61,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 2209,
+          "name": "M. Prati"
+        },
+        "related_player": {
+          "id": 4106,
+          "name": "L. Mazzitelli"
+        },
+        "text": "Substitution, Cagliari: L. Mazzitelli comes on for M. Prati.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "4e61b4666eb7ae99",
+        "period": 2,
+        "minute": 61,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 2208,
+          "name": "S. Esposito"
+        },
+        "related_player": {
+          "id": 2221,
+          "name": "Z. Luvumbo"
+        },
+        "text": "Substitution, Cagliari: Z. Luvumbo comes on for S. Esposito.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "2bd137947e2ebfc4",
+        "period": 2,
+        "minute": 62,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1334,
+          "name": "P. Comuzzo"
+        },
+        "related_player": {
+          "id": 1323,
+          "name": "P. Marí"
+        },
+        "text": "Substitution, Fiorentina: P. Marí comes on for P. Comuzzo.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "34df8296ed7c8273",
+        "period": 2,
+        "minute": 64,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2205,
+          "name": "M. Folorunsho"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Folorunsho (Cagliari), right-footed shot from a set piece. xG 0.01.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "39bb303126f25fd0",
+        "period": 2,
+        "minute": 66,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 2221,
+          "name": "Z. Luvumbo"
+        },
+        "related_player": null,
+        "text": "Attempt saved. Z. Luvumbo (Cagliari), left-footed shot on the counter. xG 0.20.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "6a17a3bc284f4f6f",
+        "period": 2,
+        "minute": 68,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "away",
+        "player": {
+          "id": 1327,
+          "name": "R. Mandragora"
+        },
+        "related_player": {
+          "id": null,
+          "name": "A. Guðmundsson"
+        },
+        "text": "Goal! Cagliari 0-1 Fiorentina. R. Mandragora (Fiorentina) scores, assisted by A. Guðmundsson.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "eccbdf906f02cae6",
+        "period": 2,
+        "minute": 71,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 1322,
+          "name": "M. Pongračić"
+        },
+        "related_player": null,
+        "text": "Yellow card for M. Pongračić (Fiorentina).",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "0d3c331f4167d0e5",
+        "period": 2,
+        "minute": 72,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1333,
+          "name": "A. Guðmundsson"
+        },
+        "related_player": {
+          "id": 3893,
+          "name": "J. Fazzini"
+        },
+        "text": "Substitution, Fiorentina: J. Fazzini comes on for A. Guðmundsson.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "957853b0ac0cf38f",
+        "period": 2,
+        "minute": 74,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 2200,
+          "name": "A. Deiola"
+        },
+        "related_player": {
+          "id": 2212,
+          "name": "G. Gaetano"
+        },
+        "text": "Substitution, Cagliari: G. Gaetano comes on for A. Deiola.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "2cd2da94307bc40d",
+        "period": 2,
+        "minute": 75,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 2206,
+          "name": "A. Obert"
+        },
+        "related_player": {
+          "id": 2210,
+          "name": "R. Idrissi"
+        },
+        "text": "Substitution, Cagliari: R. Idrissi comes on for A. Obert.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "7cc338d4af026b65",
+        "period": 2,
+        "minute": 76,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 1330,
+          "name": "M. Kean"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Kean (Fiorentina), right-footed shot from a corner. xG 0.69.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "8cfdacc2184f8c2b",
+        "period": 2,
+        "minute": 77,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 4321,
+          "name": "R. Gosens"
+        },
+        "related_player": {
+          "id": 1329,
+          "name": "F. Parisi"
+        },
+        "text": "Substitution, Fiorentina: F. Parisi comes on for R. Gosens.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "99e02c26391aed8f",
+        "period": 2,
+        "minute": 79,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 1323,
+          "name": "P. Marí"
+        },
+        "related_player": null,
+        "text": "Yellow card for P. Marí (Fiorentina).",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "d27ee81c5b1d9eac",
+        "period": 2,
+        "minute": 81,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 2207,
+          "name": "G. Borrelli"
+        },
+        "related_player": {
+          "id": 2213,
+          "name": "S. Kilicsoy"
+        },
+        "text": "Substitution, Cagliari: S. Kilicsoy comes on for G. Borrelli.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "2c77a161991aba3d",
+        "period": 2,
+        "minute": 81,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 2212,
+          "name": "G. Gaetano"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. G. Gaetano (Cagliari), right-footed shot from a free kick. xG 0.09.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "b107c10429d19255",
+        "period": 2,
+        "minute": 82,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 4106,
+          "name": "L. Mazzitelli"
+        },
+        "related_player": null,
+        "text": "Yellow card for L. Mazzitelli (Cagliari).",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "8ac929b569dc6df5",
+        "period": 2,
+        "minute": 83,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 2221,
+          "name": "Z. Luvumbo"
+        },
+        "related_player": null,
+        "text": "Attempt saved. Z. Luvumbo (Cagliari), left-footed shot on the counter. xG 0.05.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "9891dfc1614d23ba",
+        "period": 2,
+        "minute": 83,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 2212,
+          "name": "G. Gaetano"
+        },
+        "related_player": null,
+        "text": "Attempt saved. G. Gaetano (Cagliari), right-footed shot. xG 0.07.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "450253fac572e03c",
+        "period": 2,
+        "minute": 84,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 3893,
+          "name": "J. Fazzini"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. J. Fazzini (Fiorentina), right-footed shot. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "a801da33633e2a67",
+        "period": 2,
+        "minute": 85,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2221,
+          "name": "Z. Luvumbo"
+        },
+        "related_player": null,
+        "text": "Attempt missed. Z. Luvumbo (Cagliari), right-footed shot. xG 0.10.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "d48cecdd027b4953",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "6 minutes of added time.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "05a28ce219212b49",
+        "period": 2,
+        "minute": 90,
+        "added_time": 1,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2199,
+          "name": "G. Zappa"
+        },
+        "related_player": null,
+        "text": "Attempt missed. G. Zappa (Cagliari), header from a set piece. xG 0.05.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "ad13a8e39cb5ac33",
+        "period": 2,
+        "minute": 90,
+        "added_time": 4,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 2201,
+          "name": "S. Luperto"
+        },
+        "related_player": {
+          "id": null,
+          "name": "G. Gaetano"
+        },
+        "text": "Goal! Cagliari 1-1 Fiorentina. S. Luperto (Cagliari) scores, assisted by G. Gaetano.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "72c0ce95229a5f3f",
+        "period": 2,
+        "minute": 90,
+        "added_time": 7,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 2213,
+          "name": "S. Kilicsoy"
+        },
+        "related_player": null,
+        "text": "Yellow card for S. Kilicsoy (Cagliari).",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "ca4c3daa465d6603",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Full-time. Cagliari 1-1 Fiorentina.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": true
+      }
+    ]
+  },
+  "heatmaps": {
+    "event_id": 1075,
+    "count": 0,
+    "heatmaps": []
+  },
+  "availability": {
+    "event_id": 1075,
+    "status": "finished",
+    "lineup_status": "confirmed",
+    "available": {
+      "stats": true,
+      "lineups": true,
+      "incidents": true,
+      "shotmap": true,
+      "xg": true,
+      "momentum": true,
+      "average_positions": true,
+      "player_stats": true,
+      "prediction": false,
+      "broadcasts": false,
+      "odds": false
+    },
+    "stat_keys": [
+      "accurate_passes",
+      "aerial_duels",
+      "ball_possession",
+      "big_chances",
+      "big_chances_missed",
+      "big_chances_scored",
+      "big_saves",
+      "blocked_shots",
+      "clearances",
+      "corner_kicks",
+      "crosses",
+      "dispossessed",
+      "dribbles",
+      "duels",
+      "errors_lead_to_a_goal",
+      "expected_goals",
+      "final_third_entries",
+      "final_third_phase",
+      "fouled_in_final_third",
+      "fouls",
+      "free_kicks",
+      "goal_kicks",
+      "goalkeeper_saves",
+      "goals_prevented",
+      "ground_duels",
+      "hit_woodwork",
+      "interceptions",
+      "long_balls",
+      "offsides",
+      "pass_accuracy_pct",
+      "passes",
+      "recoveries",
+      "red_cards",
+      "shots_inside_box",
+      "shots_off_target",
+      "shots_on_target",
+      "shots_outside_box",
+      "tackles",
+      "tackles_won",
+      "throw_ins",
+      "total_saves",
+      "total_shots",
+      "total_tackles",
+      "touches_in_penalty_area",
+      "xg",
+      "yellow_cards"
+    ],
+    "odds_markets": []
+  },
+  "route_status": {
+    "incidents": "http_ok",
+    "commentary": "http_ok",
+    "heatmaps": "http_ok",
+    "availability": "http_ok"
+  },
+  "event_detail": {
+    "id": 1075,
+    "league_id": 4,
+    "season_id": 358,
+    "home_team_id": 67,
+    "home_team": "Cagliari",
+    "away_team_id": 68,
+    "away_team": "Fiorentina",
+    "home_coach_id": 236,
+    "away_coach_id": 278,
+    "home_coach": {
+      "id": 236,
+      "name": "Fabio Pisacane",
+      "short_name": "F. Pisacane",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-5-2",
+      "pressing_intensity": 0.354,
+      "defensive_line": "mid",
+      "top_styles": [
+        "park_the_bus",
+        "terrorist_fb"
+      ]
+    },
+    "away_coach": {
+      "id": 278,
+      "name": "Paolo Vanoli",
+      "short_name": "P. Vanoli",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "4-3-3",
+      "pressing_intensity": 0.419,
+      "defensive_line": "high",
+      "top_styles": [
+        "ball_dominant",
+        "total_football"
+      ]
+    },
+    "referee_id": 1763,
+    "venue_id": 67,
+    "event_date": "2025-08-24T16:30:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 1,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 1",
+    "period": "",
+    "current_minute": 96,
+    "period_started_at": null,
+    "home_score": 1,
+    "away_score": 1,
+    "home_score_ht": 0,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "realtime_odds": false,
+    "highlights": [],
+    "head_to_head": {
+      "total_matches": 87,
+      "home_wins": 24,
+      "draws": 25,
+      "away_wins": 38,
+      "home_goals": 86,
+      "away_goals": 118,
+      "avg_total_goals": 2.3448275862068964,
+      "home_win_rate": 0.27586206896551724,
+      "away_win_rate": 0.4367816091954023,
+      "recent_matches": [
+        {
+          "away": "Cagliari",
+          "date": "2026-12-07T19:45:00+00:00",
+          "home": "Fiorentina",
+          "score": "3-1",
+          "event_id": 210189,
+          "away_score": 1,
+          "home_score": 3,
+          "away_team_id": 67,
+          "home_team_id": 68
+        },
+        {
+          "away": "Cagliari",
+          "date": "2026-01-24T17:00:00+00:00",
+          "home": "Fiorentina",
+          "score": "1-2",
+          "event_id": 1289,
+          "away_score": 2,
+          "home_score": 1,
+          "away_team_id": 67,
+          "home_team_id": 68
+        },
+        {
+          "away": "Fiorentina",
+          "date": "2025-08-24T16:30:00+00:00",
+          "home": "Cagliari",
+          "score": "1-1",
+          "event_id": 1075,
+          "away_score": 1,
+          "home_score": 1,
+          "away_team_id": 68,
+          "home_team_id": 67
+        },
+        {
+          "away": "Fiorentina",
+          "date": "2025-04-23T16:30:00+00:00",
+          "home": "Cagliari",
+          "score": "1-2",
+          "event_id": 307596,
+          "away_score": 2,
+          "home_score": 1,
+          "away_team_id": 68,
+          "home_team_id": 67
+        },
+        {
+          "away": "Cagliari",
+          "date": "2024-12-08T11:30:00+00:00",
+          "home": "Fiorentina",
+          "score": "1-0",
+          "event_id": 307415,
+          "away_score": 0,
+          "home_score": 1,
+          "away_team_id": 67,
+          "home_team_id": 68
+        },
+        {
+          "away": "Fiorentina",
+          "date": "2024-05-23T18:45:00+00:00",
+          "home": "Cagliari",
+          "score": "2-3",
+          "event_id": 313120,
+          "away_score": 3,
+          "home_score": 2,
+          "away_team_id": 68,
+          "home_team_id": 67
+        },
+        {
+          "away": "Cagliari",
+          "date": "2023-10-02T18:45:00+00:00",
+          "home": "Fiorentina",
+          "score": "3-0",
+          "event_id": 312819,
+          "away_score": 0,
+          "home_score": 3,
+          "away_team_id": 67,
+          "home_team_id": 68
+        },
+        {
+          "away": "Fiorentina",
+          "date": "2022-01-23T11:30:00+00:00",
+          "home": "Cagliari",
+          "score": "1-1",
+          "event_id": 321322,
+          "away_score": 1,
+          "home_score": 1,
+          "away_team_id": 68,
+          "home_team_id": 67
+        },
+        {
+          "away": "Cagliari",
+          "date": "2021-10-24T13:00:00+00:00",
+          "home": "Fiorentina",
+          "score": "3-0",
+          "event_id": 321178,
+          "away_score": 0,
+          "home_score": 3,
+          "away_team_id": 67,
+          "home_team_id": 68
+        },
+        {
+          "away": "Fiorentina",
+          "date": "2021-05-12T16:30:00+00:00",
+          "home": "Cagliari",
+          "score": "0-0",
+          "event_id": 325341,
+          "away_score": 0,
+          "home_score": 0,
+          "away_team_id": 68,
+          "home_team_id": 67
+        }
+      ]
+    },
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "websocket_plus": false,
+  "live_websocket": false,
+  "data_quality_note": "Incidents/commentary are event timelines. Heatmaps are player touch coordinates only. They must not be interpreted as pass or ball-recovery action coordinates."
+}

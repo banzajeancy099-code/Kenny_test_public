@@ -1,0 +1,1494 @@
+{
+  "collection_status": "experimental_raw_capture",
+  "source": "Bzzoiro Football API v2",
+  "event_id": 1074,
+  "season": "2025-26",
+  "collected_at_utc": "2026-12-24T20:12:22.235775+00:00",
+  "fixture": {
+    "id": 1074,
+    "league_id": 4,
+    "season_id": 358,
+    "home_team_id": 65,
+    "home_team": "AS Roma",
+    "away_team_id": 66,
+    "away_team": "Bologna",
+    "home_coach_id": 440,
+    "away_coach_id": 382,
+    "home_coach": {
+      "id": 440,
+      "name": "Gian Piero Gasperini",
+      "short_name": "G. P. Gasperini",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-4-2-1",
+      "pressing_intensity": 0.531,
+      "defensive_line": "low",
+      "top_styles": [
+        "tiki_taka",
+        "false_9"
+      ]
+    },
+    "away_coach": {
+      "id": 382,
+      "name": "Vincenzo Italiano",
+      "short_name": "V. Italiano",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "4-1-4-1",
+      "pressing_intensity": 0.614,
+      "defensive_line": "mid",
+      "top_styles": [
+        "tiki_taka",
+        "positional"
+      ]
+    },
+    "referee_id": 1765,
+    "venue_id": 65,
+    "event_date": "2025-08-23T18:45:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 1,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 1",
+    "period": "",
+    "current_minute": 94,
+    "period_started_at": null,
+    "home_score": 1,
+    "away_score": 0,
+    "home_score_ht": 0,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "realtime_odds": false,
+    "highlights": [],
+    "head_to_head": {
+      "total_matches": 96,
+      "home_wins": 40,
+      "draws": 31,
+      "away_wins": 25,
+      "home_goals": 139,
+      "away_goals": 103,
+      "avg_total_goals": 2.5208333333333335,
+      "home_win_rate": 0.4166666666666667,
+      "away_win_rate": 0.2604166666666667,
+      "recent_matches": [
+        {
+          "away": "AS Roma",
+          "date": "2026-12-04T19:45:00+00:00",
+          "home": "Bologna",
+          "score": "1-0",
+          "event_id": 210188,
+          "away_score": 0,
+          "home_score": 1,
+          "away_team_id": 65,
+          "home_team_id": 66
+        },
+        {
+          "away": "AS Roma",
+          "date": "2026-04-25T16:00:00+00:00",
+          "home": "Bologna",
+          "score": "0-2",
+          "event_id": 1407,
+          "away_score": 2,
+          "home_score": 0,
+          "away_team_id": 65,
+          "home_team_id": 66
+        },
+        {
+          "away": "Bologna",
+          "date": "2026-03-19T20:00:00+00:00",
+          "home": "AS Roma",
+          "score": "3-4",
+          "event_id": 7609,
+          "away_score": 4,
+          "home_score": 3,
+          "away_team_id": 66,
+          "home_team_id": 65
+        },
+        {
+          "away": "AS Roma",
+          "date": "2026-03-12T17:45:00+00:00",
+          "home": "Bologna",
+          "score": "1-1",
+          "event_id": 7597,
+          "away_score": 1,
+          "home_score": 1,
+          "away_team_id": 65,
+          "home_team_id": 66
+        },
+        {
+          "away": "Bologna",
+          "date": "2025-08-23T18:45:00+00:00",
+          "home": "AS Roma",
+          "score": "1-0",
+          "event_id": 1074,
+          "away_score": 0,
+          "home_score": 1,
+          "away_team_id": 66,
+          "home_team_id": 65
+        },
+        {
+          "away": "AS Roma",
+          "date": "2025-01-12T17:00:00+00:00",
+          "home": "Bologna",
+          "score": "2-2",
+          "event_id": 307467,
+          "away_score": 2,
+          "home_score": 2,
+          "away_team_id": 65,
+          "home_team_id": 66
+        },
+        {
+          "away": "Bologna",
+          "date": "2024-11-10T14:00:00+00:00",
+          "home": "AS Roma",
+          "score": "2-3",
+          "event_id": 307386,
+          "away_score": 3,
+          "home_score": 2,
+          "away_team_id": 66,
+          "home_team_id": 65
+        },
+        {
+          "away": "Bologna",
+          "date": "2024-04-22T16:30:00+00:00",
+          "home": "AS Roma",
+          "score": "1-3",
+          "event_id": 313078,
+          "away_score": 3,
+          "home_score": 1,
+          "away_team_id": 66,
+          "home_team_id": 65
+        },
+        {
+          "away": "AS Roma",
+          "date": "2023-12-17T17:00:00+00:00",
+          "home": "Bologna",
+          "score": "2-0",
+          "event_id": 312907,
+          "away_score": 0,
+          "home_score": 2,
+          "away_team_id": 65,
+          "home_team_id": 66
+        },
+        {
+          "away": "AS Roma",
+          "date": "2023-05-14T16:00:00+00:00",
+          "home": "Bologna",
+          "score": "0-0",
+          "event_id": 317651,
+          "away_score": 0,
+          "home_score": 0,
+          "away_team_id": 65,
+          "home_team_id": 66
+        }
+      ]
+    },
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "incidents": {
+    "event_id": 1074,
+    "incidents": [
+      {
+        "text": "FT",
+        "type": "period",
+        "minute": 90,
+        "is_live": false,
+        "away_score": 0,
+        "home_score": 1
+      },
+      {
+        "type": "injuryTime",
+        "length": 4,
+        "minute": 90
+      },
+      {
+        "type": "substitution",
+        "minute": 83,
+        "is_home": true,
+        "player_in": "D. Rensch",
+        "added_time": null,
+        "player_out": "Angeliño",
+        "player_in_id": 1080,
+        "player_out_id": 4583
+      },
+      {
+        "type": "substitution",
+        "minute": 80,
+        "is_home": false,
+        "player_in": "F. Bernardeschi",
+        "added_time": null,
+        "player_out": "R. Freuler",
+        "player_in_id": 961,
+        "player_out_id": 4266
+      },
+      {
+        "type": "substitution",
+        "minute": 74,
+        "is_home": true,
+        "player_in": "A. Dovbyk",
+        "added_time": null,
+        "player_out": "E. Ferguson",
+        "player_in_id": 4000,
+        "player_out_id": 1068
+      },
+      {
+        "type": "substitution",
+        "minute": 74,
+        "is_home": true,
+        "player_in": "P. Dybala",
+        "added_time": null,
+        "player_out": "M. Soulé",
+        "player_in_id": 1071,
+        "player_out_id": 1066
+      },
+      {
+        "type": "substitution",
+        "minute": 72,
+        "is_home": false,
+        "player_in": "G. Fabbian",
+        "added_time": null,
+        "player_out": "J. Odgaard",
+        "player_in_id": 968,
+        "player_out_id": 954
+      },
+      {
+        "type": "substitution",
+        "minute": 72,
+        "is_home": false,
+        "player_in": "N. Zortea",
+        "added_time": null,
+        "player_out": "L. De Silvestri",
+        "player_in_id": 947,
+        "player_out_id": 965
+      },
+      {
+        "type": "card",
+        "minute": 67,
+        "player": "G. Mancini",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 1059,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 61,
+        "is_home": true,
+        "player_in": "N. El Aynaoui",
+        "added_time": null,
+        "player_out": "S. El Shaarawy",
+        "player_in_id": 1070,
+        "player_out_id": 1073
+      },
+      {
+        "type": "goal",
+        "minute": 53,
+        "player": "Wesley",
+        "is_home": true,
+        "sequence": [
+          {
+            "gk": {
+              "x": 96.5,
+              "y": 43.3
+            },
+            "gm": {
+              "x": 31.18,
+              "y": 94.67
+            },
+            "pid": 1065,
+            "pos": {
+              "x": 92,
+              "y": 36
+            },
+            "body": "right-foot",
+            "event": "goal",
+            "player": "Wesley"
+          }
+        ],
+        "goal_type": "regular",
+        "player_id": 1065,
+        "added_time": null,
+        "away_score": 0,
+        "home_score": 1
+      },
+      {
+        "type": "substitution",
+        "minute": 46,
+        "is_home": false,
+        "player_in": "M. Vitík",
+        "added_time": null,
+        "player_out": "N. Casale",
+        "player_in_id": 3033,
+        "player_out_id": 948
+      },
+      {
+        "text": "HT",
+        "type": "period",
+        "minute": 45,
+        "is_live": false,
+        "away_score": 0,
+        "home_score": 0
+      },
+      {
+        "type": "injuryTime",
+        "length": 2,
+        "minute": 45
+      },
+      {
+        "type": "substitution",
+        "minute": 30,
+        "is_home": false,
+        "player_in": "S. Castro",
+        "added_time": null,
+        "player_out": "C. Immobile",
+        "player_in_id": 956,
+        "player_out_id": 4903
+      },
+      {
+        "type": "card",
+        "minute": 19,
+        "player": "R. Freuler",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 4266,
+        "added_time": null
+      }
+    ]
+  },
+  "commentary": {
+    "event_id": 1074,
+    "status": "finished",
+    "has_play_by_play": false,
+    "commentary": [
+      {
+        "id": "275ba4d537711c8f",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Kick-off: AS Roma vs Bologna.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "227907bfba4db80b",
+        "period": 1,
+        "minute": 5,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 1068,
+          "name": "E. Ferguson"
+        },
+        "related_player": null,
+        "text": "Attempt saved. E. Ferguson (AS Roma), left-footed shot. xG 0.05.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ec11ca1e406a9d12",
+        "period": 1,
+        "minute": 11,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 1068,
+          "name": "E. Ferguson"
+        },
+        "related_player": null,
+        "text": "Attempt saved. E. Ferguson (AS Roma), right-footed shot. xG 0.13.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ccf5ab323d87f50e",
+        "period": 1,
+        "minute": 13,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1066,
+          "name": "M. Soulé"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Soulé (AS Roma), header. xG 0.01.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f477f55a3d51a3db",
+        "period": 1,
+        "minute": 16,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1068,
+          "name": "E. Ferguson"
+        },
+        "related_player": null,
+        "text": "Attempt missed. E. Ferguson (AS Roma), header. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "01e6904389b96082",
+        "period": 1,
+        "minute": 19,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 4266,
+          "name": "R. Freuler"
+        },
+        "related_player": null,
+        "text": "Yellow card for R. Freuler (Bologna).",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "26d6ba65d4db7e50",
+        "period": 1,
+        "minute": 23,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1073,
+          "name": "S. El Shaarawy"
+        },
+        "related_player": null,
+        "text": "Attempt missed. S. El Shaarawy (AS Roma), right-footed shot from a set piece. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "19464a70a6c6f6b5",
+        "period": 1,
+        "minute": 23,
+        "added_time": null,
+        "second": null,
+        "type": "shot_post",
+        "team": "home",
+        "player": {
+          "id": 1063,
+          "name": "B. Cristante"
+        },
+        "related_player": null,
+        "text": "Off the woodwork! B. Cristante (AS Roma), header from a set piece. xG 0.08.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "9070c434f73c344c",
+        "period": 1,
+        "minute": 28,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 954,
+          "name": "J. Odgaard"
+        },
+        "related_player": null,
+        "text": "Attempt saved. J. Odgaard (Bologna), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "a2529e20a1346fe4",
+        "period": 1,
+        "minute": 30,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 4903,
+          "name": "C. Immobile"
+        },
+        "related_player": {
+          "id": 956,
+          "name": "S. Castro"
+        },
+        "text": "Substitution, Bologna: S. Castro comes on for C. Immobile.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "4d43a5ddbcf432bd",
+        "period": 1,
+        "minute": 38,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1065,
+          "name": "Wesley"
+        },
+        "related_player": null,
+        "text": "Attempt missed. Wesley (AS Roma), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "1de91b70500e428a",
+        "period": 1,
+        "minute": 44,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 956,
+          "name": "S. Castro"
+        },
+        "related_player": null,
+        "text": "Attempt missed. S. Castro (Bologna), right-footed shot. xG 0.05.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ffddcfd30f870d8a",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "2 minutes of added time.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8f22f83fcdb42d35",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Half-time. AS Roma 0-0 Bologna.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f4fc89adb0ae903e",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "The second half is under way.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "dbff03ee308534bb",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 948,
+          "name": "N. Casale"
+        },
+        "related_player": {
+          "id": 3033,
+          "name": "M. Vitík"
+        },
+        "text": "Substitution, Bologna: M. Vitík comes on for N. Casale.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "e98b76e6ca8e9c23",
+        "period": 2,
+        "minute": 47,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1065,
+          "name": "Wesley"
+        },
+        "related_player": null,
+        "text": "Attempt missed. Wesley (AS Roma), right-footed shot on the counter. xG 0.06.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "de7449f9d4fc12b9",
+        "period": 2,
+        "minute": 48,
+        "added_time": null,
+        "second": null,
+        "type": "shot_post",
+        "team": "away",
+        "player": {
+          "id": 956,
+          "name": "S. Castro"
+        },
+        "related_player": null,
+        "text": "Off the woodwork! S. Castro (Bologna), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "59ce8d089e9c3f36",
+        "period": 2,
+        "minute": 53,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 1065,
+          "name": "Wesley"
+        },
+        "related_player": null,
+        "text": "Goal! AS Roma 1-0 Bologna. Wesley (AS Roma) scores.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "e0b7075c044ff8ce",
+        "period": 2,
+        "minute": 56,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 953,
+          "name": "R. Orsolini"
+        },
+        "related_player": null,
+        "text": "Attempt saved. R. Orsolini (Bologna), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "73d5bb173db11d06",
+        "period": 2,
+        "minute": 57,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1073,
+          "name": "S. El Shaarawy"
+        },
+        "related_player": null,
+        "text": "Attempt missed. S. El Shaarawy (AS Roma), right-footed shot. xG 0.04.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "5c200964d5565341",
+        "period": 2,
+        "minute": 61,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1073,
+          "name": "S. El Shaarawy"
+        },
+        "related_player": {
+          "id": 1070,
+          "name": "N. El Aynaoui"
+        },
+        "text": "Substitution, AS Roma: N. El Aynaoui comes on for S. El Shaarawy.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "74ee7305862f9474",
+        "period": 2,
+        "minute": 63,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1064,
+          "name": "M. Koné"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Koné (AS Roma), right-footed shot on the counter. xG 0.71.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "409e03cd4c6ce0d7",
+        "period": 2,
+        "minute": 64,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 956,
+          "name": "S. Castro"
+        },
+        "related_player": null,
+        "text": "Attempt missed. S. Castro (Bologna), header. xG 0.04.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "a85adfb3ea810a63",
+        "period": 2,
+        "minute": 66,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1066,
+          "name": "M. Soulé"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Soulé (AS Roma), left-footed shot on the counter. xG 0.06.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "81cb7d2a79225f71",
+        "period": 2,
+        "minute": 67,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 1059,
+          "name": "G. Mancini"
+        },
+        "related_player": null,
+        "text": "Yellow card for G. Mancini (AS Roma).",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "06118565570dd213",
+        "period": 2,
+        "minute": 68,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 951,
+          "name": "T. Pobega"
+        },
+        "related_player": null,
+        "text": "Attempt missed. T. Pobega (Bologna), left-footed shot from a set piece. xG 0.01.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "e2f4ba06b4b8a4cd",
+        "period": 2,
+        "minute": 72,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 954,
+          "name": "J. Odgaard"
+        },
+        "related_player": {
+          "id": 968,
+          "name": "G. Fabbian"
+        },
+        "text": "Substitution, Bologna: G. Fabbian comes on for J. Odgaard.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "dc1a341f28ff2082",
+        "period": 2,
+        "minute": 72,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 965,
+          "name": "L. De Silvestri"
+        },
+        "related_player": {
+          "id": 947,
+          "name": "N. Zortea"
+        },
+        "text": "Substitution, Bologna: N. Zortea comes on for L. De Silvestri.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "289a5b9b62604206",
+        "period": 2,
+        "minute": 74,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1068,
+          "name": "E. Ferguson"
+        },
+        "related_player": {
+          "id": 4000,
+          "name": "A. Dovbyk"
+        },
+        "text": "Substitution, AS Roma: A. Dovbyk comes on for E. Ferguson.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "26d4d911549c2b7f",
+        "period": 2,
+        "minute": 74,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1066,
+          "name": "M. Soulé"
+        },
+        "related_player": {
+          "id": 1071,
+          "name": "P. Dybala"
+        },
+        "text": "Substitution, AS Roma: P. Dybala comes on for M. Soulé.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "3ac061ad9e73a779",
+        "period": 2,
+        "minute": 76,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 1071,
+          "name": "P. Dybala"
+        },
+        "related_player": null,
+        "text": "Attempt saved. P. Dybala (AS Roma), left-footed shot. xG 0.04.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "a4585a3aa06bd5ee",
+        "period": 2,
+        "minute": 80,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 4266,
+          "name": "R. Freuler"
+        },
+        "related_player": {
+          "id": 961,
+          "name": "F. Bernardeschi"
+        },
+        "text": "Substitution, Bologna: F. Bernardeschi comes on for R. Freuler.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "051a95d2ff7b2f8d",
+        "period": 2,
+        "minute": 80,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 961,
+          "name": "F. Bernardeschi"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. F. Bernardeschi (Bologna), left-footed shot. xG 0.13.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "723629de434f0172",
+        "period": 2,
+        "minute": 81,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 953,
+          "name": "R. Orsolini"
+        },
+        "related_player": null,
+        "text": "Attempt missed. R. Orsolini (Bologna), header from a corner. xG 0.03.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d8a4bee5b085fcb6",
+        "period": 2,
+        "minute": 82,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 953,
+          "name": "R. Orsolini"
+        },
+        "related_player": null,
+        "text": "Attempt missed. R. Orsolini (Bologna), left-footed shot on the counter. xG 0.14.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "9272a598eeaad9a8",
+        "period": 2,
+        "minute": 83,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 4583,
+          "name": "Angeliño"
+        },
+        "related_player": {
+          "id": 1080,
+          "name": "D. Rensch"
+        },
+        "text": "Substitution, AS Roma: D. Rensch comes on for Angeliño.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d48cecdd027b4953",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "4 minutes of added time.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "1d9c55d522cac292",
+        "period": 2,
+        "minute": 90,
+        "added_time": 1,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 956,
+          "name": "S. Castro"
+        },
+        "related_player": null,
+        "text": "Attempt missed. S. Castro (Bologna), header from a set piece. xG 0.11.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "7e8b6165c99f153f",
+        "period": 2,
+        "minute": 90,
+        "added_time": 2,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1071,
+          "name": "P. Dybala"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. P. Dybala (AS Roma), left-footed shot. xG 0.13.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ca4c3daa465d6603",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Full-time. AS Roma 1-0 Bologna.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": true
+      }
+    ]
+  },
+  "heatmaps": {
+    "event_id": 1074,
+    "count": 0,
+    "heatmaps": []
+  },
+  "availability": {
+    "event_id": 1074,
+    "status": "finished",
+    "lineup_status": "confirmed",
+    "available": {
+      "stats": true,
+      "lineups": true,
+      "incidents": true,
+      "shotmap": true,
+      "xg": true,
+      "momentum": true,
+      "average_positions": true,
+      "player_stats": true,
+      "prediction": false,
+      "broadcasts": false,
+      "odds": false
+    },
+    "stat_keys": [
+      "accurate_passes",
+      "aerial_duels",
+      "ball_possession",
+      "big_chances",
+      "big_chances_missed",
+      "big_chances_scored",
+      "big_saves",
+      "blocked_shots",
+      "clearances",
+      "corner_kicks",
+      "crosses",
+      "dispossessed",
+      "dribbles",
+      "duels",
+      "errors_lead_to_a_goal",
+      "errors_lead_to_a_shot",
+      "expected_goals",
+      "final_third_entries",
+      "final_third_phase",
+      "fouled_in_final_third",
+      "fouls",
+      "free_kicks",
+      "goal_kicks",
+      "goalkeeper_saves",
+      "goals_prevented",
+      "ground_duels",
+      "high_claims",
+      "hit_woodwork",
+      "interceptions",
+      "long_balls",
+      "offsides",
+      "pass_accuracy_pct",
+      "passes",
+      "recoveries",
+      "red_cards",
+      "shots_inside_box",
+      "shots_off_target",
+      "shots_on_target",
+      "shots_outside_box",
+      "tackles",
+      "tackles_won",
+      "throw_ins",
+      "total_saves",
+      "total_shots",
+      "total_tackles",
+      "touches_in_penalty_area",
+      "xg",
+      "yellow_cards"
+    ],
+    "odds_markets": []
+  },
+  "route_status": {
+    "incidents": "http_ok",
+    "commentary": "http_ok",
+    "heatmaps": "http_ok",
+    "availability": "http_ok"
+  },
+  "event_detail": {
+    "id": 1074,
+    "league_id": 4,
+    "season_id": 358,
+    "home_team_id": 65,
+    "home_team": "AS Roma",
+    "away_team_id": 66,
+    "away_team": "Bologna",
+    "home_coach_id": 440,
+    "away_coach_id": 382,
+    "home_coach": {
+      "id": 440,
+      "name": "Gian Piero Gasperini",
+      "short_name": "G. P. Gasperini",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-4-2-1",
+      "pressing_intensity": 0.531,
+      "defensive_line": "low",
+      "top_styles": [
+        "tiki_taka",
+        "false_9"
+      ]
+    },
+    "away_coach": {
+      "id": 382,
+      "name": "Vincenzo Italiano",
+      "short_name": "V. Italiano",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "4-1-4-1",
+      "pressing_intensity": 0.614,
+      "defensive_line": "mid",
+      "top_styles": [
+        "tiki_taka",
+        "positional"
+      ]
+    },
+    "referee_id": 1765,
+    "venue_id": 65,
+    "event_date": "2025-08-23T18:45:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 1,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 1",
+    "period": "",
+    "current_minute": 94,
+    "period_started_at": null,
+    "home_score": 1,
+    "away_score": 0,
+    "home_score_ht": 0,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "realtime_odds": false,
+    "highlights": [],
+    "head_to_head": {
+      "total_matches": 96,
+      "home_wins": 40,
+      "draws": 31,
+      "away_wins": 25,
+      "home_goals": 139,
+      "away_goals": 103,
+      "avg_total_goals": 2.5208333333333335,
+      "home_win_rate": 0.4166666666666667,
+      "away_win_rate": 0.2604166666666667,
+      "recent_matches": [
+        {
+          "away": "AS Roma",
+          "date": "2026-12-04T19:45:00+00:00",
+          "home": "Bologna",
+          "score": "1-0",
+          "event_id": 210188,
+          "away_score": 0,
+          "home_score": 1,
+          "away_team_id": 65,
+          "home_team_id": 66
+        },
+        {
+          "away": "AS Roma",
+          "date": "2026-04-25T16:00:00+00:00",
+          "home": "Bologna",
+          "score": "0-2",
+          "event_id": 1407,
+          "away_score": 2,
+          "home_score": 0,
+          "away_team_id": 65,
+          "home_team_id": 66
+        },
+        {
+          "away": "Bologna",
+          "date": "2026-03-19T20:00:00+00:00",
+          "home": "AS Roma",
+          "score": "3-4",
+          "event_id": 7609,
+          "away_score": 4,
+          "home_score": 3,
+          "away_team_id": 66,
+          "home_team_id": 65
+        },
+        {
+          "away": "AS Roma",
+          "date": "2026-03-12T17:45:00+00:00",
+          "home": "Bologna",
+          "score": "1-1",
+          "event_id": 7597,
+          "away_score": 1,
+          "home_score": 1,
+          "away_team_id": 65,
+          "home_team_id": 66
+        },
+        {
+          "away": "Bologna",
+          "date": "2025-08-23T18:45:00+00:00",
+          "home": "AS Roma",
+          "score": "1-0",
+          "event_id": 1074,
+          "away_score": 0,
+          "home_score": 1,
+          "away_team_id": 66,
+          "home_team_id": 65
+        },
+        {
+          "away": "AS Roma",
+          "date": "2025-01-12T17:00:00+00:00",
+          "home": "Bologna",
+          "score": "2-2",
+          "event_id": 307467,
+          "away_score": 2,
+          "home_score": 2,
+          "away_team_id": 65,
+          "home_team_id": 66
+        },
+        {
+          "away": "Bologna",
+          "date": "2024-11-10T14:00:00+00:00",
+          "home": "AS Roma",
+          "score": "2-3",
+          "event_id": 307386,
+          "away_score": 3,
+          "home_score": 2,
+          "away_team_id": 66,
+          "home_team_id": 65
+        },
+        {
+          "away": "Bologna",
+          "date": "2024-04-22T16:30:00+00:00",
+          "home": "AS Roma",
+          "score": "1-3",
+          "event_id": 313078,
+          "away_score": 3,
+          "home_score": 1,
+          "away_team_id": 66,
+          "home_team_id": 65
+        },
+        {
+          "away": "AS Roma",
+          "date": "2023-12-17T17:00:00+00:00",
+          "home": "Bologna",
+          "score": "2-0",
+          "event_id": 312907,
+          "away_score": 0,
+          "home_score": 2,
+          "away_team_id": 65,
+          "home_team_id": 66
+        },
+        {
+          "away": "AS Roma",
+          "date": "2023-05-14T16:00:00+00:00",
+          "home": "Bologna",
+          "score": "0-0",
+          "event_id": 317651,
+          "away_score": 0,
+          "home_score": 0,
+          "away_team_id": 65,
+          "home_team_id": 66
+        }
+      ]
+    },
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "websocket_plus": false,
+  "live_websocket": false,
+  "data_quality_note": "Incidents/commentary are event timelines. Heatmaps are player touch coordinates only. They must not be interpreted as pass or ball-recovery action coordinates."
+}

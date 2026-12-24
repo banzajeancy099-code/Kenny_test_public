@@ -1,0 +1,1894 @@
+{
+  "collection_status": "experimental_raw_capture",
+  "source": "Bzzoiro Football API v2",
+  "event_id": 1080,
+  "season": "2025-26",
+  "collected_at_utc": "2026-12-24T20:13:56.191417+00:00",
+  "fixture": {
+    "id": 1080,
+    "league_id": 4,
+    "season_id": 358,
+    "home_team_id": 77,
+    "home_team": "Inter",
+    "away_team_id": 78,
+    "away_team": "Torino",
+    "home_coach_id": 439,
+    "away_coach_id": 419,
+    "home_coach": {
+      "id": 439,
+      "name": "Cristian Chivu",
+      "short_name": "C. Chivu",
+      "country": "Romania",
+      "tactical_profile": "attacking",
+      "preferred_formation": "3-5-2",
+      "pressing_intensity": 0.454,
+      "defensive_line": "high",
+      "top_styles": [
+        "tiki_taka",
+        "ball_dominant"
+      ]
+    },
+    "away_coach": {
+      "id": 419,
+      "name": "Roberto D'Aversa",
+      "short_name": "R. D'Aversa",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-5-2",
+      "pressing_intensity": 0.371,
+      "defensive_line": "high",
+      "top_styles": [
+        "chaos_ball",
+        "terrorist_fb"
+      ]
+    },
+    "referee_id": 2136,
+    "venue_id": 63,
+    "event_date": "2025-08-25T18:45:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 1,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 1",
+    "period": "",
+    "current_minute": 90,
+    "period_started_at": null,
+    "home_score": 5,
+    "away_score": 0,
+    "home_score_ht": 2,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "realtime_odds": false,
+    "highlights": [],
+    "head_to_head": {
+      "total_matches": 102,
+      "home_wins": 52,
+      "draws": 31,
+      "away_wins": 19,
+      "home_goals": 149,
+      "away_goals": 85,
+      "avg_total_goals": 2.2941176470588234,
+      "home_win_rate": 0.5098039215686274,
+      "away_win_rate": 0.18627450980392157,
+      "recent_matches": [
+        {
+          "away": "Torino",
+          "date": "2026-12-13T14:00:00+00:00",
+          "home": "Inter",
+          "score": "3-3",
+          "event_id": 210200,
+          "away_score": 3,
+          "home_score": 3,
+          "away_team_id": 78,
+          "home_team_id": 77
+        },
+        {
+          "away": "Inter",
+          "date": "2026-04-26T16:00:00+00:00",
+          "home": "Torino",
+          "score": "2-2",
+          "event_id": 1416,
+          "away_score": 2,
+          "home_score": 2,
+          "away_team_id": 77,
+          "home_team_id": 78
+        },
+        {
+          "away": "Torino",
+          "date": "2026-02-04T20:00:00+00:00",
+          "home": "Inter",
+          "score": "2-1",
+          "event_id": 203539,
+          "away_score": 1,
+          "home_score": 2,
+          "away_team_id": 78,
+          "home_team_id": 77
+        },
+        {
+          "away": "Torino",
+          "date": "2025-08-25T18:45:00+00:00",
+          "home": "Inter",
+          "score": "5-0",
+          "event_id": 1080,
+          "away_score": 0,
+          "home_score": 5,
+          "away_team_id": 78,
+          "home_team_id": 77
+        },
+        {
+          "away": "Inter",
+          "date": "2025-05-11T16:00:00+00:00",
+          "home": "Torino",
+          "score": "0-2",
+          "event_id": 307626,
+          "away_score": 2,
+          "home_score": 0,
+          "away_team_id": 77,
+          "home_team_id": 78
+        },
+        {
+          "away": "Torino",
+          "date": "2024-10-05T18:45:00+00:00",
+          "home": "Inter",
+          "score": "3-2",
+          "event_id": 307334,
+          "away_score": 2,
+          "home_score": 3,
+          "away_team_id": 78,
+          "home_team_id": 77
+        },
+        {
+          "away": "Torino",
+          "date": "2024-04-28T10:30:00+00:00",
+          "home": "Inter",
+          "score": "2-0",
+          "event_id": 313084,
+          "away_score": 0,
+          "home_score": 2,
+          "away_team_id": 78,
+          "home_team_id": 77
+        },
+        {
+          "away": "Inter",
+          "date": "2023-10-21T16:00:00+00:00",
+          "home": "Torino",
+          "score": "0-3",
+          "event_id": 312831,
+          "away_score": 3,
+          "home_score": 0,
+          "away_team_id": 77,
+          "home_team_id": 78
+        },
+        {
+          "away": "Inter",
+          "date": "2023-06-03T16:30:00+00:00",
+          "home": "Torino",
+          "score": "0-1",
+          "event_id": 317675,
+          "away_score": 1,
+          "home_score": 0,
+          "away_team_id": 77,
+          "home_team_id": 78
+        },
+        {
+          "away": "Torino",
+          "date": "2022-09-10T16:00:00+00:00",
+          "home": "Inter",
+          "score": "1-0",
+          "event_id": 317355,
+          "away_score": 0,
+          "home_score": 1,
+          "away_team_id": 78,
+          "home_team_id": 77
+        }
+      ]
+    },
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "incidents": {
+    "event_id": 1080,
+    "incidents": [
+      {
+        "text": "FT",
+        "type": "period",
+        "minute": 90,
+        "is_live": false,
+        "away_score": 0,
+        "home_score": 5
+      },
+      {
+        "type": "substitution",
+        "minute": 86,
+        "is_home": true,
+        "player_in": "L. Henrique",
+        "added_time": null,
+        "player_out": "A. Bastoni",
+        "player_in_id": 1682,
+        "player_out_id": 1681
+      },
+      {
+        "type": "substitution",
+        "minute": 80,
+        "is_home": false,
+        "player_in": "M. Pedersen",
+        "added_time": null,
+        "player_out": "C. Ngonge",
+        "player_in_id": 1838,
+        "player_out_id": 1846
+      },
+      {
+        "type": "substitution",
+        "minute": 79,
+        "is_home": false,
+        "player_in": "T. Anjorin",
+        "added_time": null,
+        "player_out": "V. Lazaro",
+        "player_in_id": 1854,
+        "player_out_id": 1848
+      },
+      {
+        "type": "substitution",
+        "minute": 79,
+        "is_home": true,
+        "player_in": "A. Diouf",
+        "added_time": null,
+        "player_out": "L. Martínez",
+        "player_in_id": 1690,
+        "player_out_id": 1687
+      },
+      {
+        "type": "substitution",
+        "minute": 79,
+        "is_home": true,
+        "player_in": "P. Zieliński",
+        "added_time": null,
+        "player_out": "H. Mkhitaryan",
+        "player_in_id": 1689,
+        "player_out_id": 1700
+      },
+      {
+        "type": "goal",
+        "assist": "L. Martínez",
+        "minute": 72,
+        "player": "A. Bonny",
+        "is_home": true,
+        "sequence": [
+          {
+            "end": {
+              "x": 81.6,
+              "y": 47
+            },
+            "pid": 3981,
+            "pos": {
+              "x": 76.5,
+              "y": 27.4
+            },
+            "event": "pass",
+            "player": "D. Dumfries"
+          },
+          {
+            "end": {
+              "x": 87.3,
+              "y": 39.1
+            },
+            "pid": 1700,
+            "pos": {
+              "x": 81.2,
+              "y": 47.4
+            },
+            "event": "pass",
+            "player": "H. Mkhitaryan"
+          },
+          {
+            "end": {
+              "x": 87.5,
+              "y": 52.8
+            },
+            "pid": 1687,
+            "pos": {
+              "x": 88.2,
+              "y": 38.5
+            },
+            "event": "pass",
+            "assist": true,
+            "player": "L. Martínez"
+          },
+          {
+            "gk": {
+              "x": 98.9,
+              "y": 49.3
+            },
+            "gm": {
+              "x": 45.16,
+              "y": 67.33
+            },
+            "pid": 3468,
+            "pos": {
+              "x": 86.8,
+              "y": 51.8
+            },
+            "body": "right-foot",
+            "event": "goal",
+            "player": "A. Bonny"
+          }
+        ],
+        "goal_type": "regular",
+        "player_id": 3468,
+        "added_time": null,
+        "away_score": 0,
+        "home_score": 5
+      },
+      {
+        "type": "substitution",
+        "minute": 67,
+        "is_home": true,
+        "player_in": "A. Bonny",
+        "added_time": null,
+        "player_out": "M. Thuram",
+        "player_in_id": 3468,
+        "player_out_id": 1688
+      },
+      {
+        "type": "substitution",
+        "minute": 66,
+        "is_home": true,
+        "player_in": "C. Augusto",
+        "added_time": null,
+        "player_out": "F. Dimarco",
+        "player_in_id": 1693,
+        "player_out_id": 1686
+      },
+      {
+        "type": "substitution",
+        "minute": 64,
+        "is_home": false,
+        "player_in": "C. Adams",
+        "added_time": null,
+        "player_out": "G. Simeone",
+        "player_in_id": 1843,
+        "player_out_id": 4080
+      },
+      {
+        "type": "goal",
+        "assist": "A. Bastoni",
+        "minute": 62,
+        "player": "M. Thuram",
+        "is_home": true,
+        "sequence": [
+          {
+            "end": {
+              "x": 37.3,
+              "y": 69.6
+            },
+            "pid": 1924,
+            "pos": {
+              "x": 32.9,
+              "y": 39.2
+            },
+            "event": "pass",
+            "player": "B. Pavard"
+          },
+          {
+            "end": {
+              "x": 49.8,
+              "y": 84.1
+            },
+            "pid": 1681,
+            "pos": {
+              "x": 37.4,
+              "y": 69.6
+            },
+            "event": "pass",
+            "player": "A. Bastoni"
+          },
+          {
+            "end": {
+              "x": 81.1,
+              "y": 94.7
+            },
+            "pid": 1685,
+            "pos": {
+              "x": 49.8,
+              "y": 84.1
+            },
+            "event": "ball-movement",
+            "player": "P. Sučić"
+          },
+          {
+            "end": {
+              "x": 81.1,
+              "y": 94.7
+            },
+            "pid": 1685,
+            "pos": {
+              "x": 64.7,
+              "y": 83.4
+            },
+            "event": "pass",
+            "player": "P. Sučić"
+          },
+          {
+            "end": {
+              "x": 67.8,
+              "y": 84.7
+            },
+            "pid": 1686,
+            "pos": {
+              "x": 83,
+              "y": 93.2
+            },
+            "event": "pass",
+            "player": "F. Dimarco"
+          },
+          {
+            "end": {
+              "x": 95.7,
+              "y": 40.7
+            },
+            "pid": 1681,
+            "pos": {
+              "x": 73.5,
+              "y": 85.2
+            },
+            "event": "cross",
+            "assist": true,
+            "player": "A. Bastoni"
+          },
+          {
+            "gk": {
+              "x": 99.7,
+              "y": 47.5
+            },
+            "gm": {
+              "x": 28.49,
+              "y": 99
+            },
+            "pid": 1688,
+            "pos": {
+              "x": 95,
+              "y": 43.5
+            },
+            "body": "head",
+            "event": "goal",
+            "player": "M. Thuram"
+          }
+        ],
+        "goal_type": "regular",
+        "player_id": 1688,
+        "added_time": null,
+        "away_score": 0,
+        "home_score": 4
+      },
+      {
+        "type": "substitution",
+        "minute": 58,
+        "is_home": false,
+        "player_in": "A. Tameze",
+        "added_time": null,
+        "player_out": "E. İlkhan",
+        "player_in_id": 1835,
+        "player_out_id": 1853
+      },
+      {
+        "type": "substitution",
+        "minute": 57,
+        "is_home": false,
+        "player_in": "Z. Aboukhlal",
+        "added_time": null,
+        "player_out": "N. Vlašić",
+        "player_in_id": 1849,
+        "player_out_id": 1844
+      },
+      {
+        "type": "goal",
+        "minute": 52,
+        "player": "L. Martínez",
+        "is_home": true,
+        "sequence": [
+          {
+            "gk": {
+              "x": 94.7,
+              "y": 35.2
+            },
+            "gm": {
+              "x": 34.41,
+              "y": 94.67
+            },
+            "pid": 1687,
+            "pos": {
+              "x": 93.7,
+              "y": 33
+            },
+            "body": "right-foot",
+            "event": "goal",
+            "player": "L. Martínez"
+          }
+        ],
+        "goal_type": "regular",
+        "player_id": 1687,
+        "added_time": null,
+        "away_score": 0,
+        "home_score": 3
+      },
+      {
+        "text": "HT",
+        "type": "period",
+        "minute": 45,
+        "is_live": false,
+        "away_score": 0,
+        "home_score": 2
+      },
+      {
+        "type": "injuryTime",
+        "length": 1,
+        "minute": 45
+      },
+      {
+        "type": "goal",
+        "assist": "P. Sučić",
+        "minute": 36,
+        "player": "M. Thuram",
+        "is_home": true,
+        "sequence": [
+          {
+            "end": {
+              "x": 92.3,
+              "y": 32.5
+            },
+            "pid": 1685,
+            "pos": {
+              "x": 79.1,
+              "y": 31.9
+            },
+            "event": "pass",
+            "assist": true,
+            "player": "P. Sučić"
+          },
+          {
+            "gk": {
+              "x": 98.9,
+              "y": 46.6
+            },
+            "gm": {
+              "x": 34.95,
+              "y": 96.83
+            },
+            "pid": 1688,
+            "pos": {
+              "x": 92.4,
+              "y": 34.4
+            },
+            "body": "right-foot",
+            "event": "goal",
+            "player": "M. Thuram"
+          }
+        ],
+        "goal_type": "regular",
+        "player_id": 1688,
+        "added_time": null,
+        "away_score": 0,
+        "home_score": 2
+      },
+      {
+        "type": "goal",
+        "assist": "N. Barella",
+        "minute": 18,
+        "player": "A. Bastoni",
+        "is_home": true,
+        "sequence": [
+          {
+            "end": {
+              "x": 94.7,
+              "y": 66.2
+            },
+            "pid": 1683,
+            "pos": {
+              "x": 99.6,
+              "y": 99.3
+            },
+            "event": "cross",
+            "assist": true,
+            "player": "N. Barella"
+          },
+          {
+            "gk": {
+              "x": 98.9,
+              "y": 54.9
+            },
+            "gm": {
+              "x": 70.97,
+              "y": 86.33
+            },
+            "pid": 1681,
+            "pos": {
+              "x": 94.6,
+              "y": 64.2
+            },
+            "body": "head",
+            "event": "goal",
+            "player": "A. Bastoni"
+          }
+        ],
+        "goal_type": "regular",
+        "player_id": 1681,
+        "added_time": null,
+        "away_score": 0,
+        "home_score": 1
+      }
+    ]
+  },
+  "commentary": {
+    "event_id": 1080,
+    "status": "finished",
+    "has_play_by_play": false,
+    "commentary": [
+      {
+        "id": "275ba4d537711c8f",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Kick-off: Inter vs Torino.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "cacb8ae83b37a7ba",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1688,
+          "name": "M. Thuram"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Thuram (Inter), header. xG 0.18.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "de248c088680619c",
+        "period": 1,
+        "minute": 12,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 4080,
+          "name": "G. Simeone"
+        },
+        "related_player": null,
+        "text": "Attempt missed. G. Simeone (Torino), header. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "3f9585a07328dd80",
+        "period": 1,
+        "minute": 14,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1687,
+          "name": "L. Martínez"
+        },
+        "related_player": null,
+        "text": "Attempt missed. L. Martínez (Inter), right-footed shot from a throw-in. xG 0.06.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "79e5c88342779692",
+        "period": 1,
+        "minute": 16,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1685,
+          "name": "P. Sučić"
+        },
+        "related_player": null,
+        "text": "Attempt missed. P. Sučić (Inter), right-footed shot. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "6839e5099dbbaa3b",
+        "period": 1,
+        "minute": 18,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 1681,
+          "name": "A. Bastoni"
+        },
+        "related_player": {
+          "id": null,
+          "name": "N. Barella"
+        },
+        "text": "Goal! Inter 1-0 Torino. A. Bastoni (Inter) scores, assisted by N. Barella.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "54d59a5a796341df",
+        "period": 1,
+        "minute": 31,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 1839,
+          "name": "C. Casadei"
+        },
+        "related_player": null,
+        "text": "Attempt saved. C. Casadei (Torino), header from a corner. xG 0.18.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "b8d3b1902520b021",
+        "period": 1,
+        "minute": 34,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 1844,
+          "name": "N. Vlašić"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. N. Vlašić (Torino), right-footed shot. xG 0.04.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8cac6d1e89a9ba2e",
+        "period": 1,
+        "minute": 36,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 1688,
+          "name": "M. Thuram"
+        },
+        "related_player": {
+          "id": null,
+          "name": "P. Sučić"
+        },
+        "text": "Goal! Inter 2-0 Torino. M. Thuram (Inter) scores, assisted by P. Sučić.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "dd96b982e8a5c2b8",
+        "period": 1,
+        "minute": 38,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 1844,
+          "name": "N. Vlašić"
+        },
+        "related_player": null,
+        "text": "Attempt saved. N. Vlašić (Torino), header. xG 0.05.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "4ae35a04faf1c65a",
+        "period": 1,
+        "minute": 39,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1687,
+          "name": "L. Martínez"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. L. Martínez (Inter), left-footed shot. xG 0.09.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "9151f0789f69c605",
+        "period": 1,
+        "minute": 43,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 1685,
+          "name": "P. Sučić"
+        },
+        "related_player": null,
+        "text": "Attempt saved. P. Sučić (Inter), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "568cd4ff6488f3f4",
+        "period": 1,
+        "minute": 44,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 1680,
+          "name": "F. Acerbi"
+        },
+        "related_player": null,
+        "text": "Attempt saved. F. Acerbi (Inter), header from a corner. xG 0.01.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8d9c7f7941ae8c66",
+        "period": 1,
+        "minute": 44,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1681,
+          "name": "A. Bastoni"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Bastoni (Inter), header from a corner. xG 0.07.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "092f4f7de743b901",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 1685,
+          "name": "P. Sučić"
+        },
+        "related_player": null,
+        "text": "Attempt saved. P. Sučić (Inter), right-footed shot from a corner. xG 0.02.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "5b0ee388da501383",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1687,
+          "name": "L. Martínez"
+        },
+        "related_player": null,
+        "text": "Attempt missed. L. Martínez (Inter), header from a corner. xG 0.07.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ffddcfd30f870d8a",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "1 minute of added time.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d1e02415dde035f7",
+        "period": 1,
+        "minute": 45,
+        "added_time": 1,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 1846,
+          "name": "C. Ngonge"
+        },
+        "related_player": null,
+        "text": "Attempt saved. C. Ngonge (Torino), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8f22f83fcdb42d35",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Half-time. Inter 2-0 Torino.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f4fc89adb0ae903e",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "The second half is under way.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "e4db01158c85e619",
+        "period": 2,
+        "minute": 49,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1688,
+          "name": "M. Thuram"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Thuram (Inter), right-footed shot. xG 0.09.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "3379e982b4ef586b",
+        "period": 2,
+        "minute": 50,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 4080,
+          "name": "G. Simeone"
+        },
+        "related_player": null,
+        "text": "Attempt missed. G. Simeone (Torino), left-footed shot. xG 0.38.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ebd015ebb743b248",
+        "period": 2,
+        "minute": 50,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 1846,
+          "name": "C. Ngonge"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. C. Ngonge (Torino), left-footed shot. xG 0.06.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "18ca2a1e64f53692",
+        "period": 2,
+        "minute": 52,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 1687,
+          "name": "L. Martínez"
+        },
+        "related_player": null,
+        "text": "Goal! Inter 3-0 Torino. L. Martínez (Inter) scores.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "cc341c766a5c3598",
+        "period": 2,
+        "minute": 57,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1844,
+          "name": "N. Vlašić"
+        },
+        "related_player": {
+          "id": 1849,
+          "name": "Z. Aboukhlal"
+        },
+        "text": "Substitution, Torino: Z. Aboukhlal comes on for N. Vlašić.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "34537490d67dc8c9",
+        "period": 2,
+        "minute": 57,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 3981,
+          "name": "D. Dumfries"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. D. Dumfries (Inter), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ecedbe40559b585a",
+        "period": 2,
+        "minute": 58,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1853,
+          "name": "E. İlkhan"
+        },
+        "related_player": {
+          "id": 1835,
+          "name": "A. Tameze"
+        },
+        "text": "Substitution, Torino: A. Tameze comes on for E. İlkhan.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f969a0ba972916fc",
+        "period": 2,
+        "minute": 58,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 1924,
+          "name": "B. Pavard"
+        },
+        "related_player": null,
+        "text": "Attempt saved. B. Pavard (Inter), right-footed shot from a corner. xG 0.05.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "758c2622c95092ac",
+        "period": 2,
+        "minute": 59,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1685,
+          "name": "P. Sučić"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. P. Sučić (Inter), right-footed shot from a corner. xG 0.02.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "65e33b342c65f991",
+        "period": 2,
+        "minute": 62,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 1688,
+          "name": "M. Thuram"
+        },
+        "related_player": {
+          "id": null,
+          "name": "A. Bastoni"
+        },
+        "text": "Goal! Inter 4-0 Torino. M. Thuram (Inter) scores, assisted by A. Bastoni.",
+        "score": {
+          "home": 4,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "3f2849d84a60122f",
+        "period": 2,
+        "minute": 62,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 1849,
+          "name": "Z. Aboukhlal"
+        },
+        "related_player": null,
+        "text": "Attempt saved. Z. Aboukhlal (Torino), left-footed shot. xG 0.04.",
+        "score": {
+          "home": 4,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "352ba7f05c2a3fa4",
+        "period": 2,
+        "minute": 64,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 4080,
+          "name": "G. Simeone"
+        },
+        "related_player": {
+          "id": 1843,
+          "name": "C. Adams"
+        },
+        "text": "Substitution, Torino: C. Adams comes on for G. Simeone.",
+        "score": {
+          "home": 4,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "e2fe67c461b16cb7",
+        "period": 2,
+        "minute": 66,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1686,
+          "name": "F. Dimarco"
+        },
+        "related_player": {
+          "id": 1693,
+          "name": "C. Augusto"
+        },
+        "text": "Substitution, Inter: C. Augusto comes on for F. Dimarco.",
+        "score": {
+          "home": 4,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "e5ea082cb041ac46",
+        "period": 2,
+        "minute": 66,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1683,
+          "name": "N. Barella"
+        },
+        "related_player": null,
+        "text": "Attempt missed. N. Barella (Inter), right-footed shot from a free kick. xG 0.11.",
+        "score": {
+          "home": 4,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "53b3ce077e77c164",
+        "period": 2,
+        "minute": 67,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1688,
+          "name": "M. Thuram"
+        },
+        "related_player": {
+          "id": 3468,
+          "name": "A. Bonny"
+        },
+        "text": "Substitution, Inter: A. Bonny comes on for M. Thuram.",
+        "score": {
+          "home": 4,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "22b97b824ab29245",
+        "period": 2,
+        "minute": 71,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1700,
+          "name": "H. Mkhitaryan"
+        },
+        "related_player": null,
+        "text": "Attempt missed. H. Mkhitaryan (Inter), left-footed shot. xG 0.22.",
+        "score": {
+          "home": 4,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "03a2005be508effc",
+        "period": 2,
+        "minute": 72,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 3468,
+          "name": "A. Bonny"
+        },
+        "related_player": {
+          "id": null,
+          "name": "L. Martínez"
+        },
+        "text": "Goal! Inter 5-0 Torino. A. Bonny (Inter) scores, assisted by L. Martínez.",
+        "score": {
+          "home": 5,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "957d8badf2528734",
+        "period": 2,
+        "minute": 79,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1848,
+          "name": "V. Lazaro"
+        },
+        "related_player": {
+          "id": 1854,
+          "name": "T. Anjorin"
+        },
+        "text": "Substitution, Torino: T. Anjorin comes on for V. Lazaro.",
+        "score": {
+          "home": 5,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ad4ea34f505a19d2",
+        "period": 2,
+        "minute": 79,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1687,
+          "name": "L. Martínez"
+        },
+        "related_player": {
+          "id": 1690,
+          "name": "A. Diouf"
+        },
+        "text": "Substitution, Inter: A. Diouf comes on for L. Martínez.",
+        "score": {
+          "home": 5,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "519168efbd93c859",
+        "period": 2,
+        "minute": 79,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1700,
+          "name": "H. Mkhitaryan"
+        },
+        "related_player": {
+          "id": 1689,
+          "name": "P. Zieliński"
+        },
+        "text": "Substitution, Inter: P. Zieliński comes on for H. Mkhitaryan.",
+        "score": {
+          "home": 5,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "7cc1fec3d2afe543",
+        "period": 2,
+        "minute": 80,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1846,
+          "name": "C. Ngonge"
+        },
+        "related_player": {
+          "id": 1838,
+          "name": "M. Pedersen"
+        },
+        "text": "Substitution, Torino: M. Pedersen comes on for C. Ngonge.",
+        "score": {
+          "home": 5,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "fddb7dc5055a6ea5",
+        "period": 2,
+        "minute": 81,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 1843,
+          "name": "C. Adams"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. C. Adams (Torino), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 5,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "39b9f74992861741",
+        "period": 2,
+        "minute": 82,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 1854,
+          "name": "T. Anjorin"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. T. Anjorin (Torino), right-footed shot. xG 0.05.",
+        "score": {
+          "home": 5,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "70d4a4a228008f20",
+        "period": 2,
+        "minute": 84,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 3810,
+          "name": "C. Biraghi"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. C. Biraghi (Torino), left-footed shot. xG 0.03.",
+        "score": {
+          "home": 5,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "1beb8724f4dc24c0",
+        "period": 2,
+        "minute": 86,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1681,
+          "name": "A. Bastoni"
+        },
+        "related_player": {
+          "id": 1682,
+          "name": "L. Henrique"
+        },
+        "text": "Substitution, Inter: L. Henrique comes on for A. Bastoni.",
+        "score": {
+          "home": 5,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "a7eef451332f73af",
+        "period": 2,
+        "minute": 87,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 1843,
+          "name": "C. Adams"
+        },
+        "related_player": null,
+        "text": "Attempt missed. C. Adams (Torino), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 5,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ca4c3daa465d6603",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Full-time. Inter 5-0 Torino.",
+        "score": {
+          "home": 5,
+          "away": 0
+        },
+        "important": true
+      }
+    ]
+  },
+  "heatmaps": {
+    "event_id": 1080,
+    "count": 0,
+    "heatmaps": []
+  },
+  "availability": {
+    "event_id": 1080,
+    "status": "finished",
+    "lineup_status": "confirmed",
+    "available": {
+      "stats": true,
+      "lineups": true,
+      "incidents": true,
+      "shotmap": true,
+      "xg": true,
+      "momentum": true,
+      "average_positions": true,
+      "player_stats": true,
+      "prediction": false,
+      "broadcasts": false,
+      "odds": false
+    },
+    "stat_keys": [
+      "accurate_passes",
+      "aerial_duels",
+      "ball_possession",
+      "big_chances",
+      "big_chances_missed",
+      "big_chances_scored",
+      "big_saves",
+      "blocked_shots",
+      "clearances",
+      "corner_kicks",
+      "crosses",
+      "dispossessed",
+      "dribbles",
+      "duels",
+      "errors_lead_to_a_goal",
+      "errors_lead_to_a_shot",
+      "expected_goals",
+      "final_third_entries",
+      "final_third_phase",
+      "fouled_in_final_third",
+      "fouls",
+      "free_kicks",
+      "goal_kicks",
+      "goalkeeper_saves",
+      "goals_prevented",
+      "ground_duels",
+      "high_claims",
+      "hit_woodwork",
+      "interceptions",
+      "long_balls",
+      "offsides",
+      "pass_accuracy_pct",
+      "passes",
+      "recoveries",
+      "red_cards",
+      "shots_inside_box",
+      "shots_off_target",
+      "shots_on_target",
+      "shots_outside_box",
+      "tackles",
+      "tackles_won",
+      "throw_ins",
+      "total_saves",
+      "total_shots",
+      "total_tackles",
+      "touches_in_penalty_area",
+      "xg",
+      "yellow_cards"
+    ],
+    "odds_markets": []
+  },
+  "route_status": {
+    "incidents": "http_ok",
+    "commentary": "http_ok",
+    "heatmaps": "http_ok",
+    "availability": "http_ok"
+  },
+  "event_detail": {
+    "id": 1080,
+    "league_id": 4,
+    "season_id": 358,
+    "home_team_id": 77,
+    "home_team": "Inter",
+    "away_team_id": 78,
+    "away_team": "Torino",
+    "home_coach_id": 439,
+    "away_coach_id": 419,
+    "home_coach": {
+      "id": 439,
+      "name": "Cristian Chivu",
+      "short_name": "C. Chivu",
+      "country": "Romania",
+      "tactical_profile": "attacking",
+      "preferred_formation": "3-5-2",
+      "pressing_intensity": 0.454,
+      "defensive_line": "high",
+      "top_styles": [
+        "tiki_taka",
+        "ball_dominant"
+      ]
+    },
+    "away_coach": {
+      "id": 419,
+      "name": "Roberto D'Aversa",
+      "short_name": "R. D'Aversa",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-5-2",
+      "pressing_intensity": 0.371,
+      "defensive_line": "high",
+      "top_styles": [
+        "chaos_ball",
+        "terrorist_fb"
+      ]
+    },
+    "referee_id": 2136,
+    "venue_id": 63,
+    "event_date": "2025-08-25T18:45:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 1,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 1",
+    "period": "",
+    "current_minute": 90,
+    "period_started_at": null,
+    "home_score": 5,
+    "away_score": 0,
+    "home_score_ht": 2,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "realtime_odds": false,
+    "highlights": [],
+    "head_to_head": {
+      "total_matches": 102,
+      "home_wins": 52,
+      "draws": 31,
+      "away_wins": 19,
+      "home_goals": 149,
+      "away_goals": 85,
+      "avg_total_goals": 2.2941176470588234,
+      "home_win_rate": 0.5098039215686274,
+      "away_win_rate": 0.18627450980392157,
+      "recent_matches": [
+        {
+          "away": "Torino",
+          "date": "2026-12-13T14:00:00+00:00",
+          "home": "Inter",
+          "score": "3-3",
+          "event_id": 210200,
+          "away_score": 3,
+          "home_score": 3,
+          "away_team_id": 78,
+          "home_team_id": 77
+        },
+        {
+          "away": "Inter",
+          "date": "2026-04-26T16:00:00+00:00",
+          "home": "Torino",
+          "score": "2-2",
+          "event_id": 1416,
+          "away_score": 2,
+          "home_score": 2,
+          "away_team_id": 77,
+          "home_team_id": 78
+        },
+        {
+          "away": "Torino",
+          "date": "2026-02-04T20:00:00+00:00",
+          "home": "Inter",
+          "score": "2-1",
+          "event_id": 203539,
+          "away_score": 1,
+          "home_score": 2,
+          "away_team_id": 78,
+          "home_team_id": 77
+        },
+        {
+          "away": "Torino",
+          "date": "2025-08-25T18:45:00+00:00",
+          "home": "Inter",
+          "score": "5-0",
+          "event_id": 1080,
+          "away_score": 0,
+          "home_score": 5,
+          "away_team_id": 78,
+          "home_team_id": 77
+        },
+        {
+          "away": "Inter",
+          "date": "2025-05-11T16:00:00+00:00",
+          "home": "Torino",
+          "score": "0-2",
+          "event_id": 307626,
+          "away_score": 2,
+          "home_score": 0,
+          "away_team_id": 77,
+          "home_team_id": 78
+        },
+        {
+          "away": "Torino",
+          "date": "2024-10-05T18:45:00+00:00",
+          "home": "Inter",
+          "score": "3-2",
+          "event_id": 307334,
+          "away_score": 2,
+          "home_score": 3,
+          "away_team_id": 78,
+          "home_team_id": 77
+        },
+        {
+          "away": "Torino",
+          "date": "2024-04-28T10:30:00+00:00",
+          "home": "Inter",
+          "score": "2-0",
+          "event_id": 313084,
+          "away_score": 0,
+          "home_score": 2,
+          "away_team_id": 78,
+          "home_team_id": 77
+        },
+        {
+          "away": "Inter",
+          "date": "2023-10-21T16:00:00+00:00",
+          "home": "Torino",
+          "score": "0-3",
+          "event_id": 312831,
+          "away_score": 3,
+          "home_score": 0,
+          "away_team_id": 77,
+          "home_team_id": 78
+        },
+        {
+          "away": "Inter",
+          "date": "2023-06-03T16:30:00+00:00",
+          "home": "Torino",
+          "score": "0-1",
+          "event_id": 317675,
+          "away_score": 1,
+          "home_score": 0,
+          "away_team_id": 77,
+          "home_team_id": 78
+        },
+        {
+          "away": "Torino",
+          "date": "2022-09-10T16:00:00+00:00",
+          "home": "Inter",
+          "score": "1-0",
+          "event_id": 317355,
+          "away_score": 0,
+          "home_score": 1,
+          "away_team_id": 78,
+          "home_team_id": 77
+        }
+      ]
+    },
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "websocket_plus": false,
+  "live_websocket": false,
+  "data_quality_note": "Incidents/commentary are event timelines. Heatmaps are player touch coordinates only. They must not be interpreted as pass or ball-recovery action coordinates."
+}

@@ -1,0 +1,2080 @@
+{
+  "collection_status": "experimental_raw_capture",
+  "source": "Bzzoiro Football API v2",
+  "event_id": 307270,
+  "season": "2024-25",
+  "collected_at_utc": "2026-12-24T20:11:26.443556+00:00",
+  "fixture": {
+    "id": 307270,
+    "league_id": 4,
+    "season_id": 357,
+    "home_team_id": 59,
+    "home_team": "Genoa",
+    "away_team_id": 77,
+    "away_team": "Inter",
+    "home_coach_id": 472,
+    "away_coach_id": 439,
+    "home_coach": {
+      "id": 472,
+      "name": "Daniele De Rossi",
+      "short_name": "D. De Rossi",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-4-2-1",
+      "pressing_intensity": 0.497,
+      "defensive_line": "mid",
+      "top_styles": [
+        "park_the_bus",
+        "set_piece"
+      ]
+    },
+    "away_coach": {
+      "id": 439,
+      "name": "Cristian Chivu",
+      "short_name": "C. Chivu",
+      "country": "Romania",
+      "tactical_profile": "attacking",
+      "preferred_formation": "3-5-2",
+      "pressing_intensity": 0.454,
+      "defensive_line": "high",
+      "top_styles": [
+        "tiki_taka",
+        "ball_dominant"
+      ]
+    },
+    "referee_id": 2399,
+    "venue_id": 59,
+    "event_date": "2024-08-17T16:30:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 1,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 1",
+    "period": "",
+    "current_minute": 96,
+    "period_started_at": null,
+    "home_score": 2,
+    "away_score": 2,
+    "home_score_ht": 1,
+    "away_score_ht": 1,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "realtime_odds": false,
+    "highlights": [],
+    "head_to_head": {
+      "total_matches": 65,
+      "home_wins": 9,
+      "draws": 19,
+      "away_wins": 37,
+      "home_goals": 51,
+      "away_goals": 115,
+      "avg_total_goals": 2.5538461538461537,
+      "home_win_rate": 0.13846153846153847,
+      "away_win_rate": 0.5692307692307692,
+      "recent_matches": [
+        {
+          "away": "Genoa",
+          "date": "2026-12-01T20:00:00+00:00",
+          "home": "Inter",
+          "score": "1-0",
+          "event_id": 604420,
+          "away_score": 0,
+          "home_score": 1,
+          "away_team_id": 59,
+          "home_team_id": 77
+        },
+        {
+          "away": "Genoa",
+          "date": "2026-11-28T19:45:00+00:00",
+          "home": "Inter",
+          "score": "4-0",
+          "event_id": 210181,
+          "away_score": 0,
+          "home_score": 4,
+          "away_team_id": 59,
+          "home_team_id": 77
+        },
+        {
+          "away": "Genoa",
+          "date": "2026-02-28T19:45:00+00:00",
+          "home": "Inter",
+          "score": "2-0",
+          "event_id": 1340,
+          "away_score": 0,
+          "home_score": 2,
+          "away_team_id": 59,
+          "home_team_id": 77
+        },
+        {
+          "away": "Inter",
+          "date": "2025-12-14T17:00:00+00:00",
+          "home": "Genoa",
+          "score": "1-2",
+          "event_id": 1218,
+          "away_score": 2,
+          "home_score": 1,
+          "away_team_id": 77,
+          "home_team_id": 59
+        },
+        {
+          "away": "Genoa",
+          "date": "2025-02-22T19:45:00+00:00",
+          "home": "Inter",
+          "score": "1-0",
+          "event_id": 307524,
+          "away_score": 0,
+          "home_score": 1,
+          "away_team_id": 59,
+          "home_team_id": 77
+        },
+        {
+          "away": "Inter",
+          "date": "2024-08-17T16:30:00+00:00",
+          "home": "Genoa",
+          "score": "2-2",
+          "event_id": 307270,
+          "away_score": 2,
+          "home_score": 2,
+          "away_team_id": 77,
+          "home_team_id": 59
+        },
+        {
+          "away": "Genoa",
+          "date": "2024-03-04T19:45:00+00:00",
+          "home": "Inter",
+          "score": "2-1",
+          "event_id": 313019,
+          "away_score": 1,
+          "home_score": 2,
+          "away_team_id": 59,
+          "home_team_id": 77
+        },
+        {
+          "away": "Inter",
+          "date": "2023-12-29T19:45:00+00:00",
+          "home": "Genoa",
+          "score": "1-1",
+          "event_id": 312922,
+          "away_score": 1,
+          "home_score": 1,
+          "away_team_id": 77,
+          "home_team_id": 59
+        },
+        {
+          "away": "Inter",
+          "date": "2022-02-25T20:00:00+00:00",
+          "home": "Genoa",
+          "score": "0-0",
+          "event_id": 321359,
+          "away_score": 0,
+          "home_score": 0,
+          "away_team_id": 77,
+          "home_team_id": 59
+        },
+        {
+          "away": "Genoa",
+          "date": "2021-08-21T16:30:00+00:00",
+          "home": "Inter",
+          "score": "4-0",
+          "event_id": 321093,
+          "away_score": 0,
+          "home_score": 4,
+          "away_team_id": 59,
+          "home_team_id": 77
+        }
+      ]
+    },
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "incidents": {
+    "event_id": 307270,
+    "incidents": [
+      {
+        "type": "penalty_missed",
+        "minute": 90,
+        "player": "J. Messias",
+        "reason": "saved",
+        "is_home": true,
+        "player_id": 4031,
+        "added_time": 5
+      },
+      {
+        "text": "FT",
+        "type": "period",
+        "minute": 90,
+        "is_live": false,
+        "away_score": 2,
+        "home_score": 2
+      },
+      {
+        "type": "card",
+        "minute": 90,
+        "player": "K. Asllani",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 1840,
+        "added_time": 9
+      },
+      {
+        "type": "goal",
+        "minute": 90,
+        "player": "J. Messias",
+        "is_home": true,
+        "sequence": [
+          {
+            "gm": {
+              "x": 42.47,
+              "y": 73.67
+            },
+            "pid": 4031,
+            "pos": {
+              "x": 88.5,
+              "y": 50
+            },
+            "event": "save",
+            "player": "J. Messias"
+          },
+          {
+            "gk": {
+              "x": 98.9,
+              "y": 51.3
+            },
+            "gm": {
+              "x": 57.53,
+              "y": 62
+            },
+            "pid": 4031,
+            "pos": {
+              "x": 94,
+              "y": 47.7
+            },
+            "body": "right-foot",
+            "event": "goal",
+            "player": "J. Messias"
+          }
+        ],
+        "goal_type": "regular",
+        "player_id": 4031,
+        "added_time": 5,
+        "away_score": 2,
+        "home_score": 2
+      },
+      {
+        "type": "varDecision",
+        "minute": 90,
+        "player": "S. Sabelli",
+        "is_home": true,
+        "decision": "penaltyNotAwarded",
+        "confirmed": false,
+        "player_id": 2601,
+        "added_time": 3
+      },
+      {
+        "type": "injuryTime",
+        "length": 6,
+        "minute": 90
+      },
+      {
+        "type": "substitution",
+        "minute": 86,
+        "is_home": false,
+        "player_in": "K. Asllani",
+        "added_time": null,
+        "player_out": "L. Martínez",
+        "player_in_id": 1840,
+        "player_out_id": 1687
+      },
+      {
+        "type": "substitution",
+        "minute": 86,
+        "is_home": true,
+        "player_in": "J. Ekhator",
+        "added_time": null,
+        "player_out": "M. Badelj",
+        "player_in_id": 2611,
+        "player_out_id": 98965
+      },
+      {
+        "type": "varDecision",
+        "minute": 84,
+        "player": "M. Thuram",
+        "is_home": false,
+        "decision": "goalNotAwarded",
+        "confirmed": false,
+        "player_id": 1688,
+        "added_time": null
+      },
+      {
+        "type": "goal",
+        "assist": "D. Frattesi",
+        "minute": 82,
+        "player": "M. Thuram",
+        "is_home": false,
+        "sequence": [
+          {
+            "end": {
+              "x": 67.3,
+              "y": 74.4
+            },
+            "pid": 1680,
+            "pos": {
+              "x": 69.3,
+              "y": 48.5
+            },
+            "event": "pass",
+            "player": "F. Acerbi"
+          },
+          {
+            "end": {
+              "x": 49.1,
+              "y": 85.9
+            },
+            "pid": 1692,
+            "pos": {
+              "x": 63.7,
+              "y": 76.3
+            },
+            "event": "pass",
+            "player": "Y. Bisseck"
+          },
+          {
+            "end": {
+              "x": 31.6,
+              "y": 61.6
+            },
+            "pid": 1683,
+            "pos": {
+              "x": 47,
+              "y": 85.8
+            },
+            "event": "pass",
+            "player": "N. Barella"
+          },
+          {
+            "pid": 3487,
+            "pos": {
+              "x": 32,
+              "y": 61.6
+            },
+            "event": "pass",
+            "player": "M. Taremi"
+          },
+          {
+            "end": {
+              "x": 8.4,
+              "y": 55.6
+            },
+            "pid": 1699,
+            "pos": {
+              "x": 18.9,
+              "y": 49.3
+            },
+            "event": "pass",
+            "assist": true,
+            "player": "D. Frattesi"
+          },
+          {
+            "gk": {
+              "x": 4.6,
+              "y": 54
+            },
+            "gm": {
+              "x": 48.39,
+              "y": 69.33
+            },
+            "pid": 1688,
+            "pos": {
+              "x": 8.6,
+              "y": 55.5
+            },
+            "body": "right-foot",
+            "event": "goal",
+            "player": "M. Thuram"
+          }
+        ],
+        "goal_type": "regular",
+        "player_id": 1688,
+        "added_time": null,
+        "away_score": 2,
+        "home_score": 1
+      },
+      {
+        "type": "substitution",
+        "minute": 75,
+        "is_home": false,
+        "player_in": "C. Augusto",
+        "added_time": null,
+        "player_out": "F. Dimarco",
+        "player_in_id": 1693,
+        "player_out_id": 1686
+      },
+      {
+        "type": "substitution",
+        "minute": 75,
+        "is_home": false,
+        "player_in": "M. Taremi",
+        "added_time": null,
+        "player_out": "H. Çalhanoğlu",
+        "player_in_id": 3487,
+        "player_out_id": 1684
+      },
+      {
+        "type": "substitution",
+        "minute": 71,
+        "is_home": true,
+        "player_in": "M. Thorsby",
+        "added_time": null,
+        "player_out": "R. Malinovskyi",
+        "player_in_id": 2595,
+        "player_out_id": 2593
+      },
+      {
+        "type": "substitution",
+        "minute": 71,
+        "is_home": true,
+        "player_in": "S. Sabelli",
+        "added_time": null,
+        "player_out": "A. Zanoli",
+        "player_in_id": 2601,
+        "player_out_id": 2566
+      },
+      {
+        "type": "substitution",
+        "minute": 66,
+        "is_home": false,
+        "player_in": "D. Frattesi",
+        "added_time": null,
+        "player_out": "H. Mkhitaryan",
+        "player_in_id": 1699,
+        "player_out_id": 1700
+      },
+      {
+        "type": "substitution",
+        "minute": 66,
+        "is_home": false,
+        "player_in": "D. Dumfries",
+        "added_time": null,
+        "player_out": "M. Darmian",
+        "player_in_id": 3981,
+        "player_out_id": 4538
+      },
+      {
+        "type": "card",
+        "minute": 63,
+        "player": "P. Gollini",
+        "reason": "Time wasting",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 1074,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 60,
+        "is_home": true,
+        "player_in": "J. Vásquez",
+        "added_time": null,
+        "player_out": "A. Vogliacco",
+        "player_in_id": 2591,
+        "player_out_id": 3281
+      },
+      {
+        "text": "HT",
+        "type": "period",
+        "minute": 45,
+        "is_live": false,
+        "away_score": 1,
+        "home_score": 1
+      },
+      {
+        "type": "injuryTime",
+        "length": 4,
+        "minute": 45
+      },
+      {
+        "type": "varDecision",
+        "minute": 38,
+        "player": "M. Thuram",
+        "is_home": false,
+        "decision": "penaltyAwarded",
+        "confirmed": false,
+        "player_id": 1688,
+        "added_time": null
+      },
+      {
+        "type": "goal",
+        "assist": "N. Barella",
+        "minute": 30,
+        "player": "M. Thuram",
+        "is_home": false,
+        "sequence": [
+          {
+            "end": {
+              "x": 23.2,
+              "y": 32.9
+            },
+            "pid": 1684,
+            "pos": {
+              "x": 40.2,
+              "y": 52.1
+            },
+            "event": "pass",
+            "player": "H. Çalhanoğlu"
+          },
+          {
+            "end": {
+              "x": 30.5,
+              "y": 49.3
+            },
+            "pid": 1687,
+            "pos": {
+              "x": 26.2,
+              "y": 33.6
+            },
+            "event": "pass",
+            "player": "L. Martínez"
+          },
+          {
+            "end": {
+              "x": 13.4,
+              "y": 87.3
+            },
+            "pid": 1700,
+            "pos": {
+              "x": 28.1,
+              "y": 54
+            },
+            "event": "pass",
+            "player": "H. Mkhitaryan"
+          },
+          {
+            "end": {
+              "x": 22.9,
+              "y": 81.4
+            },
+            "pid": 4538,
+            "pos": {
+              "x": 13.7,
+              "y": 86.3
+            },
+            "event": "pass",
+            "player": "M. Darmian"
+          },
+          {
+            "end": {
+              "x": 8.1,
+              "y": 52.8
+            },
+            "pid": 1683,
+            "pos": {
+              "x": 22.5,
+              "y": 83.4
+            },
+            "event": "pass",
+            "assist": true,
+            "player": "N. Barella"
+          },
+          {
+            "gk": {
+              "x": 1.2,
+              "y": 51.1
+            },
+            "gm": {
+              "x": 27.42,
+              "y": 74.67
+            },
+            "pid": 1688,
+            "pos": {
+              "x": 8.1,
+              "y": 53
+            },
+            "body": "head",
+            "event": "goal",
+            "player": "M. Thuram"
+          }
+        ],
+        "goal_type": "regular",
+        "player_id": 1688,
+        "added_time": null,
+        "away_score": 1,
+        "home_score": 1
+      },
+      {
+        "type": "goal",
+        "minute": 20,
+        "player": "A. Vogliacco",
+        "is_home": true,
+        "sequence": [
+          {
+            "end": {
+              "x": 85.9,
+              "y": 47
+            },
+            "pid": 2596,
+            "pos": {
+              "x": 69.6,
+              "y": 9.7
+            },
+            "event": "pass",
+            "player": "A. Martín"
+          },
+          {
+            "gm": {
+              "x": 49.46,
+              "y": 42
+            },
+            "pid": 28721,
+            "pos": {
+              "x": 86.2,
+              "y": 47.1
+            },
+            "event": "save",
+            "player": "M. Bani"
+          },
+          {
+            "gk": {
+              "x": 99.9,
+              "y": 48.7
+            },
+            "gm": {
+              "x": 33.33,
+              "y": 90.5
+            },
+            "pid": 3281,
+            "pos": {
+              "x": 96.4,
+              "y": 49.9
+            },
+            "body": "right-foot",
+            "event": "goal",
+            "player": "A. Vogliacco"
+          }
+        ],
+        "goal_type": "regular",
+        "player_id": 3281,
+        "added_time": null,
+        "away_score": 0,
+        "home_score": 1
+      },
+      {
+        "type": "card",
+        "minute": 16,
+        "player": "H. Mkhitaryan",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 1700,
+        "added_time": null
+      },
+      {
+        "type": "card",
+        "minute": 0,
+        "player": "A. Gilardino",
+        "reason": "Argument",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": null,
+        "added_time": null,
+        "is_manager": true
+      },
+      {
+        "type": "card",
+        "minute": 0,
+        "player": "S. Inzaghi",
+        "reason": "Argument",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": null,
+        "added_time": null,
+        "is_manager": true
+      }
+    ]
+  },
+  "commentary": {
+    "event_id": 307270,
+    "status": "finished",
+    "has_play_by_play": false,
+    "commentary": [
+      {
+        "id": "275ba4d537711c8f",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Kick-off: Genoa vs Inter.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "5cb4ab733a0ba2a9",
+        "period": 1,
+        "minute": 0,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": null,
+          "name": "A. Gilardino"
+        },
+        "related_player": null,
+        "text": "Yellow card for A. Gilardino (Genoa) for argument.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d08c34966c0dd37e",
+        "period": 1,
+        "minute": 0,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": null,
+          "name": "S. Inzaghi"
+        },
+        "related_player": null,
+        "text": "Yellow card for S. Inzaghi (Inter) for argument.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "0e7eeb5109f9c9b5",
+        "period": 1,
+        "minute": 7,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 1688,
+          "name": "M. Thuram"
+        },
+        "related_player": null,
+        "text": "Attempt saved. M. Thuram (Inter), right-footed shot on the counter. xG 0.08.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "129f195d50fa1bcb",
+        "period": 1,
+        "minute": 12,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 1692,
+          "name": "Y. Bisseck"
+        },
+        "related_player": null,
+        "text": "Attempt missed. Y. Bisseck (Inter), header from a corner. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "16cb6e0a4b5ace44",
+        "period": 1,
+        "minute": 15,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 1684,
+          "name": "H. Çalhanoğlu"
+        },
+        "related_player": null,
+        "text": "Attempt missed. H. Çalhanoğlu (Inter), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "b1841ca8ee399eaa",
+        "period": 1,
+        "minute": 16,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 1700,
+          "name": "H. Mkhitaryan"
+        },
+        "related_player": null,
+        "text": "Yellow card for H. Mkhitaryan (Inter) for foul.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8845e87ad265a800",
+        "period": 1,
+        "minute": 18,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 2598,
+          "name": "Vitinha"
+        },
+        "related_player": null,
+        "text": "Attempt saved. Vitinha (Genoa), right-footed shot. xG 0.10.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "e497a32642db6ba2",
+        "period": 1,
+        "minute": 20,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 3281,
+          "name": "A. Vogliacco"
+        },
+        "related_player": null,
+        "text": "Goal! Genoa 1-0 Inter. A. Vogliacco (Genoa) scores.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "a7956c76de61e897",
+        "period": 1,
+        "minute": 20,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 28721,
+          "name": "M. Bani"
+        },
+        "related_player": null,
+        "text": "Attempt saved. M. Bani (Genoa), header from a set piece. xG 0.01.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "77b98974401bb520",
+        "period": 1,
+        "minute": 30,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "away",
+        "player": {
+          "id": 1688,
+          "name": "M. Thuram"
+        },
+        "related_player": {
+          "id": 1683,
+          "name": "N. Barella"
+        },
+        "text": "Goal! Genoa 1-1 Inter. M. Thuram (Inter) scores, assisted by N. Barella.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "454fab2c873a2b80",
+        "period": 1,
+        "minute": 31,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 1688,
+          "name": "M. Thuram"
+        },
+        "related_player": null,
+        "text": "Attempt saved. M. Thuram (Inter), right-footed shot. xG 0.04.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "5d0e352684f6c697",
+        "period": 1,
+        "minute": 38,
+        "added_time": null,
+        "second": null,
+        "type": "var",
+        "team": "away",
+        "player": {
+          "id": 1688,
+          "name": "M. Thuram"
+        },
+        "related_player": null,
+        "text": "VAR: penalty awarded to Inter.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "b6578fb4cff3b420",
+        "period": 1,
+        "minute": 40,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 1692,
+          "name": "Y. Bisseck"
+        },
+        "related_player": null,
+        "text": "Attempt missed. Y. Bisseck (Inter), header from a corner. xG 0.07.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "7a6dc3542b889edf",
+        "period": 1,
+        "minute": 40,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 1686,
+          "name": "F. Dimarco"
+        },
+        "related_player": null,
+        "text": "Attempt saved. F. Dimarco (Inter), left-footed shot. xG 0.16.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "f0b01a2814af8251",
+        "period": 1,
+        "minute": 40,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 1687,
+          "name": "L. Martínez"
+        },
+        "related_player": null,
+        "text": "Attempt saved. L. Martínez (Inter), right-footed shot. xG 0.32.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "f3cdd50d20a3fb49",
+        "period": 1,
+        "minute": 40,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 1692,
+          "name": "Y. Bisseck"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. Y. Bisseck (Inter), right-footed shot. xG 0.12.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "ffddcfd30f870d8a",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "4 minutes of added time.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "8f22f83fcdb42d35",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Half-time. Genoa 1-1 Inter.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "f4fc89adb0ae903e",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "The second half is under way.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "a281a7d4609d9a82",
+        "period": 2,
+        "minute": 50,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 98965,
+          "name": "M. Badelj"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Badelj (Genoa), left-footed shot. xG 0.14.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "0e06beed9a1afde9",
+        "period": 2,
+        "minute": 59,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 1688,
+          "name": "M. Thuram"
+        },
+        "related_player": null,
+        "text": "Attempt saved. M. Thuram (Inter), right-footed shot. xG 0.08.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "d185dee02be8f80a",
+        "period": 2,
+        "minute": 60,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 3281,
+          "name": "A. Vogliacco"
+        },
+        "related_player": {
+          "id": 2591,
+          "name": "J. Vásquez"
+        },
+        "text": "Substitution, Genoa: J. Vásquez comes on for A. Vogliacco.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "544bd28ee7cdeff0",
+        "period": 2,
+        "minute": 62,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 2594,
+          "name": "M. Frendrup"
+        },
+        "related_player": null,
+        "text": "Attempt saved. M. Frendrup (Genoa), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "f95ada8a06ea497a",
+        "period": 2,
+        "minute": 63,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 1074,
+          "name": "P. Gollini"
+        },
+        "related_player": null,
+        "text": "Yellow card for P. Gollini (Genoa) for time wasting.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "c204b59f7deeae2d",
+        "period": 2,
+        "minute": 63,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 1700,
+          "name": "H. Mkhitaryan"
+        },
+        "related_player": null,
+        "text": "Attempt missed. H. Mkhitaryan (Inter), right-footed shot. xG 0.07.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "da8921c4994a0c31",
+        "period": 2,
+        "minute": 64,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2593,
+          "name": "R. Malinovskyi"
+        },
+        "related_player": null,
+        "text": "Attempt missed. R. Malinovskyi (Genoa), left-footed shot from a set piece. xG 0.01.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "22acaebd35f7262f",
+        "period": 2,
+        "minute": 66,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1700,
+          "name": "H. Mkhitaryan"
+        },
+        "related_player": {
+          "id": 1699,
+          "name": "D. Frattesi"
+        },
+        "text": "Substitution, Inter: D. Frattesi comes on for H. Mkhitaryan.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "441bc27cb5b4a8b6",
+        "period": 2,
+        "minute": 66,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 4538,
+          "name": "M. Darmian"
+        },
+        "related_player": {
+          "id": 3981,
+          "name": "D. Dumfries"
+        },
+        "text": "Substitution, Inter: D. Dumfries comes on for M. Darmian.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "b901ad392d6c5deb",
+        "period": 2,
+        "minute": 68,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 1686,
+          "name": "F. Dimarco"
+        },
+        "related_player": null,
+        "text": "Attempt missed. F. Dimarco (Inter), left-footed shot. xG 0.03.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "ae0e3357d13f592e",
+        "period": 2,
+        "minute": 71,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 2593,
+          "name": "R. Malinovskyi"
+        },
+        "related_player": {
+          "id": 2595,
+          "name": "M. Thorsby"
+        },
+        "text": "Substitution, Genoa: M. Thorsby comes on for R. Malinovskyi.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "50766b922dfa707b",
+        "period": 2,
+        "minute": 71,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 2566,
+          "name": "A. Zanoli"
+        },
+        "related_player": {
+          "id": 2601,
+          "name": "S. Sabelli"
+        },
+        "text": "Substitution, Genoa: S. Sabelli comes on for A. Zanoli.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "be9182ed702c61cb",
+        "period": 2,
+        "minute": 72,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 1683,
+          "name": "N. Barella"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. N. Barella (Inter), right-footed shot. xG 0.01.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "2a272353ed677d0c",
+        "period": 2,
+        "minute": 74,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 1686,
+          "name": "F. Dimarco"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. F. Dimarco (Inter), left-footed shot from a free kick. xG 0.07.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "d13ed2fe6459d48d",
+        "period": 2,
+        "minute": 75,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1686,
+          "name": "F. Dimarco"
+        },
+        "related_player": {
+          "id": 1693,
+          "name": "C. Augusto"
+        },
+        "text": "Substitution, Inter: C. Augusto comes on for F. Dimarco.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "bcf3388f5158ec6b",
+        "period": 2,
+        "minute": 75,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1684,
+          "name": "H. Çalhanoğlu"
+        },
+        "related_player": {
+          "id": 3487,
+          "name": "M. Taremi"
+        },
+        "text": "Substitution, Inter: M. Taremi comes on for H. Çalhanoğlu.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "2a1d51b4d3d41d50",
+        "period": 2,
+        "minute": 75,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 1699,
+          "name": "D. Frattesi"
+        },
+        "related_player": null,
+        "text": "Attempt missed. D. Frattesi (Inter), header from a corner. xG 0.06.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "8bdc2e32029e63ff",
+        "period": 2,
+        "minute": 79,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2601,
+          "name": "S. Sabelli"
+        },
+        "related_player": null,
+        "text": "Attempt missed. S. Sabelli (Genoa), right-footed shot from a set piece. xG 0.01.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "faa41bdd9f8c60f0",
+        "period": 2,
+        "minute": 80,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 4031,
+          "name": "J. Messias"
+        },
+        "related_player": null,
+        "text": "Attempt saved. J. Messias (Genoa), left-footed shot. xG 0.03.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "c82d6465088cc5d2",
+        "period": 2,
+        "minute": 81,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2598,
+          "name": "Vitinha"
+        },
+        "related_player": null,
+        "text": "Attempt missed. Vitinha (Genoa), right-footed shot. xG 0.05.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "ed3bb04c69efe648",
+        "period": 2,
+        "minute": 82,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "away",
+        "player": {
+          "id": 1688,
+          "name": "M. Thuram"
+        },
+        "related_player": {
+          "id": null,
+          "name": "D. Frattesi"
+        },
+        "text": "Goal! Genoa 1-2 Inter. M. Thuram (Inter) scores, assisted by D. Frattesi.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": true
+      },
+      {
+        "id": "ca6ba357204258e4",
+        "period": 2,
+        "minute": 84,
+        "added_time": null,
+        "second": null,
+        "type": "var",
+        "team": "away",
+        "player": {
+          "id": 1688,
+          "name": "M. Thuram"
+        },
+        "related_player": null,
+        "text": "VAR: goal for Inter ruled out.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": true
+      },
+      {
+        "id": "4e82f3d60342b96f",
+        "period": 2,
+        "minute": 86,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1687,
+          "name": "L. Martínez"
+        },
+        "related_player": {
+          "id": 1840,
+          "name": "K. Asllani"
+        },
+        "text": "Substitution, Inter: K. Asllani comes on for L. Martínez.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "dae2f5cb76ef742a",
+        "period": 2,
+        "minute": 86,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 98965,
+          "name": "M. Badelj"
+        },
+        "related_player": {
+          "id": 2611,
+          "name": "J. Ekhator"
+        },
+        "text": "Substitution, Genoa: J. Ekhator comes on for M. Badelj.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "faab3cfd47d0cdcf",
+        "period": 2,
+        "minute": 87,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 1840,
+          "name": "K. Asllani"
+        },
+        "related_player": null,
+        "text": "Attempt saved. K. Asllani (Inter), right-footed shot on the counter. xG 0.28.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "d48cecdd027b4953",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "6 minutes of added time.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "1ec8ffd1f803e0ca",
+        "period": 2,
+        "minute": 90,
+        "added_time": 1,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2595,
+          "name": "M. Thorsby"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Thorsby (Genoa), header. xG 0.07.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "fc8c5f5e4c0ffddc",
+        "period": 2,
+        "minute": 90,
+        "added_time": 3,
+        "second": null,
+        "type": "var",
+        "team": "home",
+        "player": {
+          "id": 2601,
+          "name": "S. Sabelli"
+        },
+        "related_player": null,
+        "text": "VAR: no penalty for Genoa.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "abfbd8552e9b9d86",
+        "period": 2,
+        "minute": 90,
+        "added_time": 5,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 4031,
+          "name": "J. Messias"
+        },
+        "related_player": null,
+        "text": "Goal! Genoa 2-2 Inter. J. Messias (Genoa) scores.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": true
+      },
+      {
+        "id": "365137eb35e322cf",
+        "period": 2,
+        "minute": 90,
+        "added_time": 5,
+        "second": null,
+        "type": "penalty_missed",
+        "team": "home",
+        "player": {
+          "id": 4031,
+          "name": "J. Messias"
+        },
+        "related_player": null,
+        "text": "Penalty missed! J. Messias (Genoa), saved.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": true
+      },
+      {
+        "id": "d51fcbc21625bb92",
+        "period": 2,
+        "minute": 90,
+        "added_time": 8,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 2598,
+          "name": "Vitinha"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. Vitinha (Genoa), right-footed shot from a free kick. xG 0.04.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "4c0a8ee8472a451e",
+        "period": 2,
+        "minute": 90,
+        "added_time": 9,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 1840,
+          "name": "K. Asllani"
+        },
+        "related_player": null,
+        "text": "Yellow card for K. Asllani (Inter) for foul.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "ca4c3daa465d6603",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Full-time. Genoa 2-2 Inter.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": true
+      }
+    ]
+  },
+  "heatmaps": {
+    "event_id": 307270,
+    "count": 0,
+    "heatmaps": []
+  },
+  "availability": {
+    "event_id": 307270,
+    "status": "finished",
+    "lineup_status": "confirmed",
+    "available": {
+      "stats": true,
+      "lineups": true,
+      "incidents": true,
+      "shotmap": true,
+      "xg": true,
+      "momentum": true,
+      "average_positions": true,
+      "player_stats": true,
+      "prediction": false,
+      "broadcasts": false,
+      "odds": false
+    },
+    "stat_keys": [
+      "accurate_passes",
+      "aerial_duels",
+      "ball_possession",
+      "big_chances",
+      "big_chances_missed",
+      "big_chances_scored",
+      "blocked_shots",
+      "clearances",
+      "corner_kicks",
+      "crosses",
+      "dispossessed",
+      "distance_covered_by_outfield_players",
+      "dribbles",
+      "duels",
+      "errors_lead_to_a_shot",
+      "expected_goals",
+      "expected_goals_on_target",
+      "final_third_entries",
+      "final_third_phase",
+      "fouled_in_final_third",
+      "fouls",
+      "free_kicks",
+      "goal_kicks",
+      "goalkeeper_saves",
+      "goals_prevented",
+      "ground_duels",
+      "high_claims",
+      "high_speed_running",
+      "interceptions",
+      "long_balls",
+      "number_of_sprints",
+      "offsides",
+      "pass_accuracy_pct",
+      "passes",
+      "penalty_saves",
+      "punches",
+      "recoveries",
+      "red_cards",
+      "shots_inside_box",
+      "shots_off_target",
+      "shots_on_target",
+      "shots_outside_box",
+      "sprinting",
+      "tackles",
+      "tackles_won",
+      "through_balls",
+      "throw_ins",
+      "total_saves",
+      "total_shots",
+      "total_tackles",
+      "touches_in_penalty_area",
+      "xg",
+      "yellow_cards"
+    ],
+    "odds_markets": []
+  },
+  "route_status": {
+    "incidents": "http_ok",
+    "commentary": "http_ok",
+    "heatmaps": "http_ok",
+    "availability": "http_ok"
+  },
+  "event_detail": {
+    "id": 307270,
+    "league_id": 4,
+    "season_id": 357,
+    "home_team_id": 59,
+    "home_team": "Genoa",
+    "away_team_id": 77,
+    "away_team": "Inter",
+    "home_coach_id": 472,
+    "away_coach_id": 439,
+    "home_coach": {
+      "id": 472,
+      "name": "Daniele De Rossi",
+      "short_name": "D. De Rossi",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-4-2-1",
+      "pressing_intensity": 0.497,
+      "defensive_line": "mid",
+      "top_styles": [
+        "park_the_bus",
+        "set_piece"
+      ]
+    },
+    "away_coach": {
+      "id": 439,
+      "name": "Cristian Chivu",
+      "short_name": "C. Chivu",
+      "country": "Romania",
+      "tactical_profile": "attacking",
+      "preferred_formation": "3-5-2",
+      "pressing_intensity": 0.454,
+      "defensive_line": "high",
+      "top_styles": [
+        "tiki_taka",
+        "ball_dominant"
+      ]
+    },
+    "referee_id": 2399,
+    "venue_id": 59,
+    "event_date": "2024-08-17T16:30:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 1,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 1",
+    "period": "",
+    "current_minute": 96,
+    "period_started_at": null,
+    "home_score": 2,
+    "away_score": 2,
+    "home_score_ht": 1,
+    "away_score_ht": 1,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "realtime_odds": false,
+    "highlights": [],
+    "head_to_head": {
+      "total_matches": 65,
+      "home_wins": 9,
+      "draws": 19,
+      "away_wins": 37,
+      "home_goals": 51,
+      "away_goals": 115,
+      "avg_total_goals": 2.5538461538461537,
+      "home_win_rate": 0.13846153846153847,
+      "away_win_rate": 0.5692307692307692,
+      "recent_matches": [
+        {
+          "away": "Genoa",
+          "date": "2026-12-01T20:00:00+00:00",
+          "home": "Inter",
+          "score": "1-0",
+          "event_id": 604420,
+          "away_score": 0,
+          "home_score": 1,
+          "away_team_id": 59,
+          "home_team_id": 77
+        },
+        {
+          "away": "Genoa",
+          "date": "2026-11-28T19:45:00+00:00",
+          "home": "Inter",
+          "score": "4-0",
+          "event_id": 210181,
+          "away_score": 0,
+          "home_score": 4,
+          "away_team_id": 59,
+          "home_team_id": 77
+        },
+        {
+          "away": "Genoa",
+          "date": "2026-02-28T19:45:00+00:00",
+          "home": "Inter",
+          "score": "2-0",
+          "event_id": 1340,
+          "away_score": 0,
+          "home_score": 2,
+          "away_team_id": 59,
+          "home_team_id": 77
+        },
+        {
+          "away": "Inter",
+          "date": "2025-12-14T17:00:00+00:00",
+          "home": "Genoa",
+          "score": "1-2",
+          "event_id": 1218,
+          "away_score": 2,
+          "home_score": 1,
+          "away_team_id": 77,
+          "home_team_id": 59
+        },
+        {
+          "away": "Genoa",
+          "date": "2025-02-22T19:45:00+00:00",
+          "home": "Inter",
+          "score": "1-0",
+          "event_id": 307524,
+          "away_score": 0,
+          "home_score": 1,
+          "away_team_id": 59,
+          "home_team_id": 77
+        },
+        {
+          "away": "Inter",
+          "date": "2024-08-17T16:30:00+00:00",
+          "home": "Genoa",
+          "score": "2-2",
+          "event_id": 307270,
+          "away_score": 2,
+          "home_score": 2,
+          "away_team_id": 77,
+          "home_team_id": 59
+        },
+        {
+          "away": "Genoa",
+          "date": "2024-03-04T19:45:00+00:00",
+          "home": "Inter",
+          "score": "2-1",
+          "event_id": 313019,
+          "away_score": 1,
+          "home_score": 2,
+          "away_team_id": 59,
+          "home_team_id": 77
+        },
+        {
+          "away": "Inter",
+          "date": "2023-12-29T19:45:00+00:00",
+          "home": "Genoa",
+          "score": "1-1",
+          "event_id": 312922,
+          "away_score": 1,
+          "home_score": 1,
+          "away_team_id": 77,
+          "home_team_id": 59
+        },
+        {
+          "away": "Inter",
+          "date": "2022-02-25T20:00:00+00:00",
+          "home": "Genoa",
+          "score": "0-0",
+          "event_id": 321359,
+          "away_score": 0,
+          "home_score": 0,
+          "away_team_id": 77,
+          "home_team_id": 59
+        },
+        {
+          "away": "Genoa",
+          "date": "2021-08-21T16:30:00+00:00",
+          "home": "Inter",
+          "score": "4-0",
+          "event_id": 321093,
+          "away_score": 0,
+          "home_score": 4,
+          "away_team_id": 59,
+          "home_team_id": 77
+        }
+      ]
+    },
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "websocket_plus": false,
+  "live_websocket": false,
+  "data_quality_note": "Incidents/commentary are event timelines. Heatmaps are player touch coordinates only. They must not be interpreted as pass or ball-recovery action coordinates."
+}
