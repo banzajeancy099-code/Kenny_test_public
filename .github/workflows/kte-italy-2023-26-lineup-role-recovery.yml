@@ -1,0 +1,109 @@
+name: KTE Italy 2023-26 aggregates, lineups and role bridge
+
+on:
+  push:
+    branches: [kte-training-engines-test]
+    paths:
+      - "scripts/build_bzzoiro_player_position_bridge.py"
+      - "scripts/bzzoiro_serie_a_quota_preflight.py"
+      - "scripts/audit_bzzoiro_serie_a_lineup_coverage.py"
+      - "scripts/recover_italy_team_player_stats_all_seasons.py"
+      - ".github/workflows/kte-italy-2023-26-lineup-role-recovery.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: kte-italy-2023-26-lineup-role-recovery
+  cancel-in-progress: false
+
+jobs:
+  recover-audit-profile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      PYTHONUNBUFFERED: "1"
+      BZZOIRO_API_KEY_5: ${{ secrets.BZZOIRO_API_KEY_5 }}
+      BZZOIRO_API_KEY: ${{ secrets.BZZOIRO_API_KEY }}
+    steps:
+      - name: Checkout KTE branch
+        uses: actions/checkout@v4
+        with:
+          ref: kte-training-engines-test
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install HTTP client
+        run: python -m pip install --disable-pip-version-check requests==2.32.3
+
+      - name: Restore 1,140 historical match envelopes
+        uses: actions/download-artifact@v4
+        with:
+          name: kte-italy-bzzoiro-historical-collection
+          github-token: ${{ github.token }}
+          repository: ${{ github.repository }}
+          run-id: 49833693697
+          path: .
+
+      - name: Restore recovered 2024/25 and 2025/26 team-season aggregates
+        uses: actions/download-artifact@v4
+        with:
+          name: kte-italy-team-player-stats-recovery
+          github-token: ${{ github.token }}
+          repository: ${{ github.repository }}
+          run-id: 49889088657
+          path: .
+
+      - name: Validate offline inputs and build observed player-role bridge
+        run: |
+          set -euo pipefail
+          python -m py_compile scripts/build_bzzoiro_player_position_bridge.py scripts/bzzoiro_serie_a_quota_preflight.py scripts/audit_bzzoiro_serie_a_lineup_coverage.py scripts/recover_italy_team_player_stats_all_seasons.py
+          python scripts/build_bzzoiro_player_position_bridge.py
+
+      - name: Check Bzzoiro token and remaining daily quota (one request)
+        id: quota
+        env:
+          BZZOIRO_API_KEY_5: ${{ secrets.BZZOIRO_API_KEY_5 }}
+          BZZOIRO_API_KEY: ${{ secrets.BZZOIRO_API_KEY }}
+        run: python scripts/bzzoiro_serie_a_quota_preflight.py
+
+      - name: Select the token that passed preflight without logging it
+        if: ${{ success() }}
+        env:
+          TOKEN_NAME: ${{ steps.quota.outputs.token_name }}
+          BZZOIRO_API_KEY_5: ${{ secrets.BZZOIRO_API_KEY_5 }}
+          BZZOIRO_API_KEY: ${{ secrets.BZZOIRO_API_KEY }}
+        run: |
+          set -euo pipefail
+          if [[ "$TOKEN_NAME" == "BZZOIRO_API_KEY" ]]; then
+            echo "BZZOIRO_API_KEY_5=$BZZOIRO_API_KEY" >> "$GITHUB_ENV"
+          fi
+
+      - name: Recover only the missing 20 aggregates for 2023/24
+        if: ${{ success() }}
+        run: |
+          python scripts/recover_italy_team_player_stats_all_seasons.py --seasons 2023_24
+
+      - name: Check availability and save confirmed lineups only
+        if: ${{ success() }}
+        run: |
+          python scripts/audit_bzzoiro_serie_a_lineup_coverage.py
+
+      - name: Upload audit outputs and raw recovery artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kte-italy-2023-26-lineups-role-bridge
+          path: |
+            artifacts/position_bridge/
+            data/raw/bzzoiro_historical/italy_serie_a/2023_24/teams/
+            data/raw/bzzoiro_historical/italy_serie_a/2023_24/team_player_stats_recovery_*.json
+            data/raw/bzzoiro_historical/italy_serie_a/2023_24/team_player_stats_recovery_*.jsonl
+            data/raw/bzzoiro_historical/italy_serie_a/lineup_audit/
+          if-no-files-found: warn
+          retention-days: 90
