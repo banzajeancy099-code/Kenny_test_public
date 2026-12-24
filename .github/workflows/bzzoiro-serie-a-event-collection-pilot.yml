@@ -1,0 +1,43 @@
+name: Bzzoiro Serie A Event Collection Pilot
+
+on:
+  push:
+    branches:
+      - kte-training-engines-test
+    paths:
+      - ".github/workflows/bzzoiro-serie-a-event-collection-pilot.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bzzoiro-serie-a-event-collection-pilot
+  cancel-in-progress: false
+
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      BZZOIRO_API_KEY_5: ${{ secrets.BZZOIRO_API_KEY_5 }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          ref: kte-training-engines-test
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: "3.12"
+      - name: Compile collector
+        run: python -m py_compile scripts/collect_bzzoiro_event_level_data.py
+      - name: Collect up to 10 new matches per season
+        run: python scripts/collect_bzzoiro_event_level_data.py --output data/raw/bzzoiro_event_level/italy_serie_a --max-events 10
+      - name: Commit pilot data and report
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/raw/bzzoiro_event_level/italy_serie_a
+          if ! git diff --cached --quiet; then
+            git commit -m "Save bounded Bzzoiro event-level collection pilot"
+            git push
+          fi
