@@ -1,0 +1,1323 @@
+{
+  "collection_status": "experimental_raw_capture",
+  "source": "Bzzoiro Football API v2",
+  "event_id": 312809,
+  "season": "2023-24",
+  "collected_at_utc": "2026-12-24T20:32:04.374618+00:00",
+  "fixture": {
+    "id": 312809,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 59,
+    "home_team": "Genoa",
+    "away_team_id": 65,
+    "away_team": "AS Roma",
+    "home_coach_id": null,
+    "away_coach_id": null,
+    "home_coach": null,
+    "away_coach": null,
+    "referee_id": null,
+    "venue_id": 59,
+    "event_date": "2023-09-28T18:45:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 6,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 6",
+    "period": "",
+    "current_minute": 95,
+    "period_started_at": null,
+    "home_score": 4,
+    "away_score": 1,
+    "home_score_ht": 2,
+    "away_score_ht": 1,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "incidents": {
+    "event_id": 312809,
+    "incidents": [
+      {
+        "text": "FT",
+        "type": "period",
+        "minute": 90,
+        "is_live": false,
+        "away_score": 1,
+        "home_score": 4
+      },
+      {
+        "type": "injuryTime",
+        "length": 5,
+        "minute": 90
+      },
+      {
+        "type": "card",
+        "minute": 89,
+        "player": "H. Aouar",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 8230,
+        "added_time": null
+      },
+      {
+        "type": "goal",
+        "assist": "M. Frendrup",
+        "minute": 81,
+        "player": "J. Messias",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 4031,
+        "added_time": null,
+        "away_score": 1,
+        "home_score": 4
+      },
+      {
+        "type": "substitution",
+        "minute": 78,
+        "is_home": false,
+        "player_in": "H. Aouar",
+        "added_time": null,
+        "player_out": "L. Spinazzola",
+        "player_in_id": 8230,
+        "player_out_id": 1099
+      },
+      {
+        "type": "substitution",
+        "minute": 78,
+        "is_home": false,
+        "player_in": "S. El Shaarawy",
+        "added_time": null,
+        "player_out": "L. Pellegrini",
+        "player_in_id": 1073,
+        "player_out_id": 1067
+      },
+      {
+        "type": "substitution",
+        "minute": 78,
+        "is_home": false,
+        "player_in": "S. Azmoun",
+        "added_time": null,
+        "player_out": "L. Paredes",
+        "player_in_id": 55771,
+        "player_out_id": 16872
+      },
+      {
+        "type": "substitution",
+        "minute": 76,
+        "is_home": true,
+        "player_in": "J. Messias",
+        "added_time": null,
+        "player_out": "A. Matturro",
+        "player_in_id": 4031,
+        "player_out_id": 2114
+      },
+      {
+        "type": "card",
+        "minute": 75,
+        "player": "L. Paredes",
+        "reason": "Argument",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 16872,
+        "added_time": null
+      },
+      {
+        "type": "card",
+        "minute": 75,
+        "player": "M. Bani",
+        "reason": "Argument",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 28721,
+        "added_time": null
+      },
+      {
+        "type": "goal",
+        "assist": "R. Drăguşin",
+        "minute": 74,
+        "player": "M. Thorsby",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 2595,
+        "added_time": null,
+        "away_score": 1,
+        "home_score": 3
+      },
+      {
+        "type": "card",
+        "minute": 65,
+        "player": "M. Retegui",
+        "reason": "Time wasting",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 8140,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 46,
+        "is_home": false,
+        "player_in": "A. Belotti",
+        "added_time": null,
+        "player_out": "G. Mancini",
+        "player_in_id": 4630,
+        "player_out_id": 1059
+      },
+      {
+        "type": "substitution",
+        "minute": 46,
+        "is_home": true,
+        "player_in": "K. De Winter",
+        "added_time": null,
+        "player_out": "S. Sabelli",
+        "player_in_id": 2004,
+        "player_out_id": 2601
+      },
+      {
+        "text": "HT",
+        "type": "period",
+        "minute": 45,
+        "is_live": false,
+        "away_score": 1,
+        "home_score": 2
+      },
+      {
+        "type": "goal",
+        "assist": "M. Thorsby",
+        "minute": 45,
+        "player": "M. Retegui",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 8140,
+        "added_time": null,
+        "away_score": 1,
+        "home_score": 2
+      },
+      {
+        "type": "injuryTime",
+        "length": 5,
+        "minute": 45
+      },
+      {
+        "type": "card",
+        "minute": 42,
+        "player": "G. Mancini",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 1059,
+        "added_time": null
+      },
+      {
+        "type": "card",
+        "minute": 37,
+        "player": "S. Sabelli",
+        "reason": "Time wasting",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 2601,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 30,
+        "is_home": true,
+        "player_in": "B. Kutlu",
+        "added_time": null,
+        "player_out": "K. Strootman",
+        "player_in_id": 4219,
+        "player_out_id": 119183
+      },
+      {
+        "type": "card",
+        "minute": 26,
+        "player": "K. Strootman",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 119183,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 24,
+        "is_home": false,
+        "player_in": "E. Bove",
+        "added_time": null,
+        "player_out": "D. Llorente",
+        "player_in_id": 10615,
+        "player_out_id": 1587
+      },
+      {
+        "type": "goal",
+        "assist": "L. Spinazzola",
+        "minute": 22,
+        "player": "B. Cristante",
+        "is_home": false,
+        "goal_type": "regular",
+        "player_id": 1063,
+        "added_time": null,
+        "away_score": 1,
+        "home_score": 1
+      },
+      {
+        "type": "substitution",
+        "minute": 11,
+        "is_home": true,
+        "player_in": "M. Thorsby",
+        "added_time": null,
+        "player_out": "M. Badelj",
+        "player_in_id": 2595,
+        "player_out_id": 98965
+      },
+      {
+        "type": "goal",
+        "assist": "K. Strootman",
+        "minute": 5,
+        "player": "A. Guðmundsson",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 1333,
+        "added_time": null,
+        "away_score": 0,
+        "home_score": 1
+      }
+    ]
+  },
+  "commentary": {
+    "event_id": 312809,
+    "status": "finished",
+    "has_play_by_play": false,
+    "commentary": [
+      {
+        "id": "275ba4d537711c8f",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Kick-off: Genoa vs AS Roma.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "74d6ae4d6a8a66dd",
+        "period": 1,
+        "minute": 5,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 1333,
+          "name": "A. Guðmundsson"
+        },
+        "related_player": {
+          "id": 119183,
+          "name": "K. Strootman"
+        },
+        "text": "Goal! Genoa 1-0 AS Roma. A. Guðmundsson (Genoa) scores, assisted by K. Strootman.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "410c8e1b5bb07034",
+        "period": 1,
+        "minute": 8,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 16872,
+          "name": "L. Paredes"
+        },
+        "related_player": null,
+        "text": "Attempt missed. L. Paredes (AS Roma), right-footed shot from a corner. xG 0.01.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "7e8837b708a34ac6",
+        "period": 1,
+        "minute": 11,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 98965,
+          "name": "M. Badelj"
+        },
+        "related_player": {
+          "id": 2595,
+          "name": "M. Thorsby"
+        },
+        "text": "Substitution, Genoa: M. Thorsby comes on for M. Badelj.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "96fbe0d7a4370412",
+        "period": 1,
+        "minute": 21,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 16872,
+          "name": "L. Paredes"
+        },
+        "related_player": null,
+        "text": "Attempt missed. L. Paredes (AS Roma), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f1ac2301e0d7a4d2",
+        "period": 1,
+        "minute": 22,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "away",
+        "player": {
+          "id": 1063,
+          "name": "B. Cristante"
+        },
+        "related_player": {
+          "id": 1099,
+          "name": "L. Spinazzola"
+        },
+        "text": "Goal! Genoa 1-1 AS Roma. B. Cristante (AS Roma) scores, assisted by L. Spinazzola.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "b098c85a8a5b0d87",
+        "period": 1,
+        "minute": 24,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1587,
+          "name": "D. Llorente"
+        },
+        "related_player": {
+          "id": 10615,
+          "name": "E. Bove"
+        },
+        "text": "Substitution, AS Roma: E. Bove comes on for D. Llorente.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "5d9f17b055e52b97",
+        "period": 1,
+        "minute": 26,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 119183,
+          "name": "K. Strootman"
+        },
+        "related_player": null,
+        "text": "Yellow card for K. Strootman (Genoa) for foul.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "a865931d81571fe9",
+        "period": 1,
+        "minute": 30,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 119183,
+          "name": "K. Strootman"
+        },
+        "related_player": {
+          "id": 4219,
+          "name": "B. Kutlu"
+        },
+        "text": "Substitution, Genoa: B. Kutlu comes on for K. Strootman.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "312a5f3aff544403",
+        "period": 1,
+        "minute": 37,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 2601,
+          "name": "S. Sabelli"
+        },
+        "related_player": null,
+        "text": "Yellow card for S. Sabelli (Genoa) for time wasting.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "09e24d8551955877",
+        "period": 1,
+        "minute": 40,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 8140,
+          "name": "M. Retegui"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. M. Retegui (Genoa), right-footed shot. xG 0.06.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "944b1ca949bb4fa6",
+        "period": 1,
+        "minute": 42,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 1059,
+          "name": "G. Mancini"
+        },
+        "related_player": null,
+        "text": "Yellow card for G. Mancini (AS Roma) for foul.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "f7386a9760644c95",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 8140,
+          "name": "M. Retegui"
+        },
+        "related_player": {
+          "id": null,
+          "name": "M. Thorsby"
+        },
+        "text": "Goal! Genoa 2-1 AS Roma. M. Retegui (Genoa) scores, assisted by M. Thorsby.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "ffddcfd30f870d8a",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "5 minutes of added time.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "8f22f83fcdb42d35",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Half-time. Genoa 2-1 AS Roma.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "f4fc89adb0ae903e",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "The second half is under way.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "f0c77b15a6649a4e",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1059,
+          "name": "G. Mancini"
+        },
+        "related_player": {
+          "id": 4630,
+          "name": "A. Belotti"
+        },
+        "text": "Substitution, AS Roma: A. Belotti comes on for G. Mancini.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "f0ba1e79339da297",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 2601,
+          "name": "S. Sabelli"
+        },
+        "related_player": {
+          "id": 2004,
+          "name": "K. De Winter"
+        },
+        "text": "Substitution, Genoa: K. De Winter comes on for S. Sabelli.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "8ab6e69c7b3df599",
+        "period": 2,
+        "minute": 61,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 16872,
+          "name": "L. Paredes"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. L. Paredes (AS Roma), right-footed shot from a corner. xG 0.04.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "1cfb0dc7c80a977a",
+        "period": 2,
+        "minute": 62,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 8676,
+          "name": "R. Lukaku"
+        },
+        "related_player": null,
+        "text": "Attempt missed. R. Lukaku (AS Roma), left-footed shot from a corner. xG 0.25.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "c44f2bd5eb102b35",
+        "period": 2,
+        "minute": 63,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 1063,
+          "name": "B. Cristante"
+        },
+        "related_player": null,
+        "text": "Attempt missed. B. Cristante (AS Roma), right-footed shot from a corner. xG 0.05.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "6b94fa6627ed7e73",
+        "period": 2,
+        "minute": 65,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 8140,
+          "name": "M. Retegui"
+        },
+        "related_player": null,
+        "text": "Yellow card for M. Retegui (Genoa) for time wasting.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "e3ee8dc4fd0a0b16",
+        "period": 2,
+        "minute": 68,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 1071,
+          "name": "P. Dybala"
+        },
+        "related_player": null,
+        "text": "Attempt missed. P. Dybala (AS Roma), left-footed shot. xG 0.06.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "24727b3928812ced",
+        "period": 2,
+        "minute": 74,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 2595,
+          "name": "M. Thorsby"
+        },
+        "related_player": {
+          "id": 5635,
+          "name": "R. Drăguşin"
+        },
+        "text": "Goal! Genoa 3-1 AS Roma. M. Thorsby (Genoa) scores, assisted by R. Drăguşin.",
+        "score": {
+          "home": 3,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "7b3debaf6664174f",
+        "period": 2,
+        "minute": 75,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 16872,
+          "name": "L. Paredes"
+        },
+        "related_player": null,
+        "text": "Yellow card for L. Paredes (AS Roma) for argument.",
+        "score": {
+          "home": 3,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "0e7251d593c0f5c4",
+        "period": 2,
+        "minute": 75,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 28721,
+          "name": "M. Bani"
+        },
+        "related_player": null,
+        "text": "Yellow card for M. Bani (Genoa) for argument.",
+        "score": {
+          "home": 3,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "5afcfc9e2f9c1638",
+        "period": 2,
+        "minute": 76,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 2114,
+          "name": "A. Matturro"
+        },
+        "related_player": {
+          "id": 4031,
+          "name": "J. Messias"
+        },
+        "text": "Substitution, Genoa: J. Messias comes on for A. Matturro.",
+        "score": {
+          "home": 3,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "8edc7787d39a4a7b",
+        "period": 2,
+        "minute": 77,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 4630,
+          "name": "A. Belotti"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. A. Belotti (AS Roma), right-footed shot. xG 0.03.",
+        "score": {
+          "home": 3,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "8c76edc5010dd0d3",
+        "period": 2,
+        "minute": 78,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1099,
+          "name": "L. Spinazzola"
+        },
+        "related_player": {
+          "id": 8230,
+          "name": "H. Aouar"
+        },
+        "text": "Substitution, AS Roma: H. Aouar comes on for L. Spinazzola.",
+        "score": {
+          "home": 3,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "e27b9a2b37d20e68",
+        "period": 2,
+        "minute": 78,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1067,
+          "name": "L. Pellegrini"
+        },
+        "related_player": {
+          "id": 1073,
+          "name": "S. El Shaarawy"
+        },
+        "text": "Substitution, AS Roma: S. El Shaarawy comes on for L. Pellegrini.",
+        "score": {
+          "home": 3,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "cf3c0170cc793f4f",
+        "period": 2,
+        "minute": 78,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 16872,
+          "name": "L. Paredes"
+        },
+        "related_player": {
+          "id": 55771,
+          "name": "S. Azmoun"
+        },
+        "text": "Substitution, AS Roma: S. Azmoun comes on for L. Paredes.",
+        "score": {
+          "home": 3,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "b85765a5b8edc8d2",
+        "period": 2,
+        "minute": 80,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 4219,
+          "name": "B. Kutlu"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. B. Kutlu (Genoa), left-footed shot. xG 0.04.",
+        "score": {
+          "home": 3,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "777b72c7f0cecc35",
+        "period": 2,
+        "minute": 81,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 4031,
+          "name": "J. Messias"
+        },
+        "related_player": {
+          "id": 2594,
+          "name": "M. Frendrup"
+        },
+        "text": "Goal! Genoa 4-1 AS Roma. J. Messias (Genoa) scores, assisted by M. Frendrup.",
+        "score": {
+          "home": 4,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "986b0688e04c801d",
+        "period": 2,
+        "minute": 83,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 10615,
+          "name": "E. Bove"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. E. Bove (AS Roma), right-footed shot. xG 0.08.",
+        "score": {
+          "home": 4,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "f1e287008462b80f",
+        "period": 2,
+        "minute": 83,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 8230,
+          "name": "H. Aouar"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. H. Aouar (AS Roma), right-footed shot. xG 0.15.",
+        "score": {
+          "home": 4,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "d5de99eb913495f1",
+        "period": 2,
+        "minute": 84,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 1060,
+          "name": "E. Ndicka"
+        },
+        "related_player": null,
+        "text": "Attempt saved. E. Ndicka (AS Roma), right-footed shot from a corner. xG 0.37.",
+        "score": {
+          "home": 4,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "b17ea2db5cefde35",
+        "period": 2,
+        "minute": 87,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 1071,
+          "name": "P. Dybala"
+        },
+        "related_player": null,
+        "text": "Attempt missed. P. Dybala (AS Roma), left-footed shot. xG 0.05.",
+        "score": {
+          "home": 4,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "8a3e04cc00f104f1",
+        "period": 2,
+        "minute": 89,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 8230,
+          "name": "H. Aouar"
+        },
+        "related_player": null,
+        "text": "Yellow card for H. Aouar (AS Roma) for foul.",
+        "score": {
+          "home": 4,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "d48cecdd027b4953",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "5 minutes of added time.",
+        "score": {
+          "home": 4,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "e97512c849696873",
+        "period": 2,
+        "minute": 90,
+        "added_time": 1,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 4031,
+          "name": "J. Messias"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. J. Messias (Genoa), right-footed shot. xG 0.07.",
+        "score": {
+          "home": 4,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "f64b95ecca13a5b3",
+        "period": 2,
+        "minute": 90,
+        "added_time": 2,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 1071,
+          "name": "P. Dybala"
+        },
+        "related_player": null,
+        "text": "Attempt saved. P. Dybala (AS Roma), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 4,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "471e1462c473ff2d",
+        "period": 2,
+        "minute": 90,
+        "added_time": 5,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1333,
+          "name": "A. Guðmundsson"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Guðmundsson (Genoa), right-footed shot. xG 0.01.",
+        "score": {
+          "home": 4,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "ca4c3daa465d6603",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Full-time. Genoa 4-1 AS Roma.",
+        "score": {
+          "home": 4,
+          "away": 1
+        },
+        "important": true
+      }
+    ]
+  },
+  "heatmaps": {
+    "event_id": 312809,
+    "count": 0,
+    "heatmaps": []
+  },
+  "availability": {
+    "event_id": 312809,
+    "status": "finished",
+    "lineup_status": "confirmed",
+    "available": {
+      "stats": true,
+      "lineups": true,
+      "incidents": true,
+      "shotmap": true,
+      "xg": true,
+      "momentum": true,
+      "average_positions": true,
+      "player_stats": true,
+      "prediction": false,
+      "broadcasts": false
+    },
+    "stat_keys": [
+      "accurate_passes",
+      "aerial_duels",
+      "ball_possession",
+      "big_chances",
+      "big_chances_missed",
+      "big_chances_scored",
+      "blocked_shots",
+      "clearances",
+      "corner_kicks",
+      "crosses",
+      "dispossessed",
+      "dribbles",
+      "duels",
+      "expected_goals",
+      "expected_goals_on_target",
+      "final_third_entries",
+      "fouled_in_final_third",
+      "fouls",
+      "free_kicks",
+      "goal_kicks",
+      "goalkeeper_saves",
+      "goals_prevented",
+      "ground_duels",
+      "interceptions",
+      "long_balls",
+      "offsides",
+      "pass_accuracy_pct",
+      "passes",
+      "recoveries",
+      "red_cards",
+      "shots_inside_box",
+      "shots_off_target",
+      "shots_on_target",
+      "shots_outside_box",
+      "tackles",
+      "tackles_won",
+      "through_balls",
+      "throw_ins",
+      "total_saves",
+      "total_shots",
+      "total_tackles",
+      "xg",
+      "yellow_cards"
+    ]
+  },
+  "route_status": {
+    "incidents": "http_ok",
+    "commentary": "http_ok",
+    "heatmaps": "http_ok",
+    "availability": "http_ok"
+  },
+  "event_detail": {
+    "id": 312809,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 59,
+    "home_team": "Genoa",
+    "away_team_id": 65,
+    "away_team": "AS Roma",
+    "home_coach_id": null,
+    "away_coach_id": null,
+    "home_coach": null,
+    "away_coach": null,
+    "referee_id": null,
+    "venue_id": 59,
+    "event_date": "2023-09-28T18:45:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 6,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 6",
+    "period": "",
+    "current_minute": 95,
+    "period_started_at": null,
+    "home_score": 4,
+    "away_score": 1,
+    "home_score_ht": 2,
+    "away_score_ht": 1,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "websocket_plus": false,
+  "live_websocket": false,
+  "data_quality_note": "Incidents/commentary are event timelines. Heatmaps are player touch coordinates only. They must not be interpreted as pass or ball-recovery action coordinates."
+}

@@ -1,0 +1,1367 @@
+{
+  "collection_status": "experimental_raw_capture",
+  "source": "Bzzoiro Football API v2",
+  "event_id": 312778,
+  "season": "2023-24",
+  "collected_at_utc": "2026-12-24T20:29:12.733352+00:00",
+  "fixture": {
+    "id": 312778,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 1276,
+    "home_team": "Empoli",
+    "away_team_id": 73,
+    "away_team": "Juventus",
+    "home_coach_id": null,
+    "away_coach_id": null,
+    "home_coach": null,
+    "away_coach": null,
+    "referee_id": null,
+    "venue_id": 741,
+    "event_date": "2023-09-03T18:45:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 3,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 3",
+    "period": "",
+    "current_minute": 97,
+    "period_started_at": null,
+    "home_score": 0,
+    "away_score": 2,
+    "home_score_ht": 0,
+    "away_score_ht": 1,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "incidents": {
+    "event_id": 312778,
+    "incidents": [
+      {
+        "text": "FT",
+        "type": "period",
+        "minute": 90,
+        "is_live": false,
+        "away_score": 2,
+        "home_score": 0
+      },
+      {
+        "type": "card",
+        "minute": 90,
+        "player": "M. Destro",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 119027,
+        "added_time": 7
+      },
+      {
+        "type": "injuryTime",
+        "length": 7,
+        "minute": 90
+      },
+      {
+        "type": "card",
+        "minute": 86,
+        "player": "E. Gyasi",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 28708,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 84,
+        "is_home": false,
+        "player_in": "T. Weah",
+        "added_time": null,
+        "player_out": "W. McKennie",
+        "player_in_id": 1923,
+        "player_out_id": 2179
+      },
+      {
+        "type": "substitution",
+        "minute": 83,
+        "is_home": false,
+        "player_in": "M. Kean",
+        "added_time": null,
+        "player_out": "F. Chiesa",
+        "player_in_id": 1330,
+        "player_out_id": 337
+      },
+      {
+        "type": "substitution",
+        "minute": 83,
+        "is_home": true,
+        "player_in": "E. Gyasi",
+        "added_time": null,
+        "player_out": "N. Cambiaghi",
+        "player_in_id": 28708,
+        "player_out_id": 958
+      },
+      {
+        "type": "goal",
+        "assist": "A. Milik",
+        "minute": 82,
+        "player": "F. Chiesa",
+        "is_home": false,
+        "goal_type": "regular",
+        "player_id": 337,
+        "added_time": null,
+        "away_score": 2,
+        "home_score": 0
+      },
+      {
+        "type": "substitution",
+        "minute": 72,
+        "is_home": true,
+        "player_in": "M. Destro",
+        "added_time": null,
+        "player_out": "F. Caputo",
+        "player_in_id": 119027,
+        "player_out_id": 117019
+      },
+      {
+        "type": "substitution",
+        "minute": 72,
+        "is_home": true,
+        "player_in": "V. Kovalenko",
+        "added_time": null,
+        "player_out": "R. Marin",
+        "player_in_id": 98473,
+        "player_out_id": 11160
+      },
+      {
+        "type": "substitution",
+        "minute": 71,
+        "is_home": false,
+        "player_in": "A. Milik",
+        "added_time": null,
+        "player_out": "D. Vlahović",
+        "player_in_id": 5662,
+        "player_out_id": 2185
+      },
+      {
+        "type": "substitution",
+        "minute": 71,
+        "is_home": false,
+        "player_in": "A. Cambiaso",
+        "added_time": null,
+        "player_out": "F. Kostić",
+        "player_in_id": 2187,
+        "player_out_id": 2182
+      },
+      {
+        "type": "substitution",
+        "minute": 62,
+        "is_home": false,
+        "player_in": "P. Pogba",
+        "added_time": null,
+        "player_out": "F. Miretti",
+        "player_in_id": 2236,
+        "player_out_id": 2188
+      },
+      {
+        "type": "substitution",
+        "minute": 61,
+        "is_home": true,
+        "player_in": "M. Cancellieri",
+        "added_time": null,
+        "player_out": "T. Baldanzi",
+        "player_in_id": 4452,
+        "player_out_id": 1069
+      },
+      {
+        "type": "substitution",
+        "minute": 61,
+        "is_home": true,
+        "player_in": "A. Grassi",
+        "added_time": null,
+        "player_out": "J. Fazzini",
+        "player_in_id": 981,
+        "player_out_id": 3893
+      },
+      {
+        "type": "card",
+        "minute": 49,
+        "player": "F. Miretti",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 2188,
+        "added_time": null
+      },
+      {
+        "type": "card",
+        "minute": 48,
+        "player": "D. Vlahović",
+        "reason": "Argument",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 2185,
+        "added_time": null
+      },
+      {
+        "text": "HT",
+        "type": "period",
+        "minute": 45,
+        "is_live": false,
+        "away_score": 1,
+        "home_score": 0
+      },
+      {
+        "type": "injuryTime",
+        "length": 3,
+        "minute": 45
+      },
+      {
+        "type": "card",
+        "minute": 43,
+        "player": "B. Bereszyński",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 28719,
+        "added_time": null
+      },
+      {
+        "type": "penalty_missed",
+        "minute": 39,
+        "player": "D. Vlahović",
+        "reason": "saved",
+        "is_home": false,
+        "player_id": 2185,
+        "added_time": null
+      },
+      {
+        "type": "goal",
+        "minute": 24,
+        "player": "Danilo",
+        "is_home": false,
+        "goal_type": "regular",
+        "player_id": 49,
+        "added_time": null,
+        "away_score": 1,
+        "home_score": 0
+      },
+      {
+        "type": "card",
+        "minute": 15,
+        "player": "M. Locatelli",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 2180,
+        "added_time": null
+      }
+    ]
+  },
+  "commentary": {
+    "event_id": 312778,
+    "status": "finished",
+    "has_play_by_play": false,
+    "commentary": [
+      {
+        "id": "275ba4d537711c8f",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Kick-off: Empoli vs Juventus.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "7c8fe7ae964d4c7b",
+        "period": 1,
+        "minute": 7,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 3893,
+          "name": "J. Fazzini"
+        },
+        "related_player": null,
+        "text": "Attempt missed. J. Fazzini (Empoli), right-footed shot. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "1921b4d863c1c784",
+        "period": 1,
+        "minute": 7,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 2185,
+          "name": "D. Vlahović"
+        },
+        "related_player": null,
+        "text": "Attempt saved. D. Vlahović (Juventus), right-footed shot. xG 0.08.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "0c9116c161d4e2d3",
+        "period": 1,
+        "minute": 15,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 2180,
+          "name": "M. Locatelli"
+        },
+        "related_player": null,
+        "text": "Yellow card for M. Locatelli (Juventus) for foul.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "7c85f680808683df",
+        "period": 1,
+        "minute": 17,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 2185,
+          "name": "D. Vlahović"
+        },
+        "related_player": null,
+        "text": "Attempt missed. D. Vlahović (Juventus), header from a corner. xG 0.06.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "dd873e88873387a0",
+        "period": 1,
+        "minute": 17,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 2188,
+          "name": "F. Miretti"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. F. Miretti (Juventus), right-footed shot. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "30e81354eb6cced6",
+        "period": 1,
+        "minute": 24,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "away",
+        "player": {
+          "id": 49,
+          "name": "Danilo"
+        },
+        "related_player": null,
+        "text": "Goal! Empoli 0-1 Juventus. Danilo (Juventus) scores.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "e78054a63ba25c58",
+        "period": 1,
+        "minute": 24,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 49,
+          "name": "Danilo"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. Danilo (Juventus), right-footed shot from a corner. xG 0.12.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "6b81b7ab69a1f54c",
+        "period": 1,
+        "minute": 31,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 2179,
+          "name": "W. McKennie"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. W. McKennie (Juventus), right-footed shot. xG 0.10.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "1d166a683d56d0c1",
+        "period": 1,
+        "minute": 32,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 2185,
+          "name": "D. Vlahović"
+        },
+        "related_player": null,
+        "text": "Attempt missed. D. Vlahović (Juventus), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "7b3ba5cc4452d423",
+        "period": 1,
+        "minute": 35,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 2185,
+          "name": "D. Vlahović"
+        },
+        "related_player": null,
+        "text": "Attempt saved. D. Vlahović (Juventus), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "d5a614cdf2fa1dd0",
+        "period": 1,
+        "minute": 35,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 2182,
+          "name": "F. Kostić"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. F. Kostić (Juventus), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "978da0dbd3b757dd",
+        "period": 1,
+        "minute": 39,
+        "added_time": null,
+        "second": null,
+        "type": "penalty_missed",
+        "team": "away",
+        "player": {
+          "id": 2185,
+          "name": "D. Vlahović"
+        },
+        "related_player": null,
+        "text": "Penalty missed! D. Vlahović (Juventus), saved.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "07851453bb6a3b39",
+        "period": 1,
+        "minute": 40,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1829,
+          "name": "Y. Maleh"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. Y. Maleh (Empoli), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "3b710f2e22f442e8",
+        "period": 1,
+        "minute": 41,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 958,
+          "name": "N. Cambiaghi"
+        },
+        "related_player": null,
+        "text": "Attempt missed. N. Cambiaghi (Empoli), right-footed shot from a corner. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "501ab7fd0ea8ebc5",
+        "period": 1,
+        "minute": 43,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 28719,
+          "name": "B. Bereszyński"
+        },
+        "related_player": null,
+        "text": "Yellow card for B. Bereszyński (Empoli) for foul.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "ac9d75a7c3808bbc",
+        "period": 1,
+        "minute": 44,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1069,
+          "name": "T. Baldanzi"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. T. Baldanzi (Empoli), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "ffddcfd30f870d8a",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "3 minutes of added time.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "8f22f83fcdb42d35",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Half-time. Empoli 0-1 Juventus.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "f4fc89adb0ae903e",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "The second half is under way.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "5e2dce58e1c7967b",
+        "period": 2,
+        "minute": 48,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 2185,
+          "name": "D. Vlahović"
+        },
+        "related_player": null,
+        "text": "Yellow card for D. Vlahović (Juventus) for argument.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "c65d449cf72d49bb",
+        "period": 2,
+        "minute": 49,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 2188,
+          "name": "F. Miretti"
+        },
+        "related_player": null,
+        "text": "Yellow card for F. Miretti (Juventus) for foul.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "1d8540fbfb857a57",
+        "period": 2,
+        "minute": 51,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 3893,
+          "name": "J. Fazzini"
+        },
+        "related_player": null,
+        "text": "Attempt missed. J. Fazzini (Empoli), right-footed shot. xG 0.14.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "f286a82620c877eb",
+        "period": 2,
+        "minute": 59,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 337,
+          "name": "F. Chiesa"
+        },
+        "related_player": null,
+        "text": "Attempt missed. F. Chiesa (Juventus), right-footed shot. xG 0.30.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "2d5728dfc38e927a",
+        "period": 2,
+        "minute": 61,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1069,
+          "name": "T. Baldanzi"
+        },
+        "related_player": {
+          "id": 4452,
+          "name": "M. Cancellieri"
+        },
+        "text": "Substitution, Empoli: M. Cancellieri comes on for T. Baldanzi.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "9d801d0525807808",
+        "period": 2,
+        "minute": 61,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 3893,
+          "name": "J. Fazzini"
+        },
+        "related_player": {
+          "id": 981,
+          "name": "A. Grassi"
+        },
+        "text": "Substitution, Empoli: A. Grassi comes on for J. Fazzini.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "56388c367f177c81",
+        "period": 2,
+        "minute": 62,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2188,
+          "name": "F. Miretti"
+        },
+        "related_player": {
+          "id": 2236,
+          "name": "P. Pogba"
+        },
+        "text": "Substitution, Juventus: P. Pogba comes on for F. Miretti.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "7d4e2a47442ba627",
+        "period": 2,
+        "minute": 64,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 117019,
+          "name": "F. Caputo"
+        },
+        "related_player": null,
+        "text": "Attempt missed. F. Caputo (Empoli), right-footed shot. xG 0.08.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "790e53318c5127d0",
+        "period": 2,
+        "minute": 70,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 2185,
+          "name": "D. Vlahović"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. D. Vlahović (Juventus), left-footed shot. xG 0.07.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "e56c5a0a3dea7be8",
+        "period": 2,
+        "minute": 71,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2185,
+          "name": "D. Vlahović"
+        },
+        "related_player": {
+          "id": 5662,
+          "name": "A. Milik"
+        },
+        "text": "Substitution, Juventus: A. Milik comes on for D. Vlahović.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "ab94824f50f212a1",
+        "period": 2,
+        "minute": 71,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2182,
+          "name": "F. Kostić"
+        },
+        "related_player": {
+          "id": 2187,
+          "name": "A. Cambiaso"
+        },
+        "text": "Substitution, Juventus: A. Cambiaso comes on for F. Kostić.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "652602c702d4d70f",
+        "period": 2,
+        "minute": 72,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 117019,
+          "name": "F. Caputo"
+        },
+        "related_player": {
+          "id": 119027,
+          "name": "M. Destro"
+        },
+        "text": "Substitution, Empoli: M. Destro comes on for F. Caputo.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "24ec586b253a4722",
+        "period": 2,
+        "minute": 72,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 11160,
+          "name": "R. Marin"
+        },
+        "related_player": {
+          "id": 98473,
+          "name": "V. Kovalenko"
+        },
+        "text": "Substitution, Empoli: V. Kovalenko comes on for R. Marin.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "b4952829567386f9",
+        "period": 2,
+        "minute": 76,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 49,
+          "name": "Danilo"
+        },
+        "related_player": null,
+        "text": "Attempt missed. Danilo (Juventus), right-footed shot. xG 0.01.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "57db7460b74d405f",
+        "period": 2,
+        "minute": 82,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "away",
+        "player": {
+          "id": 337,
+          "name": "F. Chiesa"
+        },
+        "related_player": {
+          "id": null,
+          "name": "A. Milik"
+        },
+        "text": "Goal! Empoli 0-2 Juventus. F. Chiesa (Juventus) scores, assisted by A. Milik.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": true
+      },
+      {
+        "id": "6a357076a7d58081",
+        "period": 2,
+        "minute": 83,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 337,
+          "name": "F. Chiesa"
+        },
+        "related_player": {
+          "id": 1330,
+          "name": "M. Kean"
+        },
+        "text": "Substitution, Juventus: M. Kean comes on for F. Chiesa.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "2c411d6aad82e771",
+        "period": 2,
+        "minute": 83,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 958,
+          "name": "N. Cambiaghi"
+        },
+        "related_player": {
+          "id": 28708,
+          "name": "E. Gyasi"
+        },
+        "text": "Substitution, Empoli: E. Gyasi comes on for N. Cambiaghi.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "ff9017893480dbde",
+        "period": 2,
+        "minute": 84,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2179,
+          "name": "W. McKennie"
+        },
+        "related_player": {
+          "id": 1923,
+          "name": "T. Weah"
+        },
+        "text": "Substitution, Juventus: T. Weah comes on for W. McKennie.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "2ba84feb6061098a",
+        "period": 2,
+        "minute": 86,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 28708,
+          "name": "E. Gyasi"
+        },
+        "related_player": null,
+        "text": "Yellow card for E. Gyasi (Empoli) for foul.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "5b910eeb990cbfe9",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 1923,
+          "name": "T. Weah"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. T. Weah (Juventus), right-footed shot on the counter. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "d48cecdd027b4953",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "7 minutes of added time.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "e77df6e2b75c6f6a",
+        "period": 2,
+        "minute": 90,
+        "added_time": 1,
+        "second": null,
+        "type": "shot_post",
+        "team": "away",
+        "player": {
+          "id": 5662,
+          "name": "A. Milik"
+        },
+        "related_player": null,
+        "text": "Off the woodwork! A. Milik (Juventus), header from a corner. xG 0.25.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "3e05d48b1de0f621",
+        "period": 2,
+        "minute": 90,
+        "added_time": 4,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 119027,
+          "name": "M. Destro"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Destro (Empoli), left-footed shot on the counter. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "350b4509536a50ef",
+        "period": 2,
+        "minute": 90,
+        "added_time": 4,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 5662,
+          "name": "A. Milik"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. A. Milik (Juventus), left-footed shot. xG 0.07.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "a4355b1187b42552",
+        "period": 2,
+        "minute": 90,
+        "added_time": 5,
+        "second": null,
+        "type": "shot_post",
+        "team": "away",
+        "player": {
+          "id": 1330,
+          "name": "M. Kean"
+        },
+        "related_player": null,
+        "text": "Off the woodwork! M. Kean (Juventus), right-footed shot. xG 0.08.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "0c214ce3099cf4f3",
+        "period": 2,
+        "minute": 90,
+        "added_time": 7,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 119027,
+          "name": "M. Destro"
+        },
+        "related_player": null,
+        "text": "Yellow card for M. Destro (Empoli) for foul.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "ca4c3daa465d6603",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Full-time. Empoli 0-2 Juventus.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": true
+      }
+    ]
+  },
+  "heatmaps": {
+    "event_id": 312778,
+    "count": 0,
+    "heatmaps": []
+  },
+  "availability": {
+    "event_id": 312778,
+    "status": "finished",
+    "lineup_status": "confirmed",
+    "available": {
+      "stats": true,
+      "lineups": true,
+      "incidents": true,
+      "shotmap": true,
+      "xg": true,
+      "momentum": true,
+      "average_positions": true,
+      "player_stats": true,
+      "prediction": false,
+      "broadcasts": false
+    },
+    "stat_keys": [
+      "accurate_passes",
+      "aerial_duels",
+      "ball_possession",
+      "big_chances",
+      "big_chances_missed",
+      "big_chances_scored",
+      "blocked_shots",
+      "clearances",
+      "corner_kicks",
+      "crosses",
+      "dispossessed",
+      "dribbles",
+      "duels",
+      "expected_goals",
+      "expected_goals_on_target",
+      "final_third_entries",
+      "fouled_in_final_third",
+      "fouls",
+      "free_kicks",
+      "goal_kicks",
+      "goalkeeper_saves",
+      "goals_prevented",
+      "ground_duels",
+      "hit_woodwork",
+      "interceptions",
+      "long_balls",
+      "offsides",
+      "pass_accuracy_pct",
+      "passes",
+      "recoveries",
+      "red_cards",
+      "shots_inside_box",
+      "shots_off_target",
+      "shots_on_target",
+      "shots_outside_box",
+      "tackles",
+      "tackles_won",
+      "through_balls",
+      "throw_ins",
+      "total_saves",
+      "total_shots",
+      "total_tackles",
+      "xg",
+      "yellow_cards"
+    ]
+  },
+  "route_status": {
+    "incidents": "http_ok",
+    "commentary": "http_ok",
+    "heatmaps": "http_ok",
+    "availability": "http_ok"
+  },
+  "event_detail": {
+    "id": 312778,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 1276,
+    "home_team": "Empoli",
+    "away_team_id": 73,
+    "away_team": "Juventus",
+    "home_coach_id": null,
+    "away_coach_id": null,
+    "home_coach": null,
+    "away_coach": null,
+    "referee_id": null,
+    "venue_id": 741,
+    "event_date": "2023-09-03T18:45:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 3,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 3",
+    "period": "",
+    "current_minute": 97,
+    "period_started_at": null,
+    "home_score": 0,
+    "away_score": 2,
+    "home_score_ht": 0,
+    "away_score_ht": 1,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "websocket_plus": false,
+  "live_websocket": false,
+  "data_quality_note": "Incidents/commentary are event timelines. Heatmaps are player touch coordinates only. They must not be interpreted as pass or ball-recovery action coordinates."
+}

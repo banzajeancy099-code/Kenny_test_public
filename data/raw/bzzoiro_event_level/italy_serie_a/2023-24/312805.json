@@ -1,0 +1,1087 @@
+{
+  "collection_status": "experimental_raw_capture",
+  "source": "Bzzoiro Football API v2",
+  "event_id": 312805,
+  "season": "2023-24",
+  "collected_at_utc": "2026-12-24T20:31:32.545269+00:00",
+  "fixture": {
+    "id": 312805,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 70,
+    "home_team": "Lazio",
+    "away_team_id": 78,
+    "away_team": "Torino",
+    "home_coach_id": null,
+    "away_coach_id": null,
+    "home_coach": null,
+    "away_coach": null,
+    "referee_id": null,
+    "venue_id": null,
+    "event_date": "2023-09-27T18:45:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 6,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 6",
+    "period": "",
+    "current_minute": 96,
+    "period_started_at": null,
+    "home_score": 2,
+    "away_score": 0,
+    "home_score_ht": 0,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "incidents": {
+    "event_id": 312805,
+    "incidents": [
+      {
+        "text": "FT",
+        "type": "period",
+        "minute": 90,
+        "is_live": false,
+        "away_score": 0,
+        "home_score": 2
+      },
+      {
+        "type": "varDecision",
+        "minute": 90,
+        "player": "N. Radonjić",
+        "is_home": false,
+        "decision": "penaltyAwarded",
+        "confirmed": false,
+        "player_id": 4205,
+        "added_time": 4
+      },
+      {
+        "type": "injuryTime",
+        "length": 6,
+        "minute": 90
+      },
+      {
+        "type": "card",
+        "minute": 82,
+        "player": "S. Ricci",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 1999,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 80,
+        "is_home": true,
+        "player_in": "G. Isaksen",
+        "added_time": null,
+        "player_out": "M. Zaccagni",
+        "player_in_id": 2014,
+        "player_out_id": 2016
+      },
+      {
+        "type": "substitution",
+        "minute": 80,
+        "is_home": true,
+        "player_in": "E. Hysaj",
+        "added_time": null,
+        "player_out": "M. Lazzari",
+        "player_in_id": 3835,
+        "player_out_id": 3834
+      },
+      {
+        "type": "substitution",
+        "minute": 80,
+        "is_home": false,
+        "player_in": "B. Soppy",
+        "added_time": null,
+        "player_out": "R. Bellanova",
+        "player_in_id": 7637,
+        "player_out_id": 1301
+      },
+      {
+        "type": "substitution",
+        "minute": 79,
+        "is_home": false,
+        "player_in": "P. Pellegri",
+        "added_time": null,
+        "player_out": "V. Lazaro",
+        "player_in_id": 27358,
+        "player_out_id": 1848
+      },
+      {
+        "type": "goal",
+        "assist": "F. Anderson",
+        "minute": 75,
+        "player": "M. Zaccagni",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 2016,
+        "added_time": null,
+        "away_score": 0,
+        "home_score": 2
+      },
+      {
+        "type": "substitution",
+        "minute": 74,
+        "is_home": true,
+        "player_in": "T. Castellanos",
+        "added_time": null,
+        "player_out": "C. Immobile",
+        "player_in_id": 2018,
+        "player_out_id": 4903
+      },
+      {
+        "type": "substitution",
+        "minute": 74,
+        "is_home": true,
+        "player_in": "M. Guendouzi",
+        "added_time": null,
+        "player_out": "M. Vecino",
+        "player_in_id": 2011,
+        "player_out_id": 2012
+      },
+      {
+        "type": "card",
+        "minute": 74,
+        "player": "P. Schuurs",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 65925,
+        "added_time": null
+      },
+      {
+        "type": "card",
+        "minute": 65,
+        "player": "C. Immobile",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 4903,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 60,
+        "is_home": false,
+        "player_in": "I. Ilić",
+        "added_time": null,
+        "player_out": "A. Tameze",
+        "player_in_id": 4079,
+        "player_out_id": 1835
+      },
+      {
+        "type": "substitution",
+        "minute": 60,
+        "is_home": false,
+        "player_in": "N. Radonjić",
+        "added_time": null,
+        "player_out": "D. Zapata",
+        "player_in_id": 4205,
+        "player_out_id": 1845
+      },
+      {
+        "type": "goal",
+        "assist": "M. Lazzari",
+        "minute": 56,
+        "player": "M. Vecino",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 2012,
+        "added_time": null,
+        "away_score": 0,
+        "home_score": 1
+      },
+      {
+        "text": "HT",
+        "type": "period",
+        "minute": 45,
+        "is_live": false,
+        "away_score": 0,
+        "home_score": 0
+      },
+      {
+        "type": "card",
+        "minute": 45,
+        "player": "A. Tameze",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 1835,
+        "added_time": 1
+      },
+      {
+        "type": "injuryTime",
+        "length": 3,
+        "minute": 45
+      },
+      {
+        "type": "card",
+        "minute": 33,
+        "player": "R. Bellanova",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 1301,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 27,
+        "is_home": false,
+        "player_in": "S. Sazonov",
+        "added_time": null,
+        "player_out": "A. Buongiorno",
+        "player_in_id": 5674,
+        "player_out_id": 1085
+      }
+    ]
+  },
+  "commentary": {
+    "event_id": 312805,
+    "status": "finished",
+    "has_play_by_play": false,
+    "commentary": [
+      {
+        "id": "275ba4d537711c8f",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Kick-off: Lazio vs Torino.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f1ad5d365540970a",
+        "period": 1,
+        "minute": 6,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 1845,
+          "name": "D. Zapata"
+        },
+        "related_player": null,
+        "text": "Attempt missed. D. Zapata (Torino), left-footed shot from a corner. xG 0.10.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "28f67a5c3fe6e893",
+        "period": 1,
+        "minute": 6,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 1844,
+          "name": "N. Vlašić"
+        },
+        "related_player": null,
+        "text": "Attempt saved. N. Vlašić (Torino), left-footed shot from a corner. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "5f9add80e1c39523",
+        "period": 1,
+        "minute": 17,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 948,
+          "name": "N. Casale"
+        },
+        "related_player": null,
+        "text": "Attempt missed. N. Casale (Lazio), right-footed shot from a corner. xG 0.07.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "070751e9ea32a3eb",
+        "period": 1,
+        "minute": 27,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1085,
+          "name": "A. Buongiorno"
+        },
+        "related_player": {
+          "id": 5674,
+          "name": "S. Sazonov"
+        },
+        "text": "Substitution, Torino: S. Sazonov comes on for A. Buongiorno.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "79097ede065026ac",
+        "period": 1,
+        "minute": 33,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 1301,
+          "name": "R. Bellanova"
+        },
+        "related_player": null,
+        "text": "Yellow card for R. Bellanova (Torino) for foul.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "e4d969bd891ff106",
+        "period": 1,
+        "minute": 42,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 2007,
+          "name": "A. Marušić"
+        },
+        "related_player": null,
+        "text": "Attempt saved. A. Marušić (Lazio), right-footed shot from a corner. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "1c6cbaca8a29c0e9",
+        "period": 1,
+        "minute": 43,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 1845,
+          "name": "D. Zapata"
+        },
+        "related_player": null,
+        "text": "Attempt saved. D. Zapata (Torino), header. xG 0.09.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "413bdf7ea7c54b36",
+        "period": 1,
+        "minute": 43,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 1844,
+          "name": "N. Vlašić"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. N. Vlašić (Torino), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ffddcfd30f870d8a",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "3 minutes of added time.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "91f6f5e25db3b544",
+        "period": 1,
+        "minute": 45,
+        "added_time": 1,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 1835,
+          "name": "A. Tameze"
+        },
+        "related_player": null,
+        "text": "Yellow card for A. Tameze (Torino) for foul.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8f22f83fcdb42d35",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Half-time. Lazio 0-0 Torino.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f4fc89adb0ae903e",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "The second half is under way.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "9e38ee8a63e8758c",
+        "period": 2,
+        "minute": 50,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 1999,
+          "name": "S. Ricci"
+        },
+        "related_player": null,
+        "text": "Attempt missed. S. Ricci (Torino), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "0ed10bc5f5b2f123",
+        "period": 2,
+        "minute": 56,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 2012,
+          "name": "M. Vecino"
+        },
+        "related_player": {
+          "id": 3834,
+          "name": "M. Lazzari"
+        },
+        "text": "Goal! Lazio 1-0 Torino. M. Vecino (Lazio) scores, assisted by M. Lazzari.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "7673c94268f7ed51",
+        "period": 2,
+        "minute": 60,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1835,
+          "name": "A. Tameze"
+        },
+        "related_player": {
+          "id": 4079,
+          "name": "I. Ilić"
+        },
+        "text": "Substitution, Torino: I. Ilić comes on for A. Tameze.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "a4c4c20643db7564",
+        "period": 2,
+        "minute": 60,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1845,
+          "name": "D. Zapata"
+        },
+        "related_player": {
+          "id": 4205,
+          "name": "N. Radonjić"
+        },
+        "text": "Substitution, Torino: N. Radonjić comes on for D. Zapata.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "3ab6341fd071cec0",
+        "period": 2,
+        "minute": 63,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 1848,
+          "name": "V. Lazaro"
+        },
+        "related_player": null,
+        "text": "Attempt missed. V. Lazaro (Torino), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ccc4abb97e228b2d",
+        "period": 2,
+        "minute": 65,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 4903,
+          "name": "C. Immobile"
+        },
+        "related_player": null,
+        "text": "Yellow card for C. Immobile (Lazio) for foul.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "dcea0f60d09b01ff",
+        "period": 2,
+        "minute": 71,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 4903,
+          "name": "C. Immobile"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. C. Immobile (Lazio), right-footed shot. xG 0.05.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "e84552727b995b13",
+        "period": 2,
+        "minute": 74,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 4903,
+          "name": "C. Immobile"
+        },
+        "related_player": {
+          "id": 2018,
+          "name": "T. Castellanos"
+        },
+        "text": "Substitution, Lazio: T. Castellanos comes on for C. Immobile.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d23cc0399fa591f8",
+        "period": 2,
+        "minute": 74,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 2012,
+          "name": "M. Vecino"
+        },
+        "related_player": {
+          "id": 2011,
+          "name": "M. Guendouzi"
+        },
+        "text": "Substitution, Lazio: M. Guendouzi comes on for M. Vecino.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "3ea7b1a6fa3a7555",
+        "period": 2,
+        "minute": 74,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 65925,
+          "name": "P. Schuurs"
+        },
+        "related_player": null,
+        "text": "Yellow card for P. Schuurs (Torino) for foul.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "eaf946f616acb00e",
+        "period": 2,
+        "minute": 75,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 2016,
+          "name": "M. Zaccagni"
+        },
+        "related_player": {
+          "id": 3624,
+          "name": "F. Anderson"
+        },
+        "text": "Goal! Lazio 2-0 Torino. M. Zaccagni (Lazio) scores, assisted by F. Anderson.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "bdc1cabf9a5337e0",
+        "period": 2,
+        "minute": 79,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1848,
+          "name": "V. Lazaro"
+        },
+        "related_player": {
+          "id": 27358,
+          "name": "P. Pellegri"
+        },
+        "text": "Substitution, Torino: P. Pellegri comes on for V. Lazaro.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "b6222faa06982f5a",
+        "period": 2,
+        "minute": 80,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 2016,
+          "name": "M. Zaccagni"
+        },
+        "related_player": {
+          "id": 2014,
+          "name": "G. Isaksen"
+        },
+        "text": "Substitution, Lazio: G. Isaksen comes on for M. Zaccagni.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "42250a660efb8f18",
+        "period": 2,
+        "minute": 80,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 3834,
+          "name": "M. Lazzari"
+        },
+        "related_player": {
+          "id": 3835,
+          "name": "E. Hysaj"
+        },
+        "text": "Substitution, Lazio: E. Hysaj comes on for M. Lazzari.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8464d2cf08f98db1",
+        "period": 2,
+        "minute": 80,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1301,
+          "name": "R. Bellanova"
+        },
+        "related_player": {
+          "id": 7637,
+          "name": "B. Soppy"
+        },
+        "text": "Substitution, Torino: B. Soppy comes on for R. Bellanova.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "62641029e4236a7b",
+        "period": 2,
+        "minute": 82,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 1999,
+          "name": "S. Ricci"
+        },
+        "related_player": null,
+        "text": "Yellow card for S. Ricci (Torino) for foul.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "cd3f6f3552383402",
+        "period": 2,
+        "minute": 88,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2018,
+          "name": "T. Castellanos"
+        },
+        "related_player": null,
+        "text": "Attempt missed. T. Castellanos (Lazio), right-footed shot. xG 0.26.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d48cecdd027b4953",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "6 minutes of added time.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d1ebfd0c5c82e38d",
+        "period": 2,
+        "minute": 90,
+        "added_time": 3,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 4205,
+          "name": "N. Radonjić"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. N. Radonjić (Torino), right-footed shot. xG 0.08.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "2625e8272c601f90",
+        "period": 2,
+        "minute": 90,
+        "added_time": 4,
+        "second": null,
+        "type": "var",
+        "team": "away",
+        "player": {
+          "id": 4205,
+          "name": "N. Radonjić"
+        },
+        "related_player": null,
+        "text": "VAR: penalty awarded to Torino.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "ca4c3daa465d6603",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Full-time. Lazio 2-0 Torino.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": true
+      }
+    ]
+  },
+  "heatmaps": {
+    "event_id": 312805,
+    "count": 0,
+    "heatmaps": []
+  },
+  "availability": {
+    "event_id": 312805,
+    "status": "finished",
+    "lineup_status": "confirmed",
+    "available": {
+      "stats": true,
+      "lineups": true,
+      "incidents": true,
+      "shotmap": true,
+      "xg": true,
+      "momentum": true,
+      "average_positions": true,
+      "player_stats": true,
+      "prediction": false,
+      "broadcasts": false
+    },
+    "stat_keys": [
+      "accurate_passes",
+      "aerial_duels",
+      "ball_possession",
+      "big_chances",
+      "big_chances_missed",
+      "big_chances_scored",
+      "blocked_shots",
+      "clearances",
+      "corner_kicks",
+      "crosses",
+      "dispossessed",
+      "dribbles",
+      "duels",
+      "expected_goals",
+      "expected_goals_on_target",
+      "final_third_entries",
+      "fouled_in_final_third",
+      "fouls",
+      "free_kicks",
+      "goal_kicks",
+      "goalkeeper_saves",
+      "goals_prevented",
+      "ground_duels",
+      "interceptions",
+      "long_balls",
+      "offsides",
+      "pass_accuracy_pct",
+      "passes",
+      "recoveries",
+      "red_cards",
+      "shots_inside_box",
+      "shots_off_target",
+      "shots_on_target",
+      "shots_outside_box",
+      "tackles",
+      "tackles_won",
+      "throw_ins",
+      "total_saves",
+      "total_shots",
+      "total_tackles",
+      "xg",
+      "yellow_cards"
+    ]
+  },
+  "route_status": {
+    "incidents": "http_ok",
+    "commentary": "http_ok",
+    "heatmaps": "http_ok",
+    "availability": "http_ok"
+  },
+  "event_detail": {
+    "id": 312805,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 70,
+    "home_team": "Lazio",
+    "away_team_id": 78,
+    "away_team": "Torino",
+    "home_coach_id": null,
+    "away_coach_id": null,
+    "home_coach": null,
+    "away_coach": null,
+    "referee_id": null,
+    "venue_id": null,
+    "event_date": "2023-09-27T18:45:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 6,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 6",
+    "period": "",
+    "current_minute": 96,
+    "period_started_at": null,
+    "home_score": 2,
+    "away_score": 0,
+    "home_score_ht": 0,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "websocket_plus": false,
+  "live_websocket": false,
+  "data_quality_note": "Incidents/commentary are event timelines. Heatmaps are player touch coordinates only. They must not be interpreted as pass or ball-recovery action coordinates."
+}

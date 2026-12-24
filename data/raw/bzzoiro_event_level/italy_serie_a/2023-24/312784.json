@@ -1,0 +1,1624 @@
+{
+  "collection_status": "experimental_raw_capture",
+  "source": "Bzzoiro Football API v2",
+  "event_id": 312784,
+  "season": "2023-24",
+  "collected_at_utc": "2026-12-24T20:29:40.819750+00:00",
+  "fixture": {
+    "id": 312784,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 1277,
+    "home_team": "Frosinone",
+    "away_team_id": 61,
+    "away_team": "Sassuolo",
+    "home_coach_id": null,
+    "away_coach_id": null,
+    "home_coach": null,
+    "away_coach": null,
+    "referee_id": null,
+    "venue_id": 742,
+    "event_date": "2023-09-17T13:00:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 4,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 4",
+    "period": "",
+    "current_minute": 98,
+    "period_started_at": null,
+    "home_score": 4,
+    "away_score": 2,
+    "home_score_ht": 1,
+    "away_score_ht": 2,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "incidents": {
+    "event_id": 312784,
+    "incidents": [
+      {
+        "text": "FT",
+        "type": "period",
+        "minute": 90,
+        "is_live": false,
+        "away_score": 2,
+        "home_score": 4
+      },
+      {
+        "type": "goal",
+        "assist": "W. Cheddira",
+        "minute": 90,
+        "player": "P. Lirola",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 4286,
+        "added_time": 6,
+        "away_score": 2,
+        "home_score": 4
+      },
+      {
+        "type": "injuryTime",
+        "length": 8,
+        "minute": 90
+      },
+      {
+        "type": "substitution",
+        "minute": 86,
+        "is_home": true,
+        "player_in": "P. Lirola",
+        "added_time": null,
+        "player_out": "L. Mazzitelli",
+        "player_in_id": 4286,
+        "player_out_id": 4106
+      },
+      {
+        "type": "substitution",
+        "minute": 83,
+        "is_home": true,
+        "player_in": "M. Brescianini",
+        "added_time": null,
+        "player_out": "F. Gelli",
+        "player_in_id": 1318,
+        "player_out_id": 27783
+      },
+      {
+        "type": "card",
+        "minute": 82,
+        "player": "F. Gelli",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 27783,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 80,
+        "is_home": false,
+        "player_in": "S. Mulattieri",
+        "added_time": null,
+        "player_out": "A. Pinamonti",
+        "player_in_id": 4911,
+        "player_out_id": 2852
+      },
+      {
+        "type": "card",
+        "minute": 80,
+        "player": "M. Erlić",
+        "reason": "Argument",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 3243,
+        "added_time": null
+      },
+      {
+        "type": "card",
+        "minute": 80,
+        "player": "G. Caso",
+        "reason": "Argument",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 28561,
+        "added_time": null
+      },
+      {
+        "type": "goal",
+        "minute": 76,
+        "player": "L. Mazzitelli",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 4106,
+        "added_time": null,
+        "away_score": 2,
+        "home_score": 3
+      },
+      {
+        "type": "goal",
+        "assist": "M. Soulé",
+        "minute": 70,
+        "player": "L. Mazzitelli",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 4106,
+        "added_time": null,
+        "away_score": 2,
+        "home_score": 2
+      },
+      {
+        "type": "substitution",
+        "minute": 69,
+        "is_home": true,
+        "player_in": "L. Garritano",
+        "added_time": null,
+        "player_out": "E. Barrenechea",
+        "player_in_id": 117196,
+        "player_out_id": 2057
+      },
+      {
+        "type": "substitution",
+        "minute": 66,
+        "is_home": false,
+        "player_in": "S. Castillejo",
+        "added_time": null,
+        "player_out": "D. Boloca",
+        "player_in_id": 120078,
+        "player_out_id": 4562
+      },
+      {
+        "type": "card",
+        "minute": 55,
+        "player": "E. Barrenechea",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 2057,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 53,
+        "is_home": false,
+        "player_in": "K. Thorstvedt",
+        "added_time": null,
+        "player_out": "N. Bajrami",
+        "player_in_id": 2850,
+        "player_out_id": 6793
+      },
+      {
+        "type": "substitution",
+        "minute": 53,
+        "is_home": false,
+        "player_in": "M. Pedersen",
+        "added_time": null,
+        "player_out": "M. Viña",
+        "player_in_id": 1838,
+        "player_out_id": 3968
+      },
+      {
+        "type": "substitution",
+        "minute": 53,
+        "is_home": false,
+        "player_in": "E. Ceide",
+        "added_time": null,
+        "player_out": "A. Laurienté",
+        "player_in_id": 50300,
+        "player_out_id": 2853
+      },
+      {
+        "type": "substitution",
+        "minute": 46,
+        "is_home": true,
+        "player_in": "C. Okoli",
+        "added_time": null,
+        "player_out": "I. Monterisi",
+        "player_in_id": 6938,
+        "player_out_id": 27789
+      },
+      {
+        "type": "substitution",
+        "minute": 46,
+        "is_home": true,
+        "player_in": "G. Caso",
+        "added_time": null,
+        "player_out": "J. Báez",
+        "player_in_id": 28561,
+        "player_out_id": 100555
+      },
+      {
+        "text": "HT",
+        "type": "period",
+        "minute": 45,
+        "is_live": false,
+        "away_score": 2,
+        "home_score": 1
+      },
+      {
+        "type": "goal",
+        "minute": 45,
+        "player": "W. Cheddira",
+        "is_home": true,
+        "goal_type": "penalty",
+        "player_id": 2866,
+        "added_time": 4,
+        "away_score": 2,
+        "home_score": 1
+      },
+      {
+        "type": "card",
+        "minute": 45,
+        "player": "Ruan",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 2,
+        "added_time": 3
+      },
+      {
+        "type": "varDecision",
+        "minute": 45,
+        "player": "W. Cheddira",
+        "is_home": true,
+        "decision": "penaltyNotAwarded",
+        "confirmed": false,
+        "player_id": 2866,
+        "added_time": 2
+      },
+      {
+        "type": "injuryTime",
+        "length": 3,
+        "minute": 45
+      },
+      {
+        "type": "card",
+        "minute": 34,
+        "player": "S. Romagnoli",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 27385,
+        "added_time": null
+      },
+      {
+        "type": "goal",
+        "assist": "J. Toljan",
+        "minute": 24,
+        "player": "A. Pinamonti",
+        "is_home": false,
+        "goal_type": "regular",
+        "player_id": 2852,
+        "added_time": null,
+        "away_score": 2,
+        "home_score": 0
+      },
+      {
+        "type": "goal",
+        "assist": "M. Viña",
+        "minute": 7,
+        "player": "A. Pinamonti",
+        "is_home": false,
+        "goal_type": "regular",
+        "player_id": 2852,
+        "added_time": null,
+        "away_score": 1,
+        "home_score": 0
+      }
+    ]
+  },
+  "commentary": {
+    "event_id": 312784,
+    "status": "finished",
+    "has_play_by_play": false,
+    "commentary": [
+      {
+        "id": "275ba4d537711c8f",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Kick-off: Frosinone vs Sassuolo.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "259de15b6e60f6d8",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 4562,
+          "name": "D. Boloca"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. D. Boloca (Sassuolo), right-footed shot. xG 0.19.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f1b31f489fb6c6a5",
+        "period": 1,
+        "minute": 3,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 6793,
+          "name": "N. Bajrami"
+        },
+        "related_player": null,
+        "text": "Attempt saved. N. Bajrami (Sassuolo), right-footed shot. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ede346b5ce89cf86",
+        "period": 1,
+        "minute": 5,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 4106,
+          "name": "L. Mazzitelli"
+        },
+        "related_player": null,
+        "text": "Attempt missed. L. Mazzitelli (Frosinone), right-footed shot. xG 0.10.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "7fed9e80f76ae472",
+        "period": 1,
+        "minute": 7,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "away",
+        "player": {
+          "id": 2852,
+          "name": "A. Pinamonti"
+        },
+        "related_player": {
+          "id": 3968,
+          "name": "M. Viña"
+        },
+        "text": "Goal! Frosinone 0-1 Sassuolo. A. Pinamonti (Sassuolo) scores, assisted by M. Viña.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "6f9ac8b6bb3c4657",
+        "period": 1,
+        "minute": 13,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2866,
+          "name": "W. Cheddira"
+        },
+        "related_player": null,
+        "text": "Attempt missed. W. Cheddira (Frosinone), header. xG 0.10.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "31d3dd795a25a4fc",
+        "period": 1,
+        "minute": 14,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 3968,
+          "name": "M. Viña"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Viña (Sassuolo), left-footed shot. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "6c7f73d1c168e10f",
+        "period": 1,
+        "minute": 17,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 4106,
+          "name": "L. Mazzitelli"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. L. Mazzitelli (Frosinone), right-footed shot from a set piece. xG 0.01.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "c9094c785ce8e0b2",
+        "period": 1,
+        "minute": 20,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1066,
+          "name": "M. Soulé"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Soulé (Frosinone), left-footed shot. xG 0.20.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "03edf2b5b213c1bb",
+        "period": 1,
+        "minute": 24,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "away",
+        "player": {
+          "id": 2852,
+          "name": "A. Pinamonti"
+        },
+        "related_player": {
+          "id": 2112,
+          "name": "J. Toljan"
+        },
+        "text": "Goal! Frosinone 0-2 Sassuolo. A. Pinamonti (Sassuolo) scores, assisted by J. Toljan.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": true
+      },
+      {
+        "id": "eaf5676fedef5be6",
+        "period": 1,
+        "minute": 29,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 2866,
+          "name": "W. Cheddira"
+        },
+        "related_player": null,
+        "text": "Attempt saved. W. Cheddira (Frosinone), header. xG 0.13.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "5f316fd2d3ba8dc0",
+        "period": 1,
+        "minute": 30,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2057,
+          "name": "E. Barrenechea"
+        },
+        "related_player": null,
+        "text": "Attempt missed. E. Barrenechea (Frosinone), header from a corner. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "37d6cd951de83568",
+        "period": 1,
+        "minute": 34,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 27385,
+          "name": "S. Romagnoli"
+        },
+        "related_player": null,
+        "text": "Yellow card for S. Romagnoli (Frosinone) for foul.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "f2def8ba8b0a8f6f",
+        "period": 1,
+        "minute": 37,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 2851,
+          "name": "D. Berardi"
+        },
+        "related_player": null,
+        "text": "Attempt saved. D. Berardi (Sassuolo), right-footed shot on the counter. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "1991f096697610a8",
+        "period": 1,
+        "minute": 39,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 6793,
+          "name": "N. Bajrami"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. N. Bajrami (Sassuolo), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "b3ab11b03e780aa5",
+        "period": 1,
+        "minute": 41,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 1874,
+          "name": "M. Henrique"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. M. Henrique (Sassuolo), left-footed shot. xG 0.05.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "c306786a4749b293",
+        "period": 1,
+        "minute": 44,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 2851,
+          "name": "D. Berardi"
+        },
+        "related_player": null,
+        "text": "Attempt saved. D. Berardi (Sassuolo), left-footed shot. xG 0.10.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "ffddcfd30f870d8a",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "3 minutes of added time.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "f71ab9686ccb61ab",
+        "period": 1,
+        "minute": 45,
+        "added_time": 2,
+        "second": null,
+        "type": "var",
+        "team": "home",
+        "player": {
+          "id": 2866,
+          "name": "W. Cheddira"
+        },
+        "related_player": null,
+        "text": "VAR: no penalty for Frosinone.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "1392196e509d378f",
+        "period": 1,
+        "minute": 45,
+        "added_time": 3,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 2,
+          "name": "Ruan"
+        },
+        "related_player": null,
+        "text": "Yellow card for Ruan (Sassuolo) for foul.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "bb1fd20fc68306b0",
+        "period": 1,
+        "minute": 45,
+        "added_time": 4,
+        "second": null,
+        "type": "penalty_goal",
+        "team": "home",
+        "player": {
+          "id": 2866,
+          "name": "W. Cheddira"
+        },
+        "related_player": null,
+        "text": "Goal! Frosinone 1-2 Sassuolo. W. Cheddira (Frosinone) converts the penalty.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": true
+      },
+      {
+        "id": "39118a479d2f3153",
+        "period": 1,
+        "minute": 45,
+        "added_time": 7,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 2853,
+          "name": "A. Laurienté"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Laurienté (Sassuolo), right-footed shot from a free kick. xG 0.03.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "8f22f83fcdb42d35",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Half-time. Frosinone 1-2 Sassuolo.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "f4fc89adb0ae903e",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "The second half is under way.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "41528219c23df8fd",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 27789,
+          "name": "I. Monterisi"
+        },
+        "related_player": {
+          "id": 6938,
+          "name": "C. Okoli"
+        },
+        "text": "Substitution, Frosinone: C. Okoli comes on for I. Monterisi.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "785d71457bf86771",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 100555,
+          "name": "J. Báez"
+        },
+        "related_player": {
+          "id": 28561,
+          "name": "G. Caso"
+        },
+        "text": "Substitution, Frosinone: G. Caso comes on for J. Báez.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "865003ebc28f94f6",
+        "period": 2,
+        "minute": 48,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 27792,
+          "name": "R. Marchizza"
+        },
+        "related_player": null,
+        "text": "Attempt missed. R. Marchizza (Frosinone), left-footed shot. xG 0.01.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "b49c04f27d71e27e",
+        "period": 2,
+        "minute": 50,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1066,
+          "name": "M. Soulé"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. M. Soulé (Frosinone), left-footed shot. xG 0.06.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "c852d7b065eba7cd",
+        "period": 2,
+        "minute": 53,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 6793,
+          "name": "N. Bajrami"
+        },
+        "related_player": {
+          "id": 2850,
+          "name": "K. Thorstvedt"
+        },
+        "text": "Substitution, Sassuolo: K. Thorstvedt comes on for N. Bajrami.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "e4ef11f73db6304b",
+        "period": 2,
+        "minute": 53,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 3968,
+          "name": "M. Viña"
+        },
+        "related_player": {
+          "id": 1838,
+          "name": "M. Pedersen"
+        },
+        "text": "Substitution, Sassuolo: M. Pedersen comes on for M. Viña.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "953c16adba590e3c",
+        "period": 2,
+        "minute": 53,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2853,
+          "name": "A. Laurienté"
+        },
+        "related_player": {
+          "id": 50300,
+          "name": "E. Ceide"
+        },
+        "text": "Substitution, Sassuolo: E. Ceide comes on for A. Laurienté.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "a7376caaf993710f",
+        "period": 2,
+        "minute": 53,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 50300,
+          "name": "E. Ceide"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. E. Ceide (Sassuolo), right-footed shot. xG 0.08.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "7a72263c79c75cf4",
+        "period": 2,
+        "minute": 53,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 2851,
+          "name": "D. Berardi"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. D. Berardi (Sassuolo), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "2715987869fea4f4",
+        "period": 2,
+        "minute": 55,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 2057,
+          "name": "E. Barrenechea"
+        },
+        "related_player": null,
+        "text": "Yellow card for E. Barrenechea (Frosinone) for foul.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "22d78644db209a1d",
+        "period": 2,
+        "minute": 57,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 2850,
+          "name": "K. Thorstvedt"
+        },
+        "related_player": null,
+        "text": "Attempt missed. K. Thorstvedt (Sassuolo), header from a corner. xG 0.04.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "370cae0d39b5b509",
+        "period": 2,
+        "minute": 66,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 4562,
+          "name": "D. Boloca"
+        },
+        "related_player": {
+          "id": 120078,
+          "name": "S. Castillejo"
+        },
+        "text": "Substitution, Sassuolo: S. Castillejo comes on for D. Boloca.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "94f445a8d69c713e",
+        "period": 2,
+        "minute": 69,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 2057,
+          "name": "E. Barrenechea"
+        },
+        "related_player": {
+          "id": 117196,
+          "name": "L. Garritano"
+        },
+        "text": "Substitution, Frosinone: L. Garritano comes on for E. Barrenechea.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "e813bf9b8fb65ba4",
+        "period": 2,
+        "minute": 70,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 4106,
+          "name": "L. Mazzitelli"
+        },
+        "related_player": {
+          "id": 1066,
+          "name": "M. Soulé"
+        },
+        "text": "Goal! Frosinone 2-2 Sassuolo. L. Mazzitelli (Frosinone) scores, assisted by M. Soulé.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": true
+      },
+      {
+        "id": "1e327bc18a6d63bd",
+        "period": 2,
+        "minute": 74,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 1838,
+          "name": "M. Pedersen"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Pedersen (Sassuolo), right-footed shot. xG 0.06.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "0129aab8f15eeedd",
+        "period": 2,
+        "minute": 76,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 4106,
+          "name": "L. Mazzitelli"
+        },
+        "related_player": null,
+        "text": "Goal! Frosinone 3-2 Sassuolo. L. Mazzitelli (Frosinone) scores.",
+        "score": {
+          "home": 3,
+          "away": 2
+        },
+        "important": true
+      },
+      {
+        "id": "3ba9d01af51224be",
+        "period": 2,
+        "minute": 76,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 4106,
+          "name": "L. Mazzitelli"
+        },
+        "related_player": null,
+        "text": "Attempt missed. L. Mazzitelli (Frosinone), right-footed shot. xG 0.08.",
+        "score": {
+          "home": 3,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "ed86b1c260b1e176",
+        "period": 2,
+        "minute": 80,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2852,
+          "name": "A. Pinamonti"
+        },
+        "related_player": {
+          "id": 4911,
+          "name": "S. Mulattieri"
+        },
+        "text": "Substitution, Sassuolo: S. Mulattieri comes on for A. Pinamonti.",
+        "score": {
+          "home": 3,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "35decf590ec9a239",
+        "period": 2,
+        "minute": 80,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 3243,
+          "name": "M. Erlić"
+        },
+        "related_player": null,
+        "text": "Yellow card for M. Erlić (Sassuolo) for argument.",
+        "score": {
+          "home": 3,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "e07bd68c9b00181e",
+        "period": 2,
+        "minute": 80,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 28561,
+          "name": "G. Caso"
+        },
+        "related_player": null,
+        "text": "Yellow card for G. Caso (Frosinone) for argument.",
+        "score": {
+          "home": 3,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "7406164115663e5b",
+        "period": 2,
+        "minute": 82,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 27783,
+          "name": "F. Gelli"
+        },
+        "related_player": null,
+        "text": "Yellow card for F. Gelli (Frosinone) for foul.",
+        "score": {
+          "home": 3,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "73158a9fbaa156c4",
+        "period": 2,
+        "minute": 83,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 27783,
+          "name": "F. Gelli"
+        },
+        "related_player": {
+          "id": 1318,
+          "name": "M. Brescianini"
+        },
+        "text": "Substitution, Frosinone: M. Brescianini comes on for F. Gelli.",
+        "score": {
+          "home": 3,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "f7717e03e4712c5b",
+        "period": 2,
+        "minute": 85,
+        "added_time": null,
+        "second": null,
+        "type": "shot_post",
+        "team": "home",
+        "player": {
+          "id": 1066,
+          "name": "M. Soulé"
+        },
+        "related_player": null,
+        "text": "Off the woodwork! M. Soulé (Frosinone), left-footed shot. xG 0.04.",
+        "score": {
+          "home": 3,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "8880462e4d490e24",
+        "period": 2,
+        "minute": 86,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 4106,
+          "name": "L. Mazzitelli"
+        },
+        "related_player": {
+          "id": 4286,
+          "name": "P. Lirola"
+        },
+        "text": "Substitution, Frosinone: P. Lirola comes on for L. Mazzitelli.",
+        "score": {
+          "home": 3,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "47666bcb42ff1db4",
+        "period": 2,
+        "minute": 89,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 120078,
+          "name": "S. Castillejo"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. S. Castillejo (Sassuolo), left-footed shot. xG 0.03.",
+        "score": {
+          "home": 3,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "d48cecdd027b4953",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "8 minutes of added time.",
+        "score": {
+          "home": 3,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "4d682010b46ad085",
+        "period": 2,
+        "minute": 90,
+        "added_time": 1,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 120078,
+          "name": "S. Castillejo"
+        },
+        "related_player": null,
+        "text": "Attempt saved. S. Castillejo (Sassuolo), left-footed shot. xG 0.05.",
+        "score": {
+          "home": 3,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "dce6dd40603df4b8",
+        "period": 2,
+        "minute": 90,
+        "added_time": 2,
+        "second": null,
+        "type": "shot_post",
+        "team": "home",
+        "player": {
+          "id": 117196,
+          "name": "L. Garritano"
+        },
+        "related_player": null,
+        "text": "Off the woodwork! L. Garritano (Frosinone), right-footed shot. xG 0.22.",
+        "score": {
+          "home": 3,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "5cb57c8b15774c07",
+        "period": 2,
+        "minute": 90,
+        "added_time": 2,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 28561,
+          "name": "G. Caso"
+        },
+        "related_player": null,
+        "text": "Attempt saved. G. Caso (Frosinone), left-footed shot. xG 0.06.",
+        "score": {
+          "home": 3,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "0cd3a9caf3eee0a4",
+        "period": 2,
+        "minute": 90,
+        "added_time": 3,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 2112,
+          "name": "J. Toljan"
+        },
+        "related_player": null,
+        "text": "Attempt saved. J. Toljan (Sassuolo), header. xG 0.10.",
+        "score": {
+          "home": 3,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "1d71b7c7efafbaf5",
+        "period": 2,
+        "minute": 90,
+        "added_time": 6,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 4286,
+          "name": "P. Lirola"
+        },
+        "related_player": {
+          "id": 2866,
+          "name": "W. Cheddira"
+        },
+        "text": "Goal! Frosinone 4-2 Sassuolo. P. Lirola (Frosinone) scores, assisted by W. Cheddira.",
+        "score": {
+          "home": 4,
+          "away": 2
+        },
+        "important": true
+      },
+      {
+        "id": "d69ba3ce669fc8c8",
+        "period": 2,
+        "minute": 90,
+        "added_time": 8,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 2851,
+          "name": "D. Berardi"
+        },
+        "related_player": null,
+        "text": "Attempt missed. D. Berardi (Sassuolo), left-footed shot. xG 0.01.",
+        "score": {
+          "home": 4,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "ca4c3daa465d6603",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Full-time. Frosinone 4-2 Sassuolo.",
+        "score": {
+          "home": 4,
+          "away": 2
+        },
+        "important": true
+      }
+    ]
+  },
+  "heatmaps": {
+    "event_id": 312784,
+    "count": 0,
+    "heatmaps": []
+  },
+  "availability": {
+    "event_id": 312784,
+    "status": "finished",
+    "lineup_status": "confirmed",
+    "available": {
+      "stats": true,
+      "lineups": true,
+      "incidents": true,
+      "shotmap": true,
+      "xg": true,
+      "momentum": true,
+      "average_positions": true,
+      "player_stats": true,
+      "prediction": false,
+      "broadcasts": false
+    },
+    "stat_keys": [
+      "accurate_passes",
+      "aerial_duels",
+      "ball_possession",
+      "big_chances",
+      "big_chances_missed",
+      "big_chances_scored",
+      "blocked_shots",
+      "clearances",
+      "corner_kicks",
+      "crosses",
+      "dispossessed",
+      "dribbles",
+      "duels",
+      "expected_goals",
+      "expected_goals_on_target",
+      "final_third_entries",
+      "fouled_in_final_third",
+      "fouls",
+      "free_kicks",
+      "goal_kicks",
+      "goalkeeper_saves",
+      "goals_prevented",
+      "ground_duels",
+      "hit_woodwork",
+      "interceptions",
+      "long_balls",
+      "offsides",
+      "pass_accuracy_pct",
+      "passes",
+      "recoveries",
+      "red_cards",
+      "shots_inside_box",
+      "shots_off_target",
+      "shots_on_target",
+      "shots_outside_box",
+      "tackles",
+      "tackles_won",
+      "through_balls",
+      "throw_ins",
+      "total_saves",
+      "total_shots",
+      "total_tackles",
+      "xg",
+      "yellow_cards"
+    ]
+  },
+  "route_status": {
+    "incidents": "http_ok",
+    "commentary": "http_ok",
+    "heatmaps": "http_ok",
+    "availability": "http_ok"
+  },
+  "event_detail": {
+    "id": 312784,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 1277,
+    "home_team": "Frosinone",
+    "away_team_id": 61,
+    "away_team": "Sassuolo",
+    "home_coach_id": null,
+    "away_coach_id": null,
+    "home_coach": null,
+    "away_coach": null,
+    "referee_id": null,
+    "venue_id": 742,
+    "event_date": "2023-09-17T13:00:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 4,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 4",
+    "period": "",
+    "current_minute": 98,
+    "period_started_at": null,
+    "home_score": 4,
+    "away_score": 2,
+    "home_score_ht": 1,
+    "away_score_ht": 2,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "websocket_plus": false,
+  "live_websocket": false,
+  "data_quality_note": "Incidents/commentary are event timelines. Heatmaps are player touch coordinates only. They must not be interpreted as pass or ball-recovery action coordinates."
+}

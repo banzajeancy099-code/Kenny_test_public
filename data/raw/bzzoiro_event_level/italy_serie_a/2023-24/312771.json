@@ -1,0 +1,1308 @@
+{
+  "collection_status": "experimental_raw_capture",
+  "source": "Bzzoiro Football API v2",
+  "event_id": 312771,
+  "season": "2023-24",
+  "collected_at_utc": "2026-12-24T20:28:40.607094+00:00",
+  "fixture": {
+    "id": 312771,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 65,
+    "home_team": "AS Roma",
+    "away_team_id": 63,
+    "away_team": "AC Milan",
+    "home_coach_id": null,
+    "away_coach_id": null,
+    "home_coach": null,
+    "away_coach": null,
+    "referee_id": null,
+    "venue_id": 65,
+    "event_date": "2023-09-01T18:45:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 3,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 3",
+    "period": "",
+    "current_minute": 96,
+    "period_started_at": null,
+    "home_score": 1,
+    "away_score": 2,
+    "home_score_ht": 0,
+    "away_score_ht": 1,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "incidents": {
+    "event_id": 312771,
+    "incidents": [
+      {
+        "text": "FT",
+        "type": "period",
+        "minute": 90,
+        "is_live": false,
+        "away_score": 2,
+        "home_score": 1
+      },
+      {
+        "type": "card",
+        "minute": 90,
+        "player": "N. Okafor",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 374,
+        "added_time": 7
+      },
+      {
+        "type": "goal",
+        "assist": "E. Bove",
+        "minute": 90,
+        "player": "L. Spinazzola",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 1099,
+        "added_time": 2,
+        "away_score": 2,
+        "home_score": 1
+      },
+      {
+        "type": "injuryTime",
+        "length": 6,
+        "minute": 90
+      },
+      {
+        "type": "card",
+        "minute": 85,
+        "player": "R. Lukaku",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 8676,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 79,
+        "is_home": true,
+        "player_in": "R. Pagano",
+        "added_time": null,
+        "player_out": "G. Mancini",
+        "player_in_id": 39270,
+        "player_out_id": 1059
+      },
+      {
+        "type": "substitution",
+        "minute": 77,
+        "is_home": false,
+        "player_in": "N. Okafor",
+        "added_time": null,
+        "player_out": "R. Leão",
+        "player_in_id": 374,
+        "player_out_id": 1997
+      },
+      {
+        "type": "substitution",
+        "minute": 77,
+        "is_home": false,
+        "player_in": "S. Chukwueze",
+        "added_time": null,
+        "player_out": "C. Pulišić",
+        "player_in_id": 835,
+        "player_out_id": 3820
+      },
+      {
+        "type": "substitution",
+        "minute": 70,
+        "is_home": true,
+        "player_in": "R. Lukaku",
+        "added_time": null,
+        "player_out": "S. El Shaarawy",
+        "player_in_id": 8676,
+        "player_out_id": 1073
+      },
+      {
+        "type": "substitution",
+        "minute": 70,
+        "is_home": true,
+        "player_in": "E. Bove",
+        "added_time": null,
+        "player_out": "L. Paredes",
+        "player_in_id": 10615,
+        "player_out_id": 16872
+      },
+      {
+        "type": "substitution",
+        "minute": 70,
+        "is_home": false,
+        "player_in": "T. Pobega",
+        "added_time": null,
+        "player_out": "O. Giroud",
+        "player_in_id": 951,
+        "player_out_id": 1455
+      },
+      {
+        "type": "substitution",
+        "minute": 70,
+        "is_home": true,
+        "player_in": "L. Spinazzola",
+        "added_time": null,
+        "player_out": "Z. Çelik",
+        "player_in_id": 1099,
+        "player_out_id": 1062
+      },
+      {
+        "type": "card",
+        "minute": 69,
+        "player": "L. Paredes",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 16872,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 65,
+        "is_home": false,
+        "player_in": "P. Kalulu",
+        "added_time": null,
+        "player_out": "R. Loftus-Cheek",
+        "player_in_id": 2176,
+        "player_out_id": 1998
+      },
+      {
+        "type": "card",
+        "minute": 61,
+        "player": "F. Tomori",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellowRed",
+        "player_id": 1988,
+        "added_time": null
+      },
+      {
+        "type": "goal",
+        "assist": "D. Calabria",
+        "minute": 48,
+        "player": "R. Leão",
+        "is_home": false,
+        "goal_type": "regular",
+        "player_id": 1997,
+        "added_time": null,
+        "away_score": 2,
+        "home_score": 0
+      },
+      {
+        "text": "HT",
+        "type": "period",
+        "minute": 45,
+        "is_live": false,
+        "away_score": 1,
+        "home_score": 0
+      },
+      {
+        "type": "injuryTime",
+        "length": 4,
+        "minute": 45
+      },
+      {
+        "type": "card",
+        "minute": 34,
+        "player": "R. Loftus-Cheek",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 1998,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 31,
+        "is_home": true,
+        "player_in": "L. Pellegrini",
+        "added_time": null,
+        "player_out": "H. Aouar",
+        "player_in_id": 1067,
+        "player_out_id": 8230
+      },
+      {
+        "type": "card",
+        "minute": 19,
+        "player": "F. Tomori",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 1988,
+        "added_time": null
+      },
+      {
+        "type": "goal",
+        "minute": 9,
+        "player": "O. Giroud",
+        "is_home": false,
+        "goal_type": "penalty",
+        "player_id": 1455,
+        "added_time": null,
+        "away_score": 1,
+        "home_score": 0
+      },
+      {
+        "type": "varDecision",
+        "minute": 7,
+        "player": "R. Loftus-Cheek",
+        "is_home": false,
+        "decision": "penaltyNotAwarded",
+        "confirmed": false,
+        "player_id": 1998,
+        "added_time": null
+      }
+    ]
+  },
+  "commentary": {
+    "event_id": 312771,
+    "status": "finished",
+    "has_play_by_play": false,
+    "commentary": [
+      {
+        "id": "275ba4d537711c8f",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Kick-off: AS Roma vs AC Milan.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "9e4b2202ccfce8e4",
+        "period": 1,
+        "minute": 6,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 1998,
+          "name": "R. Loftus-Cheek"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. R. Loftus-Cheek (AC Milan), right-footed shot. xG 0.14.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "80f3b1e29d9aa98c",
+        "period": 1,
+        "minute": 7,
+        "added_time": null,
+        "second": null,
+        "type": "var",
+        "team": "away",
+        "player": {
+          "id": 1998,
+          "name": "R. Loftus-Cheek"
+        },
+        "related_player": null,
+        "text": "VAR: no penalty for AC Milan.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "86efae0f68c1953b",
+        "period": 1,
+        "minute": 9,
+        "added_time": null,
+        "second": null,
+        "type": "penalty_goal",
+        "team": "away",
+        "player": {
+          "id": 1455,
+          "name": "O. Giroud"
+        },
+        "related_player": null,
+        "text": "Goal! AS Roma 0-1 AC Milan. O. Giroud (AC Milan) converts the penalty.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "b80ac4b590181b34",
+        "period": 1,
+        "minute": 11,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 16872,
+          "name": "L. Paredes"
+        },
+        "related_player": null,
+        "text": "Attempt missed. L. Paredes (AS Roma), right-footed shot. xG 0.01.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "8cf7648a49f4756f",
+        "period": 1,
+        "minute": 15,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 850,
+          "name": "T. Reijnders"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. T. Reijnders (AC Milan), right-footed shot. xG 0.16.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "cb365aa8b1941f98",
+        "period": 1,
+        "minute": 19,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 1988,
+          "name": "F. Tomori"
+        },
+        "related_player": null,
+        "text": "Yellow card for F. Tomori (AC Milan) for foul.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "56b92ad92060b4bd",
+        "period": 1,
+        "minute": 22,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 1988,
+          "name": "F. Tomori"
+        },
+        "related_player": null,
+        "text": "Attempt missed. F. Tomori (AC Milan), header from a corner. xG 0.06.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "3e1162a3f74bd257",
+        "period": 1,
+        "minute": 22,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 3820,
+          "name": "C. Pulišić"
+        },
+        "related_player": null,
+        "text": "Attempt saved. C. Pulišić (AC Milan), left-footed shot. xG 0.13.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "49204259fcfb9a37",
+        "period": 1,
+        "minute": 28,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 1997,
+          "name": "R. Leão"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. R. Leão (AC Milan), right-footed shot on the counter. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "7f4829999245462b",
+        "period": 1,
+        "minute": 31,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 8230,
+          "name": "H. Aouar"
+        },
+        "related_player": {
+          "id": 1067,
+          "name": "L. Pellegrini"
+        },
+        "text": "Substitution, AS Roma: L. Pellegrini comes on for H. Aouar.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "5a3c3f0ac0644f83",
+        "period": 1,
+        "minute": 34,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 1998,
+          "name": "R. Loftus-Cheek"
+        },
+        "related_player": null,
+        "text": "Yellow card for R. Loftus-Cheek (AC Milan) for foul.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "08cc382efd38ea3e",
+        "period": 1,
+        "minute": 38,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 16872,
+          "name": "L. Paredes"
+        },
+        "related_player": null,
+        "text": "Attempt missed. L. Paredes (AS Roma), right-footed shot from a throw-in. xG 0.00.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "ffddcfd30f870d8a",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "4 minutes of added time.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "adf112792a90111a",
+        "period": 1,
+        "minute": 45,
+        "added_time": 2,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1073,
+          "name": "S. El Shaarawy"
+        },
+        "related_player": null,
+        "text": "Attempt missed. S. El Shaarawy (AS Roma), right-footed shot from a set piece. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "8f22f83fcdb42d35",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Half-time. AS Roma 0-1 AC Milan.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "f4fc89adb0ae903e",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "The second half is under way.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "dd6bddd21e44d822",
+        "period": 2,
+        "minute": 48,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "away",
+        "player": {
+          "id": 1997,
+          "name": "R. Leão"
+        },
+        "related_player": {
+          "id": 2945,
+          "name": "D. Calabria"
+        },
+        "text": "Goal! AS Roma 0-2 AC Milan. R. Leão (AC Milan) scores, assisted by D. Calabria.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": true
+      },
+      {
+        "id": "5669ce38836471fc",
+        "period": 2,
+        "minute": 51,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 1998,
+          "name": "R. Loftus-Cheek"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. R. Loftus-Cheek (AC Milan), right-footed shot. xG 0.06.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "40047beb0dd56c14",
+        "period": 2,
+        "minute": 57,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 850,
+          "name": "T. Reijnders"
+        },
+        "related_player": null,
+        "text": "Attempt saved. T. Reijnders (AC Milan), shot. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "6e6339a3e7d3cd0b",
+        "period": 2,
+        "minute": 61,
+        "added_time": null,
+        "second": null,
+        "type": "second_yellow_card",
+        "team": "away",
+        "player": {
+          "id": 1988,
+          "name": "F. Tomori"
+        },
+        "related_player": null,
+        "text": "Second yellow card for F. Tomori (AC Milan), who is sent off.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": true
+      },
+      {
+        "id": "cb04be443f46609b",
+        "period": 2,
+        "minute": 63,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1067,
+          "name": "L. Pellegrini"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. L. Pellegrini (AS Roma), right-footed shot from a free kick. xG 0.05.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "ee76270769cf5cb0",
+        "period": 2,
+        "minute": 65,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1998,
+          "name": "R. Loftus-Cheek"
+        },
+        "related_player": {
+          "id": 2176,
+          "name": "P. Kalulu"
+        },
+        "text": "Substitution, AC Milan: P. Kalulu comes on for R. Loftus-Cheek.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "6d0eb6780a4ff805",
+        "period": 2,
+        "minute": 69,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 16872,
+          "name": "L. Paredes"
+        },
+        "related_player": null,
+        "text": "Yellow card for L. Paredes (AS Roma) for foul.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "58067e4598bf3d50",
+        "period": 2,
+        "minute": 69,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 1073,
+          "name": "S. El Shaarawy"
+        },
+        "related_player": null,
+        "text": "Attempt saved. S. El Shaarawy (AS Roma), right-footed shot. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "0b2731ac51b302a0",
+        "period": 2,
+        "minute": 70,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1073,
+          "name": "S. El Shaarawy"
+        },
+        "related_player": {
+          "id": 8676,
+          "name": "R. Lukaku"
+        },
+        "text": "Substitution, AS Roma: R. Lukaku comes on for S. El Shaarawy.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "1a6e87cc7981b013",
+        "period": 2,
+        "minute": 70,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 16872,
+          "name": "L. Paredes"
+        },
+        "related_player": {
+          "id": 10615,
+          "name": "E. Bove"
+        },
+        "text": "Substitution, AS Roma: E. Bove comes on for L. Paredes.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "441383ef39ededca",
+        "period": 2,
+        "minute": 70,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1455,
+          "name": "O. Giroud"
+        },
+        "related_player": {
+          "id": 951,
+          "name": "T. Pobega"
+        },
+        "text": "Substitution, AC Milan: T. Pobega comes on for O. Giroud.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "1c52da4093951d35",
+        "period": 2,
+        "minute": 70,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1062,
+          "name": "Z. Çelik"
+        },
+        "related_player": {
+          "id": 1099,
+          "name": "L. Spinazzola"
+        },
+        "text": "Substitution, AS Roma: L. Spinazzola comes on for Z. Çelik.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "20c9c7dc86331e9c",
+        "period": 2,
+        "minute": 72,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 8676,
+          "name": "R. Lukaku"
+        },
+        "related_player": null,
+        "text": "Attempt missed. R. Lukaku (AS Roma), right-footed shot. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "bef2e1606e7ee4c0",
+        "period": 2,
+        "minute": 77,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1997,
+          "name": "R. Leão"
+        },
+        "related_player": {
+          "id": 374,
+          "name": "N. Okafor"
+        },
+        "text": "Substitution, AC Milan: N. Okafor comes on for R. Leão.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "1769288e74678f52",
+        "period": 2,
+        "minute": 77,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 3820,
+          "name": "C. Pulišić"
+        },
+        "related_player": {
+          "id": 835,
+          "name": "S. Chukwueze"
+        },
+        "text": "Substitution, AC Milan: S. Chukwueze comes on for C. Pulišić.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "68757f3132477de6",
+        "period": 2,
+        "minute": 79,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1059,
+          "name": "G. Mancini"
+        },
+        "related_player": {
+          "id": 39270,
+          "name": "R. Pagano"
+        },
+        "text": "Substitution, AS Roma: R. Pagano comes on for G. Mancini.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "c82d6465088cc5d2",
+        "period": 2,
+        "minute": 81,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1099,
+          "name": "L. Spinazzola"
+        },
+        "related_player": null,
+        "text": "Attempt missed. L. Spinazzola (AS Roma), right-footed shot from a set piece. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "71db695f3004b9df",
+        "period": 2,
+        "minute": 85,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 8676,
+          "name": "R. Lukaku"
+        },
+        "related_player": null,
+        "text": "Yellow card for R. Lukaku (AS Roma) for foul.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "8a18e85c37173cdc",
+        "period": 2,
+        "minute": 86,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1063,
+          "name": "B. Cristante"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. B. Cristante (AS Roma), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "0da8fe731fc24dcf",
+        "period": 2,
+        "minute": 89,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1063,
+          "name": "B. Cristante"
+        },
+        "related_player": null,
+        "text": "Attempt missed. B. Cristante (AS Roma), header from a corner. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "baba2f4a736f849f",
+        "period": 2,
+        "minute": 89,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 39270,
+          "name": "R. Pagano"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. R. Pagano (AS Roma), right-footed shot. xG 0.06.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "d48cecdd027b4953",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "6 minutes of added time.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "73f0f353c33c51e0",
+        "period": 2,
+        "minute": 90,
+        "added_time": 2,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 1099,
+          "name": "L. Spinazzola"
+        },
+        "related_player": {
+          "id": null,
+          "name": "E. Bove"
+        },
+        "text": "Goal! AS Roma 1-2 AC Milan. L. Spinazzola (AS Roma) scores, assisted by E. Bove.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": true
+      },
+      {
+        "id": "8538e5f138bf15ca",
+        "period": 2,
+        "minute": 90,
+        "added_time": 4,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1308,
+          "name": "N. Zalewski"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. N. Zalewski (AS Roma), left-footed shot. xG 0.03.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "471e1462c473ff2d",
+        "period": 2,
+        "minute": 90,
+        "added_time": 5,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 10615,
+          "name": "E. Bove"
+        },
+        "related_player": null,
+        "text": "Attempt missed. E. Bove (AS Roma), header from a corner. xG 0.36.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "1ecef2d11f2245f8",
+        "period": 2,
+        "minute": 90,
+        "added_time": 7,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 374,
+          "name": "N. Okafor"
+        },
+        "related_player": null,
+        "text": "Yellow card for N. Okafor (AC Milan) for foul.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "ca4c3daa465d6603",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Full-time. AS Roma 1-2 AC Milan.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": true
+      }
+    ]
+  },
+  "heatmaps": {
+    "event_id": 312771,
+    "count": 0,
+    "heatmaps": []
+  },
+  "availability": {
+    "event_id": 312771,
+    "status": "finished",
+    "lineup_status": "confirmed",
+    "available": {
+      "stats": true,
+      "lineups": true,
+      "incidents": true,
+      "shotmap": true,
+      "xg": true,
+      "momentum": true,
+      "average_positions": true,
+      "player_stats": true,
+      "prediction": false,
+      "broadcasts": false
+    },
+    "stat_keys": [
+      "accurate_passes",
+      "aerial_duels",
+      "ball_possession",
+      "big_chances",
+      "big_chances_missed",
+      "big_chances_scored",
+      "blocked_shots",
+      "clearances",
+      "corner_kicks",
+      "crosses",
+      "dispossessed",
+      "dribbles",
+      "duels",
+      "expected_goals",
+      "expected_goals_on_target",
+      "final_third_entries",
+      "fouled_in_final_third",
+      "fouls",
+      "free_kicks",
+      "goal_kicks",
+      "goalkeeper_saves",
+      "goals_prevented",
+      "ground_duels",
+      "interceptions",
+      "long_balls",
+      "offsides",
+      "pass_accuracy_pct",
+      "passes",
+      "recoveries",
+      "red_cards",
+      "shots_inside_box",
+      "shots_off_target",
+      "shots_on_target",
+      "shots_outside_box",
+      "tackles",
+      "tackles_won",
+      "throw_ins",
+      "total_saves",
+      "total_shots",
+      "total_tackles",
+      "xg",
+      "yellow_cards"
+    ]
+  },
+  "route_status": {
+    "incidents": "http_ok",
+    "commentary": "http_ok",
+    "heatmaps": "http_ok",
+    "availability": "http_ok"
+  },
+  "event_detail": {
+    "id": 312771,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 65,
+    "home_team": "AS Roma",
+    "away_team_id": 63,
+    "away_team": "AC Milan",
+    "home_coach_id": null,
+    "away_coach_id": null,
+    "home_coach": null,
+    "away_coach": null,
+    "referee_id": null,
+    "venue_id": 65,
+    "event_date": "2023-09-01T18:45:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 3,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 3",
+    "period": "",
+    "current_minute": 96,
+    "period_started_at": null,
+    "home_score": 1,
+    "away_score": 2,
+    "home_score_ht": 0,
+    "away_score_ht": 1,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "websocket_plus": false,
+  "live_websocket": false,
+  "data_quality_note": "Incidents/commentary are event timelines. Heatmaps are player touch coordinates only. They must not be interpreted as pass or ball-recovery action coordinates."
+}

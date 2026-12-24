@@ -1,0 +1,1370 @@
+{
+  "collection_status": "experimental_raw_capture",
+  "source": "Bzzoiro Football API v2",
+  "event_id": 312811,
+  "season": "2023-24",
+  "collected_at_utc": "2026-12-24T20:32:18.942989+00:00",
+  "fixture": {
+    "id": 312811,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 63,
+    "home_team": "AC Milan",
+    "away_team_id": 70,
+    "away_team": "Lazio",
+    "home_coach_id": null,
+    "away_coach_id": null,
+    "home_coach": null,
+    "away_coach": null,
+    "referee_id": null,
+    "venue_id": 63,
+    "event_date": "2023-09-30T16:00:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 7,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 7",
+    "period": "",
+    "current_minute": 95,
+    "period_started_at": null,
+    "home_score": 2,
+    "away_score": 0,
+    "home_score_ht": 0,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "incidents": {
+    "event_id": 312811,
+    "incidents": [
+      {
+        "text": "FT",
+        "type": "period",
+        "minute": 90,
+        "is_live": false,
+        "away_score": 0,
+        "home_score": 2
+      },
+      {
+        "type": "injuryTime",
+        "length": 5,
+        "minute": 90
+      },
+      {
+        "type": "goal",
+        "assist": "R. Leão",
+        "minute": 88,
+        "player": "N. Okafor",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 374,
+        "added_time": null,
+        "away_score": 0,
+        "home_score": 2
+      },
+      {
+        "type": "card",
+        "minute": 86,
+        "player": "M. Maignan",
+        "reason": "Time wasting",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 1987,
+        "added_time": null
+      },
+      {
+        "type": "card",
+        "minute": 83,
+        "player": "T. Hernández",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 7994,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 82,
+        "is_home": true,
+        "player_in": "S. Chukwueze",
+        "added_time": null,
+        "player_out": "C. Pulišić",
+        "player_in_id": 835,
+        "player_out_id": 3820
+      },
+      {
+        "type": "substitution",
+        "minute": 82,
+        "is_home": false,
+        "player_in": "G. Isaksen",
+        "added_time": null,
+        "player_out": "M. Zaccagni",
+        "player_in_id": 2014,
+        "player_out_id": 2016
+      },
+      {
+        "type": "substitution",
+        "minute": 75,
+        "is_home": false,
+        "player_in": "C. Immobile",
+        "added_time": null,
+        "player_out": "T. Castellanos",
+        "player_in_id": 4903,
+        "player_out_id": 2018
+      },
+      {
+        "type": "substitution",
+        "minute": 75,
+        "is_home": false,
+        "player_in": "Pedro",
+        "added_time": null,
+        "player_out": "F. Anderson",
+        "player_in_id": 2019,
+        "player_out_id": 3624
+      },
+      {
+        "type": "substitution",
+        "minute": 70,
+        "is_home": true,
+        "player_in": "A. Florenzi",
+        "added_time": null,
+        "player_out": "D. Calabria",
+        "player_in_id": 98906,
+        "player_out_id": 2945
+      },
+      {
+        "type": "substitution",
+        "minute": 70,
+        "is_home": true,
+        "player_in": "T. Pobega",
+        "added_time": null,
+        "player_out": "Y. Adli",
+        "player_in_id": 951,
+        "player_out_id": 7981
+      },
+      {
+        "type": "substitution",
+        "minute": 70,
+        "is_home": true,
+        "player_in": "N. Okafor",
+        "added_time": null,
+        "player_out": "O. Giroud",
+        "player_in_id": 374,
+        "player_out_id": 1455
+      },
+      {
+        "type": "substitution",
+        "minute": 67,
+        "is_home": false,
+        "player_in": "D. Kamada",
+        "added_time": null,
+        "player_out": "M. Guendouzi",
+        "player_in_id": 430,
+        "player_out_id": 2011
+      },
+      {
+        "type": "substitution",
+        "minute": 67,
+        "is_home": false,
+        "player_in": "M. Vecino",
+        "added_time": null,
+        "player_out": "N. Rovella",
+        "player_in_id": 2012,
+        "player_out_id": 4685
+      },
+      {
+        "type": "card",
+        "minute": 65,
+        "player": "R. Leão",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 1997,
+        "added_time": null
+      },
+      {
+        "type": "card",
+        "minute": 64,
+        "player": "A. Romagnoli",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 2009,
+        "added_time": null
+      },
+      {
+        "type": "goal",
+        "assist": "R. Leão",
+        "minute": 60,
+        "player": "C. Pulišić",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 3820,
+        "added_time": null,
+        "away_score": 0,
+        "home_score": 1
+      },
+      {
+        "type": "card",
+        "minute": 51,
+        "player": "A. Marušić",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 2007,
+        "added_time": null
+      },
+      {
+        "text": "HT",
+        "type": "period",
+        "minute": 45,
+        "is_live": false,
+        "away_score": 0,
+        "home_score": 0
+      },
+      {
+        "type": "injuryTime",
+        "length": 2,
+        "minute": 45
+      },
+      {
+        "type": "substitution",
+        "minute": 29,
+        "is_home": true,
+        "player_in": "Y. Musah",
+        "added_time": null,
+        "player_out": "R. Loftus-Cheek",
+        "player_in_id": 1316,
+        "player_out_id": 1998
+      }
+    ]
+  },
+  "commentary": {
+    "event_id": 312811,
+    "status": "finished",
+    "has_play_by_play": false,
+    "commentary": [
+      {
+        "id": "275ba4d537711c8f",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Kick-off: AC Milan vs Lazio.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "3eb9ebf1efce6439",
+        "period": 1,
+        "minute": 10,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 7981,
+          "name": "Y. Adli"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. Y. Adli (AC Milan), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "e5fc0a2adf160309",
+        "period": 1,
+        "minute": 13,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 3624,
+          "name": "F. Anderson"
+        },
+        "related_player": null,
+        "text": "Attempt missed. F. Anderson (Lazio), left-footed shot on the counter. xG 0.15.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8ea678f8acffbaa5",
+        "period": 1,
+        "minute": 16,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 2016,
+          "name": "M. Zaccagni"
+        },
+        "related_player": null,
+        "text": "Attempt saved. M. Zaccagni (Lazio), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "af8fac9d7e012ca9",
+        "period": 1,
+        "minute": 20,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 2018,
+          "name": "T. Castellanos"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. T. Castellanos (Lazio), right-footed shot. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "1f79a269042aa0dd",
+        "period": 1,
+        "minute": 26,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 3624,
+          "name": "F. Anderson"
+        },
+        "related_player": null,
+        "text": "Attempt missed. F. Anderson (Lazio), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "6c2390ed9772831d",
+        "period": 1,
+        "minute": 29,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1998,
+          "name": "R. Loftus-Cheek"
+        },
+        "related_player": {
+          "id": 1316,
+          "name": "Y. Musah"
+        },
+        "text": "Substitution, AC Milan: Y. Musah comes on for R. Loftus-Cheek.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "0cb16a7c8cfd6bbd",
+        "period": 1,
+        "minute": 33,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 1997,
+          "name": "R. Leão"
+        },
+        "related_player": null,
+        "text": "Attempt saved. R. Leão (AC Milan), left-footed shot on the counter. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "4033ded1f2b56736",
+        "period": 1,
+        "minute": 35,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 2018,
+          "name": "T. Castellanos"
+        },
+        "related_player": null,
+        "text": "Attempt saved. T. Castellanos (Lazio), right-footed shot. xG 0.05.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8191f310a36ee9cc",
+        "period": 1,
+        "minute": 42,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 2016,
+          "name": "M. Zaccagni"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. M. Zaccagni (Lazio), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "13abc9b1a70e9e29",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "shot_post",
+        "team": "home",
+        "player": {
+          "id": 850,
+          "name": "T. Reijnders"
+        },
+        "related_player": null,
+        "text": "Off the woodwork! T. Reijnders (AC Milan), right-footed shot. xG 0.76.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "aaac75f78d02f3f9",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 1455,
+          "name": "O. Giroud"
+        },
+        "related_player": null,
+        "text": "Attempt saved. O. Giroud (AC Milan), right-footed shot. xG 0.11.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ffddcfd30f870d8a",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "2 minutes of added time.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d1e02415dde035f7",
+        "period": 1,
+        "minute": 45,
+        "added_time": 1,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 2018,
+          "name": "T. Castellanos"
+        },
+        "related_player": null,
+        "text": "Attempt saved. T. Castellanos (Lazio), right-footed shot. xG 0.05.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8f22f83fcdb42d35",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Half-time. AC Milan 0-0 Lazio.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f4fc89adb0ae903e",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "The second half is under way.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8e40afde88ec9fd2",
+        "period": 2,
+        "minute": 51,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 2007,
+          "name": "A. Marušić"
+        },
+        "related_player": null,
+        "text": "Yellow card for A. Marušić (Lazio) for foul.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "c26519c3c1668300",
+        "period": 2,
+        "minute": 56,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 57921,
+          "name": "S. Kjær"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. S. Kjær (AC Milan), header from a corner. xG 0.01.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "5287079a91aad6e3",
+        "period": 2,
+        "minute": 60,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 3820,
+          "name": "C. Pulišić"
+        },
+        "related_player": {
+          "id": 1997,
+          "name": "R. Leão"
+        },
+        "text": "Goal! AC Milan 1-0 Lazio. C. Pulišić (AC Milan) scores, assisted by R. Leão.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "7e1f6a4cb0081d83",
+        "period": 2,
+        "minute": 63,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 2016,
+          "name": "M. Zaccagni"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Zaccagni (Lazio), right-footed shot. xG 0.04.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "62e5e81f5e77a180",
+        "period": 2,
+        "minute": 64,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 2009,
+          "name": "A. Romagnoli"
+        },
+        "related_player": null,
+        "text": "Yellow card for A. Romagnoli (Lazio) for foul.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "5affd79f3c9b37ce",
+        "period": 2,
+        "minute": 65,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 1997,
+          "name": "R. Leão"
+        },
+        "related_player": null,
+        "text": "Yellow card for R. Leão (AC Milan) for foul.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "21c02a621428c36c",
+        "period": 2,
+        "minute": 66,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1988,
+          "name": "F. Tomori"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. F. Tomori (AC Milan), right-footed shot. xG 0.04.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ebbfeb2a553ac13a",
+        "period": 2,
+        "minute": 67,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2011,
+          "name": "M. Guendouzi"
+        },
+        "related_player": {
+          "id": 430,
+          "name": "D. Kamada"
+        },
+        "text": "Substitution, Lazio: D. Kamada comes on for M. Guendouzi.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "137fdf144252c564",
+        "period": 2,
+        "minute": 67,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 4685,
+          "name": "N. Rovella"
+        },
+        "related_player": {
+          "id": 2012,
+          "name": "M. Vecino"
+        },
+        "text": "Substitution, Lazio: M. Vecino comes on for N. Rovella.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "c34df482406aa7df",
+        "period": 2,
+        "minute": 70,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 2945,
+          "name": "D. Calabria"
+        },
+        "related_player": {
+          "id": 98906,
+          "name": "A. Florenzi"
+        },
+        "text": "Substitution, AC Milan: A. Florenzi comes on for D. Calabria.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "bdda6c963adcc3cf",
+        "period": 2,
+        "minute": 70,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 7981,
+          "name": "Y. Adli"
+        },
+        "related_player": {
+          "id": 951,
+          "name": "T. Pobega"
+        },
+        "text": "Substitution, AC Milan: T. Pobega comes on for Y. Adli.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "292c90d62e7b9e41",
+        "period": 2,
+        "minute": 70,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1455,
+          "name": "O. Giroud"
+        },
+        "related_player": {
+          "id": 374,
+          "name": "N. Okafor"
+        },
+        "text": "Substitution, AC Milan: N. Okafor comes on for O. Giroud.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "396c9bc7ba989553",
+        "period": 2,
+        "minute": 73,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 1316,
+          "name": "Y. Musah"
+        },
+        "related_player": null,
+        "text": "Attempt saved. Y. Musah (AC Milan), right-footed shot. xG 0.09.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "5783e563b7824a3b",
+        "period": 2,
+        "minute": 74,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 1988,
+          "name": "F. Tomori"
+        },
+        "related_player": null,
+        "text": "Attempt saved. F. Tomori (AC Milan), header from a corner. xG 0.06.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "e4b50f4e94cd3739",
+        "period": 2,
+        "minute": 75,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2018,
+          "name": "T. Castellanos"
+        },
+        "related_player": {
+          "id": 4903,
+          "name": "C. Immobile"
+        },
+        "text": "Substitution, Lazio: C. Immobile comes on for T. Castellanos.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "c936eef3a40e6833",
+        "period": 2,
+        "minute": 75,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 3624,
+          "name": "F. Anderson"
+        },
+        "related_player": {
+          "id": 2019,
+          "name": "Pedro"
+        },
+        "text": "Substitution, Lazio: Pedro comes on for F. Anderson.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "72b449b03bdec1e3",
+        "period": 2,
+        "minute": 76,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 3820,
+          "name": "C. Pulišić"
+        },
+        "related_player": null,
+        "text": "Attempt saved. C. Pulišić (AC Milan), left-footed shot. xG 0.13.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "e66f993100df5cf3",
+        "period": 2,
+        "minute": 76,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 2019,
+          "name": "Pedro"
+        },
+        "related_player": null,
+        "text": "Attempt saved. Pedro (Lazio), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "21a39d21598600a6",
+        "period": 2,
+        "minute": 78,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 850,
+          "name": "T. Reijnders"
+        },
+        "related_player": null,
+        "text": "Attempt missed. T. Reijnders (AC Milan), right-footed shot. xG 0.04.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "2c77a161991aba3d",
+        "period": 2,
+        "minute": 81,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1997,
+          "name": "R. Leão"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. R. Leão (AC Milan), right-footed shot. xG 0.04.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "6c6f104c98cd1376",
+        "period": 2,
+        "minute": 82,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 3820,
+          "name": "C. Pulišić"
+        },
+        "related_player": {
+          "id": 835,
+          "name": "S. Chukwueze"
+        },
+        "text": "Substitution, AC Milan: S. Chukwueze comes on for C. Pulišić.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "19440cac011b0afb",
+        "period": 2,
+        "minute": 82,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2016,
+          "name": "M. Zaccagni"
+        },
+        "related_player": {
+          "id": 2014,
+          "name": "G. Isaksen"
+        },
+        "text": "Substitution, Lazio: G. Isaksen comes on for M. Zaccagni.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "311628b178af8946",
+        "period": 2,
+        "minute": 82,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 68496,
+          "name": "L. Alberto"
+        },
+        "related_player": null,
+        "text": "Attempt missed. L. Alberto (Lazio), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "747103edcb1edbd6",
+        "period": 2,
+        "minute": 83,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 7994,
+          "name": "T. Hernández"
+        },
+        "related_player": null,
+        "text": "Yellow card for T. Hernández (AC Milan) for foul.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "a8d93116ecd0a534",
+        "period": 2,
+        "minute": 86,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 1987,
+          "name": "M. Maignan"
+        },
+        "related_player": null,
+        "text": "Yellow card for M. Maignan (AC Milan) for time wasting.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "235e1103fe61f210",
+        "period": 2,
+        "minute": 86,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 2014,
+          "name": "G. Isaksen"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. G. Isaksen (Lazio), left-footed shot. xG 0.06.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "b99b6ff5a77b60a6",
+        "period": 2,
+        "minute": 86,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 2014,
+          "name": "G. Isaksen"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. G. Isaksen (Lazio), left-footed shot. xG 0.01.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "833492ff32e96d83",
+        "period": 2,
+        "minute": 87,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 2014,
+          "name": "G. Isaksen"
+        },
+        "related_player": null,
+        "text": "Attempt missed. G. Isaksen (Lazio), left-footed shot. xG 0.03.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "602682f80cda2807",
+        "period": 2,
+        "minute": 88,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 374,
+          "name": "N. Okafor"
+        },
+        "related_player": {
+          "id": 1997,
+          "name": "R. Leão"
+        },
+        "text": "Goal! AC Milan 2-0 Lazio. N. Okafor (AC Milan) scores, assisted by R. Leão.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "d48cecdd027b4953",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "5 minutes of added time.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "5fddb4557dd4be4c",
+        "period": 2,
+        "minute": 90,
+        "added_time": 6,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 835,
+          "name": "S. Chukwueze"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. S. Chukwueze (AC Milan), left-footed shot. xG 0.08.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ca4c3daa465d6603",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Full-time. AC Milan 2-0 Lazio.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": true
+      }
+    ]
+  },
+  "heatmaps": {
+    "event_id": 312811,
+    "count": 0,
+    "heatmaps": []
+  },
+  "availability": {
+    "event_id": 312811,
+    "status": "finished",
+    "lineup_status": "confirmed",
+    "available": {
+      "stats": true,
+      "lineups": true,
+      "incidents": true,
+      "shotmap": true,
+      "xg": true,
+      "momentum": true,
+      "average_positions": true,
+      "player_stats": true,
+      "prediction": false,
+      "broadcasts": false
+    },
+    "stat_keys": [
+      "accurate_passes",
+      "aerial_duels",
+      "ball_possession",
+      "big_chances",
+      "big_chances_missed",
+      "big_chances_scored",
+      "blocked_shots",
+      "clearances",
+      "corner_kicks",
+      "crosses",
+      "dispossessed",
+      "dribbles",
+      "duels",
+      "expected_goals",
+      "expected_goals_on_target",
+      "final_third_entries",
+      "fouls",
+      "free_kicks",
+      "goal_kicks",
+      "goalkeeper_saves",
+      "goals_prevented",
+      "ground_duels",
+      "hit_woodwork",
+      "interceptions",
+      "long_balls",
+      "offsides",
+      "pass_accuracy_pct",
+      "passes",
+      "recoveries",
+      "red_cards",
+      "shots_inside_box",
+      "shots_off_target",
+      "shots_on_target",
+      "shots_outside_box",
+      "tackles",
+      "tackles_won",
+      "throw_ins",
+      "total_saves",
+      "total_shots",
+      "total_tackles",
+      "xg",
+      "yellow_cards"
+    ]
+  },
+  "route_status": {
+    "incidents": "http_ok",
+    "commentary": "http_ok",
+    "heatmaps": "http_ok",
+    "availability": "http_ok"
+  },
+  "event_detail": {
+    "id": 312811,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 63,
+    "home_team": "AC Milan",
+    "away_team_id": 70,
+    "away_team": "Lazio",
+    "home_coach_id": null,
+    "away_coach_id": null,
+    "home_coach": null,
+    "away_coach": null,
+    "referee_id": null,
+    "venue_id": 63,
+    "event_date": "2023-09-30T16:00:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 7,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 7",
+    "period": "",
+    "current_minute": 95,
+    "period_started_at": null,
+    "home_score": 2,
+    "away_score": 0,
+    "home_score_ht": 0,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "websocket_plus": false,
+  "live_websocket": false,
+  "data_quality_note": "Incidents/commentary are event timelines. Heatmaps are player touch coordinates only. They must not be interpreted as pass or ball-recovery action coordinates."
+}
