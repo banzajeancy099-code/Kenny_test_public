@@ -1,0 +1,60 @@
+name: Bzzoiro Serie A Event-Level Collection
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Only resolve the three seasons and fixture counts"
+        required: true
+        default: true
+        type: boolean
+      max_events:
+        description: "Maximum NEW matches per season (0 = all)"
+        required: true
+        default: "10"
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bzzoiro-serie-a-event-level
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      BZZOIRO_API_KEY_5: ${{ secrets.BZZOIRO_API_KEY_5 }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          ref: kte-training-engines-test
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: "3.12"
+      - name: Compile collector
+        run: python -m py_compile scripts/collect_bzzoiro_event_level_data.py
+      - name: Run read-only event collection
+        shell: bash
+        run: |
+          args=(--output data/raw/bzzoiro_event_level/italy_serie_a)
+          if [[ "${{ inputs.dry_run }}" == "true" ]]; then
+            args+=(--dry-run)
+          else
+            if [[ "${{ inputs.max_events }}" != "0" ]]; then
+              args+=(--max-events "${{ inputs.max_events }}")
+            fi
+          fi
+          python scripts/collect_bzzoiro_event_level_data.py "${args[@]}"
+      - name: Commit collected raw files
+        if: ${{ inputs.dry_run == false }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/raw/bzzoiro_event_level/italy_serie_a
+          if ! git diff --cached --quiet; then
+            git commit -m "Collect Serie A event-level timelines and heatmaps"
+            git push
+          fi
