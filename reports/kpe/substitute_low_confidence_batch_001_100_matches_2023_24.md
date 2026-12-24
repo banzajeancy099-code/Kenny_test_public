@@ -32,3 +32,25 @@ La recherche web a permis d'identifier des sources officielles supplémentaires 
 Bilan de cette première recherche ciblée : **4/100 matchs ont maintenant une source officielle identifiée**, mais cela ne signifie pas que les 261 observations low-confidence du lot sont tactiquement validées. Les sources confirment la rencontre, les compositions et/ou les remplacements ; elles ne documentent pas toujours la position réelle après entrée en jeu. Les 96 autres matchs restent en attente de source officielle identifiée, et le rôle exact de chaque remplaçant reste à contrôler individuellement.
 
 Statut inchangé : `IN_PROGRESS_NOT_CERTIFIED`. Aucun reclassement automatique en haute confiance.
+
+
+## Mise à jour après recherche élargie
+
+Le registre CSV du lot a été enrichi à partir de sources d'équipes et de la Lega Serie A. Le bilan révisé est :
+
+- **9/100** matchs avec au moins une source officielle identifiée.
+- **1/100** match avec une source secondaire détaillée, mais source officielle encore à retrouver (Genoa–Fiorentina).
+- **90/100** matchs sans source suffisamment établie dans cette passe.
+- Les sources identifiées concernent les compositions, les bancs et/ou la chronologie des remplacements ; elles ne prouvent pas automatiquement le rôle tactique après entrée.
+- Le nombre d'observations low-confidence dans le lot reste 261 ; aucune n'est promue automatiquement en rôle tactique certain.
+
+Sources ajoutées :
+- Frosinone–Napoli : [Frosinone Calcio, tabellino officiel](https://www.frosinonecalcio.com/frosinone-napoli-1-3-il-tabellino/).
+- Sassuolo–Atalanta : [Atalanta, compte rendu officiel](https://en.atalanta.it/news/de-ketelaere-and-zortea-seal-0-2-victory-over-sassuolo).
+- Lecce–Lazio : [Lazio, feuille de match officielle](https://www.sslazio.it/it/news/eventi/serie-a-tim-or-lecce-lazio-le-formazioni-ufficiali).
+- Udinese–Juventus : [Udinese, compte rendu officiel](https://www.udinese.it/news/squad/udinese-0-3-juventus).
+- Torino–Cagliari : [Torino FC, calendrier et feuille de match](https://www.torinofc.it/calendario/2023-2024/Prima-Squadra/1/).
+- Bologna–Milan : [rapport officiel Lega Serie A](https://img.legaseriea.it/vimages/64e3b3b9/2023-24_A_UNICO_UNI_1_BOLMIL.pdf).
+- Genoa–Fiorentina : [Sky Sport, centre de match détaillé](https://sport.sky.it/calcio/serie-a/partite/2023/giornata-1/genoa-fiorentina), conservé comme source secondaire et non comme preuve officielle.
+
+Le CSV actualisé conserve un statut distinct pour la source secondaire et les sources officielles. Il doit être utilisé comme registre de recherche, pas comme certification des rôles.
