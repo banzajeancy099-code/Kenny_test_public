@@ -6,7 +6,7 @@ on:
       max_events:
         description: "Maximum NEW matches in this batch (0 = all remaining)"
         required: true
-        default: "50"
+        default: "500"
         type: string
   push:
     branches:
@@ -39,7 +39,7 @@ jobs:
       - name: Collect only Serie A 2023-24 (bounded resumable batch)
         shell: bash
         env:
-          MAX_EVENTS_INPUT: ${{ inputs.max_events || '50' }}
+          MAX_EVENTS_INPUT: ${{ inputs.max_events || '500' }}
         run: |
           args=(--output data/raw/bzzoiro_event_level/italy_serie_a --seasons 2023-24)
           if [[ "$MAX_EVENTS_INPUT" != "0" ]]; then
@@ -50,7 +50,7 @@ jobs:
         if: always()
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.email "41898282+users.noreply.github.com"
           git add data/raw/bzzoiro_event_level/italy_serie_a
           if ! git diff --cached --quiet; then
             git commit -m "Collect Serie A 2023-24 event-level timelines"
