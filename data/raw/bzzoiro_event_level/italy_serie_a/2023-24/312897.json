@@ -1,0 +1,1180 @@
+{
+  "collection_status": "experimental_raw_capture",
+  "source": "Bzzoiro Football API v2",
+  "event_id": 312897,
+  "season": "2023-24",
+  "collected_at_utc": "2026-12-24T20:47:23.132423+00:00",
+  "fixture": {
+    "id": 312897,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 65,
+    "home_team": "AS Roma",
+    "away_team_id": 68,
+    "away_team": "Fiorentina",
+    "home_coach_id": null,
+    "away_coach_id": null,
+    "home_coach": null,
+    "away_coach": null,
+    "referee_id": null,
+    "venue_id": 65,
+    "event_date": "2023-12-10T19:45:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 15,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 15",
+    "period": "",
+    "current_minute": 97,
+    "period_started_at": null,
+    "home_score": 1,
+    "away_score": 1,
+    "home_score_ht": 1,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "incidents": {
+    "event_id": 312897,
+    "incidents": [
+      {
+        "text": "FT",
+        "type": "period",
+        "minute": 90,
+        "is_live": false,
+        "away_score": 1,
+        "home_score": 1
+      },
+      {
+        "type": "card",
+        "minute": 90,
+        "player": "D. Llorente",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 1587,
+        "added_time": 6
+      },
+      {
+        "type": "injuryTime",
+        "length": 7,
+        "minute": 90
+      },
+      {
+        "type": "card",
+        "minute": 87,
+        "player": "R. Lukaku",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "red",
+        "player_id": 8676,
+        "added_time": null
+      },
+      {
+        "type": "card",
+        "minute": 86,
+        "player": "A. Duncan",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 29734,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 85,
+        "is_home": true,
+        "player_in": "E. Bove",
+        "added_time": null,
+        "player_out": "L. Pellegrini",
+        "player_in_id": 10615,
+        "player_out_id": 1067
+      },
+      {
+        "type": "substitution",
+        "minute": 81,
+        "is_home": false,
+        "player_in": "M. López",
+        "added_time": null,
+        "player_out": "M. Kayode",
+        "player_in_id": 4129,
+        "player_out_id": 463
+      },
+      {
+        "type": "card",
+        "minute": 80,
+        "player": "L. Paredes",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 16872,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 77,
+        "is_home": false,
+        "player_in": "R. Sottil",
+        "added_time": null,
+        "player_out": "G. Bonaventura",
+        "player_in_id": 1819,
+        "player_out_id": 24512
+      },
+      {
+        "type": "card",
+        "minute": 75,
+        "player": "C. Biraghi",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 3810,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 72,
+        "is_home": false,
+        "player_in": "N. González",
+        "added_time": null,
+        "player_out": "J. Ikoné",
+        "player_in_id": 768,
+        "player_out_id": 2085
+      },
+      {
+        "type": "goal",
+        "assist": "C. Kouamé",
+        "minute": 66,
+        "player": "L. Martinez Quarta",
+        "is_home": false,
+        "goal_type": "regular",
+        "player_id": 16871,
+        "added_time": null,
+        "away_score": 1,
+        "home_score": 1
+      },
+      {
+        "type": "card",
+        "minute": 64,
+        "player": "J. Ikoné",
+        "reason": "Argument",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 2085,
+        "added_time": null
+      },
+      {
+        "type": "card",
+        "minute": 64,
+        "player": "N. Zalewski",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellowRed",
+        "player_id": 1308,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 62,
+        "is_home": true,
+        "player_in": "S. El Shaarawy",
+        "added_time": null,
+        "player_out": "S. Azmoun",
+        "player_in_id": 1073,
+        "player_out_id": 55771
+      },
+      {
+        "text": "HT",
+        "type": "period",
+        "minute": 45,
+        "is_live": false,
+        "away_score": 0,
+        "home_score": 1
+      },
+      {
+        "type": "injuryTime",
+        "length": 4,
+        "minute": 45
+      },
+      {
+        "type": "card",
+        "minute": 41,
+        "player": "N. Zalewski",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 1308,
+        "added_time": null
+      },
+      {
+        "type": "card",
+        "minute": 37,
+        "player": "B. Cristante",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 1063,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 25,
+        "is_home": true,
+        "player_in": "S. Azmoun",
+        "added_time": null,
+        "player_out": "P. Dybala",
+        "player_in_id": 55771,
+        "player_out_id": 1071
+      },
+      {
+        "type": "goal",
+        "assist": "P. Dybala",
+        "minute": 5,
+        "player": "R. Lukaku",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 8676,
+        "added_time": null,
+        "away_score": 0,
+        "home_score": 1
+      }
+    ]
+  },
+  "commentary": {
+    "event_id": 312897,
+    "status": "finished",
+    "has_play_by_play": false,
+    "commentary": [
+      {
+        "id": "275ba4d537711c8f",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Kick-off: AS Roma vs Fiorentina.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "7931d4e049af1eb9",
+        "period": 1,
+        "minute": 5,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 8676,
+          "name": "R. Lukaku"
+        },
+        "related_player": {
+          "id": 1071,
+          "name": "P. Dybala"
+        },
+        "text": "Goal! AS Roma 1-0 Fiorentina. R. Lukaku (AS Roma) scores, assisted by P. Dybala.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "d487a2eeaebf52d8",
+        "period": 1,
+        "minute": 14,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1071,
+          "name": "P. Dybala"
+        },
+        "related_player": null,
+        "text": "Attempt missed. P. Dybala (AS Roma), left-footed shot. xG 0.23.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "7236560f08380a95",
+        "period": 1,
+        "minute": 17,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 1664,
+          "name": "M. Nzola"
+        },
+        "related_player": null,
+        "text": "Attempt saved. M. Nzola (Fiorentina), left-footed shot. xG 0.71.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "e54af4f79198d035",
+        "period": 1,
+        "minute": 25,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1071,
+          "name": "P. Dybala"
+        },
+        "related_player": {
+          "id": 55771,
+          "name": "S. Azmoun"
+        },
+        "text": "Substitution, AS Roma: S. Azmoun comes on for P. Dybala.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "5f94993fdf9b6e44",
+        "period": 1,
+        "minute": 37,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 1063,
+          "name": "B. Cristante"
+        },
+        "related_player": null,
+        "text": "Yellow card for B. Cristante (AS Roma) for foul.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "3dd2fe0a0d863662",
+        "period": 1,
+        "minute": 38,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 3810,
+          "name": "C. Biraghi"
+        },
+        "related_player": null,
+        "text": "Attempt missed. C. Biraghi (Fiorentina), left-footed shot from a free kick. xG 0.04.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "e77658477a361d6c",
+        "period": 1,
+        "minute": 41,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 1308,
+          "name": "N. Zalewski"
+        },
+        "related_player": null,
+        "text": "Yellow card for N. Zalewski (AS Roma) for foul.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f0b452a7f047a194",
+        "period": 1,
+        "minute": 43,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 55771,
+          "name": "S. Azmoun"
+        },
+        "related_player": null,
+        "text": "Attempt missed. S. Azmoun (AS Roma), header. xG 0.12.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ffddcfd30f870d8a",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "4 minutes of added time.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "2c5b7437597370f7",
+        "period": 1,
+        "minute": 45,
+        "added_time": 2,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 1342,
+          "name": "C. Kouamé"
+        },
+        "related_player": null,
+        "text": "Attempt missed. C. Kouamé (Fiorentina), header. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "7fd0567a23cae725",
+        "period": 1,
+        "minute": 45,
+        "added_time": 4,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 24512,
+          "name": "G. Bonaventura"
+        },
+        "related_player": null,
+        "text": "Attempt saved. G. Bonaventura (Fiorentina), right-footed shot. xG 0.08.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8f22f83fcdb42d35",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Half-time. AS Roma 1-0 Fiorentina.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f4fc89adb0ae903e",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "The second half is under way.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f1e82b2cb39e2313",
+        "period": 2,
+        "minute": 50,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 2085,
+          "name": "J. Ikoné"
+        },
+        "related_player": null,
+        "text": "Attempt saved. J. Ikoné (Fiorentina), left-footed shot. xG 0.07.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "e14cc79e74db7d54",
+        "period": 2,
+        "minute": 54,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 16872,
+          "name": "L. Paredes"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. L. Paredes (AS Roma), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "41e1a0f954f7c553",
+        "period": 2,
+        "minute": 59,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 16871,
+          "name": "L. Martinez Quarta"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. L. Martinez Quarta (Fiorentina), header from a set piece. xG 0.07.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "7b19fdcae5774da9",
+        "period": 2,
+        "minute": 60,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 1664,
+          "name": "M. Nzola"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Nzola (Fiorentina), left-footed shot from a corner. xG 0.04.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "9b7cde64aa013a7c",
+        "period": 2,
+        "minute": 62,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 55771,
+          "name": "S. Azmoun"
+        },
+        "related_player": {
+          "id": 1073,
+          "name": "S. El Shaarawy"
+        },
+        "text": "Substitution, AS Roma: S. El Shaarawy comes on for S. Azmoun.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "9dbf6a4f1a22ae4a",
+        "period": 2,
+        "minute": 63,
+        "added_time": null,
+        "second": null,
+        "type": "shot_post",
+        "team": "away",
+        "player": {
+          "id": 24512,
+          "name": "G. Bonaventura"
+        },
+        "related_player": null,
+        "text": "Off the woodwork! G. Bonaventura (Fiorentina), left-footed shot from a corner. xG 0.08.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8313c2de798c9fb2",
+        "period": 2,
+        "minute": 64,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 2085,
+          "name": "J. Ikoné"
+        },
+        "related_player": null,
+        "text": "Yellow card for J. Ikoné (Fiorentina) for argument.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "fc767f2b7b453268",
+        "period": 2,
+        "minute": 64,
+        "added_time": null,
+        "second": null,
+        "type": "second_yellow_card",
+        "team": "home",
+        "player": {
+          "id": 1308,
+          "name": "N. Zalewski"
+        },
+        "related_player": null,
+        "text": "Second yellow card for N. Zalewski (AS Roma), who is sent off.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "984a18c185b6cde9",
+        "period": 2,
+        "minute": 66,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "away",
+        "player": {
+          "id": 16871,
+          "name": "L. Martinez Quarta"
+        },
+        "related_player": {
+          "id": 1342,
+          "name": "C. Kouamé"
+        },
+        "text": "Goal! AS Roma 1-1 Fiorentina. L. Martinez Quarta (Fiorentina) scores, assisted by C. Kouamé.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "d63b1d4647d178df",
+        "period": 2,
+        "minute": 72,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2085,
+          "name": "J. Ikoné"
+        },
+        "related_player": {
+          "id": 768,
+          "name": "N. González"
+        },
+        "text": "Substitution, Fiorentina: N. González comes on for J. Ikoné.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "b613bbb3d0d51b2c",
+        "period": 2,
+        "minute": 73,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 768,
+          "name": "N. González"
+        },
+        "related_player": null,
+        "text": "Attempt saved. N. González (Fiorentina), header. xG 0.11.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "b885f25319bbdca1",
+        "period": 2,
+        "minute": 74,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 1664,
+          "name": "M. Nzola"
+        },
+        "related_player": null,
+        "text": "Attempt saved. M. Nzola (Fiorentina), header from a corner. xG 0.03.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "0a1dde8b71de4105",
+        "period": 2,
+        "minute": 75,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 3810,
+          "name": "C. Biraghi"
+        },
+        "related_player": null,
+        "text": "Yellow card for C. Biraghi (Fiorentina) for foul.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "bfa0ff4c14d0ec93",
+        "period": 2,
+        "minute": 77,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 24512,
+          "name": "G. Bonaventura"
+        },
+        "related_player": {
+          "id": 1819,
+          "name": "R. Sottil"
+        },
+        "text": "Substitution, Fiorentina: R. Sottil comes on for G. Bonaventura.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "f8fa9c4ef0d042f0",
+        "period": 2,
+        "minute": 80,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 16872,
+          "name": "L. Paredes"
+        },
+        "related_player": null,
+        "text": "Yellow card for L. Paredes (AS Roma) for foul.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "9c6c04cdebc855e9",
+        "period": 2,
+        "minute": 81,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 463,
+          "name": "M. Kayode"
+        },
+        "related_player": {
+          "id": 4129,
+          "name": "M. López"
+        },
+        "text": "Substitution, Fiorentina: M. López comes on for M. Kayode.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "8c92513be95497f9",
+        "period": 2,
+        "minute": 82,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 16871,
+          "name": "L. Martinez Quarta"
+        },
+        "related_player": null,
+        "text": "Attempt saved. L. Martinez Quarta (Fiorentina), header from a corner. xG 0.07.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "4b10c14eaa37e482",
+        "period": 2,
+        "minute": 85,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1067,
+          "name": "L. Pellegrini"
+        },
+        "related_player": {
+          "id": 10615,
+          "name": "E. Bove"
+        },
+        "text": "Substitution, AS Roma: E. Bove comes on for L. Pellegrini.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "cf34d9f059e164e1",
+        "period": 2,
+        "minute": 86,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 29734,
+          "name": "A. Duncan"
+        },
+        "related_player": null,
+        "text": "Yellow card for A. Duncan (Fiorentina) for foul.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "821c3c2b353845ef",
+        "period": 2,
+        "minute": 87,
+        "added_time": null,
+        "second": null,
+        "type": "red_card",
+        "team": "home",
+        "player": {
+          "id": 8676,
+          "name": "R. Lukaku"
+        },
+        "related_player": null,
+        "text": "Red card! R. Lukaku (AS Roma) is sent off for foul.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "e9a87dc324f4abaf",
+        "period": 2,
+        "minute": 89,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 613,
+          "name": "Arthur"
+        },
+        "related_player": null,
+        "text": "Attempt saved. Arthur (Fiorentina), right-footed shot from a set piece. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "d48cecdd027b4953",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "7 minutes of added time.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "9d2a55b7fecdaa26",
+        "period": 2,
+        "minute": 90,
+        "added_time": 2,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 29734,
+          "name": "A. Duncan"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Duncan (Fiorentina), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "d03e6ad8e6807133",
+        "period": 2,
+        "minute": 90,
+        "added_time": 6,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 1587,
+          "name": "D. Llorente"
+        },
+        "related_player": null,
+        "text": "Yellow card for D. Llorente (AS Roma) for foul.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "ca4c3daa465d6603",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Full-time. AS Roma 1-1 Fiorentina.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": true
+      }
+    ]
+  },
+  "heatmaps": {
+    "event_id": 312897,
+    "count": 0,
+    "heatmaps": []
+  },
+  "availability": {
+    "event_id": 312897,
+    "status": "finished",
+    "lineup_status": "confirmed",
+    "available": {
+      "stats": true,
+      "lineups": true,
+      "incidents": true,
+      "shotmap": true,
+      "xg": true,
+      "momentum": true,
+      "average_positions": true,
+      "player_stats": true,
+      "prediction": false,
+      "broadcasts": false
+    },
+    "stat_keys": [
+      "accurate_passes",
+      "aerial_duels",
+      "ball_possession",
+      "big_chances",
+      "big_chances_missed",
+      "big_chances_scored",
+      "blocked_shots",
+      "clearances",
+      "corner_kicks",
+      "crosses",
+      "dispossessed",
+      "dribbles",
+      "duels",
+      "expected_goals",
+      "expected_goals_on_target",
+      "final_third_entries",
+      "fouled_in_final_third",
+      "fouls",
+      "free_kicks",
+      "goal_kicks",
+      "goalkeeper_saves",
+      "goals_prevented",
+      "ground_duels",
+      "hit_woodwork",
+      "interceptions",
+      "long_balls",
+      "offsides",
+      "pass_accuracy_pct",
+      "passes",
+      "recoveries",
+      "red_cards",
+      "shots_inside_box",
+      "shots_off_target",
+      "shots_on_target",
+      "shots_outside_box",
+      "tackles",
+      "tackles_won",
+      "through_balls",
+      "throw_ins",
+      "total_saves",
+      "total_shots",
+      "total_tackles",
+      "xg",
+      "yellow_cards"
+    ]
+  },
+  "route_status": {
+    "incidents": "http_ok",
+    "commentary": "http_ok",
+    "heatmaps": "http_ok",
+    "availability": "http_ok"
+  },
+  "event_detail": {
+    "id": 312897,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 65,
+    "home_team": "AS Roma",
+    "away_team_id": 68,
+    "away_team": "Fiorentina",
+    "home_coach_id": null,
+    "away_coach_id": null,
+    "home_coach": null,
+    "away_coach": null,
+    "referee_id": null,
+    "venue_id": 65,
+    "event_date": "2023-12-10T19:45:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 15,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 15",
+    "period": "",
+    "current_minute": 97,
+    "period_started_at": null,
+    "home_score": 1,
+    "away_score": 1,
+    "home_score_ht": 1,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "websocket_plus": false,
+  "live_websocket": false,
+  "data_quality_note": "Incidents/commentary are event timelines. Heatmaps are player touch coordinates only. They must not be interpreted as pass or ball-recovery action coordinates."
+}

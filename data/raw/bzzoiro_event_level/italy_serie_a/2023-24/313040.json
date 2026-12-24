@@ -1,0 +1,1476 @@
+{
+  "collection_status": "experimental_raw_capture",
+  "source": "Bzzoiro Football API v2",
+  "event_id": 313040,
+  "season": "2023-24",
+  "collected_at_utc": "2026-12-24T20:56:39.235552+00:00",
+  "fixture": {
+    "id": 313040,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 62,
+    "home_team": "SSC Napoli",
+    "away_team_id": 71,
+    "away_team": "Atalanta",
+    "home_coach_id": 483,
+    "away_coach_id": 313,
+    "home_coach": {
+      "id": 483,
+      "name": "Massimiliano Allegri",
+      "short_name": "M. Allegri",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "4-3-3",
+      "pressing_intensity": 0.38,
+      "defensive_line": "mid",
+      "top_styles": [
+        "tiki_taka",
+        "false_9"
+      ]
+    },
+    "away_coach": {
+      "id": 313,
+      "name": "Maurizio Sarri",
+      "short_name": "M. Sarri",
+      "country": "Italy",
+      "tactical_profile": "attacking",
+      "preferred_formation": "4-2-3-1",
+      "pressing_intensity": 0.372,
+      "defensive_line": "high",
+      "top_styles": [
+        "ball_dominant",
+        "tiki_taka"
+      ]
+    },
+    "referee_id": 2414,
+    "venue_id": 62,
+    "event_date": "2024-03-30T11:30:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 30,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 30",
+    "period": "",
+    "current_minute": 95,
+    "period_started_at": null,
+    "home_score": 0,
+    "away_score": 3,
+    "home_score_ht": 0,
+    "away_score_ht": 2,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "incidents": {
+    "event_id": 313040,
+    "incidents": [
+      {
+        "text": "FT",
+        "type": "period",
+        "minute": 90,
+        "is_live": false,
+        "away_score": 3,
+        "home_score": 0
+      },
+      {
+        "type": "injuryTime",
+        "length": 5,
+        "minute": 90
+      },
+      {
+        "type": "goal",
+        "assist": "M. Ruggeri",
+        "minute": 88,
+        "player": "T. Koopmeiners",
+        "is_home": false,
+        "goal_type": "regular",
+        "player_id": 2178,
+        "added_time": null,
+        "away_score": 3,
+        "home_score": 0
+      },
+      {
+        "type": "card",
+        "minute": 84,
+        "player": "G. Di Lorenzo",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 1086,
+        "added_time": null
+      },
+      {
+        "type": "card",
+        "minute": 82,
+        "player": "T. Koopmeiners",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 2178,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 75,
+        "is_home": true,
+        "player_in": "G. Simeone",
+        "added_time": null,
+        "player_out": "F. Anguissa",
+        "player_in_id": 4080,
+        "player_out_id": 4034
+      },
+      {
+        "type": "substitution",
+        "minute": 71,
+        "is_home": false,
+        "player_in": "R. Tolói",
+        "added_time": null,
+        "player_out": "G. Scalvini",
+        "player_in_id": 139,
+        "player_out_id": 4038
+      },
+      {
+        "type": "substitution",
+        "minute": 67,
+        "is_home": false,
+        "player_in": "B. Djimsiti",
+        "added_time": null,
+        "player_out": "S. Kolašinac",
+        "player_in_id": 1300,
+        "player_out_id": 1312
+      },
+      {
+        "type": "substitution",
+        "minute": 67,
+        "is_home": true,
+        "player_in": "J. Lindstrøm",
+        "added_time": null,
+        "player_out": "M. Politano",
+        "player_in_id": 4745,
+        "player_out_id": 1093
+      },
+      {
+        "type": "substitution",
+        "minute": 61,
+        "is_home": false,
+        "player_in": "T. Koopmeiners",
+        "added_time": null,
+        "player_out": "M. Pašalić",
+        "player_in_id": 2178,
+        "player_out_id": 1309
+      },
+      {
+        "type": "substitution",
+        "minute": 61,
+        "is_home": false,
+        "player_in": "A. Lookman",
+        "added_time": null,
+        "player_out": "G. Scamacca",
+        "player_in_id": 1306,
+        "player_out_id": 1307
+      },
+      {
+        "type": "substitution",
+        "minute": 60,
+        "is_home": false,
+        "player_in": "M. Ruggeri",
+        "added_time": null,
+        "player_out": "D. Zappacosta",
+        "player_in_id": 780,
+        "player_out_id": 1304
+      },
+      {
+        "type": "card",
+        "minute": 54,
+        "player": "S. Kolašinac",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 1312,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 46,
+        "is_home": true,
+        "player_in": "P. Zieliński",
+        "added_time": null,
+        "player_out": "H. J. Traorè",
+        "player_in_id": 1689,
+        "player_out_id": 4749
+      },
+      {
+        "type": "substitution",
+        "minute": 46,
+        "is_home": true,
+        "player_in": "C. Ngonge",
+        "added_time": null,
+        "player_out": "G. Raspadori",
+        "player_in_id": 1846,
+        "player_out_id": 782
+      },
+      {
+        "text": "HT",
+        "type": "period",
+        "minute": 45,
+        "is_live": false,
+        "away_score": 2,
+        "home_score": 0
+      },
+      {
+        "type": "goal",
+        "assist": "A. Miranchuk",
+        "minute": 45,
+        "player": "G. Scamacca",
+        "is_home": false,
+        "goal_type": "regular",
+        "player_id": 1307,
+        "added_time": null,
+        "away_score": 2,
+        "home_score": 0
+      },
+      {
+        "type": "injuryTime",
+        "length": 1,
+        "minute": 45
+      },
+      {
+        "type": "card",
+        "minute": 38,
+        "player": "V. Osimhen",
+        "reason": "Argument",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 4216,
+        "added_time": null
+      },
+      {
+        "type": "goal",
+        "assist": "M. Pašalić",
+        "minute": 26,
+        "player": "A. Miranchuk",
+        "is_home": false,
+        "goal_type": "regular",
+        "player_id": 9679,
+        "added_time": null,
+        "away_score": 1,
+        "home_score": 0
+      }
+    ]
+  },
+  "commentary": {
+    "event_id": 313040,
+    "status": "finished",
+    "has_play_by_play": false,
+    "commentary": [
+      {
+        "id": "275ba4d537711c8f",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Kick-off: SSC Napoli vs Atalanta.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "1d87b71882860a45",
+        "period": 1,
+        "minute": 3,
+        "added_time": null,
+        "second": null,
+        "type": "shot_post",
+        "team": "away",
+        "player": {
+          "id": 9679,
+          "name": "A. Miranchuk"
+        },
+        "related_player": null,
+        "text": "Off the woodwork! A. Miranchuk (Atalanta), right-footed shot on the counter. xG 0.06.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "4d97817ead27a2b7",
+        "period": 1,
+        "minute": 17,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 4216,
+          "name": "V. Osimhen"
+        },
+        "related_player": null,
+        "text": "Attempt saved. V. Osimhen (SSC Napoli), header from a corner. xG 0.10.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "a64a4e3eb8b79927",
+        "period": 1,
+        "minute": 22,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 1303,
+          "name": "M. de Roon"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. de Roon (Atalanta), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "54cea0856e3d11d0",
+        "period": 1,
+        "minute": 26,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "away",
+        "player": {
+          "id": 9679,
+          "name": "A. Miranchuk"
+        },
+        "related_player": {
+          "id": 1309,
+          "name": "M. Pašalić"
+        },
+        "text": "Goal! SSC Napoli 0-1 Atalanta. A. Miranchuk (Atalanta) scores, assisted by M. Pašalić.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "7ed1ee1c1135c768",
+        "period": 1,
+        "minute": 29,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1093,
+          "name": "M. Politano"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. M. Politano (SSC Napoli), right-footed shot. xG 0.20.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "eff6ee18a59d972a",
+        "period": 1,
+        "minute": 29,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 4216,
+          "name": "V. Osimhen"
+        },
+        "related_player": null,
+        "text": "Attempt saved. V. Osimhen (SSC Napoli), right-footed shot. xG 0.11.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "a5dcc9e6ddf13308",
+        "period": 1,
+        "minute": 32,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 9679,
+          "name": "A. Miranchuk"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Miranchuk (Atalanta), right-footed shot. xG 0.06.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "9eca95d0f7d90832",
+        "period": 1,
+        "minute": 38,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 4216,
+          "name": "V. Osimhen"
+        },
+        "related_player": null,
+        "text": "Yellow card for V. Osimhen (SSC Napoli) for argument.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "76a26efc79b987e2",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "away",
+        "player": {
+          "id": 1307,
+          "name": "G. Scamacca"
+        },
+        "related_player": {
+          "id": 9679,
+          "name": "A. Miranchuk"
+        },
+        "text": "Goal! SSC Napoli 0-2 Atalanta. G. Scamacca (Atalanta) scores, assisted by A. Miranchuk.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": true
+      },
+      {
+        "id": "ffddcfd30f870d8a",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "1 minute of added time.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "8f22f83fcdb42d35",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Half-time. SSC Napoli 0-2 Atalanta.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "f4fc89adb0ae903e",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "The second half is under way.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "f18f7050d06c63c5",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 4749,
+          "name": "H. J. Traorè"
+        },
+        "related_player": {
+          "id": 1689,
+          "name": "P. Zieliński"
+        },
+        "text": "Substitution, SSC Napoli: P. Zieliński comes on for H. J. Traorè.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "ad95bbace226beea",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 782,
+          "name": "G. Raspadori"
+        },
+        "related_player": {
+          "id": 1846,
+          "name": "C. Ngonge"
+        },
+        "text": "Substitution, SSC Napoli: C. Ngonge comes on for G. Raspadori.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "7d6d9895b135035e",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 1304,
+          "name": "D. Zappacosta"
+        },
+        "related_player": null,
+        "text": "Attempt saved. D. Zappacosta (Atalanta), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "edf0082b8b8180cc",
+        "period": 2,
+        "minute": 48,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1689,
+          "name": "P. Zieliński"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. P. Zieliński (SSC Napoli), left-footed shot. xG 0.07.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "a1648c49e62a45b3",
+        "period": 2,
+        "minute": 53,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 1302,
+          "name": "Éderson"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. Éderson (Atalanta), right-footed shot. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "ec442e9589f58320",
+        "period": 2,
+        "minute": 54,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 1312,
+          "name": "S. Kolašinac"
+        },
+        "related_player": null,
+        "text": "Yellow card for S. Kolašinac (Atalanta) for foul.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "1f827c79fd6d64c1",
+        "period": 2,
+        "minute": 54,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1846,
+          "name": "C. Ngonge"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. C. Ngonge (SSC Napoli), header. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "1b5461a98ff5e937",
+        "period": 2,
+        "minute": 55,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 4216,
+          "name": "V. Osimhen"
+        },
+        "related_player": null,
+        "text": "Attempt saved. V. Osimhen (SSC Napoli), right-footed shot. xG 0.37.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "a505b938a6edd9bd",
+        "period": 2,
+        "minute": 55,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1087,
+          "name": "S. Lobotka"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. S. Lobotka (SSC Napoli), left-footed shot. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "e4726ab98950e0ac",
+        "period": 2,
+        "minute": 55,
+        "added_time": null,
+        "second": null,
+        "type": "shot_post",
+        "team": "home",
+        "player": {
+          "id": 1689,
+          "name": "P. Zieliński"
+        },
+        "related_player": null,
+        "text": "Off the woodwork! P. Zieliński (SSC Napoli), left-footed shot. xG 0.01.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "4b592c6f09f09a28",
+        "period": 2,
+        "minute": 56,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1093,
+          "name": "M. Politano"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Politano (SSC Napoli), left-footed shot from a set piece. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "3ab3f7d2bee6fa80",
+        "period": 2,
+        "minute": 57,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1689,
+          "name": "P. Zieliński"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. P. Zieliński (SSC Napoli), right-footed shot. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "89082698fe31e42d",
+        "period": 2,
+        "minute": 60,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1304,
+          "name": "D. Zappacosta"
+        },
+        "related_player": {
+          "id": 780,
+          "name": "M. Ruggeri"
+        },
+        "text": "Substitution, Atalanta: M. Ruggeri comes on for D. Zappacosta.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "7cc898955cd402b4",
+        "period": 2,
+        "minute": 61,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1309,
+          "name": "M. Pašalić"
+        },
+        "related_player": {
+          "id": 2178,
+          "name": "T. Koopmeiners"
+        },
+        "text": "Substitution, Atalanta: T. Koopmeiners comes on for M. Pašalić.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "bd55020755436eff",
+        "period": 2,
+        "minute": 61,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1307,
+          "name": "G. Scamacca"
+        },
+        "related_player": {
+          "id": 1306,
+          "name": "A. Lookman"
+        },
+        "text": "Substitution, Atalanta: A. Lookman comes on for G. Scamacca.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "5de17b9e73cd1a5f",
+        "period": 2,
+        "minute": 62,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1846,
+          "name": "C. Ngonge"
+        },
+        "related_player": null,
+        "text": "Attempt missed. C. Ngonge (SSC Napoli), header. xG 0.06.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "83a10b811627efcb",
+        "period": 2,
+        "minute": 67,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1312,
+          "name": "S. Kolašinac"
+        },
+        "related_player": {
+          "id": 1300,
+          "name": "B. Djimsiti"
+        },
+        "text": "Substitution, Atalanta: B. Djimsiti comes on for S. Kolašinac.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "38ccd775ce8ec7b5",
+        "period": 2,
+        "minute": 67,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1093,
+          "name": "M. Politano"
+        },
+        "related_player": {
+          "id": 4745,
+          "name": "J. Lindstrøm"
+        },
+        "text": "Substitution, SSC Napoli: J. Lindstrøm comes on for M. Politano.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "b23f1224c1ceb588",
+        "period": 2,
+        "minute": 71,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 4038,
+          "name": "G. Scalvini"
+        },
+        "related_player": {
+          "id": 139,
+          "name": "R. Tolói"
+        },
+        "text": "Substitution, Atalanta: R. Tolói comes on for G. Scalvini.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "fabb2eb0c528c91f",
+        "period": 2,
+        "minute": 74,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 9679,
+          "name": "A. Miranchuk"
+        },
+        "related_player": null,
+        "text": "Attempt saved. A. Miranchuk (Atalanta), left-footed shot. xG 0.05.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "b787af46e7815c14",
+        "period": 2,
+        "minute": 75,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 4034,
+          "name": "F. Anguissa"
+        },
+        "related_player": {
+          "id": 4080,
+          "name": "G. Simeone"
+        },
+        "text": "Substitution, SSC Napoli: G. Simeone comes on for F. Anguissa.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "95d50065791f2cad",
+        "period": 2,
+        "minute": 75,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1100,
+          "name": "J. Jesus"
+        },
+        "related_player": null,
+        "text": "Attempt missed. J. Jesus (SSC Napoli), header from a corner. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "9740049d56ee7e18",
+        "period": 2,
+        "minute": 75,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 4216,
+          "name": "V. Osimhen"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. V. Osimhen (SSC Napoli), right-footed shot. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "862df5c46519e931",
+        "period": 2,
+        "minute": 78,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 1306,
+          "name": "A. Lookman"
+        },
+        "related_player": null,
+        "text": "Attempt saved. A. Lookman (Atalanta), right-footed shot. xG 0.07.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "8bdc2e32029e63ff",
+        "period": 2,
+        "minute": 79,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 4745,
+          "name": "J. Lindstrøm"
+        },
+        "related_player": null,
+        "text": "Attempt missed. J. Lindstrøm (SSC Napoli), right-footed shot. xG 0.01.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "e95acbff30d661b7",
+        "period": 2,
+        "minute": 79,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 4216,
+          "name": "V. Osimhen"
+        },
+        "related_player": null,
+        "text": "Attempt saved. V. Osimhen (SSC Napoli), right-footed shot. xG 0.13.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "9f99484dfca7c830",
+        "period": 2,
+        "minute": 80,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 1303,
+          "name": "M. de Roon"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. de Roon (Atalanta), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "e2e1162fc78accbe",
+        "period": 2,
+        "minute": 81,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 4216,
+          "name": "V. Osimhen"
+        },
+        "related_player": null,
+        "text": "Attempt saved. V. Osimhen (SSC Napoli), left-footed shot. xG 0.26.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "11a8f32c5f8f8903",
+        "period": 2,
+        "minute": 82,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 2178,
+          "name": "T. Koopmeiners"
+        },
+        "related_player": null,
+        "text": "Yellow card for T. Koopmeiners (Atalanta) for foul.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "6d65672feb5103d7",
+        "period": 2,
+        "minute": 83,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 4080,
+          "name": "G. Simeone"
+        },
+        "related_player": null,
+        "text": "Attempt missed. G. Simeone (SSC Napoli), header from a set piece. xG 0.14.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "7026eaf46d097a7e",
+        "period": 2,
+        "minute": 84,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 1086,
+          "name": "G. Di Lorenzo"
+        },
+        "related_player": null,
+        "text": "Yellow card for G. Di Lorenzo (SSC Napoli) for foul.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "7e2cbf482e002f15",
+        "period": 2,
+        "minute": 85,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1086,
+          "name": "G. Di Lorenzo"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. G. Di Lorenzo (SSC Napoli), right-footed shot from a corner. xG 0.01.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "a4846ea56a838600",
+        "period": 2,
+        "minute": 88,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "away",
+        "player": {
+          "id": 2178,
+          "name": "T. Koopmeiners"
+        },
+        "related_player": {
+          "id": null,
+          "name": "M. Ruggeri"
+        },
+        "text": "Goal! SSC Napoli 0-3 Atalanta. T. Koopmeiners (Atalanta) scores, assisted by M. Ruggeri.",
+        "score": {
+          "home": 0,
+          "away": 3
+        },
+        "important": true
+      },
+      {
+        "id": "c9bc091a6b24647d",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1086,
+          "name": "G. Di Lorenzo"
+        },
+        "related_player": null,
+        "text": "Attempt missed. G. Di Lorenzo (SSC Napoli), right-footed shot. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 3
+        },
+        "important": false
+      },
+      {
+        "id": "d48cecdd027b4953",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "5 minutes of added time.",
+        "score": {
+          "home": 0,
+          "away": 3
+        },
+        "important": false
+      },
+      {
+        "id": "05a28ce219212b49",
+        "period": 2,
+        "minute": 90,
+        "added_time": 1,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1087,
+          "name": "S. Lobotka"
+        },
+        "related_player": null,
+        "text": "Attempt missed. S. Lobotka (SSC Napoli), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 3
+        },
+        "important": false
+      },
+      {
+        "id": "d1ebfd0c5c82e38d",
+        "period": 2,
+        "minute": 90,
+        "added_time": 3,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 1302,
+          "name": "Éderson"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. Éderson (Atalanta), right-footed shot. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 3
+        },
+        "important": false
+      },
+      {
+        "id": "ca4c3daa465d6603",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Full-time. SSC Napoli 0-3 Atalanta.",
+        "score": {
+          "home": 0,
+          "away": 3
+        },
+        "important": true
+      }
+    ]
+  },
+  "heatmaps": {
+    "event_id": 313040,
+    "count": 0,
+    "heatmaps": []
+  },
+  "availability": {
+    "event_id": 313040,
+    "status": "finished",
+    "lineup_status": "confirmed",
+    "available": {
+      "stats": true,
+      "lineups": true,
+      "incidents": true,
+      "shotmap": true,
+      "xg": true,
+      "momentum": true,
+      "average_positions": true,
+      "player_stats": true,
+      "prediction": false,
+      "broadcasts": false
+    },
+    "stat_keys": [
+      "accurate_passes",
+      "aerial_duels",
+      "ball_possession",
+      "big_chances",
+      "big_chances_missed",
+      "big_chances_scored",
+      "blocked_shots",
+      "clearances",
+      "corner_kicks",
+      "crosses",
+      "dispossessed",
+      "dribbles",
+      "duels",
+      "expected_goals",
+      "expected_goals_on_target",
+      "final_third_entries",
+      "fouled_in_final_third",
+      "fouls",
+      "free_kicks",
+      "goal_kicks",
+      "goalkeeper_saves",
+      "goals_prevented",
+      "ground_duels",
+      "hit_woodwork",
+      "interceptions",
+      "long_balls",
+      "offsides",
+      "pass_accuracy_pct",
+      "passes",
+      "recoveries",
+      "red_cards",
+      "shots_inside_box",
+      "shots_off_target",
+      "shots_on_target",
+      "shots_outside_box",
+      "tackles",
+      "tackles_won",
+      "through_balls",
+      "throw_ins",
+      "total_saves",
+      "total_shots",
+      "total_tackles",
+      "xg",
+      "yellow_cards"
+    ]
+  },
+  "route_status": {
+    "incidents": "http_ok",
+    "commentary": "http_ok",
+    "heatmaps": "http_ok",
+    "availability": "http_ok"
+  },
+  "event_detail": {
+    "id": 313040,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 62,
+    "home_team": "SSC Napoli",
+    "away_team_id": 71,
+    "away_team": "Atalanta",
+    "home_coach_id": 483,
+    "away_coach_id": 313,
+    "home_coach": {
+      "id": 483,
+      "name": "Massimiliano Allegri",
+      "short_name": "M. Allegri",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "4-3-3",
+      "pressing_intensity": 0.38,
+      "defensive_line": "mid",
+      "top_styles": [
+        "tiki_taka",
+        "false_9"
+      ]
+    },
+    "away_coach": {
+      "id": 313,
+      "name": "Maurizio Sarri",
+      "short_name": "M. Sarri",
+      "country": "Italy",
+      "tactical_profile": "attacking",
+      "preferred_formation": "4-2-3-1",
+      "pressing_intensity": 0.372,
+      "defensive_line": "high",
+      "top_styles": [
+        "ball_dominant",
+        "tiki_taka"
+      ]
+    },
+    "referee_id": 2414,
+    "venue_id": 62,
+    "event_date": "2024-03-30T11:30:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 30,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 30",
+    "period": "",
+    "current_minute": 95,
+    "period_started_at": null,
+    "home_score": 0,
+    "away_score": 3,
+    "home_score_ht": 0,
+    "away_score_ht": 2,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "websocket_plus": false,
+  "live_websocket": false,
+  "data_quality_note": "Incidents/commentary are event timelines. Heatmaps are player touch coordinates only. They must not be interpreted as pass or ball-recovery action coordinates."
+}

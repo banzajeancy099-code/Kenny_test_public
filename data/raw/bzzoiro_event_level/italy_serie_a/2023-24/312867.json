@@ -1,0 +1,1261 @@
+{
+  "collection_status": "experimental_raw_capture",
+  "source": "Bzzoiro Football API v2",
+  "event_id": 312867,
+  "season": "2023-24",
+  "collected_at_utc": "2026-12-24T20:45:31.008040+00:00",
+  "fixture": {
+    "id": 312867,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 75,
+    "home_team": "Udinese",
+    "away_team_id": 71,
+    "away_team": "Atalanta",
+    "home_coach_id": null,
+    "away_coach_id": null,
+    "home_coach": null,
+    "away_coach": null,
+    "referee_id": null,
+    "venue_id": 74,
+    "event_date": "2023-11-12T14:00:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 12,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 12",
+    "period": "",
+    "current_minute": 95,
+    "period_started_at": null,
+    "home_score": 1,
+    "away_score": 1,
+    "home_score_ht": 1,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "incidents": {
+    "event_id": 312867,
+    "incidents": [
+      {
+        "text": "FT",
+        "type": "period",
+        "minute": 90,
+        "is_live": false,
+        "away_score": 1,
+        "home_score": 1
+      },
+      {
+        "type": "goal",
+        "assist": "D. Zappacosta",
+        "minute": 90,
+        "player": "Éderson",
+        "is_home": false,
+        "goal_type": "regular",
+        "player_id": 1302,
+        "added_time": 2,
+        "away_score": 1,
+        "home_score": 1
+      },
+      {
+        "type": "injuryTime",
+        "length": 5,
+        "minute": 90
+      },
+      {
+        "type": "card",
+        "minute": 89,
+        "player": "M. de Roon",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 1303,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 83,
+        "is_home": false,
+        "player_in": "D. Zappacosta",
+        "added_time": null,
+        "player_out": "E. Holm",
+        "player_in_id": 1304,
+        "player_out_id": 960
+      },
+      {
+        "type": "substitution",
+        "minute": 83,
+        "is_home": true,
+        "player_in": "L. Lucca",
+        "added_time": null,
+        "player_out": "I. Success",
+        "player_in_id": 1095,
+        "player_out_id": 119300
+      },
+      {
+        "type": "substitution",
+        "minute": 83,
+        "is_home": true,
+        "player_in": "F. Thauvin",
+        "added_time": null,
+        "player_out": "L. Samardžić",
+        "player_in_id": 1414,
+        "player_out_id": 1319
+      },
+      {
+        "type": "substitution",
+        "minute": 82,
+        "is_home": true,
+        "player_in": "H. Kamara",
+        "added_time": null,
+        "player_out": "J. Zemura",
+        "player_in_id": 3919,
+        "player_out_id": 2570
+      },
+      {
+        "type": "card",
+        "minute": 77,
+        "player": "J. Bijol",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 364,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 77,
+        "is_home": true,
+        "player_in": "T. Kristensen",
+        "added_time": null,
+        "player_out": "J. Ferreira",
+        "player_in_id": 4621,
+        "player_out_id": 29221
+      },
+      {
+        "type": "substitution",
+        "minute": 71,
+        "is_home": true,
+        "player_in": "S. Lovrić",
+        "added_time": null,
+        "player_out": "M. Payero",
+        "player_in_id": 2584,
+        "player_out_id": 976
+      },
+      {
+        "type": "substitution",
+        "minute": 65,
+        "is_home": false,
+        "player_in": "N. Zortea",
+        "added_time": null,
+        "player_out": "M. Bakker",
+        "player_in_id": 947,
+        "player_out_id": 9033
+      },
+      {
+        "type": "card",
+        "minute": 58,
+        "player": "T. Koopmeiners",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 2178,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 51,
+        "is_home": false,
+        "player_in": "E. Holm",
+        "added_time": null,
+        "player_out": "H. Hateboer",
+        "player_in_id": 960,
+        "player_out_id": 1108
+      },
+      {
+        "type": "substitution",
+        "minute": 46,
+        "is_home": false,
+        "player_in": "G. Scamacca",
+        "added_time": null,
+        "player_out": "L. Muriel",
+        "player_in_id": 1307,
+        "player_out_id": 9577
+      },
+      {
+        "type": "substitution",
+        "minute": 46,
+        "is_home": false,
+        "player_in": "A. Lookman",
+        "added_time": null,
+        "player_out": "M. Pašalić",
+        "player_in_id": 1306,
+        "player_out_id": 1309
+      },
+      {
+        "text": "HT",
+        "type": "period",
+        "minute": 45,
+        "is_live": false,
+        "away_score": 0,
+        "home_score": 1
+      },
+      {
+        "type": "injuryTime",
+        "length": 2,
+        "minute": 45
+      },
+      {
+        "type": "goal",
+        "assist": "L. Samardžić",
+        "minute": 44,
+        "player": "Walace",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 1864,
+        "added_time": null,
+        "away_score": 0,
+        "home_score": 1
+      },
+      {
+        "type": "card",
+        "minute": 41,
+        "player": "J. Ferreira",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 29221,
+        "added_time": null
+      },
+      {
+        "type": "card",
+        "minute": 37,
+        "player": "H. Hateboer",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 1108,
+        "added_time": null
+      },
+      {
+        "type": "penalty_missed",
+        "minute": 31,
+        "player": "I. Success",
+        "reason": "post",
+        "is_home": true,
+        "player_id": 119300,
+        "added_time": null
+      }
+    ]
+  },
+  "commentary": {
+    "event_id": 312867,
+    "status": "finished",
+    "has_play_by_play": false,
+    "commentary": [
+      {
+        "id": "275ba4d537711c8f",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Kick-off: Udinese vs Atalanta.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "28fa6aa2e00b5ddb",
+        "period": 1,
+        "minute": 5,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 1302,
+          "name": "Éderson"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. Éderson (Atalanta), header from a corner. xG 0.01.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "3e589affa9ba9340",
+        "period": 1,
+        "minute": 8,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 364,
+          "name": "J. Bijol"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. J. Bijol (Udinese), header from a set piece. xG 0.26.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "3b801f6881736878",
+        "period": 1,
+        "minute": 16,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1864,
+          "name": "Walace"
+        },
+        "related_player": null,
+        "text": "Attempt missed. Walace (Udinese), right-footed shot. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "29ba58fe38ca237a",
+        "period": 1,
+        "minute": 18,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 1312,
+          "name": "S. Kolašinac"
+        },
+        "related_player": null,
+        "text": "Attempt saved. S. Kolašinac (Atalanta), header from a set piece. xG 0.29.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "7b9014a6094e4745",
+        "period": 1,
+        "minute": 26,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 976,
+          "name": "M. Payero"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. M. Payero (Udinese), right-footed shot from a corner. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "54f4ffb777b34aea",
+        "period": 1,
+        "minute": 31,
+        "added_time": null,
+        "second": null,
+        "type": "penalty_missed",
+        "team": "home",
+        "player": {
+          "id": 119300,
+          "name": "I. Success"
+        },
+        "related_player": null,
+        "text": "Penalty missed! I. Success (Udinese), off the woodwork.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "12b61bce5bea7705",
+        "period": 1,
+        "minute": 37,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 1108,
+          "name": "H. Hateboer"
+        },
+        "related_player": null,
+        "text": "Yellow card for H. Hateboer (Atalanta) for foul.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "201102579ee64746",
+        "period": 1,
+        "minute": 39,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 1319,
+          "name": "L. Samardžić"
+        },
+        "related_player": null,
+        "text": "Attempt saved. L. Samardžić (Udinese), left-footed shot from a corner. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "180b5b8c01c9cc1c",
+        "period": 1,
+        "minute": 41,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 29221,
+          "name": "J. Ferreira"
+        },
+        "related_player": null,
+        "text": "Yellow card for J. Ferreira (Udinese) for foul.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "33763170c8900bfd",
+        "period": 1,
+        "minute": 44,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 1864,
+          "name": "Walace"
+        },
+        "related_player": {
+          "id": 1319,
+          "name": "L. Samardžić"
+        },
+        "text": "Goal! Udinese 1-0 Atalanta. Walace (Udinese) scores, assisted by L. Samardžić.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "eb821333e57c0c0e",
+        "period": 1,
+        "minute": 44,
+        "added_time": null,
+        "second": null,
+        "type": "shot_post",
+        "team": "home",
+        "player": {
+          "id": 1319,
+          "name": "L. Samardžić"
+        },
+        "related_player": null,
+        "text": "Off the woodwork! L. Samardžić (Udinese), left-footed shot. xG 0.01.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ffddcfd30f870d8a",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "2 minutes of added time.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ec46db1d113431fe",
+        "period": 1,
+        "minute": 45,
+        "added_time": 3,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 9679,
+          "name": "A. Miranchuk"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Miranchuk (Atalanta), shot from a set piece. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8f22f83fcdb42d35",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Half-time. Udinese 1-0 Atalanta.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f4fc89adb0ae903e",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "The second half is under way.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "52edcb9165db9336",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 9577,
+          "name": "L. Muriel"
+        },
+        "related_player": {
+          "id": 1307,
+          "name": "G. Scamacca"
+        },
+        "text": "Substitution, Atalanta: G. Scamacca comes on for L. Muriel.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d061e3bf7982daee",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1309,
+          "name": "M. Pašalić"
+        },
+        "related_player": {
+          "id": 1306,
+          "name": "A. Lookman"
+        },
+        "text": "Substitution, Atalanta: A. Lookman comes on for M. Pašalić.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "9a715217ed4317f8",
+        "period": 2,
+        "minute": 48,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 2570,
+          "name": "J. Zemura"
+        },
+        "related_player": null,
+        "text": "Attempt saved. J. Zemura (Udinese), left-footed shot. xG 0.11.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "2f486b6c51c00981",
+        "period": 2,
+        "minute": 51,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1108,
+          "name": "H. Hateboer"
+        },
+        "related_player": {
+          "id": 960,
+          "name": "E. Holm"
+        },
+        "text": "Substitution, Atalanta: E. Holm comes on for H. Hateboer.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "3690153d3ce2ea6f",
+        "period": 2,
+        "minute": 51,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 976,
+          "name": "M. Payero"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. M. Payero (Udinese), right-footed shot from a corner. xG 0.07.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ec1954557a9c7079",
+        "period": 2,
+        "minute": 57,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 976,
+          "name": "M. Payero"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Payero (Udinese), right-footed shot from a set piece. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "1c0141f6ff668631",
+        "period": 2,
+        "minute": 58,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 2178,
+          "name": "T. Koopmeiners"
+        },
+        "related_player": null,
+        "text": "Yellow card for T. Koopmeiners (Atalanta) for foul.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "23608232407f76cd",
+        "period": 2,
+        "minute": 58,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 9033,
+          "name": "M. Bakker"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. M. Bakker (Atalanta), left-footed shot. xG 0.04.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "4dc94f75a22d6ada",
+        "period": 2,
+        "minute": 61,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 11178,
+          "name": "R. Pereyra"
+        },
+        "related_player": null,
+        "text": "Attempt saved. R. Pereyra (Udinese), left-footed shot. xG 0.08.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "41a4ce6cef8c648c",
+        "period": 2,
+        "minute": 64,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 1306,
+          "name": "A. Lookman"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Lookman (Atalanta), right-footed shot. xG 0.20.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d08f9e1a1530d033",
+        "period": 2,
+        "minute": 65,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 9033,
+          "name": "M. Bakker"
+        },
+        "related_player": {
+          "id": 947,
+          "name": "N. Zortea"
+        },
+        "text": "Substitution, Atalanta: N. Zortea comes on for M. Bakker.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "e34a530e50cc0583",
+        "period": 2,
+        "minute": 71,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 976,
+          "name": "M. Payero"
+        },
+        "related_player": {
+          "id": 2584,
+          "name": "S. Lovrić"
+        },
+        "text": "Substitution, Udinese: S. Lovrić comes on for M. Payero.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "6bb1921c00211653",
+        "period": 2,
+        "minute": 77,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 364,
+          "name": "J. Bijol"
+        },
+        "related_player": null,
+        "text": "Yellow card for J. Bijol (Udinese) for foul.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "22567c6daa640d97",
+        "period": 2,
+        "minute": 77,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 29221,
+          "name": "J. Ferreira"
+        },
+        "related_player": {
+          "id": 4621,
+          "name": "T. Kristensen"
+        },
+        "text": "Substitution, Udinese: T. Kristensen comes on for J. Ferreira.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d936282c7b218c01",
+        "period": 2,
+        "minute": 77,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 2584,
+          "name": "S. Lovrić"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. S. Lovrić (Udinese), left-footed shot from a set piece. xG 0.01.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "3d13344e19bf2c4b",
+        "period": 2,
+        "minute": 77,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 11178,
+          "name": "R. Pereyra"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. R. Pereyra (Udinese), left-footed shot from a set piece. xG 0.04.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "b0798dcc10c064f3",
+        "period": 2,
+        "minute": 78,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 1307,
+          "name": "G. Scamacca"
+        },
+        "related_player": null,
+        "text": "Attempt missed. G. Scamacca (Atalanta), right-footed shot. xG 0.10.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "a3f7a34fa7802265",
+        "period": 2,
+        "minute": 82,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 2570,
+          "name": "J. Zemura"
+        },
+        "related_player": {
+          "id": 3919,
+          "name": "H. Kamara"
+        },
+        "text": "Substitution, Udinese: H. Kamara comes on for J. Zemura.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "2ef10ea1b810563a",
+        "period": 2,
+        "minute": 83,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 960,
+          "name": "E. Holm"
+        },
+        "related_player": {
+          "id": 1304,
+          "name": "D. Zappacosta"
+        },
+        "text": "Substitution, Atalanta: D. Zappacosta comes on for E. Holm.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "4e5c9481abbc00d7",
+        "period": 2,
+        "minute": 83,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 119300,
+          "name": "I. Success"
+        },
+        "related_player": {
+          "id": 1095,
+          "name": "L. Lucca"
+        },
+        "text": "Substitution, Udinese: L. Lucca comes on for I. Success.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "b6c2e4155063fb5e",
+        "period": 2,
+        "minute": 83,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1319,
+          "name": "L. Samardžić"
+        },
+        "related_player": {
+          "id": 1414,
+          "name": "F. Thauvin"
+        },
+        "text": "Substitution, Udinese: F. Thauvin comes on for L. Samardžić.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8e4a4c5847b8ea24",
+        "period": 2,
+        "minute": 89,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 1303,
+          "name": "M. de Roon"
+        },
+        "related_player": null,
+        "text": "Yellow card for M. de Roon (Atalanta) for foul.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d48cecdd027b4953",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "5 minutes of added time.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "728463a01ab81e0e",
+        "period": 2,
+        "minute": 90,
+        "added_time": 2,
+        "second": null,
+        "type": "goal",
+        "team": "away",
+        "player": {
+          "id": 1302,
+          "name": "Éderson"
+        },
+        "related_player": {
+          "id": null,
+          "name": "D. Zappacosta"
+        },
+        "text": "Goal! Udinese 1-1 Atalanta. Éderson (Atalanta) scores, assisted by D. Zappacosta.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "56350bf30df8a5b7",
+        "period": 2,
+        "minute": 90,
+        "added_time": 4,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 1306,
+          "name": "A. Lookman"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Lookman (Atalanta), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "ca4c3daa465d6603",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Full-time. Udinese 1-1 Atalanta.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": true
+      }
+    ]
+  },
+  "heatmaps": {
+    "event_id": 312867,
+    "count": 0,
+    "heatmaps": []
+  },
+  "availability": {
+    "event_id": 312867,
+    "status": "finished",
+    "lineup_status": "confirmed",
+    "available": {
+      "stats": true,
+      "lineups": true,
+      "incidents": true,
+      "shotmap": true,
+      "xg": true,
+      "momentum": true,
+      "average_positions": true,
+      "player_stats": true,
+      "prediction": false,
+      "broadcasts": false
+    },
+    "stat_keys": [
+      "accurate_passes",
+      "aerial_duels",
+      "ball_possession",
+      "big_chances",
+      "big_chances_missed",
+      "big_chances_scored",
+      "blocked_shots",
+      "clearances",
+      "corner_kicks",
+      "crosses",
+      "dispossessed",
+      "dribbles",
+      "duels",
+      "expected_goals",
+      "expected_goals_on_target",
+      "final_third_entries",
+      "fouled_in_final_third",
+      "fouls",
+      "free_kicks",
+      "goal_kicks",
+      "goalkeeper_saves",
+      "goals_prevented",
+      "ground_duels",
+      "hit_woodwork",
+      "interceptions",
+      "long_balls",
+      "offsides",
+      "pass_accuracy_pct",
+      "passes",
+      "recoveries",
+      "red_cards",
+      "shots_inside_box",
+      "shots_off_target",
+      "shots_on_target",
+      "shots_outside_box",
+      "tackles",
+      "tackles_won",
+      "through_balls",
+      "throw_ins",
+      "total_saves",
+      "total_shots",
+      "total_tackles",
+      "xg",
+      "yellow_cards"
+    ]
+  },
+  "route_status": {
+    "incidents": "http_ok",
+    "commentary": "http_ok",
+    "heatmaps": "http_ok",
+    "availability": "http_ok"
+  },
+  "event_detail": {
+    "id": 312867,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 75,
+    "home_team": "Udinese",
+    "away_team_id": 71,
+    "away_team": "Atalanta",
+    "home_coach_id": null,
+    "away_coach_id": null,
+    "home_coach": null,
+    "away_coach": null,
+    "referee_id": null,
+    "venue_id": 74,
+    "event_date": "2023-11-12T14:00:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 12,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 12",
+    "period": "",
+    "current_minute": 95,
+    "period_started_at": null,
+    "home_score": 1,
+    "away_score": 1,
+    "home_score_ht": 1,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "websocket_plus": false,
+  "live_websocket": false,
+  "data_quality_note": "Incidents/commentary are event timelines. Heatmaps are player touch coordinates only. They must not be interpreted as pass or ball-recovery action coordinates."
+}

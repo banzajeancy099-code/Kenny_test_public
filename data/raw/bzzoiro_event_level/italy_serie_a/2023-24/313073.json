@@ -1,0 +1,1396 @@
+{
+  "collection_status": "experimental_raw_capture",
+  "source": "Bzzoiro Football API v2",
+  "event_id": 313073,
+  "season": "2023-24",
+  "collected_at_utc": "2026-12-24T20:58:34.138019+00:00",
+  "fixture": {
+    "id": 313073,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 76,
+    "home_team": "Hellas Verona",
+    "away_team_id": 75,
+    "away_team": "Udinese",
+    "home_coach_id": 1912,
+    "away_coach_id": 4726,
+    "home_coach": {
+      "id": 1912,
+      "name": "Marco Baroni",
+      "short_name": "M. Baroni",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "4-2-3-1",
+      "pressing_intensity": 0.47,
+      "defensive_line": "mid",
+      "top_styles": [
+        "terrorist_fb",
+        "anti_football"
+      ]
+    },
+    "away_coach": {
+      "id": 4726,
+      "name": "Paolo Zanetti",
+      "short_name": "P. Zanetti",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-5-2",
+      "pressing_intensity": 0.402,
+      "defensive_line": "low",
+      "top_styles": [
+        "park_the_bus",
+        "low_block"
+      ]
+    },
+    "referee_id": 1761,
+    "venue_id": 75,
+    "event_date": "2024-04-20T18:45:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 33,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 33",
+    "period": "",
+    "current_minute": 93,
+    "period_started_at": null,
+    "home_score": 1,
+    "away_score": 0,
+    "home_score_ht": 0,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "incidents": {
+    "event_id": 313073,
+    "incidents": [
+      {
+        "text": "FT",
+        "type": "period",
+        "minute": 90,
+        "is_live": false,
+        "away_score": 0,
+        "home_score": 1
+      },
+      {
+        "type": "goal",
+        "assist": "O. Duda",
+        "minute": 90,
+        "player": "D. Coppola",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 499,
+        "added_time": 3,
+        "away_score": 0,
+        "home_score": 1
+      },
+      {
+        "type": "substitution",
+        "minute": 90,
+        "is_home": false,
+        "player_in": "I. Success",
+        "added_time": 2,
+        "player_out": "L. Lucca",
+        "player_in_id": 119300,
+        "player_out_id": 1095
+      },
+      {
+        "type": "injuryTime",
+        "length": 3,
+        "minute": 90
+      },
+      {
+        "type": "substitution",
+        "minute": 83,
+        "is_home": true,
+        "player_in": "O. Duda",
+        "added_time": null,
+        "player_out": "S. Serdar",
+        "player_in_id": 8042,
+        "player_out_id": 4326
+      },
+      {
+        "type": "substitution",
+        "minute": 83,
+        "is_home": true,
+        "player_in": "T. Suslov",
+        "added_time": null,
+        "player_out": "J. Cabal",
+        "player_in_id": 12069,
+        "player_out_id": 2189
+      },
+      {
+        "type": "substitution",
+        "minute": 81,
+        "is_home": false,
+        "player_in": "J. Ferreira",
+        "added_time": null,
+        "player_out": "K. Ehizibue",
+        "player_in_id": 29221,
+        "player_out_id": 2575
+      },
+      {
+        "type": "substitution",
+        "minute": 77,
+        "is_home": true,
+        "player_in": "R. Vinagre",
+        "added_time": null,
+        "player_out": "D. Lazović",
+        "player_in_id": 12602,
+        "player_out_id": 98489
+      },
+      {
+        "type": "substitution",
+        "minute": 59,
+        "is_home": true,
+        "player_in": "F. Bonazzoli",
+        "added_time": null,
+        "player_out": "D. Silva",
+        "player_in_id": 979,
+        "player_out_id": 3260
+      },
+      {
+        "type": "substitution",
+        "minute": 59,
+        "is_home": true,
+        "player_in": "K. Świderski",
+        "added_time": null,
+        "player_out": "S. Mitrović",
+        "player_in_id": 2950,
+        "player_out_id": 4868
+      },
+      {
+        "text": "HT",
+        "type": "period",
+        "minute": 45,
+        "is_live": false,
+        "away_score": 0,
+        "home_score": 0
+      },
+      {
+        "type": "card",
+        "minute": 29,
+        "player": "L. Samardžić",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 1319,
+        "added_time": null
+      },
+      {
+        "type": "card",
+        "minute": 16,
+        "player": "Walace",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 1864,
+        "added_time": null
+      },
+      {
+        "type": "card",
+        "minute": 14,
+        "player": "J. Cabal",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 2189,
+        "added_time": null
+      },
+      {
+        "type": "card",
+        "minute": 13,
+        "player": "S. Serdar",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 4326,
+        "added_time": null
+      }
+    ]
+  },
+  "commentary": {
+    "event_id": 313073,
+    "status": "finished",
+    "has_play_by_play": false,
+    "commentary": [
+      {
+        "id": "275ba4d537711c8f",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Kick-off: Hellas Verona vs Udinese.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "c14f19c788e84f2c",
+        "period": 1,
+        "minute": 5,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 976,
+          "name": "M. Payero"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Payero (Udinese), left-footed shot from a set piece. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "e703a05561cb4efc",
+        "period": 1,
+        "minute": 5,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 4621,
+          "name": "T. Kristensen"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. T. Kristensen (Udinese), header from a set piece. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "64ff56610d584d13",
+        "period": 1,
+        "minute": 8,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 499,
+          "name": "D. Coppola"
+        },
+        "related_player": null,
+        "text": "Attempt missed. D. Coppola (Hellas Verona), right-footed shot from a corner. xG 0.22.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "7d7623e9d238c96d",
+        "period": 1,
+        "minute": 13,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 4326,
+          "name": "S. Serdar"
+        },
+        "related_player": null,
+        "text": "Yellow card for S. Serdar (Hellas Verona) for foul.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "396747fb7045739e",
+        "period": 1,
+        "minute": 14,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 2189,
+          "name": "J. Cabal"
+        },
+        "related_player": null,
+        "text": "Yellow card for J. Cabal (Hellas Verona) for foul.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "b1a23809fd602ca5",
+        "period": 1,
+        "minute": 16,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 1864,
+          "name": "Walace"
+        },
+        "related_player": null,
+        "text": "Yellow card for Walace (Udinese) for foul.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "23a7bc6f6b5ffb5c",
+        "period": 1,
+        "minute": 22,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2189,
+          "name": "J. Cabal"
+        },
+        "related_player": null,
+        "text": "Attempt missed. J. Cabal (Hellas Verona), header from a corner. xG 0.01.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "588d511642632b4f",
+        "period": 1,
+        "minute": 26,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 1095,
+          "name": "L. Lucca"
+        },
+        "related_player": null,
+        "text": "Attempt saved. L. Lucca (Udinese), right-footed shot from a corner. xG 0.22.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ff1d7c2c041eed72",
+        "period": 1,
+        "minute": 26,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 976,
+          "name": "M. Payero"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. M. Payero (Udinese), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f6ce00d514081366",
+        "period": 1,
+        "minute": 27,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 364,
+          "name": "J. Bijol"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. J. Bijol (Udinese), left-footed shot from a corner. xG 0.06.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "99b2b6507d87b8d0",
+        "period": 1,
+        "minute": 27,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 2575,
+          "name": "K. Ehizibue"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. K. Ehizibue (Udinese), right-footed shot from a corner. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "08404bfc5e8687ee",
+        "period": 1,
+        "minute": 29,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 1319,
+          "name": "L. Samardžić"
+        },
+        "related_player": null,
+        "text": "Yellow card for L. Samardžić (Udinese) for foul.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "c4f80ebac530239e",
+        "period": 1,
+        "minute": 33,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 1319,
+          "name": "L. Samardžić"
+        },
+        "related_player": null,
+        "text": "Attempt missed. L. Samardžić (Udinese), left-footed shot from a free kick. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "09a77f439c46e54e",
+        "period": 1,
+        "minute": 38,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 3260,
+          "name": "D. Silva"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. D. Silva (Hellas Verona), left-footed shot. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "6ee5788229ce2f23",
+        "period": 1,
+        "minute": 43,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 4735,
+          "name": "N. Pérez"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. N. Pérez (Udinese), header from a set piece. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "91727d73fc9649f1",
+        "period": 1,
+        "minute": 44,
+        "added_time": null,
+        "second": null,
+        "type": "shot_post",
+        "team": "home",
+        "player": {
+          "id": 2021,
+          "name": "T. Noslin"
+        },
+        "related_player": null,
+        "text": "Off the woodwork! T. Noslin (Hellas Verona), header from a corner. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8f22f83fcdb42d35",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Half-time. Hellas Verona 0-0 Udinese.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f4fc89adb0ae903e",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "The second half is under way.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "9baa83807f1758b7",
+        "period": 2,
+        "minute": 48,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 4326,
+          "name": "S. Serdar"
+        },
+        "related_player": null,
+        "text": "Attempt saved. S. Serdar (Hellas Verona), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "523d0275b15901a5",
+        "period": 2,
+        "minute": 49,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 1095,
+          "name": "L. Lucca"
+        },
+        "related_player": null,
+        "text": "Attempt missed. L. Lucca (Udinese), right-footed shot. xG 0.16.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "5ca5ad7a8cfb7473",
+        "period": 2,
+        "minute": 51,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 2575,
+          "name": "K. Ehizibue"
+        },
+        "related_player": null,
+        "text": "Attempt missed. K. Ehizibue (Udinese), right-footed shot. xG 0.52.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "1c3dad96509da39e",
+        "period": 2,
+        "minute": 52,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 364,
+          "name": "J. Bijol"
+        },
+        "related_player": null,
+        "text": "Attempt missed. J. Bijol (Udinese), header from a corner. xG 0.05.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "7ec3870ad945f063",
+        "period": 2,
+        "minute": 59,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 3260,
+          "name": "D. Silva"
+        },
+        "related_player": {
+          "id": 979,
+          "name": "F. Bonazzoli"
+        },
+        "text": "Substitution, Hellas Verona: F. Bonazzoli comes on for D. Silva.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "4eb009e07148f2a8",
+        "period": 2,
+        "minute": 59,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 4868,
+          "name": "S. Mitrović"
+        },
+        "related_player": {
+          "id": 2950,
+          "name": "K. Świderski"
+        },
+        "text": "Substitution, Hellas Verona: K. Świderski comes on for S. Mitrović.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "4032e4e1c80db8a6",
+        "period": 2,
+        "minute": 63,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 11178,
+          "name": "R. Pereyra"
+        },
+        "related_player": null,
+        "text": "Attempt missed. R. Pereyra (Udinese), left-footed shot from a corner. xG 0.15.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "5d0542581d2f176d",
+        "period": 2,
+        "minute": 63,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 4621,
+          "name": "T. Kristensen"
+        },
+        "related_player": null,
+        "text": "Attempt missed. T. Kristensen (Udinese), header from a corner. xG 0.06.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "17122765b55002ea",
+        "period": 2,
+        "minute": 68,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 2205,
+          "name": "M. Folorunsho"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. M. Folorunsho (Hellas Verona), right-footed shot. xG 0.01.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "3a4fc1703fdb85bf",
+        "period": 2,
+        "minute": 70,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 2189,
+          "name": "J. Cabal"
+        },
+        "related_player": null,
+        "text": "Attempt saved. J. Cabal (Hellas Verona), left-footed shot from a corner. xG 0.08.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "029de08dc299d3c4",
+        "period": 2,
+        "minute": 70,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 979,
+          "name": "F. Bonazzoli"
+        },
+        "related_player": null,
+        "text": "Attempt missed. F. Bonazzoli (Hellas Verona), right-footed shot from a corner. xG 0.05.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "950f6f427ba41c7c",
+        "period": 2,
+        "minute": 70,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 499,
+          "name": "D. Coppola"
+        },
+        "related_player": null,
+        "text": "Attempt missed. D. Coppola (Hellas Verona), header from a corner. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "67ff4708f1a93cd2",
+        "period": 2,
+        "minute": 73,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 976,
+          "name": "M. Payero"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. M. Payero (Udinese), right-footed shot. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "244bcf3718401cdf",
+        "period": 2,
+        "minute": 73,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 1864,
+          "name": "Walace"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. Walace (Udinese), left-footed shot. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "bec77c13db829c38",
+        "period": 2,
+        "minute": 73,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 2575,
+          "name": "K. Ehizibue"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. K. Ehizibue (Udinese), right-footed shot. xG 0.18.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "207a351f50519e7b",
+        "period": 2,
+        "minute": 73,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 1319,
+          "name": "L. Samardžić"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. L. Samardžić (Udinese), left-footed shot. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "0ec1eeb275c82a98",
+        "period": 2,
+        "minute": 74,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 364,
+          "name": "J. Bijol"
+        },
+        "related_player": null,
+        "text": "Attempt missed. J. Bijol (Udinese), header from a corner. xG 0.09.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "3ac061ad9e73a779",
+        "period": 2,
+        "minute": 76,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 4326,
+          "name": "S. Serdar"
+        },
+        "related_player": null,
+        "text": "Attempt saved. S. Serdar (Hellas Verona), right-footed shot. xG 0.01.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "48040f828daacde3",
+        "period": 2,
+        "minute": 76,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 979,
+          "name": "F. Bonazzoli"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. F. Bonazzoli (Hellas Verona), left-footed shot. xG 0.07.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "df2cdf276fb976c7",
+        "period": 2,
+        "minute": 77,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 98489,
+          "name": "D. Lazović"
+        },
+        "related_player": {
+          "id": 12602,
+          "name": "R. Vinagre"
+        },
+        "text": "Substitution, Hellas Verona: R. Vinagre comes on for D. Lazović.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "2ebdcf9aa4629abd",
+        "period": 2,
+        "minute": 81,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2575,
+          "name": "K. Ehizibue"
+        },
+        "related_player": {
+          "id": 29221,
+          "name": "J. Ferreira"
+        },
+        "text": "Substitution, Udinese: J. Ferreira comes on for K. Ehizibue.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "3d2324fcb1bcf783",
+        "period": 2,
+        "minute": 81,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2950,
+          "name": "K. Świderski"
+        },
+        "related_player": null,
+        "text": "Attempt missed. K. Świderski (Hellas Verona), header. xG 0.07.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f61c0b673bcbabb3",
+        "period": 2,
+        "minute": 83,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 4326,
+          "name": "S. Serdar"
+        },
+        "related_player": {
+          "id": 8042,
+          "name": "O. Duda"
+        },
+        "text": "Substitution, Hellas Verona: O. Duda comes on for S. Serdar.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8ea2b161704a8516",
+        "period": 2,
+        "minute": 83,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 2189,
+          "name": "J. Cabal"
+        },
+        "related_player": {
+          "id": 12069,
+          "name": "T. Suslov"
+        },
+        "text": "Substitution, Hellas Verona: T. Suslov comes on for J. Cabal.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f885a13d62038fb5",
+        "period": 2,
+        "minute": 87,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 2021,
+          "name": "T. Noslin"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. T. Noslin (Hellas Verona), header from a set piece. xG 0.01.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "5ebc9e72e46e6515",
+        "period": 2,
+        "minute": 88,
+        "added_time": null,
+        "second": null,
+        "type": "shot_post",
+        "team": "home",
+        "player": {
+          "id": 2205,
+          "name": "M. Folorunsho"
+        },
+        "related_player": null,
+        "text": "Off the woodwork! M. Folorunsho (Hellas Verona), header from a set piece. xG 0.05.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d48cecdd027b4953",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "3 minutes of added time.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "05a28ce219212b49",
+        "period": 2,
+        "minute": 90,
+        "added_time": 1,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2021,
+          "name": "T. Noslin"
+        },
+        "related_player": null,
+        "text": "Attempt missed. T. Noslin (Hellas Verona), header from a corner. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "33140020977e45c6",
+        "period": 2,
+        "minute": 90,
+        "added_time": 2,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1095,
+          "name": "L. Lucca"
+        },
+        "related_player": {
+          "id": 119300,
+          "name": "I. Success"
+        },
+        "text": "Substitution, Udinese: I. Success comes on for L. Lucca.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "e93c4a2c22d3d7a8",
+        "period": 2,
+        "minute": 90,
+        "added_time": 3,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 499,
+          "name": "D. Coppola"
+        },
+        "related_player": {
+          "id": null,
+          "name": "O. Duda"
+        },
+        "text": "Goal! Hellas Verona 1-0 Udinese. D. Coppola (Hellas Verona) scores, assisted by O. Duda.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "ca4c3daa465d6603",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Full-time. Hellas Verona 1-0 Udinese.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": true
+      }
+    ]
+  },
+  "heatmaps": {
+    "event_id": 313073,
+    "count": 0,
+    "heatmaps": []
+  },
+  "availability": {
+    "event_id": 313073,
+    "status": "finished",
+    "lineup_status": "confirmed",
+    "available": {
+      "stats": true,
+      "lineups": true,
+      "incidents": true,
+      "shotmap": true,
+      "xg": true,
+      "momentum": true,
+      "average_positions": true,
+      "player_stats": true,
+      "prediction": false,
+      "broadcasts": false
+    },
+    "stat_keys": [
+      "accurate_passes",
+      "aerial_duels",
+      "ball_possession",
+      "big_chances",
+      "big_chances_missed",
+      "blocked_shots",
+      "clearances",
+      "corner_kicks",
+      "crosses",
+      "dispossessed",
+      "dribbles",
+      "duels",
+      "expected_goals",
+      "expected_goals_on_target",
+      "final_third_entries",
+      "fouled_in_final_third",
+      "fouls",
+      "free_kicks",
+      "goal_kicks",
+      "goalkeeper_saves",
+      "goals_prevented",
+      "ground_duels",
+      "hit_woodwork",
+      "interceptions",
+      "long_balls",
+      "offsides",
+      "pass_accuracy_pct",
+      "passes",
+      "recoveries",
+      "red_cards",
+      "shots_inside_box",
+      "shots_off_target",
+      "shots_on_target",
+      "shots_outside_box",
+      "tackles",
+      "tackles_won",
+      "throw_ins",
+      "total_saves",
+      "total_shots",
+      "total_tackles",
+      "xg",
+      "yellow_cards"
+    ]
+  },
+  "route_status": {
+    "incidents": "http_ok",
+    "commentary": "http_ok",
+    "heatmaps": "http_ok",
+    "availability": "http_ok"
+  },
+  "event_detail": {
+    "id": 313073,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 76,
+    "home_team": "Hellas Verona",
+    "away_team_id": 75,
+    "away_team": "Udinese",
+    "home_coach_id": 1912,
+    "away_coach_id": 4726,
+    "home_coach": {
+      "id": 1912,
+      "name": "Marco Baroni",
+      "short_name": "M. Baroni",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "4-2-3-1",
+      "pressing_intensity": 0.47,
+      "defensive_line": "mid",
+      "top_styles": [
+        "terrorist_fb",
+        "anti_football"
+      ]
+    },
+    "away_coach": {
+      "id": 4726,
+      "name": "Paolo Zanetti",
+      "short_name": "P. Zanetti",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-5-2",
+      "pressing_intensity": 0.402,
+      "defensive_line": "low",
+      "top_styles": [
+        "park_the_bus",
+        "low_block"
+      ]
+    },
+    "referee_id": 1761,
+    "venue_id": 75,
+    "event_date": "2024-04-20T18:45:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 33,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 33",
+    "period": "",
+    "current_minute": 93,
+    "period_started_at": null,
+    "home_score": 1,
+    "away_score": 0,
+    "home_score_ht": 0,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "websocket_plus": false,
+  "live_websocket": false,
+  "data_quality_note": "Incidents/commentary are event timelines. Heatmaps are player touch coordinates only. They must not be interpreted as pass or ball-recovery action coordinates."
+}

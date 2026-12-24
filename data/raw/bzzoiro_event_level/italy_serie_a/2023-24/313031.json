@@ -1,0 +1,1303 @@
+{
+  "collection_status": "experimental_raw_capture",
+  "source": "Bzzoiro Football API v2",
+  "event_id": 313031,
+  "season": "2023-24",
+  "collected_at_utc": "2026-12-24T20:56:01.400197+00:00",
+  "fixture": {
+    "id": 313031,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 1286,
+    "home_team": "Monza",
+    "away_team_id": 67,
+    "away_team": "Cagliari",
+    "home_coach_id": 1917,
+    "away_coach_id": 236,
+    "home_coach": {
+      "id": 1917,
+      "name": "Ivan Jurić",
+      "short_name": "I. Jurić",
+      "country": "Croatia",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-4-2-1",
+      "pressing_intensity": 0.438,
+      "defensive_line": "mid",
+      "top_styles": [
+        "terrorist_fb",
+        "ball_dominant"
+      ]
+    },
+    "away_coach": {
+      "id": 236,
+      "name": "Fabio Pisacane",
+      "short_name": "F. Pisacane",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-5-2",
+      "pressing_intensity": 0.354,
+      "defensive_line": "mid",
+      "top_styles": [
+        "park_the_bus",
+        "terrorist_fb"
+      ]
+    },
+    "referee_id": 2378,
+    "venue_id": 751,
+    "event_date": "2024-03-16T14:00:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 29,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 29",
+    "period": "",
+    "current_minute": 95,
+    "period_started_at": null,
+    "home_score": 1,
+    "away_score": 0,
+    "home_score_ht": 1,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "incidents": {
+    "event_id": 313031,
+    "incidents": [
+      {
+        "text": "FT",
+        "type": "period",
+        "minute": 90,
+        "is_live": false,
+        "away_score": 0,
+        "home_score": 1
+      },
+      {
+        "type": "injuryTime",
+        "length": 5,
+        "minute": 90
+      },
+      {
+        "type": "substitution",
+        "minute": 88,
+        "is_home": false,
+        "player_in": "N. Viola",
+        "added_time": null,
+        "player_out": "A. Deiola",
+        "player_in_id": 64289,
+        "player_out_id": 2200
+      },
+      {
+        "type": "substitution",
+        "minute": 84,
+        "is_home": false,
+        "player_in": "K. Mutandwa",
+        "added_time": null,
+        "player_out": "E. Shomurodov",
+        "player_in_id": 17209,
+        "player_out_id": 6643
+      },
+      {
+        "type": "substitution",
+        "minute": 84,
+        "is_home": false,
+        "player_in": "P. Azzi",
+        "added_time": null,
+        "player_out": "T. Augello",
+        "player_in_id": 28566,
+        "player_out_id": 28710
+      },
+      {
+        "type": "substitution",
+        "minute": 82,
+        "is_home": true,
+        "player_in": "L. Colombo",
+        "added_time": null,
+        "player_out": "M. Đurić",
+        "player_in_id": 2597,
+        "player_out_id": 2561
+      },
+      {
+        "type": "substitution",
+        "minute": 75,
+        "is_home": true,
+        "player_in": "L. Caldirola",
+        "added_time": null,
+        "player_out": "S. Birindelli",
+        "player_in_id": 26685,
+        "player_out_id": 28565
+      },
+      {
+        "type": "substitution",
+        "minute": 74,
+        "is_home": true,
+        "player_in": "V. Carboni",
+        "added_time": null,
+        "player_out": "A. Colpani",
+        "player_in_id": 2602,
+        "player_out_id": 28556
+      },
+      {
+        "type": "card",
+        "minute": 65,
+        "player": "W. Bondo",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 974,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 63,
+        "is_home": true,
+        "player_in": "R. Gagliardini",
+        "added_time": null,
+        "player_out": "D. Mota",
+        "player_in_id": 2618,
+        "player_out_id": 28557
+      },
+      {
+        "type": "substitution",
+        "minute": 63,
+        "is_home": true,
+        "player_in": "A. Zerbin",
+        "added_time": null,
+        "player_out": "D. Maldini",
+        "player_in_id": 982,
+        "player_out_id": 1320
+      },
+      {
+        "type": "card",
+        "minute": 59,
+        "player": "A. Deiola",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 2200,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 46,
+        "is_home": false,
+        "player_in": "G. Oristanio",
+        "added_time": null,
+        "player_out": "J. Jankto",
+        "player_in_id": 2559,
+        "player_out_id": 99149
+      },
+      {
+        "type": "substitution",
+        "minute": 46,
+        "is_home": false,
+        "player_in": "M. Prati",
+        "added_time": null,
+        "player_out": "A. Makoumbou",
+        "player_in_id": 2209,
+        "player_out_id": 5729
+      },
+      {
+        "text": "HT",
+        "type": "period",
+        "minute": 45,
+        "is_live": false,
+        "away_score": 0,
+        "home_score": 1
+      },
+      {
+        "type": "injuryTime",
+        "length": 1,
+        "minute": 45
+      },
+      {
+        "type": "goal",
+        "minute": 42,
+        "player": "D. Maldini",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 1320,
+        "added_time": null,
+        "away_score": 0,
+        "home_score": 1
+      },
+      {
+        "type": "card",
+        "minute": 30,
+        "player": "A. Izzo",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 39296,
+        "added_time": null
+      }
+    ]
+  },
+  "commentary": {
+    "event_id": 313031,
+    "status": "finished",
+    "has_play_by_play": false,
+    "commentary": [
+      {
+        "id": "275ba4d537711c8f",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Kick-off: Monza vs Cagliari.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8582f00a8e687625",
+        "period": 1,
+        "minute": 2,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1320,
+          "name": "D. Maldini"
+        },
+        "related_player": null,
+        "text": "Attempt missed. D. Maldini (Monza), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "964064270ff3156d",
+        "period": 1,
+        "minute": 4,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 99149,
+          "name": "J. Jankto"
+        },
+        "related_player": null,
+        "text": "Attempt missed. J. Jankto (Cagliari), left-footed shot from a corner. xG 0.01.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "497e6fdac2747256",
+        "period": 1,
+        "minute": 7,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 8135,
+          "name": "N. Nandez"
+        },
+        "related_player": null,
+        "text": "Attempt missed. N. Nandez (Cagliari), right-footed shot. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "3d7baa14ee0aa4d3",
+        "period": 1,
+        "minute": 12,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 28557,
+          "name": "D. Mota"
+        },
+        "related_player": null,
+        "text": "Attempt missed. D. Mota (Monza), header. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "39a65e282a3248f7",
+        "period": 1,
+        "minute": 17,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 28565,
+          "name": "S. Birindelli"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. S. Birindelli (Monza), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "125654ab5257a5f8",
+        "period": 1,
+        "minute": 30,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 39296,
+          "name": "A. Izzo"
+        },
+        "related_player": null,
+        "text": "Yellow card for A. Izzo (Monza) for foul.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "33fb1091bf185e94",
+        "period": 1,
+        "minute": 31,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 29496,
+          "name": "G. Lapadula"
+        },
+        "related_player": null,
+        "text": "Attempt missed. G. Lapadula (Cagliari), left-footed shot from a free kick. xG 0.06.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "86dfeed6b40f9f6e",
+        "period": 1,
+        "minute": 35,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 8383,
+          "name": "A. Dossena"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Dossena (Cagliari), header from a corner. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "59a563a6465586e1",
+        "period": 1,
+        "minute": 35,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 29496,
+          "name": "G. Lapadula"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. G. Lapadula (Cagliari), left-footed shot. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "edb7e0505ba3e62b",
+        "period": 1,
+        "minute": 42,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 1320,
+          "name": "D. Maldini"
+        },
+        "related_player": null,
+        "text": "Goal! Monza 1-0 Cagliari. D. Maldini (Monza) scores.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "5591af9b8bbd1ddb",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 974,
+          "name": "W. Bondo"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. W. Bondo (Monza), right-footed shot. xG 0.03.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ffddcfd30f870d8a",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "1 minute of added time.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "924045c138216525",
+        "period": 1,
+        "minute": 45,
+        "added_time": 1,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 28557,
+          "name": "D. Mota"
+        },
+        "related_player": null,
+        "text": "Attempt missed. D. Mota (Monza), shot. xG 0.04.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8f22f83fcdb42d35",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Half-time. Monza 1-0 Cagliari.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f4fc89adb0ae903e",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "The second half is under way.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "e7fad6b3e9b52f76",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 99149,
+          "name": "J. Jankto"
+        },
+        "related_player": {
+          "id": 2559,
+          "name": "G. Oristanio"
+        },
+        "text": "Substitution, Cagliari: G. Oristanio comes on for J. Jankto.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "640b4b690a7b47b9",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 5729,
+          "name": "A. Makoumbou"
+        },
+        "related_player": {
+          "id": 2209,
+          "name": "M. Prati"
+        },
+        "text": "Substitution, Cagliari: M. Prati comes on for A. Makoumbou.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "6c4d377690e7c51d",
+        "period": 2,
+        "minute": 50,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 28557,
+          "name": "D. Mota"
+        },
+        "related_player": null,
+        "text": "Attempt missed. D. Mota (Monza), left-footed shot. xG 0.14.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ebf031ae7e44af27",
+        "period": 2,
+        "minute": 51,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 28556,
+          "name": "A. Colpani"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Colpani (Monza), right-footed shot. xG 0.04.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d7c487045322581c",
+        "period": 2,
+        "minute": 59,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 2200,
+          "name": "A. Deiola"
+        },
+        "related_player": null,
+        "text": "Yellow card for A. Deiola (Cagliari) for foul.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "a575de889149ab79",
+        "period": 2,
+        "minute": 63,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 28557,
+          "name": "D. Mota"
+        },
+        "related_player": {
+          "id": 2618,
+          "name": "R. Gagliardini"
+        },
+        "text": "Substitution, Monza: R. Gagliardini comes on for D. Mota.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d6dcb9bb9ff07883",
+        "period": 2,
+        "minute": 63,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1320,
+          "name": "D. Maldini"
+        },
+        "related_player": {
+          "id": 982,
+          "name": "A. Zerbin"
+        },
+        "text": "Substitution, Monza: A. Zerbin comes on for D. Maldini.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "5068698809546b90",
+        "period": 2,
+        "minute": 63,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 2200,
+          "name": "A. Deiola"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. A. Deiola (Cagliari), right-footed shot. xG 0.04.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "b46d94eeba8db51d",
+        "period": 2,
+        "minute": 64,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 7146,
+          "name": "M. Wieteska"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. M. Wieteska (Cagliari), right-footed shot from a corner. xG 0.05.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "39a40b337c4f3d92",
+        "period": 2,
+        "minute": 65,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 974,
+          "name": "W. Bondo"
+        },
+        "related_player": null,
+        "text": "Yellow card for W. Bondo (Monza) for foul.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ae60c552ead8b5a4",
+        "period": 2,
+        "minute": 67,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 28564,
+          "name": "M. Pessina"
+        },
+        "related_player": null,
+        "text": "Attempt saved. M. Pessina (Monza), header. xG 0.06.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "48ad096a81de687a",
+        "period": 2,
+        "minute": 67,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 982,
+          "name": "A. Zerbin"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. A. Zerbin (Monza), right-footed shot. xG 0.01.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "e91ac0c6e2787238",
+        "period": 2,
+        "minute": 71,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 28573,
+          "name": "A. Carboni"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. A. Carboni (Monza), header from a corner. xG 0.01.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "769236f9da8c0741",
+        "period": 2,
+        "minute": 71,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 28556,
+          "name": "A. Colpani"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. A. Colpani (Monza), left-footed shot. xG 0.09.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "b72d94021462ef06",
+        "period": 2,
+        "minute": 74,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 28556,
+          "name": "A. Colpani"
+        },
+        "related_player": {
+          "id": 2602,
+          "name": "V. Carboni"
+        },
+        "text": "Substitution, Monza: V. Carboni comes on for A. Colpani.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "4e56c249c81a385b",
+        "period": 2,
+        "minute": 75,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 28565,
+          "name": "S. Birindelli"
+        },
+        "related_player": {
+          "id": 26685,
+          "name": "L. Caldirola"
+        },
+        "text": "Substitution, Monza: L. Caldirola comes on for S. Birindelli.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "dd8631535f63df95",
+        "period": 2,
+        "minute": 79,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 29496,
+          "name": "G. Lapadula"
+        },
+        "related_player": null,
+        "text": "Attempt missed. G. Lapadula (Cagliari), header. xG 0.06.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "6f2fcb397de55c6a",
+        "period": 2,
+        "minute": 82,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 2561,
+          "name": "M. Đurić"
+        },
+        "related_player": {
+          "id": 2597,
+          "name": "L. Colombo"
+        },
+        "text": "Substitution, Monza: L. Colombo comes on for M. Đurić.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "376d1d4c14b70206",
+        "period": 2,
+        "minute": 83,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2597,
+          "name": "L. Colombo"
+        },
+        "related_player": null,
+        "text": "Attempt missed. L. Colombo (Monza), left-footed shot on the counter. xG 0.37.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f52b95ca67df35fa",
+        "period": 2,
+        "minute": 84,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 6643,
+          "name": "E. Shomurodov"
+        },
+        "related_player": {
+          "id": 17209,
+          "name": "K. Mutandwa"
+        },
+        "text": "Substitution, Cagliari: K. Mutandwa comes on for E. Shomurodov.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "a5e4ab4d3452399e",
+        "period": 2,
+        "minute": 84,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 28710,
+          "name": "T. Augello"
+        },
+        "related_player": {
+          "id": 28566,
+          "name": "P. Azzi"
+        },
+        "text": "Substitution, Cagliari: P. Azzi comes on for T. Augello.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "fdea9ff5d50402e3",
+        "period": 2,
+        "minute": 86,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 2618,
+          "name": "R. Gagliardini"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. R. Gagliardini (Monza), right-footed shot. xG 0.11.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "4118961b019ed2ba",
+        "period": 2,
+        "minute": 88,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2200,
+          "name": "A. Deiola"
+        },
+        "related_player": {
+          "id": 64289,
+          "name": "N. Viola"
+        },
+        "text": "Substitution, Cagliari: N. Viola comes on for A. Deiola.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d48cecdd027b4953",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "5 minutes of added time.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "fa01e55035864ef0",
+        "period": 2,
+        "minute": 90,
+        "added_time": 1,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 2209,
+          "name": "M. Prati"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Prati (Cagliari), right-footed shot. xG 0.03.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "5cdda961ea6d4224",
+        "period": 2,
+        "minute": 90,
+        "added_time": 3,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 2597,
+          "name": "L. Colombo"
+        },
+        "related_player": null,
+        "text": "Attempt saved. L. Colombo (Monza), left-footed shot. xG 0.03.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ed88ce811cf0c66d",
+        "period": 2,
+        "minute": 90,
+        "added_time": 6,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 8135,
+          "name": "N. Nandez"
+        },
+        "related_player": null,
+        "text": "Attempt missed. N. Nandez (Cagliari), header. xG 0.06.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ca4c3daa465d6603",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Full-time. Monza 1-0 Cagliari.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": true
+      }
+    ]
+  },
+  "heatmaps": {
+    "event_id": 313031,
+    "count": 0,
+    "heatmaps": []
+  },
+  "availability": {
+    "event_id": 313031,
+    "status": "finished",
+    "lineup_status": "confirmed",
+    "available": {
+      "stats": true,
+      "lineups": true,
+      "incidents": true,
+      "shotmap": true,
+      "xg": true,
+      "momentum": true,
+      "average_positions": true,
+      "player_stats": true,
+      "prediction": false,
+      "broadcasts": false
+    },
+    "stat_keys": [
+      "accurate_passes",
+      "aerial_duels",
+      "ball_possession",
+      "big_chances",
+      "big_chances_missed",
+      "blocked_shots",
+      "clearances",
+      "corner_kicks",
+      "crosses",
+      "dispossessed",
+      "dribbles",
+      "duels",
+      "expected_goals",
+      "expected_goals_on_target",
+      "final_third_entries",
+      "fouled_in_final_third",
+      "fouls",
+      "free_kicks",
+      "goal_kicks",
+      "goalkeeper_saves",
+      "goals_prevented",
+      "ground_duels",
+      "interceptions",
+      "long_balls",
+      "offsides",
+      "pass_accuracy_pct",
+      "passes",
+      "recoveries",
+      "red_cards",
+      "shots_inside_box",
+      "shots_off_target",
+      "shots_on_target",
+      "shots_outside_box",
+      "tackles",
+      "tackles_won",
+      "through_balls",
+      "throw_ins",
+      "total_saves",
+      "total_shots",
+      "total_tackles",
+      "xg",
+      "yellow_cards"
+    ]
+  },
+  "route_status": {
+    "incidents": "http_ok",
+    "commentary": "http_ok",
+    "heatmaps": "http_ok",
+    "availability": "http_ok"
+  },
+  "event_detail": {
+    "id": 313031,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 1286,
+    "home_team": "Monza",
+    "away_team_id": 67,
+    "away_team": "Cagliari",
+    "home_coach_id": 1917,
+    "away_coach_id": 236,
+    "home_coach": {
+      "id": 1917,
+      "name": "Ivan Jurić",
+      "short_name": "I. Jurić",
+      "country": "Croatia",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-4-2-1",
+      "pressing_intensity": 0.438,
+      "defensive_line": "mid",
+      "top_styles": [
+        "terrorist_fb",
+        "ball_dominant"
+      ]
+    },
+    "away_coach": {
+      "id": 236,
+      "name": "Fabio Pisacane",
+      "short_name": "F. Pisacane",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-5-2",
+      "pressing_intensity": 0.354,
+      "defensive_line": "mid",
+      "top_styles": [
+        "park_the_bus",
+        "terrorist_fb"
+      ]
+    },
+    "referee_id": 2378,
+    "venue_id": 751,
+    "event_date": "2024-03-16T14:00:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 29,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 29",
+    "period": "",
+    "current_minute": 95,
+    "period_started_at": null,
+    "home_score": 1,
+    "away_score": 0,
+    "home_score_ht": 1,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "websocket_plus": false,
+  "live_websocket": false,
+  "data_quality_note": "Incidents/commentary are event timelines. Heatmaps are player touch coordinates only. They must not be interpreted as pass or ball-recovery action coordinates."
+}

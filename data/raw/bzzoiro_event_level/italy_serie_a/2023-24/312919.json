@@ -1,0 +1,1550 @@
+{
+  "collection_status": "experimental_raw_capture",
+  "source": "Bzzoiro Football API v2",
+  "event_id": 312919,
+  "season": "2023-24",
+  "collected_at_utc": "2026-12-24T20:48:47.284507+00:00",
+  "fixture": {
+    "id": 312919,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 65,
+    "home_team": "AS Roma",
+    "away_team_id": 62,
+    "away_team": "SSC Napoli",
+    "home_coach_id": null,
+    "away_coach_id": null,
+    "home_coach": null,
+    "away_coach": null,
+    "referee_id": null,
+    "venue_id": 65,
+    "event_date": "2023-12-23T19:45:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 17,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 17",
+    "period": "",
+    "current_minute": 94,
+    "period_started_at": null,
+    "home_score": 2,
+    "away_score": 0,
+    "home_score_ht": 0,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "incidents": {
+    "event_id": 312919,
+    "incidents": [
+      {
+        "text": "FT",
+        "type": "period",
+        "minute": 90,
+        "is_live": false,
+        "away_score": 0,
+        "home_score": 2
+      },
+      {
+        "type": "goal",
+        "assist": "E. Ndicka",
+        "minute": 90,
+        "player": "R. Lukaku",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 8676,
+        "added_time": 6,
+        "away_score": 0,
+        "home_score": 2
+      },
+      {
+        "type": "card",
+        "minute": 90,
+        "player": "S. Azmoun",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 55771,
+        "added_time": 5
+      },
+      {
+        "type": "injuryTime",
+        "length": 4,
+        "minute": 90
+      },
+      {
+        "type": "substitution",
+        "minute": 88,
+        "is_home": false,
+        "player_in": "G. Gaetano",
+        "added_time": null,
+        "player_out": "P. Zieliński",
+        "player_in_id": 2212,
+        "player_out_id": 1689
+      },
+      {
+        "type": "substitution",
+        "minute": 88,
+        "is_home": false,
+        "player_in": "Natan",
+        "added_time": null,
+        "player_out": "J. Jesus",
+        "player_in_id": 1571,
+        "player_out_id": 1100
+      },
+      {
+        "type": "substitution",
+        "minute": 87,
+        "is_home": false,
+        "player_in": "G. Raspadori",
+        "added_time": null,
+        "player_out": "K. Kvaratskhelia",
+        "player_in_id": 782,
+        "player_out_id": 2252
+      },
+      {
+        "type": "card",
+        "minute": 86,
+        "player": "V. Osimhen",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellowRed",
+        "player_id": 4216,
+        "added_time": null
+      },
+      {
+        "type": "card",
+        "minute": 81,
+        "player": "S. El Shaarawy",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 1073,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 81,
+        "is_home": false,
+        "player_in": "A. Zerbin",
+        "added_time": null,
+        "player_out": "M. Rui",
+        "player_in_id": 982,
+        "player_out_id": 119577
+      },
+      {
+        "type": "goal",
+        "assist": "S. El Shaarawy",
+        "minute": 76,
+        "player": "L. Pellegrini",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 1067,
+        "added_time": null,
+        "away_score": 0,
+        "home_score": 1
+      },
+      {
+        "type": "substitution",
+        "minute": 75,
+        "is_home": true,
+        "player_in": "Z. Çelik",
+        "added_time": null,
+        "player_out": "R. Kristensen",
+        "player_in_id": 1062,
+        "player_out_id": 1347
+      },
+      {
+        "type": "card",
+        "minute": 73,
+        "player": "V. Osimhen",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 4216,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 71,
+        "is_home": true,
+        "player_in": "L. Pellegrini",
+        "added_time": null,
+        "player_out": "A. Belotti",
+        "player_in_id": 1067,
+        "player_out_id": 4630
+      },
+      {
+        "type": "substitution",
+        "minute": 71,
+        "is_home": true,
+        "player_in": "S. Azmoun",
+        "added_time": null,
+        "player_out": "L. Paredes",
+        "player_in_id": 55771,
+        "player_out_id": 16872
+      },
+      {
+        "type": "substitution",
+        "minute": 71,
+        "is_home": true,
+        "player_in": "S. El Shaarawy",
+        "added_time": null,
+        "player_out": "N. Zalewski",
+        "player_in_id": 1073,
+        "player_out_id": 1308
+      },
+      {
+        "type": "card",
+        "minute": 66,
+        "player": "M. Politano",
+        "reason": "Violent conduct",
+        "is_home": false,
+        "card_type": "red",
+        "player_id": 1093,
+        "added_time": null
+      },
+      {
+        "type": "card",
+        "minute": 66,
+        "player": "N. Zalewski",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 1308,
+        "added_time": null
+      },
+      {
+        "type": "card",
+        "minute": 62,
+        "player": "J. Jesus",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 1100,
+        "added_time": null
+      },
+      {
+        "type": "card",
+        "minute": 60,
+        "player": "A. Belotti",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 4630,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 56,
+        "is_home": false,
+        "player_in": "J. Cajuste",
+        "added_time": null,
+        "player_out": "S. Lobotka",
+        "player_in_id": 6149,
+        "player_out_id": 1087
+      },
+      {
+        "text": "HT",
+        "type": "period",
+        "minute": 45,
+        "is_live": false,
+        "away_score": 0,
+        "home_score": 0
+      },
+      {
+        "type": "injuryTime",
+        "length": 4,
+        "minute": 45
+      },
+      {
+        "type": "card",
+        "minute": 38,
+        "player": "B. Cristante",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 1063,
+        "added_time": null
+      },
+      {
+        "type": "card",
+        "minute": 32,
+        "player": "R. Kristensen",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 1347,
+        "added_time": null
+      },
+      {
+        "type": "card",
+        "minute": 28,
+        "player": "L. Paredes",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 16872,
+        "added_time": null
+      },
+      {
+        "type": "card",
+        "minute": 28,
+        "player": "M. Rui",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 119577,
+        "added_time": null
+      },
+      {
+        "type": "card",
+        "minute": 0,
+        "player": "J. Mourinho",
+        "reason": "Argument",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": null,
+        "added_time": null,
+        "is_manager": true
+      },
+      {
+        "type": "card",
+        "minute": 0,
+        "player": "W. Mazzarri",
+        "reason": "Argument",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": null,
+        "added_time": null,
+        "is_manager": true
+      }
+    ]
+  },
+  "commentary": {
+    "event_id": 312919,
+    "status": "finished",
+    "has_play_by_play": false,
+    "commentary": [
+      {
+        "id": "275ba4d537711c8f",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Kick-off: AS Roma vs SSC Napoli.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "b6a575fe06d8e859",
+        "period": 1,
+        "minute": 0,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": null,
+          "name": "J. Mourinho"
+        },
+        "related_player": null,
+        "text": "Yellow card for J. Mourinho (AS Roma) for argument.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "c853963840fb24e3",
+        "period": 1,
+        "minute": 0,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": null,
+          "name": "W. Mazzarri"
+        },
+        "related_player": null,
+        "text": "Yellow card for W. Mazzarri (SSC Napoli) for argument.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "76d4334c2e60ceed",
+        "period": 1,
+        "minute": 8,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1308,
+          "name": "N. Zalewski"
+        },
+        "related_player": null,
+        "text": "Attempt missed. N. Zalewski (AS Roma), right-footed shot from a throw-in. xG 0.15.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "032d497e4daa3e5e",
+        "period": 1,
+        "minute": 11,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 1093,
+          "name": "M. Politano"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. M. Politano (SSC Napoli), left-footed shot. xG 0.07.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "576ffa76380cf9d8",
+        "period": 1,
+        "minute": 17,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1063,
+          "name": "B. Cristante"
+        },
+        "related_player": null,
+        "text": "Attempt missed. B. Cristante (AS Roma), left-footed shot. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "b534d50843fa5aa5",
+        "period": 1,
+        "minute": 19,
+        "added_time": null,
+        "second": null,
+        "type": "shot_post",
+        "team": "home",
+        "player": {
+          "id": 10615,
+          "name": "E. Bove"
+        },
+        "related_player": null,
+        "text": "Off the woodwork! E. Bove (AS Roma), right-footed shot on the counter. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "750c978fcba2138e",
+        "period": 1,
+        "minute": 21,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 10615,
+          "name": "E. Bove"
+        },
+        "related_player": null,
+        "text": "Attempt saved. E. Bove (AS Roma), right-footed shot. xG 0.68.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "af51c5aa6b16a1af",
+        "period": 1,
+        "minute": 26,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 10615,
+          "name": "E. Bove"
+        },
+        "related_player": null,
+        "text": "Attempt missed. E. Bove (AS Roma), right-footed shot from a set piece. xG 0.01.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8a483b2ab664185a",
+        "period": 1,
+        "minute": 28,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 16872,
+          "name": "L. Paredes"
+        },
+        "related_player": null,
+        "text": "Yellow card for L. Paredes (AS Roma) for foul.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "32d8b8eb8689dc2c",
+        "period": 1,
+        "minute": 28,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 119577,
+          "name": "M. Rui"
+        },
+        "related_player": null,
+        "text": "Yellow card for M. Rui (SSC Napoli) for foul.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "de86562a4cb3b21c",
+        "period": 1,
+        "minute": 32,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 1347,
+          "name": "R. Kristensen"
+        },
+        "related_player": null,
+        "text": "Yellow card for R. Kristensen (AS Roma) for foul.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "3af5a5ae400d7d09",
+        "period": 1,
+        "minute": 34,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1308,
+          "name": "N. Zalewski"
+        },
+        "related_player": null,
+        "text": "Attempt missed. N. Zalewski (AS Roma), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "a905d277c9e6a320",
+        "period": 1,
+        "minute": 38,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 1063,
+          "name": "B. Cristante"
+        },
+        "related_player": null,
+        "text": "Yellow card for B. Cristante (AS Roma) for foul.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f5bcb39959c43e10",
+        "period": 1,
+        "minute": 40,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 4034,
+          "name": "F. Anguissa"
+        },
+        "related_player": null,
+        "text": "Attempt missed. F. Anguissa (SSC Napoli), right-footed shot from a set piece. xG 0.41.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "701b60a5b0d27681",
+        "period": 1,
+        "minute": 40,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 4216,
+          "name": "V. Osimhen"
+        },
+        "related_player": null,
+        "text": "Attempt missed. V. Osimhen (SSC Napoli), right-footed shot from a set piece. xG 0.05.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ffddcfd30f870d8a",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "4 minutes of added time.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8f22f83fcdb42d35",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Half-time. AS Roma 0-0 SSC Napoli.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f4fc89adb0ae903e",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "The second half is under way.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "6984c6617283123d",
+        "period": 2,
+        "minute": 48,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 1689,
+          "name": "P. Zieliński"
+        },
+        "related_player": null,
+        "text": "Attempt saved. P. Zieliński (SSC Napoli), left-footed shot. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "47130d40caf0386d",
+        "period": 2,
+        "minute": 51,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1308,
+          "name": "N. Zalewski"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. N. Zalewski (AS Roma), right-footed shot. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "e1a38ce8762eda6f",
+        "period": 2,
+        "minute": 51,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 8676,
+          "name": "R. Lukaku"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. R. Lukaku (AS Roma), left-footed shot. xG 0.07.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "e4dde25d4dac776f",
+        "period": 2,
+        "minute": 55,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 2252,
+          "name": "K. Kvaratskhelia"
+        },
+        "related_player": null,
+        "text": "Attempt saved. K. Kvaratskhelia (SSC Napoli), right-footed shot. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "01761c21a842e3e4",
+        "period": 2,
+        "minute": 56,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1087,
+          "name": "S. Lobotka"
+        },
+        "related_player": {
+          "id": 6149,
+          "name": "J. Cajuste"
+        },
+        "text": "Substitution, SSC Napoli: J. Cajuste comes on for S. Lobotka.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ef4ef1c732163541",
+        "period": 2,
+        "minute": 57,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 6149,
+          "name": "J. Cajuste"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. J. Cajuste (SSC Napoli), right-footed shot. xG 0.07.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "34baba4a8def362b",
+        "period": 2,
+        "minute": 60,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 4630,
+          "name": "A. Belotti"
+        },
+        "related_player": null,
+        "text": "Yellow card for A. Belotti (AS Roma) for foul.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "4d935947038d4e23",
+        "period": 2,
+        "minute": 62,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 1100,
+          "name": "J. Jesus"
+        },
+        "related_player": null,
+        "text": "Yellow card for J. Jesus (SSC Napoli) for foul.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "74ee7305862f9474",
+        "period": 2,
+        "minute": 63,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1059,
+          "name": "G. Mancini"
+        },
+        "related_player": null,
+        "text": "Attempt missed. G. Mancini (AS Roma), header from a corner. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "7d4e2a47442ba627",
+        "period": 2,
+        "minute": 64,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 10615,
+          "name": "E. Bove"
+        },
+        "related_player": null,
+        "text": "Attempt missed. E. Bove (AS Roma), right-footed shot. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "03643f5ecb1bd6cc",
+        "period": 2,
+        "minute": 66,
+        "added_time": null,
+        "second": null,
+        "type": "red_card",
+        "team": "away",
+        "player": {
+          "id": 1093,
+          "name": "M. Politano"
+        },
+        "related_player": null,
+        "text": "Red card! M. Politano (SSC Napoli) is sent off for violent conduct.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "81ff9659ce15e762",
+        "period": 2,
+        "minute": 66,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 1308,
+          "name": "N. Zalewski"
+        },
+        "related_player": null,
+        "text": "Yellow card for N. Zalewski (AS Roma) for foul.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "3e8dab18ece06ddd",
+        "period": 2,
+        "minute": 71,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 4630,
+          "name": "A. Belotti"
+        },
+        "related_player": {
+          "id": 1067,
+          "name": "L. Pellegrini"
+        },
+        "text": "Substitution, AS Roma: L. Pellegrini comes on for A. Belotti.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "b77625474fc32bf0",
+        "period": 2,
+        "minute": 71,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 16872,
+          "name": "L. Paredes"
+        },
+        "related_player": {
+          "id": 55771,
+          "name": "S. Azmoun"
+        },
+        "text": "Substitution, AS Roma: S. Azmoun comes on for L. Paredes.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "43bb8b4649c11e4a",
+        "period": 2,
+        "minute": 71,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1308,
+          "name": "N. Zalewski"
+        },
+        "related_player": {
+          "id": 1073,
+          "name": "S. El Shaarawy"
+        },
+        "text": "Substitution, AS Roma: S. El Shaarawy comes on for N. Zalewski.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "571ecfae77532ce1",
+        "period": 2,
+        "minute": 73,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 4216,
+          "name": "V. Osimhen"
+        },
+        "related_player": null,
+        "text": "Yellow card for V. Osimhen (SSC Napoli) for foul.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "c7525f6b5cedf38c",
+        "period": 2,
+        "minute": 74,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 8676,
+          "name": "R. Lukaku"
+        },
+        "related_player": null,
+        "text": "Attempt missed. R. Lukaku (AS Roma), left-footed shot. xG 0.01.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "42e0a7dc4cd6e6c7",
+        "period": 2,
+        "minute": 75,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1347,
+          "name": "R. Kristensen"
+        },
+        "related_player": {
+          "id": 1062,
+          "name": "Z. Çelik"
+        },
+        "text": "Substitution, AS Roma: Z. Çelik comes on for R. Kristensen.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "85e944ee0dabbd73",
+        "period": 2,
+        "minute": 76,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 1067,
+          "name": "L. Pellegrini"
+        },
+        "related_player": {
+          "id": null,
+          "name": "S. El Shaarawy"
+        },
+        "text": "Goal! AS Roma 1-0 SSC Napoli. L. Pellegrini (AS Roma) scores, assisted by S. El Shaarawy.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "a2cc822585bd2071",
+        "period": 2,
+        "minute": 76,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1073,
+          "name": "S. El Shaarawy"
+        },
+        "related_player": null,
+        "text": "Attempt missed. S. El Shaarawy (AS Roma), right-footed shot. xG 0.04.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "48040f828daacde3",
+        "period": 2,
+        "minute": 76,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 55771,
+          "name": "S. Azmoun"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. S. Azmoun (AS Roma), left-footed shot. xG 0.10.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "1dabb77e4682ecb2",
+        "period": 2,
+        "minute": 81,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 1073,
+          "name": "S. El Shaarawy"
+        },
+        "related_player": null,
+        "text": "Yellow card for S. El Shaarawy (AS Roma) for foul.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "90d5f717f27d4864",
+        "period": 2,
+        "minute": 81,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 119577,
+          "name": "M. Rui"
+        },
+        "related_player": {
+          "id": 982,
+          "name": "A. Zerbin"
+        },
+        "text": "Substitution, SSC Napoli: A. Zerbin comes on for M. Rui.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "73506efd1f49540a",
+        "period": 2,
+        "minute": 84,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 8676,
+          "name": "R. Lukaku"
+        },
+        "related_player": null,
+        "text": "Attempt saved. R. Lukaku (AS Roma), left-footed shot. xG 0.31.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "a801da33633e2a67",
+        "period": 2,
+        "minute": 85,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1063,
+          "name": "B. Cristante"
+        },
+        "related_player": null,
+        "text": "Attempt missed. B. Cristante (AS Roma), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "cf9254b9be7684e9",
+        "period": 2,
+        "minute": 86,
+        "added_time": null,
+        "second": null,
+        "type": "second_yellow_card",
+        "team": "away",
+        "player": {
+          "id": 4216,
+          "name": "V. Osimhen"
+        },
+        "related_player": null,
+        "text": "Second yellow card for V. Osimhen (SSC Napoli), who is sent off.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "2e5d954f17a671c2",
+        "period": 2,
+        "minute": 87,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2252,
+          "name": "K. Kvaratskhelia"
+        },
+        "related_player": {
+          "id": 782,
+          "name": "G. Raspadori"
+        },
+        "text": "Substitution, SSC Napoli: G. Raspadori comes on for K. Kvaratskhelia.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "c57ddd2275339eea",
+        "period": 2,
+        "minute": 88,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1689,
+          "name": "P. Zieliński"
+        },
+        "related_player": {
+          "id": 2212,
+          "name": "G. Gaetano"
+        },
+        "text": "Substitution, SSC Napoli: G. Gaetano comes on for P. Zieliński.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "5452e63394df4353",
+        "period": 2,
+        "minute": 88,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1100,
+          "name": "J. Jesus"
+        },
+        "related_player": {
+          "id": 1571,
+          "name": "Natan"
+        },
+        "text": "Substitution, SSC Napoli: Natan comes on for J. Jesus.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d48cecdd027b4953",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "4 minutes of added time.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f0f3f0e9e90e3758",
+        "period": 2,
+        "minute": 90,
+        "added_time": 5,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 55771,
+          "name": "S. Azmoun"
+        },
+        "related_player": null,
+        "text": "Yellow card for S. Azmoun (AS Roma).",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "7d99aef9bb5ce500",
+        "period": 2,
+        "minute": 90,
+        "added_time": 6,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 8676,
+          "name": "R. Lukaku"
+        },
+        "related_player": {
+          "id": 1060,
+          "name": "E. Ndicka"
+        },
+        "text": "Goal! AS Roma 2-0 SSC Napoli. R. Lukaku (AS Roma) scores, assisted by E. Ndicka.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "e680989b7f779396",
+        "period": 2,
+        "minute": 90,
+        "added_time": 6,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 1086,
+          "name": "G. Di Lorenzo"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. G. Di Lorenzo (SSC Napoli), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ca4c3daa465d6603",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Full-time. AS Roma 2-0 SSC Napoli.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": true
+      }
+    ]
+  },
+  "heatmaps": {
+    "event_id": 312919,
+    "count": 0,
+    "heatmaps": []
+  },
+  "availability": {
+    "event_id": 312919,
+    "status": "finished",
+    "lineup_status": "confirmed",
+    "available": {
+      "stats": true,
+      "lineups": true,
+      "incidents": true,
+      "shotmap": true,
+      "xg": true,
+      "momentum": true,
+      "average_positions": true,
+      "player_stats": true,
+      "prediction": false,
+      "broadcasts": false
+    },
+    "stat_keys": [
+      "accurate_passes",
+      "aerial_duels",
+      "ball_possession",
+      "big_chances",
+      "big_chances_missed",
+      "big_chances_scored",
+      "blocked_shots",
+      "clearances",
+      "corner_kicks",
+      "crosses",
+      "dispossessed",
+      "dribbles",
+      "duels",
+      "expected_goals",
+      "expected_goals_on_target",
+      "final_third_entries",
+      "fouled_in_final_third",
+      "fouls",
+      "free_kicks",
+      "goal_kicks",
+      "goalkeeper_saves",
+      "goals_prevented",
+      "ground_duels",
+      "hit_woodwork",
+      "interceptions",
+      "long_balls",
+      "offsides",
+      "pass_accuracy_pct",
+      "passes",
+      "recoveries",
+      "red_cards",
+      "shots_inside_box",
+      "shots_off_target",
+      "shots_on_target",
+      "shots_outside_box",
+      "tackles",
+      "tackles_won",
+      "through_balls",
+      "throw_ins",
+      "total_saves",
+      "total_shots",
+      "total_tackles",
+      "xg",
+      "yellow_cards"
+    ]
+  },
+  "route_status": {
+    "incidents": "http_ok",
+    "commentary": "http_ok",
+    "heatmaps": "http_ok",
+    "availability": "http_ok"
+  },
+  "event_detail": {
+    "id": 312919,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 65,
+    "home_team": "AS Roma",
+    "away_team_id": 62,
+    "away_team": "SSC Napoli",
+    "home_coach_id": null,
+    "away_coach_id": null,
+    "home_coach": null,
+    "away_coach": null,
+    "referee_id": null,
+    "venue_id": 65,
+    "event_date": "2023-12-23T19:45:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 17,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 17",
+    "period": "",
+    "current_minute": 94,
+    "period_started_at": null,
+    "home_score": 2,
+    "away_score": 0,
+    "home_score_ht": 0,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "websocket_plus": false,
+  "live_websocket": false,
+  "data_quality_note": "Incidents/commentary are event timelines. Heatmaps are player touch coordinates only. They must not be interpreted as pass or ball-recovery action coordinates."
+}

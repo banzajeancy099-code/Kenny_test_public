@@ -1,0 +1,1459 @@
+{
+  "collection_status": "experimental_raw_capture",
+  "source": "Bzzoiro Football API v2",
+  "event_id": 312952,
+  "season": "2023-24",
+  "collected_at_utc": "2026-12-24T20:50:41.282630+00:00",
+  "fixture": {
+    "id": 312952,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 1277,
+    "home_team": "Frosinone",
+    "away_team_id": 67,
+    "away_team": "Cagliari",
+    "home_coach_id": null,
+    "away_coach_id": null,
+    "home_coach": null,
+    "away_coach": null,
+    "referee_id": null,
+    "venue_id": 742,
+    "event_date": "2024-01-21T11:30:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 21,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 21",
+    "period": "",
+    "current_minute": 94,
+    "period_started_at": null,
+    "home_score": 3,
+    "away_score": 1,
+    "home_score_ht": 0,
+    "away_score_ht": 1,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "incidents": {
+    "event_id": 312952,
+    "incidents": [
+      {
+        "text": "FT",
+        "type": "period",
+        "minute": 90,
+        "is_live": false,
+        "away_score": 1,
+        "home_score": 3
+      },
+      {
+        "type": "card",
+        "minute": 90,
+        "player": "K. Jorge",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 3813,
+        "added_time": 7
+      },
+      {
+        "type": "goal",
+        "assist": "N. Zortea",
+        "minute": 90,
+        "player": "K. Jorge",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 3813,
+        "added_time": 6,
+        "away_score": 1,
+        "home_score": 3
+      },
+      {
+        "type": "substitution",
+        "minute": 90,
+        "is_home": true,
+        "player_in": "K. Bonifazi",
+        "added_time": 5,
+        "player_out": "F. Gelli",
+        "player_in_id": 35426,
+        "player_out_id": 27783
+      },
+      {
+        "type": "card",
+        "minute": 90,
+        "player": "L. Pavoletti",
+        "reason": "Argument",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 2220,
+        "added_time": 4
+      },
+      {
+        "type": "card",
+        "minute": 90,
+        "player": "N. Zortea",
+        "reason": "Argument",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 947,
+        "added_time": 3
+      },
+      {
+        "type": "injuryTime",
+        "length": 4,
+        "minute": 90
+      },
+      {
+        "type": "substitution",
+        "minute": 81,
+        "is_home": true,
+        "player_in": "F. Ghedjemis",
+        "added_time": null,
+        "player_out": "M. Soulé",
+        "player_in_id": 16902,
+        "player_out_id": 1066
+      },
+      {
+        "type": "card",
+        "minute": 78,
+        "player": "G. Lapadula",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 29496,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 77,
+        "is_home": false,
+        "player_in": "G. Lapadula",
+        "added_time": null,
+        "player_out": "M. Prati",
+        "player_in_id": 29496,
+        "player_out_id": 2209
+      },
+      {
+        "type": "goal",
+        "minute": 75,
+        "player": "M. Soulé",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 1066,
+        "added_time": null,
+        "away_score": 1,
+        "home_score": 2
+      },
+      {
+        "type": "card",
+        "minute": 74,
+        "player": "A. Dossena",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 8383,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 72,
+        "is_home": false,
+        "player_in": "A. D. Pardo",
+        "added_time": null,
+        "player_out": "N. Viola",
+        "player_in_id": 2219,
+        "player_out_id": 64289
+      },
+      {
+        "type": "substitution",
+        "minute": 72,
+        "is_home": false,
+        "player_in": "E. Goldaniga",
+        "added_time": null,
+        "player_out": "M. Wieteska",
+        "player_in_id": 4299,
+        "player_out_id": 7146
+      },
+      {
+        "type": "substitution",
+        "minute": 72,
+        "is_home": false,
+        "player_in": "L. Pavoletti",
+        "added_time": null,
+        "player_out": "A. Petagna",
+        "player_in_id": 2220,
+        "player_out_id": 28558
+      },
+      {
+        "type": "goal",
+        "assist": "A. Harroui",
+        "minute": 64,
+        "player": "L. Mazzitelli",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 4106,
+        "added_time": null,
+        "away_score": 1,
+        "home_score": 1
+      },
+      {
+        "type": "card",
+        "minute": 62,
+        "player": "A. Petagna",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 28558,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 60,
+        "is_home": true,
+        "player_in": "A. Harroui",
+        "added_time": null,
+        "player_out": "Reinier",
+        "player_in_id": 2634,
+        "player_out_id": 22
+      },
+      {
+        "type": "substitution",
+        "minute": 60,
+        "is_home": true,
+        "player_in": "K. Jorge",
+        "added_time": null,
+        "player_out": "W. Cheddira",
+        "player_in_id": 3813,
+        "player_out_id": 2866
+      },
+      {
+        "type": "card",
+        "minute": 57,
+        "player": "M. Soulé",
+        "reason": "Argument",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 1066,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 46,
+        "is_home": false,
+        "player_in": "T. Augello",
+        "added_time": null,
+        "player_out": "P. Azzi",
+        "player_in_id": 28710,
+        "player_out_id": 28566
+      },
+      {
+        "text": "HT",
+        "type": "period",
+        "minute": 45,
+        "is_live": false,
+        "away_score": 1,
+        "home_score": 0
+      },
+      {
+        "type": "varDecision",
+        "minute": 45,
+        "player": "E. Barrenechea",
+        "is_home": true,
+        "decision": "goalAwarded",
+        "confirmed": false,
+        "player_id": 2057,
+        "added_time": 3
+      },
+      {
+        "type": "injuryTime",
+        "length": 4,
+        "minute": 45
+      },
+      {
+        "type": "goal",
+        "minute": 26,
+        "player": "I. Sulemana",
+        "is_home": false,
+        "goal_type": "regular",
+        "player_id": 967,
+        "added_time": null,
+        "away_score": 1,
+        "home_score": 0
+      },
+      {
+        "type": "card",
+        "minute": 22,
+        "player": "P. Azzi",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 28566,
+        "added_time": null
+      }
+    ]
+  },
+  "commentary": {
+    "event_id": 312952,
+    "status": "finished",
+    "has_play_by_play": false,
+    "commentary": [
+      {
+        "id": "275ba4d537711c8f",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Kick-off: Frosinone vs Cagliari.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "2491a4638afbdaf4",
+        "period": 1,
+        "minute": 17,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 2866,
+          "name": "W. Cheddira"
+        },
+        "related_player": null,
+        "text": "Attempt saved. W. Cheddira (Frosinone), right-footed shot. xG 0.05.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ec21ce2d919c7ffb",
+        "period": 1,
+        "minute": 22,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 28566,
+          "name": "P. Azzi"
+        },
+        "related_player": null,
+        "text": "Yellow card for P. Azzi (Cagliari) for foul.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d1e6838dbb03e654",
+        "period": 1,
+        "minute": 24,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2866,
+          "name": "W. Cheddira"
+        },
+        "related_player": null,
+        "text": "Attempt missed. W. Cheddira (Frosinone), right-footed shot. xG 0.09.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "06f0d9aad73ce43f",
+        "period": 1,
+        "minute": 25,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 8135,
+          "name": "N. Nandez"
+        },
+        "related_player": null,
+        "text": "Attempt missed. N. Nandez (Cagliari), left-footed shot. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "bc0ebb28a5b68e27",
+        "period": 1,
+        "minute": 26,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "away",
+        "player": {
+          "id": 967,
+          "name": "I. Sulemana"
+        },
+        "related_player": null,
+        "text": "Goal! Frosinone 0-1 Cagliari. I. Sulemana (Cagliari) scores.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "7c32a1c9eec4a4df",
+        "period": 1,
+        "minute": 26,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 28558,
+          "name": "A. Petagna"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. A. Petagna (Cagliari), left-footed shot. xG 0.07.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "56404f3026aef93a",
+        "period": 1,
+        "minute": 33,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 28566,
+          "name": "P. Azzi"
+        },
+        "related_player": null,
+        "text": "Attempt missed. P. Azzi (Cagliari), right-footed shot from a set piece. xG 0.05.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "e708c486526c6abc",
+        "period": 1,
+        "minute": 42,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 2866,
+          "name": "W. Cheddira"
+        },
+        "related_player": null,
+        "text": "Attempt saved. W. Cheddira (Frosinone), right-footed shot. xG 0.59.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "0124e6e5a7c25e40",
+        "period": 1,
+        "minute": 44,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1066,
+          "name": "M. Soulé"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Soulé (Frosinone), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "ffddcfd30f870d8a",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "4 minutes of added time.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "ce0c4622bc7ca4bf",
+        "period": 1,
+        "minute": 45,
+        "added_time": 3,
+        "second": null,
+        "type": "var",
+        "team": "home",
+        "player": {
+          "id": 2057,
+          "name": "E. Barrenechea"
+        },
+        "related_player": null,
+        "text": "VAR check complete: the goal for Frosinone stands.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "25e7419a80edadc0",
+        "period": 1,
+        "minute": 45,
+        "added_time": 6,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 2057,
+          "name": "E. Barrenechea"
+        },
+        "related_player": null,
+        "text": "Attempt saved. E. Barrenechea (Frosinone), header from a set piece. xG 0.01.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "4c4d4a71f659401e",
+        "period": 1,
+        "minute": 45,
+        "added_time": 9,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 64289,
+          "name": "N. Viola"
+        },
+        "related_player": null,
+        "text": "Attempt saved. N. Viola (Cagliari), left-footed shot on the counter. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "8f22f83fcdb42d35",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Half-time. Frosinone 0-1 Cagliari.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "f4fc89adb0ae903e",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "The second half is under way.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "ecc4e51a80d02dfe",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 28566,
+          "name": "P. Azzi"
+        },
+        "related_player": {
+          "id": 28710,
+          "name": "T. Augello"
+        },
+        "text": "Substitution, Cagliari: T. Augello comes on for P. Azzi.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "0559ff4105e9edd4",
+        "period": 2,
+        "minute": 49,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 64289,
+          "name": "N. Viola"
+        },
+        "related_player": null,
+        "text": "Attempt missed. N. Viola (Cagliari), left-footed shot from a free kick. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "9f8f719dec16b000",
+        "period": 2,
+        "minute": 50,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 27385,
+          "name": "S. Romagnoli"
+        },
+        "related_player": null,
+        "text": "Attempt missed. S. Romagnoli (Frosinone), header from a set piece. xG 0.46.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "b9798d10300d4fd4",
+        "period": 2,
+        "minute": 52,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 27783,
+          "name": "F. Gelli"
+        },
+        "related_player": null,
+        "text": "Attempt missed. F. Gelli (Frosinone), right-footed shot. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "df9745d9256cd8ae",
+        "period": 2,
+        "minute": 53,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 27783,
+          "name": "F. Gelli"
+        },
+        "related_player": null,
+        "text": "Attempt saved. F. Gelli (Frosinone), right-footed shot. xG 0.22.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "443643fc4bf5cbb3",
+        "period": 2,
+        "minute": 55,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1318,
+          "name": "M. Brescianini"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. M. Brescianini (Frosinone), left-footed shot from a corner. xG 0.01.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "26b09bb585d86cbc",
+        "period": 2,
+        "minute": 55,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 947,
+          "name": "N. Zortea"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. N. Zortea (Frosinone), right-footed shot from a corner. xG 0.01.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "f45b76112617ffbb",
+        "period": 2,
+        "minute": 57,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 1066,
+          "name": "M. Soulé"
+        },
+        "related_player": null,
+        "text": "Yellow card for M. Soulé (Frosinone) for argument.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "c309a56dd71528b3",
+        "period": 2,
+        "minute": 60,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 22,
+          "name": "Reinier"
+        },
+        "related_player": {
+          "id": 2634,
+          "name": "A. Harroui"
+        },
+        "text": "Substitution, Frosinone: A. Harroui comes on for Reinier.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "9306c8b2959ce51c",
+        "period": 2,
+        "minute": 60,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 2866,
+          "name": "W. Cheddira"
+        },
+        "related_player": {
+          "id": 3813,
+          "name": "K. Jorge"
+        },
+        "text": "Substitution, Frosinone: K. Jorge comes on for W. Cheddira.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "c81a32058c01851a",
+        "period": 2,
+        "minute": 62,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 28558,
+          "name": "A. Petagna"
+        },
+        "related_player": null,
+        "text": "Yellow card for A. Petagna (Cagliari) for foul.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "3ec12bfe36e1d037",
+        "period": 2,
+        "minute": 64,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 4106,
+          "name": "L. Mazzitelli"
+        },
+        "related_player": {
+          "id": null,
+          "name": "A. Harroui"
+        },
+        "text": "Goal! Frosinone 1-1 Cagliari. L. Mazzitelli (Frosinone) scores, assisted by A. Harroui.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "01abf0bbbdae6ac7",
+        "period": 2,
+        "minute": 64,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 27385,
+          "name": "S. Romagnoli"
+        },
+        "related_player": null,
+        "text": "Attempt missed. S. Romagnoli (Frosinone), header from a corner. xG 0.15.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "4a1abb433993f9be",
+        "period": 2,
+        "minute": 68,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1066,
+          "name": "M. Soulé"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Soulé (Frosinone), left-footed shot. xG 0.09.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "a1c03b21691a68fb",
+        "period": 2,
+        "minute": 68,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 4106,
+          "name": "L. Mazzitelli"
+        },
+        "related_player": null,
+        "text": "Attempt missed. L. Mazzitelli (Frosinone), right-footed shot from a corner. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "a30afa8b43ba5ba0",
+        "period": 2,
+        "minute": 72,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 64289,
+          "name": "N. Viola"
+        },
+        "related_player": {
+          "id": 2219,
+          "name": "A. D. Pardo"
+        },
+        "text": "Substitution, Cagliari: A. D. Pardo comes on for N. Viola.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "f7911fb275d78573",
+        "period": 2,
+        "minute": 72,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 7146,
+          "name": "M. Wieteska"
+        },
+        "related_player": {
+          "id": 4299,
+          "name": "E. Goldaniga"
+        },
+        "text": "Substitution, Cagliari: E. Goldaniga comes on for M. Wieteska.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "e97b0c0a63a3f9f4",
+        "period": 2,
+        "minute": 72,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 28558,
+          "name": "A. Petagna"
+        },
+        "related_player": {
+          "id": 2220,
+          "name": "L. Pavoletti"
+        },
+        "text": "Substitution, Cagliari: L. Pavoletti comes on for A. Petagna.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "fba28098b412cb53",
+        "period": 2,
+        "minute": 74,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 8383,
+          "name": "A. Dossena"
+        },
+        "related_player": null,
+        "text": "Yellow card for A. Dossena (Cagliari) for foul.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "4e75b8f4838ce57c",
+        "period": 2,
+        "minute": 75,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 1066,
+          "name": "M. Soulé"
+        },
+        "related_player": null,
+        "text": "Goal! Frosinone 2-1 Cagliari. M. Soulé (Frosinone) scores.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "023f85a2bfe1e7f7",
+        "period": 2,
+        "minute": 77,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2209,
+          "name": "M. Prati"
+        },
+        "related_player": {
+          "id": 29496,
+          "name": "G. Lapadula"
+        },
+        "text": "Substitution, Cagliari: G. Lapadula comes on for M. Prati.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "f65c042eceb0aef4",
+        "period": 2,
+        "minute": 78,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 29496,
+          "name": "G. Lapadula"
+        },
+        "related_player": null,
+        "text": "Yellow card for G. Lapadula (Cagliari) for foul.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "bc3dfd65cde5110e",
+        "period": 2,
+        "minute": 81,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1066,
+          "name": "M. Soulé"
+        },
+        "related_player": {
+          "id": 16902,
+          "name": "F. Ghedjemis"
+        },
+        "text": "Substitution, Frosinone: F. Ghedjemis comes on for M. Soulé.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "376d1d4c14b70206",
+        "period": 2,
+        "minute": 83,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2634,
+          "name": "A. Harroui"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Harroui (Frosinone), left-footed shot from a corner. xG 0.03.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "ea60b00c2f6a88a2",
+        "period": 2,
+        "minute": 84,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 5729,
+          "name": "A. Makoumbou"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Makoumbou (Cagliari), right-footed shot. xG 0.03.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "cd4e8b6f900402d7",
+        "period": 2,
+        "minute": 89,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 8383,
+          "name": "A. Dossena"
+        },
+        "related_player": null,
+        "text": "Attempt saved. A. Dossena (Cagliari), header from a set piece. xG 0.13.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "d48cecdd027b4953",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "4 minutes of added time.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "f3186dce4b7e7343",
+        "period": 2,
+        "minute": 90,
+        "added_time": 3,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 947,
+          "name": "N. Zortea"
+        },
+        "related_player": null,
+        "text": "Yellow card for N. Zortea (Frosinone) for argument.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "d5d51a849adb33f2",
+        "period": 2,
+        "minute": 90,
+        "added_time": 3,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 2220,
+          "name": "L. Pavoletti"
+        },
+        "related_player": null,
+        "text": "Attempt saved. L. Pavoletti (Cagliari), header from a corner. xG 0.09.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "fa7146368e2014aa",
+        "period": 2,
+        "minute": 90,
+        "added_time": 4,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 2220,
+          "name": "L. Pavoletti"
+        },
+        "related_player": null,
+        "text": "Yellow card for L. Pavoletti (Cagliari) for argument.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "1fbce1a142e0ef67",
+        "period": 2,
+        "minute": 90,
+        "added_time": 5,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 27783,
+          "name": "F. Gelli"
+        },
+        "related_player": {
+          "id": 35426,
+          "name": "K. Bonifazi"
+        },
+        "text": "Substitution, Frosinone: K. Bonifazi comes on for F. Gelli.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "957e8fcc6dba188d",
+        "period": 2,
+        "minute": 90,
+        "added_time": 6,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 3813,
+          "name": "K. Jorge"
+        },
+        "related_player": {
+          "id": 947,
+          "name": "N. Zortea"
+        },
+        "text": "Goal! Frosinone 3-1 Cagliari. K. Jorge (Frosinone) scores, assisted by N. Zortea.",
+        "score": {
+          "home": 3,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "be083ec56d52dc2b",
+        "period": 2,
+        "minute": 90,
+        "added_time": 7,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 3813,
+          "name": "K. Jorge"
+        },
+        "related_player": null,
+        "text": "Yellow card for K. Jorge (Frosinone).",
+        "score": {
+          "home": 3,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "ca4c3daa465d6603",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Full-time. Frosinone 3-1 Cagliari.",
+        "score": {
+          "home": 3,
+          "away": 1
+        },
+        "important": true
+      }
+    ]
+  },
+  "heatmaps": {
+    "event_id": 312952,
+    "count": 0,
+    "heatmaps": []
+  },
+  "availability": {
+    "event_id": 312952,
+    "status": "finished",
+    "lineup_status": "confirmed",
+    "available": {
+      "stats": true,
+      "lineups": true,
+      "incidents": true,
+      "shotmap": true,
+      "xg": true,
+      "momentum": true,
+      "average_positions": true,
+      "player_stats": true,
+      "prediction": false,
+      "broadcasts": false
+    },
+    "stat_keys": [
+      "accurate_passes",
+      "aerial_duels",
+      "ball_possession",
+      "big_chances",
+      "big_chances_missed",
+      "big_chances_scored",
+      "blocked_shots",
+      "clearances",
+      "corner_kicks",
+      "crosses",
+      "dispossessed",
+      "dribbles",
+      "duels",
+      "expected_goals",
+      "expected_goals_on_target",
+      "final_third_entries",
+      "fouled_in_final_third",
+      "fouls",
+      "free_kicks",
+      "goal_kicks",
+      "goalkeeper_saves",
+      "goals_prevented",
+      "ground_duels",
+      "interceptions",
+      "long_balls",
+      "offsides",
+      "pass_accuracy_pct",
+      "passes",
+      "recoveries",
+      "red_cards",
+      "shots_inside_box",
+      "shots_off_target",
+      "shots_on_target",
+      "shots_outside_box",
+      "tackles",
+      "tackles_won",
+      "through_balls",
+      "throw_ins",
+      "total_saves",
+      "total_shots",
+      "total_tackles",
+      "xg",
+      "yellow_cards"
+    ]
+  },
+  "route_status": {
+    "incidents": "http_ok",
+    "commentary": "http_ok",
+    "heatmaps": "http_ok",
+    "availability": "http_ok"
+  },
+  "event_detail": {
+    "id": 312952,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 1277,
+    "home_team": "Frosinone",
+    "away_team_id": 67,
+    "away_team": "Cagliari",
+    "home_coach_id": null,
+    "away_coach_id": null,
+    "home_coach": null,
+    "away_coach": null,
+    "referee_id": null,
+    "venue_id": 742,
+    "event_date": "2024-01-21T11:30:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 21,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 21",
+    "period": "",
+    "current_minute": 94,
+    "period_started_at": null,
+    "home_score": 3,
+    "away_score": 1,
+    "home_score_ht": 0,
+    "away_score_ht": 1,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "websocket_plus": false,
+  "live_websocket": false,
+  "data_quality_note": "Incidents/commentary are event timelines. Heatmaps are player touch coordinates only. They must not be interpreted as pass or ball-recovery action coordinates."
+}

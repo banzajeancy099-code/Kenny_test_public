@@ -1,0 +1,1594 @@
+{
+  "collection_status": "experimental_raw_capture",
+  "source": "Bzzoiro Football API v2",
+  "event_id": 312994,
+  "season": "2023-24",
+  "collected_at_utc": "2026-12-24T20:53:47.609781+00:00",
+  "fixture": {
+    "id": 312994,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 71,
+    "home_team": "Atalanta",
+    "away_team_id": 61,
+    "away_team": "Sassuolo",
+    "home_coach_id": 313,
+    "away_coach_id": 419,
+    "home_coach": {
+      "id": 313,
+      "name": "Maurizio Sarri",
+      "short_name": "M. Sarri",
+      "country": "Italy",
+      "tactical_profile": "attacking",
+      "preferred_formation": "4-2-3-1",
+      "pressing_intensity": 0.372,
+      "defensive_line": "high",
+      "top_styles": [
+        "ball_dominant",
+        "tiki_taka"
+      ]
+    },
+    "away_coach": {
+      "id": 419,
+      "name": "Roberto D'Aversa",
+      "short_name": "R. D'Aversa",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-5-2",
+      "pressing_intensity": 0.371,
+      "defensive_line": "high",
+      "top_styles": [
+        "chaos_ball",
+        "terrorist_fb"
+      ]
+    },
+    "referee_id": 3246,
+    "venue_id": 70,
+    "event_date": "2024-02-17T19:45:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 25,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 25",
+    "period": "",
+    "current_minute": 93,
+    "period_started_at": null,
+    "home_score": 3,
+    "away_score": 0,
+    "home_score_ht": 1,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "incidents": {
+    "event_id": 312994,
+    "incidents": [
+      {
+        "text": "FT",
+        "type": "period",
+        "minute": 90,
+        "is_live": false,
+        "away_score": 0,
+        "home_score": 3
+      },
+      {
+        "type": "substitution",
+        "minute": 90,
+        "is_home": true,
+        "player_in": "M. N. Adopo",
+        "added_time": null,
+        "player_out": "T. Koopmeiners",
+        "player_in_id": 2203,
+        "player_out_id": 2178
+      },
+      {
+        "type": "injuryTime",
+        "length": 3,
+        "minute": 90
+      },
+      {
+        "type": "substitution",
+        "minute": 84,
+        "is_home": false,
+        "player_in": "G. M. Ferrari",
+        "added_time": null,
+        "player_out": "A. Laurienté",
+        "player_in_id": 116373,
+        "player_out_id": 2853
+      },
+      {
+        "type": "substitution",
+        "minute": 82,
+        "is_home": true,
+        "player_in": "I. Hien",
+        "added_time": null,
+        "player_out": "S. Kolašinac",
+        "player_in_id": 1299,
+        "player_out_id": 1312
+      },
+      {
+        "type": "substitution",
+        "minute": 82,
+        "is_home": true,
+        "player_in": "E. B. Touré",
+        "added_time": null,
+        "player_out": "C. De Ketelaere",
+        "player_in_id": 6631,
+        "player_out_id": 1305
+      },
+      {
+        "type": "goal",
+        "assist": "G. Scalvini",
+        "minute": 75,
+        "player": "M. Bakker",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 9033,
+        "added_time": null,
+        "away_score": 0,
+        "home_score": 3
+      },
+      {
+        "type": "substitution",
+        "minute": 74,
+        "is_home": true,
+        "player_in": "M. Bakker",
+        "added_time": null,
+        "player_out": "E. Holm",
+        "player_in_id": 9033,
+        "player_out_id": 960
+      },
+      {
+        "type": "substitution",
+        "minute": 74,
+        "is_home": true,
+        "player_in": "G. Scamacca",
+        "added_time": null,
+        "player_out": "A. Miranchuk",
+        "player_in_id": 1307,
+        "player_out_id": 9679
+      },
+      {
+        "type": "substitution",
+        "minute": 72,
+        "is_home": false,
+        "player_in": "C. Volpato",
+        "added_time": null,
+        "player_out": "K. Thorstvedt",
+        "player_in_id": 2854,
+        "player_out_id": 2850
+      },
+      {
+        "type": "substitution",
+        "minute": 72,
+        "is_home": false,
+        "player_in": "S. Mulattieri",
+        "added_time": null,
+        "player_out": "A. Pinamonti",
+        "player_in_id": 4911,
+        "player_out_id": 2852
+      },
+      {
+        "type": "substitution",
+        "minute": 61,
+        "is_home": false,
+        "player_in": "D. Boloca",
+        "added_time": null,
+        "player_out": "L. Lipani",
+        "player_in_id": 4562,
+        "player_out_id": 3805
+      },
+      {
+        "type": "substitution",
+        "minute": 60,
+        "is_home": false,
+        "player_in": "G. Defrel",
+        "added_time": null,
+        "player_out": "N. Bajrami",
+        "player_in_id": 39196,
+        "player_out_id": 6793
+      },
+      {
+        "type": "goal",
+        "assist": "E. Holm",
+        "minute": 58,
+        "player": "T. Koopmeiners",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 2178,
+        "added_time": null,
+        "away_score": 0,
+        "home_score": 2
+      },
+      {
+        "type": "penalty_missed",
+        "minute": 45,
+        "player": "A. Pinamonti",
+        "reason": "saved",
+        "is_home": false,
+        "player_id": 2852,
+        "added_time": 5
+      },
+      {
+        "text": "HT",
+        "type": "period",
+        "minute": 45,
+        "is_live": false,
+        "away_score": 0,
+        "home_score": 1
+      },
+      {
+        "type": "varDecision",
+        "minute": 45,
+        "player": "A. Pinamonti",
+        "is_home": false,
+        "decision": "review",
+        "confirmed": false,
+        "player_id": 2852,
+        "added_time": 5
+      },
+      {
+        "type": "varDecision",
+        "minute": 45,
+        "player": "K. Thorstvedt",
+        "is_home": false,
+        "decision": "penaltyNotAwarded",
+        "confirmed": false,
+        "player_id": 2850,
+        "added_time": 3
+      },
+      {
+        "type": "injuryTime",
+        "length": 1,
+        "minute": 45
+      },
+      {
+        "type": "goal",
+        "minute": 22,
+        "player": "M. Pašalić",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 1309,
+        "added_time": null,
+        "away_score": 0,
+        "home_score": 1
+      }
+    ]
+  },
+  "commentary": {
+    "event_id": 312994,
+    "status": "finished",
+    "has_play_by_play": false,
+    "commentary": [
+      {
+        "id": "275ba4d537711c8f",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Kick-off: Atalanta vs Sassuolo.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "b0166342a13699d7",
+        "period": 1,
+        "minute": 2,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 2850,
+          "name": "K. Thorstvedt"
+        },
+        "related_player": null,
+        "text": "Attempt missed. K. Thorstvedt (Sassuolo), left-footed shot. xG 0.09.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "51b9508091139665",
+        "period": 1,
+        "minute": 3,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1309,
+          "name": "M. Pašalić"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. M. Pašalić (Atalanta), header. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "29d4d4902518ddfe",
+        "period": 1,
+        "minute": 5,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 960,
+          "name": "E. Holm"
+        },
+        "related_player": null,
+        "text": "Attempt missed. E. Holm (Atalanta), right-footed shot from a set piece. xG 0.26.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "c2a3e34719e831b1",
+        "period": 1,
+        "minute": 7,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 1304,
+          "name": "D. Zappacosta"
+        },
+        "related_player": null,
+        "text": "Attempt saved. D. Zappacosta (Atalanta), right-footed shot. xG 0.09.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "580b7acb245eed66",
+        "period": 1,
+        "minute": 8,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 9679,
+          "name": "A. Miranchuk"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. A. Miranchuk (Atalanta), left-footed shot. xG 0.33.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "89764de0a82cbe9e",
+        "period": 1,
+        "minute": 20,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 2178,
+          "name": "T. Koopmeiners"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. T. Koopmeiners (Atalanta), right-footed shot. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "7b9f4bb0f94cbf90",
+        "period": 1,
+        "minute": 20,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 1304,
+          "name": "D. Zappacosta"
+        },
+        "related_player": null,
+        "text": "Attempt saved. D. Zappacosta (Atalanta), right-footed shot. xG 0.11.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "540062083042bbfb",
+        "period": 1,
+        "minute": 22,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 1309,
+          "name": "M. Pašalić"
+        },
+        "related_player": null,
+        "text": "Goal! Atalanta 1-0 Sassuolo. M. Pašalić (Atalanta) scores.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "425f7e2571851750",
+        "period": 1,
+        "minute": 22,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 9679,
+          "name": "A. Miranchuk"
+        },
+        "related_player": null,
+        "text": "Attempt saved. A. Miranchuk (Atalanta), right-footed shot. xG 0.10.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8b3f1383e9aa00c0",
+        "period": 1,
+        "minute": 24,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 960,
+          "name": "E. Holm"
+        },
+        "related_player": null,
+        "text": "Attempt missed. E. Holm (Atalanta), header from a corner. xG 0.03.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "da003de1a21eaa00",
+        "period": 1,
+        "minute": 25,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 2,
+          "name": "Ruan"
+        },
+        "related_player": null,
+        "text": "Attempt missed. Ruan (Sassuolo), header from a corner. xG 0.04.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f1dc97e9e3b930db",
+        "period": 1,
+        "minute": 27,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 6793,
+          "name": "N. Bajrami"
+        },
+        "related_player": null,
+        "text": "Attempt missed. N. Bajrami (Sassuolo), right-footed shot. xG 0.04.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "143ffab5c16e7b56",
+        "period": 1,
+        "minute": 30,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 2853,
+          "name": "A. Laurienté"
+        },
+        "related_player": null,
+        "text": "Attempt saved. A. Laurienté (Sassuolo), right-footed shot. xG 0.01.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "e1af8b742f7d73e5",
+        "period": 1,
+        "minute": 31,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 1874,
+          "name": "M. Henrique"
+        },
+        "related_player": null,
+        "text": "Attempt saved. M. Henrique (Sassuolo), right-footed shot from a corner. xG 0.38.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "4c1cd64b411bb13b",
+        "period": 1,
+        "minute": 31,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 2852,
+          "name": "A. Pinamonti"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. A. Pinamonti (Sassuolo), right-footed shot. xG 0.04.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "4d59dbbc998905e3",
+        "period": 1,
+        "minute": 34,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 2852,
+          "name": "A. Pinamonti"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. A. Pinamonti (Sassuolo), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "984a9a781d18549d",
+        "period": 1,
+        "minute": 38,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1302,
+          "name": "Éderson"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. Éderson (Atalanta), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "a07f4d6f251c6ad3",
+        "period": 1,
+        "minute": 39,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1312,
+          "name": "S. Kolašinac"
+        },
+        "related_player": null,
+        "text": "Attempt missed. S. Kolašinac (Atalanta), left-footed shot from a corner. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "9da61625af1853d2",
+        "period": 1,
+        "minute": 43,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 960,
+          "name": "E. Holm"
+        },
+        "related_player": null,
+        "text": "Attempt saved. E. Holm (Atalanta), header. xG 0.18.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "061cbc4948241e2e",
+        "period": 1,
+        "minute": 44,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 2178,
+          "name": "T. Koopmeiners"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. T. Koopmeiners (Atalanta), right-footed shot from a corner. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ffddcfd30f870d8a",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "1 minute of added time.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "efe0e8040cc71739",
+        "period": 1,
+        "minute": 45,
+        "added_time": 1,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 2850,
+          "name": "K. Thorstvedt"
+        },
+        "related_player": null,
+        "text": "Attempt missed. K. Thorstvedt (Sassuolo), header from a corner. xG 0.10.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "fca64dc68e642cc6",
+        "period": 1,
+        "minute": 45,
+        "added_time": 3,
+        "second": null,
+        "type": "var",
+        "team": "away",
+        "player": {
+          "id": 2850,
+          "name": "K. Thorstvedt"
+        },
+        "related_player": null,
+        "text": "VAR: no penalty for Sassuolo.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "135567a28d53922e",
+        "period": 1,
+        "minute": 45,
+        "added_time": 5,
+        "second": null,
+        "type": "var",
+        "team": "away",
+        "player": {
+          "id": 2852,
+          "name": "A. Pinamonti"
+        },
+        "related_player": null,
+        "text": "VAR review (Sassuolo).",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "84ca70c41ee5606e",
+        "period": 1,
+        "minute": 45,
+        "added_time": 5,
+        "second": null,
+        "type": "penalty_missed",
+        "team": "away",
+        "player": {
+          "id": 2852,
+          "name": "A. Pinamonti"
+        },
+        "related_player": null,
+        "text": "Penalty missed! A. Pinamonti (Sassuolo), saved.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "8f22f83fcdb42d35",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Half-time. Atalanta 1-0 Sassuolo.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f4fc89adb0ae903e",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "The second half is under way.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "4b7778743a37d42a",
+        "period": 2,
+        "minute": 53,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1309,
+          "name": "M. Pašalić"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Pašalić (Atalanta), right-footed shot. xG 0.06.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "c66d98019825f2ae",
+        "period": 2,
+        "minute": 54,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2178,
+          "name": "T. Koopmeiners"
+        },
+        "related_player": null,
+        "text": "Attempt missed. T. Koopmeiners (Atalanta), right-footed shot. xG 0.14.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f76a6bef7b50886c",
+        "period": 2,
+        "minute": 55,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 6793,
+          "name": "N. Bajrami"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. N. Bajrami (Sassuolo), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "a37c01178d92c1ab",
+        "period": 2,
+        "minute": 56,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 1304,
+          "name": "D. Zappacosta"
+        },
+        "related_player": null,
+        "text": "Attempt saved. D. Zappacosta (Atalanta), right-footed shot. xG 0.04.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "c4045866de0f5af6",
+        "period": 2,
+        "minute": 57,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1309,
+          "name": "M. Pašalić"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Pašalić (Atalanta), left-footed shot from a corner. xG 0.07.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "76fed51bb6b1e9ae",
+        "period": 2,
+        "minute": 58,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 2178,
+          "name": "T. Koopmeiners"
+        },
+        "related_player": {
+          "id": 960,
+          "name": "E. Holm"
+        },
+        "text": "Goal! Atalanta 2-0 Sassuolo. T. Koopmeiners (Atalanta) scores, assisted by E. Holm.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "b5cc4da0ed821cd0",
+        "period": 2,
+        "minute": 60,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 6793,
+          "name": "N. Bajrami"
+        },
+        "related_player": {
+          "id": 39196,
+          "name": "G. Defrel"
+        },
+        "text": "Substitution, Sassuolo: G. Defrel comes on for N. Bajrami.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ccf89ceb762bbfe4",
+        "period": 2,
+        "minute": 61,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 3805,
+          "name": "L. Lipani"
+        },
+        "related_player": {
+          "id": 4562,
+          "name": "D. Boloca"
+        },
+        "text": "Substitution, Sassuolo: D. Boloca comes on for L. Lipani.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "c075068d7cca0455",
+        "period": 2,
+        "minute": 66,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1309,
+          "name": "M. Pašalić"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Pašalić (Atalanta), left-footed shot from a corner. xG 0.21.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "48ad096a81de687a",
+        "period": 2,
+        "minute": 67,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 2178,
+          "name": "T. Koopmeiners"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. T. Koopmeiners (Atalanta), header. xG 0.13.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "47e076cee28b8759",
+        "period": 2,
+        "minute": 68,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 9679,
+          "name": "A. Miranchuk"
+        },
+        "related_player": null,
+        "text": "Attempt saved. A. Miranchuk (Atalanta), right-footed shot. xG 0.46.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "661c3cad23508c96",
+        "period": 2,
+        "minute": 72,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2850,
+          "name": "K. Thorstvedt"
+        },
+        "related_player": {
+          "id": 2854,
+          "name": "C. Volpato"
+        },
+        "text": "Substitution, Sassuolo: C. Volpato comes on for K. Thorstvedt.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "0ce82fadb156988d",
+        "period": 2,
+        "minute": 72,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2852,
+          "name": "A. Pinamonti"
+        },
+        "related_player": {
+          "id": 4911,
+          "name": "S. Mulattieri"
+        },
+        "text": "Substitution, Sassuolo: S. Mulattieri comes on for A. Pinamonti.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "2ee92dc5d8152be6",
+        "period": 2,
+        "minute": 74,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 960,
+          "name": "E. Holm"
+        },
+        "related_player": {
+          "id": 9033,
+          "name": "M. Bakker"
+        },
+        "text": "Substitution, Atalanta: M. Bakker comes on for E. Holm.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "2056147310f06de5",
+        "period": 2,
+        "minute": 74,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 9679,
+          "name": "A. Miranchuk"
+        },
+        "related_player": {
+          "id": 1307,
+          "name": "G. Scamacca"
+        },
+        "text": "Substitution, Atalanta: G. Scamacca comes on for A. Miranchuk.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "531d263cadbb9621",
+        "period": 2,
+        "minute": 75,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 9033,
+          "name": "M. Bakker"
+        },
+        "related_player": {
+          "id": 4038,
+          "name": "G. Scalvini"
+        },
+        "text": "Goal! Atalanta 3-0 Sassuolo. M. Bakker (Atalanta) scores, assisted by G. Scalvini.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "a50c3219def0decc",
+        "period": 2,
+        "minute": 79,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 9033,
+          "name": "M. Bakker"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Bakker (Atalanta), header. xG 0.06.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "a083f0179e6f4c1f",
+        "period": 2,
+        "minute": 80,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 4911,
+          "name": "S. Mulattieri"
+        },
+        "related_player": null,
+        "text": "Attempt saved. S. Mulattieri (Sassuolo), header. xG 0.07.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "91d0b6274c16582e",
+        "period": 2,
+        "minute": 82,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1312,
+          "name": "S. Kolašinac"
+        },
+        "related_player": {
+          "id": 1299,
+          "name": "I. Hien"
+        },
+        "text": "Substitution, Atalanta: I. Hien comes on for S. Kolašinac.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "248ee0c937eaabb5",
+        "period": 2,
+        "minute": 82,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1305,
+          "name": "C. De Ketelaere"
+        },
+        "related_player": {
+          "id": 6631,
+          "name": "E. B. Touré"
+        },
+        "text": "Substitution, Atalanta: E. B. Touré comes on for C. De Ketelaere.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "efea2c4f404ae9e8",
+        "period": 2,
+        "minute": 84,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2853,
+          "name": "A. Laurienté"
+        },
+        "related_player": {
+          "id": 116373,
+          "name": "G. M. Ferrari"
+        },
+        "text": "Substitution, Sassuolo: G. M. Ferrari comes on for A. Laurienté.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "e4941d353b66ee4a",
+        "period": 2,
+        "minute": 84,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 4911,
+          "name": "S. Mulattieri"
+        },
+        "related_player": null,
+        "text": "Attempt missed. S. Mulattieri (Sassuolo), right-footed shot from a corner. xG 0.07.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8b8af21131ce5263",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 2178,
+          "name": "T. Koopmeiners"
+        },
+        "related_player": {
+          "id": 2203,
+          "name": "M. N. Adopo"
+        },
+        "text": "Substitution, Atalanta: M. N. Adopo comes on for T. Koopmeiners.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d48cecdd027b4953",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "3 minutes of added time.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "239049584db49885",
+        "period": 2,
+        "minute": 90,
+        "added_time": 2,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 1307,
+          "name": "G. Scamacca"
+        },
+        "related_player": null,
+        "text": "Attempt saved. G. Scamacca (Atalanta), left-footed shot. xG 0.66.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "bba9f6966405c278",
+        "period": 2,
+        "minute": 90,
+        "added_time": 3,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 6631,
+          "name": "E. Touré"
+        },
+        "related_player": null,
+        "text": "Attempt missed. E. Touré (Atalanta), header from a corner. xG 0.08.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "7158747e9056dd6e",
+        "period": 2,
+        "minute": 90,
+        "added_time": 3,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 6631,
+          "name": "E. Touré"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. E. Touré (Atalanta), header. xG 0.15.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "663a9ae7d7c4f4d0",
+        "period": 2,
+        "minute": 90,
+        "added_time": 3,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 2203,
+          "name": "M. Adopo"
+        },
+        "related_player": null,
+        "text": "Attempt saved. M. Adopo (Atalanta), right-footed shot. xG 0.07.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ca4c3daa465d6603",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Full-time. Atalanta 3-0 Sassuolo.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": true
+      }
+    ]
+  },
+  "heatmaps": {
+    "event_id": 312994,
+    "count": 0,
+    "heatmaps": []
+  },
+  "availability": {
+    "event_id": 312994,
+    "status": "finished",
+    "lineup_status": "confirmed",
+    "available": {
+      "stats": true,
+      "lineups": true,
+      "incidents": true,
+      "shotmap": true,
+      "xg": true,
+      "momentum": true,
+      "average_positions": true,
+      "player_stats": true,
+      "prediction": false,
+      "broadcasts": false
+    },
+    "stat_keys": [
+      "accurate_passes",
+      "aerial_duels",
+      "ball_possession",
+      "big_chances",
+      "big_chances_missed",
+      "big_chances_scored",
+      "blocked_shots",
+      "clearances",
+      "corner_kicks",
+      "crosses",
+      "dispossessed",
+      "dribbles",
+      "duels",
+      "expected_goals",
+      "expected_goals_on_target",
+      "final_third_entries",
+      "fouled_in_final_third",
+      "fouls",
+      "free_kicks",
+      "goal_kicks",
+      "goalkeeper_saves",
+      "goals_prevented",
+      "ground_duels",
+      "hit_woodwork",
+      "interceptions",
+      "long_balls",
+      "offsides",
+      "pass_accuracy_pct",
+      "passes",
+      "recoveries",
+      "red_cards",
+      "shots_inside_box",
+      "shots_off_target",
+      "shots_on_target",
+      "shots_outside_box",
+      "tackles",
+      "tackles_won",
+      "through_balls",
+      "throw_ins",
+      "total_saves",
+      "total_shots",
+      "total_tackles",
+      "xg",
+      "yellow_cards"
+    ]
+  },
+  "route_status": {
+    "incidents": "http_ok",
+    "commentary": "http_ok",
+    "heatmaps": "http_ok",
+    "availability": "http_ok"
+  },
+  "event_detail": {
+    "id": 312994,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 71,
+    "home_team": "Atalanta",
+    "away_team_id": 61,
+    "away_team": "Sassuolo",
+    "home_coach_id": 313,
+    "away_coach_id": 419,
+    "home_coach": {
+      "id": 313,
+      "name": "Maurizio Sarri",
+      "short_name": "M. Sarri",
+      "country": "Italy",
+      "tactical_profile": "attacking",
+      "preferred_formation": "4-2-3-1",
+      "pressing_intensity": 0.372,
+      "defensive_line": "high",
+      "top_styles": [
+        "ball_dominant",
+        "tiki_taka"
+      ]
+    },
+    "away_coach": {
+      "id": 419,
+      "name": "Roberto D'Aversa",
+      "short_name": "R. D'Aversa",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-5-2",
+      "pressing_intensity": 0.371,
+      "defensive_line": "high",
+      "top_styles": [
+        "chaos_ball",
+        "terrorist_fb"
+      ]
+    },
+    "referee_id": 3246,
+    "venue_id": 70,
+    "event_date": "2024-02-17T19:45:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 25,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 25",
+    "period": "",
+    "current_minute": 93,
+    "period_started_at": null,
+    "home_score": 3,
+    "away_score": 0,
+    "home_score_ht": 1,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "websocket_plus": false,
+  "live_websocket": false,
+  "data_quality_note": "Incidents/commentary are event timelines. Heatmaps are player touch coordinates only. They must not be interpreted as pass or ball-recovery action coordinates."
+}

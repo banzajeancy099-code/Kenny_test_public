@@ -1,0 +1,1416 @@
+{
+  "collection_status": "experimental_raw_capture",
+  "source": "Bzzoiro Football API v2",
+  "event_id": 313071,
+  "season": "2023-24",
+  "collected_at_utc": "2026-12-24T20:58:29.296160+00:00",
+  "fixture": {
+    "id": 313071,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 67,
+    "home_team": "Cagliari",
+    "away_team_id": 73,
+    "away_team": "Juventus",
+    "home_coach_id": 236,
+    "away_coach_id": 471,
+    "home_coach": {
+      "id": 236,
+      "name": "Fabio Pisacane",
+      "short_name": "F. Pisacane",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-5-2",
+      "pressing_intensity": 0.354,
+      "defensive_line": "mid",
+      "top_styles": [
+        "park_the_bus",
+        "terrorist_fb"
+      ]
+    },
+    "away_coach": {
+      "id": 471,
+      "name": "Luciano Spalletti",
+      "short_name": "L. Spalletti",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "4-2-3-1",
+      "pressing_intensity": 0.465,
+      "defensive_line": "mid",
+      "top_styles": [
+        "tiki_taka",
+        "false_9"
+      ]
+    },
+    "referee_id": 2239,
+    "venue_id": 67,
+    "event_date": "2024-04-19T18:45:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 33,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 33",
+    "period": "",
+    "current_minute": 95,
+    "period_started_at": null,
+    "home_score": 2,
+    "away_score": 2,
+    "home_score_ht": 2,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "incidents": {
+    "event_id": 313071,
+    "incidents": [
+      {
+        "text": "FT",
+        "type": "period",
+        "minute": 90,
+        "is_live": false,
+        "away_score": 2,
+        "home_score": 2
+      },
+      {
+        "type": "injuryTime",
+        "length": 5,
+        "minute": 90
+      },
+      {
+        "type": "substitution",
+        "minute": 87,
+        "is_home": true,
+        "player_in": "M. Wieteska",
+        "added_time": null,
+        "player_out": "P. Hatzidiakos",
+        "player_in_id": 7146,
+        "player_out_id": 3560
+      },
+      {
+        "type": "goal",
+        "minute": 87,
+        "player": "A. Dossena",
+        "is_home": false,
+        "sequence": [
+          {
+            "end": {
+              "x": 24.4,
+              "y": 6.4
+            },
+            "pid": 1994,
+            "pos": {
+              "x": 33.1,
+              "y": 28.8
+            },
+            "event": "pass",
+            "player": "A. Rabiot"
+          },
+          {
+            "end": {
+              "x": 9.3,
+              "y": 45.4
+            },
+            "pid": 2184,
+            "pos": {
+              "x": 23.2,
+              "y": 7.8
+            },
+            "event": "pass",
+            "player": "K. Yıldız"
+          },
+          {
+            "gk": {
+              "x": 99.1,
+              "y": 47.7
+            },
+            "gm": {
+              "x": 41.4,
+              "y": 95.83
+            },
+            "pid": 8383,
+            "pos": {
+              "x": 8,
+              "y": 46.6
+            },
+            "body": "right-foot",
+            "event": "goal",
+            "player": "A. Dossena"
+          }
+        ],
+        "goal_type": "ownGoal",
+        "player_id": 8383,
+        "added_time": null,
+        "away_score": 2,
+        "home_score": 2
+      },
+      {
+        "type": "substitution",
+        "minute": 86,
+        "is_home": false,
+        "player_in": "S. I. Junior",
+        "added_time": null,
+        "player_out": "A. Cambiaso",
+        "player_in_id": 4970,
+        "player_out_id": 2187
+      },
+      {
+        "type": "substitution",
+        "minute": 79,
+        "is_home": true,
+        "player_in": "N. Viola",
+        "added_time": null,
+        "player_out": "E. Shomurodov",
+        "player_in_id": 64289,
+        "player_out_id": 6643
+      },
+      {
+        "type": "substitution",
+        "minute": 79,
+        "is_home": true,
+        "player_in": "G. Zappa",
+        "added_time": null,
+        "player_out": "N. Nandez",
+        "player_in_id": 2199,
+        "player_out_id": 8135
+      },
+      {
+        "type": "substitution",
+        "minute": 74,
+        "is_home": false,
+        "player_in": "A. Milik",
+        "added_time": null,
+        "player_out": "M. Locatelli",
+        "player_in_id": 5662,
+        "player_out_id": 2180
+      },
+      {
+        "type": "substitution",
+        "minute": 69,
+        "is_home": true,
+        "player_in": "A. Deiola",
+        "added_time": null,
+        "player_out": "G. Gaetano",
+        "player_in_id": 2200,
+        "player_out_id": 2212
+      },
+      {
+        "type": "substitution",
+        "minute": 68,
+        "is_home": false,
+        "player_in": "W. McKennie",
+        "added_time": null,
+        "player_out": "T. Weah",
+        "player_in_id": 2179,
+        "player_out_id": 1923
+      },
+      {
+        "type": "goal",
+        "minute": 61,
+        "player": "D. Vlahović",
+        "is_home": false,
+        "sequence": [
+          {
+            "gk": {
+              "x": 0.7,
+              "y": 51.6
+            },
+            "gm": {
+              "x": 27.96,
+              "y": 80
+            },
+            "pid": 2185,
+            "pos": {
+              "x": 19.6,
+              "y": 27.5
+            },
+            "body": "left-foot",
+            "event": "goal",
+            "player": "D. Vlahović"
+          }
+        ],
+        "goal_type": "regular",
+        "player_id": 2185,
+        "added_time": null,
+        "away_score": 1,
+        "home_score": 2
+      },
+      {
+        "type": "card",
+        "minute": 60,
+        "player": "N. Nandez",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 8135,
+        "added_time": null
+      },
+      {
+        "type": "card",
+        "minute": 48,
+        "player": "Bremer",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 4634,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 46,
+        "is_home": false,
+        "player_in": "K. Yıldız",
+        "added_time": null,
+        "player_out": "C. Alcaraz",
+        "player_in_id": 2184,
+        "player_out_id": 811
+      },
+      {
+        "type": "substitution",
+        "minute": 46,
+        "is_home": true,
+        "player_in": "M. Prati",
+        "added_time": null,
+        "player_out": "I. Sulemana",
+        "player_in_id": 2209,
+        "player_out_id": 967
+      },
+      {
+        "text": "HT",
+        "type": "period",
+        "minute": 45,
+        "is_live": false,
+        "away_score": 0,
+        "home_score": 2
+      },
+      {
+        "type": "card",
+        "minute": 45,
+        "player": "T. Weah",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 1923,
+        "added_time": 2
+      },
+      {
+        "type": "card",
+        "minute": 45,
+        "player": "Z. Luvumbo",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 2221,
+        "added_time": 2
+      },
+      {
+        "type": "injuryTime",
+        "length": 3,
+        "minute": 45
+      },
+      {
+        "type": "goal",
+        "minute": 36,
+        "player": "Y. Mina",
+        "is_home": true,
+        "sequence": [
+          {
+            "gk": {
+              "x": 99.8,
+              "y": 50
+            },
+            "gm": {
+              "x": 28.49,
+              "y": 97.83
+            },
+            "pid": 3921,
+            "pos": {
+              "x": 88.5,
+              "y": 50
+            },
+            "body": "right-foot",
+            "event": "goal",
+            "player": "Y. Mina"
+          }
+        ],
+        "goal_type": "penalty",
+        "player_id": 3921,
+        "added_time": null,
+        "away_score": 0,
+        "home_score": 2
+      },
+      {
+        "type": "card",
+        "minute": 35,
+        "player": "W. Szczęsny",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 754,
+        "added_time": null
+      },
+      {
+        "type": "goal",
+        "minute": 30,
+        "player": "G. Gaetano",
+        "is_home": true,
+        "sequence": [
+          {
+            "gk": {
+              "x": 100,
+              "y": 50.2
+            },
+            "gm": {
+              "x": 30.65,
+              "y": 95.83
+            },
+            "pid": 2212,
+            "pos": {
+              "x": 88.5,
+              "y": 50
+            },
+            "body": "right-foot",
+            "event": "goal",
+            "player": "G. Gaetano"
+          }
+        ],
+        "goal_type": "penalty",
+        "player_id": 2212,
+        "added_time": null,
+        "away_score": 0,
+        "home_score": 1
+      },
+      {
+        "type": "varDecision",
+        "minute": 28,
+        "player": "A. Dossena",
+        "is_home": true,
+        "decision": "penaltyNotAwarded",
+        "confirmed": false,
+        "player_id": 8383,
+        "added_time": null
+      }
+    ]
+  },
+  "commentary": {
+    "event_id": 313071,
+    "status": "finished",
+    "has_play_by_play": false,
+    "commentary": [
+      {
+        "id": "275ba4d537711c8f",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Kick-off: Cagliari vs Juventus.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "4b7f485821e22e9e",
+        "period": 1,
+        "minute": 2,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2221,
+          "name": "Z. Luvumbo"
+        },
+        "related_player": null,
+        "text": "Attempt missed. Z. Luvumbo (Cagliari), left-footed shot on the counter. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "a6001a7a0c4e5f92",
+        "period": 1,
+        "minute": 4,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 967,
+          "name": "I. Sulemana"
+        },
+        "related_player": null,
+        "text": "Attempt missed. I. Sulemana (Cagliari), right-footed shot. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "46429486804c2fba",
+        "period": 1,
+        "minute": 8,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": null,
+        "related_player": null,
+        "text": "Attempt missed. A player (Cagliari), left-footed shot from a corner. xG 0.10.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "e9148c455dc206be",
+        "period": 1,
+        "minute": 9,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 337,
+          "name": "F. Chiesa"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. F. Chiesa (Juventus), right-footed shot. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "73d42c0fe1934e08",
+        "period": 1,
+        "minute": 9,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 811,
+          "name": "C. Alcaraz"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. C. Alcaraz (Juventus), left-footed shot. xG 0.07.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "7964beb9899ee762",
+        "period": 1,
+        "minute": 15,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": null,
+        "related_player": null,
+        "text": "Attempt saved. A player (Cagliari), header from a corner. xG 0.05.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "338b9f8b15fac01c",
+        "period": 1,
+        "minute": 20,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 1923,
+          "name": "T. Weah"
+        },
+        "related_player": null,
+        "text": "Attempt saved. T. Weah (Juventus), right-footed shot. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "3dfaac57eb0f9075",
+        "period": 1,
+        "minute": 20,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 2185,
+          "name": "D. Vlahović"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. D. Vlahović (Juventus), left-footed shot. xG 0.13.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "972aed82025e6329",
+        "period": 1,
+        "minute": 27,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 8383,
+          "name": "A. Dossena"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. A. Dossena (Cagliari), header from a corner. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "79830d6d4ee03c8f",
+        "period": 1,
+        "minute": 28,
+        "added_time": null,
+        "second": null,
+        "type": "var",
+        "team": "home",
+        "player": {
+          "id": 8383,
+          "name": "A. Dossena"
+        },
+        "related_player": null,
+        "text": "VAR: no penalty for Cagliari.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "adb9608de2c0cccf",
+        "period": 1,
+        "minute": 30,
+        "added_time": null,
+        "second": null,
+        "type": "penalty_goal",
+        "team": "home",
+        "player": {
+          "id": 2212,
+          "name": "G. Gaetano"
+        },
+        "related_player": null,
+        "text": "Goal! Cagliari 1-0 Juventus. G. Gaetano (Cagliari) converts the penalty.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "04e535d882e702e9",
+        "period": 1,
+        "minute": 33,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2221,
+          "name": "Z. Luvumbo"
+        },
+        "related_player": null,
+        "text": "Attempt missed. Z. Luvumbo (Cagliari), left-footed shot on the counter. xG 0.36.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "5639ed66f15e17b5",
+        "period": 1,
+        "minute": 35,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 754,
+          "name": "W. Szczęsny"
+        },
+        "related_player": null,
+        "text": "Yellow card for W. Szczęsny (Juventus) for foul.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "7f52fe8b01b0019c",
+        "period": 1,
+        "minute": 36,
+        "added_time": null,
+        "second": null,
+        "type": "penalty_goal",
+        "team": "home",
+        "player": {
+          "id": 3921,
+          "name": "Y. Mina"
+        },
+        "related_player": null,
+        "text": "Goal! Cagliari 2-0 Juventus. Y. Mina (Cagliari) converts the penalty.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "cf61f74364a0fcf2",
+        "period": 1,
+        "minute": 38,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 811,
+          "name": "C. Alcaraz"
+        },
+        "related_player": null,
+        "text": "Attempt missed. C. Alcaraz (Juventus), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ffddcfd30f870d8a",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "3 minutes of added time.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "adb6cfd055bea3a5",
+        "period": 1,
+        "minute": 45,
+        "added_time": 2,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 1923,
+          "name": "T. Weah"
+        },
+        "related_player": null,
+        "text": "Yellow card for T. Weah (Juventus) for foul.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "4f6cb52976e768bb",
+        "period": 1,
+        "minute": 45,
+        "added_time": 2,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 2221,
+          "name": "Z. Luvumbo"
+        },
+        "related_player": null,
+        "text": "Yellow card for Z. Luvumbo (Cagliari).",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8f22f83fcdb42d35",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Half-time. Cagliari 2-0 Juventus.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f4fc89adb0ae903e",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "The second half is under way.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "067e3af1da813d4d",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 811,
+          "name": "C. Alcaraz"
+        },
+        "related_player": {
+          "id": 2184,
+          "name": "K. Yıldız"
+        },
+        "text": "Substitution, Juventus: K. Yıldız comes on for C. Alcaraz.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f1d3c4644108cb36",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 967,
+          "name": "I. Sulemana"
+        },
+        "related_player": {
+          "id": 2209,
+          "name": "M. Prati"
+        },
+        "text": "Substitution, Cagliari: M. Prati comes on for I. Sulemana.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "af6d165b2af7244e",
+        "period": 2,
+        "minute": 48,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 4634,
+          "name": "Bremer"
+        },
+        "related_player": null,
+        "text": "Yellow card for Bremer (Juventus) for foul.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "fcbbc254733796d7",
+        "period": 2,
+        "minute": 51,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 2209,
+          "name": "M. Prati"
+        },
+        "related_player": null,
+        "text": "Attempt saved. M. Prati (Cagliari), right-footed shot. xG 0.01.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d1ff4d2cf1b92f35",
+        "period": 2,
+        "minute": 56,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 1994,
+          "name": "A. Rabiot"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. A. Rabiot (Juventus), right-footed shot. xG 0.10.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "4c6a062cb032090c",
+        "period": 2,
+        "minute": 60,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 8135,
+          "name": "N. Nandez"
+        },
+        "related_player": null,
+        "text": "Yellow card for N. Nandez (Cagliari) for foul.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "486c8938fad4bda6",
+        "period": 2,
+        "minute": 61,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "away",
+        "player": {
+          "id": 2185,
+          "name": "D. Vlahović"
+        },
+        "related_player": null,
+        "text": "Goal! Cagliari 2-1 Juventus. D. Vlahović (Juventus) scores.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "4116fcb6246966c3",
+        "period": 2,
+        "minute": 67,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 1994,
+          "name": "A. Rabiot"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Rabiot (Juventus), header from a corner. xG 0.03.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "3c13868cb094b4f3",
+        "period": 2,
+        "minute": 68,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1923,
+          "name": "T. Weah"
+        },
+        "related_player": {
+          "id": 2179,
+          "name": "W. McKennie"
+        },
+        "text": "Substitution, Juventus: W. McKennie comes on for T. Weah.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "ee45070ef0e03a69",
+        "period": 2,
+        "minute": 69,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 2212,
+          "name": "G. Gaetano"
+        },
+        "related_player": {
+          "id": 2200,
+          "name": "A. Deiola"
+        },
+        "text": "Substitution, Cagliari: A. Deiola comes on for G. Gaetano.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "32cc5d08cd7ec4a0",
+        "period": 2,
+        "minute": 74,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2180,
+          "name": "M. Locatelli"
+        },
+        "related_player": {
+          "id": 5662,
+          "name": "A. Milik"
+        },
+        "text": "Substitution, Juventus: A. Milik comes on for M. Locatelli.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "d1049e85bd257ade",
+        "period": 2,
+        "minute": 79,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 6643,
+          "name": "E. Shomurodov"
+        },
+        "related_player": {
+          "id": 64289,
+          "name": "N. Viola"
+        },
+        "text": "Substitution, Cagliari: N. Viola comes on for E. Shomurodov.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "757f7c5d31f53bd0",
+        "period": 2,
+        "minute": 79,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 8135,
+          "name": "N. Nandez"
+        },
+        "related_player": {
+          "id": 2199,
+          "name": "G. Zappa"
+        },
+        "text": "Substitution, Cagliari: G. Zappa comes on for N. Nandez.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "fc7c17d59592e14c",
+        "period": 2,
+        "minute": 80,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 2187,
+          "name": "A. Cambiaso"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. A. Cambiaso (Juventus), left-footed shot. xG 0.04.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "d60478c4c515c9c6",
+        "period": 2,
+        "minute": 83,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 2185,
+          "name": "D. Vlahović"
+        },
+        "related_player": null,
+        "text": "Attempt missed. D. Vlahović (Juventus), left-footed shot. xG 0.07.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "ccf5829275ebba93",
+        "period": 2,
+        "minute": 86,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2187,
+          "name": "A. Cambiaso"
+        },
+        "related_player": {
+          "id": 4970,
+          "name": "S. I. Junior"
+        },
+        "text": "Substitution, Juventus: S. I. Junior comes on for A. Cambiaso.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "2d020af93a2dc473",
+        "period": 2,
+        "minute": 87,
+        "added_time": null,
+        "second": null,
+        "type": "own_goal",
+        "team": "away",
+        "player": {
+          "id": 8383,
+          "name": "A. Dossena"
+        },
+        "related_player": null,
+        "text": "Goal! Cagliari 2-2 Juventus. Own goal by A. Dossena.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": true
+      },
+      {
+        "id": "27a4c6d5759f7992",
+        "period": 2,
+        "minute": 87,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 3560,
+          "name": "P. Hatzidiakos"
+        },
+        "related_player": {
+          "id": 7146,
+          "name": "M. Wieteska"
+        },
+        "text": "Substitution, Cagliari: M. Wieteska comes on for P. Hatzidiakos.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "d48cecdd027b4953",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "5 minutes of added time.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "01f1a886d598d19e",
+        "period": 2,
+        "minute": 90,
+        "added_time": 5,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 2184,
+          "name": "K. Yıldız"
+        },
+        "related_player": null,
+        "text": "Attempt saved. K. Yıldız (Juventus), right-footed shot from a throw-in. xG 0.08.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "ca4c3daa465d6603",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Full-time. Cagliari 2-2 Juventus.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": true
+      }
+    ]
+  },
+  "heatmaps": {
+    "event_id": 313071,
+    "count": 0,
+    "heatmaps": []
+  },
+  "availability": {
+    "event_id": 313071,
+    "status": "finished",
+    "lineup_status": "confirmed",
+    "available": {
+      "stats": true,
+      "lineups": true,
+      "incidents": true,
+      "shotmap": true,
+      "xg": true,
+      "momentum": true,
+      "average_positions": true,
+      "player_stats": true,
+      "prediction": false,
+      "broadcasts": false
+    },
+    "stat_keys": [
+      "accurate_passes",
+      "aerial_duels",
+      "ball_possession",
+      "big_chances",
+      "big_chances_missed",
+      "big_chances_scored",
+      "big_saves",
+      "blocked_shots",
+      "clearances",
+      "corner_kicks",
+      "crosses",
+      "dispossessed",
+      "dribbles",
+      "duels",
+      "expected_goals",
+      "expected_goals_on_target",
+      "final_third_entries",
+      "final_third_phase",
+      "fouled_in_final_third",
+      "fouls",
+      "free_kicks",
+      "goal_kicks",
+      "goalkeeper_saves",
+      "goals_prevented",
+      "ground_duels",
+      "interceptions",
+      "long_balls",
+      "offsides",
+      "pass_accuracy_pct",
+      "passes",
+      "recoveries",
+      "red_cards",
+      "shots_inside_box",
+      "shots_off_target",
+      "shots_on_target",
+      "shots_outside_box",
+      "tackles",
+      "tackles_won",
+      "through_balls",
+      "throw_ins",
+      "total_saves",
+      "total_shots",
+      "total_tackles",
+      "touches_in_penalty_area",
+      "xg",
+      "yellow_cards"
+    ]
+  },
+  "route_status": {
+    "incidents": "http_ok",
+    "commentary": "http_ok",
+    "heatmaps": "http_ok",
+    "availability": "http_ok"
+  },
+  "event_detail": {
+    "id": 313071,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 67,
+    "home_team": "Cagliari",
+    "away_team_id": 73,
+    "away_team": "Juventus",
+    "home_coach_id": 236,
+    "away_coach_id": 471,
+    "home_coach": {
+      "id": 236,
+      "name": "Fabio Pisacane",
+      "short_name": "F. Pisacane",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-5-2",
+      "pressing_intensity": 0.354,
+      "defensive_line": "mid",
+      "top_styles": [
+        "park_the_bus",
+        "terrorist_fb"
+      ]
+    },
+    "away_coach": {
+      "id": 471,
+      "name": "Luciano Spalletti",
+      "short_name": "L. Spalletti",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "4-2-3-1",
+      "pressing_intensity": 0.465,
+      "defensive_line": "mid",
+      "top_styles": [
+        "tiki_taka",
+        "false_9"
+      ]
+    },
+    "referee_id": 2239,
+    "venue_id": 67,
+    "event_date": "2024-04-19T18:45:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 33,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 33",
+    "period": "",
+    "current_minute": 95,
+    "period_started_at": null,
+    "home_score": 2,
+    "away_score": 2,
+    "home_score_ht": 2,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "websocket_plus": false,
+  "live_websocket": false,
+  "data_quality_note": "Incidents/commentary are event timelines. Heatmaps are player touch coordinates only. They must not be interpreted as pass or ball-recovery action coordinates."
+}

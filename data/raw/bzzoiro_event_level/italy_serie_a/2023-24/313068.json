@@ -1,0 +1,1370 @@
+{
+  "collection_status": "experimental_raw_capture",
+  "source": "Bzzoiro Football API v2",
+  "event_id": 313068,
+  "season": "2023-24",
+  "collected_at_utc": "2026-12-24T20:58:18.169812+00:00",
+  "fixture": {
+    "id": 313068,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 71,
+    "home_team": "Atalanta",
+    "away_team_id": 76,
+    "away_team": "Hellas Verona",
+    "home_coach_id": 313,
+    "away_coach_id": 1912,
+    "home_coach": {
+      "id": 313,
+      "name": "Maurizio Sarri",
+      "short_name": "M. Sarri",
+      "country": "Italy",
+      "tactical_profile": "attacking",
+      "preferred_formation": "4-2-3-1",
+      "pressing_intensity": 0.372,
+      "defensive_line": "high",
+      "top_styles": [
+        "ball_dominant",
+        "tiki_taka"
+      ]
+    },
+    "away_coach": {
+      "id": 1912,
+      "name": "Marco Baroni",
+      "short_name": "M. Baroni",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "4-2-3-1",
+      "pressing_intensity": 0.47,
+      "defensive_line": "mid",
+      "top_styles": [
+        "terrorist_fb",
+        "anti_football"
+      ]
+    },
+    "referee_id": 2341,
+    "venue_id": 70,
+    "event_date": "2024-04-15T18:45:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 32,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 32",
+    "period": "",
+    "current_minute": 95,
+    "period_started_at": null,
+    "home_score": 2,
+    "away_score": 2,
+    "home_score_ht": 2,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "incidents": {
+    "event_id": 313068,
+    "incidents": [
+      {
+        "text": "FT",
+        "type": "period",
+        "minute": 90,
+        "is_live": false,
+        "away_score": 2,
+        "home_score": 2
+      },
+      {
+        "type": "substitution",
+        "minute": 90,
+        "is_home": false,
+        "player_in": "J. Tchatchoua",
+        "added_time": null,
+        "player_out": "F. Centonze",
+        "player_in_id": 526,
+        "player_out_id": 1138
+      },
+      {
+        "type": "substitution",
+        "minute": 90,
+        "is_home": false,
+        "player_in": "D. Coppola",
+        "added_time": null,
+        "player_out": "M. Folorunsho",
+        "player_in_id": 499,
+        "player_out_id": 2205
+      },
+      {
+        "type": "injuryTime",
+        "length": 5,
+        "minute": 90
+      },
+      {
+        "type": "card",
+        "minute": 83,
+        "player": "D. Silva",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 3260,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 81,
+        "is_home": true,
+        "player_in": "H. Hateboer",
+        "added_time": null,
+        "player_out": "E. Holm",
+        "player_in_id": 1108,
+        "player_out_id": 960
+      },
+      {
+        "type": "substitution",
+        "minute": 77,
+        "is_home": false,
+        "player_in": "S. Mitrović",
+        "added_time": null,
+        "player_out": "D. Lazović",
+        "player_in_id": 4868,
+        "player_out_id": 98489
+      },
+      {
+        "type": "substitution",
+        "minute": 77,
+        "is_home": false,
+        "player_in": "R. Vinagre",
+        "added_time": null,
+        "player_out": "T. Suslov",
+        "player_in_id": 12602,
+        "player_out_id": 12069
+      },
+      {
+        "type": "substitution",
+        "minute": 63,
+        "is_home": true,
+        "player_in": "S. Kolašinac",
+        "added_time": null,
+        "player_out": "R. Tolói",
+        "player_in_id": 1312,
+        "player_out_id": 139
+      },
+      {
+        "type": "substitution",
+        "minute": 63,
+        "is_home": true,
+        "player_in": "A. Miranchuk",
+        "added_time": null,
+        "player_out": "C. De Ketelaere",
+        "player_in_id": 9679,
+        "player_out_id": 1305
+      },
+      {
+        "type": "substitution",
+        "minute": 63,
+        "is_home": true,
+        "player_in": "A. Lookman",
+        "added_time": null,
+        "player_out": "G. Scamacca",
+        "player_in_id": 1306,
+        "player_out_id": 1307
+      },
+      {
+        "type": "goal",
+        "assist": "F. Centonze",
+        "minute": 60,
+        "player": "T. Noslin",
+        "is_home": false,
+        "goal_type": "regular",
+        "player_id": 2021,
+        "added_time": null,
+        "away_score": 2,
+        "home_score": 2
+      },
+      {
+        "type": "substitution",
+        "minute": 58,
+        "is_home": false,
+        "player_in": "K. Świderski",
+        "added_time": null,
+        "player_out": "F. Bonazzoli",
+        "player_in_id": 2950,
+        "player_out_id": 979
+      },
+      {
+        "type": "goal",
+        "assist": "T. Noslin",
+        "minute": 56,
+        "player": "D. Lazović",
+        "is_home": false,
+        "goal_type": "regular",
+        "player_id": 98489,
+        "added_time": null,
+        "away_score": 1,
+        "home_score": 2
+      },
+      {
+        "text": "HT",
+        "type": "period",
+        "minute": 45,
+        "is_live": false,
+        "away_score": 0,
+        "home_score": 2
+      },
+      {
+        "type": "injuryTime",
+        "length": 1,
+        "minute": 45
+      },
+      {
+        "type": "card",
+        "minute": 42,
+        "player": "T. Suslov",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 12069,
+        "added_time": null
+      },
+      {
+        "type": "goal",
+        "assist": "G. Scamacca",
+        "minute": 18,
+        "player": "Éderson",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 1302,
+        "added_time": null,
+        "away_score": 0,
+        "home_score": 2
+      },
+      {
+        "type": "goal",
+        "assist": "T. Koopmeiners",
+        "minute": 13,
+        "player": "G. Scamacca",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 1307,
+        "added_time": null,
+        "away_score": 0,
+        "home_score": 1
+      }
+    ]
+  },
+  "commentary": {
+    "event_id": 313068,
+    "status": "finished",
+    "has_play_by_play": false,
+    "commentary": [
+      {
+        "id": "275ba4d537711c8f",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Kick-off: Atalanta vs Hellas Verona.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8df39899390e0fe6",
+        "period": 1,
+        "minute": 2,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 139,
+          "name": "R. Tolói"
+        },
+        "related_player": null,
+        "text": "Attempt missed. R. Tolói (Atalanta), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "4e3860d09a59e628",
+        "period": 1,
+        "minute": 7,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 960,
+          "name": "E. Holm"
+        },
+        "related_player": null,
+        "text": "Attempt saved. E. Holm (Atalanta), header. xG 0.05.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "4c790e99b86cbe95",
+        "period": 1,
+        "minute": 13,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 1307,
+          "name": "G. Scamacca"
+        },
+        "related_player": {
+          "id": 2178,
+          "name": "T. Koopmeiners"
+        },
+        "text": "Goal! Atalanta 1-0 Hellas Verona. G. Scamacca (Atalanta) scores, assisted by T. Koopmeiners.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "831292243ae09ff2",
+        "period": 1,
+        "minute": 18,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 1302,
+          "name": "Éderson"
+        },
+        "related_player": {
+          "id": 1307,
+          "name": "G. Scamacca"
+        },
+        "text": "Goal! Atalanta 2-0 Hellas Verona. Éderson (Atalanta) scores, assisted by G. Scamacca.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "d46847fa6d04df32",
+        "period": 1,
+        "minute": 18,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 12069,
+          "name": "T. Suslov"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. T. Suslov (Hellas Verona), right-footed shot. xG 0.09.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "85db904e6070381f",
+        "period": 1,
+        "minute": 20,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 98489,
+          "name": "D. Lazović"
+        },
+        "related_player": null,
+        "text": "Attempt missed. D. Lazović (Hellas Verona), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "7f47598289a1ac5d",
+        "period": 1,
+        "minute": 22,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2178,
+          "name": "T. Koopmeiners"
+        },
+        "related_player": null,
+        "text": "Attempt missed. T. Koopmeiners (Atalanta), left-footed shot from a throw-in. xG 0.10.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "5813ebd2d59d174c",
+        "period": 1,
+        "minute": 23,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1309,
+          "name": "M. Pašalić"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Pašalić (Atalanta), right-footed shot. xG 0.14.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8dc302e6e26b5e5c",
+        "period": 1,
+        "minute": 24,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 14002,
+          "name": "P. Dawidowicz"
+        },
+        "related_player": null,
+        "text": "Attempt missed. P. Dawidowicz (Hellas Verona), header from a set piece. xG 0.02.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "e5c8c24f7e49098b",
+        "period": 1,
+        "minute": 31,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 1309,
+          "name": "M. Pašalić"
+        },
+        "related_player": null,
+        "text": "Attempt saved. M. Pašalić (Atalanta), header. xG 0.03.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "4047ac63d139cded",
+        "period": 1,
+        "minute": 32,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2178,
+          "name": "T. Koopmeiners"
+        },
+        "related_player": null,
+        "text": "Attempt missed. T. Koopmeiners (Atalanta), right-footed shot. xG 0.24.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ec7cc5f4aed8b544",
+        "period": 1,
+        "minute": 32,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1307,
+          "name": "G. Scamacca"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. G. Scamacca (Atalanta), right-footed shot. xG 0.01.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "9c825c9075b830b3",
+        "period": 1,
+        "minute": 34,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 1305,
+          "name": "C. De Ketelaere"
+        },
+        "related_player": null,
+        "text": "Attempt saved. C. De Ketelaere (Atalanta), left-footed shot. xG 0.03.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "e22ece8f95689858",
+        "period": 1,
+        "minute": 40,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 28722,
+          "name": "G. Magnani"
+        },
+        "related_player": null,
+        "text": "Attempt saved. G. Magnani (Hellas Verona), header from a corner. xG 0.10.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f5bcb39959c43e10",
+        "period": 1,
+        "minute": 40,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 12069,
+          "name": "T. Suslov"
+        },
+        "related_player": null,
+        "text": "Attempt missed. T. Suslov (Hellas Verona), left-footed shot. xG 0.01.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "eebac3ebdfe13897",
+        "period": 1,
+        "minute": 42,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 12069,
+          "name": "T. Suslov"
+        },
+        "related_player": null,
+        "text": "Yellow card for T. Suslov (Hellas Verona) for foul.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "1af23ece6fac7b4b",
+        "period": 1,
+        "minute": 43,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 2178,
+          "name": "T. Koopmeiners"
+        },
+        "related_player": null,
+        "text": "Attempt saved. T. Koopmeiners (Atalanta), left-footed shot from a set piece. xG 0.05.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ffddcfd30f870d8a",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "1 minute of added time.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ce65784ad6c93503",
+        "period": 1,
+        "minute": 45,
+        "added_time": 1,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 3260,
+          "name": "D. Silva"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. D. Silva (Hellas Verona), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "543bd03106a37af5",
+        "period": 1,
+        "minute": 45,
+        "added_time": 1,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 2189,
+          "name": "J. Cabal"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. J. Cabal (Hellas Verona), left-footed shot. xG 0.01.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8f22f83fcdb42d35",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Half-time. Atalanta 2-0 Hellas Verona.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f4fc89adb0ae903e",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "The second half is under way.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f1e82b2cb39e2313",
+        "period": 2,
+        "minute": 50,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 2189,
+          "name": "J. Cabal"
+        },
+        "related_player": null,
+        "text": "Attempt saved. J. Cabal (Hellas Verona), left-footed shot. xG 0.03.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "93f71e176ade05a9",
+        "period": 2,
+        "minute": 56,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "away",
+        "player": {
+          "id": 98489,
+          "name": "D. Lazović"
+        },
+        "related_player": {
+          "id": 2021,
+          "name": "T. Noslin"
+        },
+        "text": "Goal! Atalanta 2-1 Hellas Verona. D. Lazović (Hellas Verona) scores, assisted by T. Noslin.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "fae5478ac3b31ec8",
+        "period": 2,
+        "minute": 58,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 979,
+          "name": "F. Bonazzoli"
+        },
+        "related_player": {
+          "id": 2950,
+          "name": "K. Świderski"
+        },
+        "text": "Substitution, Hellas Verona: K. Świderski comes on for F. Bonazzoli.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "141552aa732d4ace",
+        "period": 2,
+        "minute": 60,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "away",
+        "player": {
+          "id": 2021,
+          "name": "T. Noslin"
+        },
+        "related_player": {
+          "id": 1138,
+          "name": "F. Centonze"
+        },
+        "text": "Goal! Atalanta 2-2 Hellas Verona. T. Noslin (Hellas Verona) scores, assisted by F. Centonze.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": true
+      },
+      {
+        "id": "47fa51403f462a7e",
+        "period": 2,
+        "minute": 63,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 139,
+          "name": "R. Tolói"
+        },
+        "related_player": {
+          "id": 1312,
+          "name": "S. Kolašinac"
+        },
+        "text": "Substitution, Atalanta: S. Kolašinac comes on for R. Tolói.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "e599c23c2d816031",
+        "period": 2,
+        "minute": 63,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1305,
+          "name": "C. De Ketelaere"
+        },
+        "related_player": {
+          "id": 9679,
+          "name": "A. Miranchuk"
+        },
+        "text": "Substitution, Atalanta: A. Miranchuk comes on for C. De Ketelaere.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "057bc8ac8bafbb5e",
+        "period": 2,
+        "minute": 63,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1307,
+          "name": "G. Scamacca"
+        },
+        "related_player": {
+          "id": 1306,
+          "name": "A. Lookman"
+        },
+        "text": "Substitution, Atalanta: A. Lookman comes on for G. Scamacca.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "483c6d0da93783ad",
+        "period": 2,
+        "minute": 70,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 2205,
+          "name": "M. Folorunsho"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Folorunsho (Hellas Verona), header from a corner. xG 0.19.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "a2ca5af2301b86e0",
+        "period": 2,
+        "minute": 74,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 9679,
+          "name": "A. Miranchuk"
+        },
+        "related_player": null,
+        "text": "Attempt saved. A. Miranchuk (Atalanta), left-footed shot. xG 0.06.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "14a523be10ab6d5f",
+        "period": 2,
+        "minute": 77,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 98489,
+          "name": "D. Lazović"
+        },
+        "related_player": {
+          "id": 4868,
+          "name": "S. Mitrović"
+        },
+        "text": "Substitution, Hellas Verona: S. Mitrović comes on for D. Lazović.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "29ba01035f1a9964",
+        "period": 2,
+        "minute": 77,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 12069,
+          "name": "T. Suslov"
+        },
+        "related_player": {
+          "id": 12602,
+          "name": "R. Vinagre"
+        },
+        "text": "Substitution, Hellas Verona: R. Vinagre comes on for T. Suslov.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "a683cf9fdf8d4477",
+        "period": 2,
+        "minute": 79,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 960,
+          "name": "E. Holm"
+        },
+        "related_player": null,
+        "text": "Attempt missed. E. Holm (Atalanta), right-footed shot. xG 0.06.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "afd098c49b83ee0a",
+        "period": 2,
+        "minute": 81,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 960,
+          "name": "E. Holm"
+        },
+        "related_player": {
+          "id": 1108,
+          "name": "H. Hateboer"
+        },
+        "text": "Substitution, Atalanta: H. Hateboer comes on for E. Holm.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "ba07e147d7baa843",
+        "period": 2,
+        "minute": 81,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 2950,
+          "name": "K. Świderski"
+        },
+        "related_player": null,
+        "text": "Attempt missed. K. Świderski (Hellas Verona), header from a corner. xG 0.08.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "d98e64167f92faa9",
+        "period": 2,
+        "minute": 83,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 3260,
+          "name": "D. Silva"
+        },
+        "related_player": null,
+        "text": "Yellow card for D. Silva (Hellas Verona) for foul.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "9887e92e727504b8",
+        "period": 2,
+        "minute": 87,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 9679,
+          "name": "A. Miranchuk"
+        },
+        "related_player": null,
+        "text": "Attempt saved. A. Miranchuk (Atalanta), left-footed shot on the counter. xG 0.07.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "80695c86aecd95f4",
+        "period": 2,
+        "minute": 88,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1108,
+          "name": "H. Hateboer"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. H. Hateboer (Atalanta), header from a corner. xG 0.03.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "063fdb36e74595e0",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1138,
+          "name": "F. Centonze"
+        },
+        "related_player": {
+          "id": 526,
+          "name": "J. Tchatchoua"
+        },
+        "text": "Substitution, Hellas Verona: J. Tchatchoua comes on for F. Centonze.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "767a2d43686f413c",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2205,
+          "name": "M. Folorunsho"
+        },
+        "related_player": {
+          "id": 499,
+          "name": "D. Coppola"
+        },
+        "text": "Substitution, Hellas Verona: D. Coppola comes on for M. Folorunsho.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "d48cecdd027b4953",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "5 minutes of added time.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "f3c620c84ba85544",
+        "period": 2,
+        "minute": 90,
+        "added_time": 1,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 9679,
+          "name": "A. Miranchuk"
+        },
+        "related_player": null,
+        "text": "Attempt saved. A. Miranchuk (Atalanta), right-footed shot. xG 0.10.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "b1bfb2e7125463da",
+        "period": 2,
+        "minute": 90,
+        "added_time": 3,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 2021,
+          "name": "T. Noslin"
+        },
+        "related_player": null,
+        "text": "Attempt saved. T. Noslin (Hellas Verona), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "ca4c3daa465d6603",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Full-time. Atalanta 2-2 Hellas Verona.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": true
+      }
+    ]
+  },
+  "heatmaps": {
+    "event_id": 313068,
+    "count": 0,
+    "heatmaps": []
+  },
+  "availability": {
+    "event_id": 313068,
+    "status": "finished",
+    "lineup_status": "confirmed",
+    "available": {
+      "stats": true,
+      "lineups": true,
+      "incidents": true,
+      "shotmap": true,
+      "xg": true,
+      "momentum": true,
+      "average_positions": true,
+      "player_stats": true,
+      "prediction": false,
+      "broadcasts": false
+    },
+    "stat_keys": [
+      "accurate_passes",
+      "aerial_duels",
+      "ball_possession",
+      "big_chances",
+      "big_chances_missed",
+      "big_chances_scored",
+      "blocked_shots",
+      "clearances",
+      "corner_kicks",
+      "crosses",
+      "dispossessed",
+      "dribbles",
+      "duels",
+      "expected_goals",
+      "expected_goals_on_target",
+      "final_third_entries",
+      "fouled_in_final_third",
+      "fouls",
+      "free_kicks",
+      "goal_kicks",
+      "goalkeeper_saves",
+      "goals_prevented",
+      "ground_duels",
+      "interceptions",
+      "long_balls",
+      "offsides",
+      "pass_accuracy_pct",
+      "passes",
+      "recoveries",
+      "red_cards",
+      "shots_inside_box",
+      "shots_off_target",
+      "shots_on_target",
+      "shots_outside_box",
+      "tackles",
+      "tackles_won",
+      "through_balls",
+      "throw_ins",
+      "total_saves",
+      "total_shots",
+      "total_tackles",
+      "xg",
+      "yellow_cards"
+    ]
+  },
+  "route_status": {
+    "incidents": "http_ok",
+    "commentary": "http_ok",
+    "heatmaps": "http_ok",
+    "availability": "http_ok"
+  },
+  "event_detail": {
+    "id": 313068,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 71,
+    "home_team": "Atalanta",
+    "away_team_id": 76,
+    "away_team": "Hellas Verona",
+    "home_coach_id": 313,
+    "away_coach_id": 1912,
+    "home_coach": {
+      "id": 313,
+      "name": "Maurizio Sarri",
+      "short_name": "M. Sarri",
+      "country": "Italy",
+      "tactical_profile": "attacking",
+      "preferred_formation": "4-2-3-1",
+      "pressing_intensity": 0.372,
+      "defensive_line": "high",
+      "top_styles": [
+        "ball_dominant",
+        "tiki_taka"
+      ]
+    },
+    "away_coach": {
+      "id": 1912,
+      "name": "Marco Baroni",
+      "short_name": "M. Baroni",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "4-2-3-1",
+      "pressing_intensity": 0.47,
+      "defensive_line": "mid",
+      "top_styles": [
+        "terrorist_fb",
+        "anti_football"
+      ]
+    },
+    "referee_id": 2341,
+    "venue_id": 70,
+    "event_date": "2024-04-15T18:45:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 32,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 32",
+    "period": "",
+    "current_minute": 95,
+    "period_started_at": null,
+    "home_score": 2,
+    "away_score": 2,
+    "home_score_ht": 2,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "websocket_plus": false,
+  "live_websocket": false,
+  "data_quality_note": "Incidents/commentary are event timelines. Heatmaps are player touch coordinates only. They must not be interpreted as pass or ball-recovery action coordinates."
+}

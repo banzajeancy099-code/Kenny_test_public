@@ -1,0 +1,1474 @@
+{
+  "collection_status": "experimental_raw_capture",
+  "source": "Bzzoiro Football API v2",
+  "event_id": 313102,
+  "season": "2023-24",
+  "collected_at_utc": "2026-12-24T20:59:58.797260+00:00",
+  "fixture": {
+    "id": 313102,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 63,
+    "home_team": "AC Milan",
+    "away_team_id": 67,
+    "away_team": "Cagliari",
+    "home_coach_id": 1813,
+    "away_coach_id": 236,
+    "home_coach": {
+      "id": 1813,
+      "name": "Rúben Amorim",
+      "short_name": "R. Amorim",
+      "country": "Portugal",
+      "tactical_profile": "attacking",
+      "preferred_formation": "3-4-2-1",
+      "pressing_intensity": 0.443,
+      "defensive_line": "mid",
+      "top_styles": [
+        "tiki_taka",
+        "false_9"
+      ]
+    },
+    "away_coach": {
+      "id": 236,
+      "name": "Fabio Pisacane",
+      "short_name": "F. Pisacane",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-5-2",
+      "pressing_intensity": 0.354,
+      "defensive_line": "mid",
+      "top_styles": [
+        "park_the_bus",
+        "terrorist_fb"
+      ]
+    },
+    "referee_id": 1763,
+    "venue_id": 63,
+    "event_date": "2024-05-11T18:45:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 36,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 36",
+    "period": "",
+    "current_minute": 93,
+    "period_started_at": null,
+    "home_score": 5,
+    "away_score": 1,
+    "home_score_ht": 1,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "incidents": {
+    "event_id": 313102,
+    "incidents": [
+      {
+        "text": "FT",
+        "type": "period",
+        "minute": 90,
+        "is_live": false,
+        "away_score": 1,
+        "home_score": 5
+      },
+      {
+        "type": "injuryTime",
+        "length": 3,
+        "minute": 90
+      },
+      {
+        "type": "substitution",
+        "minute": 88,
+        "is_home": false,
+        "player_in": "M. Wieteska",
+        "added_time": null,
+        "player_out": "Y. Mina",
+        "player_in_id": 7146,
+        "player_out_id": 3921
+      },
+      {
+        "type": "goal",
+        "assist": "N. Okafor",
+        "minute": 86,
+        "player": "C. Pulišić",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 3820,
+        "added_time": null,
+        "away_score": 1,
+        "home_score": 5
+      },
+      {
+        "type": "substitution",
+        "minute": 84,
+        "is_home": true,
+        "player_in": "T. Pobega",
+        "added_time": null,
+        "player_out": "I. Bennacer",
+        "player_in_id": 951,
+        "player_out_id": 15418
+      },
+      {
+        "type": "goal",
+        "assist": "I. Bennacer",
+        "minute": 83,
+        "player": "R. Leão",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 1997,
+        "added_time": null,
+        "away_score": 1,
+        "home_score": 4
+      },
+      {
+        "type": "substitution",
+        "minute": 82,
+        "is_home": false,
+        "player_in": "K. Mutandwa",
+        "added_time": null,
+        "player_out": "E. Shomurodov",
+        "player_in_id": 17209,
+        "player_out_id": 6643
+      },
+      {
+        "type": "substitution",
+        "minute": 76,
+        "is_home": false,
+        "player_in": "G. Oristanio",
+        "added_time": null,
+        "player_out": "A. Deiola",
+        "player_in_id": 2559,
+        "player_out_id": 2200
+      },
+      {
+        "type": "substitution",
+        "minute": 76,
+        "is_home": false,
+        "player_in": "G. Lapadula",
+        "added_time": null,
+        "player_out": "N. Nandez",
+        "player_in_id": 29496,
+        "player_out_id": 8135
+      },
+      {
+        "type": "substitution",
+        "minute": 76,
+        "is_home": false,
+        "player_in": "P. Azzi",
+        "added_time": null,
+        "player_out": "A. Dossena",
+        "player_in_id": 28566,
+        "player_out_id": 8383
+      },
+      {
+        "type": "goal",
+        "assist": "T. Hernández",
+        "minute": 74,
+        "player": "T. Reijnders",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 850,
+        "added_time": null,
+        "away_score": 1,
+        "home_score": 3
+      },
+      {
+        "type": "card",
+        "minute": 69,
+        "player": "Y. Mina",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 3921,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 68,
+        "is_home": true,
+        "player_in": "T. Hernández",
+        "added_time": null,
+        "player_out": "A. Florenzi",
+        "player_in_id": 7994,
+        "player_out_id": 98906
+      },
+      {
+        "type": "goal",
+        "assist": "G. Zappa",
+        "minute": 63,
+        "player": "N. Nandez",
+        "is_home": false,
+        "goal_type": "regular",
+        "player_id": 8135,
+        "added_time": null,
+        "away_score": 1,
+        "home_score": 2
+      },
+      {
+        "type": "goal",
+        "assist": "R. Leão",
+        "minute": 59,
+        "player": "C. Pulišić",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 3820,
+        "added_time": null,
+        "away_score": 0,
+        "home_score": 2
+      },
+      {
+        "type": "substitution",
+        "minute": 46,
+        "is_home": true,
+        "player_in": "N. Okafor",
+        "added_time": null,
+        "player_out": "O. Giroud",
+        "player_in_id": 374,
+        "player_out_id": 1455
+      },
+      {
+        "type": "substitution",
+        "minute": 46,
+        "is_home": true,
+        "player_in": "R. Leão",
+        "added_time": null,
+        "player_out": "S. Chukwueze",
+        "player_in_id": 1997,
+        "player_out_id": 835
+      },
+      {
+        "type": "substitution",
+        "minute": 46,
+        "is_home": true,
+        "player_in": "F. Tomori",
+        "added_time": null,
+        "player_out": "M. Gabbia",
+        "player_in_id": 1988,
+        "player_out_id": 1989
+      },
+      {
+        "text": "HT",
+        "type": "period",
+        "minute": 45,
+        "is_live": false,
+        "away_score": 0,
+        "home_score": 1
+      },
+      {
+        "type": "injuryTime",
+        "length": 1,
+        "minute": 45
+      },
+      {
+        "type": "goal",
+        "minute": 35,
+        "player": "I. Bennacer",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 15418,
+        "added_time": null,
+        "away_score": 0,
+        "home_score": 1
+      },
+      {
+        "type": "card",
+        "minute": 33,
+        "player": "M. Gabbia",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 1989,
+        "added_time": null
+      },
+      {
+        "type": "card",
+        "minute": 28,
+        "player": "I. Bennacer",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 15418,
+        "added_time": null
+      }
+    ]
+  },
+  "commentary": {
+    "event_id": 313102,
+    "status": "finished",
+    "has_play_by_play": false,
+    "commentary": [
+      {
+        "id": "275ba4d537711c8f",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Kick-off: AC Milan vs Cagliari.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "11a7401fbb39d464",
+        "period": 1,
+        "minute": 11,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 98906,
+          "name": "A. Florenzi"
+        },
+        "related_player": null,
+        "text": "Attempt saved. A. Florenzi (AC Milan), right-footed shot. xG 0.01.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "af62b99b5f9a6fa9",
+        "period": 1,
+        "minute": 13,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 98906,
+          "name": "A. Florenzi"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Florenzi (AC Milan), right-footed shot from a free kick. xG 0.08.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "eedb080a7349d05a",
+        "period": 1,
+        "minute": 16,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 1455,
+          "name": "O. Giroud"
+        },
+        "related_player": null,
+        "text": "Attempt saved. O. Giroud (AC Milan), header from a corner. xG 0.15.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "3a42d5b971e1d4b5",
+        "period": 1,
+        "minute": 16,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 700,
+          "name": "M. Thiaw"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Thiaw (AC Milan), header from a corner. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "e313f8fe457ab06b",
+        "period": 1,
+        "minute": 24,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 2221,
+          "name": "Z. Luvumbo"
+        },
+        "related_player": null,
+        "text": "Attempt saved. Z. Luvumbo (Cagliari), left-footed shot on the counter. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "97178d17bb6132f3",
+        "period": 1,
+        "minute": 28,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 15418,
+          "name": "I. Bennacer"
+        },
+        "related_player": null,
+        "text": "Yellow card for I. Bennacer (AC Milan) for foul.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "2bb8eae44d99203c",
+        "period": 1,
+        "minute": 33,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 1989,
+          "name": "M. Gabbia"
+        },
+        "related_player": null,
+        "text": "Yellow card for M. Gabbia (AC Milan) for foul.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "11ff9d2dc66b2d33",
+        "period": 1,
+        "minute": 35,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 15418,
+          "name": "I. Bennacer"
+        },
+        "related_player": null,
+        "text": "Goal! AC Milan 1-0 Cagliari. I. Bennacer (AC Milan) scores.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "cda78b1ef4299f31",
+        "period": 1,
+        "minute": 35,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 835,
+          "name": "S. Chukwueze"
+        },
+        "related_player": null,
+        "text": "Attempt saved. S. Chukwueze (AC Milan), left-footed shot. xG 0.26.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "a688e09809441a60",
+        "period": 1,
+        "minute": 41,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 98906,
+          "name": "A. Florenzi"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Florenzi (AC Milan), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "cd0e980a5556d0e5",
+        "period": 1,
+        "minute": 41,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 15418,
+          "name": "I. Bennacer"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. I. Bennacer (AC Milan), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ffddcfd30f870d8a",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "1 minute of added time.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f770ad8cf65dd837",
+        "period": 1,
+        "minute": 45,
+        "added_time": 1,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 2209,
+          "name": "M. Prati"
+        },
+        "related_player": null,
+        "text": "Attempt saved. M. Prati (Cagliari), right-footed shot. xG 0.18.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8f22f83fcdb42d35",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Half-time. AC Milan 1-0 Cagliari.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f4fc89adb0ae903e",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "The second half is under way.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "10d350838b2a14d2",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1455,
+          "name": "O. Giroud"
+        },
+        "related_player": {
+          "id": 374,
+          "name": "N. Okafor"
+        },
+        "text": "Substitution, AC Milan: N. Okafor comes on for O. Giroud.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "e8f8374c9f8c66b8",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 835,
+          "name": "S. Chukwueze"
+        },
+        "related_player": {
+          "id": 1997,
+          "name": "R. Leão"
+        },
+        "text": "Substitution, AC Milan: R. Leão comes on for S. Chukwueze.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "11ee29b61ed691d1",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1989,
+          "name": "M. Gabbia"
+        },
+        "related_player": {
+          "id": 1988,
+          "name": "F. Tomori"
+        },
+        "text": "Substitution, AC Milan: F. Tomori comes on for M. Gabbia.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "af840fff3b525827",
+        "period": 2,
+        "minute": 49,
+        "added_time": null,
+        "second": null,
+        "type": "shot_post",
+        "team": "home",
+        "player": {
+          "id": 1997,
+          "name": "R. Leão"
+        },
+        "related_player": null,
+        "text": "Off the woodwork! R. Leão (AC Milan), left-footed shot. xG 0.36.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "1cd8ef8b0060aebc",
+        "period": 2,
+        "minute": 50,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 2221,
+          "name": "Z. Luvumbo"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. Z. Luvumbo (Cagliari), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "bcffc339eaa05317",
+        "period": 2,
+        "minute": 51,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 2209,
+          "name": "M. Prati"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. M. Prati (Cagliari), left-footed shot from a set piece. xG 0.03.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "86b60ae1fc9c7a6c",
+        "period": 2,
+        "minute": 52,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 15418,
+          "name": "I. Bennacer"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. I. Bennacer (AC Milan), left-footed shot. xG 0.03.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "7b88fab898637a52",
+        "period": 2,
+        "minute": 57,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 2209,
+          "name": "M. Prati"
+        },
+        "related_player": null,
+        "text": "Attempt saved. M. Prati (Cagliari), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "3ab3f7d2bee6fa80",
+        "period": 2,
+        "minute": 57,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 3820,
+          "name": "C. Pulišić"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. C. Pulišić (AC Milan), left-footed shot. xG 0.03.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "b9923e422256eb23",
+        "period": 2,
+        "minute": 58,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": null,
+        "related_player": null,
+        "text": "Attempt missed. A player (Cagliari), right-footed shot from a corner. xG 0.05.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "9b3135d30aef1d9f",
+        "period": 2,
+        "minute": 59,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 3820,
+          "name": "C. Pulišić"
+        },
+        "related_player": {
+          "id": null,
+          "name": "R. Leão"
+        },
+        "text": "Goal! AC Milan 2-0 Cagliari. C. Pulišić (AC Milan) scores, assisted by R. Leão.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "ed062352cf0790b7",
+        "period": 2,
+        "minute": 62,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 2206,
+          "name": "A. Obert"
+        },
+        "related_player": null,
+        "text": "Attempt saved. A. Obert (Cagliari), left-footed shot from a set piece. xG 0.08.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "df82d0aaaf820f1d",
+        "period": 2,
+        "minute": 62,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 2200,
+          "name": "A. Deiola"
+        },
+        "related_player": null,
+        "text": "Attempt saved. A. Deiola (Cagliari), right-footed shot from a free kick. xG 0.09.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "293fd21f36052509",
+        "period": 2,
+        "minute": 63,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "away",
+        "player": {
+          "id": 8135,
+          "name": "N. Nandez"
+        },
+        "related_player": {
+          "id": 2199,
+          "name": "G. Zappa"
+        },
+        "text": "Goal! AC Milan 2-1 Cagliari. N. Nandez (Cagliari) scores, assisted by G. Zappa.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "99dfc7a324dcde72",
+        "period": 2,
+        "minute": 68,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 98906,
+          "name": "A. Florenzi"
+        },
+        "related_player": {
+          "id": 7994,
+          "name": "T. Hernández"
+        },
+        "text": "Substitution, AC Milan: T. Hernández comes on for A. Florenzi.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "b3baefe8338676a7",
+        "period": 2,
+        "minute": 69,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 3921,
+          "name": "Y. Mina"
+        },
+        "related_player": null,
+        "text": "Yellow card for Y. Mina (Cagliari) for foul.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "7d56523c3b46231d",
+        "period": 2,
+        "minute": 74,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 850,
+          "name": "T. Reijnders"
+        },
+        "related_player": {
+          "id": null,
+          "name": "T. Hernández"
+        },
+        "text": "Goal! AC Milan 3-1 Cagliari. T. Reijnders (AC Milan) scores, assisted by T. Hernández.",
+        "score": {
+          "home": 3,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "797ffa9e9773d25c",
+        "period": 2,
+        "minute": 76,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2200,
+          "name": "A. Deiola"
+        },
+        "related_player": {
+          "id": 2559,
+          "name": "G. Oristanio"
+        },
+        "text": "Substitution, Cagliari: G. Oristanio comes on for A. Deiola.",
+        "score": {
+          "home": 3,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "6fa85746c4096d75",
+        "period": 2,
+        "minute": 76,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 8135,
+          "name": "N. Nandez"
+        },
+        "related_player": {
+          "id": 29496,
+          "name": "G. Lapadula"
+        },
+        "text": "Substitution, Cagliari: G. Lapadula comes on for N. Nandez.",
+        "score": {
+          "home": 3,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "37c9fccab1a03a9d",
+        "period": 2,
+        "minute": 76,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 8383,
+          "name": "A. Dossena"
+        },
+        "related_player": {
+          "id": 28566,
+          "name": "P. Azzi"
+        },
+        "text": "Substitution, Cagliari: P. Azzi comes on for A. Dossena.",
+        "score": {
+          "home": 3,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "16796da3d98d84e3",
+        "period": 2,
+        "minute": 78,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 2221,
+          "name": "Z. Luvumbo"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. Z. Luvumbo (Cagliari), left-footed shot. xG 0.03.",
+        "score": {
+          "home": 3,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "d8ee8dfdede5bf83",
+        "period": 2,
+        "minute": 79,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": null,
+        "related_player": null,
+        "text": "Attempt blocked. A player (Cagliari), right-footed shot from a corner. xG 0.11.",
+        "score": {
+          "home": 3,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "7fa95bd4a369cd66",
+        "period": 2,
+        "minute": 80,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 2221,
+          "name": "Z. Luvumbo"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. Z. Luvumbo (Cagliari), header from a corner. xG 0.26.",
+        "score": {
+          "home": 3,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "329f996f0a8e8d3a",
+        "period": 2,
+        "minute": 81,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 1997,
+          "name": "R. Leão"
+        },
+        "related_player": null,
+        "text": "Attempt saved. R. Leão (AC Milan), right-footed shot. xG 0.04.",
+        "score": {
+          "home": 3,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "36b3f9823f2dbbbe",
+        "period": 2,
+        "minute": 82,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 6643,
+          "name": "E. Shomurodov"
+        },
+        "related_player": {
+          "id": 17209,
+          "name": "K. Mutandwa"
+        },
+        "text": "Substitution, Cagliari: K. Mutandwa comes on for E. Shomurodov.",
+        "score": {
+          "home": 3,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "4ca1577e5a388cd4",
+        "period": 2,
+        "minute": 83,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 1997,
+          "name": "R. Leão"
+        },
+        "related_player": {
+          "id": 15418,
+          "name": "I. Bennacer"
+        },
+        "text": "Goal! AC Milan 4-1 Cagliari. R. Leão (AC Milan) scores, assisted by I. Bennacer.",
+        "score": {
+          "home": 4,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "52390f6a17a272bc",
+        "period": 2,
+        "minute": 84,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 15418,
+          "name": "I. Bennacer"
+        },
+        "related_player": {
+          "id": 951,
+          "name": "T. Pobega"
+        },
+        "text": "Substitution, AC Milan: T. Pobega comes on for I. Bennacer.",
+        "score": {
+          "home": 4,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "bfaa446d7af8857f",
+        "period": 2,
+        "minute": 85,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 1997,
+          "name": "R. Leão"
+        },
+        "related_player": null,
+        "text": "Attempt saved. R. Leão (AC Milan), left-footed shot. xG 0.20.",
+        "score": {
+          "home": 4,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "8c608d76ff600cd9",
+        "period": 2,
+        "minute": 86,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 3820,
+          "name": "C. Pulišić"
+        },
+        "related_player": {
+          "id": null,
+          "name": "N. Okafor"
+        },
+        "text": "Goal! AC Milan 5-1 Cagliari. C. Pulišić (AC Milan) scores, assisted by N. Okafor.",
+        "score": {
+          "home": 5,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "f29525fed277b886",
+        "period": 2,
+        "minute": 88,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 3921,
+          "name": "Y. Mina"
+        },
+        "related_player": {
+          "id": 7146,
+          "name": "M. Wieteska"
+        },
+        "text": "Substitution, Cagliari: M. Wieteska comes on for Y. Mina.",
+        "score": {
+          "home": 5,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "021b41bf895ee7d9",
+        "period": 2,
+        "minute": 89,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 29496,
+          "name": "G. Lapadula"
+        },
+        "related_player": null,
+        "text": "Attempt saved. G. Lapadula (Cagliari), right-footed shot. xG 0.05.",
+        "score": {
+          "home": 5,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "d48cecdd027b4953",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "3 minutes of added time.",
+        "score": {
+          "home": 5,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "ca4c3daa465d6603",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Full-time. AC Milan 5-1 Cagliari.",
+        "score": {
+          "home": 5,
+          "away": 1
+        },
+        "important": true
+      }
+    ]
+  },
+  "heatmaps": {
+    "event_id": 313102,
+    "count": 0,
+    "heatmaps": []
+  },
+  "availability": {
+    "event_id": 313102,
+    "status": "finished",
+    "lineup_status": "confirmed",
+    "available": {
+      "stats": true,
+      "lineups": true,
+      "incidents": true,
+      "shotmap": true,
+      "xg": true,
+      "momentum": true,
+      "average_positions": true,
+      "player_stats": true,
+      "prediction": false,
+      "broadcasts": false
+    },
+    "stat_keys": [
+      "accurate_passes",
+      "aerial_duels",
+      "ball_possession",
+      "big_chances",
+      "big_chances_missed",
+      "big_chances_scored",
+      "blocked_shots",
+      "clearances",
+      "corner_kicks",
+      "crosses",
+      "dispossessed",
+      "dribbles",
+      "duels",
+      "expected_goals",
+      "expected_goals_on_target",
+      "final_third_entries",
+      "fouled_in_final_third",
+      "fouls",
+      "free_kicks",
+      "goal_kicks",
+      "goalkeeper_saves",
+      "goals_prevented",
+      "ground_duels",
+      "hit_woodwork",
+      "interceptions",
+      "long_balls",
+      "offsides",
+      "pass_accuracy_pct",
+      "passes",
+      "recoveries",
+      "red_cards",
+      "shots_inside_box",
+      "shots_off_target",
+      "shots_on_target",
+      "shots_outside_box",
+      "tackles",
+      "tackles_won",
+      "through_balls",
+      "throw_ins",
+      "total_saves",
+      "total_shots",
+      "total_tackles",
+      "xg",
+      "yellow_cards"
+    ]
+  },
+  "route_status": {
+    "incidents": "http_ok",
+    "commentary": "http_ok",
+    "heatmaps": "http_ok",
+    "availability": "http_ok"
+  },
+  "event_detail": {
+    "id": 313102,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 63,
+    "home_team": "AC Milan",
+    "away_team_id": 67,
+    "away_team": "Cagliari",
+    "home_coach_id": 1813,
+    "away_coach_id": 236,
+    "home_coach": {
+      "id": 1813,
+      "name": "Rúben Amorim",
+      "short_name": "R. Amorim",
+      "country": "Portugal",
+      "tactical_profile": "attacking",
+      "preferred_formation": "3-4-2-1",
+      "pressing_intensity": 0.443,
+      "defensive_line": "mid",
+      "top_styles": [
+        "tiki_taka",
+        "false_9"
+      ]
+    },
+    "away_coach": {
+      "id": 236,
+      "name": "Fabio Pisacane",
+      "short_name": "F. Pisacane",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-5-2",
+      "pressing_intensity": 0.354,
+      "defensive_line": "mid",
+      "top_styles": [
+        "park_the_bus",
+        "terrorist_fb"
+      ]
+    },
+    "referee_id": 1763,
+    "venue_id": 63,
+    "event_date": "2024-05-11T18:45:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 36,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 36",
+    "period": "",
+    "current_minute": 93,
+    "period_started_at": null,
+    "home_score": 5,
+    "away_score": 1,
+    "home_score_ht": 1,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "websocket_plus": false,
+  "live_websocket": false,
+  "data_quality_note": "Incidents/commentary are event timelines. Heatmaps are player touch coordinates only. They must not be interpreted as pass or ball-recovery action coordinates."
+}

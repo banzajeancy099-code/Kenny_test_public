@@ -1,0 +1,1368 @@
+{
+  "collection_status": "experimental_raw_capture",
+  "source": "Bzzoiro Football API v2",
+  "event_id": 313127,
+  "season": "2023-24",
+  "collected_at_utc": "2026-12-24T21:02:04.467515+00:00",
+  "fixture": {
+    "id": 313127,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 1277,
+    "home_team": "Frosinone",
+    "away_team_id": 75,
+    "away_team": "Udinese",
+    "home_coach_id": 1021,
+    "away_coach_id": 4726,
+    "home_coach": {
+      "id": 1021,
+      "name": "Massimiliano Alvini",
+      "short_name": "M. Alvini",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "4-2-3-1",
+      "pressing_intensity": 0.484,
+      "defensive_line": "mid",
+      "top_styles": [
+        "anti_football",
+        "wing_play"
+      ]
+    },
+    "away_coach": {
+      "id": 4726,
+      "name": "Paolo Zanetti",
+      "short_name": "P. Zanetti",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-5-2",
+      "pressing_intensity": 0.402,
+      "defensive_line": "low",
+      "top_styles": [
+        "park_the_bus",
+        "low_block"
+      ]
+    },
+    "referee_id": 1764,
+    "venue_id": 742,
+    "event_date": "2024-05-26T18:45:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 38,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 38",
+    "period": "",
+    "current_minute": 95,
+    "period_started_at": null,
+    "home_score": 0,
+    "away_score": 1,
+    "home_score_ht": 0,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "incidents": {
+    "event_id": 313127,
+    "incidents": [
+      {
+        "text": "FT",
+        "type": "period",
+        "minute": 90,
+        "is_live": false,
+        "away_score": 1,
+        "home_score": 0
+      },
+      {
+        "type": "substitution",
+        "minute": 90,
+        "is_home": false,
+        "player_in": "C. Kabasele",
+        "added_time": 5,
+        "player_out": "K. Davis",
+        "player_in_id": 2564,
+        "player_out_id": 2572
+      },
+      {
+        "type": "substitution",
+        "minute": 90,
+        "is_home": true,
+        "player_in": "I. Monterisi",
+        "added_time": 5,
+        "player_out": "N. Zortea",
+        "player_in_id": 27789,
+        "player_out_id": 947
+      },
+      {
+        "type": "injuryTime",
+        "length": 5,
+        "minute": 90
+      },
+      {
+        "type": "substitution",
+        "minute": 88,
+        "is_home": true,
+        "player_in": "F. Gelli",
+        "added_time": null,
+        "player_out": "M. Brescianini",
+        "player_in_id": 27783,
+        "player_out_id": 1318
+      },
+      {
+        "type": "substitution",
+        "minute": 87,
+        "is_home": false,
+        "player_in": "J. Zemura",
+        "added_time": null,
+        "player_out": "H. Kamara",
+        "player_in_id": 2570,
+        "player_out_id": 3919
+      },
+      {
+        "type": "substitution",
+        "minute": 85,
+        "is_home": true,
+        "player_in": "F. Ghedjemis",
+        "added_time": null,
+        "player_out": "M. Soulé",
+        "player_in_id": 16902,
+        "player_out_id": 1066
+      },
+      {
+        "type": "substitution",
+        "minute": 85,
+        "is_home": true,
+        "player_in": "Reinier",
+        "added_time": null,
+        "player_out": "A. Harroui",
+        "player_in_id": 22,
+        "player_out_id": 2634
+      },
+      {
+        "type": "substitution",
+        "minute": 85,
+        "is_home": true,
+        "player_in": "M. Çuni",
+        "added_time": null,
+        "player_out": "P. Lirola",
+        "player_in_id": 39238,
+        "player_out_id": 4286
+      },
+      {
+        "type": "card",
+        "minute": 77,
+        "player": "K. Davis",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 2572,
+        "added_time": null
+      },
+      {
+        "type": "goal",
+        "assist": "L. Lucca",
+        "minute": 76,
+        "player": "K. Davis",
+        "is_home": false,
+        "goal_type": "regular",
+        "player_id": 2572,
+        "added_time": null,
+        "away_score": 1,
+        "home_score": 0
+      },
+      {
+        "type": "card",
+        "minute": 66,
+        "player": "N. Pérez",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 4735,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 58,
+        "is_home": false,
+        "player_in": "J. Ferreira",
+        "added_time": null,
+        "player_out": "K. Ehizibue",
+        "player_in_id": 29221,
+        "player_out_id": 2575
+      },
+      {
+        "type": "substitution",
+        "minute": 46,
+        "is_home": false,
+        "player_in": "K. Davis",
+        "added_time": null,
+        "player_out": "Brenner",
+        "player_in_id": 2572,
+        "player_out_id": 9167
+      },
+      {
+        "text": "HT",
+        "type": "period",
+        "minute": 45,
+        "is_live": false,
+        "away_score": 0,
+        "home_score": 0
+      },
+      {
+        "type": "injuryTime",
+        "length": 3,
+        "minute": 45
+      }
+    ]
+  },
+  "commentary": {
+    "event_id": 313127,
+    "status": "finished",
+    "has_play_by_play": false,
+    "commentary": [
+      {
+        "id": "275ba4d537711c8f",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Kick-off: Frosinone vs Udinese.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "44f9299dabc24e96",
+        "period": 1,
+        "minute": 2,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 9167,
+          "name": "Brenner"
+        },
+        "related_player": null,
+        "text": "Attempt saved. Brenner (Udinese), right-footed shot from a corner. xG 0.20.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "5601a46e19e2804d",
+        "period": 1,
+        "minute": 2,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 976,
+          "name": "M. Payero"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Payero (Udinese), left-footed shot from a corner. xG 0.01.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "dec3080f7c53afa5",
+        "period": 1,
+        "minute": 2,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 4621,
+          "name": "T. Kristensen"
+        },
+        "related_player": null,
+        "text": "Attempt missed. T. Kristensen (Udinese), header from a corner. xG 0.19.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "15a659de03eb39bc",
+        "period": 1,
+        "minute": 6,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 9167,
+          "name": "Brenner"
+        },
+        "related_player": null,
+        "text": "Attempt saved. Brenner (Udinese), right-footed shot. xG 0.06.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8f6675315c20c884",
+        "period": 1,
+        "minute": 6,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 3919,
+          "name": "H. Kamara"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. H. Kamara (Udinese), right-footed shot. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "038eef0982f08020",
+        "period": 1,
+        "minute": 12,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2634,
+          "name": "A. Harroui"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Harroui (Frosinone), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "b0ffee2fbcaa14d7",
+        "period": 1,
+        "minute": 18,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 947,
+          "name": "N. Zortea"
+        },
+        "related_player": null,
+        "text": "Attempt saved. N. Zortea (Frosinone), left-footed shot. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "661588a41bc7b981",
+        "period": 1,
+        "minute": 18,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1066,
+          "name": "M. Soulé"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. M. Soulé (Frosinone), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "a2c045197c920df8",
+        "period": 1,
+        "minute": 19,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 6938,
+          "name": "C. Okoli"
+        },
+        "related_player": null,
+        "text": "Attempt saved. C. Okoli (Frosinone), header from a corner. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "b9e61ec3e6be94ba",
+        "period": 1,
+        "minute": 26,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 2866,
+          "name": "W. Cheddira"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. W. Cheddira (Frosinone), right-footed shot. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "513749ac2fe37583",
+        "period": 1,
+        "minute": 27,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2634,
+          "name": "A. Harroui"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Harroui (Frosinone), right-footed shot from a corner. xG 0.01.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "0bcc40ab8f08025b",
+        "period": 1,
+        "minute": 40,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 2057,
+          "name": "E. Barrenechea"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. E. Barrenechea (Frosinone), right-footed shot from a set piece. xG 0.01.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "5c9894b530853bb9",
+        "period": 1,
+        "minute": 40,
+        "added_time": null,
+        "second": null,
+        "type": "shot_post",
+        "team": "home",
+        "player": {
+          "id": 1066,
+          "name": "M. Soulé"
+        },
+        "related_player": null,
+        "text": "Off the woodwork! M. Soulé (Frosinone), left-footed shot from a free kick. xG 0.13.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "4c40d9f43eae3030",
+        "period": 1,
+        "minute": 43,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 6938,
+          "name": "C. Okoli"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. C. Okoli (Frosinone), right-footed shot from a corner. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "5591af9b8bbd1ddb",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 2866,
+          "name": "W. Cheddira"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. W. Cheddira (Frosinone), left-footed shot. xG 0.06.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "08dac2cbccf75bce",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 2634,
+          "name": "A. Harroui"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. A. Harroui (Frosinone), right-footed shot. xG 0.05.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ffddcfd30f870d8a",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "3 minutes of added time.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "cb6b35bea3dc760f",
+        "period": 1,
+        "minute": 45,
+        "added_time": 2,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1066,
+          "name": "M. Soulé"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Soulé (Frosinone), left-footed shot. xG 0.01.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "dbbb7b4e989aaf91",
+        "period": 1,
+        "minute": 45,
+        "added_time": 3,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 976,
+          "name": "M. Payero"
+        },
+        "related_player": null,
+        "text": "Attempt saved. M. Payero (Udinese), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8f22f83fcdb42d35",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Half-time. Frosinone 0-0 Udinese.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f4fc89adb0ae903e",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "The second half is under way.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "a8a7e764cbdaf3fc",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 9167,
+          "name": "Brenner"
+        },
+        "related_player": {
+          "id": 2572,
+          "name": "K. Davis"
+        },
+        "text": "Substitution, Udinese: K. Davis comes on for Brenner.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "29f5451398578c48",
+        "period": 2,
+        "minute": 47,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1318,
+          "name": "M. Brescianini"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. M. Brescianini (Frosinone), right-footed shot. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "3d41feb2ea9eb47f",
+        "period": 2,
+        "minute": 51,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 1095,
+          "name": "L. Lucca"
+        },
+        "related_player": null,
+        "text": "Attempt missed. L. Lucca (Udinese), header. xG 0.06.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "0a3a3622ae8ccefc",
+        "period": 2,
+        "minute": 55,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 27385,
+          "name": "S. Romagnoli"
+        },
+        "related_player": null,
+        "text": "Attempt missed. S. Romagnoli (Frosinone), header from a corner. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "50a2200abf5a11a5",
+        "period": 2,
+        "minute": 58,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2575,
+          "name": "K. Ehizibue"
+        },
+        "related_player": {
+          "id": 29221,
+          "name": "J. Ferreira"
+        },
+        "text": "Substitution, Udinese: J. Ferreira comes on for K. Ehizibue.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "66299a819db5db10",
+        "period": 2,
+        "minute": 59,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 947,
+          "name": "N. Zortea"
+        },
+        "related_player": null,
+        "text": "Attempt saved. N. Zortea (Frosinone), left-footed shot. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "300a410dcca4761c",
+        "period": 2,
+        "minute": 66,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 4735,
+          "name": "N. Pérez"
+        },
+        "related_player": null,
+        "text": "Yellow card for N. Pérez (Udinese) for foul.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8a36ee7ad60663e5",
+        "period": 2,
+        "minute": 71,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 1319,
+          "name": "L. Samardžić"
+        },
+        "related_player": null,
+        "text": "Attempt saved. L. Samardžić (Udinese), left-footed shot. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8df599bf469531c5",
+        "period": 2,
+        "minute": 73,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2866,
+          "name": "W. Cheddira"
+        },
+        "related_player": null,
+        "text": "Attempt missed. W. Cheddira (Frosinone), right-footed shot. xG 0.01.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "96fd854c463d425e",
+        "period": 2,
+        "minute": 74,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 2866,
+          "name": "W. Cheddira"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. W. Cheddira (Frosinone), right-footed shot. xG 0.09.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "29ab46980e6e66d5",
+        "period": 2,
+        "minute": 76,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "away",
+        "player": {
+          "id": 2572,
+          "name": "K. Davis"
+        },
+        "related_player": {
+          "id": 1095,
+          "name": "L. Lucca"
+        },
+        "text": "Goal! Frosinone 0-1 Udinese. K. Davis (Udinese) scores, assisted by L. Lucca.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "4d016a2f71f93b91",
+        "period": 2,
+        "minute": 77,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 2572,
+          "name": "K. Davis"
+        },
+        "related_player": null,
+        "text": "Yellow card for K. Davis (Udinese).",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "37058a222260f2c0",
+        "period": 2,
+        "minute": 79,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 2544,
+          "name": "E. Valeri"
+        },
+        "related_player": null,
+        "text": "Attempt saved. E. Valeri (Frosinone), left-footed shot from a corner. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "8c96e1a03b320fd4",
+        "period": 2,
+        "minute": 81,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 1319,
+          "name": "L. Samardžić"
+        },
+        "related_player": null,
+        "text": "Attempt missed. L. Samardžić (Udinese), left-footed shot on the counter. xG 0.08.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "7377f1cfbe3baaf8",
+        "period": 2,
+        "minute": 81,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 2544,
+          "name": "E. Valeri"
+        },
+        "related_player": null,
+        "text": "Attempt saved. E. Valeri (Frosinone), left-footed shot from a corner. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "f88c9f4a9f299d6e",
+        "period": 2,
+        "minute": 85,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1066,
+          "name": "M. Soulé"
+        },
+        "related_player": {
+          "id": 16902,
+          "name": "F. Ghedjemis"
+        },
+        "text": "Substitution, Frosinone: F. Ghedjemis comes on for M. Soulé.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "ba5b2b43ca059f50",
+        "period": 2,
+        "minute": 85,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 2634,
+          "name": "A. Harroui"
+        },
+        "related_player": {
+          "id": 22,
+          "name": "Reinier"
+        },
+        "text": "Substitution, Frosinone: Reinier comes on for A. Harroui.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "83eeb00c2d19481c",
+        "period": 2,
+        "minute": 85,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 4286,
+          "name": "P. Lirola"
+        },
+        "related_player": {
+          "id": 39238,
+          "name": "M. Çuni"
+        },
+        "text": "Substitution, Frosinone: M. Çuni comes on for P. Lirola.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "36bfe727bacb6cfa",
+        "period": 2,
+        "minute": 87,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 3919,
+          "name": "H. Kamara"
+        },
+        "related_player": {
+          "id": 2570,
+          "name": "J. Zemura"
+        },
+        "text": "Substitution, Udinese: J. Zemura comes on for H. Kamara.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "bb8d518c390cadea",
+        "period": 2,
+        "minute": 88,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1318,
+          "name": "M. Brescianini"
+        },
+        "related_player": {
+          "id": 27783,
+          "name": "F. Gelli"
+        },
+        "text": "Substitution, Frosinone: F. Gelli comes on for M. Brescianini.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "d48cecdd027b4953",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "5 minutes of added time.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "05a28ce219212b49",
+        "period": 2,
+        "minute": 90,
+        "added_time": 1,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 39238,
+          "name": "M. Çuni"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Çuni (Frosinone), right-footed shot from a free kick. xG 0.06.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "8fa274b2c7ffbe67",
+        "period": 2,
+        "minute": 90,
+        "added_time": 5,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2572,
+          "name": "K. Davis"
+        },
+        "related_player": {
+          "id": 2564,
+          "name": "C. Kabasele"
+        },
+        "text": "Substitution, Udinese: C. Kabasele comes on for K. Davis.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "37caaffd6f3a3476",
+        "period": 2,
+        "minute": 90,
+        "added_time": 5,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 947,
+          "name": "N. Zortea"
+        },
+        "related_player": {
+          "id": 27789,
+          "name": "I. Monterisi"
+        },
+        "text": "Substitution, Frosinone: I. Monterisi comes on for N. Zortea.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "471e1462c473ff2d",
+        "period": 2,
+        "minute": 90,
+        "added_time": 5,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2544,
+          "name": "E. Valeri"
+        },
+        "related_player": null,
+        "text": "Attempt missed. E. Valeri (Frosinone), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "ca4c3daa465d6603",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Full-time. Frosinone 0-1 Udinese.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": true
+      }
+    ]
+  },
+  "heatmaps": {
+    "event_id": 313127,
+    "count": 0,
+    "heatmaps": []
+  },
+  "availability": {
+    "event_id": 313127,
+    "status": "finished",
+    "lineup_status": "confirmed",
+    "available": {
+      "stats": true,
+      "lineups": true,
+      "incidents": true,
+      "shotmap": true,
+      "xg": true,
+      "momentum": true,
+      "average_positions": true,
+      "player_stats": true,
+      "prediction": false,
+      "broadcasts": false
+    },
+    "stat_keys": [
+      "accurate_passes",
+      "aerial_duels",
+      "ball_possession",
+      "big_chances",
+      "big_chances_missed",
+      "big_saves",
+      "blocked_shots",
+      "clearances",
+      "corner_kicks",
+      "crosses",
+      "dispossessed",
+      "dribbles",
+      "duels",
+      "errors_lead_to_a_shot",
+      "expected_goals",
+      "expected_goals_on_target",
+      "final_third_entries",
+      "final_third_phase",
+      "fouled_in_final_third",
+      "fouls",
+      "free_kicks",
+      "goal_kicks",
+      "goalkeeper_saves",
+      "goals_prevented",
+      "ground_duels",
+      "hit_woodwork",
+      "interceptions",
+      "long_balls",
+      "offsides",
+      "pass_accuracy_pct",
+      "passes",
+      "punches",
+      "recoveries",
+      "red_cards",
+      "shots_inside_box",
+      "shots_off_target",
+      "shots_on_target",
+      "shots_outside_box",
+      "tackles",
+      "tackles_won",
+      "throw_ins",
+      "total_saves",
+      "total_shots",
+      "total_tackles",
+      "touches_in_penalty_area",
+      "xg",
+      "yellow_cards"
+    ]
+  },
+  "route_status": {
+    "incidents": "http_ok",
+    "commentary": "http_ok",
+    "heatmaps": "http_ok",
+    "availability": "http_ok"
+  },
+  "event_detail": {
+    "id": 313127,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 1277,
+    "home_team": "Frosinone",
+    "away_team_id": 75,
+    "away_team": "Udinese",
+    "home_coach_id": 1021,
+    "away_coach_id": 4726,
+    "home_coach": {
+      "id": 1021,
+      "name": "Massimiliano Alvini",
+      "short_name": "M. Alvini",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "4-2-3-1",
+      "pressing_intensity": 0.484,
+      "defensive_line": "mid",
+      "top_styles": [
+        "anti_football",
+        "wing_play"
+      ]
+    },
+    "away_coach": {
+      "id": 4726,
+      "name": "Paolo Zanetti",
+      "short_name": "P. Zanetti",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-5-2",
+      "pressing_intensity": 0.402,
+      "defensive_line": "low",
+      "top_styles": [
+        "park_the_bus",
+        "low_block"
+      ]
+    },
+    "referee_id": 1764,
+    "venue_id": 742,
+    "event_date": "2024-05-26T18:45:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 38,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 38",
+    "period": "",
+    "current_minute": 95,
+    "period_started_at": null,
+    "home_score": 0,
+    "away_score": 1,
+    "home_score_ht": 0,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "websocket_plus": false,
+  "live_websocket": false,
+  "data_quality_note": "Incidents/commentary are event timelines. Heatmaps are player touch coordinates only. They must not be interpreted as pass or ball-recovery action coordinates."
+}

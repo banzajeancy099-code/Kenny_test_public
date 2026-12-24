@@ -1,0 +1,1358 @@
+{
+  "collection_status": "experimental_raw_capture",
+  "source": "Bzzoiro Football API v2",
+  "event_id": 313080,
+  "season": "2023-24",
+  "collected_at_utc": "2026-12-24T20:58:57.557227+00:00",
+  "fixture": {
+    "id": 313080,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 1277,
+    "home_team": "Frosinone",
+    "away_team_id": 1284,
+    "away_team": "Salernitana",
+    "home_coach_id": 1021,
+    "away_coach_id": 4677,
+    "home_coach": {
+      "id": 1021,
+      "name": "Massimiliano Alvini",
+      "short_name": "M. Alvini",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "4-2-3-1",
+      "pressing_intensity": 0.484,
+      "defensive_line": "mid",
+      "top_styles": [
+        "anti_football",
+        "wing_play"
+      ]
+    },
+    "away_coach": {
+      "id": 4677,
+      "name": "Vito di Bari",
+      "short_name": "V. d. Bari",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-4-2-1",
+      "pressing_intensity": 0.465,
+      "defensive_line": "high",
+      "top_styles": [
+        "cross_pray",
+        "wing_play"
+      ]
+    },
+    "referee_id": 2160,
+    "venue_id": 742,
+    "event_date": "2024-04-26T18:45:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 34,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 34",
+    "period": "",
+    "current_minute": 93,
+    "period_started_at": null,
+    "home_score": 3,
+    "away_score": 0,
+    "home_score_ht": 2,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "incidents": {
+    "event_id": 313080,
+    "incidents": [
+      {
+        "text": "FT",
+        "type": "period",
+        "minute": 90,
+        "is_live": false,
+        "away_score": 0,
+        "home_score": 3
+      },
+      {
+        "type": "injuryTime",
+        "length": 3,
+        "minute": 90
+      },
+      {
+        "type": "substitution",
+        "minute": 87,
+        "is_home": true,
+        "player_in": "F. Gelli",
+        "added_time": null,
+        "player_out": "L. Mazzitelli",
+        "player_in_id": 27783,
+        "player_out_id": 4106
+      },
+      {
+        "type": "goal",
+        "assist": "M. Brescianini",
+        "minute": 85,
+        "player": "N. Zortea",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 947,
+        "added_time": null,
+        "away_score": 0,
+        "home_score": 3
+      },
+      {
+        "type": "substitution",
+        "minute": 78,
+        "is_home": true,
+        "player_in": "M. Çuni",
+        "added_time": null,
+        "player_out": "W. Cheddira",
+        "player_in_id": 39238,
+        "player_out_id": 2866
+      },
+      {
+        "type": "substitution",
+        "minute": 78,
+        "is_home": true,
+        "player_in": "I. Monterisi",
+        "added_time": null,
+        "player_out": "C. Okoli",
+        "player_in_id": 27789,
+        "player_out_id": 6938
+      },
+      {
+        "type": "substitution",
+        "minute": 75,
+        "is_home": false,
+        "player_in": "I. Gomis",
+        "added_time": null,
+        "player_out": "E. Vignato",
+        "player_in_id": 79518,
+        "player_out_id": 11591
+      },
+      {
+        "type": "substitution",
+        "minute": 71,
+        "is_home": true,
+        "player_in": "K. Bonifazi",
+        "added_time": null,
+        "player_out": "P. Lirola",
+        "player_in_id": 35426,
+        "player_out_id": 4286
+      },
+      {
+        "type": "substitution",
+        "minute": 66,
+        "is_home": false,
+        "player_in": "A. Zanoli",
+        "added_time": null,
+        "player_out": "J. Sambia",
+        "player_in_id": 2566,
+        "player_out_id": 59872
+      },
+      {
+        "type": "card",
+        "minute": 50,
+        "player": "L. Mazzitelli",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 4106,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 46,
+        "is_home": false,
+        "player_in": "T. Pasalidis",
+        "added_time": null,
+        "player_out": "N. Pierozzi",
+        "player_in_id": 102288,
+        "player_out_id": 28712
+      },
+      {
+        "type": "substitution",
+        "minute": 46,
+        "is_home": true,
+        "player_in": "M. Cerofolini",
+        "added_time": null,
+        "player_out": "S. Turati",
+        "player_in_id": 39264,
+        "player_out_id": 4039
+      },
+      {
+        "text": "HT",
+        "type": "period",
+        "minute": 45,
+        "is_live": false,
+        "away_score": 0,
+        "home_score": 2
+      },
+      {
+        "type": "injuryTime",
+        "length": 2,
+        "minute": 45
+      },
+      {
+        "type": "card",
+        "minute": 41,
+        "player": "N. Zortea",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 947,
+        "added_time": null
+      },
+      {
+        "type": "card",
+        "minute": 36,
+        "player": "N. Pierozzi",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 28712,
+        "added_time": null
+      },
+      {
+        "type": "goal",
+        "assist": "E. Valeri",
+        "minute": 25,
+        "player": "M. Brescianini",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 1318,
+        "added_time": null,
+        "away_score": 0,
+        "home_score": 2
+      },
+      {
+        "type": "goal",
+        "minute": 10,
+        "player": "M. Soulé",
+        "is_home": true,
+        "goal_type": "penalty",
+        "player_id": 1066,
+        "added_time": null,
+        "away_score": 0,
+        "home_score": 1
+      },
+      {
+        "type": "card",
+        "minute": 9,
+        "player": "J. Sambia",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 59872,
+        "added_time": null
+      }
+    ]
+  },
+  "commentary": {
+    "event_id": 313080,
+    "status": "finished",
+    "has_play_by_play": false,
+    "commentary": [
+      {
+        "id": "275ba4d537711c8f",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Kick-off: Frosinone vs Salernitana.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "0f83f54f2a737e48",
+        "period": 1,
+        "minute": 5,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 2057,
+          "name": "E. Barrenechea"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. E. Barrenechea (Frosinone), right-footed shot from a corner. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ab233cea4ceb711c",
+        "period": 1,
+        "minute": 9,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 59872,
+          "name": "J. Sambia"
+        },
+        "related_player": null,
+        "text": "Yellow card for J. Sambia (Salernitana) for foul.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f34afc79b28dc94f",
+        "period": 1,
+        "minute": 10,
+        "added_time": null,
+        "second": null,
+        "type": "penalty_goal",
+        "team": "home",
+        "player": {
+          "id": 1066,
+          "name": "M. Soulé"
+        },
+        "related_player": null,
+        "text": "Goal! Frosinone 1-0 Salernitana. M. Soulé (Frosinone) converts the penalty.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "2a81f2a976fa6812",
+        "period": 1,
+        "minute": 12,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 407,
+          "name": "L. Tchaouna"
+        },
+        "related_player": null,
+        "text": "Attempt saved. L. Tchaouna (Salernitana), right-footed shot. xG 0.04.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "1b9db6c184d0c111",
+        "period": 1,
+        "minute": 22,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 947,
+          "name": "N. Zortea"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. N. Zortea (Frosinone), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d00e00e26a90e500",
+        "period": 1,
+        "minute": 25,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 1318,
+          "name": "M. Brescianini"
+        },
+        "related_player": {
+          "id": 2544,
+          "name": "E. Valeri"
+        },
+        "text": "Goal! Frosinone 2-0 Salernitana. M. Brescianini (Frosinone) scores, assisted by E. Valeri.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "aaeb93bea2aa29e5",
+        "period": 1,
+        "minute": 25,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 407,
+          "name": "L. Tchaouna"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. L. Tchaouna (Salernitana), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "7007fdb30cf7b9cc",
+        "period": 1,
+        "minute": 25,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 1814,
+          "name": "L. Coulibaly"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. L. Coulibaly (Salernitana), right-footed shot. xG 0.03.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "0c264ea187a0b12a",
+        "period": 1,
+        "minute": 28,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 1814,
+          "name": "L. Coulibaly"
+        },
+        "related_player": null,
+        "text": "Attempt missed. L. Coulibaly (Salernitana), header. xG 0.23.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "c1c053a4b62f1b6f",
+        "period": 1,
+        "minute": 30,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 2866,
+          "name": "W. Cheddira"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. W. Cheddira (Frosinone), right-footed shot on the counter. xG 0.07.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "e33dedd15f95f04e",
+        "period": 1,
+        "minute": 31,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 407,
+          "name": "L. Tchaouna"
+        },
+        "related_player": null,
+        "text": "Attempt missed. L. Tchaouna (Salernitana), left-footed shot on the counter. xG 0.05.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "4b1a57c025363749",
+        "period": 1,
+        "minute": 31,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 6938,
+          "name": "C. Okoli"
+        },
+        "related_player": null,
+        "text": "Attempt saved. C. Okoli (Frosinone), header from a corner. xG 0.04.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "80bb5f7284a66aaa",
+        "period": 1,
+        "minute": 34,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 2620,
+          "name": "D. Bradarić"
+        },
+        "related_player": null,
+        "text": "Attempt missed. D. Bradarić (Salernitana), left-footed shot. xG 0.01.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "6b57e6f86d972103",
+        "period": 1,
+        "minute": 36,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 28712,
+          "name": "N. Pierozzi"
+        },
+        "related_player": null,
+        "text": "Yellow card for N. Pierozzi (Salernitana) for foul.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "40756cbc4eeb47e1",
+        "period": 1,
+        "minute": 37,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2544,
+          "name": "E. Valeri"
+        },
+        "related_player": null,
+        "text": "Attempt missed. E. Valeri (Frosinone), header from a set piece. xG 0.01.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "4c7db5b82b6cae0b",
+        "period": 1,
+        "minute": 39,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1318,
+          "name": "M. Brescianini"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Brescianini (Frosinone), header. xG 0.28.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "4e41365e28a84d39",
+        "period": 1,
+        "minute": 41,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 947,
+          "name": "N. Zortea"
+        },
+        "related_player": null,
+        "text": "Yellow card for N. Zortea (Frosinone) for foul.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "0477f0b027ca1ce2",
+        "period": 1,
+        "minute": 42,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 1814,
+          "name": "L. Coulibaly"
+        },
+        "related_player": null,
+        "text": "Attempt saved. L. Coulibaly (Salernitana), right-footed shot from a set piece. xG 0.04.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "b045356039d21555",
+        "period": 1,
+        "minute": 42,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 59872,
+          "name": "J. Sambia"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. J. Sambia (Salernitana), right-footed shot from a free kick. xG 0.03.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "22552542326d04e8",
+        "period": 1,
+        "minute": 44,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 2013,
+          "name": "T. Bašić"
+        },
+        "related_player": null,
+        "text": "Attempt missed. T. Bašić (Salernitana), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ffddcfd30f870d8a",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "2 minutes of added time.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8f22f83fcdb42d35",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Half-time. Frosinone 2-0 Salernitana.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f4fc89adb0ae903e",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "The second half is under way.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "e84e126d6f691724",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 28712,
+          "name": "N. Pierozzi"
+        },
+        "related_player": {
+          "id": 102288,
+          "name": "T. Pasalidis"
+        },
+        "text": "Substitution, Salernitana: T. Pasalidis comes on for N. Pierozzi.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ce1e15f195194d9d",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 4039,
+          "name": "S. Turati"
+        },
+        "related_player": {
+          "id": 39264,
+          "name": "M. Cerofolini"
+        },
+        "text": "Substitution, Frosinone: M. Cerofolini comes on for S. Turati.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f3b0b42d89c48782",
+        "period": 2,
+        "minute": 50,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 4106,
+          "name": "L. Mazzitelli"
+        },
+        "related_player": null,
+        "text": "Yellow card for L. Mazzitelli (Frosinone) for foul.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "fe7b86c7d8939fc5",
+        "period": 2,
+        "minute": 59,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 2620,
+          "name": "D. Bradarić"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. D. Bradarić (Salernitana), right-footed shot. xG 0.08.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "01abf0bbbdae6ac7",
+        "period": 2,
+        "minute": 64,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2866,
+          "name": "W. Cheddira"
+        },
+        "related_player": null,
+        "text": "Attempt missed. W. Cheddira (Frosinone), right-footed shot on the counter. xG 0.04.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "0f2a2a640fb67351",
+        "period": 2,
+        "minute": 66,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 59872,
+          "name": "J. Sambia"
+        },
+        "related_player": {
+          "id": 2566,
+          "name": "A. Zanoli"
+        },
+        "text": "Substitution, Salernitana: A. Zanoli comes on for J. Sambia.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "66dd7c69742a3f79",
+        "period": 2,
+        "minute": 71,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 4286,
+          "name": "P. Lirola"
+        },
+        "related_player": {
+          "id": 35426,
+          "name": "K. Bonifazi"
+        },
+        "text": "Substitution, Frosinone: K. Bonifazi comes on for P. Lirola.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "cc1edc1c43e1f4a4",
+        "period": 2,
+        "minute": 73,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2057,
+          "name": "E. Barrenechea"
+        },
+        "related_player": null,
+        "text": "Attempt missed. E. Barrenechea (Frosinone), right-footed shot from a throw-in. xG 0.07.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "3928a3c1d48f014f",
+        "period": 2,
+        "minute": 75,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 11591,
+          "name": "E. Vignato"
+        },
+        "related_player": {
+          "id": 79518,
+          "name": "I. Gomis"
+        },
+        "text": "Substitution, Salernitana: I. Gomis comes on for E. Vignato.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "7cc338d4af026b65",
+        "period": 2,
+        "minute": 76,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 79518,
+          "name": "I. Gomis"
+        },
+        "related_player": null,
+        "text": "Attempt missed. I. Gomis (Salernitana), right-footed shot. xG 0.49.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "deb8ae4afd8d3a49",
+        "period": 2,
+        "minute": 78,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 2866,
+          "name": "W. Cheddira"
+        },
+        "related_player": {
+          "id": 39238,
+          "name": "M. Çuni"
+        },
+        "text": "Substitution, Frosinone: M. Çuni comes on for W. Cheddira.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "b1e9090f9c55abcd",
+        "period": 2,
+        "minute": 78,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 6938,
+          "name": "C. Okoli"
+        },
+        "related_player": {
+          "id": 27789,
+          "name": "I. Monterisi"
+        },
+        "text": "Substitution, Frosinone: I. Monterisi comes on for C. Okoli.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d8ee8dfdede5bf83",
+        "period": 2,
+        "minute": 79,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 7214,
+          "name": "C. Ikwuemesi"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. C. Ikwuemesi (Salernitana), right-footed shot from a throw-in. xG 0.07.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "acc5c423beb052b1",
+        "period": 2,
+        "minute": 80,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 3479,
+          "name": "L. Pirola"
+        },
+        "related_player": null,
+        "text": "Attempt missed. L. Pirola (Salernitana), left-footed shot. xG 0.15.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "c8a1f771140935fb",
+        "period": 2,
+        "minute": 82,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 407,
+          "name": "L. Tchaouna"
+        },
+        "related_player": null,
+        "text": "Attempt missed. L. Tchaouna (Salernitana), left-footed shot. xG 0.01.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "25fb77d2a5a99295",
+        "period": 2,
+        "minute": 85,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 947,
+          "name": "N. Zortea"
+        },
+        "related_player": {
+          "id": 1318,
+          "name": "M. Brescianini"
+        },
+        "text": "Goal! Frosinone 3-0 Salernitana. N. Zortea (Frosinone) scores, assisted by M. Brescianini.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "f69519c0f6462a40",
+        "period": 2,
+        "minute": 87,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 4106,
+          "name": "L. Mazzitelli"
+        },
+        "related_player": {
+          "id": 27783,
+          "name": "F. Gelli"
+        },
+        "text": "Substitution, Frosinone: F. Gelli comes on for L. Mazzitelli.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "7d33f3872e4b89a4",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 119257,
+          "name": "F. Fazio"
+        },
+        "related_player": null,
+        "text": "Attempt missed. F. Fazio (Salernitana), header from a corner. xG 0.08.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "b8575ecd3e481543",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 407,
+          "name": "L. Tchaouna"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. L. Tchaouna (Salernitana), left-footed shot from a corner. xG 0.01.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "4e60da762e3c2b65",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 79518,
+          "name": "I. Gomis"
+        },
+        "related_player": null,
+        "text": "Attempt missed. I. Gomis (Salernitana), left-footed shot from a corner. xG 0.06.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d48cecdd027b4953",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "3 minutes of added time.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ca4c3daa465d6603",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Full-time. Frosinone 3-0 Salernitana.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": true
+      }
+    ]
+  },
+  "heatmaps": {
+    "event_id": 313080,
+    "count": 0,
+    "heatmaps": []
+  },
+  "availability": {
+    "event_id": 313080,
+    "status": "finished",
+    "lineup_status": "confirmed",
+    "available": {
+      "stats": true,
+      "lineups": true,
+      "incidents": true,
+      "shotmap": true,
+      "xg": true,
+      "momentum": true,
+      "average_positions": true,
+      "player_stats": true,
+      "prediction": false,
+      "broadcasts": false
+    },
+    "stat_keys": [
+      "accurate_passes",
+      "aerial_duels",
+      "ball_possession",
+      "big_chances",
+      "big_chances_missed",
+      "big_chances_scored",
+      "blocked_shots",
+      "clearances",
+      "corner_kicks",
+      "crosses",
+      "dispossessed",
+      "dribbles",
+      "duels",
+      "expected_goals",
+      "expected_goals_on_target",
+      "final_third_entries",
+      "fouled_in_final_third",
+      "fouls",
+      "free_kicks",
+      "goal_kicks",
+      "goalkeeper_saves",
+      "goals_prevented",
+      "ground_duels",
+      "interceptions",
+      "long_balls",
+      "offsides",
+      "pass_accuracy_pct",
+      "passes",
+      "recoveries",
+      "red_cards",
+      "shots_inside_box",
+      "shots_off_target",
+      "shots_on_target",
+      "shots_outside_box",
+      "tackles",
+      "tackles_won",
+      "through_balls",
+      "throw_ins",
+      "total_saves",
+      "total_shots",
+      "total_tackles",
+      "xg",
+      "yellow_cards"
+    ]
+  },
+  "route_status": {
+    "incidents": "http_ok",
+    "commentary": "http_ok",
+    "heatmaps": "http_ok",
+    "availability": "http_ok"
+  },
+  "event_detail": {
+    "id": 313080,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 1277,
+    "home_team": "Frosinone",
+    "away_team_id": 1284,
+    "away_team": "Salernitana",
+    "home_coach_id": 1021,
+    "away_coach_id": 4677,
+    "home_coach": {
+      "id": 1021,
+      "name": "Massimiliano Alvini",
+      "short_name": "M. Alvini",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "4-2-3-1",
+      "pressing_intensity": 0.484,
+      "defensive_line": "mid",
+      "top_styles": [
+        "anti_football",
+        "wing_play"
+      ]
+    },
+    "away_coach": {
+      "id": 4677,
+      "name": "Vito di Bari",
+      "short_name": "V. d. Bari",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-4-2-1",
+      "pressing_intensity": 0.465,
+      "defensive_line": "high",
+      "top_styles": [
+        "cross_pray",
+        "wing_play"
+      ]
+    },
+    "referee_id": 2160,
+    "venue_id": 742,
+    "event_date": "2024-04-26T18:45:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 34,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 34",
+    "period": "",
+    "current_minute": 93,
+    "period_started_at": null,
+    "home_score": 3,
+    "away_score": 0,
+    "home_score_ht": 2,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "websocket_plus": false,
+  "live_websocket": false,
+  "data_quality_note": "Incidents/commentary are event timelines. Heatmaps are player touch coordinates only. They must not be interpreted as pass or ball-recovery action coordinates."
+}

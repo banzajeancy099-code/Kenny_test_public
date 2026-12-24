@@ -1,0 +1,1486 @@
+{
+  "collection_status": "experimental_raw_capture",
+  "source": "Bzzoiro Football API v2",
+  "event_id": 312984,
+  "season": "2023-24",
+  "collected_at_utc": "2026-12-24T20:53:14.915855+00:00",
+  "fixture": {
+    "id": 312984,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 68,
+    "home_team": "Fiorentina",
+    "away_team_id": 1277,
+    "away_team": "Frosinone",
+    "home_coach_id": 278,
+    "away_coach_id": 1021,
+    "home_coach": {
+      "id": 278,
+      "name": "Paolo Vanoli",
+      "short_name": "P. Vanoli",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "4-3-3",
+      "pressing_intensity": 0.419,
+      "defensive_line": "high",
+      "top_styles": [
+        "ball_dominant",
+        "total_football"
+      ]
+    },
+    "away_coach": {
+      "id": 1021,
+      "name": "Massimiliano Alvini",
+      "short_name": "M. Alvini",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "4-2-3-1",
+      "pressing_intensity": 0.484,
+      "defensive_line": "mid",
+      "top_styles": [
+        "anti_football",
+        "wing_play"
+      ]
+    },
+    "referee_id": 2399,
+    "venue_id": 68,
+    "event_date": "2024-02-11T11:30:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 24,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 24",
+    "period": "",
+    "current_minute": 93,
+    "period_started_at": null,
+    "home_score": 5,
+    "away_score": 1,
+    "home_score_ht": 3,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "incidents": {
+    "event_id": 312984,
+    "incidents": [
+      {
+        "text": "FT",
+        "type": "period",
+        "minute": 90,
+        "is_live": false,
+        "away_score": 1,
+        "home_score": 5
+      },
+      {
+        "type": "card",
+        "minute": 90,
+        "player": "M. Nzola",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 1664,
+        "added_time": 2
+      },
+      {
+        "type": "injuryTime",
+        "length": 3,
+        "minute": 90
+      },
+      {
+        "type": "goal",
+        "minute": 85,
+        "player": "A. Barák",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 29265,
+        "added_time": null,
+        "away_score": 1,
+        "home_score": 5
+      },
+      {
+        "type": "substitution",
+        "minute": 83,
+        "is_home": true,
+        "player_in": "A. Barák",
+        "added_time": null,
+        "player_out": "L. Beltrán",
+        "player_in_id": 29265,
+        "player_out_id": 936
+      },
+      {
+        "type": "substitution",
+        "minute": 78,
+        "is_home": false,
+        "player_in": "W. Cheddira",
+        "added_time": null,
+        "player_out": "F. Gelli",
+        "player_in_id": 2866,
+        "player_out_id": 27783
+      },
+      {
+        "type": "substitution",
+        "minute": 73,
+        "is_home": true,
+        "player_in": "P. Comuzzo",
+        "added_time": null,
+        "player_out": "L. Martinez Quarta",
+        "player_in_id": 1334,
+        "player_out_id": 16871
+      },
+      {
+        "type": "substitution",
+        "minute": 73,
+        "is_home": true,
+        "player_in": "Arthur",
+        "added_time": null,
+        "player_out": "A. Duncan",
+        "player_in_id": 613,
+        "player_out_id": 29734
+      },
+      {
+        "type": "substitution",
+        "minute": 73,
+        "is_home": true,
+        "player_in": "M. Nzola",
+        "added_time": null,
+        "player_out": "A. Belotti",
+        "player_in_id": 1664,
+        "player_out_id": 4630
+      },
+      {
+        "type": "card",
+        "minute": 69,
+        "player": "P. Terracciano",
+        "reason": "Time wasting",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 2001,
+        "added_time": null
+      },
+      {
+        "type": "goal",
+        "minute": 66,
+        "player": "L. Mazzitelli",
+        "is_home": false,
+        "goal_type": "regular",
+        "player_id": 4106,
+        "added_time": null,
+        "away_score": 1,
+        "home_score": 4
+      },
+      {
+        "type": "substitution",
+        "minute": 64,
+        "is_home": false,
+        "player_in": "M. Brescianini",
+        "added_time": null,
+        "player_out": "A. Harroui",
+        "player_in_id": 1318,
+        "player_out_id": 2634
+      },
+      {
+        "type": "substitution",
+        "minute": 64,
+        "is_home": false,
+        "player_in": "Reinier",
+        "added_time": null,
+        "player_out": "E. Barrenechea",
+        "player_in_id": 22,
+        "player_out_id": 2057
+      },
+      {
+        "type": "substitution",
+        "minute": 60,
+        "is_home": true,
+        "player_in": "G. Bonaventura",
+        "added_time": null,
+        "player_out": "N. González",
+        "player_in_id": 24512,
+        "player_out_id": 768
+      },
+      {
+        "type": "goal",
+        "assist": "A. Duncan",
+        "minute": 53,
+        "player": "N. González",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 768,
+        "added_time": null,
+        "away_score": 0,
+        "home_score": 4
+      },
+      {
+        "type": "card",
+        "minute": 50,
+        "player": "S. Romagnoli",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 27385,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 46,
+        "is_home": false,
+        "player_in": "P. Lirola",
+        "added_time": null,
+        "player_out": "D. Seck",
+        "player_in_id": 4286,
+        "player_out_id": 12997
+      },
+      {
+        "type": "substitution",
+        "minute": 46,
+        "is_home": false,
+        "player_in": "S. Romagnoli",
+        "added_time": null,
+        "player_out": "I. Monterisi",
+        "player_in_id": 27385,
+        "player_out_id": 27789
+      },
+      {
+        "text": "HT",
+        "type": "period",
+        "minute": 45,
+        "is_live": false,
+        "away_score": 0,
+        "home_score": 3
+      },
+      {
+        "type": "injuryTime",
+        "length": 1,
+        "minute": 45
+      },
+      {
+        "type": "goal",
+        "assist": "C. Biraghi",
+        "minute": 43,
+        "player": "L. Martinez Quarta",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 16871,
+        "added_time": null,
+        "away_score": 0,
+        "home_score": 3
+      },
+      {
+        "type": "goal",
+        "assist": "A. Duncan",
+        "minute": 19,
+        "player": "J. Ikoné",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 2085,
+        "added_time": null,
+        "away_score": 0,
+        "home_score": 2
+      },
+      {
+        "type": "goal",
+        "assist": "J. Ikoné",
+        "minute": 16,
+        "player": "A. Belotti",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 4630,
+        "added_time": null,
+        "away_score": 0,
+        "home_score": 1
+      },
+      {
+        "type": "card",
+        "minute": 4,
+        "player": "L. Martinez Quarta",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 16871,
+        "added_time": null
+      }
+    ]
+  },
+  "commentary": {
+    "event_id": 312984,
+    "status": "finished",
+    "has_play_by_play": false,
+    "commentary": [
+      {
+        "id": "275ba4d537711c8f",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Kick-off: Fiorentina vs Frosinone.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "e1316994bd835c72",
+        "period": 1,
+        "minute": 2,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 4630,
+          "name": "A. Belotti"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. A. Belotti (Fiorentina), left-footed shot. xG 0.07.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "4a05ed4d7ef7c167",
+        "period": 1,
+        "minute": 4,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 16871,
+          "name": "L. Martinez Quarta"
+        },
+        "related_player": null,
+        "text": "Yellow card for L. Martinez Quarta (Fiorentina) for foul.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "c80a69e127dcde20",
+        "period": 1,
+        "minute": 8,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 4106,
+          "name": "L. Mazzitelli"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. L. Mazzitelli (Frosinone), right-footed shot. xG 0.20.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "cf5317c0722a77be",
+        "period": 1,
+        "minute": 12,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2085,
+          "name": "J. Ikoné"
+        },
+        "related_player": null,
+        "text": "Attempt missed. J. Ikoné (Fiorentina), left-footed shot from a corner. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "fa1458803b183a4e",
+        "period": 1,
+        "minute": 12,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 16871,
+          "name": "L. Martinez Quarta"
+        },
+        "related_player": null,
+        "text": "Attempt missed. L. Martinez Quarta (Fiorentina), header from a corner. xG 0.22.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "038eef0982f08020",
+        "period": 1,
+        "minute": 12,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 768,
+          "name": "N. González"
+        },
+        "related_player": null,
+        "text": "Attempt missed. N. González (Fiorentina), header from a corner. xG 0.24.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "3ddab52cbc1e2cae",
+        "period": 1,
+        "minute": 12,
+        "added_time": null,
+        "second": null,
+        "type": "shot_post",
+        "team": "home",
+        "player": {
+          "id": 936,
+          "name": "L. Beltrán"
+        },
+        "related_player": null,
+        "text": "Off the woodwork! L. Beltrán (Fiorentina), header from a corner. xG 0.17.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "86d03e98fd543f5a",
+        "period": 1,
+        "minute": 14,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 12997,
+          "name": "D. Seck"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. D. Seck (Frosinone), left-footed shot. xG 0.17.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "5d9fd7658c1feac2",
+        "period": 1,
+        "minute": 16,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 4630,
+          "name": "A. Belotti"
+        },
+        "related_player": {
+          "id": 2085,
+          "name": "J. Ikoné"
+        },
+        "text": "Goal! Fiorentina 1-0 Frosinone. A. Belotti (Fiorentina) scores, assisted by J. Ikoné.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "b8de02495a2feef7",
+        "period": 1,
+        "minute": 19,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 2085,
+          "name": "J. Ikoné"
+        },
+        "related_player": {
+          "id": 29734,
+          "name": "A. Duncan"
+        },
+        "text": "Goal! Fiorentina 2-0 Frosinone. J. Ikoné (Fiorentina) scores, assisted by A. Duncan.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "7a2c25fcbca9c9de",
+        "period": 1,
+        "minute": 24,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1327,
+          "name": "R. Mandragora"
+        },
+        "related_player": null,
+        "text": "Attempt missed. R. Mandragora (Fiorentina), left-footed shot. xG 0.16.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8fdf090d64c83a09",
+        "period": 1,
+        "minute": 28,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 2634,
+          "name": "A. Harroui"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Harroui (Frosinone), right-footed shot. xG 0.03.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f0741bbdfc1dd099",
+        "period": 1,
+        "minute": 35,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 3813,
+          "name": "K. Jorge"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. K. Jorge (Frosinone), right-footed shot from a set piece. xG 0.03.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8be26bb9bf1106a3",
+        "period": 1,
+        "minute": 36,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 4106,
+          "name": "L. Mazzitelli"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. L. Mazzitelli (Frosinone), right-footed shot from a corner. xG 0.08.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "40756cbc4eeb47e1",
+        "period": 1,
+        "minute": 37,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 768,
+          "name": "N. González"
+        },
+        "related_player": null,
+        "text": "Attempt missed. N. González (Fiorentina), left-footed shot. xG 0.17.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "df7cdb0d0e7f969a",
+        "period": 1,
+        "minute": 39,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 1066,
+          "name": "M. Soulé"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Soulé (Frosinone), left-footed shot. xG 0.05.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "6db54539f89b83a9",
+        "period": 1,
+        "minute": 43,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 16871,
+          "name": "L. Martinez Quarta"
+        },
+        "related_player": {
+          "id": 3810,
+          "name": "C. Biraghi"
+        },
+        "text": "Goal! Fiorentina 3-0 Frosinone. L. Martinez Quarta (Fiorentina) scores, assisted by C. Biraghi.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "1af23ece6fac7b4b",
+        "period": 1,
+        "minute": 43,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 29734,
+          "name": "A. Duncan"
+        },
+        "related_player": null,
+        "text": "Attempt saved. A. Duncan (Fiorentina), left-footed shot. xG 0.06.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ffddcfd30f870d8a",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "1 minute of added time.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8f22f83fcdb42d35",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Half-time. Fiorentina 3-0 Frosinone.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f4fc89adb0ae903e",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "The second half is under way.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "4282ca3e2532318c",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 12997,
+          "name": "D. Seck"
+        },
+        "related_player": {
+          "id": 4286,
+          "name": "P. Lirola"
+        },
+        "text": "Substitution, Frosinone: P. Lirola comes on for D. Seck.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "e2025e175965c82a",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 27789,
+          "name": "I. Monterisi"
+        },
+        "related_player": {
+          "id": 27385,
+          "name": "S. Romagnoli"
+        },
+        "text": "Substitution, Frosinone: S. Romagnoli comes on for I. Monterisi.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8f9ec6a3cbe32305",
+        "period": 2,
+        "minute": 50,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 27385,
+          "name": "S. Romagnoli"
+        },
+        "related_player": null,
+        "text": "Yellow card for S. Romagnoli (Frosinone) for foul.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "46eb28f50fcb6b48",
+        "period": 2,
+        "minute": 52,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 4630,
+          "name": "A. Belotti"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. A. Belotti (Fiorentina), right-footed shot. xG 0.04.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "b094fb23010ebe09",
+        "period": 2,
+        "minute": 53,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 768,
+          "name": "N. González"
+        },
+        "related_player": {
+          "id": 29734,
+          "name": "A. Duncan"
+        },
+        "text": "Goal! Fiorentina 4-0 Frosinone. N. González (Fiorentina) scores, assisted by A. Duncan.",
+        "score": {
+          "home": 4,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "93f63471d1ec0cef",
+        "period": 2,
+        "minute": 56,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 3813,
+          "name": "K. Jorge"
+        },
+        "related_player": null,
+        "text": "Attempt saved. K. Jorge (Frosinone), right-footed shot. xG 0.19.",
+        "score": {
+          "home": 4,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "a3b5ff0c7c489733",
+        "period": 2,
+        "minute": 60,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 768,
+          "name": "N. González"
+        },
+        "related_player": {
+          "id": 24512,
+          "name": "G. Bonaventura"
+        },
+        "text": "Substitution, Fiorentina: G. Bonaventura comes on for N. González.",
+        "score": {
+          "home": 4,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "c04a5983ee930139",
+        "period": 2,
+        "minute": 62,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 6938,
+          "name": "C. Okoli"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. C. Okoli (Frosinone), header from a set piece. xG 0.01.",
+        "score": {
+          "home": 4,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "e1447aa8ab417ef1",
+        "period": 2,
+        "minute": 64,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2634,
+          "name": "A. Harroui"
+        },
+        "related_player": {
+          "id": 1318,
+          "name": "M. Brescianini"
+        },
+        "text": "Substitution, Frosinone: M. Brescianini comes on for A. Harroui.",
+        "score": {
+          "home": 4,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "903a60fa6de909db",
+        "period": 2,
+        "minute": 64,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2057,
+          "name": "E. Barrenechea"
+        },
+        "related_player": {
+          "id": 22,
+          "name": "Reinier"
+        },
+        "text": "Substitution, Frosinone: Reinier comes on for E. Barrenechea.",
+        "score": {
+          "home": 4,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "80f7859dcab60498",
+        "period": 2,
+        "minute": 66,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "away",
+        "player": {
+          "id": 4106,
+          "name": "L. Mazzitelli"
+        },
+        "related_player": null,
+        "text": "Goal! Fiorentina 4-1 Frosinone. L. Mazzitelli (Frosinone) scores.",
+        "score": {
+          "home": 4,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "428ab62860558f93",
+        "period": 2,
+        "minute": 69,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 2001,
+          "name": "P. Terracciano"
+        },
+        "related_player": null,
+        "text": "Yellow card for P. Terracciano (Fiorentina) for time wasting.",
+        "score": {
+          "home": 4,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "f68619ac097270c5",
+        "period": 2,
+        "minute": 70,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 936,
+          "name": "L. Beltrán"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. L. Beltrán (Fiorentina), right-footed shot. xG 0.04.",
+        "score": {
+          "home": 4,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "8936da1ad322aaf5",
+        "period": 2,
+        "minute": 71,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 3813,
+          "name": "K. Jorge"
+        },
+        "related_player": null,
+        "text": "Attempt saved. K. Jorge (Frosinone), header. xG 0.25.",
+        "score": {
+          "home": 4,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "e339b0b4a5142323",
+        "period": 2,
+        "minute": 73,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 16871,
+          "name": "L. Martinez Quarta"
+        },
+        "related_player": {
+          "id": 1334,
+          "name": "P. Comuzzo"
+        },
+        "text": "Substitution, Fiorentina: P. Comuzzo comes on for L. Martinez Quarta.",
+        "score": {
+          "home": 4,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "76ce6f43f785a49d",
+        "period": 2,
+        "minute": 73,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 29734,
+          "name": "A. Duncan"
+        },
+        "related_player": {
+          "id": 613,
+          "name": "Arthur"
+        },
+        "text": "Substitution, Fiorentina: Arthur comes on for A. Duncan.",
+        "score": {
+          "home": 4,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "2d4859314e5493ad",
+        "period": 2,
+        "minute": 73,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 4630,
+          "name": "A. Belotti"
+        },
+        "related_player": {
+          "id": 1664,
+          "name": "M. Nzola"
+        },
+        "text": "Substitution, Fiorentina: M. Nzola comes on for A. Belotti.",
+        "score": {
+          "home": 4,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "989adde346ac3e98",
+        "period": 2,
+        "minute": 78,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 27783,
+          "name": "F. Gelli"
+        },
+        "related_player": {
+          "id": 2866,
+          "name": "W. Cheddira"
+        },
+        "text": "Substitution, Frosinone: W. Cheddira comes on for F. Gelli.",
+        "score": {
+          "home": 4,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "0db0d9deadff46f5",
+        "period": 2,
+        "minute": 80,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 22,
+          "name": "Reinier"
+        },
+        "related_player": null,
+        "text": "Attempt missed. Reinier (Frosinone), header from a corner. xG 0.04.",
+        "score": {
+          "home": 4,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "0b2ec045fd4aa241",
+        "period": 2,
+        "minute": 81,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 24512,
+          "name": "G. Bonaventura"
+        },
+        "related_player": null,
+        "text": "Attempt missed. G. Bonaventura (Fiorentina), right-footed shot. xG 0.08.",
+        "score": {
+          "home": 4,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "6794389d7a3811c3",
+        "period": 2,
+        "minute": 82,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1327,
+          "name": "R. Mandragora"
+        },
+        "related_player": null,
+        "text": "Attempt missed. R. Mandragora (Fiorentina), header. xG 0.05.",
+        "score": {
+          "home": 4,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "e3f3313917fdccb2",
+        "period": 2,
+        "minute": 83,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 936,
+          "name": "L. Beltrán"
+        },
+        "related_player": {
+          "id": 29265,
+          "name": "A. Barák"
+        },
+        "text": "Substitution, Fiorentina: A. Barák comes on for L. Beltrán.",
+        "score": {
+          "home": 4,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "90cd73402e8a5617",
+        "period": 2,
+        "minute": 85,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 29265,
+          "name": "A. Barák"
+        },
+        "related_player": null,
+        "text": "Goal! Fiorentina 5-1 Frosinone. A. Barák (Fiorentina) scores.",
+        "score": {
+          "home": 5,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "06ffd9d7749a4e8e",
+        "period": 2,
+        "minute": 85,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 1664,
+          "name": "M. Nzola"
+        },
+        "related_player": null,
+        "text": "Attempt saved. M. Nzola (Fiorentina), right-footed shot. xG 0.38.",
+        "score": {
+          "home": 5,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "d48cecdd027b4953",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "3 minutes of added time.",
+        "score": {
+          "home": 5,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "9f4438a47cb56371",
+        "period": 2,
+        "minute": 90,
+        "added_time": 2,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 1664,
+          "name": "M. Nzola"
+        },
+        "related_player": null,
+        "text": "Yellow card for M. Nzola (Fiorentina) for foul.",
+        "score": {
+          "home": 5,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "ca4c3daa465d6603",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Full-time. Fiorentina 5-1 Frosinone.",
+        "score": {
+          "home": 5,
+          "away": 1
+        },
+        "important": true
+      }
+    ]
+  },
+  "heatmaps": {
+    "event_id": 312984,
+    "count": 0,
+    "heatmaps": []
+  },
+  "availability": {
+    "event_id": 312984,
+    "status": "finished",
+    "lineup_status": "confirmed",
+    "available": {
+      "stats": true,
+      "lineups": true,
+      "incidents": true,
+      "shotmap": true,
+      "xg": true,
+      "momentum": true,
+      "average_positions": true,
+      "player_stats": true,
+      "prediction": false,
+      "broadcasts": false
+    },
+    "stat_keys": [
+      "accurate_passes",
+      "aerial_duels",
+      "ball_possession",
+      "big_chances",
+      "big_chances_missed",
+      "big_chances_scored",
+      "blocked_shots",
+      "clearances",
+      "corner_kicks",
+      "crosses",
+      "dispossessed",
+      "dribbles",
+      "duels",
+      "expected_goals",
+      "expected_goals_on_target",
+      "final_third_entries",
+      "fouled_in_final_third",
+      "fouls",
+      "free_kicks",
+      "goal_kicks",
+      "goalkeeper_saves",
+      "goals_prevented",
+      "ground_duels",
+      "hit_woodwork",
+      "interceptions",
+      "long_balls",
+      "offsides",
+      "pass_accuracy_pct",
+      "passes",
+      "recoveries",
+      "red_cards",
+      "shots_inside_box",
+      "shots_off_target",
+      "shots_on_target",
+      "shots_outside_box",
+      "tackles",
+      "tackles_won",
+      "through_balls",
+      "throw_ins",
+      "total_saves",
+      "total_shots",
+      "total_tackles",
+      "xg",
+      "yellow_cards"
+    ]
+  },
+  "route_status": {
+    "incidents": "http_ok",
+    "commentary": "http_ok",
+    "heatmaps": "http_ok",
+    "availability": "http_ok"
+  },
+  "event_detail": {
+    "id": 312984,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 68,
+    "home_team": "Fiorentina",
+    "away_team_id": 1277,
+    "away_team": "Frosinone",
+    "home_coach_id": 278,
+    "away_coach_id": 1021,
+    "home_coach": {
+      "id": 278,
+      "name": "Paolo Vanoli",
+      "short_name": "P. Vanoli",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "4-3-3",
+      "pressing_intensity": 0.419,
+      "defensive_line": "high",
+      "top_styles": [
+        "ball_dominant",
+        "total_football"
+      ]
+    },
+    "away_coach": {
+      "id": 1021,
+      "name": "Massimiliano Alvini",
+      "short_name": "M. Alvini",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "4-2-3-1",
+      "pressing_intensity": 0.484,
+      "defensive_line": "mid",
+      "top_styles": [
+        "anti_football",
+        "wing_play"
+      ]
+    },
+    "referee_id": 2399,
+    "venue_id": 68,
+    "event_date": "2024-02-11T11:30:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 24,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 24",
+    "period": "",
+    "current_minute": 93,
+    "period_started_at": null,
+    "home_score": 5,
+    "away_score": 1,
+    "home_score_ht": 3,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "websocket_plus": false,
+  "live_websocket": false,
+  "data_quality_note": "Incidents/commentary are event timelines. Heatmaps are player touch coordinates only. They must not be interpreted as pass or ball-recovery action coordinates."
+}

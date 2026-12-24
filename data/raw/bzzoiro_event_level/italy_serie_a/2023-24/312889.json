@@ -1,0 +1,1155 @@
+{
+  "collection_status": "experimental_raw_capture",
+  "source": "Bzzoiro Football API v2",
+  "event_id": 312889,
+  "season": "2023-24",
+  "collected_at_utc": "2026-12-24T20:46:55.031297+00:00",
+  "fixture": {
+    "id": 312889,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 78,
+    "home_team": "Torino",
+    "away_team_id": 71,
+    "away_team": "Atalanta",
+    "home_coach_id": null,
+    "away_coach_id": null,
+    "home_coach": null,
+    "away_coach": null,
+    "referee_id": null,
+    "venue_id": 76,
+    "event_date": "2023-12-04T19:45:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 14,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 14",
+    "period": "",
+    "current_minute": 95,
+    "period_started_at": null,
+    "home_score": 3,
+    "away_score": 0,
+    "home_score_ht": 1,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "incidents": {
+    "event_id": 312889,
+    "incidents": [
+      {
+        "text": "FT",
+        "type": "period",
+        "minute": 90,
+        "is_live": false,
+        "away_score": 0,
+        "home_score": 3
+      },
+      {
+        "type": "goal",
+        "assist": "N. Vlašić",
+        "minute": 90,
+        "player": "D. Zapata",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 1845,
+        "added_time": 5,
+        "away_score": 0,
+        "home_score": 3
+      },
+      {
+        "type": "substitution",
+        "minute": 90,
+        "is_home": true,
+        "player_in": "K. Djidji",
+        "added_time": 2,
+        "player_out": "R. Bellanova",
+        "player_in_id": 119077,
+        "player_out_id": 1301
+      },
+      {
+        "type": "substitution",
+        "minute": 90,
+        "is_home": false,
+        "player_in": "M. N. Adopo",
+        "added_time": 1,
+        "player_out": "A. Miranchuk",
+        "player_in_id": 2203,
+        "player_out_id": 9679
+      },
+      {
+        "type": "injuryTime",
+        "length": 5,
+        "minute": 90
+      },
+      {
+        "type": "substitution",
+        "minute": 85,
+        "is_home": true,
+        "player_in": "Y. Karamoh",
+        "added_time": null,
+        "player_out": "A. Sanabria",
+        "player_in_id": 4330,
+        "player_out_id": 983
+      },
+      {
+        "type": "substitution",
+        "minute": 84,
+        "is_home": true,
+        "player_in": "S. Ricci",
+        "added_time": null,
+        "player_out": "K. Linetty",
+        "player_in_id": 1999,
+        "player_out_id": 6566
+      },
+      {
+        "type": "card",
+        "minute": 75,
+        "player": "M. de Roon",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 1303,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 57,
+        "is_home": false,
+        "player_in": "M. Pašalić",
+        "added_time": null,
+        "player_out": "C. De Ketelaere",
+        "player_in_id": 1309,
+        "player_out_id": 1305
+      },
+      {
+        "type": "goal",
+        "minute": 56,
+        "player": "A. Sanabria",
+        "is_home": true,
+        "goal_type": "penalty",
+        "player_id": 983,
+        "added_time": null,
+        "away_score": 0,
+        "home_score": 2
+      },
+      {
+        "type": "varDecision",
+        "minute": 54,
+        "player": "A. Buongiorno",
+        "is_home": true,
+        "decision": "penaltyNotAwarded",
+        "confirmed": false,
+        "player_id": 1085,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 46,
+        "is_home": false,
+        "player_in": "E. Holm",
+        "added_time": null,
+        "player_out": "H. Hateboer",
+        "player_in_id": 960,
+        "player_out_id": 1108
+      },
+      {
+        "type": "substitution",
+        "minute": 46,
+        "is_home": false,
+        "player_in": "L. Muriel",
+        "added_time": null,
+        "player_out": "A. Lookman",
+        "player_in_id": 9577,
+        "player_out_id": 1306
+      },
+      {
+        "text": "HT",
+        "type": "period",
+        "minute": 45,
+        "is_live": false,
+        "away_score": 0,
+        "home_score": 1
+      },
+      {
+        "type": "card",
+        "minute": 45,
+        "player": "A. Buongiorno",
+        "reason": "Persistent fouling",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 1085,
+        "added_time": 1
+      },
+      {
+        "type": "injuryTime",
+        "length": 1,
+        "minute": 45
+      },
+      {
+        "type": "goal",
+        "assist": "N. Vlašić",
+        "minute": 22,
+        "player": "D. Zapata",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 1845,
+        "added_time": null,
+        "away_score": 0,
+        "home_score": 1
+      },
+      {
+        "type": "substitution",
+        "minute": 19,
+        "is_home": false,
+        "player_in": "M. Bakker",
+        "added_time": null,
+        "player_out": "B. Djimsiti",
+        "player_in_id": 9033,
+        "player_out_id": 1300
+      },
+      {
+        "type": "card",
+        "minute": 9,
+        "player": "G. Scalvini",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 4038,
+        "added_time": null
+      },
+      {
+        "type": "card",
+        "minute": 5,
+        "player": "K. Linetty",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 6566,
+        "added_time": null
+      }
+    ]
+  },
+  "commentary": {
+    "event_id": 312889,
+    "status": "finished",
+    "has_play_by_play": false,
+    "commentary": [
+      {
+        "id": "275ba4d537711c8f",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Kick-off: Torino vs Atalanta.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "3ef760119665c2b9",
+        "period": 1,
+        "minute": 5,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 6566,
+          "name": "K. Linetty"
+        },
+        "related_player": null,
+        "text": "Yellow card for K. Linetty (Torino) for foul.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "9465ec7acba9cbc0",
+        "period": 1,
+        "minute": 9,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 4038,
+          "name": "G. Scalvini"
+        },
+        "related_player": null,
+        "text": "Yellow card for G. Scalvini (Atalanta) for foul.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "c8c9ac36209add93",
+        "period": 1,
+        "minute": 14,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2822,
+          "name": "M. Vojvoda"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Vojvoda (Torino), right-footed shot from a corner. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "fa2be82e7a958500",
+        "period": 1,
+        "minute": 18,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 1844,
+          "name": "N. Vlašić"
+        },
+        "related_player": null,
+        "text": "Attempt saved. N. Vlašić (Torino), right-footed shot. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d7bc349daefec1c9",
+        "period": 1,
+        "minute": 19,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1300,
+          "name": "B. Djimsiti"
+        },
+        "related_player": {
+          "id": 9033,
+          "name": "M. Bakker"
+        },
+        "text": "Substitution, Atalanta: M. Bakker comes on for B. Djimsiti.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "c0d6b3930532120e",
+        "period": 1,
+        "minute": 22,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 1845,
+          "name": "D. Zapata"
+        },
+        "related_player": {
+          "id": 1844,
+          "name": "N. Vlašić"
+        },
+        "text": "Goal! Torino 1-0 Atalanta. D. Zapata (Torino) scores, assisted by N. Vlašić.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "374c723ef0955274",
+        "period": 1,
+        "minute": 24,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 1302,
+          "name": "Éderson"
+        },
+        "related_player": null,
+        "text": "Attempt saved. Éderson (Atalanta), right-footed shot. xG 0.04.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "36da748cb19d6929",
+        "period": 1,
+        "minute": 29,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 1305,
+          "name": "C. De Ketelaere"
+        },
+        "related_player": null,
+        "text": "Attempt saved. C. De Ketelaere (Atalanta), left-footed shot. xG 0.10.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f6d4682d9c0901c0",
+        "period": 1,
+        "minute": 32,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 2178,
+          "name": "T. Koopmeiners"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. T. Koopmeiners (Atalanta), left-footed shot from a set piece. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "bcc4e3509ec54fca",
+        "period": 1,
+        "minute": 35,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1835,
+          "name": "A. Tameze"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Tameze (Torino), header from a corner. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "bbb5db36247dd0a9",
+        "period": 1,
+        "minute": 40,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 780,
+          "name": "M. Ruggeri"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. M. Ruggeri (Atalanta), left-footed shot from a set piece. xG 0.04.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "934e62d615e0aeb9",
+        "period": 1,
+        "minute": 40,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 1108,
+          "name": "H. Hateboer"
+        },
+        "related_player": null,
+        "text": "Attempt missed. H. Hateboer (Atalanta), right-footed shot from a set piece. xG 0.01.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ffddcfd30f870d8a",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "1 minute of added time.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "3c62bd0f73414a19",
+        "period": 1,
+        "minute": 45,
+        "added_time": 1,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 1085,
+          "name": "A. Buongiorno"
+        },
+        "related_player": null,
+        "text": "Yellow card for A. Buongiorno (Torino) for persistent fouling.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8f22f83fcdb42d35",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Half-time. Torino 1-0 Atalanta.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f4fc89adb0ae903e",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "The second half is under way.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "e9d29bf046cffb6c",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1108,
+          "name": "H. Hateboer"
+        },
+        "related_player": {
+          "id": 960,
+          "name": "E. Holm"
+        },
+        "text": "Substitution, Atalanta: E. Holm comes on for H. Hateboer.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "4c820c4451c51b56",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1306,
+          "name": "A. Lookman"
+        },
+        "related_player": {
+          "id": 9577,
+          "name": "L. Muriel"
+        },
+        "text": "Substitution, Atalanta: L. Muriel comes on for A. Lookman.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ccfd44a03b4663d1",
+        "period": 2,
+        "minute": 54,
+        "added_time": null,
+        "second": null,
+        "type": "var",
+        "team": "home",
+        "player": {
+          "id": 1085,
+          "name": "A. Buongiorno"
+        },
+        "related_player": null,
+        "text": "VAR: no penalty for Torino.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "1a76cfa572a7fbf8",
+        "period": 2,
+        "minute": 56,
+        "added_time": null,
+        "second": null,
+        "type": "penalty_goal",
+        "team": "home",
+        "player": {
+          "id": 983,
+          "name": "A. Sanabria"
+        },
+        "related_player": null,
+        "text": "Goal! Torino 2-0 Atalanta. A. Sanabria (Torino) converts the penalty.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "de7dd7723e477dec",
+        "period": 2,
+        "minute": 57,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1305,
+          "name": "C. De Ketelaere"
+        },
+        "related_player": {
+          "id": 1309,
+          "name": "M. Pašalić"
+        },
+        "text": "Substitution, Atalanta: M. Pašalić comes on for C. De Ketelaere.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ed7bda82e28d629e",
+        "period": 2,
+        "minute": 66,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1301,
+          "name": "R. Bellanova"
+        },
+        "related_player": null,
+        "text": "Attempt missed. R. Bellanova (Torino), right-footed shot. xG 0.04.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "20c9c7dc86331e9c",
+        "period": 2,
+        "minute": 72,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 4079,
+          "name": "I. Ilić"
+        },
+        "related_player": null,
+        "text": "Attempt missed. I. Ilić (Torino), left-footed shot. xG 0.03.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "397a897f9e542e15",
+        "period": 2,
+        "minute": 75,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 1303,
+          "name": "M. de Roon"
+        },
+        "related_player": null,
+        "text": "Yellow card for M. de Roon (Atalanta) for foul.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "665f14f77f0bcac2",
+        "period": 2,
+        "minute": 76,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 4079,
+          "name": "I. Ilić"
+        },
+        "related_player": null,
+        "text": "Attempt saved. I. Ilić (Torino), left-footed shot from a free kick. xG 0.04.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "731523890752b324",
+        "period": 2,
+        "minute": 79,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 9577,
+          "name": "L. Muriel"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. L. Muriel (Atalanta), right-footed shot. xG 0.01.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "4656b6db989c06f0",
+        "period": 2,
+        "minute": 80,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 1309,
+          "name": "M. Pašalić"
+        },
+        "related_player": null,
+        "text": "Attempt saved. M. Pašalić (Atalanta), left-footed shot. xG 0.09.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "fb9e65916da65a5d",
+        "period": 2,
+        "minute": 82,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 2178,
+          "name": "T. Koopmeiners"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. T. Koopmeiners (Atalanta), left-footed shot. xG 0.01.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "70d597997ac3dc72",
+        "period": 2,
+        "minute": 84,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 6566,
+          "name": "K. Linetty"
+        },
+        "related_player": {
+          "id": 1999,
+          "name": "S. Ricci"
+        },
+        "text": "Substitution, Torino: S. Ricci comes on for K. Linetty.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "97701dbb282c6d79",
+        "period": 2,
+        "minute": 85,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 983,
+          "name": "A. Sanabria"
+        },
+        "related_player": {
+          "id": 4330,
+          "name": "Y. Karamoh"
+        },
+        "text": "Substitution, Torino: Y. Karamoh comes on for A. Sanabria.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "74b49146a78539d4",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 9679,
+          "name": "A. Miranchuk"
+        },
+        "related_player": null,
+        "text": "Attempt saved. A. Miranchuk (Atalanta), left-footed shot. xG 0.11.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d48cecdd027b4953",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "5 minutes of added time.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "63c7e5458e0a2a1d",
+        "period": 2,
+        "minute": 90,
+        "added_time": 1,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 9679,
+          "name": "A. Miranchuk"
+        },
+        "related_player": {
+          "id": 2203,
+          "name": "M. N. Adopo"
+        },
+        "text": "Substitution, Atalanta: M. N. Adopo comes on for A. Miranchuk.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "1d9c55d522cac292",
+        "period": 2,
+        "minute": 90,
+        "added_time": 1,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 9577,
+          "name": "L. Muriel"
+        },
+        "related_player": null,
+        "text": "Attempt missed. L. Muriel (Atalanta), right-footed shot. xG 0.01.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "baf75e28acfebeee",
+        "period": 2,
+        "minute": 90,
+        "added_time": 2,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1301,
+          "name": "R. Bellanova"
+        },
+        "related_player": {
+          "id": 119077,
+          "name": "K. Djidji"
+        },
+        "text": "Substitution, Torino: K. Djidji comes on for R. Bellanova.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "bdc9e5eb85be4263",
+        "period": 2,
+        "minute": 90,
+        "added_time": 5,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 1845,
+          "name": "D. Zapata"
+        },
+        "related_player": {
+          "id": 1844,
+          "name": "N. Vlašić"
+        },
+        "text": "Goal! Torino 3-0 Atalanta. D. Zapata (Torino) scores, assisted by N. Vlašić.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "ca4c3daa465d6603",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Full-time. Torino 3-0 Atalanta.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": true
+      }
+    ]
+  },
+  "heatmaps": {
+    "event_id": 312889,
+    "count": 0,
+    "heatmaps": []
+  },
+  "availability": {
+    "event_id": 312889,
+    "status": "finished",
+    "lineup_status": "confirmed",
+    "available": {
+      "stats": true,
+      "lineups": true,
+      "incidents": true,
+      "shotmap": true,
+      "xg": true,
+      "momentum": true,
+      "average_positions": true,
+      "player_stats": true,
+      "prediction": false,
+      "broadcasts": false
+    },
+    "stat_keys": [
+      "accurate_passes",
+      "aerial_duels",
+      "ball_possession",
+      "big_chances",
+      "big_chances_scored",
+      "blocked_shots",
+      "clearances",
+      "corner_kicks",
+      "crosses",
+      "dispossessed",
+      "dribbles",
+      "duels",
+      "expected_goals",
+      "expected_goals_on_target",
+      "final_third_entries",
+      "fouled_in_final_third",
+      "fouls",
+      "free_kicks",
+      "goal_kicks",
+      "goalkeeper_saves",
+      "goals_prevented",
+      "ground_duels",
+      "interceptions",
+      "long_balls",
+      "offsides",
+      "pass_accuracy_pct",
+      "passes",
+      "recoveries",
+      "red_cards",
+      "shots_inside_box",
+      "shots_off_target",
+      "shots_on_target",
+      "shots_outside_box",
+      "tackles",
+      "tackles_won",
+      "through_balls",
+      "throw_ins",
+      "total_saves",
+      "total_shots",
+      "total_tackles",
+      "xg",
+      "yellow_cards"
+    ]
+  },
+  "route_status": {
+    "incidents": "http_ok",
+    "commentary": "http_ok",
+    "heatmaps": "http_ok",
+    "availability": "http_ok"
+  },
+  "event_detail": {
+    "id": 312889,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 78,
+    "home_team": "Torino",
+    "away_team_id": 71,
+    "away_team": "Atalanta",
+    "home_coach_id": null,
+    "away_coach_id": null,
+    "home_coach": null,
+    "away_coach": null,
+    "referee_id": null,
+    "venue_id": 76,
+    "event_date": "2023-12-04T19:45:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 14,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 14",
+    "period": "",
+    "current_minute": 95,
+    "period_started_at": null,
+    "home_score": 3,
+    "away_score": 0,
+    "home_score_ht": 1,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "websocket_plus": false,
+  "live_websocket": false,
+  "data_quality_note": "Incidents/commentary are event timelines. Heatmaps are player touch coordinates only. They must not be interpreted as pass or ball-recovery action coordinates."
+}

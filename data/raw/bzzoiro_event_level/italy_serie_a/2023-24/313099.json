@@ -1,0 +1,1103 @@
+{
+  "collection_status": "experimental_raw_capture",
+  "source": "Bzzoiro Football API v2",
+  "event_id": 313099,
+  "season": "2023-24",
+  "collected_at_utc": "2026-12-24T20:59:47.597947+00:00",
+  "fixture": {
+    "id": 313099,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 75,
+    "home_team": "Udinese",
+    "away_team_id": 62,
+    "away_team": "SSC Napoli",
+    "home_coach_id": 4726,
+    "away_coach_id": 483,
+    "home_coach": {
+      "id": 4726,
+      "name": "Paolo Zanetti",
+      "short_name": "P. Zanetti",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-5-2",
+      "pressing_intensity": 0.402,
+      "defensive_line": "low",
+      "top_styles": [
+        "park_the_bus",
+        "low_block"
+      ]
+    },
+    "away_coach": {
+      "id": 483,
+      "name": "Massimiliano Allegri",
+      "short_name": "M. Allegri",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "4-3-3",
+      "pressing_intensity": 0.38,
+      "defensive_line": "mid",
+      "top_styles": [
+        "tiki_taka",
+        "false_9"
+      ]
+    },
+    "referee_id": 3234,
+    "venue_id": 74,
+    "event_date": "2024-05-06T18:45:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 35,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 35",
+    "period": "",
+    "current_minute": 95,
+    "period_started_at": null,
+    "home_score": 1,
+    "away_score": 1,
+    "home_score_ht": 0,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "incidents": {
+    "event_id": 313099,
+    "incidents": [
+      {
+        "text": "FT",
+        "type": "period",
+        "minute": 90,
+        "is_live": false,
+        "away_score": 1,
+        "home_score": 1
+      },
+      {
+        "type": "goal",
+        "assist": "T. Kristensen",
+        "minute": 90,
+        "player": "I. Success",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 119300,
+        "added_time": 2,
+        "away_score": 1,
+        "home_score": 1
+      },
+      {
+        "type": "injuryTime",
+        "length": 5,
+        "minute": 90
+      },
+      {
+        "type": "substitution",
+        "minute": 87,
+        "is_home": false,
+        "player_in": "G. Simeone",
+        "added_time": null,
+        "player_out": "V. Osimhen",
+        "player_in_id": 4080,
+        "player_out_id": 4216
+      },
+      {
+        "type": "substitution",
+        "minute": 87,
+        "is_home": true,
+        "player_in": "J. Zemura",
+        "added_time": null,
+        "player_out": "H. Kamara",
+        "player_in_id": 2570,
+        "player_out_id": 3919
+      },
+      {
+        "type": "substitution",
+        "minute": 81,
+        "is_home": false,
+        "player_in": "C. Ngonge",
+        "added_time": null,
+        "player_out": "J. Lindstrøm",
+        "player_in_id": 1846,
+        "player_out_id": 4745
+      },
+      {
+        "type": "varDecision",
+        "minute": 81,
+        "player": "V. Osimhen",
+        "is_home": false,
+        "decision": "goalAwarded",
+        "confirmed": false,
+        "player_id": 4216,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 73,
+        "is_home": false,
+        "player_in": "H. J. Traorè",
+        "added_time": null,
+        "player_out": "J. Cajuste",
+        "player_in_id": 4749,
+        "player_out_id": 6149
+      },
+      {
+        "type": "substitution",
+        "minute": 69,
+        "is_home": true,
+        "player_in": "F. Ebosele",
+        "added_time": null,
+        "player_out": "K. Ehizibue",
+        "player_in_id": 6649,
+        "player_out_id": 2575
+      },
+      {
+        "type": "substitution",
+        "minute": 53,
+        "is_home": true,
+        "player_in": "K. Davis",
+        "added_time": null,
+        "player_out": "L. Lucca",
+        "player_in_id": 2572,
+        "player_out_id": 1095
+      },
+      {
+        "type": "substitution",
+        "minute": 53,
+        "is_home": true,
+        "player_in": "I. Success",
+        "added_time": null,
+        "player_out": "Brenner",
+        "player_in_id": 119300,
+        "player_out_id": 9167
+      },
+      {
+        "type": "goal",
+        "assist": "M. Politano",
+        "minute": 51,
+        "player": "V. Osimhen",
+        "is_home": false,
+        "goal_type": "regular",
+        "player_id": 4216,
+        "added_time": null,
+        "away_score": 1,
+        "home_score": 0
+      },
+      {
+        "text": "HT",
+        "type": "period",
+        "minute": 45,
+        "is_live": false,
+        "away_score": 0,
+        "home_score": 0
+      },
+      {
+        "type": "injuryTime",
+        "length": 2,
+        "minute": 45
+      }
+    ]
+  },
+  "commentary": {
+    "event_id": 313099,
+    "status": "finished",
+    "has_play_by_play": false,
+    "commentary": [
+      {
+        "id": "275ba4d537711c8f",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Kick-off: Udinese vs SSC Napoli.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "a3a821bb048eab26",
+        "period": 1,
+        "minute": 17,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 6149,
+          "name": "J. Cajuste"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. J. Cajuste (SSC Napoli), right-footed shot from a corner. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "1e0db29471314d35",
+        "period": 1,
+        "minute": 18,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 3919,
+          "name": "H. Kamara"
+        },
+        "related_player": null,
+        "text": "Attempt missed. H. Kamara (Udinese), left-footed shot. xG 0.01.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "a65f93b15be6f9e1",
+        "period": 1,
+        "minute": 23,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 4216,
+          "name": "V. Osimhen"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. V. Osimhen (SSC Napoli), right-footed shot. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "3af5a5ae400d7d09",
+        "period": 1,
+        "minute": 34,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1319,
+          "name": "L. Samardžić"
+        },
+        "related_player": null,
+        "text": "Attempt missed. L. Samardžić (Udinese), left-footed shot. xG 0.07.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "3b585fa9c2c54cc2",
+        "period": 1,
+        "minute": 34,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1095,
+          "name": "L. Lucca"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. L. Lucca (Udinese), right-footed shot. xG 0.26.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "657d81f42ee1b1b1",
+        "period": 1,
+        "minute": 39,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 4745,
+          "name": "J. Lindstrøm"
+        },
+        "related_player": null,
+        "text": "Attempt missed. J. Lindstrøm (SSC Napoli), right-footed shot. xG 0.05.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "6f78856e899805d4",
+        "period": 1,
+        "minute": 43,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 364,
+          "name": "J. Bijol"
+        },
+        "related_player": null,
+        "text": "Attempt missed. J. Bijol (Udinese), left-footed shot from a corner. xG 0.05.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "bdbefd9d07491c5c",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 1093,
+          "name": "M. Politano"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. M. Politano (SSC Napoli), left-footed shot from a corner. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ffddcfd30f870d8a",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "2 minutes of added time.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f013b46b985e3dce",
+        "period": 1,
+        "minute": 45,
+        "added_time": 1,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 2590,
+          "name": "L. Østigård"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. L. Østigård (SSC Napoli), header from a corner. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8f22f83fcdb42d35",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Half-time. Udinese 0-0 SSC Napoli.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f4fc89adb0ae903e",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "The second half is under way.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "e28772adbcca2c64",
+        "period": 2,
+        "minute": 47,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 6149,
+          "name": "J. Cajuste"
+        },
+        "related_player": null,
+        "text": "Attempt saved. J. Cajuste (SSC Napoli), left-footed shot. xG 0.07.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f65c925fcc9434f5",
+        "period": 2,
+        "minute": 51,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "away",
+        "player": {
+          "id": 4216,
+          "name": "V. Osimhen"
+        },
+        "related_player": {
+          "id": 1093,
+          "name": "M. Politano"
+        },
+        "text": "Goal! Udinese 0-1 SSC Napoli. V. Osimhen (SSC Napoli) scores, assisted by M. Politano.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "c3058c01959a22e1",
+        "period": 2,
+        "minute": 53,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1095,
+          "name": "L. Lucca"
+        },
+        "related_player": {
+          "id": 2572,
+          "name": "K. Davis"
+        },
+        "text": "Substitution, Udinese: K. Davis comes on for L. Lucca.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "104ff9856372fd4b",
+        "period": 2,
+        "minute": 53,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 9167,
+          "name": "Brenner"
+        },
+        "related_player": {
+          "id": 119300,
+          "name": "I. Success"
+        },
+        "text": "Substitution, Udinese: I. Success comes on for Brenner.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "4609786257a45793",
+        "period": 2,
+        "minute": 55,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 1086,
+          "name": "G. Di Lorenzo"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. G. Di Lorenzo (SSC Napoli), right-footed shot. xG 0.05.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "51a8e10cb60c68c8",
+        "period": 2,
+        "minute": 60,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2575,
+          "name": "K. Ehizibue"
+        },
+        "related_player": null,
+        "text": "Attempt missed. K. Ehizibue (Udinese), right-footed shot from a corner. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "2f95e704d2f8c1b0",
+        "period": 2,
+        "minute": 60,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 2572,
+          "name": "K. Davis"
+        },
+        "related_player": null,
+        "text": "Attempt saved. K. Davis (Udinese), left-footed shot from a corner. xG 0.05.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "dbfc9b0b27c0b97f",
+        "period": 2,
+        "minute": 60,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 119300,
+          "name": "I. Success"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. I. Success (Udinese), left-footed shot. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "f494f3c55314aeac",
+        "period": 2,
+        "minute": 62,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1319,
+          "name": "L. Samardžić"
+        },
+        "related_player": null,
+        "text": "Attempt missed. L. Samardžić (Udinese), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "66a58afd774d8da2",
+        "period": 2,
+        "minute": 65,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2577,
+          "name": "O. Zarraga"
+        },
+        "related_player": null,
+        "text": "Attempt missed. O. Zarraga (Udinese), header. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "b9184721a7b6b34a",
+        "period": 2,
+        "minute": 69,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 2575,
+          "name": "K. Ehizibue"
+        },
+        "related_player": {
+          "id": 6649,
+          "name": "F. Ebosele"
+        },
+        "text": "Substitution, Udinese: F. Ebosele comes on for K. Ehizibue.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "c236f2cae1be247c",
+        "period": 2,
+        "minute": 73,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 6149,
+          "name": "J. Cajuste"
+        },
+        "related_player": {
+          "id": 4749,
+          "name": "H. J. Traorè"
+        },
+        "text": "Substitution, SSC Napoli: H. J. Traorè comes on for J. Cajuste.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "b49d5f3ef334e50d",
+        "period": 2,
+        "minute": 75,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 1093,
+          "name": "M. Politano"
+        },
+        "related_player": null,
+        "text": "Attempt saved. M. Politano (SSC Napoli), right-footed shot. xG 0.06.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "a7c7f6c6c9271aac",
+        "period": 2,
+        "minute": 81,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 4745,
+          "name": "J. Lindstrøm"
+        },
+        "related_player": {
+          "id": 1846,
+          "name": "C. Ngonge"
+        },
+        "text": "Substitution, SSC Napoli: C. Ngonge comes on for J. Lindstrøm.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "933b3f9db15618cf",
+        "period": 2,
+        "minute": 81,
+        "added_time": null,
+        "second": null,
+        "type": "var",
+        "team": "away",
+        "player": {
+          "id": 4216,
+          "name": "V. Osimhen"
+        },
+        "related_player": null,
+        "text": "VAR check complete: the goal for SSC Napoli stands.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "8a3f499061f22ab3",
+        "period": 2,
+        "minute": 84,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 4749,
+          "name": "H. Traoré"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. H. Traoré (SSC Napoli), right-footed shot. xG 0.23.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "a00bf74b889fa2e9",
+        "period": 2,
+        "minute": 84,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 4216,
+          "name": "V. Osimhen"
+        },
+        "related_player": null,
+        "text": "Attempt saved. V. Osimhen (SSC Napoli), right-footed shot. xG 0.12.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "f14020b63df7985c",
+        "period": 2,
+        "minute": 85,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 1093,
+          "name": "M. Politano"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. M. Politano (SSC Napoli), left-footed shot from a corner. xG 0.05.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "0089aa8656005273",
+        "period": 2,
+        "minute": 87,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 4216,
+          "name": "V. Osimhen"
+        },
+        "related_player": {
+          "id": 4080,
+          "name": "G. Simeone"
+        },
+        "text": "Substitution, SSC Napoli: G. Simeone comes on for V. Osimhen.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "7af25305d500565a",
+        "period": 2,
+        "minute": 87,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 3919,
+          "name": "H. Kamara"
+        },
+        "related_player": {
+          "id": 2570,
+          "name": "J. Zemura"
+        },
+        "text": "Substitution, Udinese: J. Zemura comes on for H. Kamara.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "d48cecdd027b4953",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "5 minutes of added time.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "7ddf374ee19f1477",
+        "period": 2,
+        "minute": 90,
+        "added_time": 2,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 119300,
+          "name": "I. Success"
+        },
+        "related_player": {
+          "id": 4621,
+          "name": "T. Kristensen"
+        },
+        "text": "Goal! Udinese 1-1 SSC Napoli. I. Success (Udinese) scores, assisted by T. Kristensen.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "ca4c3daa465d6603",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Full-time. Udinese 1-1 SSC Napoli.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": true
+      }
+    ]
+  },
+  "heatmaps": {
+    "event_id": 313099,
+    "count": 0,
+    "heatmaps": []
+  },
+  "availability": {
+    "event_id": 313099,
+    "status": "finished",
+    "lineup_status": "confirmed",
+    "available": {
+      "stats": true,
+      "lineups": true,
+      "incidents": true,
+      "shotmap": true,
+      "xg": true,
+      "momentum": true,
+      "average_positions": true,
+      "player_stats": true,
+      "prediction": false,
+      "broadcasts": false
+    },
+    "stat_keys": [
+      "accurate_passes",
+      "aerial_duels",
+      "ball_possession",
+      "big_chances",
+      "big_chances_scored",
+      "blocked_shots",
+      "clearances",
+      "corner_kicks",
+      "crosses",
+      "dispossessed",
+      "dribbles",
+      "duels",
+      "expected_goals",
+      "expected_goals_on_target",
+      "final_third_entries",
+      "fouled_in_final_third",
+      "fouls",
+      "free_kicks",
+      "goal_kicks",
+      "goalkeeper_saves",
+      "goals_prevented",
+      "ground_duels",
+      "interceptions",
+      "long_balls",
+      "offsides",
+      "pass_accuracy_pct",
+      "passes",
+      "recoveries",
+      "red_cards",
+      "shots_inside_box",
+      "shots_off_target",
+      "shots_on_target",
+      "shots_outside_box",
+      "tackles",
+      "tackles_won",
+      "through_balls",
+      "throw_ins",
+      "total_saves",
+      "total_shots",
+      "total_tackles",
+      "xg",
+      "yellow_cards"
+    ]
+  },
+  "route_status": {
+    "incidents": "http_ok",
+    "commentary": "http_ok",
+    "heatmaps": "http_ok",
+    "availability": "http_ok"
+  },
+  "event_detail": {
+    "id": 313099,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 75,
+    "home_team": "Udinese",
+    "away_team_id": 62,
+    "away_team": "SSC Napoli",
+    "home_coach_id": 4726,
+    "away_coach_id": 483,
+    "home_coach": {
+      "id": 4726,
+      "name": "Paolo Zanetti",
+      "short_name": "P. Zanetti",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-5-2",
+      "pressing_intensity": 0.402,
+      "defensive_line": "low",
+      "top_styles": [
+        "park_the_bus",
+        "low_block"
+      ]
+    },
+    "away_coach": {
+      "id": 483,
+      "name": "Massimiliano Allegri",
+      "short_name": "M. Allegri",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "4-3-3",
+      "pressing_intensity": 0.38,
+      "defensive_line": "mid",
+      "top_styles": [
+        "tiki_taka",
+        "false_9"
+      ]
+    },
+    "referee_id": 3234,
+    "venue_id": 74,
+    "event_date": "2024-05-06T18:45:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 35,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 35",
+    "period": "",
+    "current_minute": 95,
+    "period_started_at": null,
+    "home_score": 1,
+    "away_score": 1,
+    "home_score_ht": 0,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "websocket_plus": false,
+  "live_websocket": false,
+  "data_quality_note": "Incidents/commentary are event timelines. Heatmaps are player touch coordinates only. They must not be interpreted as pass or ball-recovery action coordinates."
+}

@@ -1,0 +1,1541 @@
+{
+  "collection_status": "experimental_raw_capture",
+  "source": "Bzzoiro Football API v2",
+  "event_id": 313012,
+  "season": "2023-24",
+  "collected_at_utc": "2026-12-24T20:55:00.814009+00:00",
+  "fixture": {
+    "id": 313012,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 1286,
+    "home_team": "Monza",
+    "away_team_id": 65,
+    "away_team": "AS Roma",
+    "home_coach_id": 1917,
+    "away_coach_id": 440,
+    "home_coach": {
+      "id": 1917,
+      "name": "Ivan Jurić",
+      "short_name": "I. Jurić",
+      "country": "Croatia",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-4-2-1",
+      "pressing_intensity": 0.438,
+      "defensive_line": "mid",
+      "top_styles": [
+        "terrorist_fb",
+        "ball_dominant"
+      ]
+    },
+    "away_coach": {
+      "id": 440,
+      "name": "Gian Piero Gasperini",
+      "short_name": "G. P. Gasperini",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-4-2-1",
+      "pressing_intensity": 0.531,
+      "defensive_line": "low",
+      "top_styles": [
+        "tiki_taka",
+        "false_9"
+      ]
+    },
+    "referee_id": 2239,
+    "venue_id": 751,
+    "event_date": "2024-03-02T17:00:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 27,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 27",
+    "period": "",
+    "current_minute": 94,
+    "period_started_at": null,
+    "home_score": 1,
+    "away_score": 4,
+    "home_score_ht": 0,
+    "away_score_ht": 2,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "incidents": {
+    "event_id": 313012,
+    "incidents": [
+      {
+        "text": "FT",
+        "type": "period",
+        "minute": 90,
+        "is_live": false,
+        "away_score": 4,
+        "home_score": 1
+      },
+      {
+        "type": "injuryTime",
+        "length": 4,
+        "minute": 90
+      },
+      {
+        "type": "goal",
+        "assist": "V. Carboni",
+        "minute": 87,
+        "player": "A. Carboni",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 28573,
+        "added_time": null,
+        "away_score": 4,
+        "home_score": 1
+      },
+      {
+        "type": "substitution",
+        "minute": 85,
+        "is_home": true,
+        "player_in": "J. Akpa",
+        "added_time": null,
+        "player_out": "M. Đurić",
+        "player_in_id": 3866,
+        "player_out_id": 2561
+      },
+      {
+        "type": "substitution",
+        "minute": 85,
+        "is_home": true,
+        "player_in": "G. Donati",
+        "added_time": null,
+        "player_out": "L. Caldirola",
+        "player_in_id": 64301,
+        "player_out_id": 26685
+      },
+      {
+        "type": "card",
+        "minute": 84,
+        "player": "B. Cristante",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 1063,
+        "added_time": null
+      },
+      {
+        "type": "goal",
+        "minute": 82,
+        "player": "L. Paredes",
+        "is_home": false,
+        "goal_type": "penalty",
+        "player_id": 16872,
+        "added_time": null,
+        "away_score": 4,
+        "home_score": 0
+      },
+      {
+        "type": "varDecision",
+        "minute": 81,
+        "player": "D. Huijsen",
+        "is_home": false,
+        "decision": "penaltyNotAwarded",
+        "confirmed": false,
+        "player_id": 3818,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 77,
+        "is_home": false,
+        "player_in": "T. Baldanzi",
+        "added_time": null,
+        "player_out": "P. Dybala",
+        "player_in_id": 1069,
+        "player_out_id": 1071
+      },
+      {
+        "type": "substitution",
+        "minute": 77,
+        "is_home": false,
+        "player_in": "D. Huijsen",
+        "added_time": null,
+        "player_out": "G. Mancini",
+        "player_in_id": 3818,
+        "player_out_id": 1059
+      },
+      {
+        "type": "substitution",
+        "minute": 66,
+        "is_home": true,
+        "player_in": "D. Maldini",
+        "added_time": null,
+        "player_out": "D. Mota",
+        "player_in_id": 1320,
+        "player_out_id": 28557
+      },
+      {
+        "type": "goal",
+        "minute": 63,
+        "player": "P. Dybala",
+        "is_home": false,
+        "goal_type": "regular",
+        "player_id": 1071,
+        "added_time": null,
+        "away_score": 3,
+        "home_score": 0
+      },
+      {
+        "type": "card",
+        "minute": 62,
+        "player": "W. Bondo",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 974,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 59,
+        "is_home": false,
+        "player_in": "E. Bove",
+        "added_time": null,
+        "player_out": "L. Pellegrini",
+        "player_in_id": 10615,
+        "player_out_id": 1067
+      },
+      {
+        "type": "substitution",
+        "minute": 59,
+        "is_home": false,
+        "player_in": "C. Smalling",
+        "added_time": null,
+        "player_out": "Angeliño",
+        "player_in_id": 8052,
+        "player_out_id": 4583
+      },
+      {
+        "type": "card",
+        "minute": 58,
+        "player": "M. Svilar",
+        "reason": "Time wasting",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 1058,
+        "added_time": null
+      },
+      {
+        "type": "card",
+        "minute": 48,
+        "player": "Angeliño",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 4583,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 46,
+        "is_home": true,
+        "player_in": "G. Kyriakopoulos",
+        "added_time": null,
+        "player_out": "A. Colpani",
+        "player_in_id": 4200,
+        "player_out_id": 28556
+      },
+      {
+        "text": "HT",
+        "type": "period",
+        "minute": 45,
+        "is_live": false,
+        "away_score": 2,
+        "home_score": 0
+      },
+      {
+        "type": "injuryTime",
+        "length": 6,
+        "minute": 45
+      },
+      {
+        "type": "goal",
+        "assist": "P. Dybala",
+        "minute": 42,
+        "player": "R. Lukaku",
+        "is_home": false,
+        "goal_type": "regular",
+        "player_id": 8676,
+        "added_time": null,
+        "away_score": 2,
+        "home_score": 0
+      },
+      {
+        "type": "goal",
+        "assist": "R. Lukaku",
+        "minute": 38,
+        "player": "L. Pellegrini",
+        "is_home": false,
+        "goal_type": "regular",
+        "player_id": 1067,
+        "added_time": null,
+        "away_score": 1,
+        "home_score": 0
+      },
+      {
+        "type": "substitution",
+        "minute": 27,
+        "is_home": false,
+        "player_in": "Z. Çelik",
+        "added_time": null,
+        "player_out": "R. Kristensen",
+        "player_in_id": 1062,
+        "player_out_id": 1347
+      },
+      {
+        "type": "card",
+        "minute": 25,
+        "player": "R. Kristensen",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 1347,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 22,
+        "is_home": true,
+        "player_in": "V. Carboni",
+        "added_time": null,
+        "player_out": "R. Gagliardini",
+        "player_in_id": 2602,
+        "player_out_id": 2618
+      },
+      {
+        "type": "varDecision",
+        "minute": 21,
+        "player": "B. Cristante",
+        "is_home": false,
+        "decision": "goalAwarded",
+        "confirmed": false,
+        "player_id": 1063,
+        "added_time": null
+      }
+    ]
+  },
+  "commentary": {
+    "event_id": 313012,
+    "status": "finished",
+    "has_play_by_play": false,
+    "commentary": [
+      {
+        "id": "275ba4d537711c8f",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Kick-off: Monza vs AS Roma.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "2d7451b0c4ea3531",
+        "period": 1,
+        "minute": 6,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 1063,
+          "name": "B. Cristante"
+        },
+        "related_player": null,
+        "text": "Attempt missed. B. Cristante (AS Roma), header. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "bc788b6b7f0427fd",
+        "period": 1,
+        "minute": 9,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 1067,
+          "name": "L. Pellegrini"
+        },
+        "related_player": null,
+        "text": "Attempt saved. L. Pellegrini (AS Roma), right-footed shot. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "56e340eb7dbc4ad2",
+        "period": 1,
+        "minute": 16,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 28565,
+          "name": "S. Birindelli"
+        },
+        "related_player": null,
+        "text": "Attempt saved. S. Birindelli (Monza), right-footed shot from a corner. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f7bd4e1f0448f001",
+        "period": 1,
+        "minute": 16,
+        "added_time": null,
+        "second": null,
+        "type": "shot_post",
+        "team": "home",
+        "player": {
+          "id": 2561,
+          "name": "M. Đurić"
+        },
+        "related_player": null,
+        "text": "Off the woodwork! M. Đurić (Monza), header. xG 0.06.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "abf695da25971857",
+        "period": 1,
+        "minute": 18,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 4583,
+          "name": "Angeliño"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. Angeliño (AS Roma), left-footed shot from a corner. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "79c8249f1274f161",
+        "period": 1,
+        "minute": 21,
+        "added_time": null,
+        "second": null,
+        "type": "var",
+        "team": "away",
+        "player": {
+          "id": 1063,
+          "name": "B. Cristante"
+        },
+        "related_player": null,
+        "text": "VAR check complete: the goal for AS Roma stands.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "e395afd8b3da4a1e",
+        "period": 1,
+        "minute": 22,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 2618,
+          "name": "R. Gagliardini"
+        },
+        "related_player": {
+          "id": 2602,
+          "name": "V. Carboni"
+        },
+        "text": "Substitution, Monza: V. Carboni comes on for R. Gagliardini.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8bb458d9635c2299",
+        "period": 1,
+        "minute": 24,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 16872,
+          "name": "L. Paredes"
+        },
+        "related_player": null,
+        "text": "Attempt missed. L. Paredes (AS Roma), right-footed shot from a free kick. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "b0900468dfb41d20",
+        "period": 1,
+        "minute": 25,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 1347,
+          "name": "R. Kristensen"
+        },
+        "related_player": null,
+        "text": "Yellow card for R. Kristensen (AS Roma) for foul.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ffd8c87513d75d92",
+        "period": 1,
+        "minute": 27,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1347,
+          "name": "R. Kristensen"
+        },
+        "related_player": {
+          "id": 1062,
+          "name": "Z. Çelik"
+        },
+        "text": "Substitution, AS Roma: Z. Çelik comes on for R. Kristensen.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "7af200639592e719",
+        "period": 1,
+        "minute": 29,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 2602,
+          "name": "V. Carboni"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. V. Carboni (Monza), left-footed shot from a corner. xG 0.05.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "7147ed3d82785dcf",
+        "period": 1,
+        "minute": 35,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 28565,
+          "name": "S. Birindelli"
+        },
+        "related_player": null,
+        "text": "Attempt missed. S. Birindelli (Monza), right-footed shot. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "64c21b09df084cda",
+        "period": 1,
+        "minute": 38,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "away",
+        "player": {
+          "id": 1067,
+          "name": "L. Pellegrini"
+        },
+        "related_player": {
+          "id": 8676,
+          "name": "R. Lukaku"
+        },
+        "text": "Goal! Monza 0-1 AS Roma. L. Pellegrini (AS Roma) scores, assisted by R. Lukaku.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "3c52ff452f8984a7",
+        "period": 1,
+        "minute": 42,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "away",
+        "player": {
+          "id": 8676,
+          "name": "R. Lukaku"
+        },
+        "related_player": {
+          "id": 1071,
+          "name": "P. Dybala"
+        },
+        "text": "Goal! Monza 0-2 AS Roma. R. Lukaku (AS Roma) scores, assisted by P. Dybala.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": true
+      },
+      {
+        "id": "ffddcfd30f870d8a",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "6 minutes of added time.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "e925db4123a5c38b",
+        "period": 1,
+        "minute": 45,
+        "added_time": 2,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2602,
+          "name": "V. Carboni"
+        },
+        "related_player": null,
+        "text": "Attempt missed. V. Carboni (Monza), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "2aefe5237e0793d4",
+        "period": 1,
+        "minute": 45,
+        "added_time": 4,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 8676,
+          "name": "R. Lukaku"
+        },
+        "related_player": null,
+        "text": "Attempt saved. R. Lukaku (AS Roma), left-footed shot. xG 0.18.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "8f22f83fcdb42d35",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Half-time. Monza 0-2 AS Roma.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "f4fc89adb0ae903e",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "The second half is under way.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "877925fdfbdf3198",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 28556,
+          "name": "A. Colpani"
+        },
+        "related_player": {
+          "id": 4200,
+          "name": "G. Kyriakopoulos"
+        },
+        "text": "Substitution, Monza: G. Kyriakopoulos comes on for A. Colpani.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "d02cd0cb6112eb2c",
+        "period": 2,
+        "minute": 48,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 4583,
+          "name": "Angeliño"
+        },
+        "related_player": null,
+        "text": "Yellow card for Angeliño (AS Roma) for foul.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "ac2063f174f3f086",
+        "period": 2,
+        "minute": 48,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 28573,
+          "name": "A. Carboni"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Carboni (Monza), header from a set piece. xG 0.01.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "9f8f719dec16b000",
+        "period": 2,
+        "minute": 50,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2561,
+          "name": "M. Đurić"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Đurić (Monza), right-footed shot. xG 0.14.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "be154dc0fdc0add1",
+        "period": 2,
+        "minute": 53,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 28557,
+          "name": "D. Mota"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. D. Mota (Monza), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "86a6f8eb90c3152a",
+        "period": 2,
+        "minute": 54,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 28573,
+          "name": "A. Carboni"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Carboni (Monza), header from a corner. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "f26f5e73420ee12a",
+        "period": 2,
+        "minute": 57,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2602,
+          "name": "V. Carboni"
+        },
+        "related_player": null,
+        "text": "Attempt missed. V. Carboni (Monza), left-footed shot from a corner. xG 0.01.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "9c35295fd209c387",
+        "period": 2,
+        "minute": 58,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 1058,
+          "name": "M. Svilar"
+        },
+        "related_player": null,
+        "text": "Yellow card for M. Svilar (AS Roma) for time wasting.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "24afcd410dbcb94c",
+        "period": 2,
+        "minute": 59,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1067,
+          "name": "L. Pellegrini"
+        },
+        "related_player": {
+          "id": 10615,
+          "name": "E. Bove"
+        },
+        "text": "Substitution, AS Roma: E. Bove comes on for L. Pellegrini.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "3c6edf564bdaa12e",
+        "period": 2,
+        "minute": 59,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 4583,
+          "name": "Angeliño"
+        },
+        "related_player": {
+          "id": 8052,
+          "name": "C. Smalling"
+        },
+        "text": "Substitution, AS Roma: C. Smalling comes on for Angeliño.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "1aa3242520359481",
+        "period": 2,
+        "minute": 62,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 974,
+          "name": "W. Bondo"
+        },
+        "related_player": null,
+        "text": "Yellow card for W. Bondo (Monza) for foul.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "9052e1c3ed149180",
+        "period": 2,
+        "minute": 63,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "away",
+        "player": {
+          "id": 1071,
+          "name": "P. Dybala"
+        },
+        "related_player": null,
+        "text": "Goal! Monza 0-3 AS Roma. P. Dybala (AS Roma) scores.",
+        "score": {
+          "home": 0,
+          "away": 3
+        },
+        "important": true
+      },
+      {
+        "id": "29fb15eaddb6be1a",
+        "period": 2,
+        "minute": 66,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 28557,
+          "name": "D. Mota"
+        },
+        "related_player": {
+          "id": 1320,
+          "name": "D. Maldini"
+        },
+        "text": "Substitution, Monza: D. Maldini comes on for D. Mota.",
+        "score": {
+          "home": 0,
+          "away": 3
+        },
+        "important": false
+      },
+      {
+        "id": "3de1ddfff2c50ca1",
+        "period": 2,
+        "minute": 68,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 1320,
+          "name": "D. Maldini"
+        },
+        "related_player": null,
+        "text": "Attempt saved. D. Maldini (Monza), right-footed shot. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 3
+        },
+        "important": false
+      },
+      {
+        "id": "edd2aa72e23be963",
+        "period": 2,
+        "minute": 70,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 28573,
+          "name": "A. Carboni"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Carboni (Monza), header. xG 0.35.",
+        "score": {
+          "home": 0,
+          "away": 3
+        },
+        "important": false
+      },
+      {
+        "id": "4c12d08b5bafdf2c",
+        "period": 2,
+        "minute": 72,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 974,
+          "name": "W. Bondo"
+        },
+        "related_player": null,
+        "text": "Attempt saved. W. Bondo (Monza), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 3
+        },
+        "important": false
+      },
+      {
+        "id": "f4cec7dad304c07a",
+        "period": 2,
+        "minute": 73,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 26685,
+          "name": "L. Caldirola"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. L. Caldirola (Monza), header from a corner. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 3
+        },
+        "important": false
+      },
+      {
+        "id": "1d157f91b79eebce",
+        "period": 2,
+        "minute": 77,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1071,
+          "name": "P. Dybala"
+        },
+        "related_player": {
+          "id": 1069,
+          "name": "T. Baldanzi"
+        },
+        "text": "Substitution, AS Roma: T. Baldanzi comes on for P. Dybala.",
+        "score": {
+          "home": 0,
+          "away": 3
+        },
+        "important": false
+      },
+      {
+        "id": "64bf699025e073bd",
+        "period": 2,
+        "minute": 77,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1059,
+          "name": "G. Mancini"
+        },
+        "related_player": {
+          "id": 3818,
+          "name": "D. Huijsen"
+        },
+        "text": "Substitution, AS Roma: D. Huijsen comes on for G. Mancini.",
+        "score": {
+          "home": 0,
+          "away": 3
+        },
+        "important": false
+      },
+      {
+        "id": "731523890752b324",
+        "period": 2,
+        "minute": 79,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 1073,
+          "name": "S. El Shaarawy"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. S. El Shaarawy (AS Roma), right-footed shot on the counter. xG 0.08.",
+        "score": {
+          "home": 0,
+          "away": 3
+        },
+        "important": false
+      },
+      {
+        "id": "6cc866d57f4f5052",
+        "period": 2,
+        "minute": 81,
+        "added_time": null,
+        "second": null,
+        "type": "var",
+        "team": "away",
+        "player": {
+          "id": 3818,
+          "name": "D. Huijsen"
+        },
+        "related_player": null,
+        "text": "VAR: no penalty for AS Roma.",
+        "score": {
+          "home": 0,
+          "away": 3
+        },
+        "important": false
+      },
+      {
+        "id": "a5864b6f71da0b0f",
+        "period": 2,
+        "minute": 82,
+        "added_time": null,
+        "second": null,
+        "type": "penalty_goal",
+        "team": "away",
+        "player": {
+          "id": 16872,
+          "name": "L. Paredes"
+        },
+        "related_player": null,
+        "text": "Goal! Monza 0-4 AS Roma. L. Paredes (AS Roma) converts the penalty.",
+        "score": {
+          "home": 0,
+          "away": 4
+        },
+        "important": true
+      },
+      {
+        "id": "0c9ddf2773de9090",
+        "period": 2,
+        "minute": 84,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 1063,
+          "name": "B. Cristante"
+        },
+        "related_player": null,
+        "text": "Yellow card for B. Cristante (AS Roma) for foul.",
+        "score": {
+          "home": 0,
+          "away": 4
+        },
+        "important": false
+      },
+      {
+        "id": "ef967f3b1f757d03",
+        "period": 2,
+        "minute": 85,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 2561,
+          "name": "M. Đurić"
+        },
+        "related_player": {
+          "id": 3866,
+          "name": "J. Akpa"
+        },
+        "text": "Substitution, Monza: J. Akpa comes on for M. Đurić.",
+        "score": {
+          "home": 0,
+          "away": 4
+        },
+        "important": false
+      },
+      {
+        "id": "5dea338d9915da19",
+        "period": 2,
+        "minute": 85,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 26685,
+          "name": "L. Caldirola"
+        },
+        "related_player": {
+          "id": 64301,
+          "name": "G. Donati"
+        },
+        "text": "Substitution, Monza: G. Donati comes on for L. Caldirola.",
+        "score": {
+          "home": 0,
+          "away": 4
+        },
+        "important": false
+      },
+      {
+        "id": "b95bc5710a5186a8",
+        "period": 2,
+        "minute": 87,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 28573,
+          "name": "A. Carboni"
+        },
+        "related_player": {
+          "id": 28573,
+          "name": "A. Carboni"
+        },
+        "text": "Goal! Monza 1-4 AS Roma. A. Carboni (Monza) scores, assisted by V. Carboni.",
+        "score": {
+          "home": 1,
+          "away": 4
+        },
+        "important": true
+      },
+      {
+        "id": "0385e67114d3a243",
+        "period": 2,
+        "minute": 89,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 1063,
+          "name": "B. Cristante"
+        },
+        "related_player": null,
+        "text": "Attempt missed. B. Cristante (AS Roma), header from a set piece. xG 0.07.",
+        "score": {
+          "home": 1,
+          "away": 4
+        },
+        "important": false
+      },
+      {
+        "id": "d48cecdd027b4953",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "4 minutes of added time.",
+        "score": {
+          "home": 1,
+          "away": 4
+        },
+        "important": false
+      },
+      {
+        "id": "dd13d7d0c03948f9",
+        "period": 2,
+        "minute": 90,
+        "added_time": 2,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 8676,
+          "name": "R. Lukaku"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. R. Lukaku (AS Roma), left-footed shot. xG 0.06.",
+        "score": {
+          "home": 1,
+          "away": 4
+        },
+        "important": false
+      },
+      {
+        "id": "07a9d65bba0c891b",
+        "period": 2,
+        "minute": 90,
+        "added_time": 4,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 3866,
+          "name": "J. Akpa"
+        },
+        "related_player": null,
+        "text": "Attempt saved. J. Akpa (Monza), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 4
+        },
+        "important": false
+      },
+      {
+        "id": "ca4c3daa465d6603",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Full-time. Monza 1-4 AS Roma.",
+        "score": {
+          "home": 1,
+          "away": 4
+        },
+        "important": true
+      }
+    ]
+  },
+  "heatmaps": {
+    "event_id": 313012,
+    "count": 0,
+    "heatmaps": []
+  },
+  "availability": {
+    "event_id": 313012,
+    "status": "finished",
+    "lineup_status": "confirmed",
+    "available": {
+      "stats": true,
+      "lineups": true,
+      "incidents": true,
+      "shotmap": true,
+      "xg": true,
+      "momentum": true,
+      "average_positions": true,
+      "player_stats": true,
+      "prediction": false,
+      "broadcasts": false
+    },
+    "stat_keys": [
+      "accurate_passes",
+      "aerial_duels",
+      "ball_possession",
+      "big_chances",
+      "big_chances_missed",
+      "big_chances_scored",
+      "blocked_shots",
+      "clearances",
+      "corner_kicks",
+      "crosses",
+      "dispossessed",
+      "dribbles",
+      "duels",
+      "expected_goals",
+      "expected_goals_on_target",
+      "final_third_entries",
+      "fouled_in_final_third",
+      "fouls",
+      "free_kicks",
+      "goal_kicks",
+      "goalkeeper_saves",
+      "goals_prevented",
+      "ground_duels",
+      "hit_woodwork",
+      "interceptions",
+      "long_balls",
+      "offsides",
+      "pass_accuracy_pct",
+      "passes",
+      "recoveries",
+      "red_cards",
+      "shots_inside_box",
+      "shots_off_target",
+      "shots_on_target",
+      "shots_outside_box",
+      "tackles",
+      "tackles_won",
+      "through_balls",
+      "throw_ins",
+      "total_saves",
+      "total_shots",
+      "total_tackles",
+      "xg",
+      "yellow_cards"
+    ]
+  },
+  "route_status": {
+    "incidents": "http_ok",
+    "commentary": "http_ok",
+    "heatmaps": "http_ok",
+    "availability": "http_ok"
+  },
+  "event_detail": {
+    "id": 313012,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 1286,
+    "home_team": "Monza",
+    "away_team_id": 65,
+    "away_team": "AS Roma",
+    "home_coach_id": 1917,
+    "away_coach_id": 440,
+    "home_coach": {
+      "id": 1917,
+      "name": "Ivan Jurić",
+      "short_name": "I. Jurić",
+      "country": "Croatia",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-4-2-1",
+      "pressing_intensity": 0.438,
+      "defensive_line": "mid",
+      "top_styles": [
+        "terrorist_fb",
+        "ball_dominant"
+      ]
+    },
+    "away_coach": {
+      "id": 440,
+      "name": "Gian Piero Gasperini",
+      "short_name": "G. P. Gasperini",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-4-2-1",
+      "pressing_intensity": 0.531,
+      "defensive_line": "low",
+      "top_styles": [
+        "tiki_taka",
+        "false_9"
+      ]
+    },
+    "referee_id": 2239,
+    "venue_id": 751,
+    "event_date": "2024-03-02T17:00:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 27,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 27",
+    "period": "",
+    "current_minute": 94,
+    "period_started_at": null,
+    "home_score": 1,
+    "away_score": 4,
+    "home_score_ht": 0,
+    "away_score_ht": 2,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "websocket_plus": false,
+  "live_websocket": false,
+  "data_quality_note": "Incidents/commentary are event timelines. Heatmaps are player touch coordinates only. They must not be interpreted as pass or ball-recovery action coordinates."
+}

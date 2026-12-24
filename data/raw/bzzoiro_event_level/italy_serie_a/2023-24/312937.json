@@ -1,0 +1,1328 @@
+{
+  "collection_status": "experimental_raw_capture",
+  "source": "Bzzoiro Football API v2",
+  "event_id": 312937,
+  "season": "2023-24",
+  "collected_at_utc": "2026-12-24T20:49:45.938234+00:00",
+  "fixture": {
+    "id": 312937,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 75,
+    "home_team": "Udinese",
+    "away_team_id": 70,
+    "away_team": "Lazio",
+    "home_coach_id": null,
+    "away_coach_id": null,
+    "home_coach": null,
+    "away_coach": null,
+    "referee_id": null,
+    "venue_id": 74,
+    "event_date": "2024-01-07T14:00:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 19,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 19",
+    "period": "",
+    "current_minute": 95,
+    "period_started_at": null,
+    "home_score": 1,
+    "away_score": 2,
+    "home_score_ht": 0,
+    "away_score_ht": 1,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "incidents": {
+    "event_id": 312937,
+    "incidents": [
+      {
+        "text": "FT",
+        "type": "period",
+        "minute": 90,
+        "is_live": false,
+        "away_score": 2,
+        "home_score": 1
+      },
+      {
+        "type": "card",
+        "minute": 90,
+        "player": "N. Pérez",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 4735,
+        "added_time": 1
+      },
+      {
+        "type": "injuryTime",
+        "length": 5,
+        "minute": 90
+      },
+      {
+        "type": "substitution",
+        "minute": 87,
+        "is_home": false,
+        "player_in": "A. Romagnoli",
+        "added_time": null,
+        "player_out": "M. Gila",
+        "player_in_id": 2009,
+        "player_out_id": 2008
+      },
+      {
+        "type": "substitution",
+        "minute": 83,
+        "is_home": true,
+        "player_in": "K. Davis",
+        "added_time": null,
+        "player_out": "S. Lovrić",
+        "player_in_id": 2572,
+        "player_out_id": 2584
+      },
+      {
+        "type": "substitution",
+        "minute": 83,
+        "is_home": true,
+        "player_in": "F. Thauvin",
+        "added_time": null,
+        "player_out": "T. Kristensen",
+        "player_in_id": 1414,
+        "player_out_id": 4621
+      },
+      {
+        "type": "goal",
+        "assist": "F. Anderson",
+        "minute": 76,
+        "player": "M. Vecino",
+        "is_home": false,
+        "goal_type": "regular",
+        "player_id": 2012,
+        "added_time": null,
+        "away_score": 2,
+        "home_score": 1
+      },
+      {
+        "type": "substitution",
+        "minute": 75,
+        "is_home": true,
+        "player_in": "K. Ehizibue",
+        "added_time": null,
+        "player_out": "F. Ebosele",
+        "player_in_id": 2575,
+        "player_out_id": 6649
+      },
+      {
+        "type": "substitution",
+        "minute": 68,
+        "is_home": false,
+        "player_in": "M. Lazzari",
+        "added_time": null,
+        "player_out": "L. Pellegrini",
+        "player_in_id": 3834,
+        "player_out_id": 2010
+      },
+      {
+        "type": "substitution",
+        "minute": 68,
+        "is_home": false,
+        "player_in": "Pedro",
+        "added_time": null,
+        "player_out": "M. Zaccagni",
+        "player_in_id": 2019,
+        "player_out_id": 2016
+      },
+      {
+        "type": "substitution",
+        "minute": 67,
+        "is_home": true,
+        "player_in": "I. Success",
+        "added_time": null,
+        "player_out": "L. Lucca",
+        "player_in_id": 119300,
+        "player_out_id": 1095
+      },
+      {
+        "type": "goal",
+        "assist": "S. Lovrić",
+        "minute": 59,
+        "player": "Walace",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 1864,
+        "added_time": null,
+        "away_score": 1,
+        "home_score": 1
+      },
+      {
+        "type": "card",
+        "minute": 58,
+        "player": "L. Pellegrini",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 2010,
+        "added_time": null
+      },
+      {
+        "type": "card",
+        "minute": 46,
+        "player": "M. Gila",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 2008,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 46,
+        "is_home": false,
+        "player_in": "M. Vecino",
+        "added_time": null,
+        "player_out": "D. Kamada",
+        "player_in_id": 2012,
+        "player_out_id": 430
+      },
+      {
+        "type": "substitution",
+        "minute": 46,
+        "is_home": true,
+        "player_in": "H. Kamara",
+        "added_time": null,
+        "player_out": "A. Masina",
+        "player_in_id": 3919,
+        "player_out_id": 1847
+      },
+      {
+        "type": "substitution",
+        "minute": 46,
+        "is_home": false,
+        "player_in": "F. Anderson",
+        "added_time": null,
+        "player_out": "G. Isaksen",
+        "player_in_id": 3624,
+        "player_out_id": 2014
+      },
+      {
+        "text": "HT",
+        "type": "period",
+        "minute": 45,
+        "is_live": false,
+        "away_score": 1,
+        "home_score": 0
+      },
+      {
+        "type": "injuryTime",
+        "length": 3,
+        "minute": 45
+      },
+      {
+        "type": "card",
+        "minute": 44,
+        "player": "J. Ferreira",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 29221,
+        "added_time": null
+      },
+      {
+        "type": "card",
+        "minute": 40,
+        "player": "D. Kamada",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 430,
+        "added_time": null
+      },
+      {
+        "type": "card",
+        "minute": 38,
+        "player": "A. Masina",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 1847,
+        "added_time": null
+      },
+      {
+        "type": "card",
+        "minute": 34,
+        "player": "M. Payero",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 976,
+        "added_time": null
+      },
+      {
+        "type": "goal",
+        "minute": 12,
+        "player": "L. Pellegrini",
+        "is_home": false,
+        "goal_type": "regular",
+        "player_id": 2010,
+        "added_time": null,
+        "away_score": 1,
+        "home_score": 0
+      },
+      {
+        "type": "card",
+        "minute": 10,
+        "player": "T. Kristensen",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 4621,
+        "added_time": null
+      }
+    ]
+  },
+  "commentary": {
+    "event_id": 312937,
+    "status": "finished",
+    "has_play_by_play": false,
+    "commentary": [
+      {
+        "id": "275ba4d537711c8f",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Kick-off: Udinese vs Lazio.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "e61120bead857179",
+        "period": 1,
+        "minute": 4,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 976,
+          "name": "M. Payero"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. M. Payero (Udinese), right-footed shot. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "b850d2ffb7d8cabf",
+        "period": 1,
+        "minute": 10,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 4621,
+          "name": "T. Kristensen"
+        },
+        "related_player": null,
+        "text": "Yellow card for T. Kristensen (Udinese) for foul.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "1dd557a30a8172a9",
+        "period": 1,
+        "minute": 12,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "away",
+        "player": {
+          "id": 2010,
+          "name": "L. Pellegrini"
+        },
+        "related_player": null,
+        "text": "Goal! Udinese 0-1 Lazio. L. Pellegrini (Lazio) scores.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "40bdbe277243fe90",
+        "period": 1,
+        "minute": 18,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 430,
+          "name": "D. Kamada"
+        },
+        "related_player": null,
+        "text": "Attempt missed. D. Kamada (Lazio), header. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "4506ce34fc2cc83f",
+        "period": 1,
+        "minute": 22,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1864,
+          "name": "Walace"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. Walace (Udinese), right-footed shot from a set piece. xG 0.01.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "64b08572a7bf5616",
+        "period": 1,
+        "minute": 34,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 976,
+          "name": "M. Payero"
+        },
+        "related_player": null,
+        "text": "Yellow card for M. Payero (Udinese) for foul.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "e717d03860ae76a3",
+        "period": 1,
+        "minute": 38,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 1847,
+          "name": "A. Masina"
+        },
+        "related_player": null,
+        "text": "Yellow card for A. Masina (Udinese) for foul.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "9acc96b2a44bbe22",
+        "period": 1,
+        "minute": 39,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 430,
+          "name": "D. Kamada"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. D. Kamada (Lazio), right-footed shot. xG 0.06.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "02ea445ea056392b",
+        "period": 1,
+        "minute": 40,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 430,
+          "name": "D. Kamada"
+        },
+        "related_player": null,
+        "text": "Yellow card for D. Kamada (Lazio) for foul.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "89c31259aa3fc055",
+        "period": 1,
+        "minute": 44,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 29221,
+          "name": "J. Ferreira"
+        },
+        "related_player": null,
+        "text": "Yellow card for J. Ferreira (Udinese) for foul.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "ffddcfd30f870d8a",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "3 minutes of added time.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "8f22f83fcdb42d35",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Half-time. Udinese 0-1 Lazio.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "f4fc89adb0ae903e",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "The second half is under way.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "5bfdf0058d8b5f0b",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 2008,
+          "name": "M. Gila"
+        },
+        "related_player": null,
+        "text": "Yellow card for M. Gila (Lazio) for foul.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "4d2853b074be83b9",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 430,
+          "name": "D. Kamada"
+        },
+        "related_player": {
+          "id": 2012,
+          "name": "M. Vecino"
+        },
+        "text": "Substitution, Lazio: M. Vecino comes on for D. Kamada.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "58340235e8b89894",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1847,
+          "name": "A. Masina"
+        },
+        "related_player": {
+          "id": 3919,
+          "name": "H. Kamara"
+        },
+        "text": "Substitution, Udinese: H. Kamara comes on for A. Masina.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "eb95888bc84d7c18",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2014,
+          "name": "G. Isaksen"
+        },
+        "related_player": {
+          "id": 3624,
+          "name": "F. Anderson"
+        },
+        "text": "Substitution, Lazio: F. Anderson comes on for G. Isaksen.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "4509e33f05057653",
+        "period": 2,
+        "minute": 50,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 11178,
+          "name": "R. Pereyra"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. R. Pereyra (Udinese), right-footed shot. xG 0.06.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "47130d40caf0386d",
+        "period": 2,
+        "minute": 51,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 11178,
+          "name": "R. Pereyra"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. R. Pereyra (Udinese), right-footed shot from a corner. xG 0.11.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "36003170a806b95f",
+        "period": 2,
+        "minute": 51,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1095,
+          "name": "L. Lucca"
+        },
+        "related_player": null,
+        "text": "Attempt missed. L. Lucca (Udinese), right-footed shot from a corner. xG 0.07.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "187ff8830145b314",
+        "period": 2,
+        "minute": 55,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 976,
+          "name": "M. Payero"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Payero (Udinese), right-footed shot from a set piece. xG 0.01.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "77902c287479bfe5",
+        "period": 2,
+        "minute": 58,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 2010,
+          "name": "L. Pellegrini"
+        },
+        "related_player": null,
+        "text": "Yellow card for L. Pellegrini (Lazio) for foul.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "12da9fcb2b434eec",
+        "period": 2,
+        "minute": 59,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 1864,
+          "name": "Walace"
+        },
+        "related_player": {
+          "id": 2584,
+          "name": "S. Lovrić"
+        },
+        "text": "Goal! Udinese 1-1 Lazio. Walace (Udinese) scores, assisted by S. Lovrić.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "4e27a8e4893d7f81",
+        "period": 2,
+        "minute": 62,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 2012,
+          "name": "M. Vecino"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Vecino (Lazio), right-footed shot from a set piece. xG 0.06.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "26e15aa58e0adfb1",
+        "period": 2,
+        "minute": 67,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1095,
+          "name": "L. Lucca"
+        },
+        "related_player": {
+          "id": 119300,
+          "name": "I. Success"
+        },
+        "text": "Substitution, Udinese: I. Success comes on for L. Lucca.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "606f570f85d85498",
+        "period": 2,
+        "minute": 68,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2010,
+          "name": "L. Pellegrini"
+        },
+        "related_player": {
+          "id": 3834,
+          "name": "M. Lazzari"
+        },
+        "text": "Substitution, Lazio: M. Lazzari comes on for L. Pellegrini.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "aed31779ebe9896a",
+        "period": 2,
+        "minute": 68,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2016,
+          "name": "M. Zaccagni"
+        },
+        "related_player": {
+          "id": 2019,
+          "name": "Pedro"
+        },
+        "text": "Substitution, Lazio: Pedro comes on for M. Zaccagni.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "aab4d096ec37d53b",
+        "period": 2,
+        "minute": 71,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 119300,
+          "name": "I. Success"
+        },
+        "related_player": null,
+        "text": "Attempt missed. I. Success (Udinese), right-footed shot. xG 0.03.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "0ec1eeb275c82a98",
+        "period": 2,
+        "minute": 74,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 4685,
+          "name": "N. Rovella"
+        },
+        "related_player": null,
+        "text": "Attempt missed. N. Rovella (Lazio), right-footed shot. xG 0.03.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "11efc221f0eb2cbe",
+        "period": 2,
+        "minute": 75,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 6649,
+          "name": "F. Ebosele"
+        },
+        "related_player": {
+          "id": 2575,
+          "name": "K. Ehizibue"
+        },
+        "text": "Substitution, Udinese: K. Ehizibue comes on for F. Ebosele.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "c985db51fcfb8ff9",
+        "period": 2,
+        "minute": 76,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "away",
+        "player": {
+          "id": 2012,
+          "name": "M. Vecino"
+        },
+        "related_player": {
+          "id": null,
+          "name": "F. Anderson"
+        },
+        "text": "Goal! Udinese 1-2 Lazio. M. Vecino (Lazio) scores, assisted by F. Anderson.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": true
+      },
+      {
+        "id": "dd8631535f63df95",
+        "period": 2,
+        "minute": 79,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 3624,
+          "name": "F. Anderson"
+        },
+        "related_player": null,
+        "text": "Attempt missed. F. Anderson (Lazio), right-footed shot. xG 0.05.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "c9522f225b18fb48",
+        "period": 2,
+        "minute": 83,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 2584,
+          "name": "S. Lovrić"
+        },
+        "related_player": {
+          "id": 2572,
+          "name": "K. Davis"
+        },
+        "text": "Substitution, Udinese: K. Davis comes on for S. Lovrić.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "b6c2e4155063fb5e",
+        "period": 2,
+        "minute": 83,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 4621,
+          "name": "T. Kristensen"
+        },
+        "related_player": {
+          "id": 1414,
+          "name": "F. Thauvin"
+        },
+        "text": "Substitution, Udinese: F. Thauvin comes on for T. Kristensen.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "44ff808d203b2ce7",
+        "period": 2,
+        "minute": 86,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2572,
+          "name": "K. Davis"
+        },
+        "related_player": null,
+        "text": "Attempt missed. K. Davis (Udinese), left-footed shot. xG 0.03.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "6c019b40a69c3e13",
+        "period": 2,
+        "minute": 86,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 976,
+          "name": "M. Payero"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. M. Payero (Udinese), right-footed shot from a free kick. xG 0.04.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "f1baf2b4ddb088f3",
+        "period": 2,
+        "minute": 87,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2008,
+          "name": "M. Gila"
+        },
+        "related_player": {
+          "id": 2009,
+          "name": "A. Romagnoli"
+        },
+        "text": "Substitution, Lazio: A. Romagnoli comes on for M. Gila.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "ce2e6e81194597e2",
+        "period": 2,
+        "minute": 88,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 976,
+          "name": "M. Payero"
+        },
+        "related_player": null,
+        "text": "Attempt saved. M. Payero (Udinese), right-footed shot. xG 0.04.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "e3307a1669edafd6",
+        "period": 2,
+        "minute": 89,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2575,
+          "name": "K. Ehizibue"
+        },
+        "related_player": null,
+        "text": "Attempt missed. K. Ehizibue (Udinese), right-footed shot. xG 0.05.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "91295b1950897947",
+        "period": 2,
+        "minute": 89,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 119300,
+          "name": "I. Success"
+        },
+        "related_player": null,
+        "text": "Attempt missed. I. Success (Udinese), header. xG 0.06.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "d48cecdd027b4953",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "5 minutes of added time.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "b75c9dfa08e05177",
+        "period": 2,
+        "minute": 90,
+        "added_time": 1,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 4735,
+          "name": "N. Pérez"
+        },
+        "related_player": null,
+        "text": "Yellow card for N. Pérez (Udinese) for foul.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "ca4c3daa465d6603",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Full-time. Udinese 1-2 Lazio.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": true
+      }
+    ]
+  },
+  "heatmaps": {
+    "event_id": 312937,
+    "count": 0,
+    "heatmaps": []
+  },
+  "availability": {
+    "event_id": 312937,
+    "status": "finished",
+    "lineup_status": "confirmed",
+    "available": {
+      "stats": true,
+      "lineups": true,
+      "incidents": true,
+      "shotmap": true,
+      "xg": true,
+      "momentum": true,
+      "average_positions": true,
+      "player_stats": true,
+      "prediction": false,
+      "broadcasts": false
+    },
+    "stat_keys": [
+      "accurate_passes",
+      "aerial_duels",
+      "ball_possession",
+      "blocked_shots",
+      "clearances",
+      "corner_kicks",
+      "crosses",
+      "dispossessed",
+      "dribbles",
+      "duels",
+      "expected_goals",
+      "expected_goals_on_target",
+      "final_third_entries",
+      "fouled_in_final_third",
+      "fouls",
+      "free_kicks",
+      "goal_kicks",
+      "goalkeeper_saves",
+      "goals_prevented",
+      "ground_duels",
+      "interceptions",
+      "long_balls",
+      "offsides",
+      "pass_accuracy_pct",
+      "passes",
+      "recoveries",
+      "red_cards",
+      "shots_inside_box",
+      "shots_off_target",
+      "shots_on_target",
+      "shots_outside_box",
+      "tackles",
+      "tackles_won",
+      "throw_ins",
+      "total_saves",
+      "total_shots",
+      "total_tackles",
+      "xg",
+      "yellow_cards"
+    ]
+  },
+  "route_status": {
+    "incidents": "http_ok",
+    "commentary": "http_ok",
+    "heatmaps": "http_ok",
+    "availability": "http_ok"
+  },
+  "event_detail": {
+    "id": 312937,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 75,
+    "home_team": "Udinese",
+    "away_team_id": 70,
+    "away_team": "Lazio",
+    "home_coach_id": null,
+    "away_coach_id": null,
+    "home_coach": null,
+    "away_coach": null,
+    "referee_id": null,
+    "venue_id": 74,
+    "event_date": "2024-01-07T14:00:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 19,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 19",
+    "period": "",
+    "current_minute": 95,
+    "period_started_at": null,
+    "home_score": 1,
+    "away_score": 2,
+    "home_score_ht": 0,
+    "away_score_ht": 1,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "websocket_plus": false,
+  "live_websocket": false,
+  "data_quality_note": "Incidents/commentary are event timelines. Heatmaps are player touch coordinates only. They must not be interpreted as pass or ball-recovery action coordinates."
+}

@@ -1,0 +1,1311 @@
+{
+  "collection_status": "experimental_raw_capture",
+  "source": "Bzzoiro Football API v2",
+  "event_id": 313066,
+  "season": "2023-24",
+  "collected_at_utc": "2026-12-24T20:58:11.902993+00:00",
+  "fixture": {
+    "id": 313066,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 77,
+    "home_team": "Inter",
+    "away_team_id": 67,
+    "away_team": "Cagliari",
+    "home_coach_id": 439,
+    "away_coach_id": 236,
+    "home_coach": {
+      "id": 439,
+      "name": "Cristian Chivu",
+      "short_name": "C. Chivu",
+      "country": "Romania",
+      "tactical_profile": "attacking",
+      "preferred_formation": "3-5-2",
+      "pressing_intensity": 0.454,
+      "defensive_line": "high",
+      "top_styles": [
+        "tiki_taka",
+        "ball_dominant"
+      ]
+    },
+    "away_coach": {
+      "id": 236,
+      "name": "Fabio Pisacane",
+      "short_name": "F. Pisacane",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-5-2",
+      "pressing_intensity": 0.354,
+      "defensive_line": "mid",
+      "top_styles": [
+        "park_the_bus",
+        "terrorist_fb"
+      ]
+    },
+    "referee_id": 2160,
+    "venue_id": 63,
+    "event_date": "2024-04-14T18:45:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 32,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 32",
+    "period": "",
+    "current_minute": 95,
+    "period_started_at": null,
+    "home_score": 2,
+    "away_score": 2,
+    "home_score_ht": 1,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "incidents": {
+    "event_id": 313066,
+    "incidents": [
+      {
+        "text": "FT",
+        "type": "period",
+        "minute": 90,
+        "is_live": false,
+        "away_score": 2,
+        "home_score": 2
+      },
+      {
+        "type": "injuryTime",
+        "length": 5,
+        "minute": 90
+      },
+      {
+        "type": "substitution",
+        "minute": 88,
+        "is_home": false,
+        "player_in": "M. Wieteska",
+        "added_time": null,
+        "player_out": "P. Hatzidiakos",
+        "player_in_id": 7146,
+        "player_out_id": 3560
+      },
+      {
+        "type": "substitution",
+        "minute": 86,
+        "is_home": true,
+        "player_in": "T. Buchanan",
+        "added_time": null,
+        "player_out": "A. Bastoni",
+        "player_in_id": 1769,
+        "player_out_id": 1681
+      },
+      {
+        "type": "goal",
+        "assist": "G. Lapadula",
+        "minute": 83,
+        "player": "N. Viola",
+        "is_home": false,
+        "goal_type": "regular",
+        "player_id": 64289,
+        "added_time": null,
+        "away_score": 2,
+        "home_score": 2
+      },
+      {
+        "type": "substitution",
+        "minute": 78,
+        "is_home": false,
+        "player_in": "G. Lapadula",
+        "added_time": null,
+        "player_out": "E. Shomurodov",
+        "player_in_id": 29496,
+        "player_out_id": 6643
+      },
+      {
+        "type": "substitution",
+        "minute": 78,
+        "is_home": false,
+        "player_in": "N. Viola",
+        "added_time": null,
+        "player_out": "Z. Luvumbo",
+        "player_in_id": 64289,
+        "player_out_id": 2221
+      },
+      {
+        "type": "substitution",
+        "minute": 78,
+        "is_home": false,
+        "player_in": "G. Zappa",
+        "added_time": null,
+        "player_out": "A. D. Pardo",
+        "player_in_id": 2199,
+        "player_out_id": 2219
+      },
+      {
+        "type": "substitution",
+        "minute": 76,
+        "is_home": true,
+        "player_in": "C. Augusto",
+        "added_time": null,
+        "player_out": "F. Dimarco",
+        "player_in_id": 1693,
+        "player_out_id": 1686
+      },
+      {
+        "type": "substitution",
+        "minute": 75,
+        "is_home": true,
+        "player_in": "M. Arnautović",
+        "added_time": null,
+        "player_out": "A. Sánchez",
+        "player_in_id": 3065,
+        "player_out_id": 1558
+      },
+      {
+        "type": "substitution",
+        "minute": 75,
+        "is_home": true,
+        "player_in": "D. Dumfries",
+        "added_time": null,
+        "player_out": "M. Darmian",
+        "player_in_id": 3981,
+        "player_out_id": 4538
+      },
+      {
+        "type": "goal",
+        "minute": 74,
+        "player": "H. Çalhanoğlu",
+        "is_home": true,
+        "goal_type": "penalty",
+        "player_id": 1684,
+        "added_time": null,
+        "away_score": 1,
+        "home_score": 2
+      },
+      {
+        "type": "card",
+        "minute": 73,
+        "player": "Y. Mina",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 3921,
+        "added_time": null
+      },
+      {
+        "type": "goal",
+        "assist": "Z. Luvumbo",
+        "minute": 64,
+        "player": "E. Shomurodov",
+        "is_home": false,
+        "goal_type": "regular",
+        "player_id": 6643,
+        "added_time": null,
+        "away_score": 1,
+        "home_score": 1
+      },
+      {
+        "type": "substitution",
+        "minute": 64,
+        "is_home": true,
+        "player_in": "D. Frattesi",
+        "added_time": null,
+        "player_out": "H. Mkhitaryan",
+        "player_in_id": 1699,
+        "player_out_id": 1700
+      },
+      {
+        "text": "HT",
+        "type": "period",
+        "minute": 45,
+        "is_live": false,
+        "away_score": 0,
+        "home_score": 1
+      },
+      {
+        "type": "injuryTime",
+        "length": 1,
+        "minute": 45
+      },
+      {
+        "type": "card",
+        "minute": 40,
+        "player": "M. Prati",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 2209,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 29,
+        "is_home": false,
+        "player_in": "M. Prati",
+        "added_time": null,
+        "player_out": "J. Jankto",
+        "player_in_id": 2209,
+        "player_out_id": 99149
+      },
+      {
+        "type": "goal",
+        "assist": "A. Sánchez",
+        "minute": 12,
+        "player": "M. Thuram",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 1688,
+        "added_time": null,
+        "away_score": 0,
+        "home_score": 1
+      }
+    ]
+  },
+  "commentary": {
+    "event_id": 313066,
+    "status": "finished",
+    "has_play_by_play": false,
+    "commentary": [
+      {
+        "id": "275ba4d537711c8f",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Kick-off: Inter vs Cagliari.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "a73e7a62bdecaf8b",
+        "period": 1,
+        "minute": 5,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 1683,
+          "name": "N. Barella"
+        },
+        "related_player": null,
+        "text": "Attempt saved. N. Barella (Inter), right-footed shot from a corner. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "7c8fe7ae964d4c7b",
+        "period": 1,
+        "minute": 7,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1686,
+          "name": "F. Dimarco"
+        },
+        "related_player": null,
+        "text": "Attempt missed. F. Dimarco (Inter), left-footed shot. xG 0.05.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "bffa0754af996d4d",
+        "period": 1,
+        "minute": 11,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 2221,
+          "name": "Z. Luvumbo"
+        },
+        "related_player": null,
+        "text": "Attempt missed. Z. Luvumbo (Cagliari), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "09947574883ffb27",
+        "period": 1,
+        "minute": 12,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 1688,
+          "name": "M. Thuram"
+        },
+        "related_player": {
+          "id": 1558,
+          "name": "A. Sánchez"
+        },
+        "text": "Goal! Inter 1-0 Cagliari. M. Thuram (Inter) scores, assisted by A. Sánchez.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "5766574756ffaaaf",
+        "period": 1,
+        "minute": 16,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 967,
+          "name": "I. Sulemana"
+        },
+        "related_player": null,
+        "text": "Attempt missed. I. Sulemana (Cagliari), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "372c2dca576d4946",
+        "period": 1,
+        "minute": 17,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 2221,
+          "name": "Z. Luvumbo"
+        },
+        "related_player": null,
+        "text": "Attempt saved. Z. Luvumbo (Cagliari), left-footed shot on the counter. xG 0.05.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "b0415cd7fdf00ce6",
+        "period": 1,
+        "minute": 22,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1558,
+          "name": "A. Sánchez"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Sánchez (Inter), right-footed shot on the counter. xG 0.34.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "297a8508f7ed4a3f",
+        "period": 1,
+        "minute": 26,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": null,
+        "related_player": null,
+        "text": "Attempt saved. A player (Cagliari), left-footed shot. xG 0.35.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "2130546a45a8fc79",
+        "period": 1,
+        "minute": 29,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 99149,
+          "name": "J. Jankto"
+        },
+        "related_player": {
+          "id": 2209,
+          "name": "M. Prati"
+        },
+        "text": "Substitution, Cagliari: M. Prati comes on for J. Jankto.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "84980e5524476f2a",
+        "period": 1,
+        "minute": 38,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": null,
+        "related_player": null,
+        "text": "Attempt blocked. A player (Cagliari), right-footed shot from a set piece. xG 0.11.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "7f5b2ef7cee16351",
+        "period": 1,
+        "minute": 40,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 2209,
+          "name": "M. Prati"
+        },
+        "related_player": null,
+        "text": "Yellow card for M. Prati (Cagliari) for foul.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ffddcfd30f870d8a",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "1 minute of added time.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8f22f83fcdb42d35",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Half-time. Inter 1-0 Cagliari.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f4fc89adb0ae903e",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "The second half is under way.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ebbd91468a4063a9",
+        "period": 2,
+        "minute": 48,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 1686,
+          "name": "F. Dimarco"
+        },
+        "related_player": null,
+        "text": "Attempt saved. F. Dimarco (Inter), left-footed shot from a corner. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "4de6fbcb032a60fa",
+        "period": 2,
+        "minute": 49,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 1681,
+          "name": "A. Bastoni"
+        },
+        "related_player": null,
+        "text": "Attempt saved. A. Bastoni (Inter), left-footed shot from a corner. xG 0.12.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d8deedadca482cde",
+        "period": 2,
+        "minute": 56,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 2206,
+          "name": "A. Obert"
+        },
+        "related_player": null,
+        "text": "Attempt saved. A. Obert (Cagliari), right-footed shot. xG 0.03.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "c4045866de0f5af6",
+        "period": 2,
+        "minute": 57,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1683,
+          "name": "N. Barella"
+        },
+        "related_player": null,
+        "text": "Attempt missed. N. Barella (Inter), right-footed shot. xG 0.01.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8100c30909bec73b",
+        "period": 2,
+        "minute": 60,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1558,
+          "name": "A. Sánchez"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. A. Sánchez (Inter), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "c0f572fa90e7952a",
+        "period": 2,
+        "minute": 62,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 1684,
+          "name": "H. Çalhanoğlu"
+        },
+        "related_player": null,
+        "text": "Attempt saved. H. Çalhanoğlu (Inter), right-footed shot from a free kick. xG 0.03.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "faf9214b5c58f4cc",
+        "period": 2,
+        "minute": 63,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 1558,
+          "name": "A. Sánchez"
+        },
+        "related_player": null,
+        "text": "Attempt saved. A. Sánchez (Inter), right-footed shot from a corner. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "3a8174048a6a6b06",
+        "period": 2,
+        "minute": 64,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "away",
+        "player": {
+          "id": 6643,
+          "name": "E. Shomurodov"
+        },
+        "related_player": {
+          "id": 2221,
+          "name": "Z. Luvumbo"
+        },
+        "text": "Goal! Inter 1-1 Cagliari. E. Shomurodov (Cagliari) scores, assisted by Z. Luvumbo.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "fbbb2b094712eb9a",
+        "period": 2,
+        "minute": 64,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1700,
+          "name": "H. Mkhitaryan"
+        },
+        "related_player": {
+          "id": 1699,
+          "name": "D. Frattesi"
+        },
+        "text": "Substitution, Inter: D. Frattesi comes on for H. Mkhitaryan.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "d38fcca3c68bc1ed",
+        "period": 2,
+        "minute": 67,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1558,
+          "name": "A. Sánchez"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Sánchez (Inter), header. xG 0.04.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "de58402ea783f13e",
+        "period": 2,
+        "minute": 69,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1699,
+          "name": "D. Frattesi"
+        },
+        "related_player": null,
+        "text": "Attempt missed. D. Frattesi (Inter), header. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "375fb23435537f6e",
+        "period": 2,
+        "minute": 72,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1699,
+          "name": "D. Frattesi"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. D. Frattesi (Inter), header. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "4ee5eeed19111a00",
+        "period": 2,
+        "minute": 73,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 3921,
+          "name": "Y. Mina"
+        },
+        "related_player": null,
+        "text": "Yellow card for Y. Mina (Cagliari).",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "d30de12c33603b52",
+        "period": 2,
+        "minute": 74,
+        "added_time": null,
+        "second": null,
+        "type": "penalty_goal",
+        "team": "home",
+        "player": {
+          "id": 1684,
+          "name": "H. Çalhanoğlu"
+        },
+        "related_player": null,
+        "text": "Goal! Inter 2-1 Cagliari. H. Çalhanoğlu (Inter) converts the penalty.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "718494657572d310",
+        "period": 2,
+        "minute": 75,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1558,
+          "name": "A. Sánchez"
+        },
+        "related_player": {
+          "id": 3065,
+          "name": "M. Arnautović"
+        },
+        "text": "Substitution, Inter: M. Arnautović comes on for A. Sánchez.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "dbd2acd2f6a4efdf",
+        "period": 2,
+        "minute": 75,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 4538,
+          "name": "M. Darmian"
+        },
+        "related_player": {
+          "id": 3981,
+          "name": "D. Dumfries"
+        },
+        "text": "Substitution, Inter: D. Dumfries comes on for M. Darmian.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "5853c4d770957349",
+        "period": 2,
+        "minute": 76,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1686,
+          "name": "F. Dimarco"
+        },
+        "related_player": {
+          "id": 1693,
+          "name": "C. Augusto"
+        },
+        "text": "Substitution, Inter: C. Augusto comes on for F. Dimarco.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "82717c464ef7f9df",
+        "period": 2,
+        "minute": 78,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 6643,
+          "name": "E. Shomurodov"
+        },
+        "related_player": {
+          "id": 29496,
+          "name": "G. Lapadula"
+        },
+        "text": "Substitution, Cagliari: G. Lapadula comes on for E. Shomurodov.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "d19965a1e2490979",
+        "period": 2,
+        "minute": 78,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2221,
+          "name": "Z. Luvumbo"
+        },
+        "related_player": {
+          "id": 64289,
+          "name": "N. Viola"
+        },
+        "text": "Substitution, Cagliari: N. Viola comes on for Z. Luvumbo.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "0462f61fb48a9775",
+        "period": 2,
+        "minute": 78,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2219,
+          "name": "A. D. Pardo"
+        },
+        "related_player": {
+          "id": 2199,
+          "name": "G. Zappa"
+        },
+        "text": "Substitution, Cagliari: G. Zappa comes on for A. D. Pardo.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "d622a1b890da670e",
+        "period": 2,
+        "minute": 83,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "away",
+        "player": {
+          "id": 64289,
+          "name": "N. Viola"
+        },
+        "related_player": {
+          "id": null,
+          "name": "G. Lapadula"
+        },
+        "text": "Goal! Inter 2-2 Cagliari. N. Viola (Cagliari) scores, assisted by G. Lapadula.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": true
+      },
+      {
+        "id": "c234b01e7f160688",
+        "period": 2,
+        "minute": 85,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 64289,
+          "name": "N. Viola"
+        },
+        "related_player": null,
+        "text": "Attempt missed. N. Viola (Cagliari), left-footed shot on the counter. xG 0.05.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "61f583b4150a9d30",
+        "period": 2,
+        "minute": 86,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1681,
+          "name": "A. Bastoni"
+        },
+        "related_player": {
+          "id": 1769,
+          "name": "T. Buchanan"
+        },
+        "text": "Substitution, Inter: T. Buchanan comes on for A. Bastoni.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "f29525fed277b886",
+        "period": 2,
+        "minute": 88,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 3560,
+          "name": "P. Hatzidiakos"
+        },
+        "related_player": {
+          "id": 7146,
+          "name": "M. Wieteska"
+        },
+        "text": "Substitution, Cagliari: M. Wieteska comes on for P. Hatzidiakos.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "6470290a1d97ee72",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1692,
+          "name": "Y. Bisseck"
+        },
+        "related_player": null,
+        "text": "Attempt missed. Y. Bisseck (Inter), right-footed shot. xG 0.03.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "d48cecdd027b4953",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "5 minutes of added time.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "01f1a886d598d19e",
+        "period": 2,
+        "minute": 90,
+        "added_time": 5,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 64289,
+          "name": "N. Viola"
+        },
+        "related_player": null,
+        "text": "Attempt saved. N. Viola (Cagliari), header on the counter. xG 0.13.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "ca4c3daa465d6603",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Full-time. Inter 2-2 Cagliari.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": true
+      }
+    ]
+  },
+  "heatmaps": {
+    "event_id": 313066,
+    "count": 0,
+    "heatmaps": []
+  },
+  "availability": {
+    "event_id": 313066,
+    "status": "finished",
+    "lineup_status": "confirmed",
+    "available": {
+      "stats": true,
+      "lineups": true,
+      "incidents": true,
+      "shotmap": true,
+      "xg": true,
+      "momentum": true,
+      "average_positions": true,
+      "player_stats": true,
+      "prediction": false,
+      "broadcasts": false
+    },
+    "stat_keys": [
+      "accurate_passes",
+      "aerial_duels",
+      "ball_possession",
+      "big_chances",
+      "big_chances_missed",
+      "big_chances_scored",
+      "blocked_shots",
+      "clearances",
+      "corner_kicks",
+      "crosses",
+      "dispossessed",
+      "dribbles",
+      "duels",
+      "expected_goals",
+      "expected_goals_on_target",
+      "final_third_entries",
+      "fouled_in_final_third",
+      "fouls",
+      "free_kicks",
+      "goal_kicks",
+      "goalkeeper_saves",
+      "goals_prevented",
+      "ground_duels",
+      "interceptions",
+      "long_balls",
+      "offsides",
+      "pass_accuracy_pct",
+      "passes",
+      "recoveries",
+      "red_cards",
+      "shots_inside_box",
+      "shots_off_target",
+      "shots_on_target",
+      "shots_outside_box",
+      "tackles",
+      "tackles_won",
+      "throw_ins",
+      "total_saves",
+      "total_shots",
+      "total_tackles",
+      "xg",
+      "yellow_cards"
+    ]
+  },
+  "route_status": {
+    "incidents": "http_ok",
+    "commentary": "http_ok",
+    "heatmaps": "http_ok",
+    "availability": "http_ok"
+  },
+  "event_detail": {
+    "id": 313066,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 77,
+    "home_team": "Inter",
+    "away_team_id": 67,
+    "away_team": "Cagliari",
+    "home_coach_id": 439,
+    "away_coach_id": 236,
+    "home_coach": {
+      "id": 439,
+      "name": "Cristian Chivu",
+      "short_name": "C. Chivu",
+      "country": "Romania",
+      "tactical_profile": "attacking",
+      "preferred_formation": "3-5-2",
+      "pressing_intensity": 0.454,
+      "defensive_line": "high",
+      "top_styles": [
+        "tiki_taka",
+        "ball_dominant"
+      ]
+    },
+    "away_coach": {
+      "id": 236,
+      "name": "Fabio Pisacane",
+      "short_name": "F. Pisacane",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-5-2",
+      "pressing_intensity": 0.354,
+      "defensive_line": "mid",
+      "top_styles": [
+        "park_the_bus",
+        "terrorist_fb"
+      ]
+    },
+    "referee_id": 2160,
+    "venue_id": 63,
+    "event_date": "2024-04-14T18:45:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 32,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 32",
+    "period": "",
+    "current_minute": 95,
+    "period_started_at": null,
+    "home_score": 2,
+    "away_score": 2,
+    "home_score_ht": 1,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "websocket_plus": false,
+  "live_websocket": false,
+  "data_quality_note": "Incidents/commentary are event timelines. Heatmaps are player touch coordinates only. They must not be interpreted as pass or ball-recovery action coordinates."
+}

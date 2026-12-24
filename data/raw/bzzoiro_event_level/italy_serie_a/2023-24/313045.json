@@ -1,0 +1,1277 @@
+{
+  "collection_status": "experimental_raw_capture",
+  "source": "Bzzoiro Football API v2",
+  "event_id": 313045,
+  "season": "2023-24",
+  "collected_at_utc": "2026-12-24T20:56:54.882340+00:00",
+  "fixture": {
+    "id": 313045,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 66,
+    "home_team": "Bologna",
+    "away_team_id": 1284,
+    "away_team": "Salernitana",
+    "home_coach_id": 457,
+    "away_coach_id": 4677,
+    "home_coach": {
+      "id": 457,
+      "name": "Raffaele Palladino",
+      "short_name": "R. Palladino",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-4-3",
+      "pressing_intensity": 0.564,
+      "defensive_line": "mid",
+      "top_styles": [
+        "tiki_taka",
+        "false_9"
+      ]
+    },
+    "away_coach": {
+      "id": 4677,
+      "name": "Vito di Bari",
+      "short_name": "V. d. Bari",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-4-2-1",
+      "pressing_intensity": 0.465,
+      "defensive_line": "high",
+      "top_styles": [
+        "cross_pray",
+        "wing_play"
+      ]
+    },
+    "referee_id": 2399,
+    "venue_id": 66,
+    "event_date": "2024-04-01T10:30:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 30,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 30",
+    "period": "",
+    "current_minute": 94,
+    "period_started_at": null,
+    "home_score": 3,
+    "away_score": 0,
+    "home_score_ht": 2,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "incidents": {
+    "event_id": 313045,
+    "incidents": [
+      {
+        "text": "FT",
+        "type": "period",
+        "minute": 90,
+        "is_live": false,
+        "away_score": 0,
+        "home_score": 3
+      },
+      {
+        "type": "goal",
+        "assist": "A. Saelemaekers",
+        "minute": 90,
+        "player": "C. Lykogiannīs",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 964,
+        "added_time": 2,
+        "away_score": 0,
+        "home_score": 3
+      },
+      {
+        "type": "injuryTime",
+        "length": 4,
+        "minute": 90
+      },
+      {
+        "type": "substitution",
+        "minute": 83,
+        "is_home": true,
+        "player_in": "L. De Silvestri",
+        "added_time": null,
+        "player_out": "S. Posch",
+        "player_in_id": 965,
+        "player_out_id": 2832
+      },
+      {
+        "type": "substitution",
+        "minute": 83,
+        "is_home": false,
+        "player_in": "J. Boateng",
+        "added_time": null,
+        "player_out": "K. Manolas",
+        "player_in_id": 116056,
+        "player_out_id": 119259
+      },
+      {
+        "type": "card",
+        "minute": 77,
+        "player": "L. Tchaouna",
+        "reason": "Argument",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 407,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 74,
+        "is_home": true,
+        "player_in": "G. Fabbian",
+        "added_time": null,
+        "player_out": "L. Ferguson",
+        "player_in_id": 968,
+        "player_out_id": 966
+      },
+      {
+        "type": "substitution",
+        "minute": 74,
+        "is_home": true,
+        "player_in": "K. Urbański",
+        "added_time": null,
+        "player_out": "R. Freuler",
+        "player_in_id": 14046,
+        "player_out_id": 4266
+      },
+      {
+        "type": "substitution",
+        "minute": 66,
+        "is_home": false,
+        "player_in": "E. Vignato",
+        "added_time": null,
+        "player_out": "M. Pellegrino",
+        "player_in_id": 11591,
+        "player_out_id": 22024
+      },
+      {
+        "type": "substitution",
+        "minute": 66,
+        "is_home": false,
+        "player_in": "M. Łęgowski",
+        "added_time": null,
+        "player_out": "T. Bašić",
+        "player_in_id": 6358,
+        "player_out_id": 2013
+      },
+      {
+        "type": "substitution",
+        "minute": 64,
+        "is_home": true,
+        "player_in": "D. Ndoye",
+        "added_time": null,
+        "player_out": "R. Orsolini",
+        "player_in_id": 551,
+        "player_out_id": 953
+      },
+      {
+        "type": "substitution",
+        "minute": 64,
+        "is_home": true,
+        "player_in": "J. Zirkzee",
+        "added_time": null,
+        "player_out": "J. Odgaard",
+        "player_in_id": 1798,
+        "player_out_id": 954
+      },
+      {
+        "type": "substitution",
+        "minute": 60,
+        "is_home": false,
+        "player_in": "J. Sambia",
+        "added_time": null,
+        "player_out": "N. Pierozzi",
+        "player_in_id": 59872,
+        "player_out_id": 28712
+      },
+      {
+        "type": "substitution",
+        "minute": 60,
+        "is_home": false,
+        "player_in": "L. Coulibaly",
+        "added_time": null,
+        "player_out": "G. Maggiore",
+        "player_in_id": 1814,
+        "player_out_id": 46983
+      },
+      {
+        "text": "HT",
+        "type": "period",
+        "minute": 45,
+        "is_live": false,
+        "away_score": 0,
+        "home_score": 2
+      },
+      {
+        "type": "card",
+        "minute": 45,
+        "player": "A. Candreva",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 119116,
+        "added_time": 1
+      },
+      {
+        "type": "injuryTime",
+        "length": 2,
+        "minute": 45
+      },
+      {
+        "type": "goal",
+        "assist": "R. Freuler",
+        "minute": 44,
+        "player": "A. Saelemaekers",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 1991,
+        "added_time": null,
+        "away_score": 0,
+        "home_score": 2
+      },
+      {
+        "type": "card",
+        "minute": 16,
+        "player": "N. Pierozzi",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 28712,
+        "added_time": null
+      },
+      {
+        "type": "goal",
+        "assist": "R. Calafiori",
+        "minute": 14,
+        "player": "R. Orsolini",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 953,
+        "added_time": null,
+        "away_score": 0,
+        "home_score": 1
+      }
+    ]
+  },
+  "commentary": {
+    "event_id": 313045,
+    "status": "finished",
+    "has_play_by_play": false,
+    "commentary": [
+      {
+        "id": "275ba4d537711c8f",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Kick-off: Bologna vs Salernitana.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "1a1797c407049985",
+        "period": 1,
+        "minute": 5,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 953,
+          "name": "R. Orsolini"
+        },
+        "related_player": null,
+        "text": "Attempt missed. R. Orsolini (Bologna), left-footed shot. xG 0.13.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "7e0d9e0bd2a70b93",
+        "period": 1,
+        "minute": 14,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 953,
+          "name": "R. Orsolini"
+        },
+        "related_player": {
+          "id": 446,
+          "name": "R. Calafiori"
+        },
+        "text": "Goal! Bologna 1-0 Salernitana. R. Orsolini (Bologna) scores, assisted by R. Calafiori.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "deb9f83153452bf3",
+        "period": 1,
+        "minute": 16,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 28712,
+          "name": "N. Pierozzi"
+        },
+        "related_player": null,
+        "text": "Yellow card for N. Pierozzi (Salernitana) for foul.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "372c2dca576d4946",
+        "period": 1,
+        "minute": 17,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 116368,
+          "name": "Simy"
+        },
+        "related_player": null,
+        "text": "Attempt saved. Simy (Salernitana), right-footed shot. xG 0.11.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "af51c5aa6b16a1af",
+        "period": 1,
+        "minute": 26,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 964,
+          "name": "C. Lykogiannīs"
+        },
+        "related_player": null,
+        "text": "Attempt missed. C. Lykogiannīs (Bologna), left-footed shot from a free kick. xG 0.06.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "fa9fce813ff1856e",
+        "period": 1,
+        "minute": 29,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 966,
+          "name": "L. Ferguson"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. L. Ferguson (Bologna), right-footed shot. xG 0.05.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8a85abb6a19fd04e",
+        "period": 1,
+        "minute": 33,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 119116,
+          "name": "A. Candreva"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. A. Candreva (Salernitana), right-footed shot from a set piece. xG 0.01.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "a5afc91ac7b8aa8d",
+        "period": 1,
+        "minute": 33,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 46983,
+          "name": "G. Maggiore"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. G. Maggiore (Salernitana), header from a set piece. xG 0.03.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "78dc02583a7ac9a0",
+        "period": 1,
+        "minute": 35,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 964,
+          "name": "C. Lykogiannīs"
+        },
+        "related_player": null,
+        "text": "Attempt missed. C. Lykogiannīs (Bologna), header from a corner. xG 0.05.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ee9d713740bbf058",
+        "period": 1,
+        "minute": 37,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 966,
+          "name": "L. Ferguson"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. L. Ferguson (Bologna), right-footed shot. xG 0.08.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "96cb6bfe7c0a92b1",
+        "period": 1,
+        "minute": 41,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 407,
+          "name": "L. Tchaouna"
+        },
+        "related_player": null,
+        "text": "Attempt missed. L. Tchaouna (Salernitana), left-footed shot. xG 0.01.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "a18a72d09d03b1ca",
+        "period": 1,
+        "minute": 44,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 1991,
+          "name": "A. Saelemaekers"
+        },
+        "related_player": {
+          "id": 4266,
+          "name": "R. Freuler"
+        },
+        "text": "Goal! Bologna 2-0 Salernitana. A. Saelemaekers (Bologna) scores, assisted by R. Freuler.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "ffddcfd30f870d8a",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "2 minutes of added time.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "9f55ab898c1401c5",
+        "period": 1,
+        "minute": 45,
+        "added_time": 1,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 119116,
+          "name": "A. Candreva"
+        },
+        "related_player": null,
+        "text": "Yellow card for A. Candreva (Salernitana) for foul.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8f22f83fcdb42d35",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Half-time. Bologna 2-0 Salernitana.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f4fc89adb0ae903e",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "The second half is under way.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "78ffcf48528f8f54",
+        "period": 2,
+        "minute": 48,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 954,
+          "name": "J. Odgaard"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. J. Odgaard (Bologna), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "4768a335f14a97b9",
+        "period": 2,
+        "minute": 50,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 966,
+          "name": "L. Ferguson"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. L. Ferguson (Bologna), right-footed shot. xG 0.08.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "07783fa2d06ab59d",
+        "period": 2,
+        "minute": 53,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 954,
+          "name": "J. Odgaard"
+        },
+        "related_player": null,
+        "text": "Attempt missed. J. Odgaard (Bologna), left-footed shot. xG 0.04.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "755d2e8e1b67bad6",
+        "period": 2,
+        "minute": 56,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 953,
+          "name": "R. Orsolini"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. R. Orsolini (Bologna), left-footed shot. xG 0.03.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "77536343d92751e5",
+        "period": 2,
+        "minute": 59,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 407,
+          "name": "L. Tchaouna"
+        },
+        "related_player": null,
+        "text": "Attempt missed. L. Tchaouna (Salernitana), left-footed shot. xG 0.03.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "e1f2eaa9f5b45826",
+        "period": 2,
+        "minute": 60,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 28712,
+          "name": "N. Pierozzi"
+        },
+        "related_player": {
+          "id": 59872,
+          "name": "J. Sambia"
+        },
+        "text": "Substitution, Salernitana: J. Sambia comes on for N. Pierozzi.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "07eb5b07affc9b4a",
+        "period": 2,
+        "minute": 60,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 46983,
+          "name": "G. Maggiore"
+        },
+        "related_player": {
+          "id": 1814,
+          "name": "L. Coulibaly"
+        },
+        "text": "Substitution, Salernitana: L. Coulibaly comes on for G. Maggiore.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "066e21005278d49a",
+        "period": 2,
+        "minute": 64,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 953,
+          "name": "R. Orsolini"
+        },
+        "related_player": {
+          "id": 551,
+          "name": "D. Ndoye"
+        },
+        "text": "Substitution, Bologna: D. Ndoye comes on for R. Orsolini.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "b3036d4c97cac529",
+        "period": 2,
+        "minute": 64,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 954,
+          "name": "J. Odgaard"
+        },
+        "related_player": {
+          "id": 1798,
+          "name": "J. Zirkzee"
+        },
+        "text": "Substitution, Bologna: J. Zirkzee comes on for J. Odgaard.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d599019c24f5253e",
+        "period": 2,
+        "minute": 66,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 22024,
+          "name": "M. Pellegrino"
+        },
+        "related_player": {
+          "id": 11591,
+          "name": "E. Vignato"
+        },
+        "text": "Substitution, Salernitana: E. Vignato comes on for M. Pellegrino.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "4407fd62abe3009d",
+        "period": 2,
+        "minute": 66,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2013,
+          "name": "T. Bašić"
+        },
+        "related_player": {
+          "id": 6358,
+          "name": "M. Łęgowski"
+        },
+        "text": "Substitution, Salernitana: M. Łęgowski comes on for T. Bašić.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "956e674c4c446847",
+        "period": 2,
+        "minute": 66,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 551,
+          "name": "D. Ndoye"
+        },
+        "related_player": null,
+        "text": "Attempt missed. D. Ndoye (Bologna), right-footed shot. xG 0.92.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "4bc3740ebd41c79f",
+        "period": 2,
+        "minute": 67,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 119116,
+          "name": "A. Candreva"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. A. Candreva (Salernitana), right-footed shot. xG 0.01.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "30bbf090fad98080",
+        "period": 2,
+        "minute": 74,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 966,
+          "name": "L. Ferguson"
+        },
+        "related_player": {
+          "id": 968,
+          "name": "G. Fabbian"
+        },
+        "text": "Substitution, Bologna: G. Fabbian comes on for L. Ferguson.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "272746add2be686c",
+        "period": 2,
+        "minute": 74,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 4266,
+          "name": "R. Freuler"
+        },
+        "related_player": {
+          "id": 14046,
+          "name": "K. Urbański"
+        },
+        "text": "Substitution, Bologna: K. Urbański comes on for R. Freuler.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "164ba65a5754e6ee",
+        "period": 2,
+        "minute": 76,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1798,
+          "name": "J. Zirkzee"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. J. Zirkzee (Bologna), left-footed shot. xG 0.05.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "cf2810c86ac8688c",
+        "period": 2,
+        "minute": 77,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 407,
+          "name": "L. Tchaouna"
+        },
+        "related_player": null,
+        "text": "Yellow card for L. Tchaouna (Salernitana) for argument.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "0dde4e478e5e6437",
+        "period": 2,
+        "minute": 80,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 119116,
+          "name": "A. Candreva"
+        },
+        "related_player": null,
+        "text": "Attempt saved. A. Candreva (Salernitana), right-footed shot. xG 0.41.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "c8edd706908e0d00",
+        "period": 2,
+        "minute": 83,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 2832,
+          "name": "S. Posch"
+        },
+        "related_player": {
+          "id": 965,
+          "name": "L. De Silvestri"
+        },
+        "text": "Substitution, Bologna: L. De Silvestri comes on for S. Posch.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8cf10b2cb59a1c21",
+        "period": 2,
+        "minute": 83,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 119259,
+          "name": "K. Manolas"
+        },
+        "related_player": {
+          "id": 116056,
+          "name": "J. Boateng"
+        },
+        "text": "Substitution, Salernitana: J. Boateng comes on for K. Manolas.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "91c2e3c9cd27e6d3",
+        "period": 2,
+        "minute": 87,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 59872,
+          "name": "J. Sambia"
+        },
+        "related_player": null,
+        "text": "Attempt missed. J. Sambia (Salernitana), right-footed shot. xG 0.01.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d48cecdd027b4953",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "4 minutes of added time.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f3c1eac137d17591",
+        "period": 2,
+        "minute": 90,
+        "added_time": 2,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 964,
+          "name": "C. Lykogiannīs"
+        },
+        "related_player": {
+          "id": 1991,
+          "name": "A. Saelemaekers"
+        },
+        "text": "Goal! Bologna 3-0 Salernitana. C. Lykogiannīs (Bologna) scores, assisted by A. Saelemaekers.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "ca4c3daa465d6603",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Full-time. Bologna 3-0 Salernitana.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": true
+      }
+    ]
+  },
+  "heatmaps": {
+    "event_id": 313045,
+    "count": 0,
+    "heatmaps": []
+  },
+  "availability": {
+    "event_id": 313045,
+    "status": "finished",
+    "lineup_status": "confirmed",
+    "available": {
+      "stats": true,
+      "lineups": true,
+      "incidents": true,
+      "shotmap": true,
+      "xg": true,
+      "momentum": true,
+      "average_positions": true,
+      "player_stats": true,
+      "prediction": false,
+      "broadcasts": false
+    },
+    "stat_keys": [
+      "accurate_passes",
+      "aerial_duels",
+      "ball_possession",
+      "big_chances",
+      "big_chances_missed",
+      "blocked_shots",
+      "clearances",
+      "corner_kicks",
+      "crosses",
+      "dispossessed",
+      "dribbles",
+      "duels",
+      "expected_goals",
+      "expected_goals_on_target",
+      "final_third_entries",
+      "fouled_in_final_third",
+      "fouls",
+      "free_kicks",
+      "goal_kicks",
+      "goalkeeper_saves",
+      "goals_prevented",
+      "ground_duels",
+      "interceptions",
+      "long_balls",
+      "offsides",
+      "pass_accuracy_pct",
+      "passes",
+      "recoveries",
+      "red_cards",
+      "shots_inside_box",
+      "shots_off_target",
+      "shots_on_target",
+      "shots_outside_box",
+      "tackles",
+      "tackles_won",
+      "through_balls",
+      "throw_ins",
+      "total_saves",
+      "total_shots",
+      "total_tackles",
+      "xg",
+      "yellow_cards"
+    ]
+  },
+  "route_status": {
+    "incidents": "http_ok",
+    "commentary": "http_ok",
+    "heatmaps": "http_ok",
+    "availability": "http_ok"
+  },
+  "event_detail": {
+    "id": 313045,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 66,
+    "home_team": "Bologna",
+    "away_team_id": 1284,
+    "away_team": "Salernitana",
+    "home_coach_id": 457,
+    "away_coach_id": 4677,
+    "home_coach": {
+      "id": 457,
+      "name": "Raffaele Palladino",
+      "short_name": "R. Palladino",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-4-3",
+      "pressing_intensity": 0.564,
+      "defensive_line": "mid",
+      "top_styles": [
+        "tiki_taka",
+        "false_9"
+      ]
+    },
+    "away_coach": {
+      "id": 4677,
+      "name": "Vito di Bari",
+      "short_name": "V. d. Bari",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-4-2-1",
+      "pressing_intensity": 0.465,
+      "defensive_line": "high",
+      "top_styles": [
+        "cross_pray",
+        "wing_play"
+      ]
+    },
+    "referee_id": 2399,
+    "venue_id": 66,
+    "event_date": "2024-04-01T10:30:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 30,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 30",
+    "period": "",
+    "current_minute": 94,
+    "period_started_at": null,
+    "home_score": 3,
+    "away_score": 0,
+    "home_score_ht": 2,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "websocket_plus": false,
+  "live_websocket": false,
+  "data_quality_note": "Incidents/commentary are event timelines. Heatmaps are player touch coordinates only. They must not be interpreted as pass or ball-recovery action coordinates."
+}

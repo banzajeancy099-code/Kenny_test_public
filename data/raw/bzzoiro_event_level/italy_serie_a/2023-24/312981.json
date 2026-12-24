@@ -1,0 +1,1393 @@
+{
+  "collection_status": "experimental_raw_capture",
+  "source": "Bzzoiro Football API v2",
+  "event_id": 312981,
+  "season": "2023-24",
+  "collected_at_utc": "2026-12-24T20:52:47.970943+00:00",
+  "fixture": {
+    "id": 312981,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 67,
+    "home_team": "Cagliari",
+    "away_team_id": 70,
+    "away_team": "Lazio",
+    "home_coach_id": 236,
+    "away_coach_id": 1896,
+    "home_coach": {
+      "id": 236,
+      "name": "Fabio Pisacane",
+      "short_name": "F. Pisacane",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-5-2",
+      "pressing_intensity": 0.354,
+      "defensive_line": "mid",
+      "top_styles": [
+        "park_the_bus",
+        "terrorist_fb"
+      ]
+    },
+    "away_coach": {
+      "id": 1896,
+      "name": "Gennaro Gattuso",
+      "short_name": "G. Gattuso",
+      "country": "Italy",
+      "tactical_profile": "attacking",
+      "preferred_formation": "4-3-3",
+      "pressing_intensity": 0.5,
+      "defensive_line": "mid",
+      "top_styles": [
+        "tiki_taka",
+        "ball_dominant"
+      ]
+    },
+    "referee_id": 2259,
+    "venue_id": 67,
+    "event_date": "2024-02-10T14:00:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 24,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 24",
+    "period": "",
+    "current_minute": 95,
+    "period_started_at": null,
+    "home_score": 1,
+    "away_score": 3,
+    "home_score_ht": 0,
+    "away_score_ht": 1,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "incidents": {
+    "event_id": 312981,
+    "incidents": [
+      {
+        "text": "FT",
+        "type": "period",
+        "minute": 90,
+        "is_live": false,
+        "away_score": 3,
+        "home_score": 1
+      },
+      {
+        "type": "card",
+        "minute": 90,
+        "player": "M. Vecino",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 2012,
+        "added_time": 2
+      },
+      {
+        "type": "injuryTime",
+        "length": 5,
+        "minute": 90
+      },
+      {
+        "type": "substitution",
+        "minute": 84,
+        "is_home": false,
+        "player_in": "Pedro",
+        "added_time": null,
+        "player_out": "G. Isaksen",
+        "player_in_id": 2019,
+        "player_out_id": 2014
+      },
+      {
+        "type": "substitution",
+        "minute": 78,
+        "is_home": false,
+        "player_in": "D. Kamada",
+        "added_time": null,
+        "player_out": "D. Cataldi",
+        "player_in_id": 430,
+        "player_out_id": 3833
+      },
+      {
+        "type": "substitution",
+        "minute": 74,
+        "is_home": true,
+        "player_in": "L. Pavoletti",
+        "added_time": null,
+        "player_out": "G. Lapadula",
+        "player_in_id": 2220,
+        "player_out_id": 29496
+      },
+      {
+        "type": "substitution",
+        "minute": 73,
+        "is_home": true,
+        "player_in": "M. Wieteska",
+        "added_time": null,
+        "player_out": "Y. Mina",
+        "player_in_id": 7146,
+        "player_out_id": 3921
+      },
+      {
+        "type": "card",
+        "minute": 67,
+        "player": "A. Romagnoli",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 2009,
+        "added_time": null
+      },
+      {
+        "type": "goal",
+        "assist": "M. Vecino",
+        "minute": 65,
+        "player": "F. Anderson",
+        "is_home": false,
+        "goal_type": "regular",
+        "player_id": 3624,
+        "added_time": null,
+        "away_score": 3,
+        "home_score": 1
+      },
+      {
+        "type": "substitution",
+        "minute": 63,
+        "is_home": true,
+        "player_in": "T. Augello",
+        "added_time": null,
+        "player_out": "A. Obert",
+        "player_in_id": 28710,
+        "player_out_id": 2206
+      },
+      {
+        "type": "substitution",
+        "minute": 62,
+        "is_home": false,
+        "player_in": "T. Castellanos",
+        "added_time": null,
+        "player_out": "C. Immobile",
+        "player_in_id": 2018,
+        "player_out_id": 4903
+      },
+      {
+        "type": "substitution",
+        "minute": 62,
+        "is_home": false,
+        "player_in": "M. Vecino",
+        "added_time": null,
+        "player_out": "L. Alberto",
+        "player_in_id": 2012,
+        "player_out_id": 68496
+      },
+      {
+        "type": "card",
+        "minute": 52,
+        "player": "A. Makoumbou",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 5729,
+        "added_time": null
+      },
+      {
+        "type": "goal",
+        "assist": "Z. Luvumbo",
+        "minute": 51,
+        "player": "G. Gaetano",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 2212,
+        "added_time": null,
+        "away_score": 2,
+        "home_score": 1
+      },
+      {
+        "type": "goal",
+        "minute": 49,
+        "player": "C. Immobile",
+        "is_home": false,
+        "goal_type": "regular",
+        "player_id": 4903,
+        "added_time": null,
+        "away_score": 2,
+        "home_score": 0
+      },
+      {
+        "type": "substitution",
+        "minute": 46,
+        "is_home": true,
+        "player_in": "Z. Luvumbo",
+        "added_time": null,
+        "player_out": "N. Viola",
+        "player_in_id": 2221,
+        "player_out_id": 64289
+      },
+      {
+        "type": "substitution",
+        "minute": 46,
+        "is_home": true,
+        "player_in": "A. Dossena",
+        "added_time": null,
+        "player_out": "P. Azzi",
+        "player_in_id": 8383,
+        "player_out_id": 28566
+      },
+      {
+        "text": "HT",
+        "type": "period",
+        "minute": 45,
+        "is_live": false,
+        "away_score": 1,
+        "home_score": 0
+      },
+      {
+        "type": "card",
+        "minute": 45,
+        "player": "C. Immobile",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 4903,
+        "added_time": 1
+      },
+      {
+        "type": "injuryTime",
+        "length": 1,
+        "minute": 45
+      },
+      {
+        "type": "goal",
+        "minute": 26,
+        "player": "A. Deiola",
+        "is_home": false,
+        "goal_type": "ownGoal",
+        "player_id": 2200,
+        "added_time": null,
+        "away_score": 1,
+        "home_score": 0
+      },
+      {
+        "type": "card",
+        "minute": 0,
+        "player": "S. Aresti",
+        "reason": "Violent conduct",
+        "is_home": true,
+        "card_type": "red",
+        "player_id": 119209,
+        "added_time": null
+      }
+    ]
+  },
+  "commentary": {
+    "event_id": 312981,
+    "status": "finished",
+    "has_play_by_play": false,
+    "commentary": [
+      {
+        "id": "275ba4d537711c8f",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Kick-off: Cagliari vs Lazio.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "1bb58c58b242e44d",
+        "period": 1,
+        "minute": 0,
+        "added_time": null,
+        "second": null,
+        "type": "red_card",
+        "team": "home",
+        "player": {
+          "id": 119209,
+          "name": "S. Aresti"
+        },
+        "related_player": null,
+        "text": "Red card! S. Aresti (Cagliari) is sent off for violent conduct.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "74cfbccd93827010",
+        "period": 1,
+        "minute": 7,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 4903,
+          "name": "C. Immobile"
+        },
+        "related_player": null,
+        "text": "Attempt saved. C. Immobile (Lazio), right-footed shot. xG 0.18.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "88a1f813c4b4ab0d",
+        "period": 1,
+        "minute": 8,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 3833,
+          "name": "D. Cataldi"
+        },
+        "related_player": null,
+        "text": "Attempt missed. D. Cataldi (Lazio), left-footed shot from a corner. xG 0.01.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "abf695da25971857",
+        "period": 1,
+        "minute": 18,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 3833,
+          "name": "D. Cataldi"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. D. Cataldi (Lazio), right-footed shot from a corner. xG 0.01.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "a85ec23c72c0f4c6",
+        "period": 1,
+        "minute": 19,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 68496,
+          "name": "L. Alberto"
+        },
+        "related_player": null,
+        "text": "Attempt missed. L. Alberto (Lazio), right-footed shot. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "a2c045197c920df8",
+        "period": 1,
+        "minute": 19,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 64289,
+          "name": "N. Viola"
+        },
+        "related_player": null,
+        "text": "Attempt saved. N. Viola (Cagliari), left-footed shot. xG 0.06.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "7724a1e6729fc89b",
+        "period": 1,
+        "minute": 21,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 2014,
+          "name": "G. Isaksen"
+        },
+        "related_player": null,
+        "text": "Attempt saved. G. Isaksen (Lazio), left-footed shot on the counter. xG 0.10.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "13f46e84457a9192",
+        "period": 1,
+        "minute": 26,
+        "added_time": null,
+        "second": null,
+        "type": "own_goal",
+        "team": "away",
+        "player": {
+          "id": 2200,
+          "name": "A. Deiola"
+        },
+        "related_player": null,
+        "text": "Goal! Cagliari 0-1 Lazio. Own goal by A. Deiola.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "9894c397a8724f49",
+        "period": 1,
+        "minute": 44,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 68496,
+          "name": "L. Alberto"
+        },
+        "related_player": null,
+        "text": "Attempt missed. L. Alberto (Lazio), right-footed shot. xG 0.05.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "ffddcfd30f870d8a",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "1 minute of added time.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "fbe78341cc636386",
+        "period": 1,
+        "minute": 45,
+        "added_time": 1,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 4903,
+          "name": "C. Immobile"
+        },
+        "related_player": null,
+        "text": "Yellow card for C. Immobile (Lazio) for foul.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "da0679cdb762717a",
+        "period": 1,
+        "minute": 45,
+        "added_time": 2,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 28566,
+          "name": "P. Azzi"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. P. Azzi (Cagliari), right-footed shot from a set piece. xG 0.06.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "7a7e31b9d27d6f18",
+        "period": 1,
+        "minute": 45,
+        "added_time": 2,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 29496,
+          "name": "G. Lapadula"
+        },
+        "related_player": null,
+        "text": "Attempt saved. G. Lapadula (Cagliari), header from a set piece. xG 0.26.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "8f22f83fcdb42d35",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Half-time. Cagliari 0-1 Lazio.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "f4fc89adb0ae903e",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "The second half is under way.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "ba28b8861b7b22bc",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 64289,
+          "name": "N. Viola"
+        },
+        "related_player": {
+          "id": 2221,
+          "name": "Z. Luvumbo"
+        },
+        "text": "Substitution, Cagliari: Z. Luvumbo comes on for N. Viola.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "9688a6bfa99cab47",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 28566,
+          "name": "P. Azzi"
+        },
+        "related_player": {
+          "id": 8383,
+          "name": "A. Dossena"
+        },
+        "text": "Substitution, Cagliari: A. Dossena comes on for P. Azzi.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "dbf732b7145aee29",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 5729,
+          "name": "A. Makoumbou"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Makoumbou (Cagliari), left-footed shot. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "e98b76e6ca8e9c23",
+        "period": 2,
+        "minute": 47,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 8135,
+          "name": "N. Nandez"
+        },
+        "related_player": null,
+        "text": "Attempt missed. N. Nandez (Cagliari), right-footed shot. xG 0.14.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "d331ccdea1336354",
+        "period": 2,
+        "minute": 49,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "away",
+        "player": {
+          "id": 4903,
+          "name": "C. Immobile"
+        },
+        "related_player": null,
+        "text": "Goal! Cagliari 0-2 Lazio. C. Immobile (Lazio) scores.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": true
+      },
+      {
+        "id": "b18ca2d7b07bc52b",
+        "period": 2,
+        "minute": 49,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 2014,
+          "name": "G. Isaksen"
+        },
+        "related_player": null,
+        "text": "Attempt saved. G. Isaksen (Lazio), left-footed shot. xG 0.07.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "fe64bc382746af92",
+        "period": 2,
+        "minute": 51,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 2212,
+          "name": "G. Gaetano"
+        },
+        "related_player": {
+          "id": null,
+          "name": "Z. Luvumbo"
+        },
+        "text": "Goal! Cagliari 1-2 Lazio. G. Gaetano (Cagliari) scores, assisted by Z. Luvumbo.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": true
+      },
+      {
+        "id": "7dfe34aadfa2b195",
+        "period": 2,
+        "minute": 52,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 5729,
+          "name": "A. Makoumbou"
+        },
+        "related_player": null,
+        "text": "Yellow card for A. Makoumbou (Cagliari) for foul.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "35986b92db821f7b",
+        "period": 2,
+        "minute": 54,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 4903,
+          "name": "C. Immobile"
+        },
+        "related_player": null,
+        "text": "Attempt missed. C. Immobile (Lazio), right-footed shot. xG 0.46.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "96a49f5f5dcff2ba",
+        "period": 2,
+        "minute": 58,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 68496,
+          "name": "L. Alberto"
+        },
+        "related_player": null,
+        "text": "Attempt missed. L. Alberto (Lazio), right-footed shot. xG 0.05.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "89f0bed3f9a3b7be",
+        "period": 2,
+        "minute": 60,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 5729,
+          "name": "A. Makoumbou"
+        },
+        "related_player": null,
+        "text": "Attempt saved. A. Makoumbou (Cagliari), right-footed shot. xG 0.06.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "41bf27252ac2a2b4",
+        "period": 2,
+        "minute": 60,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 2199,
+          "name": "G. Zappa"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. G. Zappa (Cagliari), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "4dc94f75a22d6ada",
+        "period": 2,
+        "minute": 61,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 2212,
+          "name": "G. Gaetano"
+        },
+        "related_player": null,
+        "text": "Attempt saved. G. Gaetano (Cagliari), right-footed shot from a corner. xG 0.01.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "3ac817aba93dfed4",
+        "period": 2,
+        "minute": 62,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 4903,
+          "name": "C. Immobile"
+        },
+        "related_player": {
+          "id": 2018,
+          "name": "T. Castellanos"
+        },
+        "text": "Substitution, Lazio: T. Castellanos comes on for C. Immobile.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "a4df769c08b6325c",
+        "period": 2,
+        "minute": 62,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 68496,
+          "name": "L. Alberto"
+        },
+        "related_player": {
+          "id": 2012,
+          "name": "M. Vecino"
+        },
+        "text": "Substitution, Lazio: M. Vecino comes on for L. Alberto.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "898f54835942b4f9",
+        "period": 2,
+        "minute": 63,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 2206,
+          "name": "A. Obert"
+        },
+        "related_player": {
+          "id": 28710,
+          "name": "T. Augello"
+        },
+        "text": "Substitution, Cagliari: T. Augello comes on for A. Obert.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "193fdac3a4b7faab",
+        "period": 2,
+        "minute": 65,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "away",
+        "player": {
+          "id": 3624,
+          "name": "F. Anderson"
+        },
+        "related_player": {
+          "id": null,
+          "name": "M. Vecino"
+        },
+        "text": "Goal! Cagliari 1-3 Lazio. F. Anderson (Lazio) scores, assisted by M. Vecino.",
+        "score": {
+          "home": 1,
+          "away": 3
+        },
+        "important": true
+      },
+      {
+        "id": "91aea40765b1dc7d",
+        "period": 2,
+        "minute": 67,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 2009,
+          "name": "A. Romagnoli"
+        },
+        "related_player": null,
+        "text": "Yellow card for A. Romagnoli (Lazio) for foul.",
+        "score": {
+          "home": 1,
+          "away": 3
+        },
+        "important": false
+      },
+      {
+        "id": "d487c1475d8da395",
+        "period": 2,
+        "minute": 73,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 3921,
+          "name": "Y. Mina"
+        },
+        "related_player": {
+          "id": 7146,
+          "name": "M. Wieteska"
+        },
+        "text": "Substitution, Cagliari: M. Wieteska comes on for Y. Mina.",
+        "score": {
+          "home": 1,
+          "away": 3
+        },
+        "important": false
+      },
+      {
+        "id": "5917a91c08e3043b",
+        "period": 2,
+        "minute": 73,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 2212,
+          "name": "G. Gaetano"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. G. Gaetano (Cagliari), right-footed shot from a corner. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 3
+        },
+        "important": false
+      },
+      {
+        "id": "4228ce9d331bcacd",
+        "period": 2,
+        "minute": 73,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 2221,
+          "name": "Z. Luvumbo"
+        },
+        "related_player": null,
+        "text": "Attempt saved. Z. Luvumbo (Cagliari), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 3
+        },
+        "important": false
+      },
+      {
+        "id": "9c8218fcccb78f65",
+        "period": 2,
+        "minute": 74,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 29496,
+          "name": "G. Lapadula"
+        },
+        "related_player": {
+          "id": 2220,
+          "name": "L. Pavoletti"
+        },
+        "text": "Substitution, Cagliari: L. Pavoletti comes on for G. Lapadula.",
+        "score": {
+          "home": 1,
+          "away": 3
+        },
+        "important": false
+      },
+      {
+        "id": "d71a1de2b4dfef00",
+        "period": 2,
+        "minute": 74,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 28710,
+          "name": "T. Augello"
+        },
+        "related_player": null,
+        "text": "Attempt missed. T. Augello (Cagliari), left-footed shot. xG 0.03.",
+        "score": {
+          "home": 1,
+          "away": 3
+        },
+        "important": false
+      },
+      {
+        "id": "d1bf7e68f612d366",
+        "period": 2,
+        "minute": 78,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 3833,
+          "name": "D. Cataldi"
+        },
+        "related_player": {
+          "id": 430,
+          "name": "D. Kamada"
+        },
+        "text": "Substitution, Lazio: D. Kamada comes on for D. Cataldi.",
+        "score": {
+          "home": 1,
+          "away": 3
+        },
+        "important": false
+      },
+      {
+        "id": "fe5ab634f959c964",
+        "period": 2,
+        "minute": 79,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 7146,
+          "name": "M. Wieteska"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Wieteska (Cagliari), header from a corner. xG 0.05.",
+        "score": {
+          "home": 1,
+          "away": 3
+        },
+        "important": false
+      },
+      {
+        "id": "ba564e9238c25539",
+        "period": 2,
+        "minute": 84,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2014,
+          "name": "G. Isaksen"
+        },
+        "related_player": {
+          "id": 2019,
+          "name": "Pedro"
+        },
+        "text": "Substitution, Lazio: Pedro comes on for G. Isaksen.",
+        "score": {
+          "home": 1,
+          "away": 3
+        },
+        "important": false
+      },
+      {
+        "id": "23ff925383fb62ae",
+        "period": 2,
+        "minute": 85,
+        "added_time": null,
+        "second": null,
+        "type": "shot_post",
+        "team": "away",
+        "player": {
+          "id": 430,
+          "name": "D. Kamada"
+        },
+        "related_player": null,
+        "text": "Off the woodwork! D. Kamada (Lazio), right-footed shot. xG 0.18.",
+        "score": {
+          "home": 1,
+          "away": 3
+        },
+        "important": false
+      },
+      {
+        "id": "d48cecdd027b4953",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "5 minutes of added time.",
+        "score": {
+          "home": 1,
+          "away": 3
+        },
+        "important": false
+      },
+      {
+        "id": "e5db06bc119214fe",
+        "period": 2,
+        "minute": 90,
+        "added_time": 2,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 2012,
+          "name": "M. Vecino"
+        },
+        "related_player": null,
+        "text": "Yellow card for M. Vecino (Lazio) for foul.",
+        "score": {
+          "home": 1,
+          "away": 3
+        },
+        "important": false
+      },
+      {
+        "id": "ca4c3daa465d6603",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Full-time. Cagliari 1-3 Lazio.",
+        "score": {
+          "home": 1,
+          "away": 3
+        },
+        "important": true
+      }
+    ]
+  },
+  "heatmaps": {
+    "event_id": 312981,
+    "count": 0,
+    "heatmaps": []
+  },
+  "availability": {
+    "event_id": 312981,
+    "status": "finished",
+    "lineup_status": "confirmed",
+    "available": {
+      "stats": true,
+      "lineups": true,
+      "incidents": true,
+      "shotmap": true,
+      "xg": true,
+      "momentum": true,
+      "average_positions": true,
+      "player_stats": true,
+      "prediction": false,
+      "broadcasts": false
+    },
+    "stat_keys": [
+      "accurate_passes",
+      "aerial_duels",
+      "ball_possession",
+      "big_chances",
+      "big_chances_missed",
+      "big_chances_scored",
+      "blocked_shots",
+      "clearances",
+      "corner_kicks",
+      "crosses",
+      "dispossessed",
+      "dribbles",
+      "duels",
+      "expected_goals",
+      "expected_goals_on_target",
+      "final_third_entries",
+      "fouled_in_final_third",
+      "fouls",
+      "free_kicks",
+      "goal_kicks",
+      "goalkeeper_saves",
+      "goals_prevented",
+      "ground_duels",
+      "hit_woodwork",
+      "interceptions",
+      "long_balls",
+      "offsides",
+      "pass_accuracy_pct",
+      "passes",
+      "recoveries",
+      "red_cards",
+      "shots_inside_box",
+      "shots_off_target",
+      "shots_on_target",
+      "shots_outside_box",
+      "tackles",
+      "tackles_won",
+      "through_balls",
+      "throw_ins",
+      "total_saves",
+      "total_shots",
+      "total_tackles",
+      "xg",
+      "yellow_cards"
+    ]
+  },
+  "route_status": {
+    "incidents": "http_ok",
+    "commentary": "http_ok",
+    "heatmaps": "http_ok",
+    "availability": "http_ok"
+  },
+  "event_detail": {
+    "id": 312981,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 67,
+    "home_team": "Cagliari",
+    "away_team_id": 70,
+    "away_team": "Lazio",
+    "home_coach_id": 236,
+    "away_coach_id": 1896,
+    "home_coach": {
+      "id": 236,
+      "name": "Fabio Pisacane",
+      "short_name": "F. Pisacane",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-5-2",
+      "pressing_intensity": 0.354,
+      "defensive_line": "mid",
+      "top_styles": [
+        "park_the_bus",
+        "terrorist_fb"
+      ]
+    },
+    "away_coach": {
+      "id": 1896,
+      "name": "Gennaro Gattuso",
+      "short_name": "G. Gattuso",
+      "country": "Italy",
+      "tactical_profile": "attacking",
+      "preferred_formation": "4-3-3",
+      "pressing_intensity": 0.5,
+      "defensive_line": "mid",
+      "top_styles": [
+        "tiki_taka",
+        "ball_dominant"
+      ]
+    },
+    "referee_id": 2259,
+    "venue_id": 67,
+    "event_date": "2024-02-10T14:00:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 24,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 24",
+    "period": "",
+    "current_minute": 95,
+    "period_started_at": null,
+    "home_score": 1,
+    "away_score": 3,
+    "home_score_ht": 0,
+    "away_score_ht": 1,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "websocket_plus": false,
+  "live_websocket": false,
+  "data_quality_note": "Incidents/commentary are event timelines. Heatmaps are player touch coordinates only. They must not be interpreted as pass or ball-recovery action coordinates."
+}

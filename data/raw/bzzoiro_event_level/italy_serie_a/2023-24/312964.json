@@ -1,0 +1,1497 @@
+{
+  "collection_status": "experimental_raw_capture",
+  "source": "Bzzoiro Football API v2",
+  "event_id": 312964,
+  "season": "2023-24",
+  "collected_at_utc": "2026-12-24T20:51:26.005366+00:00",
+  "fixture": {
+    "id": 312964,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 59,
+    "home_team": "Genoa",
+    "away_team_id": 60,
+    "away_team": "Lecce",
+    "home_coach_id": null,
+    "away_coach_id": null,
+    "home_coach": null,
+    "away_coach": null,
+    "referee_id": null,
+    "venue_id": 59,
+    "event_date": "2024-01-28T11:30:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 22,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 22",
+    "period": "",
+    "current_minute": 94,
+    "period_started_at": null,
+    "home_score": 2,
+    "away_score": 1,
+    "home_score_ht": 0,
+    "away_score_ht": 1,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "incidents": {
+    "event_id": 312964,
+    "incidents": [
+      {
+        "text": "FT",
+        "type": "period",
+        "minute": 90,
+        "is_live": false,
+        "away_score": 1,
+        "home_score": 2
+      },
+      {
+        "type": "card",
+        "minute": 90,
+        "player": "Y. Ramadani",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 1813,
+        "added_time": 5
+      },
+      {
+        "type": "substitution",
+        "minute": 90,
+        "is_home": true,
+        "player_in": "A. Matturro",
+        "added_time": 4,
+        "player_out": "A. Vogliacco",
+        "player_in_id": 2114,
+        "player_out_id": 3281
+      },
+      {
+        "type": "substitution",
+        "minute": 90,
+        "is_home": false,
+        "player_in": "S. Pierotti",
+        "added_time": 1,
+        "player_out": "A. Gallo",
+        "player_in_id": 1815,
+        "player_out_id": 1812
+      },
+      {
+        "type": "substitution",
+        "minute": 90,
+        "is_home": false,
+        "player_in": "J. González",
+        "added_time": null,
+        "player_out": "M. Kaba",
+        "player_in_id": 118908,
+        "player_out_id": 1821
+      },
+      {
+        "type": "substitution",
+        "minute": 90,
+        "is_home": true,
+        "player_in": "E. Bohinen",
+        "added_time": null,
+        "player_out": "M. Retegui",
+        "player_in_id": 29739,
+        "player_out_id": 8140
+      },
+      {
+        "type": "injuryTime",
+        "length": 4,
+        "minute": 90
+      },
+      {
+        "type": "goal",
+        "assist": "M. Retegui",
+        "minute": 76,
+        "player": "C. Ekuban",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 2599,
+        "added_time": null,
+        "away_score": 1,
+        "home_score": 2
+      },
+      {
+        "type": "substitution",
+        "minute": 73,
+        "is_home": false,
+        "player_in": "H. Rafia",
+        "added_time": null,
+        "player_out": "R. Oudin",
+        "player_in_id": 4909,
+        "player_out_id": 47905
+      },
+      {
+        "type": "goal",
+        "minute": 70,
+        "player": "M. Retegui",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 8140,
+        "added_time": null,
+        "away_score": 1,
+        "home_score": 1
+      },
+      {
+        "type": "substitution",
+        "minute": 64,
+        "is_home": false,
+        "player_in": "R. Piccoli",
+        "added_time": null,
+        "player_out": "N. Krstović",
+        "player_in_id": 1331,
+        "player_out_id": 1311
+      },
+      {
+        "type": "substitution",
+        "minute": 64,
+        "is_home": false,
+        "player_in": "L. Banda",
+        "added_time": null,
+        "player_out": "N. Sansone",
+        "player_in_id": 1817,
+        "player_out_id": 98486
+      },
+      {
+        "type": "card",
+        "minute": 57,
+        "player": "N. Krstović",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 1311,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 46,
+        "is_home": true,
+        "player_in": "S. Sabelli",
+        "added_time": null,
+        "player_out": "M. Thorsby",
+        "player_in_id": 2601,
+        "player_out_id": 2595
+      },
+      {
+        "type": "substitution",
+        "minute": 46,
+        "is_home": true,
+        "player_in": "C. Ekuban",
+        "added_time": null,
+        "player_out": "D. Spence",
+        "player_in_id": 2599,
+        "player_out_id": 735
+      },
+      {
+        "text": "HT",
+        "type": "period",
+        "minute": 45,
+        "is_live": false,
+        "away_score": 1,
+        "home_score": 0
+      },
+      {
+        "type": "goal",
+        "assist": "V. Gendrey",
+        "minute": 31,
+        "player": "N. Krstović",
+        "is_home": false,
+        "goal_type": "regular",
+        "player_id": 1311,
+        "added_time": null,
+        "away_score": 1,
+        "home_score": 0
+      },
+      {
+        "type": "penalty_missed",
+        "minute": 18,
+        "player": "N. Krstović",
+        "reason": "saved",
+        "is_home": false,
+        "player_id": 1311,
+        "added_time": null
+      },
+      {
+        "type": "card",
+        "minute": 0,
+        "player": "A. Gilardino",
+        "reason": "Argument",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": null,
+        "added_time": null,
+        "is_manager": true
+      }
+    ]
+  },
+  "commentary": {
+    "event_id": 312964,
+    "status": "finished",
+    "has_play_by_play": false,
+    "commentary": [
+      {
+        "id": "275ba4d537711c8f",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Kick-off: Genoa vs Lecce.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "5cb4ab733a0ba2a9",
+        "period": 1,
+        "minute": 0,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": null,
+          "name": "A. Gilardino"
+        },
+        "related_player": null,
+        "text": "Yellow card for A. Gilardino (Genoa) for argument.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "7880d44853ec6cee",
+        "period": 1,
+        "minute": 6,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 2558,
+          "name": "P. Almqvist"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. P. Almqvist (Lecce), right-footed shot from a corner. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "b5ffa06a317bde9e",
+        "period": 1,
+        "minute": 8,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 8140,
+          "name": "M. Retegui"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. M. Retegui (Genoa), right-footed shot. xG 0.10.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "a8c4e54f86822787",
+        "period": 1,
+        "minute": 10,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 8140,
+          "name": "M. Retegui"
+        },
+        "related_player": null,
+        "text": "Attempt saved. M. Retegui (Genoa), right-footed shot. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "07ef30e5298f2de6",
+        "period": 1,
+        "minute": 14,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 972,
+          "name": "F. Baschirotto"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. F. Baschirotto (Lecce), header from a corner. xG 0.07.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "474703c91c0fd42e",
+        "period": 1,
+        "minute": 16,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2593,
+          "name": "R. Malinovskyi"
+        },
+        "related_player": null,
+        "text": "Attempt missed. R. Malinovskyi (Genoa), left-footed shot from a free kick. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "cf9e97f08c8a34c8",
+        "period": 1,
+        "minute": 18,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 972,
+          "name": "F. Baschirotto"
+        },
+        "related_player": null,
+        "text": "Attempt missed. F. Baschirotto (Lecce), left-footed shot from a set piece. xG 0.27.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "405e6fcd8a50e1fb",
+        "period": 1,
+        "minute": 18,
+        "added_time": null,
+        "second": null,
+        "type": "penalty_missed",
+        "team": "away",
+        "player": {
+          "id": 1311,
+          "name": "N. Krstović"
+        },
+        "related_player": null,
+        "text": "Penalty missed! N. Krstović (Lecce), saved.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "4071f301d6126512",
+        "period": 1,
+        "minute": 20,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 28721,
+          "name": "M. Bani"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Bani (Genoa), header from a corner. xG 0.16.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "aae8c927474fceb6",
+        "period": 1,
+        "minute": 24,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 2393,
+          "name": "V. Gendrey"
+        },
+        "related_player": null,
+        "text": "Attempt missed. V. Gendrey (Lecce), right-footed shot from a corner. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "e02186d4d0c70d13",
+        "period": 1,
+        "minute": 30,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2593,
+          "name": "R. Malinovskyi"
+        },
+        "related_player": null,
+        "text": "Attempt missed. R. Malinovskyi (Genoa), left-footed shot. xG 0.01.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "e8299df5a02c9e56",
+        "period": 1,
+        "minute": 31,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "away",
+        "player": {
+          "id": 1311,
+          "name": "N. Krstović"
+        },
+        "related_player": {
+          "id": 2393,
+          "name": "V. Gendrey"
+        },
+        "text": "Goal! Genoa 0-1 Lecce. N. Krstović (Lecce) scores, assisted by V. Gendrey.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "b3277f19e834ac07",
+        "period": 1,
+        "minute": 35,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 47905,
+          "name": "R. Oudin"
+        },
+        "related_player": null,
+        "text": "Attempt saved. R. Oudin (Lecce), left-footed shot from a free kick. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "1abb58e713044447",
+        "period": 1,
+        "minute": 37,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 1821,
+          "name": "M. Kaba"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Kaba (Lecce), left-footed shot. xG 0.11.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "6eca9b984562801e",
+        "period": 1,
+        "minute": 37,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 2558,
+          "name": "P. Almqvist"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. P. Almqvist (Lecce), right-footed shot. xG 0.13.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "d91071361449cd43",
+        "period": 1,
+        "minute": 44,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 1812,
+          "name": "A. Gallo"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Gallo (Lecce), left-footed shot from a corner. xG 0.01.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "8f22f83fcdb42d35",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Half-time. Genoa 0-1 Lecce.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "f4fc89adb0ae903e",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "The second half is under way.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "be720aaeb80b38c2",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 2595,
+          "name": "M. Thorsby"
+        },
+        "related_player": {
+          "id": 2601,
+          "name": "S. Sabelli"
+        },
+        "text": "Substitution, Genoa: S. Sabelli comes on for M. Thorsby.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "6cab5da9fe5c94c2",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 735,
+          "name": "D. Spence"
+        },
+        "related_player": {
+          "id": 2599,
+          "name": "C. Ekuban"
+        },
+        "text": "Substitution, Genoa: C. Ekuban comes on for D. Spence.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "388673ddfd199f9b",
+        "period": 2,
+        "minute": 47,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 2591,
+          "name": "J. Vásquez"
+        },
+        "related_player": null,
+        "text": "Attempt saved. J. Vásquez (Genoa), left-footed shot. xG 0.14.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "766799054f547a99",
+        "period": 2,
+        "minute": 47,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 2593,
+          "name": "R. Malinovskyi"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. R. Malinovskyi (Genoa), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "093ac7eb348529db",
+        "period": 2,
+        "minute": 50,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 1311,
+          "name": "N. Krstović"
+        },
+        "related_player": null,
+        "text": "Attempt missed. N. Krstović (Lecce), header. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "ad8e86f5d899daa5",
+        "period": 2,
+        "minute": 51,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 1311,
+          "name": "N. Krstović"
+        },
+        "related_player": null,
+        "text": "Attempt missed. N. Krstović (Lecce), header from a corner. xG 0.06.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "a7195e513967f1a9",
+        "period": 2,
+        "minute": 51,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 98486,
+          "name": "N. Sansone"
+        },
+        "related_player": null,
+        "text": "Attempt saved. N. Sansone (Lecce), right-footed shot. xG 0.29.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "1b5461a98ff5e937",
+        "period": 2,
+        "minute": 55,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 2591,
+          "name": "J. Vásquez"
+        },
+        "related_player": null,
+        "text": "Attempt saved. J. Vásquez (Genoa), right-footed shot. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "df1934509b5bb25a",
+        "period": 2,
+        "minute": 57,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 1311,
+          "name": "N. Krstović"
+        },
+        "related_player": null,
+        "text": "Yellow card for N. Krstović (Lecce) for foul.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "35a201f9483358b2",
+        "period": 2,
+        "minute": 60,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 98486,
+          "name": "N. Sansone"
+        },
+        "related_player": null,
+        "text": "Attempt missed. N. Sansone (Lecce), right-footed shot from a free kick. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "24e5d996c4428926",
+        "period": 2,
+        "minute": 63,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1333,
+          "name": "A. Guðmundsson"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Guðmundsson (Genoa), right-footed shot from a set piece. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "04862051fbf1828e",
+        "period": 2,
+        "minute": 64,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1311,
+          "name": "N. Krstović"
+        },
+        "related_player": {
+          "id": 1331,
+          "name": "R. Piccoli"
+        },
+        "text": "Substitution, Lecce: R. Piccoli comes on for N. Krstović.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "67920d1833fc62fb",
+        "period": 2,
+        "minute": 64,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 98486,
+          "name": "N. Sansone"
+        },
+        "related_player": {
+          "id": 1817,
+          "name": "L. Banda"
+        },
+        "text": "Substitution, Lecce: L. Banda comes on for N. Sansone.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "64d4633b51b12c79",
+        "period": 2,
+        "minute": 66,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2593,
+          "name": "R. Malinovskyi"
+        },
+        "related_player": null,
+        "text": "Attempt missed. R. Malinovskyi (Genoa), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "f4b6a57e5b699396",
+        "period": 2,
+        "minute": 70,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 8140,
+          "name": "M. Retegui"
+        },
+        "related_player": null,
+        "text": "Goal! Genoa 1-1 Lecce. M. Retegui (Genoa) scores.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "4084e08808ca1410",
+        "period": 2,
+        "minute": 70,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 1333,
+          "name": "A. Guðmundsson"
+        },
+        "related_player": null,
+        "text": "Attempt saved. A. Guðmundsson (Genoa), right-footed shot from a free kick. xG 0.04.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "be9182ed702c61cb",
+        "period": 2,
+        "minute": 72,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 1817,
+          "name": "L. Banda"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. L. Banda (Lecce), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "e6bcd6b089d7c4bc",
+        "period": 2,
+        "minute": 73,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 47905,
+          "name": "R. Oudin"
+        },
+        "related_player": {
+          "id": 4909,
+          "name": "H. Rafia"
+        },
+        "text": "Substitution, Lecce: H. Rafia comes on for R. Oudin.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "de6e11d286554621",
+        "period": 2,
+        "minute": 74,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 28721,
+          "name": "M. Bani"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Bani (Genoa), header from a set piece. xG 0.07.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "40e76d12da424ff2",
+        "period": 2,
+        "minute": 74,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 2599,
+          "name": "C. Ekuban"
+        },
+        "related_player": null,
+        "text": "Attempt saved. C. Ekuban (Genoa), right-footed shot from a set piece. xG 0.26.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "167b64a8d8352293",
+        "period": 2,
+        "minute": 74,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2593,
+          "name": "R. Malinovskyi"
+        },
+        "related_player": null,
+        "text": "Attempt missed. R. Malinovskyi (Genoa), left-footed shot from a set piece. xG 0.01.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "682344a9fade71ec",
+        "period": 2,
+        "minute": 76,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 2599,
+          "name": "C. Ekuban"
+        },
+        "related_player": {
+          "id": 8140,
+          "name": "M. Retegui"
+        },
+        "text": "Goal! Genoa 2-1 Lecce. C. Ekuban (Genoa) scores, assisted by M. Retegui.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "2b7e6b5816406518",
+        "period": 2,
+        "minute": 76,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 2591,
+          "name": "J. Vásquez"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. J. Vásquez (Genoa), left-footed shot. xG 0.05.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "9b4a53f368e910ba",
+        "period": 2,
+        "minute": 80,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 8140,
+          "name": "M. Retegui"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Retegui (Genoa), header from a set piece. xG 0.06.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "b99b6ff5a77b60a6",
+        "period": 2,
+        "minute": 86,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 1813,
+          "name": "Y. Ramadani"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. Y. Ramadani (Lecce), right-footed shot from a set piece. xG 0.01.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "dd3fccafc3121506",
+        "period": 2,
+        "minute": 88,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 1813,
+          "name": "Y. Ramadani"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. Y. Ramadani (Lecce), right-footed shot. xG 0.06.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "1efbf7dfcdbdf1b4",
+        "period": 2,
+        "minute": 88,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 2558,
+          "name": "P. Almqvist"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. P. Almqvist (Lecce), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "e9a87dc324f4abaf",
+        "period": 2,
+        "minute": 89,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 2393,
+          "name": "V. Gendrey"
+        },
+        "related_player": null,
+        "text": "Attempt saved. V. Gendrey (Lecce), right-footed shot from a corner. xG 0.04.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "d5a1cb25d147d988",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1821,
+          "name": "M. Kaba"
+        },
+        "related_player": {
+          "id": 118908,
+          "name": "J. González"
+        },
+        "text": "Substitution, Lecce: J. González comes on for M. Kaba.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "9ae06d7b4faf9bb1",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 8140,
+          "name": "M. Retegui"
+        },
+        "related_player": {
+          "id": 29739,
+          "name": "E. Bohinen"
+        },
+        "text": "Substitution, Genoa: E. Bohinen comes on for M. Retegui.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "d48cecdd027b4953",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "4 minutes of added time.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "afc1d393030dd63c",
+        "period": 2,
+        "minute": 90,
+        "added_time": 1,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1812,
+          "name": "A. Gallo"
+        },
+        "related_player": {
+          "id": 1815,
+          "name": "S. Pierotti"
+        },
+        "text": "Substitution, Lecce: S. Pierotti comes on for A. Gallo.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "81cd3d12135bb14a",
+        "period": 2,
+        "minute": 90,
+        "added_time": 1,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 2593,
+          "name": "R. Malinovskyi"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. R. Malinovskyi (Genoa), left-footed shot. xG 0.01.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "d527007f63d83481",
+        "period": 2,
+        "minute": 90,
+        "added_time": 4,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 3281,
+          "name": "A. Vogliacco"
+        },
+        "related_player": {
+          "id": 2114,
+          "name": "A. Matturro"
+        },
+        "text": "Substitution, Genoa: A. Matturro comes on for A. Vogliacco.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "30a779e090d13c10",
+        "period": 2,
+        "minute": 90,
+        "added_time": 5,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 1813,
+          "name": "Y. Ramadani"
+        },
+        "related_player": null,
+        "text": "Yellow card for Y. Ramadani (Lecce) for foul.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "ca4c3daa465d6603",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Full-time. Genoa 2-1 Lecce.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": true
+      }
+    ]
+  },
+  "heatmaps": {
+    "event_id": 312964,
+    "count": 0,
+    "heatmaps": []
+  },
+  "availability": {
+    "event_id": 312964,
+    "status": "finished",
+    "lineup_status": "confirmed",
+    "available": {
+      "stats": true,
+      "lineups": true,
+      "incidents": true,
+      "shotmap": true,
+      "xg": true,
+      "momentum": true,
+      "average_positions": true,
+      "player_stats": true,
+      "prediction": false,
+      "broadcasts": false
+    },
+    "stat_keys": [
+      "accurate_passes",
+      "aerial_duels",
+      "ball_possession",
+      "big_chances",
+      "big_chances_missed",
+      "big_chances_scored",
+      "blocked_shots",
+      "clearances",
+      "corner_kicks",
+      "crosses",
+      "dispossessed",
+      "dribbles",
+      "duels",
+      "expected_goals",
+      "expected_goals_on_target",
+      "final_third_entries",
+      "fouled_in_final_third",
+      "fouls",
+      "free_kicks",
+      "goal_kicks",
+      "goalkeeper_saves",
+      "goals_prevented",
+      "ground_duels",
+      "hit_woodwork",
+      "interceptions",
+      "long_balls",
+      "offsides",
+      "pass_accuracy_pct",
+      "passes",
+      "recoveries",
+      "red_cards",
+      "shots_inside_box",
+      "shots_off_target",
+      "shots_on_target",
+      "shots_outside_box",
+      "tackles",
+      "tackles_won",
+      "throw_ins",
+      "total_saves",
+      "total_shots",
+      "total_tackles",
+      "xg",
+      "yellow_cards"
+    ]
+  },
+  "route_status": {
+    "incidents": "http_ok",
+    "commentary": "http_ok",
+    "heatmaps": "http_ok",
+    "availability": "http_ok"
+  },
+  "event_detail": {
+    "id": 312964,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 59,
+    "home_team": "Genoa",
+    "away_team_id": 60,
+    "away_team": "Lecce",
+    "home_coach_id": null,
+    "away_coach_id": null,
+    "home_coach": null,
+    "away_coach": null,
+    "referee_id": null,
+    "venue_id": 59,
+    "event_date": "2024-01-28T11:30:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 22,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 22",
+    "period": "",
+    "current_minute": 94,
+    "period_started_at": null,
+    "home_score": 2,
+    "away_score": 1,
+    "home_score_ht": 0,
+    "away_score_ht": 1,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "websocket_plus": false,
+  "live_websocket": false,
+  "data_quality_note": "Incidents/commentary are event timelines. Heatmaps are player touch coordinates only. They must not be interpreted as pass or ball-recovery action coordinates."
+}

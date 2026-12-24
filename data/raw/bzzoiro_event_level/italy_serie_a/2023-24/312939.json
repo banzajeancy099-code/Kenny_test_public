@@ -1,0 +1,1459 @@
+{
+  "collection_status": "experimental_raw_capture",
+  "source": "Bzzoiro Football API v2",
+  "event_id": 312939,
+  "season": "2023-24",
+  "collected_at_utc": "2026-12-24T20:49:52.680501+00:00",
+  "fixture": {
+    "id": 312939,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 65,
+    "home_team": "AS Roma",
+    "away_team_id": 71,
+    "away_team": "Atalanta",
+    "home_coach_id": null,
+    "away_coach_id": null,
+    "home_coach": null,
+    "away_coach": null,
+    "referee_id": null,
+    "venue_id": 65,
+    "event_date": "2024-01-07T19:45:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 19,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 19",
+    "period": "",
+    "current_minute": 95,
+    "period_started_at": null,
+    "home_score": 1,
+    "away_score": 1,
+    "home_score_ht": 1,
+    "away_score_ht": 1,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "incidents": {
+    "event_id": 312939,
+    "incidents": [
+      {
+        "text": "FT",
+        "type": "period",
+        "minute": 90,
+        "is_live": false,
+        "away_score": 1,
+        "home_score": 1
+      },
+      {
+        "type": "card",
+        "minute": 90,
+        "player": "E. Holm",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 960,
+        "added_time": null
+      },
+      {
+        "type": "injuryTime",
+        "length": 5,
+        "minute": 90
+      },
+      {
+        "type": "substitution",
+        "minute": 86,
+        "is_home": false,
+        "player_in": "I. Hien",
+        "added_time": null,
+        "player_out": "G. Scalvini",
+        "player_in_id": 1299,
+        "player_out_id": 4038
+      },
+      {
+        "type": "substitution",
+        "minute": 84,
+        "is_home": true,
+        "player_in": "S. El Shaarawy",
+        "added_time": null,
+        "player_out": "P. Dybala",
+        "player_in_id": 1073,
+        "player_out_id": 1071
+      },
+      {
+        "type": "substitution",
+        "minute": 79,
+        "is_home": false,
+        "player_in": "J. L. Palomino",
+        "added_time": null,
+        "player_out": "S. Kolašinac",
+        "player_in_id": 94705,
+        "player_out_id": 1312
+      },
+      {
+        "type": "card",
+        "minute": 74,
+        "player": "D. Zappacosta",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 1304,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 73,
+        "is_home": true,
+        "player_in": "L. Paredes",
+        "added_time": null,
+        "player_out": "L. Pellegrini",
+        "player_in_id": 16872,
+        "player_out_id": 1067
+      },
+      {
+        "type": "substitution",
+        "minute": 65,
+        "is_home": true,
+        "player_in": "L. Spinazzola",
+        "added_time": null,
+        "player_out": "N. Zalewski",
+        "player_in_id": 1099,
+        "player_out_id": 1308
+      },
+      {
+        "type": "substitution",
+        "minute": 65,
+        "is_home": true,
+        "player_in": "Z. Çelik",
+        "added_time": null,
+        "player_out": "R. Karsdorp",
+        "player_in_id": 1062,
+        "player_out_id": 109974
+      },
+      {
+        "type": "substitution",
+        "minute": 65,
+        "is_home": false,
+        "player_in": "M. Pašalić",
+        "added_time": null,
+        "player_out": "Éderson",
+        "player_in_id": 1309,
+        "player_out_id": 1302
+      },
+      {
+        "type": "substitution",
+        "minute": 64,
+        "is_home": false,
+        "player_in": "D. Zappacosta",
+        "added_time": null,
+        "player_out": "M. Ruggeri",
+        "player_in_id": 1304,
+        "player_out_id": 780
+      },
+      {
+        "type": "card",
+        "minute": 63,
+        "player": "R. Kristensen",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 1347,
+        "added_time": null
+      },
+      {
+        "type": "card",
+        "minute": 55,
+        "player": "T. Koopmeiners",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 2178,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 46,
+        "is_home": false,
+        "player_in": "G. Scamacca",
+        "added_time": null,
+        "player_out": "C. De Ketelaere",
+        "player_in_id": 1307,
+        "player_out_id": 1305
+      },
+      {
+        "type": "substitution",
+        "minute": 46,
+        "is_home": true,
+        "player_in": "D. Huijsen",
+        "added_time": null,
+        "player_out": "D. Llorente",
+        "player_in_id": 3818,
+        "player_out_id": 1587
+      },
+      {
+        "text": "HT",
+        "type": "period",
+        "minute": 45,
+        "is_live": false,
+        "away_score": 1,
+        "home_score": 1
+      },
+      {
+        "type": "injuryTime",
+        "length": 6,
+        "minute": 45
+      },
+      {
+        "type": "card",
+        "minute": 43,
+        "player": "Éderson",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 1302,
+        "added_time": null
+      },
+      {
+        "type": "goal",
+        "minute": 39,
+        "player": "P. Dybala",
+        "is_home": true,
+        "goal_type": "penalty",
+        "player_id": 1071,
+        "added_time": null,
+        "away_score": 1,
+        "home_score": 1
+      },
+      {
+        "type": "card",
+        "minute": 37,
+        "player": "M. Ruggeri",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 780,
+        "added_time": null
+      },
+      {
+        "type": "varDecision",
+        "minute": 37,
+        "player": "R. Karsdorp",
+        "is_home": true,
+        "decision": "penaltyNotAwarded",
+        "confirmed": false,
+        "player_id": 109974,
+        "added_time": null
+      },
+      {
+        "type": "card",
+        "minute": 29,
+        "player": "G. Scalvini",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 4038,
+        "added_time": null
+      },
+      {
+        "type": "goal",
+        "assist": "A. Miranchuk",
+        "minute": 8,
+        "player": "T. Koopmeiners",
+        "is_home": false,
+        "goal_type": "regular",
+        "player_id": 2178,
+        "added_time": null,
+        "away_score": 1,
+        "home_score": 0
+      },
+      {
+        "type": "card",
+        "minute": 0,
+        "player": "J. Mourinho",
+        "reason": "Argument",
+        "is_home": true,
+        "card_type": "red",
+        "player_id": null,
+        "added_time": null,
+        "is_manager": true
+      },
+      {
+        "type": "card",
+        "minute": 0,
+        "player": "J. Mourinho",
+        "reason": "Argument",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": null,
+        "added_time": null,
+        "is_manager": true
+      }
+    ]
+  },
+  "commentary": {
+    "event_id": 312939,
+    "status": "finished",
+    "has_play_by_play": false,
+    "commentary": [
+      {
+        "id": "275ba4d537711c8f",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Kick-off: AS Roma vs Atalanta.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "132b6837460c8431",
+        "period": 1,
+        "minute": 0,
+        "added_time": null,
+        "second": null,
+        "type": "red_card",
+        "team": "home",
+        "player": {
+          "id": null,
+          "name": "J. Mourinho"
+        },
+        "related_player": null,
+        "text": "Red card! J. Mourinho (AS Roma) is sent off for argument.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "b6a575fe06d8e859",
+        "period": 1,
+        "minute": 0,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": null,
+          "name": "J. Mourinho"
+        },
+        "related_player": null,
+        "text": "Yellow card for J. Mourinho (AS Roma) for argument.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "e34b8104fa647584",
+        "period": 1,
+        "minute": 6,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 8676,
+          "name": "R. Lukaku"
+        },
+        "related_player": null,
+        "text": "Attempt saved. R. Lukaku (AS Roma), left-footed shot. xG 0.08.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d20b060c3941a26f",
+        "period": 1,
+        "minute": 8,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "away",
+        "player": {
+          "id": 2178,
+          "name": "T. Koopmeiners"
+        },
+        "related_player": {
+          "id": 9679,
+          "name": "A. Miranchuk"
+        },
+        "text": "Goal! AS Roma 0-1 Atalanta. T. Koopmeiners (Atalanta) scores, assisted by A. Miranchuk.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "77ccf99751b3d4bd",
+        "period": 1,
+        "minute": 10,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1067,
+          "name": "L. Pellegrini"
+        },
+        "related_player": null,
+        "text": "Attempt missed. L. Pellegrini (AS Roma), header. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "30651bd2bebbc031",
+        "period": 1,
+        "minute": 16,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 1300,
+          "name": "B. Djimsiti"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. B. Djimsiti (Atalanta), right-footed shot. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "750c978fcba2138e",
+        "period": 1,
+        "minute": 21,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 8676,
+          "name": "R. Lukaku"
+        },
+        "related_player": null,
+        "text": "Attempt saved. R. Lukaku (AS Roma), right-footed shot. xG 0.06.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "64ff55074e088f26",
+        "period": 1,
+        "minute": 22,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 1305,
+          "name": "C. De Ketelaere"
+        },
+        "related_player": null,
+        "text": "Attempt saved. C. De Ketelaere (Atalanta), right-footed shot. xG 0.09.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "59e16002937740e5",
+        "period": 1,
+        "minute": 25,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1347,
+          "name": "R. Kristensen"
+        },
+        "related_player": null,
+        "text": "Attempt missed. R. Kristensen (AS Roma), shot from a corner. xG 0.01.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "262705673ac80ae2",
+        "period": 1,
+        "minute": 28,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 1302,
+          "name": "Éderson"
+        },
+        "related_player": null,
+        "text": "Attempt missed. Éderson (Atalanta), header from a set piece. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "85920923f09672b1",
+        "period": 1,
+        "minute": 29,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 4038,
+          "name": "G. Scalvini"
+        },
+        "related_player": null,
+        "text": "Yellow card for G. Scalvini (Atalanta) for foul.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "92cf25222bdd81b2",
+        "period": 1,
+        "minute": 33,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1071,
+          "name": "P. Dybala"
+        },
+        "related_player": null,
+        "text": "Attempt missed. P. Dybala (AS Roma), right-footed shot. xG 0.38.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "6d14cc2a9c8c8ac5",
+        "period": 1,
+        "minute": 34,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 10615,
+          "name": "E. Bove"
+        },
+        "related_player": null,
+        "text": "Attempt saved. E. Bove (AS Roma), right-footed shot from a set piece. xG 0.13.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "58d0991cc030339c",
+        "period": 1,
+        "minute": 35,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 1308,
+          "name": "N. Zalewski"
+        },
+        "related_player": null,
+        "text": "Attempt saved. N. Zalewski (AS Roma), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "790efdc5821c0d37",
+        "period": 1,
+        "minute": 37,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 780,
+          "name": "M. Ruggeri"
+        },
+        "related_player": null,
+        "text": "Yellow card for M. Ruggeri (Atalanta) for foul.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "bdd0048cad340245",
+        "period": 1,
+        "minute": 37,
+        "added_time": null,
+        "second": null,
+        "type": "var",
+        "team": "home",
+        "player": {
+          "id": 109974,
+          "name": "R. Karsdorp"
+        },
+        "related_player": null,
+        "text": "VAR: no penalty for AS Roma.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "0fc8ccb5daa8ba2c",
+        "period": 1,
+        "minute": 39,
+        "added_time": null,
+        "second": null,
+        "type": "penalty_goal",
+        "team": "home",
+        "player": {
+          "id": 1071,
+          "name": "P. Dybala"
+        },
+        "related_player": null,
+        "text": "Goal! AS Roma 1-1 Atalanta. P. Dybala (AS Roma) converts the penalty.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "110ecea816f8c2cd",
+        "period": 1,
+        "minute": 43,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 1302,
+          "name": "Éderson"
+        },
+        "related_player": null,
+        "text": "Yellow card for Éderson (Atalanta) for foul.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "ffddcfd30f870d8a",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "6 minutes of added time.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "22888c0a0437ff5d",
+        "period": 1,
+        "minute": 45,
+        "added_time": 4,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 960,
+          "name": "E. Holm"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. E. Holm (Atalanta), right-footed shot. xG 0.04.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "7cdd8e91fa373687",
+        "period": 1,
+        "minute": 45,
+        "added_time": 6,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1071,
+          "name": "P. Dybala"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. P. Dybala (AS Roma), left-footed shot. xG 0.15.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "8f22f83fcdb42d35",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Half-time. AS Roma 1-1 Atalanta.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "f4fc89adb0ae903e",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "The second half is under way.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "52edcb9165db9336",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1305,
+          "name": "C. De Ketelaere"
+        },
+        "related_player": {
+          "id": 1307,
+          "name": "G. Scamacca"
+        },
+        "text": "Substitution, Atalanta: G. Scamacca comes on for C. De Ketelaere.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "5832dc50ba09d6fb",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1587,
+          "name": "D. Llorente"
+        },
+        "related_player": {
+          "id": 3818,
+          "name": "D. Huijsen"
+        },
+        "text": "Substitution, AS Roma: D. Huijsen comes on for D. Llorente.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "71a7f19148096a76",
+        "period": 2,
+        "minute": 51,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 4038,
+          "name": "G. Scalvini"
+        },
+        "related_player": null,
+        "text": "Attempt missed. G. Scalvini (Atalanta), right-footed shot from a set piece. xG 0.06.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "1d1b0f956d738526",
+        "period": 2,
+        "minute": 52,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1308,
+          "name": "N. Zalewski"
+        },
+        "related_player": null,
+        "text": "Attempt missed. N. Zalewski (AS Roma), right-footed shot. xG 0.01.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "caa3593a2c10cc61",
+        "period": 2,
+        "minute": 55,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 2178,
+          "name": "T. Koopmeiners"
+        },
+        "related_player": null,
+        "text": "Yellow card for T. Koopmeiners (Atalanta) for foul.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "597b8d44b2a12706",
+        "period": 2,
+        "minute": 56,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1071,
+          "name": "P. Dybala"
+        },
+        "related_player": null,
+        "text": "Attempt missed. P. Dybala (AS Roma), left-footed shot from a corner. xG 0.08.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "8f31f171ff3f89f4",
+        "period": 2,
+        "minute": 57,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 1307,
+          "name": "G. Scamacca"
+        },
+        "related_player": null,
+        "text": "Attempt missed. G. Scamacca (Atalanta), right-footed shot. xG 0.13.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "91237993601e7c72",
+        "period": 2,
+        "minute": 61,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 1302,
+          "name": "Éderson"
+        },
+        "related_player": null,
+        "text": "Attempt missed. Éderson (Atalanta), left-footed shot. xG 0.12.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "b7d9f3a5c1712478",
+        "period": 2,
+        "minute": 62,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 1071,
+          "name": "P. Dybala"
+        },
+        "related_player": null,
+        "text": "Attempt saved. P. Dybala (AS Roma), left-footed shot. xG 0.04.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "e3e463c149408ee0",
+        "period": 2,
+        "minute": 63,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 1347,
+          "name": "R. Kristensen"
+        },
+        "related_player": null,
+        "text": "Yellow card for R. Kristensen (AS Roma) for foul.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "e5347b8cfc4299e8",
+        "period": 2,
+        "minute": 64,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 780,
+          "name": "M. Ruggeri"
+        },
+        "related_player": {
+          "id": 1304,
+          "name": "D. Zappacosta"
+        },
+        "text": "Substitution, Atalanta: D. Zappacosta comes on for M. Ruggeri.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "bd3dea113e658512",
+        "period": 2,
+        "minute": 65,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1308,
+          "name": "N. Zalewski"
+        },
+        "related_player": {
+          "id": 1099,
+          "name": "L. Spinazzola"
+        },
+        "text": "Substitution, AS Roma: L. Spinazzola comes on for N. Zalewski.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "10f1793eadf690ae",
+        "period": 2,
+        "minute": 65,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 109974,
+          "name": "R. Karsdorp"
+        },
+        "related_player": {
+          "id": 1062,
+          "name": "Z. Çelik"
+        },
+        "text": "Substitution, AS Roma: Z. Çelik comes on for R. Karsdorp.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "652186d85eeac45d",
+        "period": 2,
+        "minute": 65,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1302,
+          "name": "Éderson"
+        },
+        "related_player": {
+          "id": 1309,
+          "name": "M. Pašalić"
+        },
+        "text": "Substitution, Atalanta: M. Pašalić comes on for Éderson.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "408b1f6d637df295",
+        "period": 2,
+        "minute": 73,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1067,
+          "name": "L. Pellegrini"
+        },
+        "related_player": {
+          "id": 16872,
+          "name": "L. Paredes"
+        },
+        "text": "Substitution, AS Roma: L. Paredes comes on for L. Pellegrini.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "e9615551b6a1d827",
+        "period": 2,
+        "minute": 74,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 1304,
+          "name": "D. Zappacosta"
+        },
+        "related_player": null,
+        "text": "Yellow card for D. Zappacosta (Atalanta) for foul.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "96a499cf4cdbfca8",
+        "period": 2,
+        "minute": 75,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1071,
+          "name": "P. Dybala"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. P. Dybala (AS Roma), left-footed shot from a set piece. xG 0.01.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "b8482b009997e17e",
+        "period": 2,
+        "minute": 79,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1312,
+          "name": "S. Kolašinac"
+        },
+        "related_player": {
+          "id": 94705,
+          "name": "J. L. Palomino"
+        },
+        "text": "Substitution, Atalanta: J. L. Palomino comes on for S. Kolašinac.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "21eab506e483f5f0",
+        "period": 2,
+        "minute": 80,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 8676,
+          "name": "R. Lukaku"
+        },
+        "related_player": null,
+        "text": "Attempt missed. R. Lukaku (AS Roma), left-footed shot. xG 0.21.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "a3e46150da0e419e",
+        "period": 2,
+        "minute": 82,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 8676,
+          "name": "R. Lukaku"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. R. Lukaku (AS Roma), right-footed shot. xG 0.07.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "cbee330be16d8d46",
+        "period": 2,
+        "minute": 84,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1071,
+          "name": "P. Dybala"
+        },
+        "related_player": {
+          "id": 1073,
+          "name": "S. El Shaarawy"
+        },
+        "text": "Substitution, AS Roma: S. El Shaarawy comes on for P. Dybala.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "144844348271ee6e",
+        "period": 2,
+        "minute": 86,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 4038,
+          "name": "G. Scalvini"
+        },
+        "related_player": {
+          "id": 1299,
+          "name": "I. Hien"
+        },
+        "text": "Substitution, Atalanta: I. Hien comes on for G. Scalvini.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "617ca7fbdde532b9",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 960,
+          "name": "E. Holm"
+        },
+        "related_player": null,
+        "text": "Yellow card for E. Holm (Atalanta) for foul.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "d48cecdd027b4953",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "5 minutes of added time.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "81cd3d12135bb14a",
+        "period": 2,
+        "minute": 90,
+        "added_time": 1,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1073,
+          "name": "S. El Shaarawy"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. S. El Shaarawy (AS Roma), right-footed shot from a set piece. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "ca4c3daa465d6603",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Full-time. AS Roma 1-1 Atalanta.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": true
+      }
+    ]
+  },
+  "heatmaps": {
+    "event_id": 312939,
+    "count": 0,
+    "heatmaps": []
+  },
+  "availability": {
+    "event_id": 312939,
+    "status": "finished",
+    "lineup_status": "confirmed",
+    "available": {
+      "stats": true,
+      "lineups": true,
+      "incidents": true,
+      "shotmap": true,
+      "xg": true,
+      "momentum": true,
+      "average_positions": true,
+      "player_stats": true,
+      "prediction": false,
+      "broadcasts": false
+    },
+    "stat_keys": [
+      "accurate_passes",
+      "aerial_duels",
+      "ball_possession",
+      "big_chances",
+      "big_chances_missed",
+      "big_chances_scored",
+      "blocked_shots",
+      "clearances",
+      "corner_kicks",
+      "crosses",
+      "dispossessed",
+      "dribbles",
+      "duels",
+      "expected_goals",
+      "expected_goals_on_target",
+      "final_third_entries",
+      "fouled_in_final_third",
+      "fouls",
+      "free_kicks",
+      "goal_kicks",
+      "goalkeeper_saves",
+      "goals_prevented",
+      "ground_duels",
+      "interceptions",
+      "long_balls",
+      "offsides",
+      "pass_accuracy_pct",
+      "passes",
+      "recoveries",
+      "red_cards",
+      "shots_inside_box",
+      "shots_off_target",
+      "shots_on_target",
+      "shots_outside_box",
+      "tackles",
+      "tackles_won",
+      "through_balls",
+      "throw_ins",
+      "total_saves",
+      "total_shots",
+      "total_tackles",
+      "xg",
+      "yellow_cards"
+    ]
+  },
+  "route_status": {
+    "incidents": "http_ok",
+    "commentary": "http_ok",
+    "heatmaps": "http_ok",
+    "availability": "http_ok"
+  },
+  "event_detail": {
+    "id": 312939,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 65,
+    "home_team": "AS Roma",
+    "away_team_id": 71,
+    "away_team": "Atalanta",
+    "home_coach_id": null,
+    "away_coach_id": null,
+    "home_coach": null,
+    "away_coach": null,
+    "referee_id": null,
+    "venue_id": 65,
+    "event_date": "2024-01-07T19:45:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 19,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 19",
+    "period": "",
+    "current_minute": 95,
+    "period_started_at": null,
+    "home_score": 1,
+    "away_score": 1,
+    "home_score_ht": 1,
+    "away_score_ht": 1,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "websocket_plus": false,
+  "live_websocket": false,
+  "data_quality_note": "Incidents/commentary are event timelines. Heatmaps are player touch coordinates only. They must not be interpreted as pass or ball-recovery action coordinates."
+}

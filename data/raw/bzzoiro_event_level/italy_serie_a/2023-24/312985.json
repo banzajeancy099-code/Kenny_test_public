@@ -1,0 +1,1448 @@
+{
+  "collection_status": "experimental_raw_capture",
+  "source": "Bzzoiro Football API v2",
+  "event_id": 312985,
+  "season": "2023-24",
+  "collected_at_utc": "2026-12-24T20:53:18.265676+00:00",
+  "fixture": {
+    "id": 312985,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 66,
+    "home_team": "Bologna",
+    "away_team_id": 60,
+    "away_team": "Lecce",
+    "home_coach_id": 457,
+    "away_coach_id": null,
+    "home_coach": {
+      "id": 457,
+      "name": "Raffaele Palladino",
+      "short_name": "R. Palladino",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-4-3",
+      "pressing_intensity": 0.564,
+      "defensive_line": "mid",
+      "top_styles": [
+        "tiki_taka",
+        "false_9"
+      ]
+    },
+    "away_coach": null,
+    "referee_id": 2137,
+    "venue_id": 66,
+    "event_date": "2024-02-11T14:00:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 24,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 24",
+    "period": "",
+    "current_minute": 93,
+    "period_started_at": null,
+    "home_score": 4,
+    "away_score": 0,
+    "home_score_ht": 2,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "incidents": {
+    "event_id": 312985,
+    "incidents": [
+      {
+        "text": "FT",
+        "type": "period",
+        "minute": 90,
+        "is_live": false,
+        "away_score": 0,
+        "home_score": 4
+      },
+      {
+        "type": "injuryTime",
+        "length": 3,
+        "minute": 90
+      },
+      {
+        "type": "goal",
+        "minute": 82,
+        "player": "J. Odgaard",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 954,
+        "added_time": null,
+        "away_score": 0,
+        "home_score": 4
+      },
+      {
+        "type": "substitution",
+        "minute": 78,
+        "is_home": true,
+        "player_in": "N. Moro",
+        "added_time": null,
+        "player_out": "L. Ferguson",
+        "player_in_id": 952,
+        "player_out_id": 966
+      },
+      {
+        "type": "substitution",
+        "minute": 77,
+        "is_home": false,
+        "player_in": "H. Rafia",
+        "added_time": null,
+        "player_out": "R. Oudin",
+        "player_in_id": 4909,
+        "player_out_id": 47905
+      },
+      {
+        "type": "card",
+        "minute": 74,
+        "player": "R. Oudin",
+        "reason": "Argument",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 47905,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 67,
+        "is_home": true,
+        "player_in": "O. El Azzouzi",
+        "added_time": null,
+        "player_out": "R. Freuler",
+        "player_in_id": 2097,
+        "player_out_id": 4266
+      },
+      {
+        "type": "substitution",
+        "minute": 61,
+        "is_home": true,
+        "player_in": "D. Ndoye",
+        "added_time": null,
+        "player_out": "R. Orsolini",
+        "player_in_id": 551,
+        "player_out_id": 953
+      },
+      {
+        "type": "substitution",
+        "minute": 61,
+        "is_home": true,
+        "player_in": "J. Odgaard",
+        "added_time": null,
+        "player_out": "J. Zirkzee",
+        "player_in_id": 954,
+        "player_out_id": 1798
+      },
+      {
+        "type": "substitution",
+        "minute": 61,
+        "is_home": true,
+        "player_in": "L. De Silvestri",
+        "added_time": null,
+        "player_out": "S. Posch",
+        "player_in_id": 965,
+        "player_out_id": 2832
+      },
+      {
+        "type": "substitution",
+        "minute": 51,
+        "is_home": false,
+        "player_in": "R. Piccoli",
+        "added_time": null,
+        "player_out": "N. Krstović",
+        "player_in_id": 1331,
+        "player_out_id": 1311
+      },
+      {
+        "type": "goal",
+        "assist": "R. Calafiori",
+        "minute": 49,
+        "player": "R. Orsolini",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 953,
+        "added_time": null,
+        "away_score": 0,
+        "home_score": 3
+      },
+      {
+        "type": "substitution",
+        "minute": 46,
+        "is_home": false,
+        "player_in": "P. Dorgu",
+        "added_time": null,
+        "player_out": "A. Gallo",
+        "player_in_id": 1801,
+        "player_out_id": 1812
+      },
+      {
+        "type": "substitution",
+        "minute": 46,
+        "is_home": false,
+        "player_in": "A. Blin",
+        "added_time": null,
+        "player_out": "M. Kaba",
+        "player_in_id": 28716,
+        "player_out_id": 1821
+      },
+      {
+        "text": "HT",
+        "type": "period",
+        "minute": 45,
+        "is_live": false,
+        "away_score": 0,
+        "home_score": 2
+      },
+      {
+        "type": "injuryTime",
+        "length": 1,
+        "minute": 45
+      },
+      {
+        "type": "card",
+        "minute": 41,
+        "player": "P. Almqvist",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 2558,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 38,
+        "is_home": false,
+        "player_in": "N. Sansone",
+        "added_time": null,
+        "player_out": "L. Banda",
+        "player_in_id": 98486,
+        "player_out_id": 1817
+      },
+      {
+        "type": "card",
+        "minute": 34,
+        "player": "R. Calafiori",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 446,
+        "added_time": null
+      },
+      {
+        "type": "goal",
+        "assist": "S. Posch",
+        "minute": 27,
+        "player": "R. Orsolini",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 953,
+        "added_time": null,
+        "away_score": 0,
+        "home_score": 2
+      },
+      {
+        "type": "goal",
+        "minute": 5,
+        "player": "S. Beukema",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 1083,
+        "added_time": null,
+        "away_score": 0,
+        "home_score": 1
+      },
+      {
+        "type": "card",
+        "minute": 0,
+        "player": "R. D'Aversa",
+        "reason": "Argument",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": null,
+        "added_time": null,
+        "is_manager": true
+      }
+    ]
+  },
+  "commentary": {
+    "event_id": 312985,
+    "status": "finished",
+    "has_play_by_play": false,
+    "commentary": [
+      {
+        "id": "275ba4d537711c8f",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Kick-off: Bologna vs Lecce.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "2ab31e04090ac75f",
+        "period": 1,
+        "minute": 0,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": null,
+          "name": "R. D'Aversa"
+        },
+        "related_player": null,
+        "text": "Yellow card for R. D'Aversa (Lecce) for argument.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "2d0c022f76965bd4",
+        "period": 1,
+        "minute": 4,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 1991,
+          "name": "A. Saelemaekers"
+        },
+        "related_player": null,
+        "text": "Attempt saved. A. Saelemaekers (Bologna), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "4c3b110b20947175",
+        "period": 1,
+        "minute": 5,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 1083,
+          "name": "S. Beukema"
+        },
+        "related_player": null,
+        "text": "Goal! Bologna 1-0 Lecce. S. Beukema (Bologna) scores.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "53e3928bd8466da8",
+        "period": 1,
+        "minute": 5,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 1798,
+          "name": "J. Zirkzee"
+        },
+        "related_player": null,
+        "text": "Attempt saved. J. Zirkzee (Bologna), right-footed shot from a corner. xG 0.03.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "237ba7b3f92f2364",
+        "period": 1,
+        "minute": 10,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 29276,
+          "name": "L. Venuti"
+        },
+        "related_player": null,
+        "text": "Attempt missed. L. Venuti (Lecce), left-footed shot. xG 0.03.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "038eef0982f08020",
+        "period": 1,
+        "minute": 12,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1798,
+          "name": "J. Zirkzee"
+        },
+        "related_player": null,
+        "text": "Attempt missed. J. Zirkzee (Bologna), right-footed shot. xG 0.03.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "600364e949496d42",
+        "period": 1,
+        "minute": 14,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1991,
+          "name": "A. Saelemaekers"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Saelemaekers (Bologna), left-footed shot. xG 0.03.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "2d02f43756fdf2cc",
+        "period": 1,
+        "minute": 16,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1991,
+          "name": "A. Saelemaekers"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Saelemaekers (Bologna), right-footed shot. xG 0.08.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "88634df09aba76dd",
+        "period": 1,
+        "minute": 19,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 1821,
+          "name": "M. Kaba"
+        },
+        "related_player": null,
+        "text": "Attempt saved. M. Kaba (Lecce), header. xG 0.26.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "2c196214021af5d1",
+        "period": 1,
+        "minute": 19,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 1817,
+          "name": "L. Banda"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. L. Banda (Lecce), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f55bbe3f94e81f93",
+        "period": 1,
+        "minute": 20,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 1311,
+          "name": "N. Krstović"
+        },
+        "related_player": null,
+        "text": "Attempt saved. N. Krstović (Lecce), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ef07ea6f36f8983a",
+        "period": 1,
+        "minute": 21,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 2558,
+          "name": "P. Almqvist"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. P. Almqvist (Lecce), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "22e8623860e2c179",
+        "period": 1,
+        "minute": 22,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 1311,
+          "name": "N. Krstović"
+        },
+        "related_player": null,
+        "text": "Attempt missed. N. Krstović (Lecce), right-footed shot. xG 0.38.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "59e16002937740e5",
+        "period": 1,
+        "minute": 25,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1798,
+          "name": "J. Zirkzee"
+        },
+        "related_player": null,
+        "text": "Attempt missed. J. Zirkzee (Bologna), right-footed shot. xG 0.12.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "be772d5eeed6a777",
+        "period": 1,
+        "minute": 27,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 953,
+          "name": "R. Orsolini"
+        },
+        "related_player": {
+          "id": 2832,
+          "name": "S. Posch"
+        },
+        "text": "Goal! Bologna 2-0 Lecce. R. Orsolini (Bologna) scores, assisted by S. Posch.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "97f3f4a3d4bf5c7d",
+        "period": 1,
+        "minute": 30,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1798,
+          "name": "J. Zirkzee"
+        },
+        "related_player": null,
+        "text": "Attempt missed. J. Zirkzee (Bologna), right-footed shot. xG 0.03.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "e2ab53ac4fb47410",
+        "period": 1,
+        "minute": 34,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 446,
+          "name": "R. Calafiori"
+        },
+        "related_player": null,
+        "text": "Yellow card for R. Calafiori (Bologna) for foul.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "c4b7cf467aa04575",
+        "period": 1,
+        "minute": 36,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 47905,
+          "name": "R. Oudin"
+        },
+        "related_player": null,
+        "text": "Attempt missed. R. Oudin (Lecce), left-footed shot from a free kick. xG 0.12.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "0c022dde398ed3c2",
+        "period": 1,
+        "minute": 38,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1817,
+          "name": "L. Banda"
+        },
+        "related_player": {
+          "id": 98486,
+          "name": "N. Sansone"
+        },
+        "text": "Substitution, Lecce: N. Sansone comes on for L. Banda.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "65c26ab9b3164ee5",
+        "period": 1,
+        "minute": 41,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 2558,
+          "name": "P. Almqvist"
+        },
+        "related_player": null,
+        "text": "Yellow card for P. Almqvist (Lecce) for foul.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ffddcfd30f870d8a",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "1 minute of added time.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "999244b956dee851",
+        "period": 1,
+        "minute": 45,
+        "added_time": 1,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 446,
+          "name": "R. Calafiori"
+        },
+        "related_player": null,
+        "text": "Attempt missed. R. Calafiori (Bologna), left-footed shot from a corner. xG 0.06.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8f22f83fcdb42d35",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Half-time. Bologna 2-0 Lecce.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f4fc89adb0ae903e",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "The second half is under way.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "208731f30b79e0a8",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1812,
+          "name": "A. Gallo"
+        },
+        "related_player": {
+          "id": 1801,
+          "name": "P. Dorgu"
+        },
+        "text": "Substitution, Lecce: P. Dorgu comes on for A. Gallo.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "82d12cdbecf7d509",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1821,
+          "name": "M. Kaba"
+        },
+        "related_player": {
+          "id": 28716,
+          "name": "A. Blin"
+        },
+        "text": "Substitution, Lecce: A. Blin comes on for M. Kaba.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "0abc166caf7a6ee2",
+        "period": 2,
+        "minute": 49,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 953,
+          "name": "R. Orsolini"
+        },
+        "related_player": {
+          "id": 446,
+          "name": "R. Calafiori"
+        },
+        "text": "Goal! Bologna 3-0 Lecce. R. Orsolini (Bologna) scores, assisted by R. Calafiori.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "ca8f9c162f873c98",
+        "period": 2,
+        "minute": 51,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1311,
+          "name": "N. Krstović"
+        },
+        "related_player": {
+          "id": 1331,
+          "name": "R. Piccoli"
+        },
+        "text": "Substitution, Lecce: R. Piccoli comes on for N. Krstović.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "cd5f7e8d35c03c14",
+        "period": 2,
+        "minute": 54,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1798,
+          "name": "J. Zirkzee"
+        },
+        "related_player": null,
+        "text": "Attempt missed. J. Zirkzee (Bologna), left-footed shot. xG 0.05.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "0039aad2e6d11d69",
+        "period": 2,
+        "minute": 58,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 953,
+          "name": "R. Orsolini"
+        },
+        "related_player": null,
+        "text": "Attempt missed. R. Orsolini (Bologna), left-footed shot. xG 0.04.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "e44fad83ea568caa",
+        "period": 2,
+        "minute": 58,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 972,
+          "name": "F. Baschirotto"
+        },
+        "related_player": null,
+        "text": "Attempt saved. F. Baschirotto (Lecce), header from a corner. xG 0.09.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "cc69ecc83ffbce50",
+        "period": 2,
+        "minute": 59,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 966,
+          "name": "L. Ferguson"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. L. Ferguson (Bologna), right-footed shot from a corner. xG 0.01.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d2eb51867cdcc1e5",
+        "period": 2,
+        "minute": 61,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 953,
+          "name": "R. Orsolini"
+        },
+        "related_player": {
+          "id": 551,
+          "name": "D. Ndoye"
+        },
+        "text": "Substitution, Bologna: D. Ndoye comes on for R. Orsolini.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "6cd7ec6c7a5ae0cf",
+        "period": 2,
+        "minute": 61,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1798,
+          "name": "J. Zirkzee"
+        },
+        "related_player": {
+          "id": 954,
+          "name": "J. Odgaard"
+        },
+        "text": "Substitution, Bologna: J. Odgaard comes on for J. Zirkzee.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "a7c837fc4bc7cc79",
+        "period": 2,
+        "minute": 61,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 2832,
+          "name": "S. Posch"
+        },
+        "related_player": {
+          "id": 965,
+          "name": "L. De Silvestri"
+        },
+        "text": "Substitution, Bologna: L. De Silvestri comes on for S. Posch.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "5eefc77715cb7638",
+        "period": 2,
+        "minute": 67,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 4266,
+          "name": "R. Freuler"
+        },
+        "related_player": {
+          "id": 2097,
+          "name": "O. El Azzouzi"
+        },
+        "text": "Substitution, Bologna: O. El Azzouzi comes on for R. Freuler.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "40bb86024d7782f1",
+        "period": 2,
+        "minute": 69,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 551,
+          "name": "D. Ndoye"
+        },
+        "related_player": null,
+        "text": "Attempt missed. D. Ndoye (Bologna), right-footed shot. xG 0.04.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "cbe20aefb74458ad",
+        "period": 2,
+        "minute": 74,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 47905,
+          "name": "R. Oudin"
+        },
+        "related_player": null,
+        "text": "Yellow card for R. Oudin (Lecce) for argument.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "b2211c06c97dd940",
+        "period": 2,
+        "minute": 75,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 47905,
+          "name": "R. Oudin"
+        },
+        "related_player": null,
+        "text": "Attempt missed. R. Oudin (Lecce), left-footed shot. xG 0.06.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f0d8793cc2b204bc",
+        "period": 2,
+        "minute": 75,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 1331,
+          "name": "R. Piccoli"
+        },
+        "related_player": null,
+        "text": "Attempt missed. R. Piccoli (Lecce), header. xG 0.07.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8bb1b118dd9d0c88",
+        "period": 2,
+        "minute": 77,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 47905,
+          "name": "R. Oudin"
+        },
+        "related_player": {
+          "id": 4909,
+          "name": "H. Rafia"
+        },
+        "text": "Substitution, Lecce: H. Rafia comes on for R. Oudin.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f1f288e0a6a7440a",
+        "period": 2,
+        "minute": 78,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 966,
+          "name": "L. Ferguson"
+        },
+        "related_player": {
+          "id": 952,
+          "name": "N. Moro"
+        },
+        "text": "Substitution, Bologna: N. Moro comes on for L. Ferguson.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "90331bab46f063bd",
+        "period": 2,
+        "minute": 82,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 954,
+          "name": "J. Odgaard"
+        },
+        "related_player": null,
+        "text": "Goal! Bologna 4-0 Lecce. J. Odgaard (Bologna) scores.",
+        "score": {
+          "home": 4,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "e075746f271ae92b",
+        "period": 2,
+        "minute": 88,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 1331,
+          "name": "R. Piccoli"
+        },
+        "related_player": null,
+        "text": "Attempt missed. R. Piccoli (Lecce), header from a corner. xG 0.02.",
+        "score": {
+          "home": 4,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d48cecdd027b4953",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "3 minutes of added time.",
+        "score": {
+          "home": 4,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "fa01e55035864ef0",
+        "period": 2,
+        "minute": 90,
+        "added_time": 1,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 98486,
+          "name": "N. Sansone"
+        },
+        "related_player": null,
+        "text": "Attempt missed. N. Sansone (Lecce), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 4,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "dd13d7d0c03948f9",
+        "period": 2,
+        "minute": 90,
+        "added_time": 2,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 2558,
+          "name": "P. Almqvist"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. P. Almqvist (Lecce), left-footed shot. xG 0.03.",
+        "score": {
+          "home": 4,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "3d1d17853c0c289b",
+        "period": 2,
+        "minute": 90,
+        "added_time": 3,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 1813,
+          "name": "Y. Ramadani"
+        },
+        "related_player": null,
+        "text": "Attempt missed. Y. Ramadani (Lecce), right-footed shot. xG 0.03.",
+        "score": {
+          "home": 4,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ca4c3daa465d6603",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Full-time. Bologna 4-0 Lecce.",
+        "score": {
+          "home": 4,
+          "away": 0
+        },
+        "important": true
+      }
+    ]
+  },
+  "heatmaps": {
+    "event_id": 312985,
+    "count": 0,
+    "heatmaps": []
+  },
+  "availability": {
+    "event_id": 312985,
+    "status": "finished",
+    "lineup_status": "confirmed",
+    "available": {
+      "stats": true,
+      "lineups": true,
+      "incidents": true,
+      "shotmap": true,
+      "xg": true,
+      "momentum": true,
+      "average_positions": true,
+      "player_stats": true,
+      "prediction": false,
+      "broadcasts": false
+    },
+    "stat_keys": [
+      "accurate_passes",
+      "aerial_duels",
+      "ball_possession",
+      "big_chances",
+      "big_chances_missed",
+      "big_chances_scored",
+      "blocked_shots",
+      "clearances",
+      "corner_kicks",
+      "crosses",
+      "dispossessed",
+      "dribbles",
+      "duels",
+      "expected_goals",
+      "expected_goals_on_target",
+      "final_third_entries",
+      "fouled_in_final_third",
+      "fouls",
+      "free_kicks",
+      "goal_kicks",
+      "goalkeeper_saves",
+      "goals_prevented",
+      "ground_duels",
+      "interceptions",
+      "long_balls",
+      "pass_accuracy_pct",
+      "passes",
+      "recoveries",
+      "red_cards",
+      "shots_inside_box",
+      "shots_off_target",
+      "shots_on_target",
+      "shots_outside_box",
+      "tackles",
+      "tackles_won",
+      "throw_ins",
+      "total_saves",
+      "total_shots",
+      "total_tackles",
+      "xg",
+      "yellow_cards"
+    ]
+  },
+  "route_status": {
+    "incidents": "http_ok",
+    "commentary": "http_ok",
+    "heatmaps": "http_ok",
+    "availability": "http_ok"
+  },
+  "event_detail": {
+    "id": 312985,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 66,
+    "home_team": "Bologna",
+    "away_team_id": 60,
+    "away_team": "Lecce",
+    "home_coach_id": 457,
+    "away_coach_id": null,
+    "home_coach": {
+      "id": 457,
+      "name": "Raffaele Palladino",
+      "short_name": "R. Palladino",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-4-3",
+      "pressing_intensity": 0.564,
+      "defensive_line": "mid",
+      "top_styles": [
+        "tiki_taka",
+        "false_9"
+      ]
+    },
+    "away_coach": null,
+    "referee_id": 2137,
+    "venue_id": 66,
+    "event_date": "2024-02-11T14:00:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 24,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 24",
+    "period": "",
+    "current_minute": 93,
+    "period_started_at": null,
+    "home_score": 4,
+    "away_score": 0,
+    "home_score_ht": 2,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "websocket_plus": false,
+  "live_websocket": false,
+  "data_quality_note": "Incidents/commentary are event timelines. Heatmaps are player touch coordinates only. They must not be interpreted as pass or ball-recovery action coordinates."
+}

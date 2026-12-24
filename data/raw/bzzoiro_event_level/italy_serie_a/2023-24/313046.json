@@ -1,0 +1,1148 @@
+{
+  "collection_status": "experimental_raw_capture",
+  "source": "Bzzoiro Football API v2",
+  "event_id": 313046,
+  "season": "2023-24",
+  "collected_at_utc": "2026-12-24T20:56:57.747609+00:00",
+  "fixture": {
+    "id": 313046,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 67,
+    "home_team": "Cagliari",
+    "away_team_id": 76,
+    "away_team": "Hellas Verona",
+    "home_coach_id": 236,
+    "away_coach_id": 1912,
+    "home_coach": {
+      "id": 236,
+      "name": "Fabio Pisacane",
+      "short_name": "F. Pisacane",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-5-2",
+      "pressing_intensity": 0.354,
+      "defensive_line": "mid",
+      "top_styles": [
+        "park_the_bus",
+        "terrorist_fb"
+      ]
+    },
+    "away_coach": {
+      "id": 1912,
+      "name": "Marco Baroni",
+      "short_name": "M. Baroni",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "4-2-3-1",
+      "pressing_intensity": 0.47,
+      "defensive_line": "mid",
+      "top_styles": [
+        "terrorist_fb",
+        "anti_football"
+      ]
+    },
+    "referee_id": 1764,
+    "venue_id": 67,
+    "event_date": "2024-04-01T13:00:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 30,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 30",
+    "period": "",
+    "current_minute": 96,
+    "period_started_at": null,
+    "home_score": 1,
+    "away_score": 1,
+    "home_score_ht": 0,
+    "away_score_ht": 1,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "incidents": {
+    "event_id": 313046,
+    "incidents": [
+      {
+        "text": "FT",
+        "type": "period",
+        "minute": 90,
+        "is_live": false,
+        "away_score": 1,
+        "home_score": 1
+      },
+      {
+        "type": "card",
+        "minute": 90,
+        "player": "G. Magnani",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 28722,
+        "added_time": 3
+      },
+      {
+        "type": "injuryTime",
+        "length": 6,
+        "minute": 90
+      },
+      {
+        "type": "substitution",
+        "minute": 85,
+        "is_home": false,
+        "player_in": "K. Świderski",
+        "added_time": null,
+        "player_out": "T. Noslin",
+        "player_in_id": 2950,
+        "player_out_id": 2021
+      },
+      {
+        "type": "substitution",
+        "minute": 82,
+        "is_home": true,
+        "player_in": "P. Azzi",
+        "added_time": null,
+        "player_out": "T. Augello",
+        "player_in_id": 28566,
+        "player_out_id": 28710
+      },
+      {
+        "type": "goal",
+        "minute": 74,
+        "player": "I. Sulemana",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 967,
+        "added_time": null,
+        "away_score": 1,
+        "home_score": 1
+      },
+      {
+        "type": "substitution",
+        "minute": 72,
+        "is_home": true,
+        "player_in": "G. Oristanio",
+        "added_time": null,
+        "player_out": "N. Nandez",
+        "player_in_id": 2559,
+        "player_out_id": 8135
+      },
+      {
+        "type": "substitution",
+        "minute": 72,
+        "is_home": true,
+        "player_in": "I. Sulemana",
+        "added_time": null,
+        "player_out": "A. Deiola",
+        "player_in_id": 967,
+        "player_out_id": 2200
+      },
+      {
+        "type": "substitution",
+        "minute": 72,
+        "is_home": true,
+        "player_in": "M. Prati",
+        "added_time": null,
+        "player_out": "A. Makoumbou",
+        "player_in_id": 2209,
+        "player_out_id": 5729
+      },
+      {
+        "type": "substitution",
+        "minute": 65,
+        "is_home": false,
+        "player_in": "T. Suslov",
+        "added_time": null,
+        "player_out": "F. Bonazzoli",
+        "player_in_id": 12069,
+        "player_out_id": 979
+      },
+      {
+        "type": "varDecision",
+        "minute": 50,
+        "player": "D. Lazović",
+        "is_home": false,
+        "decision": "goalAwarded",
+        "confirmed": false,
+        "player_id": 98489,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 46,
+        "is_home": false,
+        "player_in": "D. Lazović",
+        "added_time": null,
+        "player_out": "S. Mitrović",
+        "player_in_id": 98489,
+        "player_out_id": 4868
+      },
+      {
+        "type": "substitution",
+        "minute": 46,
+        "is_home": true,
+        "player_in": "N. Viola",
+        "added_time": null,
+        "player_out": "E. Shomurodov",
+        "player_in_id": 64289,
+        "player_out_id": 6643
+      },
+      {
+        "text": "HT",
+        "type": "period",
+        "minute": 45,
+        "is_live": false,
+        "away_score": 1,
+        "home_score": 0
+      },
+      {
+        "type": "injuryTime",
+        "length": 2,
+        "minute": 45
+      },
+      {
+        "type": "goal",
+        "assist": "T. Noslin",
+        "minute": 30,
+        "player": "F. Bonazzoli",
+        "is_home": false,
+        "goal_type": "regular",
+        "player_id": 979,
+        "added_time": null,
+        "away_score": 1,
+        "home_score": 0
+      },
+      {
+        "type": "card",
+        "minute": 27,
+        "player": "O. Duda",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 8042,
+        "added_time": null
+      }
+    ]
+  },
+  "commentary": {
+    "event_id": 313046,
+    "status": "finished",
+    "has_play_by_play": false,
+    "commentary": [
+      {
+        "id": "275ba4d537711c8f",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Kick-off: Cagliari vs Hellas Verona.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8f295ec90c5ccb0a",
+        "period": 1,
+        "minute": 12,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 29496,
+          "name": "G. Lapadula"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. G. Lapadula (Cagliari), left-footed shot. xG 0.10.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "36b086dd0d05e520",
+        "period": 1,
+        "minute": 15,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": null,
+        "related_player": null,
+        "text": "Attempt missed. A player (Cagliari), right-footed shot. xG 0.17.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "dd5c87d6945bc379",
+        "period": 1,
+        "minute": 17,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 4868,
+          "name": "S. Mitrović"
+        },
+        "related_player": null,
+        "text": "Attempt missed. S. Mitrović (Hellas Verona), right-footed shot. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "0e208bbe3ebe487c",
+        "period": 1,
+        "minute": 26,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 4326,
+          "name": "S. Serdar"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. S. Serdar (Hellas Verona), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "cf244fd0bd5e603f",
+        "period": 1,
+        "minute": 27,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 8042,
+          "name": "O. Duda"
+        },
+        "related_player": null,
+        "text": "Yellow card for O. Duda (Hellas Verona) for foul.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "7d8c9d2ffbf1a3b2",
+        "period": 1,
+        "minute": 30,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "away",
+        "player": {
+          "id": 979,
+          "name": "F. Bonazzoli"
+        },
+        "related_player": {
+          "id": 2021,
+          "name": "T. Noslin"
+        },
+        "text": "Goal! Cagliari 0-1 Hellas Verona. F. Bonazzoli (Hellas Verona) scores, assisted by T. Noslin.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "03f0087a4740bb3a",
+        "period": 1,
+        "minute": 40,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 2205,
+          "name": "M. Folorunsho"
+        },
+        "related_player": null,
+        "text": "Attempt saved. M. Folorunsho (Hellas Verona), right-footed shot on the counter. xG 0.42.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "1981ecf7141f34e1",
+        "period": 1,
+        "minute": 40,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 28710,
+          "name": "T. Augello"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. T. Augello (Cagliari), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "ffddcfd30f870d8a",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "2 minutes of added time.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "99f1495c900d8ff0",
+        "period": 1,
+        "minute": 45,
+        "added_time": 1,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 4326,
+          "name": "S. Serdar"
+        },
+        "related_player": null,
+        "text": "Attempt saved. S. Serdar (Hellas Verona), right-footed shot. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "8f22f83fcdb42d35",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Half-time. Cagliari 0-1 Hellas Verona.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "f4fc89adb0ae903e",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "The second half is under way.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "229f9387c5c6737c",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 4868,
+          "name": "S. Mitrović"
+        },
+        "related_player": {
+          "id": 98489,
+          "name": "D. Lazović"
+        },
+        "text": "Substitution, Hellas Verona: D. Lazović comes on for S. Mitrović.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "46fc889999ac9ce6",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 6643,
+          "name": "E. Shomurodov"
+        },
+        "related_player": {
+          "id": 64289,
+          "name": "N. Viola"
+        },
+        "text": "Substitution, Cagliari: N. Viola comes on for E. Shomurodov.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "a7312a78743600f7",
+        "period": 2,
+        "minute": 48,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 29496,
+          "name": "G. Lapadula"
+        },
+        "related_player": null,
+        "text": "Attempt missed. G. Lapadula (Cagliari), left-footed shot. xG 0.06.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "1cc4bdff58560cbe",
+        "period": 2,
+        "minute": 50,
+        "added_time": null,
+        "second": null,
+        "type": "var",
+        "team": "away",
+        "player": {
+          "id": 98489,
+          "name": "D. Lazović"
+        },
+        "related_player": null,
+        "text": "VAR check complete: the goal for Hellas Verona stands.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "6a53324eddd9133d",
+        "period": 2,
+        "minute": 57,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 2200,
+          "name": "A. Deiola"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. A. Deiola (Cagliari), header from a corner. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "4f0a71c8c1690cfe",
+        "period": 2,
+        "minute": 60,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 98489,
+          "name": "D. Lazović"
+        },
+        "related_player": null,
+        "text": "Attempt saved. D. Lazović (Hellas Verona), right-footed shot on the counter. xG 0.44.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "dbfc9b0b27c0b97f",
+        "period": 2,
+        "minute": 60,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 28710,
+          "name": "T. Augello"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. T. Augello (Cagliari), left-footed shot from a corner. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "a46956ee1736e391",
+        "period": 2,
+        "minute": 65,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 979,
+          "name": "F. Bonazzoli"
+        },
+        "related_player": {
+          "id": 12069,
+          "name": "T. Suslov"
+        },
+        "text": "Substitution, Hellas Verona: T. Suslov comes on for F. Bonazzoli.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "ca8612332476256b",
+        "period": 2,
+        "minute": 69,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 98489,
+          "name": "D. Lazović"
+        },
+        "related_player": null,
+        "text": "Attempt saved. D. Lazović (Hellas Verona), right-footed shot from a free kick. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "d377a742f62446ce",
+        "period": 2,
+        "minute": 72,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 8135,
+          "name": "N. Nandez"
+        },
+        "related_player": {
+          "id": 2559,
+          "name": "G. Oristanio"
+        },
+        "text": "Substitution, Cagliari: G. Oristanio comes on for N. Nandez.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "85acbac2e24d32ad",
+        "period": 2,
+        "minute": 72,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 2200,
+          "name": "A. Deiola"
+        },
+        "related_player": {
+          "id": 967,
+          "name": "I. Sulemana"
+        },
+        "text": "Substitution, Cagliari: I. Sulemana comes on for A. Deiola.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "509ade02f1ba1f0a",
+        "period": 2,
+        "minute": 72,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 5729,
+          "name": "A. Makoumbou"
+        },
+        "related_player": {
+          "id": 2209,
+          "name": "M. Prati"
+        },
+        "text": "Substitution, Cagliari: M. Prati comes on for A. Makoumbou.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "6a3e120c31047800",
+        "period": 2,
+        "minute": 74,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 967,
+          "name": "I. Sulemana"
+        },
+        "related_player": null,
+        "text": "Goal! Cagliari 1-1 Hellas Verona. I. Sulemana (Cagliari) scores.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "96fd854c463d425e",
+        "period": 2,
+        "minute": 74,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 2209,
+          "name": "M. Prati"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. M. Prati (Cagliari), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "3d13344e19bf2c4b",
+        "period": 2,
+        "minute": 77,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 2209,
+          "name": "M. Prati"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. M. Prati (Cagliari), right-footed shot. xG 0.01.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "8dd759dd298f53f0",
+        "period": 2,
+        "minute": 81,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 2559,
+          "name": "G. Oristanio"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. G. Oristanio (Cagliari), left-footed shot from a corner. xG 0.01.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "98039a405c5329f9",
+        "period": 2,
+        "minute": 82,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 28710,
+          "name": "T. Augello"
+        },
+        "related_player": {
+          "id": 28566,
+          "name": "P. Azzi"
+        },
+        "text": "Substitution, Cagliari: P. Azzi comes on for T. Augello.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "d60478c4c515c9c6",
+        "period": 2,
+        "minute": 83,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 2205,
+          "name": "M. Folorunsho"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Folorunsho (Hellas Verona), right-footed shot. xG 0.30.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "a6127c2477cfc7e6",
+        "period": 2,
+        "minute": 85,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2021,
+          "name": "T. Noslin"
+        },
+        "related_player": {
+          "id": 2950,
+          "name": "K. Świderski"
+        },
+        "text": "Substitution, Hellas Verona: K. Świderski comes on for T. Noslin.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "e11cb2be4458bc21",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 2221,
+          "name": "Z. Luvumbo"
+        },
+        "related_player": null,
+        "text": "Attempt saved. Z. Luvumbo (Cagliari), left-footed shot. xG 0.04.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "d48cecdd027b4953",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "6 minutes of added time.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "42602c4faaefdaad",
+        "period": 2,
+        "minute": 90,
+        "added_time": 2,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2221,
+          "name": "Z. Luvumbo"
+        },
+        "related_player": null,
+        "text": "Attempt missed. Z. Luvumbo (Cagliari), left-footed shot. xG 0.07.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "1a4d4bc5223cc043",
+        "period": 2,
+        "minute": 90,
+        "added_time": 3,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 28722,
+          "name": "G. Magnani"
+        },
+        "related_player": null,
+        "text": "Yellow card for G. Magnani (Hellas Verona) for foul.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "ca4c3daa465d6603",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Full-time. Cagliari 1-1 Hellas Verona.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": true
+      }
+    ]
+  },
+  "heatmaps": {
+    "event_id": 313046,
+    "count": 0,
+    "heatmaps": []
+  },
+  "availability": {
+    "event_id": 313046,
+    "status": "finished",
+    "lineup_status": "confirmed",
+    "available": {
+      "stats": true,
+      "lineups": true,
+      "incidents": true,
+      "shotmap": true,
+      "xg": true,
+      "momentum": true,
+      "average_positions": true,
+      "player_stats": true,
+      "prediction": false,
+      "broadcasts": false
+    },
+    "stat_keys": [
+      "accurate_passes",
+      "aerial_duels",
+      "ball_possession",
+      "big_chances",
+      "big_chances_missed",
+      "blocked_shots",
+      "clearances",
+      "corner_kicks",
+      "crosses",
+      "dispossessed",
+      "dribbles",
+      "duels",
+      "expected_goals",
+      "expected_goals_on_target",
+      "final_third_entries",
+      "fouled_in_final_third",
+      "fouls",
+      "free_kicks",
+      "goal_kicks",
+      "goalkeeper_saves",
+      "goals_prevented",
+      "ground_duels",
+      "interceptions",
+      "long_balls",
+      "offsides",
+      "pass_accuracy_pct",
+      "passes",
+      "recoveries",
+      "red_cards",
+      "shots_inside_box",
+      "shots_off_target",
+      "shots_on_target",
+      "shots_outside_box",
+      "tackles",
+      "tackles_won",
+      "throw_ins",
+      "total_saves",
+      "total_shots",
+      "total_tackles",
+      "xg",
+      "yellow_cards"
+    ]
+  },
+  "route_status": {
+    "incidents": "http_ok",
+    "commentary": "http_ok",
+    "heatmaps": "http_ok",
+    "availability": "http_ok"
+  },
+  "event_detail": {
+    "id": 313046,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 67,
+    "home_team": "Cagliari",
+    "away_team_id": 76,
+    "away_team": "Hellas Verona",
+    "home_coach_id": 236,
+    "away_coach_id": 1912,
+    "home_coach": {
+      "id": 236,
+      "name": "Fabio Pisacane",
+      "short_name": "F. Pisacane",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-5-2",
+      "pressing_intensity": 0.354,
+      "defensive_line": "mid",
+      "top_styles": [
+        "park_the_bus",
+        "terrorist_fb"
+      ]
+    },
+    "away_coach": {
+      "id": 1912,
+      "name": "Marco Baroni",
+      "short_name": "M. Baroni",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "4-2-3-1",
+      "pressing_intensity": 0.47,
+      "defensive_line": "mid",
+      "top_styles": [
+        "terrorist_fb",
+        "anti_football"
+      ]
+    },
+    "referee_id": 1764,
+    "venue_id": 67,
+    "event_date": "2024-04-01T13:00:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 30,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 30",
+    "period": "",
+    "current_minute": 96,
+    "period_started_at": null,
+    "home_score": 1,
+    "away_score": 1,
+    "home_score_ht": 0,
+    "away_score_ht": 1,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "websocket_plus": false,
+  "live_websocket": false,
+  "data_quality_note": "Incidents/commentary are event timelines. Heatmaps are player touch coordinates only. They must not be interpreted as pass or ball-recovery action coordinates."
+}

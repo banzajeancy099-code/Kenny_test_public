@@ -1,0 +1,1243 @@
+{
+  "collection_status": "experimental_raw_capture",
+  "source": "Bzzoiro Football API v2",
+  "event_id": 313041,
+  "season": "2023-24",
+  "collected_at_utc": "2026-12-24T20:56:43.189411+00:00",
+  "fixture": {
+    "id": 313041,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 59,
+    "home_team": "Genoa",
+    "away_team_id": 1277,
+    "away_team": "Frosinone",
+    "home_coach_id": 472,
+    "away_coach_id": 1021,
+    "home_coach": {
+      "id": 472,
+      "name": "Daniele De Rossi",
+      "short_name": "D. De Rossi",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-4-2-1",
+      "pressing_intensity": 0.497,
+      "defensive_line": "mid",
+      "top_styles": [
+        "park_the_bus",
+        "set_piece"
+      ]
+    },
+    "away_coach": {
+      "id": 1021,
+      "name": "Massimiliano Alvini",
+      "short_name": "M. Alvini",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "4-2-3-1",
+      "pressing_intensity": 0.484,
+      "defensive_line": "mid",
+      "top_styles": [
+        "anti_football",
+        "wing_play"
+      ]
+    },
+    "referee_id": 2341,
+    "venue_id": 59,
+    "event_date": "2024-03-30T14:00:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 30,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 30",
+    "period": "",
+    "current_minute": 96,
+    "period_started_at": null,
+    "home_score": 1,
+    "away_score": 1,
+    "home_score_ht": 1,
+    "away_score_ht": 1,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "incidents": {
+    "event_id": 313041,
+    "incidents": [
+      {
+        "text": "FT",
+        "type": "period",
+        "minute": 90,
+        "is_live": false,
+        "away_score": 1,
+        "home_score": 1
+      },
+      {
+        "type": "varDecision",
+        "minute": 90,
+        "player": "L. Mazzitelli",
+        "is_home": false,
+        "decision": "penaltyAwarded",
+        "confirmed": false,
+        "player_id": 4106,
+        "added_time": 4
+      },
+      {
+        "type": "injuryTime",
+        "length": 6,
+        "minute": 90
+      },
+      {
+        "type": "substitution",
+        "minute": 83,
+        "is_home": false,
+        "player_in": "A. Ibrahimović",
+        "added_time": null,
+        "player_out": "M. Soulé",
+        "player_in_id": 2449,
+        "player_out_id": 1066
+      },
+      {
+        "type": "substitution",
+        "minute": 83,
+        "is_home": false,
+        "player_in": "M. Çuni",
+        "added_time": null,
+        "player_out": "W. Cheddira",
+        "player_in_id": 39238,
+        "player_out_id": 2866
+      },
+      {
+        "type": "substitution",
+        "minute": 76,
+        "is_home": false,
+        "player_in": "L. Mazzitelli",
+        "added_time": null,
+        "player_out": "Reinier",
+        "player_in_id": 4106,
+        "player_out_id": 22
+      },
+      {
+        "type": "substitution",
+        "minute": 76,
+        "is_home": true,
+        "player_in": "D. Ankeye",
+        "added_time": null,
+        "player_out": "M. Badelj",
+        "player_in_id": 76208,
+        "player_out_id": 98965
+      },
+      {
+        "type": "substitution",
+        "minute": 76,
+        "is_home": true,
+        "player_in": "M. Thorsby",
+        "added_time": null,
+        "player_out": "S. Sabelli",
+        "player_in_id": 2595,
+        "player_out_id": 2601
+      },
+      {
+        "type": "substitution",
+        "minute": 63,
+        "is_home": true,
+        "player_in": "K. Strootman",
+        "added_time": null,
+        "player_out": "R. Malinovskyi",
+        "player_in_id": 119183,
+        "player_out_id": 2593
+      },
+      {
+        "type": "card",
+        "minute": 60,
+        "player": "N. Zortea",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 947,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 54,
+        "is_home": true,
+        "player_in": "R. Haps",
+        "added_time": null,
+        "player_out": "M. Retegui",
+        "player_in_id": 29746,
+        "player_out_id": 8140
+      },
+      {
+        "type": "substitution",
+        "minute": 46,
+        "is_home": true,
+        "player_in": "R. Malinovskyi",
+        "added_time": null,
+        "player_out": "D. Spence",
+        "player_in_id": 2593,
+        "player_out_id": 735
+      },
+      {
+        "text": "HT",
+        "type": "period",
+        "minute": 45,
+        "is_live": false,
+        "away_score": 1,
+        "home_score": 1
+      },
+      {
+        "type": "card",
+        "minute": 45,
+        "player": "M. Badelj",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 98965,
+        "added_time": null
+      },
+      {
+        "type": "injuryTime",
+        "length": 1,
+        "minute": 45
+      },
+      {
+        "type": "card",
+        "minute": 42,
+        "player": "M. Retegui",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 8140,
+        "added_time": null
+      },
+      {
+        "type": "goal",
+        "assist": "N. Zortea",
+        "minute": 36,
+        "player": "Reinier",
+        "is_home": false,
+        "goal_type": "regular",
+        "player_id": 22,
+        "added_time": null,
+        "away_score": 1,
+        "home_score": 1
+      },
+      {
+        "type": "goal",
+        "minute": 30,
+        "player": "A. Guðmundsson",
+        "is_home": true,
+        "goal_type": "penalty",
+        "player_id": 1333,
+        "added_time": null,
+        "away_score": 0,
+        "home_score": 1
+      }
+    ]
+  },
+  "commentary": {
+    "event_id": 313041,
+    "status": "finished",
+    "has_play_by_play": false,
+    "commentary": [
+      {
+        "id": "275ba4d537711c8f",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Kick-off: Genoa vs Frosinone.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "6ef0e75a800ce51a",
+        "period": 1,
+        "minute": 5,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 2057,
+          "name": "E. Barrenechea"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. E. Barrenechea (Frosinone), right-footed shot from a free kick. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "c7d62c19bc9ab777",
+        "period": 1,
+        "minute": 10,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 2601,
+          "name": "S. Sabelli"
+        },
+        "related_player": null,
+        "text": "Attempt saved. S. Sabelli (Genoa), header from a corner. xG 0.37.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "aeb62ee6a747a814",
+        "period": 1,
+        "minute": 10,
+        "added_time": null,
+        "second": null,
+        "type": "shot_post",
+        "team": "home",
+        "player": {
+          "id": 2591,
+          "name": "J. Vásquez"
+        },
+        "related_player": null,
+        "text": "Off the woodwork! J. Vásquez (Genoa), header from a corner. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "927b0d78eca1ba75",
+        "period": 1,
+        "minute": 15,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1333,
+          "name": "A. Guðmundsson"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. A. Guðmundsson (Genoa), left-footed shot. xG 0.08.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "899aea5b834de6f9",
+        "period": 1,
+        "minute": 16,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 1066,
+          "name": "M. Soulé"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Soulé (Frosinone), right-footed shot. xG 0.05.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "3df50b49428f5d6c",
+        "period": 1,
+        "minute": 16,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 2544,
+          "name": "E. Valeri"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. E. Valeri (Frosinone), left-footed shot from a corner. xG 0.01.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "a9b16bad2f8fee1e",
+        "period": 1,
+        "minute": 20,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 27385,
+          "name": "S. Romagnoli"
+        },
+        "related_player": null,
+        "text": "Attempt missed. S. Romagnoli (Frosinone), header from a corner. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "80368179ffdc89a4",
+        "period": 1,
+        "minute": 20,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 2057,
+          "name": "E. Barrenechea"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. E. Barrenechea (Frosinone), right-footed shot. xG 0.01.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d78082d20a06f211",
+        "period": 1,
+        "minute": 24,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2591,
+          "name": "J. Vásquez"
+        },
+        "related_player": null,
+        "text": "Attempt missed. J. Vásquez (Genoa), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "67b8cb831df70571",
+        "period": 1,
+        "minute": 30,
+        "added_time": null,
+        "second": null,
+        "type": "penalty_goal",
+        "team": "home",
+        "player": {
+          "id": 1333,
+          "name": "A. Guðmundsson"
+        },
+        "related_player": null,
+        "text": "Goal! Genoa 1-0 Frosinone. A. Guðmundsson (Genoa) converts the penalty.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "ff5fd00b4d7542e8",
+        "period": 1,
+        "minute": 32,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 1066,
+          "name": "M. Soulé"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Soulé (Frosinone), left-footed shot. xG 0.07.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "97907b078061c7d4",
+        "period": 1,
+        "minute": 36,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "away",
+        "player": {
+          "id": 22,
+          "name": "Reinier"
+        },
+        "related_player": {
+          "id": 947,
+          "name": "N. Zortea"
+        },
+        "text": "Goal! Genoa 1-1 Frosinone. Reinier (Frosinone) scores, assisted by N. Zortea.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "a1f17ef70ffff605",
+        "period": 1,
+        "minute": 39,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 27385,
+          "name": "S. Romagnoli"
+        },
+        "related_player": null,
+        "text": "Attempt missed. S. Romagnoli (Frosinone), header from a corner. xG 0.07.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "ec9a71d708df67c9",
+        "period": 1,
+        "minute": 40,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 1318,
+          "name": "M. Brescianini"
+        },
+        "related_player": null,
+        "text": "Attempt saved. M. Brescianini (Frosinone), right-footed shot. xG 0.06.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "ae7b477135825a9c",
+        "period": 1,
+        "minute": 42,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 8140,
+          "name": "M. Retegui"
+        },
+        "related_player": null,
+        "text": "Yellow card for M. Retegui (Genoa) for foul.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "f80c94205c4c0cd4",
+        "period": 1,
+        "minute": 43,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 1318,
+          "name": "M. Brescianini"
+        },
+        "related_player": null,
+        "text": "Attempt saved. M. Brescianini (Frosinone), left-footed shot. xG 0.11.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "429baf89e19772eb",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 98965,
+          "name": "M. Badelj"
+        },
+        "related_player": null,
+        "text": "Yellow card for M. Badelj (Genoa) for foul.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "ffddcfd30f870d8a",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "1 minute of added time.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "8f22f83fcdb42d35",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Half-time. Genoa 1-1 Frosinone.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "f4fc89adb0ae903e",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "The second half is under way.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "7cbe2637e8b6a212",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 735,
+          "name": "D. Spence"
+        },
+        "related_player": {
+          "id": 2593,
+          "name": "R. Malinovskyi"
+        },
+        "text": "Substitution, Genoa: R. Malinovskyi comes on for D. Spence.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "a72b1cf1b87678b1",
+        "period": 2,
+        "minute": 49,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 2593,
+          "name": "R. Malinovskyi"
+        },
+        "related_player": null,
+        "text": "Attempt saved. R. Malinovskyi (Genoa), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "057f3435267d69b1",
+        "period": 2,
+        "minute": 54,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 8140,
+          "name": "M. Retegui"
+        },
+        "related_player": {
+          "id": 29746,
+          "name": "R. Haps"
+        },
+        "text": "Substitution, Genoa: R. Haps comes on for M. Retegui.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "10c6660a21bc187e",
+        "period": 2,
+        "minute": 59,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 2544,
+          "name": "E. Valeri"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. E. Valeri (Frosinone), left-footed shot from a corner. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "04ea438b677e759f",
+        "period": 2,
+        "minute": 60,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 947,
+          "name": "N. Zortea"
+        },
+        "related_player": null,
+        "text": "Yellow card for N. Zortea (Frosinone) for foul.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "403e7df32e9f7864",
+        "period": 2,
+        "minute": 63,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 2593,
+          "name": "R. Malinovskyi"
+        },
+        "related_player": {
+          "id": 119183,
+          "name": "K. Strootman"
+        },
+        "text": "Substitution, Genoa: K. Strootman comes on for R. Malinovskyi.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "9d882c5cf4ce8817",
+        "period": 2,
+        "minute": 65,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 4286,
+          "name": "P. Lirola"
+        },
+        "related_player": null,
+        "text": "Attempt missed. P. Lirola (Frosinone), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "7b5388a9b38d4eb5",
+        "period": 2,
+        "minute": 68,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 4031,
+          "name": "J. Messias"
+        },
+        "related_player": null,
+        "text": "Attempt missed. J. Messias (Genoa), left-footed shot. xG 0.03.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "20d75649764fd72b",
+        "period": 2,
+        "minute": 75,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 2544,
+          "name": "E. Valeri"
+        },
+        "related_player": null,
+        "text": "Attempt missed. E. Valeri (Frosinone), left-footed shot. xG 0.01.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "916ccb9dcea6990b",
+        "period": 2,
+        "minute": 76,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 22,
+          "name": "Reinier"
+        },
+        "related_player": {
+          "id": 4106,
+          "name": "L. Mazzitelli"
+        },
+        "text": "Substitution, Frosinone: L. Mazzitelli comes on for Reinier.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "5c410ab92def79c6",
+        "period": 2,
+        "minute": 76,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 98965,
+          "name": "M. Badelj"
+        },
+        "related_player": {
+          "id": 76208,
+          "name": "D. Ankeye"
+        },
+        "text": "Substitution, Genoa: D. Ankeye comes on for M. Badelj.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "cf71c635aa965533",
+        "period": 2,
+        "minute": 76,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 2601,
+          "name": "S. Sabelli"
+        },
+        "related_player": {
+          "id": 2595,
+          "name": "M. Thorsby"
+        },
+        "text": "Substitution, Genoa: M. Thorsby comes on for S. Sabelli.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "8c96e1a03b320fd4",
+        "period": 2,
+        "minute": 81,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 1066,
+          "name": "M. Soulé"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Soulé (Frosinone), left-footed shot. xG 0.06.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "519333bfca025b72",
+        "period": 2,
+        "minute": 83,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1066,
+          "name": "M. Soulé"
+        },
+        "related_player": {
+          "id": 2449,
+          "name": "A. Ibrahimović"
+        },
+        "text": "Substitution, Frosinone: A. Ibrahimović comes on for M. Soulé.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "2983d1950481c6ce",
+        "period": 2,
+        "minute": 83,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2866,
+          "name": "W. Cheddira"
+        },
+        "related_player": {
+          "id": 39238,
+          "name": "M. Çuni"
+        },
+        "text": "Substitution, Frosinone: M. Çuni comes on for W. Cheddira.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "51076075d9b2ab36",
+        "period": 2,
+        "minute": 85,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 2591,
+          "name": "J. Vásquez"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. J. Vásquez (Genoa), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "8da3ef45a2be0997",
+        "period": 2,
+        "minute": 88,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 3281,
+          "name": "A. Vogliacco"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Vogliacco (Genoa), header from a set piece. xG 0.13.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "d48cecdd027b4953",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "6 minutes of added time.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "12a48459ee4d3e8d",
+        "period": 2,
+        "minute": 90,
+        "added_time": 4,
+        "second": null,
+        "type": "var",
+        "team": "away",
+        "player": {
+          "id": 4106,
+          "name": "L. Mazzitelli"
+        },
+        "related_player": null,
+        "text": "VAR: penalty awarded to Frosinone.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "ca4c3daa465d6603",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Full-time. Genoa 1-1 Frosinone.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": true
+      }
+    ]
+  },
+  "heatmaps": {
+    "event_id": 313041,
+    "count": 0,
+    "heatmaps": []
+  },
+  "availability": {
+    "event_id": 313041,
+    "status": "finished",
+    "lineup_status": "confirmed",
+    "available": {
+      "stats": true,
+      "lineups": true,
+      "incidents": true,
+      "shotmap": true,
+      "xg": true,
+      "momentum": true,
+      "average_positions": true,
+      "player_stats": true,
+      "prediction": false,
+      "broadcasts": false
+    },
+    "stat_keys": [
+      "accurate_passes",
+      "aerial_duels",
+      "ball_possession",
+      "big_chances",
+      "big_chances_missed",
+      "big_chances_scored",
+      "blocked_shots",
+      "clearances",
+      "corner_kicks",
+      "crosses",
+      "dispossessed",
+      "dribbles",
+      "duels",
+      "expected_goals",
+      "expected_goals_on_target",
+      "final_third_entries",
+      "fouled_in_final_third",
+      "fouls",
+      "free_kicks",
+      "goal_kicks",
+      "goalkeeper_saves",
+      "goals_prevented",
+      "ground_duels",
+      "hit_woodwork",
+      "interceptions",
+      "long_balls",
+      "offsides",
+      "pass_accuracy_pct",
+      "passes",
+      "recoveries",
+      "red_cards",
+      "shots_inside_box",
+      "shots_off_target",
+      "shots_on_target",
+      "shots_outside_box",
+      "tackles",
+      "tackles_won",
+      "throw_ins",
+      "total_saves",
+      "total_shots",
+      "total_tackles",
+      "xg",
+      "yellow_cards"
+    ]
+  },
+  "route_status": {
+    "incidents": "http_ok",
+    "commentary": "http_ok",
+    "heatmaps": "http_ok",
+    "availability": "http_ok"
+  },
+  "event_detail": {
+    "id": 313041,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 59,
+    "home_team": "Genoa",
+    "away_team_id": 1277,
+    "away_team": "Frosinone",
+    "home_coach_id": 472,
+    "away_coach_id": 1021,
+    "home_coach": {
+      "id": 472,
+      "name": "Daniele De Rossi",
+      "short_name": "D. De Rossi",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-4-2-1",
+      "pressing_intensity": 0.497,
+      "defensive_line": "mid",
+      "top_styles": [
+        "park_the_bus",
+        "set_piece"
+      ]
+    },
+    "away_coach": {
+      "id": 1021,
+      "name": "Massimiliano Alvini",
+      "short_name": "M. Alvini",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "4-2-3-1",
+      "pressing_intensity": 0.484,
+      "defensive_line": "mid",
+      "top_styles": [
+        "anti_football",
+        "wing_play"
+      ]
+    },
+    "referee_id": 2341,
+    "venue_id": 59,
+    "event_date": "2024-03-30T14:00:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 30,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 30",
+    "period": "",
+    "current_minute": 96,
+    "period_started_at": null,
+    "home_score": 1,
+    "away_score": 1,
+    "home_score_ht": 1,
+    "away_score_ht": 1,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "websocket_plus": false,
+  "live_websocket": false,
+  "data_quality_note": "Incidents/commentary are event timelines. Heatmaps are player touch coordinates only. They must not be interpreted as pass or ball-recovery action coordinates."
+}

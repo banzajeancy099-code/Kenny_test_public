@@ -1,0 +1,1526 @@
+{
+  "collection_status": "experimental_raw_capture",
+  "source": "Bzzoiro Football API v2",
+  "event_id": 313001,
+  "season": "2023-24",
+  "collected_at_utc": "2026-12-24T20:54:17.745130+00:00",
+  "fixture": {
+    "id": 313001,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 61,
+    "home_team": "Sassuolo",
+    "away_team_id": 1276,
+    "away_team": "Empoli",
+    "home_coach_id": 419,
+    "away_coach_id": 5320,
+    "home_coach": {
+      "id": 419,
+      "name": "Roberto D'Aversa",
+      "short_name": "R. D'Aversa",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-5-2",
+      "pressing_intensity": 0.371,
+      "defensive_line": "high",
+      "top_styles": [
+        "chaos_ball",
+        "terrorist_fb"
+      ]
+    },
+    "away_coach": {
+      "id": 5320,
+      "name": "Lorenzo Tonelli",
+      "short_name": "L. Tonelli",
+      "country": "Italy",
+      "tactical_profile": "defensive",
+      "preferred_formation": "3-4-2-1",
+      "pressing_intensity": 0.29,
+      "defensive_line": "mid",
+      "top_styles": [
+        "terrorist_fb",
+        "park_the_bus"
+      ]
+    },
+    "referee_id": 3234,
+    "venue_id": 61,
+    "event_date": "2024-02-24T14:00:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 26,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 26",
+    "period": "",
+    "current_minute": 95,
+    "period_started_at": null,
+    "home_score": 2,
+    "away_score": 3,
+    "home_score_ht": 0,
+    "away_score_ht": 1,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "incidents": {
+    "event_id": 313001,
+    "incidents": [
+      {
+        "text": "FT",
+        "type": "period",
+        "minute": 90,
+        "is_live": false,
+        "away_score": 3,
+        "home_score": 2
+      },
+      {
+        "type": "card",
+        "minute": 90,
+        "player": "S. Bastoni",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 27058,
+        "added_time": 5
+      },
+      {
+        "type": "goal",
+        "assist": "R. Marin",
+        "minute": 90,
+        "player": "S. Bastoni",
+        "is_home": false,
+        "goal_type": "regular",
+        "player_id": 27058,
+        "added_time": 4,
+        "away_score": 3,
+        "home_score": 2
+      },
+      {
+        "type": "injuryTime",
+        "length": 5,
+        "minute": 90
+      },
+      {
+        "type": "substitution",
+        "minute": 89,
+        "is_home": true,
+        "player_in": "U. Račić",
+        "added_time": null,
+        "player_out": "A. Laurienté",
+        "player_in_id": 10684,
+        "player_out_id": 2853
+      },
+      {
+        "type": "substitution",
+        "minute": 88,
+        "is_home": true,
+        "player_in": "G. Defrel",
+        "added_time": null,
+        "player_out": "K. Thorstvedt",
+        "player_in_id": 39196,
+        "player_out_id": 2850
+      },
+      {
+        "type": "substitution",
+        "minute": 88,
+        "is_home": false,
+        "player_in": "M. Destro",
+        "added_time": null,
+        "player_out": "L. Cacace",
+        "player_in_id": 119027,
+        "player_out_id": 6946
+      },
+      {
+        "type": "substitution",
+        "minute": 88,
+        "is_home": false,
+        "player_in": "B. Bereszyński",
+        "added_time": null,
+        "player_out": "N. Cambiaghi",
+        "player_in_id": 28719,
+        "player_out_id": 958
+      },
+      {
+        "type": "substitution",
+        "minute": 88,
+        "is_home": false,
+        "player_in": "G. Pezzella",
+        "added_time": null,
+        "player_out": "M. Cancellieri",
+        "player_in_id": 978,
+        "player_out_id": 4452
+      },
+      {
+        "type": "substitution",
+        "minute": 80,
+        "is_home": false,
+        "player_in": "S. Bastoni",
+        "added_time": null,
+        "player_out": "V. Kovalenko",
+        "player_in_id": 27058,
+        "player_out_id": 98473
+      },
+      {
+        "type": "goal",
+        "assist": "N. Bajrami",
+        "minute": 77,
+        "player": "G. M. Ferrari",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 116373,
+        "added_time": null,
+        "away_score": 2,
+        "home_score": 2
+      },
+      {
+        "type": "substitution",
+        "minute": 68,
+        "is_home": true,
+        "player_in": "S. Mulattieri",
+        "added_time": null,
+        "player_out": "C. Volpato",
+        "player_in_id": 4911,
+        "player_out_id": 2854
+      },
+      {
+        "type": "goal",
+        "minute": 64,
+        "player": "M. Niang",
+        "is_home": false,
+        "goal_type": "penalty",
+        "player_id": 6756,
+        "added_time": null,
+        "away_score": 2,
+        "home_score": 1
+      },
+      {
+        "type": "card",
+        "minute": 56,
+        "player": "M. Cancellieri",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 4452,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 55,
+        "is_home": false,
+        "player_in": "M. Niang",
+        "added_time": null,
+        "player_out": "A. Cerri",
+        "player_in_id": 6756,
+        "player_out_id": 2842
+      },
+      {
+        "type": "goal",
+        "minute": 54,
+        "player": "A. Pinamonti",
+        "is_home": true,
+        "goal_type": "penalty",
+        "player_id": 2852,
+        "added_time": null,
+        "away_score": 1,
+        "home_score": 1
+      },
+      {
+        "type": "card",
+        "minute": 54,
+        "player": "A. Ismajli",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 4078,
+        "added_time": null
+      },
+      {
+        "type": "varDecision",
+        "minute": 53,
+        "player": "Ruan",
+        "is_home": true,
+        "decision": "penaltyNotAwarded",
+        "confirmed": false,
+        "player_id": 2,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 46,
+        "is_home": true,
+        "player_in": "N. Bajrami",
+        "added_time": null,
+        "player_out": "D. Boloca",
+        "player_in_id": 6793,
+        "player_out_id": 4562
+      },
+      {
+        "text": "HT",
+        "type": "period",
+        "minute": 45,
+        "is_live": false,
+        "away_score": 1,
+        "home_score": 0
+      },
+      {
+        "type": "injuryTime",
+        "length": 2,
+        "minute": 45
+      },
+      {
+        "type": "goal",
+        "assist": "R. Marin",
+        "minute": 11,
+        "player": "S. Luperto",
+        "is_home": false,
+        "goal_type": "regular",
+        "player_id": 2201,
+        "added_time": null,
+        "away_score": 1,
+        "home_score": 0
+      },
+      {
+        "type": "card",
+        "minute": 10,
+        "player": "D. Boloca",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 4562,
+        "added_time": null
+      }
+    ]
+  },
+  "commentary": {
+    "event_id": 313001,
+    "status": "finished",
+    "has_play_by_play": false,
+    "commentary": [
+      {
+        "id": "275ba4d537711c8f",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Kick-off: Sassuolo vs Empoli.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "3bd0ba76197d5279",
+        "period": 1,
+        "minute": 4,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 11160,
+          "name": "R. Marin"
+        },
+        "related_player": null,
+        "text": "Attempt saved. R. Marin (Empoli), right-footed shot from a free kick. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "a1ccab20455927d6",
+        "period": 1,
+        "minute": 7,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2853,
+          "name": "A. Laurienté"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Laurienté (Sassuolo), right-footed shot. xG 0.01.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "b3db97a4d609f40c",
+        "period": 1,
+        "minute": 10,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 4562,
+          "name": "D. Boloca"
+        },
+        "related_player": null,
+        "text": "Yellow card for D. Boloca (Sassuolo) for foul.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "b9cd9dd13fc4491f",
+        "period": 1,
+        "minute": 11,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "away",
+        "player": {
+          "id": 2201,
+          "name": "S. Luperto"
+        },
+        "related_player": {
+          "id": 11160,
+          "name": "R. Marin"
+        },
+        "text": "Goal! Sassuolo 0-1 Empoli. S. Luperto (Empoli) scores, assisted by R. Marin.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "af62b99b5f9a6fa9",
+        "period": 1,
+        "minute": 13,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2847,
+          "name": "J. Doig"
+        },
+        "related_player": null,
+        "text": "Attempt missed. J. Doig (Sassuolo), left-footed shot. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "5be30c105dbcaa25",
+        "period": 1,
+        "minute": 15,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1874,
+          "name": "M. Henrique"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Henrique (Sassuolo), right-footed shot. xG 0.01.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "c9094c785ce8e0b2",
+        "period": 1,
+        "minute": 20,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2853,
+          "name": "A. Laurienté"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Laurienté (Sassuolo), right-footed shot from a free kick. xG 0.08.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "7ec6ecbf8fc0205b",
+        "period": 1,
+        "minute": 29,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2853,
+          "name": "A. Laurienté"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Laurienté (Sassuolo), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "99a03aeeff381845",
+        "period": 1,
+        "minute": 34,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 116373,
+          "name": "G. M. Ferrari"
+        },
+        "related_player": null,
+        "text": "Attempt missed. G. M. Ferrari (Sassuolo), header from a corner. xG 0.11.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "7b1384104e2d6c4c",
+        "period": 1,
+        "minute": 36,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 98473,
+          "name": "V. Kovalenko"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. V. Kovalenko (Empoli), right-footed shot. xG 0.20.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "61e93782ebd0884f",
+        "period": 1,
+        "minute": 42,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 1829,
+          "name": "Y. Maleh"
+        },
+        "related_player": null,
+        "text": "Attempt saved. Y. Maleh (Empoli), left-footed shot from a throw-in. xG 0.08.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "9a131bfda327f593",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 1829,
+          "name": "Y. Maleh"
+        },
+        "related_player": null,
+        "text": "Attempt missed. Y. Maleh (Empoli), header. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "ffddcfd30f870d8a",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "2 minutes of added time.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "ac9b47a67b312d9e",
+        "period": 1,
+        "minute": 45,
+        "added_time": 2,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 2852,
+          "name": "A. Pinamonti"
+        },
+        "related_player": null,
+        "text": "Attempt saved. A. Pinamonti (Sassuolo), header. xG 0.10.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "8f22f83fcdb42d35",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Half-time. Sassuolo 0-1 Empoli.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "f4fc89adb0ae903e",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "The second half is under way.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "1075fa3f45e79695",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 4562,
+          "name": "D. Boloca"
+        },
+        "related_player": {
+          "id": 6793,
+          "name": "N. Bajrami"
+        },
+        "text": "Substitution, Sassuolo: N. Bajrami comes on for D. Boloca.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "a70f52d2279f8f1e",
+        "period": 2,
+        "minute": 51,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 2847,
+          "name": "J. Doig"
+        },
+        "related_player": null,
+        "text": "Attempt saved. J. Doig (Sassuolo), left-footed shot. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "df60cbf5fe0d53e9",
+        "period": 2,
+        "minute": 53,
+        "added_time": null,
+        "second": null,
+        "type": "var",
+        "team": "home",
+        "player": {
+          "id": 2,
+          "name": "Ruan"
+        },
+        "related_player": null,
+        "text": "VAR: no penalty for Sassuolo.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "ffaa2b36ae20187a",
+        "period": 2,
+        "minute": 54,
+        "added_time": null,
+        "second": null,
+        "type": "penalty_goal",
+        "team": "home",
+        "player": {
+          "id": 2852,
+          "name": "A. Pinamonti"
+        },
+        "related_player": null,
+        "text": "Goal! Sassuolo 1-1 Empoli. A. Pinamonti (Sassuolo) converts the penalty.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "c1f2db1324e9d001",
+        "period": 2,
+        "minute": 54,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 4078,
+          "name": "A. Ismajli"
+        },
+        "related_player": null,
+        "text": "Yellow card for A. Ismajli (Empoli) for foul.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "16d8f867052dd250",
+        "period": 2,
+        "minute": 55,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2842,
+          "name": "A. Cerri"
+        },
+        "related_player": {
+          "id": 6756,
+          "name": "M. Niang"
+        },
+        "text": "Substitution, Empoli: M. Niang comes on for A. Cerri.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "fd5056326cb813b4",
+        "period": 2,
+        "minute": 56,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 4452,
+          "name": "M. Cancellieri"
+        },
+        "related_player": null,
+        "text": "Yellow card for M. Cancellieri (Empoli) for foul.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "088d2587d91d1a99",
+        "period": 2,
+        "minute": 59,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 6756,
+          "name": "M. Niang"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Niang (Empoli), right-footed shot. xG 0.03.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "35a201f9483358b2",
+        "period": 2,
+        "minute": 60,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 11160,
+          "name": "R. Marin"
+        },
+        "related_player": null,
+        "text": "Attempt missed. R. Marin (Empoli), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "1ffb0bb0e18676ec",
+        "period": 2,
+        "minute": 61,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2850,
+          "name": "K. Thorstvedt"
+        },
+        "related_player": null,
+        "text": "Attempt missed. K. Thorstvedt (Sassuolo), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "9082aa7bc275a585",
+        "period": 2,
+        "minute": 63,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 6756,
+          "name": "M. Niang"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. M. Niang (Empoli), right-footed shot from a corner. xG 0.10.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "0dc0f5ccd5c361f1",
+        "period": 2,
+        "minute": 63,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 4452,
+          "name": "M. Cancellieri"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. M. Cancellieri (Empoli), header from a corner. xG 0.05.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "0c9abea0ac39f6ba",
+        "period": 2,
+        "minute": 64,
+        "added_time": null,
+        "second": null,
+        "type": "penalty_goal",
+        "team": "away",
+        "player": {
+          "id": 6756,
+          "name": "M. Niang"
+        },
+        "related_player": null,
+        "text": "Goal! Sassuolo 1-2 Empoli. M. Niang (Empoli) converts the penalty.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": true
+      },
+      {
+        "id": "a830c8f4de834015",
+        "period": 2,
+        "minute": 68,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 2854,
+          "name": "C. Volpato"
+        },
+        "related_player": {
+          "id": 4911,
+          "name": "S. Mulattieri"
+        },
+        "text": "Substitution, Sassuolo: S. Mulattieri comes on for C. Volpato.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "cd24364d06ce0d64",
+        "period": 2,
+        "minute": 68,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2,
+          "name": "Ruan"
+        },
+        "related_player": null,
+        "text": "Attempt missed. Ruan (Sassuolo), header from a set piece. xG 0.01.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "58814cde1590c8d3",
+        "period": 2,
+        "minute": 70,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1874,
+          "name": "M. Henrique"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. M. Henrique (Sassuolo), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "0194aec6e03b0c37",
+        "period": 2,
+        "minute": 71,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 6756,
+          "name": "M. Niang"
+        },
+        "related_player": null,
+        "text": "Attempt saved. M. Niang (Empoli), left-footed shot. xG 0.23.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "f222121bb5e39089",
+        "period": 2,
+        "minute": 77,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 116373,
+          "name": "G. M. Ferrari"
+        },
+        "related_player": {
+          "id": null,
+          "name": "N. Bajrami"
+        },
+        "text": "Goal! Sassuolo 2-2 Empoli. G. M. Ferrari (Sassuolo) scores, assisted by N. Bajrami.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": true
+      },
+      {
+        "id": "400bc6afd00a0f47",
+        "period": 2,
+        "minute": 79,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 6793,
+          "name": "N. Bajrami"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. N. Bajrami (Sassuolo), right-footed shot. xG 0.07.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "ed9051a794fd537c",
+        "period": 2,
+        "minute": 80,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 98473,
+          "name": "V. Kovalenko"
+        },
+        "related_player": {
+          "id": 27058,
+          "name": "S. Bastoni"
+        },
+        "text": "Substitution, Empoli: S. Bastoni comes on for V. Kovalenko.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "15bec7db520e87fd",
+        "period": 2,
+        "minute": 83,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2850,
+          "name": "K. Thorstvedt"
+        },
+        "related_player": null,
+        "text": "Attempt missed. K. Thorstvedt (Sassuolo), header. xG 0.04.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "b940b1731434fdfd",
+        "period": 2,
+        "minute": 84,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2853,
+          "name": "A. Laurienté"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Laurienté (Sassuolo), left-footed shot. xG 0.01.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "6c019b40a69c3e13",
+        "period": 2,
+        "minute": 86,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 6793,
+          "name": "N. Bajrami"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. N. Bajrami (Sassuolo), right-footed shot. xG 0.07.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "32e12ee11005686a",
+        "period": 2,
+        "minute": 87,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 6793,
+          "name": "N. Bajrami"
+        },
+        "related_player": null,
+        "text": "Attempt missed. N. Bajrami (Sassuolo), right-footed shot. xG 0.15.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "b17ea2db5cefde35",
+        "period": 2,
+        "minute": 87,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 958,
+          "name": "N. Cambiaghi"
+        },
+        "related_player": null,
+        "text": "Attempt missed. N. Cambiaghi (Empoli), right-footed shot. xG 0.05.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "1448c41dad929883",
+        "period": 2,
+        "minute": 88,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 2850,
+          "name": "K. Thorstvedt"
+        },
+        "related_player": {
+          "id": 39196,
+          "name": "G. Defrel"
+        },
+        "text": "Substitution, Sassuolo: G. Defrel comes on for K. Thorstvedt.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "dafc67aa58c9d4a5",
+        "period": 2,
+        "minute": 88,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 6946,
+          "name": "L. Cacace"
+        },
+        "related_player": {
+          "id": 119027,
+          "name": "M. Destro"
+        },
+        "text": "Substitution, Empoli: M. Destro comes on for L. Cacace.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "280a37ec2337c715",
+        "period": 2,
+        "minute": 88,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 958,
+          "name": "N. Cambiaghi"
+        },
+        "related_player": {
+          "id": 28719,
+          "name": "B. Bereszyński"
+        },
+        "text": "Substitution, Empoli: B. Bereszyński comes on for N. Cambiaghi.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "3c58fa2e0752113d",
+        "period": 2,
+        "minute": 88,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 4452,
+          "name": "M. Cancellieri"
+        },
+        "related_player": {
+          "id": 978,
+          "name": "G. Pezzella"
+        },
+        "text": "Substitution, Empoli: G. Pezzella comes on for M. Cancellieri.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "023a30a14657e011",
+        "period": 2,
+        "minute": 89,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 2853,
+          "name": "A. Laurienté"
+        },
+        "related_player": {
+          "id": 10684,
+          "name": "U. Račić"
+        },
+        "text": "Substitution, Sassuolo: U. Račić comes on for A. Laurienté.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "d48cecdd027b4953",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "5 minutes of added time.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "5a02c24a2c183ad2",
+        "period": 2,
+        "minute": 90,
+        "added_time": 4,
+        "second": null,
+        "type": "goal",
+        "team": "away",
+        "player": {
+          "id": 27058,
+          "name": "S. Bastoni"
+        },
+        "related_player": {
+          "id": 11160,
+          "name": "R. Marin"
+        },
+        "text": "Goal! Sassuolo 2-3 Empoli. S. Bastoni (Empoli) scores, assisted by R. Marin.",
+        "score": {
+          "home": 2,
+          "away": 3
+        },
+        "important": true
+      },
+      {
+        "id": "2e0961a35ef6f409",
+        "period": 2,
+        "minute": 90,
+        "added_time": 5,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 27058,
+          "name": "S. Bastoni"
+        },
+        "related_player": null,
+        "text": "Yellow card for S. Bastoni (Empoli).",
+        "score": {
+          "home": 2,
+          "away": 3
+        },
+        "important": false
+      },
+      {
+        "id": "629cc626b01122a3",
+        "period": 2,
+        "minute": 90,
+        "added_time": 6,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 2,
+          "name": "Ruan"
+        },
+        "related_player": null,
+        "text": "Attempt saved. Ruan (Sassuolo), header from a throw-in. xG 0.05.",
+        "score": {
+          "home": 2,
+          "away": 3
+        },
+        "important": false
+      },
+      {
+        "id": "ca4c3daa465d6603",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Full-time. Sassuolo 2-3 Empoli.",
+        "score": {
+          "home": 2,
+          "away": 3
+        },
+        "important": true
+      }
+    ]
+  },
+  "heatmaps": {
+    "event_id": 313001,
+    "count": 0,
+    "heatmaps": []
+  },
+  "availability": {
+    "event_id": 313001,
+    "status": "finished",
+    "lineup_status": "confirmed",
+    "available": {
+      "stats": true,
+      "lineups": true,
+      "incidents": true,
+      "shotmap": true,
+      "xg": true,
+      "momentum": true,
+      "average_positions": true,
+      "player_stats": true,
+      "prediction": false,
+      "broadcasts": false
+    },
+    "stat_keys": [
+      "accurate_passes",
+      "aerial_duels",
+      "ball_possession",
+      "big_chances",
+      "big_chances_missed",
+      "big_chances_scored",
+      "blocked_shots",
+      "clearances",
+      "corner_kicks",
+      "crosses",
+      "dispossessed",
+      "dribbles",
+      "duels",
+      "expected_goals",
+      "expected_goals_on_target",
+      "final_third_entries",
+      "fouled_in_final_third",
+      "fouls",
+      "free_kicks",
+      "goal_kicks",
+      "goalkeeper_saves",
+      "goals_prevented",
+      "ground_duels",
+      "hit_woodwork",
+      "interceptions",
+      "long_balls",
+      "offsides",
+      "pass_accuracy_pct",
+      "passes",
+      "recoveries",
+      "red_cards",
+      "shots_inside_box",
+      "shots_off_target",
+      "shots_on_target",
+      "shots_outside_box",
+      "tackles",
+      "tackles_won",
+      "throw_ins",
+      "total_saves",
+      "total_shots",
+      "total_tackles",
+      "xg",
+      "yellow_cards"
+    ]
+  },
+  "route_status": {
+    "incidents": "http_ok",
+    "commentary": "http_ok",
+    "heatmaps": "http_ok",
+    "availability": "http_ok"
+  },
+  "event_detail": {
+    "id": 313001,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 61,
+    "home_team": "Sassuolo",
+    "away_team_id": 1276,
+    "away_team": "Empoli",
+    "home_coach_id": 419,
+    "away_coach_id": 5320,
+    "home_coach": {
+      "id": 419,
+      "name": "Roberto D'Aversa",
+      "short_name": "R. D'Aversa",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-5-2",
+      "pressing_intensity": 0.371,
+      "defensive_line": "high",
+      "top_styles": [
+        "chaos_ball",
+        "terrorist_fb"
+      ]
+    },
+    "away_coach": {
+      "id": 5320,
+      "name": "Lorenzo Tonelli",
+      "short_name": "L. Tonelli",
+      "country": "Italy",
+      "tactical_profile": "defensive",
+      "preferred_formation": "3-4-2-1",
+      "pressing_intensity": 0.29,
+      "defensive_line": "mid",
+      "top_styles": [
+        "terrorist_fb",
+        "park_the_bus"
+      ]
+    },
+    "referee_id": 3234,
+    "venue_id": 61,
+    "event_date": "2024-02-24T14:00:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 26,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 26",
+    "period": "",
+    "current_minute": 95,
+    "period_started_at": null,
+    "home_score": 2,
+    "away_score": 3,
+    "home_score_ht": 0,
+    "away_score_ht": 1,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "websocket_plus": false,
+  "live_websocket": false,
+  "data_quality_note": "Incidents/commentary are event timelines. Heatmaps are player touch coordinates only. They must not be interpreted as pass or ball-recovery action coordinates."
+}

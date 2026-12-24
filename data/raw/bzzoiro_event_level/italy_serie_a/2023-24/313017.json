@@ -1,0 +1,1303 @@
+{
+  "collection_status": "experimental_raw_capture",
+  "source": "Bzzoiro Football API v2",
+  "event_id": 313017,
+  "season": "2023-24",
+  "collected_at_utc": "2026-12-24T20:55:21.100415+00:00",
+  "fixture": {
+    "id": 313017,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 71,
+    "home_team": "Atalanta",
+    "away_team_id": 66,
+    "away_team": "Bologna",
+    "home_coach_id": 313,
+    "away_coach_id": 457,
+    "home_coach": {
+      "id": 313,
+      "name": "Maurizio Sarri",
+      "short_name": "M. Sarri",
+      "country": "Italy",
+      "tactical_profile": "attacking",
+      "preferred_formation": "4-2-3-1",
+      "pressing_intensity": 0.372,
+      "defensive_line": "high",
+      "top_styles": [
+        "ball_dominant",
+        "tiki_taka"
+      ]
+    },
+    "away_coach": {
+      "id": 457,
+      "name": "Raffaele Palladino",
+      "short_name": "R. Palladino",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-4-3",
+      "pressing_intensity": 0.564,
+      "defensive_line": "mid",
+      "top_styles": [
+        "tiki_taka",
+        "false_9"
+      ]
+    },
+    "referee_id": 2136,
+    "venue_id": 70,
+    "event_date": "2024-03-03T17:00:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 27,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 27",
+    "period": "",
+    "current_minute": 94,
+    "period_started_at": null,
+    "home_score": 1,
+    "away_score": 2,
+    "home_score_ht": 1,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "incidents": {
+    "event_id": 313017,
+    "incidents": [
+      {
+        "text": "FT",
+        "type": "period",
+        "minute": 90,
+        "is_live": false,
+        "away_score": 2,
+        "home_score": 1
+      },
+      {
+        "type": "card",
+        "minute": 90,
+        "player": "J. Odgaard",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 954,
+        "added_time": 4
+      },
+      {
+        "type": "injuryTime",
+        "length": 4,
+        "minute": 90
+      },
+      {
+        "type": "substitution",
+        "minute": 89,
+        "is_home": true,
+        "player_in": "I. Hien",
+        "added_time": null,
+        "player_out": "M. Ruggeri",
+        "player_in_id": 1299,
+        "player_out_id": 780
+      },
+      {
+        "type": "substitution",
+        "minute": 87,
+        "is_home": false,
+        "player_in": "M. Aebischer",
+        "added_time": null,
+        "player_out": "D. Ndoye",
+        "player_in_id": 1660,
+        "player_out_id": 551
+      },
+      {
+        "type": "substitution",
+        "minute": 81,
+        "is_home": false,
+        "player_in": "J. Odgaard",
+        "added_time": null,
+        "player_out": "J. Zirkzee",
+        "player_in_id": 954,
+        "player_out_id": 1798
+      },
+      {
+        "type": "card",
+        "minute": 69,
+        "player": "Éderson",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 1302,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 66,
+        "is_home": true,
+        "player_in": "A. Miranchuk",
+        "added_time": null,
+        "player_out": "G. Scalvini",
+        "player_in_id": 9679,
+        "player_out_id": 4038
+      },
+      {
+        "type": "substitution",
+        "minute": 66,
+        "is_home": true,
+        "player_in": "G. Scamacca",
+        "added_time": null,
+        "player_out": "C. De Ketelaere",
+        "player_in_id": 1307,
+        "player_out_id": 1305
+      },
+      {
+        "type": "card",
+        "minute": 64,
+        "player": "E. Holm",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 960,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 62,
+        "is_home": true,
+        "player_in": "E. Holm",
+        "added_time": null,
+        "player_out": "D. Zappacosta",
+        "player_in_id": 960,
+        "player_out_id": 1304
+      },
+      {
+        "type": "substitution",
+        "minute": 62,
+        "is_home": true,
+        "player_in": "Éderson",
+        "added_time": null,
+        "player_out": "M. Pašalić",
+        "player_in_id": 1302,
+        "player_out_id": 1309
+      },
+      {
+        "type": "goal",
+        "minute": 61,
+        "player": "L. Ferguson",
+        "is_home": false,
+        "goal_type": "regular",
+        "player_id": 966,
+        "added_time": null,
+        "away_score": 2,
+        "home_score": 1
+      },
+      {
+        "type": "goal",
+        "minute": 57,
+        "player": "J. Zirkzee",
+        "is_home": false,
+        "goal_type": "penalty",
+        "player_id": 1798,
+        "added_time": null,
+        "away_score": 1,
+        "home_score": 1
+      },
+      {
+        "type": "substitution",
+        "minute": 56,
+        "is_home": false,
+        "player_in": "K. Urbański",
+        "added_time": null,
+        "player_out": "G. Fabbian",
+        "player_in_id": 14046,
+        "player_out_id": 968
+      },
+      {
+        "type": "substitution",
+        "minute": 46,
+        "is_home": false,
+        "player_in": "J. Lucumí",
+        "added_time": null,
+        "player_out": "S. Posch",
+        "player_in_id": 949,
+        "player_out_id": 2832
+      },
+      {
+        "type": "substitution",
+        "minute": 46,
+        "is_home": false,
+        "player_in": "A. Saelemaekers",
+        "added_time": null,
+        "player_out": "R. Orsolini",
+        "player_in_id": 1991,
+        "player_out_id": 953
+      },
+      {
+        "text": "HT",
+        "type": "period",
+        "minute": 45,
+        "is_live": false,
+        "away_score": 0,
+        "home_score": 1
+      },
+      {
+        "type": "goal",
+        "minute": 28,
+        "player": "A. Lookman",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 1306,
+        "added_time": null,
+        "away_score": 0,
+        "home_score": 1
+      },
+      {
+        "type": "card",
+        "minute": 14,
+        "player": "T. Koopmeiners",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 2178,
+        "added_time": null
+      },
+      {
+        "type": "card",
+        "minute": 6,
+        "player": "S. Posch",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 2832,
+        "added_time": null
+      }
+    ]
+  },
+  "commentary": {
+    "event_id": 313017,
+    "status": "finished",
+    "has_play_by_play": false,
+    "commentary": [
+      {
+        "id": "275ba4d537711c8f",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Kick-off: Atalanta vs Bologna.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "2c0aa97086f2c4c3",
+        "period": 1,
+        "minute": 2,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1305,
+          "name": "C. De Ketelaere"
+        },
+        "related_player": null,
+        "text": "Attempt missed. C. De Ketelaere (Atalanta), left-footed shot. xG 0.13.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "b1ac20c678530a5c",
+        "period": 1,
+        "minute": 6,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 2832,
+          "name": "S. Posch"
+        },
+        "related_player": null,
+        "text": "Yellow card for S. Posch (Bologna) for foul.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "9e7891f846595269",
+        "period": 1,
+        "minute": 11,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 968,
+          "name": "G. Fabbian"
+        },
+        "related_player": null,
+        "text": "Attempt missed. G. Fabbian (Bologna), header from a corner. xG 0.15.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "a6ceb28cd6d40dd0",
+        "period": 1,
+        "minute": 12,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 780,
+          "name": "M. Ruggeri"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Ruggeri (Atalanta), left-footed shot. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "601c61e75a4e9c32",
+        "period": 1,
+        "minute": 14,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 2178,
+          "name": "T. Koopmeiners"
+        },
+        "related_player": null,
+        "text": "Yellow card for T. Koopmeiners (Atalanta) for foul.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "0c16ce3e0adf00c5",
+        "period": 1,
+        "minute": 15,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1304,
+          "name": "D. Zappacosta"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. D. Zappacosta (Atalanta), header. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "e31e52631f059409",
+        "period": 1,
+        "minute": 20,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 953,
+          "name": "R. Orsolini"
+        },
+        "related_player": null,
+        "text": "Attempt saved. R. Orsolini (Bologna), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "907c9b72302fc1d3",
+        "period": 1,
+        "minute": 25,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 1798,
+          "name": "J. Zirkzee"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. J. Zirkzee (Bologna), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "b5e9163d62540882",
+        "period": 1,
+        "minute": 28,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 1306,
+          "name": "A. Lookman"
+        },
+        "related_player": null,
+        "text": "Goal! Atalanta 1-0 Bologna. A. Lookman (Atalanta) scores.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "18a33344b189cccc",
+        "period": 1,
+        "minute": 28,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 1304,
+          "name": "D. Zappacosta"
+        },
+        "related_player": null,
+        "text": "Attempt saved. D. Zappacosta (Atalanta), right-footed shot. xG 0.05.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "e067c26c86ea3281",
+        "period": 1,
+        "minute": 32,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 2832,
+          "name": "S. Posch"
+        },
+        "related_player": null,
+        "text": "Attempt saved. S. Posch (Bologna), right-footed shot. xG 0.01.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f7a39f8154557089",
+        "period": 1,
+        "minute": 36,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 953,
+          "name": "R. Orsolini"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. R. Orsolini (Bologna), left-footed shot. xG 0.04.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "c395d5483a330ba9",
+        "period": 1,
+        "minute": 37,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1306,
+          "name": "A. Lookman"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. A. Lookman (Atalanta), right-footed shot on the counter. xG 0.07.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8f22f83fcdb42d35",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Half-time. Atalanta 1-0 Bologna.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f4fc89adb0ae903e",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "The second half is under way.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "c90ffc9e076fd820",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2832,
+          "name": "S. Posch"
+        },
+        "related_player": {
+          "id": 949,
+          "name": "J. Lucumí"
+        },
+        "text": "Substitution, Bologna: J. Lucumí comes on for S. Posch.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "c1d1aae58395b511",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 953,
+          "name": "R. Orsolini"
+        },
+        "related_player": {
+          "id": 1991,
+          "name": "A. Saelemaekers"
+        },
+        "text": "Substitution, Bologna: A. Saelemaekers comes on for R. Orsolini.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "a657406fd6fd4114",
+        "period": 2,
+        "minute": 52,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1306,
+          "name": "A. Lookman"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. A. Lookman (Atalanta), right-footed shot. xG 0.08.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ff6ba49ae66ec89b",
+        "period": 2,
+        "minute": 54,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 446,
+          "name": "R. Calafiori"
+        },
+        "related_player": null,
+        "text": "Attempt saved. R. Calafiori (Bologna), header from a corner. xG 0.19.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d37c0473b10fb7a8",
+        "period": 2,
+        "minute": 56,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 968,
+          "name": "G. Fabbian"
+        },
+        "related_player": {
+          "id": 14046,
+          "name": "K. Urbański"
+        },
+        "text": "Substitution, Bologna: K. Urbański comes on for G. Fabbian.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "bb429c1ed3195eb4",
+        "period": 2,
+        "minute": 57,
+        "added_time": null,
+        "second": null,
+        "type": "penalty_goal",
+        "team": "away",
+        "player": {
+          "id": 1798,
+          "name": "J. Zirkzee"
+        },
+        "related_player": null,
+        "text": "Goal! Atalanta 1-1 Bologna. J. Zirkzee (Bologna) converts the penalty.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "dc97e376c7f06601",
+        "period": 2,
+        "minute": 61,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "away",
+        "player": {
+          "id": 966,
+          "name": "L. Ferguson"
+        },
+        "related_player": null,
+        "text": "Goal! Atalanta 1-2 Bologna. L. Ferguson (Bologna) scores.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": true
+      },
+      {
+        "id": "4a242ed79a686ccb",
+        "period": 2,
+        "minute": 61,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 551,
+          "name": "D. Ndoye"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. D. Ndoye (Bologna), left-footed shot. xG 0.04.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "acb34e829c7663e1",
+        "period": 2,
+        "minute": 62,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1304,
+          "name": "D. Zappacosta"
+        },
+        "related_player": {
+          "id": 960,
+          "name": "E. Holm"
+        },
+        "text": "Substitution, Atalanta: E. Holm comes on for D. Zappacosta.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "f33c3da1b1db350d",
+        "period": 2,
+        "minute": 62,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1309,
+          "name": "M. Pašalić"
+        },
+        "related_player": {
+          "id": 1302,
+          "name": "Éderson"
+        },
+        "text": "Substitution, Atalanta: Éderson comes on for M. Pašalić.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "c57625c26132c287",
+        "period": 2,
+        "minute": 64,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 960,
+          "name": "E. Holm"
+        },
+        "related_player": null,
+        "text": "Yellow card for E. Holm (Atalanta) for foul.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "2fe0563bbbc9150f",
+        "period": 2,
+        "minute": 66,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 4038,
+          "name": "G. Scalvini"
+        },
+        "related_player": {
+          "id": 9679,
+          "name": "A. Miranchuk"
+        },
+        "text": "Substitution, Atalanta: A. Miranchuk comes on for G. Scalvini.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "eda3a94ef3c85162",
+        "period": 2,
+        "minute": 66,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1305,
+          "name": "C. De Ketelaere"
+        },
+        "related_player": {
+          "id": 1307,
+          "name": "G. Scamacca"
+        },
+        "text": "Substitution, Atalanta: G. Scamacca comes on for C. De Ketelaere.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "95be08871bd05d23",
+        "period": 2,
+        "minute": 69,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 1302,
+          "name": "Éderson"
+        },
+        "related_player": null,
+        "text": "Yellow card for Éderson (Atalanta) for foul.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "782d2dd96683031b",
+        "period": 2,
+        "minute": 71,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 960,
+          "name": "E. Holm"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. E. Holm (Atalanta), header from a corner. xG 0.05.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "eae267493d02f5ba",
+        "period": 2,
+        "minute": 72,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 966,
+          "name": "L. Ferguson"
+        },
+        "related_player": null,
+        "text": "Attempt missed. L. Ferguson (Bologna), right-footed shot. xG 0.01.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "5917a91c08e3043b",
+        "period": 2,
+        "minute": 73,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1303,
+          "name": "M. de Roon"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. M. de Roon (Atalanta), right-footed shot. xG 0.10.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "e10633a385e60638",
+        "period": 2,
+        "minute": 77,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1300,
+          "name": "B. Djimsiti"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. B. Djimsiti (Atalanta), header from a corner. xG 0.04.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "7cf3a10eb1e491e0",
+        "period": 2,
+        "minute": 77,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 9679,
+          "name": "A. Miranchuk"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. A. Miranchuk (Atalanta), left-footed shot. xG 0.03.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "144f679622efcc39",
+        "period": 2,
+        "minute": 81,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1798,
+          "name": "J. Zirkzee"
+        },
+        "related_player": {
+          "id": 954,
+          "name": "J. Odgaard"
+        },
+        "text": "Substitution, Bologna: J. Odgaard comes on for J. Zirkzee.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "255fa99b64640827",
+        "period": 2,
+        "minute": 86,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 966,
+          "name": "L. Ferguson"
+        },
+        "related_player": null,
+        "text": "Attempt saved. L. Ferguson (Bologna), right-footed shot on the counter. xG 0.05.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "675153db77a71eae",
+        "period": 2,
+        "minute": 87,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 551,
+          "name": "D. Ndoye"
+        },
+        "related_player": {
+          "id": 1660,
+          "name": "M. Aebischer"
+        },
+        "text": "Substitution, Bologna: M. Aebischer comes on for D. Ndoye.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "2f463c13826df842",
+        "period": 2,
+        "minute": 89,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 780,
+          "name": "M. Ruggeri"
+        },
+        "related_player": {
+          "id": 1299,
+          "name": "I. Hien"
+        },
+        "text": "Substitution, Atalanta: I. Hien comes on for M. Ruggeri.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "d48cecdd027b4953",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "4 minutes of added time.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "f240fb77778658fc",
+        "period": 2,
+        "minute": 90,
+        "added_time": 4,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 954,
+          "name": "J. Odgaard"
+        },
+        "related_player": null,
+        "text": "Yellow card for J. Odgaard (Bologna) for foul.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "ca4c3daa465d6603",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Full-time. Atalanta 1-2 Bologna.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": true
+      }
+    ]
+  },
+  "heatmaps": {
+    "event_id": 313017,
+    "count": 0,
+    "heatmaps": []
+  },
+  "availability": {
+    "event_id": 313017,
+    "status": "finished",
+    "lineup_status": "confirmed",
+    "available": {
+      "stats": true,
+      "lineups": true,
+      "incidents": true,
+      "shotmap": true,
+      "xg": true,
+      "momentum": true,
+      "average_positions": true,
+      "player_stats": true,
+      "prediction": false,
+      "broadcasts": false
+    },
+    "stat_keys": [
+      "accurate_passes",
+      "aerial_duels",
+      "ball_possession",
+      "big_chances",
+      "big_chances_missed",
+      "big_chances_scored",
+      "blocked_shots",
+      "clearances",
+      "corner_kicks",
+      "crosses",
+      "dispossessed",
+      "dribbles",
+      "duels",
+      "expected_goals",
+      "expected_goals_on_target",
+      "final_third_entries",
+      "fouled_in_final_third",
+      "fouls",
+      "free_kicks",
+      "goal_kicks",
+      "goalkeeper_saves",
+      "goals_prevented",
+      "ground_duels",
+      "interceptions",
+      "long_balls",
+      "offsides",
+      "pass_accuracy_pct",
+      "passes",
+      "recoveries",
+      "red_cards",
+      "shots_inside_box",
+      "shots_off_target",
+      "shots_on_target",
+      "shots_outside_box",
+      "tackles",
+      "tackles_won",
+      "throw_ins",
+      "total_saves",
+      "total_shots",
+      "total_tackles",
+      "xg",
+      "yellow_cards"
+    ]
+  },
+  "route_status": {
+    "incidents": "http_ok",
+    "commentary": "http_ok",
+    "heatmaps": "http_ok",
+    "availability": "http_ok"
+  },
+  "event_detail": {
+    "id": 313017,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 71,
+    "home_team": "Atalanta",
+    "away_team_id": 66,
+    "away_team": "Bologna",
+    "home_coach_id": 313,
+    "away_coach_id": 457,
+    "home_coach": {
+      "id": 313,
+      "name": "Maurizio Sarri",
+      "short_name": "M. Sarri",
+      "country": "Italy",
+      "tactical_profile": "attacking",
+      "preferred_formation": "4-2-3-1",
+      "pressing_intensity": 0.372,
+      "defensive_line": "high",
+      "top_styles": [
+        "ball_dominant",
+        "tiki_taka"
+      ]
+    },
+    "away_coach": {
+      "id": 457,
+      "name": "Raffaele Palladino",
+      "short_name": "R. Palladino",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-4-3",
+      "pressing_intensity": 0.564,
+      "defensive_line": "mid",
+      "top_styles": [
+        "tiki_taka",
+        "false_9"
+      ]
+    },
+    "referee_id": 2136,
+    "venue_id": 70,
+    "event_date": "2024-03-03T17:00:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 27,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 27",
+    "period": "",
+    "current_minute": 94,
+    "period_started_at": null,
+    "home_score": 1,
+    "away_score": 2,
+    "home_score_ht": 1,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "websocket_plus": false,
+  "live_websocket": false,
+  "data_quality_note": "Incidents/commentary are event timelines. Heatmaps are player touch coordinates only. They must not be interpreted as pass or ball-recovery action coordinates."
+}

@@ -1,0 +1,1393 @@
+{
+  "collection_status": "experimental_raw_capture",
+  "source": "Bzzoiro Football API v2",
+  "event_id": 312836,
+  "season": "2023-24",
+  "collected_at_utc": "2026-12-24T20:42:58.950234+00:00",
+  "fixture": {
+    "id": 312836,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 71,
+    "home_team": "Atalanta",
+    "away_team_id": 59,
+    "away_team": "Genoa",
+    "home_coach_id": null,
+    "away_coach_id": null,
+    "home_coach": null,
+    "away_coach": null,
+    "referee_id": null,
+    "venue_id": 70,
+    "event_date": "2023-10-22T16:00:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 9,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 9",
+    "period": "",
+    "current_minute": 96,
+    "period_started_at": null,
+    "home_score": 2,
+    "away_score": 0,
+    "home_score_ht": 0,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "incidents": {
+    "event_id": 312836,
+    "incidents": [
+      {
+        "text": "FT",
+        "type": "period",
+        "minute": 90,
+        "is_live": false,
+        "away_score": 0,
+        "home_score": 2
+      },
+      {
+        "type": "card",
+        "minute": 90,
+        "player": "M. Bani",
+        "reason": "Argument",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 28721,
+        "added_time": 7
+      },
+      {
+        "type": "goal",
+        "assist": "M. Pašalić",
+        "minute": 90,
+        "player": "Éderson",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 1302,
+        "added_time": 5,
+        "away_score": 0,
+        "home_score": 2
+      },
+      {
+        "type": "substitution",
+        "minute": 90,
+        "is_home": false,
+        "player_in": "A. Vogliacco",
+        "added_time": 3,
+        "player_out": "C. Ekuban",
+        "player_in_id": 3281,
+        "player_out_id": 2599
+      },
+      {
+        "type": "substitution",
+        "minute": 90,
+        "is_home": true,
+        "player_in": "H. Hateboer",
+        "added_time": null,
+        "player_out": "D. Zappacosta",
+        "player_in_id": 1108,
+        "player_out_id": 1304
+      },
+      {
+        "type": "card",
+        "minute": 90,
+        "player": "D. Zappacosta",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 1304,
+        "added_time": null
+      },
+      {
+        "type": "injuryTime",
+        "length": 6,
+        "minute": 90
+      },
+      {
+        "type": "substitution",
+        "minute": 89,
+        "is_home": true,
+        "player_in": "S. Kolašinac",
+        "added_time": null,
+        "player_out": "M. Ruggeri",
+        "player_in_id": 1312,
+        "player_out_id": 780
+      },
+      {
+        "type": "substitution",
+        "minute": 87,
+        "is_home": false,
+        "player_in": "S. Fini",
+        "added_time": null,
+        "player_out": "S. Sabelli",
+        "player_in_id": 2608,
+        "player_out_id": 2601
+      },
+      {
+        "type": "substitution",
+        "minute": 83,
+        "is_home": false,
+        "player_in": "P. Galdames",
+        "added_time": null,
+        "player_out": "M. Thorsby",
+        "player_in_id": 35480,
+        "player_out_id": 2595
+      },
+      {
+        "type": "substitution",
+        "minute": 83,
+        "is_home": false,
+        "player_in": "G. Pușcaș",
+        "added_time": null,
+        "player_out": "R. Malinovskyi",
+        "player_in_id": 16436,
+        "player_out_id": 2593
+      },
+      {
+        "type": "substitution",
+        "minute": 79,
+        "is_home": true,
+        "player_in": "L. Muriel",
+        "added_time": null,
+        "player_out": "G. Scamacca",
+        "player_in_id": 9577,
+        "player_out_id": 1307
+      },
+      {
+        "type": "substitution",
+        "minute": 78,
+        "is_home": true,
+        "player_in": "M. Pašalić",
+        "added_time": null,
+        "player_out": "A. Lookman",
+        "player_in_id": 1309,
+        "player_out_id": 1306
+      },
+      {
+        "type": "varDecision",
+        "minute": 71,
+        "player": "A. Lookman",
+        "is_home": true,
+        "decision": "goalNotAwarded",
+        "confirmed": false,
+        "player_id": 1306,
+        "added_time": null
+      },
+      {
+        "type": "goal",
+        "minute": 68,
+        "player": "A. Lookman",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 1306,
+        "added_time": null,
+        "away_score": 0,
+        "home_score": 1
+      },
+      {
+        "type": "card",
+        "minute": 56,
+        "player": "A. Guðmundsson",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 1333,
+        "added_time": null
+      },
+      {
+        "type": "card",
+        "minute": 53,
+        "player": "R. Tolói",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 139,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 46,
+        "is_home": true,
+        "player_in": "A. Miranchuk",
+        "added_time": null,
+        "player_out": "C. De Ketelaere",
+        "player_in_id": 9679,
+        "player_out_id": 1305
+      },
+      {
+        "text": "HT",
+        "type": "period",
+        "minute": 45,
+        "is_live": false,
+        "away_score": 0,
+        "home_score": 0
+      },
+      {
+        "type": "card",
+        "minute": 42,
+        "player": "A. Lookman",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 1306,
+        "added_time": null
+      },
+      {
+        "type": "card",
+        "minute": 0,
+        "player": "H. Hateboer",
+        "reason": "Time wasting",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 1108,
+        "added_time": null
+      }
+    ]
+  },
+  "commentary": {
+    "event_id": 312836,
+    "status": "finished",
+    "has_play_by_play": false,
+    "commentary": [
+      {
+        "id": "275ba4d537711c8f",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Kick-off: Atalanta vs Genoa.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "344a904ad38fbfb0",
+        "period": 1,
+        "minute": 0,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 1108,
+          "name": "H. Hateboer"
+        },
+        "related_player": null,
+        "text": "Yellow card for H. Hateboer (Atalanta) for time wasting.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "3b416540939abf9c",
+        "period": 1,
+        "minute": 2,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 1307,
+          "name": "G. Scamacca"
+        },
+        "related_player": null,
+        "text": "Attempt saved. G. Scamacca (Atalanta), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "fb3aa2f6d9c13dd6",
+        "period": 1,
+        "minute": 5,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 2593,
+          "name": "R. Malinovskyi"
+        },
+        "related_player": null,
+        "text": "Attempt saved. R. Malinovskyi (Genoa), left-footed shot from a free kick. xG 0.06.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "1a8506dc5ff9a478",
+        "period": 1,
+        "minute": 8,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1307,
+          "name": "G. Scamacca"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. G. Scamacca (Atalanta), right-footed shot. xG 0.11.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "db884b8ce23b89f0",
+        "period": 1,
+        "minute": 9,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 4038,
+          "name": "G. Scalvini"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. G. Scalvini (Atalanta), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d09b51a49088ae76",
+        "period": 1,
+        "minute": 15,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1305,
+          "name": "C. De Ketelaere"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. C. De Ketelaere (Atalanta), left-footed shot from a corner. xG 0.06.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "5766574756ffaaaf",
+        "period": 1,
+        "minute": 16,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 2599,
+          "name": "C. Ekuban"
+        },
+        "related_player": null,
+        "text": "Attempt missed. C. Ekuban (Genoa), left-footed shot. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "250b9fdfceb12d18",
+        "period": 1,
+        "minute": 26,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 2593,
+          "name": "R. Malinovskyi"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. R. Malinovskyi (Genoa), left-footed shot from a set piece. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "9b90b93efea3efaf",
+        "period": 1,
+        "minute": 29,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 1303,
+          "name": "M. de Roon"
+        },
+        "related_player": null,
+        "text": "Attempt saved. M. de Roon (Atalanta), left-footed shot. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "cadb1211e88d0dcc",
+        "period": 1,
+        "minute": 29,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 1307,
+          "name": "G. Scamacca"
+        },
+        "related_player": null,
+        "text": "Attempt saved. G. Scamacca (Atalanta), right-footed shot from a set piece. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "7d8b9d52a271961c",
+        "period": 1,
+        "minute": 37,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 1333,
+          "name": "A. Guðmundsson"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Guðmundsson (Genoa), right-footed shot on the counter. xG 0.16.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "71d8ebd06cd1c402",
+        "period": 1,
+        "minute": 38,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 1306,
+          "name": "A. Lookman"
+        },
+        "related_player": null,
+        "text": "Attempt saved. A. Lookman (Atalanta), left-footed shot. xG 0.07.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "2d62195cbb74630a",
+        "period": 1,
+        "minute": 42,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 1306,
+          "name": "A. Lookman"
+        },
+        "related_player": null,
+        "text": "Yellow card for A. Lookman (Atalanta) for foul.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8f22f83fcdb42d35",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Half-time. Atalanta 0-0 Genoa.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f4fc89adb0ae903e",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "The second half is under way.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "dc5b309de48a9639",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1305,
+          "name": "C. De Ketelaere"
+        },
+        "related_player": {
+          "id": 9679,
+          "name": "A. Miranchuk"
+        },
+        "text": "Substitution, Atalanta: A. Miranchuk comes on for C. De Ketelaere.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "c4b0df47ade1013f",
+        "period": 2,
+        "minute": 47,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 1307,
+          "name": "G. Scamacca"
+        },
+        "related_player": null,
+        "text": "Attempt saved. G. Scamacca (Atalanta), right-footed shot. xG 0.16.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "4178838396d51062",
+        "period": 2,
+        "minute": 47,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 2593,
+          "name": "R. Malinovskyi"
+        },
+        "related_player": null,
+        "text": "Attempt missed. R. Malinovskyi (Genoa), left-footed shot from a free kick. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "1eb43cb04276204f",
+        "period": 2,
+        "minute": 48,
+        "added_time": null,
+        "second": null,
+        "type": "shot_post",
+        "team": "home",
+        "player": {
+          "id": 4038,
+          "name": "G. Scalvini"
+        },
+        "related_player": null,
+        "text": "Off the woodwork! G. Scalvini (Atalanta), header from a corner. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "6b1634eea9a60200",
+        "period": 2,
+        "minute": 50,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 29746,
+          "name": "R. Haps"
+        },
+        "related_player": null,
+        "text": "Attempt missed. R. Haps (Genoa), right-footed shot. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f0ca41e10d0e0f5e",
+        "period": 2,
+        "minute": 53,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 139,
+          "name": "R. Tolói"
+        },
+        "related_player": null,
+        "text": "Yellow card for R. Tolói (Atalanta) for foul.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "35986b92db821f7b",
+        "period": 2,
+        "minute": 54,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 5635,
+          "name": "R. Drăguşin"
+        },
+        "related_player": null,
+        "text": "Attempt missed. R. Drăguşin (Genoa), header from a set piece. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "b8e445787245e2f0",
+        "period": 2,
+        "minute": 56,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 1333,
+          "name": "A. Guðmundsson"
+        },
+        "related_player": null,
+        "text": "Yellow card for A. Guðmundsson (Genoa) for foul.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "5084e55e1917da09",
+        "period": 2,
+        "minute": 61,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 1333,
+          "name": "A. Guðmundsson"
+        },
+        "related_player": null,
+        "text": "Attempt saved. A. Guðmundsson (Genoa), right-footed shot. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "1bf6473c2c01c260",
+        "period": 2,
+        "minute": 64,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 1306,
+          "name": "A. Lookman"
+        },
+        "related_player": null,
+        "text": "Attempt saved. A. Lookman (Atalanta), left-footed shot. xG 0.05.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d5758fa6ffc03ef4",
+        "period": 2,
+        "minute": 66,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 28721,
+          "name": "M. Bani"
+        },
+        "related_player": null,
+        "text": "Attempt saved. M. Bani (Genoa), header from a corner. xG 0.16.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "1bfb6538e7ecedad",
+        "period": 2,
+        "minute": 68,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 1306,
+          "name": "A. Lookman"
+        },
+        "related_player": null,
+        "text": "Goal! Atalanta 1-0 Genoa. A. Lookman (Atalanta) scores.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "b6dfc7b915aa6595",
+        "period": 2,
+        "minute": 68,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1306,
+          "name": "A. Lookman"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. A. Lookman (Atalanta), right-footed shot. xG 0.29.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "31e525a7b954eae8",
+        "period": 2,
+        "minute": 71,
+        "added_time": null,
+        "second": null,
+        "type": "var",
+        "team": "home",
+        "player": {
+          "id": 1306,
+          "name": "A. Lookman"
+        },
+        "related_player": null,
+        "text": "VAR: goal for Atalanta ruled out.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "ec3c278d9037a46c",
+        "period": 2,
+        "minute": 73,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 2593,
+          "name": "R. Malinovskyi"
+        },
+        "related_player": null,
+        "text": "Attempt missed. R. Malinovskyi (Genoa), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "62022d9f43a8bc60",
+        "period": 2,
+        "minute": 77,
+        "added_time": null,
+        "second": null,
+        "type": "shot_post",
+        "team": "away",
+        "player": {
+          "id": 1333,
+          "name": "A. Guðmundsson"
+        },
+        "related_player": null,
+        "text": "Off the woodwork! A. Guðmundsson (Genoa), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f0b9bcafac8fd769",
+        "period": 2,
+        "minute": 78,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1306,
+          "name": "A. Lookman"
+        },
+        "related_player": {
+          "id": 1309,
+          "name": "M. Pašalić"
+        },
+        "text": "Substitution, Atalanta: M. Pašalić comes on for A. Lookman.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8d0ee2d2321b0a95",
+        "period": 2,
+        "minute": 79,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1307,
+          "name": "G. Scamacca"
+        },
+        "related_player": {
+          "id": 9577,
+          "name": "L. Muriel"
+        },
+        "text": "Substitution, Atalanta: L. Muriel comes on for G. Scamacca.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "52bfc4876bf0f891",
+        "period": 2,
+        "minute": 83,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2595,
+          "name": "M. Thorsby"
+        },
+        "related_player": {
+          "id": 35480,
+          "name": "P. Galdames"
+        },
+        "text": "Substitution, Genoa: P. Galdames comes on for M. Thorsby.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "e285d9b93c1ecaf3",
+        "period": 2,
+        "minute": 83,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2593,
+          "name": "R. Malinovskyi"
+        },
+        "related_player": {
+          "id": 16436,
+          "name": "G. Pușcaș"
+        },
+        "text": "Substitution, Genoa: G. Pușcaș comes on for R. Malinovskyi.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "e4375d785da19adf",
+        "period": 2,
+        "minute": 85,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 29746,
+          "name": "R. Haps"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. R. Haps (Genoa), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "a73c429be4d03f7d",
+        "period": 2,
+        "minute": 87,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2601,
+          "name": "S. Sabelli"
+        },
+        "related_player": {
+          "id": 2608,
+          "name": "S. Fini"
+        },
+        "text": "Substitution, Genoa: S. Fini comes on for S. Sabelli.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "957cfcb016474be6",
+        "period": 2,
+        "minute": 89,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 780,
+          "name": "M. Ruggeri"
+        },
+        "related_player": {
+          "id": 1312,
+          "name": "S. Kolašinac"
+        },
+        "text": "Substitution, Atalanta: S. Kolašinac comes on for M. Ruggeri.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "217355c24ed9f2dd",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1304,
+          "name": "D. Zappacosta"
+        },
+        "related_player": {
+          "id": 1108,
+          "name": "H. Hateboer"
+        },
+        "text": "Substitution, Atalanta: H. Hateboer comes on for D. Zappacosta.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "14bf8246bc4fd7ab",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 1304,
+          "name": "D. Zappacosta"
+        },
+        "related_player": null,
+        "text": "Yellow card for D. Zappacosta (Atalanta) for foul.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d48cecdd027b4953",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "6 minutes of added time.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "1d9c55d522cac292",
+        "period": 2,
+        "minute": 90,
+        "added_time": 1,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 16436,
+          "name": "G. Pușcaș"
+        },
+        "related_player": null,
+        "text": "Attempt missed. G. Pușcaș (Genoa), right-footed shot from a set piece. xG 0.14.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "fa01e55035864ef0",
+        "period": 2,
+        "minute": 90,
+        "added_time": 1,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 5635,
+          "name": "R. Drăguşin"
+        },
+        "related_player": null,
+        "text": "Attempt missed. R. Drăguşin (Genoa), right-footed shot from a set piece. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "038b6ba932c38f5a",
+        "period": 2,
+        "minute": 90,
+        "added_time": 3,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2599,
+          "name": "C. Ekuban"
+        },
+        "related_player": {
+          "id": 3281,
+          "name": "A. Vogliacco"
+        },
+        "text": "Substitution, Genoa: A. Vogliacco comes on for C. Ekuban.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "17a7eb3fcea8ba60",
+        "period": 2,
+        "minute": 90,
+        "added_time": 5,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 1302,
+          "name": "Éderson"
+        },
+        "related_player": {
+          "id": null,
+          "name": "M. Pašalić"
+        },
+        "text": "Goal! Atalanta 2-0 Genoa. Éderson (Atalanta) scores, assisted by M. Pašalić.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "01f1a886d598d19e",
+        "period": 2,
+        "minute": 90,
+        "added_time": 5,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 16436,
+          "name": "G. Pușcaș"
+        },
+        "related_player": null,
+        "text": "Attempt saved. G. Pușcaș (Genoa), left-footed shot. xG 0.20.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "7508ebee887b8a14",
+        "period": 2,
+        "minute": 90,
+        "added_time": 7,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 28721,
+          "name": "M. Bani"
+        },
+        "related_player": null,
+        "text": "Yellow card for M. Bani (Genoa) for argument.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ca4c3daa465d6603",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Full-time. Atalanta 2-0 Genoa.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": true
+      }
+    ]
+  },
+  "heatmaps": {
+    "event_id": 312836,
+    "count": 0,
+    "heatmaps": []
+  },
+  "availability": {
+    "event_id": 312836,
+    "status": "finished",
+    "lineup_status": "confirmed",
+    "available": {
+      "stats": true,
+      "lineups": true,
+      "incidents": true,
+      "shotmap": true,
+      "xg": true,
+      "momentum": true,
+      "average_positions": true,
+      "player_stats": true,
+      "prediction": false,
+      "broadcasts": false
+    },
+    "stat_keys": [
+      "accurate_passes",
+      "aerial_duels",
+      "ball_possession",
+      "big_chances",
+      "big_chances_missed",
+      "big_chances_scored",
+      "blocked_shots",
+      "clearances",
+      "corner_kicks",
+      "crosses",
+      "dispossessed",
+      "dribbles",
+      "duels",
+      "expected_goals",
+      "expected_goals_on_target",
+      "final_third_entries",
+      "fouled_in_final_third",
+      "fouls",
+      "free_kicks",
+      "goal_kicks",
+      "goalkeeper_saves",
+      "goals_prevented",
+      "ground_duels",
+      "hit_woodwork",
+      "interceptions",
+      "long_balls",
+      "offsides",
+      "pass_accuracy_pct",
+      "passes",
+      "recoveries",
+      "red_cards",
+      "shots_inside_box",
+      "shots_off_target",
+      "shots_on_target",
+      "shots_outside_box",
+      "tackles",
+      "tackles_won",
+      "through_balls",
+      "throw_ins",
+      "total_saves",
+      "total_shots",
+      "total_tackles",
+      "xg",
+      "yellow_cards"
+    ]
+  },
+  "route_status": {
+    "incidents": "http_ok",
+    "commentary": "http_ok",
+    "heatmaps": "http_ok",
+    "availability": "http_ok"
+  },
+  "event_detail": {
+    "id": 312836,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 71,
+    "home_team": "Atalanta",
+    "away_team_id": 59,
+    "away_team": "Genoa",
+    "home_coach_id": null,
+    "away_coach_id": null,
+    "home_coach": null,
+    "away_coach": null,
+    "referee_id": null,
+    "venue_id": 70,
+    "event_date": "2023-10-22T16:00:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 9,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 9",
+    "period": "",
+    "current_minute": 96,
+    "period_started_at": null,
+    "home_score": 2,
+    "away_score": 0,
+    "home_score_ht": 0,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "websocket_plus": false,
+  "live_websocket": false,
+  "data_quality_note": "Incidents/commentary are event timelines. Heatmaps are player touch coordinates only. They must not be interpreted as pass or ball-recovery action coordinates."
+}

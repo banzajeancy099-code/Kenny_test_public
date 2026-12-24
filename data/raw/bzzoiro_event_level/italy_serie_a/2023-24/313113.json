@@ -1,0 +1,1334 @@
+{
+  "collection_status": "experimental_raw_capture",
+  "source": "Bzzoiro Football API v2",
+  "event_id": 313113,
+  "season": "2023-24",
+  "collected_at_utc": "2026-12-24T21:00:51.327951+00:00",
+  "fixture": {
+    "id": 313113,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 61,
+    "home_team": "Sassuolo",
+    "away_team_id": 67,
+    "away_team": "Cagliari",
+    "home_coach_id": 419,
+    "away_coach_id": 236,
+    "home_coach": {
+      "id": 419,
+      "name": "Roberto D'Aversa",
+      "short_name": "R. D'Aversa",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-5-2",
+      "pressing_intensity": 0.371,
+      "defensive_line": "high",
+      "top_styles": [
+        "chaos_ball",
+        "terrorist_fb"
+      ]
+    },
+    "away_coach": {
+      "id": 236,
+      "name": "Fabio Pisacane",
+      "short_name": "F. Pisacane",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-5-2",
+      "pressing_intensity": 0.354,
+      "defensive_line": "mid",
+      "top_styles": [
+        "park_the_bus",
+        "terrorist_fb"
+      ]
+    },
+    "referee_id": 1764,
+    "venue_id": 61,
+    "event_date": "2024-05-19T10:30:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 37,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 37",
+    "period": "",
+    "current_minute": 96,
+    "period_started_at": null,
+    "home_score": 0,
+    "away_score": 2,
+    "home_score_ht": 0,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "incidents": {
+    "event_id": 313113,
+    "incidents": [
+      {
+        "text": "FT",
+        "type": "period",
+        "minute": 90,
+        "is_live": false,
+        "away_score": 2,
+        "home_score": 0
+      },
+      {
+        "type": "card",
+        "minute": 90,
+        "player": "M. Henrique",
+        "reason": "Argument",
+        "is_home": true,
+        "card_type": "yellowRed",
+        "player_id": 1874,
+        "added_time": 3
+      },
+      {
+        "type": "card",
+        "minute": 90,
+        "player": "M. Henrique",
+        "reason": "Argument",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 1874,
+        "added_time": 3
+      },
+      {
+        "type": "goal",
+        "minute": 90,
+        "player": "G. Lapadula",
+        "is_home": false,
+        "goal_type": "penalty",
+        "player_id": 29496,
+        "added_time": 1,
+        "away_score": 2,
+        "home_score": 0
+      },
+      {
+        "type": "injuryTime",
+        "length": 6,
+        "minute": 90
+      },
+      {
+        "type": "substitution",
+        "minute": 89,
+        "is_home": false,
+        "player_in": "A. Di Pardo",
+        "added_time": null,
+        "player_out": "N. Nandez",
+        "player_in_id": 2219,
+        "player_out_id": 8135
+      },
+      {
+        "type": "substitution",
+        "minute": 86,
+        "is_home": false,
+        "player_in": "A. Obert",
+        "added_time": null,
+        "player_out": "T. Augello",
+        "player_in_id": 2206,
+        "player_out_id": 28710
+      },
+      {
+        "type": "card",
+        "minute": 79,
+        "player": "A. Pinamonti",
+        "reason": "Argument",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 2852,
+        "added_time": null
+      },
+      {
+        "type": "card",
+        "minute": 76,
+        "player": "A. Dossena",
+        "reason": "Argument",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 8383,
+        "added_time": null
+      },
+      {
+        "type": "goal",
+        "assist": "A. Dossena",
+        "minute": 71,
+        "player": "M. Prati",
+        "is_home": false,
+        "goal_type": "regular",
+        "player_id": 2209,
+        "added_time": null,
+        "away_score": 1,
+        "home_score": 0
+      },
+      {
+        "type": "substitution",
+        "minute": 67,
+        "is_home": false,
+        "player_in": "M. Prati",
+        "added_time": null,
+        "player_out": "A. Deiola",
+        "player_in_id": 2209,
+        "player_out_id": 2200
+      },
+      {
+        "type": "substitution",
+        "minute": 67,
+        "is_home": false,
+        "player_in": "N. Viola",
+        "added_time": null,
+        "player_out": "G. Gaetano",
+        "player_in_id": 64289,
+        "player_out_id": 2212
+      },
+      {
+        "type": "substitution",
+        "minute": 62,
+        "is_home": true,
+        "player_in": "M. Pedersen",
+        "added_time": null,
+        "player_out": "Ruan",
+        "player_in_id": 1838,
+        "player_out_id": 2
+      },
+      {
+        "type": "card",
+        "minute": 61,
+        "player": "A. Deiola",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 2200,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 57,
+        "is_home": true,
+        "player_in": "D. Boloca",
+        "added_time": null,
+        "player_out": "U. Račić",
+        "player_in_id": 4562,
+        "player_out_id": 10684
+      },
+      {
+        "type": "substitution",
+        "minute": 57,
+        "is_home": true,
+        "player_in": "P. Obiang",
+        "added_time": null,
+        "player_out": "K. Thorstvedt",
+        "player_in_id": 15552,
+        "player_out_id": 2850
+      },
+      {
+        "type": "card",
+        "minute": 54,
+        "player": "K. Thorstvedt",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 2850,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 46,
+        "is_home": true,
+        "player_in": "G. Defrel",
+        "added_time": null,
+        "player_out": "F. Missori",
+        "player_in_id": 39196,
+        "player_out_id": 4910
+      },
+      {
+        "type": "substitution",
+        "minute": 46,
+        "is_home": false,
+        "player_in": "Z. Luvumbo",
+        "added_time": null,
+        "player_out": "E. Shomurodov",
+        "player_in_id": 2221,
+        "player_out_id": 6643
+      },
+      {
+        "text": "HT",
+        "type": "period",
+        "minute": 45,
+        "is_live": false,
+        "away_score": 0,
+        "home_score": 0
+      },
+      {
+        "type": "injuryTime",
+        "length": 2,
+        "minute": 45
+      },
+      {
+        "type": "substitution",
+        "minute": 20,
+        "is_home": true,
+        "player_in": "M. Kumbulla",
+        "added_time": null,
+        "player_out": "M. Erlić",
+        "player_in_id": 2654,
+        "player_out_id": 3243
+      },
+      {
+        "type": "card",
+        "minute": 0,
+        "player": "G. Pegolo",
+        "reason": "Argument",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 119317,
+        "added_time": null
+      }
+    ]
+  },
+  "commentary": {
+    "event_id": 313113,
+    "status": "finished",
+    "has_play_by_play": false,
+    "commentary": [
+      {
+        "id": "275ba4d537711c8f",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Kick-off: Sassuolo vs Cagliari.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "28487d4ba4531bf7",
+        "period": 1,
+        "minute": 0,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 119317,
+          "name": "G. Pegolo"
+        },
+        "related_player": null,
+        "text": "Yellow card for G. Pegolo (Sassuolo) for argument.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "dceaac88b1a2f88c",
+        "period": 1,
+        "minute": 15,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2852,
+          "name": "A. Pinamonti"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Pinamonti (Sassuolo), right-footed shot from a throw-in. xG 0.05.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "87af0e4ab2117a47",
+        "period": 1,
+        "minute": 20,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 3243,
+          "name": "M. Erlić"
+        },
+        "related_player": {
+          "id": 2654,
+          "name": "M. Kumbulla"
+        },
+        "text": "Substitution, Sassuolo: M. Kumbulla comes on for M. Erlić.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "3280c5c6ac05998a",
+        "period": 1,
+        "minute": 25,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2852,
+          "name": "A. Pinamonti"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Pinamonti (Sassuolo), header. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "e33dedd15f95f04e",
+        "period": 1,
+        "minute": 31,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": null,
+        "related_player": null,
+        "text": "Attempt missed. A player (Cagliari), header. xG 0.16.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "eea04493ba73d414",
+        "period": 1,
+        "minute": 35,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 10684,
+          "name": "U. Račić"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. U. Račić (Sassuolo), right-footed shot. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "5d394c4dfe46ede8",
+        "period": 1,
+        "minute": 36,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 116373,
+          "name": "G. M. Ferrari"
+        },
+        "related_player": null,
+        "text": "Attempt missed. G. M. Ferrari (Sassuolo), left-footed shot. xG 0.01.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "da8555e9921e1f93",
+        "period": 1,
+        "minute": 37,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 29496,
+          "name": "G. Lapadula"
+        },
+        "related_player": null,
+        "text": "Attempt missed. G. Lapadula (Cagliari), left-footed shot on the counter. xG 0.01.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ba7ae39ec2dcff6b",
+        "period": 1,
+        "minute": 43,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": null,
+        "related_player": null,
+        "text": "Attempt missed. A player (Cagliari), right-footed shot. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ffddcfd30f870d8a",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "2 minutes of added time.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f1e69412a5cce214",
+        "period": 1,
+        "minute": 45,
+        "added_time": 3,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 2212,
+          "name": "G. Gaetano"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. G. Gaetano (Cagliari), right-footed shot. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8f22f83fcdb42d35",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Half-time. Sassuolo 0-0 Cagliari.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f4fc89adb0ae903e",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "The second half is under way.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "a7442a48ee858caf",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 4910,
+          "name": "F. Missori"
+        },
+        "related_player": {
+          "id": 39196,
+          "name": "G. Defrel"
+        },
+        "text": "Substitution, Sassuolo: G. Defrel comes on for F. Missori.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "00e21e20409de145",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 6643,
+          "name": "E. Shomurodov"
+        },
+        "related_player": {
+          "id": 2221,
+          "name": "Z. Luvumbo"
+        },
+        "text": "Substitution, Cagliari: Z. Luvumbo comes on for E. Shomurodov.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "78c592f300867e55",
+        "period": 2,
+        "minute": 47,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 2200,
+          "name": "A. Deiola"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. A. Deiola (Cagliari), right-footed shot from a set piece. xG 0.01.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "5fde7619d50dc92f",
+        "period": 2,
+        "minute": 50,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 2221,
+          "name": "Z. Luvumbo"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. Z. Luvumbo (Cagliari), left-footed shot. xG 0.05.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "0afaa69be0ff3185",
+        "period": 2,
+        "minute": 54,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 2850,
+          "name": "K. Thorstvedt"
+        },
+        "related_player": null,
+        "text": "Yellow card for K. Thorstvedt (Sassuolo) for foul.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f8da4b63c37dc29d",
+        "period": 2,
+        "minute": 57,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 10684,
+          "name": "U. Račić"
+        },
+        "related_player": {
+          "id": 4562,
+          "name": "D. Boloca"
+        },
+        "text": "Substitution, Sassuolo: D. Boloca comes on for U. Račić.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "793ee7f709aea6c8",
+        "period": 2,
+        "minute": 57,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 2850,
+          "name": "K. Thorstvedt"
+        },
+        "related_player": {
+          "id": 15552,
+          "name": "P. Obiang"
+        },
+        "text": "Substitution, Sassuolo: P. Obiang comes on for K. Thorstvedt.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d18137ad72fb64d4",
+        "period": 2,
+        "minute": 59,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 2199,
+          "name": "G. Zappa"
+        },
+        "related_player": null,
+        "text": "Attempt saved. G. Zappa (Cagliari), right-footed shot. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "1d715656557a2023",
+        "period": 2,
+        "minute": 60,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 2199,
+          "name": "G. Zappa"
+        },
+        "related_player": null,
+        "text": "Attempt missed. G. Zappa (Cagliari), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "2b6bc8194ef00244",
+        "period": 2,
+        "minute": 61,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 2200,
+          "name": "A. Deiola"
+        },
+        "related_player": null,
+        "text": "Yellow card for A. Deiola (Cagliari) for foul.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "a41e7509a8b826fd",
+        "period": 2,
+        "minute": 62,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 2,
+          "name": "Ruan"
+        },
+        "related_player": {
+          "id": 1838,
+          "name": "M. Pedersen"
+        },
+        "text": "Substitution, Sassuolo: M. Pedersen comes on for Ruan.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "fb7b309490a7a53d",
+        "period": 2,
+        "minute": 63,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 29496,
+          "name": "G. Lapadula"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. G. Lapadula (Cagliari), left-footed shot on the counter. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "e5ea082cb041ac46",
+        "period": 2,
+        "minute": 66,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2852,
+          "name": "A. Pinamonti"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Pinamonti (Sassuolo), right-footed shot. xG 0.07.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "58a588d20ab68c08",
+        "period": 2,
+        "minute": 67,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2200,
+          "name": "A. Deiola"
+        },
+        "related_player": {
+          "id": 2209,
+          "name": "M. Prati"
+        },
+        "text": "Substitution, Cagliari: M. Prati comes on for A. Deiola.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8e9334f7ca21a956",
+        "period": 2,
+        "minute": 67,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2212,
+          "name": "G. Gaetano"
+        },
+        "related_player": {
+          "id": 64289,
+          "name": "N. Viola"
+        },
+        "text": "Substitution, Cagliari: N. Viola comes on for G. Gaetano.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "4de0eb93a7da83fe",
+        "period": 2,
+        "minute": 71,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "away",
+        "player": {
+          "id": 2209,
+          "name": "M. Prati"
+        },
+        "related_player": {
+          "id": 8383,
+          "name": "A. Dossena"
+        },
+        "text": "Goal! Sassuolo 0-1 Cagliari. M. Prati (Cagliari) scores, assisted by A. Dossena.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "867d03e63547a1b5",
+        "period": 2,
+        "minute": 71,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 29496,
+          "name": "G. Lapadula"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. G. Lapadula (Cagliari), left-footed shot from a set piece. xG 0.05.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "c0390257cbceb12f",
+        "period": 2,
+        "minute": 76,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 8383,
+          "name": "A. Dossena"
+        },
+        "related_player": null,
+        "text": "Yellow card for A. Dossena (Cagliari) for argument.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "8a29a8455f3e3c99",
+        "period": 2,
+        "minute": 78,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 39196,
+          "name": "G. Defrel"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. G. Defrel (Sassuolo), left-footed shot from a corner. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "c6f66704a81d6d21",
+        "period": 2,
+        "minute": 79,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 2852,
+          "name": "A. Pinamonti"
+        },
+        "related_player": null,
+        "text": "Yellow card for A. Pinamonti (Sassuolo) for argument.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "a46daf146a7c1a96",
+        "period": 2,
+        "minute": 86,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 28710,
+          "name": "T. Augello"
+        },
+        "related_player": {
+          "id": 2206,
+          "name": "A. Obert"
+        },
+        "text": "Substitution, Cagliari: A. Obert comes on for T. Augello.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "833492ff32e96d83",
+        "period": 2,
+        "minute": 87,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 967,
+          "name": "I. Sulemana"
+        },
+        "related_player": null,
+        "text": "Attempt missed. I. Sulemana (Cagliari), right-footed shot. xG 0.18.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "99a949a7f5a52d05",
+        "period": 2,
+        "minute": 88,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 2852,
+          "name": "A. Pinamonti"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. A. Pinamonti (Sassuolo), header from a corner. xG 0.07.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "1b0aa5c81daf3872",
+        "period": 2,
+        "minute": 89,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 8135,
+          "name": "N. Nandez"
+        },
+        "related_player": {
+          "id": 2219,
+          "name": "A. Di Pardo"
+        },
+        "text": "Substitution, Cagliari: A. Di Pardo comes on for N. Nandez.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "d48cecdd027b4953",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "6 minutes of added time.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "6fb810fafba4073a",
+        "period": 2,
+        "minute": 90,
+        "added_time": 1,
+        "second": null,
+        "type": "penalty_goal",
+        "team": "away",
+        "player": {
+          "id": 29496,
+          "name": "G. Lapadula"
+        },
+        "related_player": null,
+        "text": "Goal! Sassuolo 0-2 Cagliari. G. Lapadula (Cagliari) converts the penalty.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": true
+      },
+      {
+        "id": "e55b1abb57920653",
+        "period": 2,
+        "minute": 90,
+        "added_time": 3,
+        "second": null,
+        "type": "second_yellow_card",
+        "team": "home",
+        "player": {
+          "id": 1874,
+          "name": "M. Henrique"
+        },
+        "related_player": null,
+        "text": "Second yellow card for M. Henrique (Sassuolo), who is sent off.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": true
+      },
+      {
+        "id": "1cdddb92ac403810",
+        "period": 2,
+        "minute": 90,
+        "added_time": 3,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 1874,
+          "name": "M. Henrique"
+        },
+        "related_player": null,
+        "text": "Yellow card for M. Henrique (Sassuolo) for argument.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "ca4c3daa465d6603",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Full-time. Sassuolo 0-2 Cagliari.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": true
+      }
+    ]
+  },
+  "heatmaps": {
+    "event_id": 313113,
+    "count": 0,
+    "heatmaps": []
+  },
+  "availability": {
+    "event_id": 313113,
+    "status": "finished",
+    "lineup_status": "confirmed",
+    "available": {
+      "stats": true,
+      "lineups": true,
+      "incidents": true,
+      "shotmap": true,
+      "xg": true,
+      "momentum": true,
+      "average_positions": true,
+      "player_stats": true,
+      "prediction": false,
+      "broadcasts": false
+    },
+    "stat_keys": [
+      "accurate_passes",
+      "aerial_duels",
+      "ball_possession",
+      "big_chances",
+      "big_chances_scored",
+      "blocked_shots",
+      "clearances",
+      "corner_kicks",
+      "crosses",
+      "dispossessed",
+      "dribbles",
+      "duels",
+      "expected_goals",
+      "expected_goals_on_target",
+      "final_third_entries",
+      "final_third_phase",
+      "fouled_in_final_third",
+      "fouls",
+      "free_kicks",
+      "goal_kicks",
+      "goalkeeper_saves",
+      "goals_prevented",
+      "ground_duels",
+      "high_claims",
+      "interceptions",
+      "long_balls",
+      "offsides",
+      "pass_accuracy_pct",
+      "passes",
+      "recoveries",
+      "red_cards",
+      "shots_inside_box",
+      "shots_off_target",
+      "shots_on_target",
+      "shots_outside_box",
+      "tackles",
+      "tackles_won",
+      "throw_ins",
+      "total_saves",
+      "total_shots",
+      "total_tackles",
+      "touches_in_penalty_area",
+      "xg",
+      "yellow_cards"
+    ]
+  },
+  "route_status": {
+    "incidents": "http_ok",
+    "commentary": "http_ok",
+    "heatmaps": "http_ok",
+    "availability": "http_ok"
+  },
+  "event_detail": {
+    "id": 313113,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 61,
+    "home_team": "Sassuolo",
+    "away_team_id": 67,
+    "away_team": "Cagliari",
+    "home_coach_id": 419,
+    "away_coach_id": 236,
+    "home_coach": {
+      "id": 419,
+      "name": "Roberto D'Aversa",
+      "short_name": "R. D'Aversa",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-5-2",
+      "pressing_intensity": 0.371,
+      "defensive_line": "high",
+      "top_styles": [
+        "chaos_ball",
+        "terrorist_fb"
+      ]
+    },
+    "away_coach": {
+      "id": 236,
+      "name": "Fabio Pisacane",
+      "short_name": "F. Pisacane",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-5-2",
+      "pressing_intensity": 0.354,
+      "defensive_line": "mid",
+      "top_styles": [
+        "park_the_bus",
+        "terrorist_fb"
+      ]
+    },
+    "referee_id": 1764,
+    "venue_id": 61,
+    "event_date": "2024-05-19T10:30:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 37,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 37",
+    "period": "",
+    "current_minute": 96,
+    "period_started_at": null,
+    "home_score": 0,
+    "away_score": 2,
+    "home_score_ht": 0,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "websocket_plus": false,
+  "live_websocket": false,
+  "data_quality_note": "Incidents/commentary are event timelines. Heatmaps are player touch coordinates only. They must not be interpreted as pass or ball-recovery action coordinates."
+}

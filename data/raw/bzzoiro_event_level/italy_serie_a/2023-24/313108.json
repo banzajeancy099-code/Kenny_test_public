@@ -1,0 +1,1408 @@
+{
+  "collection_status": "experimental_raw_capture",
+  "source": "Bzzoiro Football API v2",
+  "event_id": 313108,
+  "season": "2023-24",
+  "collected_at_utc": "2026-12-24T21:00:31.220580+00:00",
+  "fixture": {
+    "id": 313108,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 60,
+    "home_team": "Lecce",
+    "away_team_id": 75,
+    "away_team": "Udinese",
+    "home_coach_id": 456,
+    "away_coach_id": 4726,
+    "home_coach": {
+      "id": 456,
+      "name": "Eusebio Di Francesco",
+      "short_name": "E. D. Francesco",
+      "country": "Italy",
+      "tactical_profile": "defensive",
+      "preferred_formation": "4-3-3",
+      "pressing_intensity": 0.413,
+      "defensive_line": "mid",
+      "top_styles": [
+        "terrorist_fb",
+        "park_the_bus"
+      ]
+    },
+    "away_coach": {
+      "id": 4726,
+      "name": "Paolo Zanetti",
+      "short_name": "P. Zanetti",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-5-2",
+      "pressing_intensity": 0.402,
+      "defensive_line": "low",
+      "top_styles": [
+        "park_the_bus",
+        "low_block"
+      ]
+    },
+    "referee_id": 2161,
+    "venue_id": 60,
+    "event_date": "2024-05-13T16:30:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 36,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 36",
+    "period": "",
+    "current_minute": 95,
+    "period_started_at": null,
+    "home_score": 0,
+    "away_score": 2,
+    "home_score_ht": 0,
+    "away_score_ht": 1,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "incidents": {
+    "event_id": 313108,
+    "incidents": [
+      {
+        "text": "FT",
+        "type": "period",
+        "minute": 90,
+        "is_live": false,
+        "away_score": 2,
+        "home_score": 0
+      },
+      {
+        "type": "substitution",
+        "minute": 90,
+        "is_home": false,
+        "player_in": "J. Ferreira",
+        "added_time": 2,
+        "player_out": "L. Samardžić",
+        "player_in_id": 29221,
+        "player_out_id": 1319
+      },
+      {
+        "type": "substitution",
+        "minute": 90,
+        "is_home": false,
+        "player_in": "O. Zarraga",
+        "added_time": 2,
+        "player_out": "Walace",
+        "player_in_id": 2577,
+        "player_out_id": 1864
+      },
+      {
+        "type": "injuryTime",
+        "length": 5,
+        "minute": 90
+      },
+      {
+        "type": "goal",
+        "minute": 85,
+        "player": "L. Samardžić",
+        "is_home": false,
+        "sequence": [
+          {
+            "gm": {
+              "x": 50,
+              "y": 69.33
+            },
+            "pid": 2572,
+            "pos": {
+              "x": 4.1,
+              "y": 62
+            },
+            "event": "save",
+            "player": "K. Davis"
+          },
+          {
+            "gk": {
+              "x": 1.1,
+              "y": 50.9
+            },
+            "gm": {
+              "x": 43.01,
+              "y": 88.33
+            },
+            "pid": 1319,
+            "pos": {
+              "x": 8.6,
+              "y": 55.3
+            },
+            "body": "right-foot",
+            "event": "goal",
+            "player": "L. Samardžić"
+          }
+        ],
+        "goal_type": "regular",
+        "player_id": 1319,
+        "added_time": null,
+        "away_score": 2,
+        "home_score": 0
+      },
+      {
+        "type": "substitution",
+        "minute": 74,
+        "is_home": false,
+        "player_in": "F. Ebosele",
+        "added_time": null,
+        "player_out": "K. Ehizibue",
+        "player_in_id": 6649,
+        "player_out_id": 2575
+      },
+      {
+        "type": "substitution",
+        "minute": 72,
+        "is_home": true,
+        "player_in": "J. González",
+        "added_time": null,
+        "player_out": "P. Almqvist",
+        "player_in_id": 118908,
+        "player_out_id": 2558
+      },
+      {
+        "type": "substitution",
+        "minute": 72,
+        "is_home": true,
+        "player_in": "R. Oudin",
+        "added_time": null,
+        "player_out": "P. Dorgu",
+        "player_in_id": 47905,
+        "player_out_id": 1801
+      },
+      {
+        "type": "substitution",
+        "minute": 67,
+        "is_home": false,
+        "player_in": "R. Pereyra",
+        "added_time": null,
+        "player_out": "I. Success",
+        "player_in_id": 11178,
+        "player_out_id": 119300
+      },
+      {
+        "type": "substitution",
+        "minute": 67,
+        "is_home": false,
+        "player_in": "K. Davis",
+        "added_time": null,
+        "player_out": "L. Lucca",
+        "player_in_id": 2572,
+        "player_out_id": 1095
+      },
+      {
+        "type": "card",
+        "minute": 60,
+        "player": "M. Payero",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 976,
+        "added_time": null
+      },
+      {
+        "type": "card",
+        "minute": 57,
+        "player": "P. Dorgu",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 1801,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 56,
+        "is_home": true,
+        "player_in": "S. Pierotti",
+        "added_time": null,
+        "player_out": "A. Blin",
+        "player_in_id": 1815,
+        "player_out_id": 28716
+      },
+      {
+        "type": "substitution",
+        "minute": 56,
+        "is_home": true,
+        "player_in": "M. Berisha",
+        "added_time": null,
+        "player_out": "H. Rafia",
+        "player_in_id": 1816,
+        "player_out_id": 4909
+      },
+      {
+        "text": "HT",
+        "type": "period",
+        "minute": 45,
+        "is_live": false,
+        "away_score": 1,
+        "home_score": 0
+      },
+      {
+        "type": "injuryTime",
+        "length": 1,
+        "minute": 45
+      },
+      {
+        "type": "goal",
+        "assist": "M. Payero",
+        "minute": 36,
+        "player": "L. Lucca",
+        "is_home": false,
+        "sequence": [
+          {
+            "end": {
+              "x": 35.1,
+              "y": 33.1
+            },
+            "pid": 1319,
+            "pos": {
+              "x": 61.5,
+              "y": 4.6
+            },
+            "event": "pass",
+            "player": "L. Samardžić"
+          },
+          {
+            "end": {
+              "x": 32.9,
+              "y": 63.7
+            },
+            "pid": 1095,
+            "pos": {
+              "x": 35.1,
+              "y": 33.1
+            },
+            "event": "pass",
+            "player": "L. Lucca"
+          },
+          {
+            "end": {
+              "x": 13.2,
+              "y": 94.4
+            },
+            "pid": 119300,
+            "pos": {
+              "x": 34.4,
+              "y": 69.4
+            },
+            "event": "pass",
+            "player": "I. Success"
+          },
+          {
+            "end": {
+              "x": 24.8,
+              "y": 78.2
+            },
+            "pid": 2575,
+            "pos": {
+              "x": 12,
+              "y": 94.1
+            },
+            "event": "pass",
+            "player": "K. Ehizibue"
+          },
+          {
+            "end": {
+              "x": 8.6,
+              "y": 45.7
+            },
+            "pid": 976,
+            "pos": {
+              "x": 24.8,
+              "y": 77.8
+            },
+            "event": "pass",
+            "assist": true,
+            "player": "M. Payero"
+          },
+          {
+            "gk": {
+              "x": 0.9,
+              "y": 50
+            },
+            "gm": {
+              "x": 32.26,
+              "y": 92.67
+            },
+            "pid": 1095,
+            "pos": {
+              "x": 8.6,
+              "y": 45.7
+            },
+            "body": "head",
+            "event": "goal",
+            "player": "L. Lucca"
+          }
+        ],
+        "goal_type": "regular",
+        "player_id": 1095,
+        "added_time": null,
+        "away_score": 1,
+        "home_score": 0
+      },
+      {
+        "type": "card",
+        "minute": 17,
+        "player": "A. Blin",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 28716,
+        "added_time": null
+      }
+    ]
+  },
+  "commentary": {
+    "event_id": 313108,
+    "status": "finished",
+    "has_play_by_play": false,
+    "commentary": [
+      {
+        "id": "275ba4d537711c8f",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Kick-off: Lecce vs Udinese.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f01072e6849e8752",
+        "period": 1,
+        "minute": 5,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1311,
+          "name": "N. Krstović"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. N. Krstović (Lecce), right-footed shot. xG 0.08.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "538766ade13524b2",
+        "period": 1,
+        "minute": 11,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1311,
+          "name": "N. Krstović"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. N. Krstović (Lecce), right-footed shot. xG 0.07.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "499312310f07bb3a",
+        "period": 1,
+        "minute": 12,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 28716,
+          "name": "A. Blin"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Blin (Lecce), header from a corner. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "fcad73c4f90b4283",
+        "period": 1,
+        "minute": 17,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 28716,
+          "name": "A. Blin"
+        },
+        "related_player": null,
+        "text": "Yellow card for A. Blin (Lecce) for foul.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "49b1a1889f5e30bf",
+        "period": 1,
+        "minute": 18,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 1319,
+          "name": "L. Samardžić"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. L. Samardžić (Udinese), left-footed shot from a free kick. xG 0.07.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "79b727083b18a2a9",
+        "period": 1,
+        "minute": 19,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 4621,
+          "name": "T. Kristensen"
+        },
+        "related_player": null,
+        "text": "Attempt missed. T. Kristensen (Udinese), shot from a corner. xG 0.57.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "b542542d4c9fc744",
+        "period": 1,
+        "minute": 22,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 976,
+          "name": "M. Payero"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Payero (Udinese), right-footed shot. xG 0.01.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "51cc979c8b308445",
+        "period": 1,
+        "minute": 25,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 119300,
+          "name": "I. Success"
+        },
+        "related_player": null,
+        "text": "Attempt missed. I. Success (Udinese), right-footed shot. xG 0.08.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "fa9fce813ff1856e",
+        "period": 1,
+        "minute": 29,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1311,
+          "name": "N. Krstović"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. N. Krstović (Lecce), right-footed shot from a free kick. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d40c64b211d6559b",
+        "period": 1,
+        "minute": 31,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 4735,
+          "name": "N. Pérez"
+        },
+        "related_player": null,
+        "text": "Attempt missed. N. Pérez (Udinese), right-footed shot. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "3cb9fb00deda833b",
+        "period": 1,
+        "minute": 35,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 2575,
+          "name": "K. Ehizibue"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. K. Ehizibue (Udinese), left-footed shot. xG 0.01.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "3dc8f9a363e51146",
+        "period": 1,
+        "minute": 35,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 1319,
+          "name": "L. Samardžić"
+        },
+        "related_player": null,
+        "text": "Attempt missed. L. Samardžić (Udinese), left-footed shot. xG 0.25.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "e631eaacf9ed9da8",
+        "period": 1,
+        "minute": 36,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "away",
+        "player": {
+          "id": 1095,
+          "name": "L. Lucca"
+        },
+        "related_player": {
+          "id": 976,
+          "name": "M. Payero"
+        },
+        "text": "Goal! Lecce 0-1 Udinese. L. Lucca (Udinese) scores, assisted by M. Payero.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "5974e1e292c86425",
+        "period": 1,
+        "minute": 39,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 1095,
+          "name": "L. Lucca"
+        },
+        "related_player": null,
+        "text": "Attempt missed. L. Lucca (Udinese), right-footed shot. xG 0.05.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "ffddcfd30f870d8a",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "1 minute of added time.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "8f22f83fcdb42d35",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Half-time. Lecce 0-1 Udinese.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "f4fc89adb0ae903e",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "The second half is under way.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "7d59b077b5cb316a",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 4909,
+          "name": "H. Rafia"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. H. Rafia (Lecce), right-footed shot. xG 0.01.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "579684a4f63e5a9e",
+        "period": 2,
+        "minute": 51,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 976,
+          "name": "M. Payero"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Payero (Udinese), right-footed shot. xG 0.01.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "a749b9b21fa8528c",
+        "period": 2,
+        "minute": 53,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1812,
+          "name": "A. Gallo"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Gallo (Lecce), left-footed shot from a corner. xG 0.01.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "0be13b27bf3e5eed",
+        "period": 2,
+        "minute": 55,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 2575,
+          "name": "K. Ehizibue"
+        },
+        "related_player": null,
+        "text": "Attempt missed. K. Ehizibue (Udinese), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "c6e140c8a9d7d524",
+        "period": 2,
+        "minute": 56,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 28716,
+          "name": "A. Blin"
+        },
+        "related_player": {
+          "id": 1815,
+          "name": "S. Pierotti"
+        },
+        "text": "Substitution, Lecce: S. Pierotti comes on for A. Blin.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "bbda831197c5fe04",
+        "period": 2,
+        "minute": 56,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 4909,
+          "name": "H. Rafia"
+        },
+        "related_player": {
+          "id": 1816,
+          "name": "M. Berisha"
+        },
+        "text": "Substitution, Lecce: M. Berisha comes on for H. Rafia.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "8eb59a6eea83cabd",
+        "period": 2,
+        "minute": 57,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 1801,
+          "name": "P. Dorgu"
+        },
+        "related_player": null,
+        "text": "Yellow card for P. Dorgu (Lecce) for foul.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "4f8ae32f7785c471",
+        "period": 2,
+        "minute": 59,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 364,
+          "name": "J. Bijol"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. J. Bijol (Udinese), header from a set piece. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "2e7188e3c508f99a",
+        "period": 2,
+        "minute": 60,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 976,
+          "name": "M. Payero"
+        },
+        "related_player": null,
+        "text": "Yellow card for M. Payero (Udinese) for foul.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "8de6d162c3601c83",
+        "period": 2,
+        "minute": 65,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1322,
+          "name": "M. Pongračić"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Pongračić (Lecce), left-footed shot. xG 0.08.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "5c47eef6da320ec5",
+        "period": 2,
+        "minute": 67,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 119300,
+          "name": "I. Success"
+        },
+        "related_player": {
+          "id": 11178,
+          "name": "R. Pereyra"
+        },
+        "text": "Substitution, Udinese: R. Pereyra comes on for I. Success.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "240727a3e5d3d747",
+        "period": 2,
+        "minute": 67,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1095,
+          "name": "L. Lucca"
+        },
+        "related_player": {
+          "id": 2572,
+          "name": "K. Davis"
+        },
+        "text": "Substitution, Udinese: K. Davis comes on for L. Lucca.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "39c76adef0c0c0d6",
+        "period": 2,
+        "minute": 71,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 1319,
+          "name": "L. Samardžić"
+        },
+        "related_player": null,
+        "text": "Attempt missed. L. Samardžić (Udinese), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "e07c3cf95f728c22",
+        "period": 2,
+        "minute": 72,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 2558,
+          "name": "P. Almqvist"
+        },
+        "related_player": {
+          "id": 118908,
+          "name": "J. González"
+        },
+        "text": "Substitution, Lecce: J. González comes on for P. Almqvist.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "5b2c575e025972e4",
+        "period": 2,
+        "minute": 72,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1801,
+          "name": "P. Dorgu"
+        },
+        "related_player": {
+          "id": 47905,
+          "name": "R. Oudin"
+        },
+        "text": "Substitution, Lecce: R. Oudin comes on for P. Dorgu.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "4228ce9d331bcacd",
+        "period": 2,
+        "minute": 73,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 1815,
+          "name": "S. Pierotti"
+        },
+        "related_player": null,
+        "text": "Attempt saved. S. Pierotti (Lecce), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "7bdda75cafe1c7cb",
+        "period": 2,
+        "minute": 74,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2575,
+          "name": "K. Ehizibue"
+        },
+        "related_player": {
+          "id": 6649,
+          "name": "F. Ebosele"
+        },
+        "text": "Substitution, Udinese: F. Ebosele comes on for K. Ehizibue.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "8a23cb0fdd22df32",
+        "period": 2,
+        "minute": 78,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 972,
+          "name": "F. Baschirotto"
+        },
+        "related_player": null,
+        "text": "Attempt saved. F. Baschirotto (Lecce), header from a set piece. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "ff444df2e65d68c2",
+        "period": 2,
+        "minute": 85,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "away",
+        "player": {
+          "id": 1319,
+          "name": "L. Samardžić"
+        },
+        "related_player": null,
+        "text": "Goal! Lecce 0-2 Udinese. L. Samardžić (Udinese) scores.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": true
+      },
+      {
+        "id": "193633c7a65d2084",
+        "period": 2,
+        "minute": 85,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 2572,
+          "name": "K. Davis"
+        },
+        "related_player": null,
+        "text": "Attempt saved. K. Davis (Udinese), header. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "d48cecdd027b4953",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "5 minutes of added time.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "90df951d744cbfaa",
+        "period": 2,
+        "minute": 90,
+        "added_time": 2,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1319,
+          "name": "L. Samardžić"
+        },
+        "related_player": {
+          "id": 29221,
+          "name": "J. Ferreira"
+        },
+        "text": "Substitution, Udinese: J. Ferreira comes on for L. Samardžić.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "633e31e17120ccd0",
+        "period": 2,
+        "minute": 90,
+        "added_time": 2,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1864,
+          "name": "Walace"
+        },
+        "related_player": {
+          "id": 2577,
+          "name": "O. Zarraga"
+        },
+        "text": "Substitution, Udinese: O. Zarraga comes on for Walace.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "9d2a55b7fecdaa26",
+        "period": 2,
+        "minute": 90,
+        "added_time": 2,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 976,
+          "name": "M. Payero"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Payero (Udinese), right-footed shot. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "ca4c3daa465d6603",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Full-time. Lecce 0-2 Udinese.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": true
+      }
+    ]
+  },
+  "heatmaps": {
+    "event_id": 313108,
+    "count": 0,
+    "heatmaps": []
+  },
+  "availability": {
+    "event_id": 313108,
+    "status": "finished",
+    "lineup_status": "confirmed",
+    "available": {
+      "stats": true,
+      "lineups": true,
+      "incidents": true,
+      "shotmap": true,
+      "xg": true,
+      "momentum": true,
+      "average_positions": true,
+      "player_stats": true,
+      "prediction": false,
+      "broadcasts": false
+    },
+    "stat_keys": [
+      "accurate_passes",
+      "aerial_duels",
+      "ball_possession",
+      "big_chances",
+      "big_chances_missed",
+      "big_chances_scored",
+      "blocked_shots",
+      "clearances",
+      "corner_kicks",
+      "crosses",
+      "dispossessed",
+      "dribbles",
+      "duels",
+      "expected_goals",
+      "expected_goals_on_target",
+      "final_third_entries",
+      "final_third_phase",
+      "fouled_in_final_third",
+      "fouls",
+      "free_kicks",
+      "goal_kicks",
+      "goalkeeper_saves",
+      "goals_prevented",
+      "ground_duels",
+      "high_claims",
+      "interceptions",
+      "long_balls",
+      "offsides",
+      "pass_accuracy_pct",
+      "passes",
+      "punches",
+      "recoveries",
+      "red_cards",
+      "shots_inside_box",
+      "shots_off_target",
+      "shots_on_target",
+      "shots_outside_box",
+      "tackles",
+      "tackles_won",
+      "throw_ins",
+      "total_saves",
+      "total_shots",
+      "total_tackles",
+      "touches_in_penalty_area",
+      "xg",
+      "yellow_cards"
+    ]
+  },
+  "route_status": {
+    "incidents": "http_ok",
+    "commentary": "http_ok",
+    "heatmaps": "http_ok",
+    "availability": "http_ok"
+  },
+  "event_detail": {
+    "id": 313108,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 60,
+    "home_team": "Lecce",
+    "away_team_id": 75,
+    "away_team": "Udinese",
+    "home_coach_id": 456,
+    "away_coach_id": 4726,
+    "home_coach": {
+      "id": 456,
+      "name": "Eusebio Di Francesco",
+      "short_name": "E. D. Francesco",
+      "country": "Italy",
+      "tactical_profile": "defensive",
+      "preferred_formation": "4-3-3",
+      "pressing_intensity": 0.413,
+      "defensive_line": "mid",
+      "top_styles": [
+        "terrorist_fb",
+        "park_the_bus"
+      ]
+    },
+    "away_coach": {
+      "id": 4726,
+      "name": "Paolo Zanetti",
+      "short_name": "P. Zanetti",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-5-2",
+      "pressing_intensity": 0.402,
+      "defensive_line": "low",
+      "top_styles": [
+        "park_the_bus",
+        "low_block"
+      ]
+    },
+    "referee_id": 2161,
+    "venue_id": 60,
+    "event_date": "2024-05-13T16:30:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 36,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 36",
+    "period": "",
+    "current_minute": 95,
+    "period_started_at": null,
+    "home_score": 0,
+    "away_score": 2,
+    "home_score_ht": 0,
+    "away_score_ht": 1,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "websocket_plus": false,
+  "live_websocket": false,
+  "data_quality_note": "Incidents/commentary are event timelines. Heatmaps are player touch coordinates only. They must not be interpreted as pass or ball-recovery action coordinates."
+}

@@ -1,0 +1,1202 @@
+{
+  "collection_status": "experimental_raw_capture",
+  "source": "Bzzoiro Football API v2",
+  "event_id": 313061,
+  "season": "2023-24",
+  "collected_at_utc": "2026-12-24T20:57:53.011799+00:00",
+  "fixture": {
+    "id": 313061,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 60,
+    "home_team": "Lecce",
+    "away_team_id": 1276,
+    "away_team": "Empoli",
+    "home_coach_id": 456,
+    "away_coach_id": 5320,
+    "home_coach": {
+      "id": 456,
+      "name": "Eusebio Di Francesco",
+      "short_name": "E. D. Francesco",
+      "country": "Italy",
+      "tactical_profile": "defensive",
+      "preferred_formation": "4-3-3",
+      "pressing_intensity": 0.413,
+      "defensive_line": "mid",
+      "top_styles": [
+        "terrorist_fb",
+        "park_the_bus"
+      ]
+    },
+    "away_coach": {
+      "id": 5320,
+      "name": "Lorenzo Tonelli",
+      "short_name": "L. Tonelli",
+      "country": "Italy",
+      "tactical_profile": "defensive",
+      "preferred_formation": "3-4-2-1",
+      "pressing_intensity": 0.29,
+      "defensive_line": "mid",
+      "top_styles": [
+        "terrorist_fb",
+        "park_the_bus"
+      ]
+    },
+    "referee_id": 2345,
+    "venue_id": 60,
+    "event_date": "2024-04-13T13:00:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 32,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 32",
+    "period": "",
+    "current_minute": 94,
+    "period_started_at": null,
+    "home_score": 1,
+    "away_score": 0,
+    "home_score_ht": 0,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "incidents": {
+    "event_id": 313061,
+    "incidents": [
+      {
+        "text": "FT",
+        "type": "period",
+        "minute": 90,
+        "is_live": false,
+        "away_score": 0,
+        "home_score": 1
+      },
+      {
+        "type": "card",
+        "minute": 90,
+        "player": "E. Gyasi",
+        "reason": "Argument",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 28708,
+        "added_time": null
+      },
+      {
+        "type": "injuryTime",
+        "length": 4,
+        "minute": 90
+      },
+      {
+        "type": "goal",
+        "assist": "S. Pierotti",
+        "minute": 89,
+        "player": "N. Sansone",
+        "is_home": true,
+        "sequence": [
+          {
+            "pid": 1331,
+            "pos": {
+              "x": 53.2,
+              "y": -1.2
+            },
+            "event": "free-kick",
+            "player": "R. Piccoli"
+          },
+          {
+            "end": {
+              "x": 81.1,
+              "y": 2.6
+            },
+            "pid": 29276,
+            "pos": {
+              "x": 51.9,
+              "y": 0
+            },
+            "event": "pass",
+            "player": "L. Venuti"
+          },
+          {
+            "end": {
+              "x": 80.3,
+              "y": 22.9
+            },
+            "pid": 1331,
+            "pos": {
+              "x": 78.2,
+              "y": 6.6
+            },
+            "event": "pass",
+            "player": "R. Piccoli"
+          },
+          {
+            "end": {
+              "x": 94,
+              "y": 54.5
+            },
+            "pid": 1815,
+            "pos": {
+              "x": 80.3,
+              "y": 22.9
+            },
+            "event": "ball-movement",
+            "player": "S. Pierotti"
+          },
+          {
+            "end": {
+              "x": 94,
+              "y": 54.5
+            },
+            "pid": 1815,
+            "pos": {
+              "x": 93.3,
+              "y": 45.1
+            },
+            "event": "pass",
+            "assist": true,
+            "player": "S. Pierotti"
+          },
+          {
+            "gk": {
+              "x": 93.4,
+              "y": 49.8
+            },
+            "gm": {
+              "x": 43.01,
+              "y": 96.83
+            },
+            "pid": 98486,
+            "pos": {
+              "x": 96.5,
+              "y": 52.3
+            },
+            "body": "left-foot",
+            "event": "goal",
+            "player": "N. Sansone"
+          }
+        ],
+        "goal_type": "regular",
+        "player_id": 98486,
+        "added_time": null,
+        "away_score": 0,
+        "home_score": 1
+      },
+      {
+        "type": "substitution",
+        "minute": 89,
+        "is_home": true,
+        "player_in": "S. Pierotti",
+        "added_time": null,
+        "player_out": "R. Oudin",
+        "player_in_id": 1815,
+        "player_out_id": 47905
+      },
+      {
+        "type": "substitution",
+        "minute": 88,
+        "is_home": true,
+        "player_in": "L. Venuti",
+        "added_time": null,
+        "player_out": "V. Gendrey",
+        "player_in_id": 29276,
+        "player_out_id": 2393
+      },
+      {
+        "type": "substitution",
+        "minute": 84,
+        "is_home": false,
+        "player_in": "L. Cacace",
+        "added_time": null,
+        "player_out": "G. Pezzella",
+        "player_in_id": 6946,
+        "player_out_id": 978
+      },
+      {
+        "type": "substitution",
+        "minute": 73,
+        "is_home": true,
+        "player_in": "J. González",
+        "added_time": null,
+        "player_out": "P. Dorgu",
+        "player_in_id": 118908,
+        "player_out_id": 1801
+      },
+      {
+        "type": "substitution",
+        "minute": 70,
+        "is_home": false,
+        "player_in": "V. Kovalenko",
+        "added_time": null,
+        "player_out": "S. Bastoni",
+        "player_in_id": 98473,
+        "player_out_id": 27058
+      },
+      {
+        "type": "substitution",
+        "minute": 62,
+        "is_home": true,
+        "player_in": "N. Sansone",
+        "added_time": null,
+        "player_out": "P. Almqvist",
+        "player_in_id": 98486,
+        "player_out_id": 2558
+      },
+      {
+        "type": "substitution",
+        "minute": 60,
+        "is_home": false,
+        "player_in": "M. Niang",
+        "added_time": null,
+        "player_out": "A. Cerri",
+        "player_in_id": 6756,
+        "player_out_id": 2842
+      },
+      {
+        "type": "substitution",
+        "minute": 60,
+        "is_home": false,
+        "player_in": "Y. Maleh",
+        "added_time": null,
+        "player_out": "S. Żurkowski",
+        "player_in_id": 1829,
+        "player_out_id": 29497
+      },
+      {
+        "type": "substitution",
+        "minute": 60,
+        "is_home": false,
+        "player_in": "N. Cambiaghi",
+        "added_time": null,
+        "player_out": "M. Cancellieri",
+        "player_in_id": 958,
+        "player_out_id": 4452
+      },
+      {
+        "text": "HT",
+        "type": "period",
+        "minute": 45,
+        "is_live": false,
+        "away_score": 0,
+        "home_score": 0
+      },
+      {
+        "type": "card",
+        "minute": 45,
+        "player": "P. Almqvist",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 2558,
+        "added_time": 2
+      },
+      {
+        "type": "injuryTime",
+        "length": 3,
+        "minute": 45
+      },
+      {
+        "type": "varDecision",
+        "minute": 9,
+        "player": "A. Cerri",
+        "is_home": false,
+        "decision": "goalAwarded",
+        "confirmed": false,
+        "player_id": 2842,
+        "added_time": null
+      }
+    ]
+  },
+  "commentary": {
+    "event_id": 313061,
+    "status": "finished",
+    "has_play_by_play": false,
+    "commentary": [
+      {
+        "id": "275ba4d537711c8f",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Kick-off: Lecce vs Empoli.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "4f03aeba6bf851fe",
+        "period": 1,
+        "minute": 9,
+        "added_time": null,
+        "second": null,
+        "type": "var",
+        "team": "away",
+        "player": {
+          "id": 2842,
+          "name": "A. Cerri"
+        },
+        "related_player": null,
+        "text": "VAR check complete: the goal for Empoli stands.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "187f74b62ebb5059",
+        "period": 1,
+        "minute": 10,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 1331,
+          "name": "R. Piccoli"
+        },
+        "related_player": null,
+        "text": "Attempt saved. R. Piccoli (Lecce), right-footed shot from a set piece. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "cd9efe6427cbea86",
+        "period": 1,
+        "minute": 20,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 1801,
+          "name": "P. Dorgu"
+        },
+        "related_player": null,
+        "text": "Attempt saved. P. Dorgu (Lecce), header from a corner. xG 0.17.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "cac0d696709e5354",
+        "period": 1,
+        "minute": 20,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 2393,
+          "name": "V. Gendrey"
+        },
+        "related_player": null,
+        "text": "Attempt saved. V. Gendrey (Lecce), left-footed shot from a set piece. xG 0.21.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "9f02f474d905afd5",
+        "period": 1,
+        "minute": 29,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 11160,
+          "name": "R. Marin"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. R. Marin (Empoli), right-footed shot from a free kick. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "c06f69d9f9fea24d",
+        "period": 1,
+        "minute": 32,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 972,
+          "name": "F. Baschirotto"
+        },
+        "related_player": null,
+        "text": "Attempt saved. F. Baschirotto (Lecce), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "e0fc15c3f08f89f1",
+        "period": 1,
+        "minute": 34,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 4452,
+          "name": "M. Cancellieri"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Cancellieri (Empoli), left-footed shot. xG 0.06.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "c0a825f98c4413f4",
+        "period": 1,
+        "minute": 37,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 11160,
+          "name": "R. Marin"
+        },
+        "related_player": null,
+        "text": "Attempt missed. R. Marin (Empoli), left-footed shot from a corner. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d5892e57a08d6953",
+        "period": 1,
+        "minute": 44,
+        "added_time": null,
+        "second": null,
+        "type": "shot_post",
+        "team": "home",
+        "player": {
+          "id": 1331,
+          "name": "R. Piccoli"
+        },
+        "related_player": null,
+        "text": "Off the woodwork! R. Piccoli (Lecce), header from a corner. xG 0.61.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ffddcfd30f870d8a",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "3 minutes of added time.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f0d8c676f2bd774b",
+        "period": 1,
+        "minute": 45,
+        "added_time": 2,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 2558,
+          "name": "P. Almqvist"
+        },
+        "related_player": null,
+        "text": "Yellow card for P. Almqvist (Lecce) for foul.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8f22f83fcdb42d35",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Half-time. Lecce 0-0 Empoli.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f4fc89adb0ae903e",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "The second half is under way.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "965328a2b0d69af6",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 28716,
+          "name": "A. Blin"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Blin (Lecce), header from a corner. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d9b99cff245e2d55",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1331,
+          "name": "R. Piccoli"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. R. Piccoli (Lecce), right-footed shot. xG 0.05.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "b3261c2c6e9fe80c",
+        "period": 2,
+        "minute": 56,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 1331,
+          "name": "R. Piccoli"
+        },
+        "related_player": null,
+        "text": "Attempt saved. R. Piccoli (Lecce), header from a set piece. xG 0.01.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "1ac3240b29014df2",
+        "period": 2,
+        "minute": 58,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 972,
+          "name": "F. Baschirotto"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. F. Baschirotto (Lecce), right-footed shot from a corner. xG 0.25.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "11840212f9fab942",
+        "period": 2,
+        "minute": 58,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 972,
+          "name": "F. Baschirotto"
+        },
+        "related_player": null,
+        "text": "Attempt saved. F. Baschirotto (Lecce), header from a corner. xG 0.05.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "704e1dbcc20f9877",
+        "period": 2,
+        "minute": 60,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2842,
+          "name": "A. Cerri"
+        },
+        "related_player": {
+          "id": 6756,
+          "name": "M. Niang"
+        },
+        "text": "Substitution, Empoli: M. Niang comes on for A. Cerri.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f752ab641b040301",
+        "period": 2,
+        "minute": 60,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 29497,
+          "name": "S. Żurkowski"
+        },
+        "related_player": {
+          "id": 1829,
+          "name": "Y. Maleh"
+        },
+        "text": "Substitution, Empoli: Y. Maleh comes on for S. Żurkowski.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "eb7f2169312757b1",
+        "period": 2,
+        "minute": 60,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 4452,
+          "name": "M. Cancellieri"
+        },
+        "related_player": {
+          "id": 958,
+          "name": "N. Cambiaghi"
+        },
+        "text": "Substitution, Empoli: N. Cambiaghi comes on for M. Cancellieri.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "c93fd5cf6379010b",
+        "period": 2,
+        "minute": 62,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 2558,
+          "name": "P. Almqvist"
+        },
+        "related_player": {
+          "id": 98486,
+          "name": "N. Sansone"
+        },
+        "text": "Substitution, Lecce: N. Sansone comes on for P. Almqvist.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "b0b32c20f49799ef",
+        "period": 2,
+        "minute": 64,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1331,
+          "name": "R. Piccoli"
+        },
+        "related_player": null,
+        "text": "Attempt missed. R. Piccoli (Lecce), header from a corner. xG 0.22.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "6cdba025750d4739",
+        "period": 2,
+        "minute": 64,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 47905,
+          "name": "R. Oudin"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. R. Oudin (Lecce), right-footed shot. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f156506dcb94c6fb",
+        "period": 2,
+        "minute": 70,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 27058,
+          "name": "S. Bastoni"
+        },
+        "related_player": {
+          "id": 98473,
+          "name": "V. Kovalenko"
+        },
+        "text": "Substitution, Empoli: V. Kovalenko comes on for S. Bastoni.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "a9868d210efbc6ef",
+        "period": 2,
+        "minute": 73,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1801,
+          "name": "P. Dorgu"
+        },
+        "related_player": {
+          "id": 118908,
+          "name": "J. González"
+        },
+        "text": "Substitution, Lecce: J. González comes on for P. Dorgu.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "c1f14cda09c866a1",
+        "period": 2,
+        "minute": 81,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 98486,
+          "name": "N. Sansone"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. N. Sansone (Lecce), right-footed shot from a set piece. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "439631b9db6867a9",
+        "period": 2,
+        "minute": 84,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 978,
+          "name": "G. Pezzella"
+        },
+        "related_player": {
+          "id": 6946,
+          "name": "L. Cacace"
+        },
+        "text": "Substitution, Empoli: L. Cacace comes on for G. Pezzella.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "6ed92561c116ec89",
+        "period": 2,
+        "minute": 88,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 2393,
+          "name": "V. Gendrey"
+        },
+        "related_player": {
+          "id": 29276,
+          "name": "L. Venuti"
+        },
+        "text": "Substitution, Lecce: L. Venuti comes on for V. Gendrey.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "011a6cb18c47805a",
+        "period": 2,
+        "minute": 89,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 98486,
+          "name": "N. Sansone"
+        },
+        "related_player": {
+          "id": null,
+          "name": "S. Pierotti"
+        },
+        "text": "Goal! Lecce 1-0 Empoli. N. Sansone (Lecce) scores, assisted by S. Pierotti.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "f04810e1d050a72c",
+        "period": 2,
+        "minute": 89,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 47905,
+          "name": "R. Oudin"
+        },
+        "related_player": {
+          "id": 1815,
+          "name": "S. Pierotti"
+        },
+        "text": "Substitution, Lecce: S. Pierotti comes on for R. Oudin.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "a68bfdeff08e4c7c",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 28708,
+          "name": "E. Gyasi"
+        },
+        "related_player": null,
+        "text": "Yellow card for E. Gyasi (Empoli) for argument.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d48cecdd027b4953",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "4 minutes of added time.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ca4c3daa465d6603",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Full-time. Lecce 1-0 Empoli.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": true
+      }
+    ]
+  },
+  "heatmaps": {
+    "event_id": 313061,
+    "count": 0,
+    "heatmaps": []
+  },
+  "availability": {
+    "event_id": 313061,
+    "status": "finished",
+    "lineup_status": "confirmed",
+    "available": {
+      "stats": true,
+      "lineups": true,
+      "incidents": true,
+      "shotmap": true,
+      "xg": true,
+      "momentum": true,
+      "average_positions": true,
+      "player_stats": true,
+      "prediction": false,
+      "broadcasts": false
+    },
+    "stat_keys": [
+      "accurate_passes",
+      "aerial_duels",
+      "ball_possession",
+      "big_chances",
+      "big_chances_missed",
+      "big_chances_scored",
+      "big_saves",
+      "blocked_shots",
+      "clearances",
+      "corner_kicks",
+      "crosses",
+      "dispossessed",
+      "dribbles",
+      "duels",
+      "expected_goals",
+      "expected_goals_on_target",
+      "final_third_entries",
+      "final_third_phase",
+      "fouled_in_final_third",
+      "fouls",
+      "free_kicks",
+      "goal_kicks",
+      "goalkeeper_saves",
+      "goals_prevented",
+      "ground_duels",
+      "high_claims",
+      "hit_woodwork",
+      "interceptions",
+      "long_balls",
+      "offsides",
+      "pass_accuracy_pct",
+      "passes",
+      "punches",
+      "recoveries",
+      "red_cards",
+      "shots_inside_box",
+      "shots_off_target",
+      "shots_on_target",
+      "shots_outside_box",
+      "tackles",
+      "tackles_won",
+      "throw_ins",
+      "total_saves",
+      "total_shots",
+      "total_tackles",
+      "touches_in_penalty_area",
+      "xg",
+      "yellow_cards"
+    ]
+  },
+  "route_status": {
+    "incidents": "http_ok",
+    "commentary": "http_ok",
+    "heatmaps": "http_ok",
+    "availability": "http_ok"
+  },
+  "event_detail": {
+    "id": 313061,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 60,
+    "home_team": "Lecce",
+    "away_team_id": 1276,
+    "away_team": "Empoli",
+    "home_coach_id": 456,
+    "away_coach_id": 5320,
+    "home_coach": {
+      "id": 456,
+      "name": "Eusebio Di Francesco",
+      "short_name": "E. D. Francesco",
+      "country": "Italy",
+      "tactical_profile": "defensive",
+      "preferred_formation": "4-3-3",
+      "pressing_intensity": 0.413,
+      "defensive_line": "mid",
+      "top_styles": [
+        "terrorist_fb",
+        "park_the_bus"
+      ]
+    },
+    "away_coach": {
+      "id": 5320,
+      "name": "Lorenzo Tonelli",
+      "short_name": "L. Tonelli",
+      "country": "Italy",
+      "tactical_profile": "defensive",
+      "preferred_formation": "3-4-2-1",
+      "pressing_intensity": 0.29,
+      "defensive_line": "mid",
+      "top_styles": [
+        "terrorist_fb",
+        "park_the_bus"
+      ]
+    },
+    "referee_id": 2345,
+    "venue_id": 60,
+    "event_date": "2024-04-13T13:00:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 32,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 32",
+    "period": "",
+    "current_minute": 94,
+    "period_started_at": null,
+    "home_score": 1,
+    "away_score": 0,
+    "home_score_ht": 0,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "websocket_plus": false,
+  "live_websocket": false,
+  "data_quality_note": "Incidents/commentary are event timelines. Heatmaps are player touch coordinates only. They must not be interpreted as pass or ball-recovery action coordinates."
+}

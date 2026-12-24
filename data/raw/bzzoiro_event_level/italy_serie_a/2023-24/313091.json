@@ -1,0 +1,1546 @@
+{
+  "collection_status": "experimental_raw_capture",
+  "source": "Bzzoiro Football API v2",
+  "event_id": 313091,
+  "season": "2023-24",
+  "collected_at_utc": "2026-12-24T20:59:28.369378+00:00",
+  "fixture": {
+    "id": 313091,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 1286,
+    "home_team": "Monza",
+    "away_team_id": 70,
+    "away_team": "Lazio",
+    "home_coach_id": 1917,
+    "away_coach_id": 1896,
+    "home_coach": {
+      "id": 1917,
+      "name": "Ivan Jurić",
+      "short_name": "I. Jurić",
+      "country": "Croatia",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-4-2-1",
+      "pressing_intensity": 0.438,
+      "defensive_line": "mid",
+      "top_styles": [
+        "terrorist_fb",
+        "ball_dominant"
+      ]
+    },
+    "away_coach": {
+      "id": 1896,
+      "name": "Gennaro Gattuso",
+      "short_name": "G. Gattuso",
+      "country": "Italy",
+      "tactical_profile": "attacking",
+      "preferred_formation": "4-3-3",
+      "pressing_intensity": 0.5,
+      "defensive_line": "mid",
+      "top_styles": [
+        "tiki_taka",
+        "ball_dominant"
+      ]
+    },
+    "referee_id": 2414,
+    "venue_id": 751,
+    "event_date": "2024-05-04T16:00:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 35,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 35",
+    "period": "",
+    "current_minute": 95,
+    "period_started_at": null,
+    "home_score": 2,
+    "away_score": 2,
+    "home_score_ht": 0,
+    "away_score_ht": 1,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "incidents": {
+    "event_id": 313091,
+    "incidents": [
+      {
+        "text": "FT",
+        "type": "period",
+        "minute": 90,
+        "is_live": false,
+        "away_score": 2,
+        "home_score": 2
+      },
+      {
+        "type": "card",
+        "minute": 90,
+        "player": "G. Donati",
+        "reason": "Argument",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 64301,
+        "added_time": 6
+      },
+      {
+        "type": "card",
+        "minute": 90,
+        "player": "D. Cataldi",
+        "reason": "Argument",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 3833,
+        "added_time": 6
+      },
+      {
+        "type": "card",
+        "minute": 90,
+        "player": "M. Vecino",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 2012,
+        "added_time": 5
+      },
+      {
+        "type": "goal",
+        "assist": "M. Pessina",
+        "minute": 90,
+        "player": "M. Đurić",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 2561,
+        "added_time": 2,
+        "away_score": 2,
+        "home_score": 2
+      },
+      {
+        "type": "injuryTime",
+        "length": 5,
+        "minute": 90
+      },
+      {
+        "type": "substitution",
+        "minute": 86,
+        "is_home": true,
+        "player_in": "G. Caprari",
+        "added_time": null,
+        "player_out": "W. Bondo",
+        "player_in_id": 39297,
+        "player_out_id": 974
+      },
+      {
+        "type": "goal",
+        "minute": 83,
+        "player": "M. Vecino",
+        "is_home": false,
+        "goal_type": "regular",
+        "player_id": 2012,
+        "added_time": null,
+        "away_score": 2,
+        "home_score": 1
+      },
+      {
+        "type": "substitution",
+        "minute": 82,
+        "is_home": false,
+        "player_in": "Pedro",
+        "added_time": null,
+        "player_out": "F. Anderson",
+        "player_in_id": 2019,
+        "player_out_id": 3624
+      },
+      {
+        "type": "substitution",
+        "minute": 78,
+        "is_home": true,
+        "player_in": "L. Caldirola",
+        "added_time": null,
+        "player_out": "A. Zerbin",
+        "player_in_id": 26685,
+        "player_out_id": 982
+      },
+      {
+        "type": "varDecision",
+        "minute": 75,
+        "player": "M. Đurić",
+        "is_home": true,
+        "decision": "goalNotAwarded",
+        "confirmed": false,
+        "player_id": 2561,
+        "added_time": null
+      },
+      {
+        "type": "goal",
+        "minute": 73,
+        "player": "M. Đurić",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 2561,
+        "added_time": null,
+        "away_score": 1,
+        "home_score": 1
+      },
+      {
+        "type": "substitution",
+        "minute": 71,
+        "is_home": true,
+        "player_in": "J. Akpa",
+        "added_time": null,
+        "player_out": "V. Carboni",
+        "player_in_id": 3866,
+        "player_out_id": 2602
+      },
+      {
+        "type": "substitution",
+        "minute": 71,
+        "is_home": true,
+        "player_in": "G. Donati",
+        "added_time": null,
+        "player_out": "S. Birindelli",
+        "player_in_id": 64301,
+        "player_out_id": 28565
+      },
+      {
+        "type": "substitution",
+        "minute": 71,
+        "is_home": true,
+        "player_in": "D. Mota",
+        "added_time": null,
+        "player_out": "G. Kyriakopoulos",
+        "player_in_id": 28557,
+        "player_out_id": 4200
+      },
+      {
+        "type": "card",
+        "minute": 68,
+        "player": "Patric",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 2025,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 65,
+        "is_home": false,
+        "player_in": "D. Cataldi",
+        "added_time": null,
+        "player_out": "L. Alberto",
+        "player_in_id": 3833,
+        "player_out_id": 68496
+      },
+      {
+        "type": "substitution",
+        "minute": 65,
+        "is_home": false,
+        "player_in": "T. Castellanos",
+        "added_time": null,
+        "player_out": "C. Immobile",
+        "player_in_id": 2018,
+        "player_out_id": 4903
+      },
+      {
+        "type": "substitution",
+        "minute": 65,
+        "is_home": false,
+        "player_in": "M. Vecino",
+        "added_time": null,
+        "player_out": "D. Kamada",
+        "player_in_id": 2012,
+        "player_out_id": 430
+      },
+      {
+        "type": "card",
+        "minute": 56,
+        "player": "A. Romagnoli",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 2009,
+        "added_time": null
+      },
+      {
+        "text": "HT",
+        "type": "period",
+        "minute": 45,
+        "is_live": false,
+        "away_score": 1,
+        "home_score": 0
+      },
+      {
+        "type": "card",
+        "minute": 45,
+        "player": "D. Kamada",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 430,
+        "added_time": null
+      },
+      {
+        "type": "injuryTime",
+        "length": 2,
+        "minute": 45
+      },
+      {
+        "type": "card",
+        "minute": 35,
+        "player": "N. Casale",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 948,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 32,
+        "is_home": false,
+        "player_in": "N. Casale",
+        "added_time": null,
+        "player_out": "M. Zaccagni",
+        "player_in_id": 948,
+        "player_out_id": 2016
+      },
+      {
+        "type": "card",
+        "minute": 15,
+        "player": "M. Zaccagni",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 2016,
+        "added_time": null
+      },
+      {
+        "type": "goal",
+        "minute": 11,
+        "player": "C. Immobile",
+        "is_home": false,
+        "goal_type": "regular",
+        "player_id": 4903,
+        "added_time": null,
+        "away_score": 1,
+        "home_score": 0
+      }
+    ]
+  },
+  "commentary": {
+    "event_id": 313091,
+    "status": "finished",
+    "has_play_by_play": false,
+    "commentary": [
+      {
+        "id": "275ba4d537711c8f",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Kick-off: Monza vs Lazio.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "9c6f8ebe16388fe5",
+        "period": 1,
+        "minute": 5,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2561,
+          "name": "M. Đurić"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Đurić (Monza), left-footed shot. xG 0.16.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "c3740cdbd8c8c54c",
+        "period": 1,
+        "minute": 7,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 68496,
+          "name": "L. Alberto"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. L. Alberto (Lazio), right-footed shot. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "0fa7153f4c4588b4",
+        "period": 1,
+        "minute": 9,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 28556,
+          "name": "A. Colpani"
+        },
+        "related_player": null,
+        "text": "Attempt saved. A. Colpani (Monza), left-footed shot. xG 0.01.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "4ed66f200a148b8f",
+        "period": 1,
+        "minute": 11,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "away",
+        "player": {
+          "id": 4903,
+          "name": "C. Immobile"
+        },
+        "related_player": null,
+        "text": "Goal! Monza 0-1 Lazio. C. Immobile (Lazio) scores.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "76849b1036b417d5",
+        "period": 1,
+        "minute": 11,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 430,
+          "name": "D. Kamada"
+        },
+        "related_player": null,
+        "text": "Attempt saved. D. Kamada (Lazio), right-footed shot. xG 0.06.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "98ed3b531fb19766",
+        "period": 1,
+        "minute": 14,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2561,
+          "name": "M. Đurić"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Đurić (Monza), header. xG 0.05.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "745adb15692362ef",
+        "period": 1,
+        "minute": 14,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 4200,
+          "name": "G. Kyriakopoulos"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. G. Kyriakopoulos (Monza), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "3bbf85bb1aee27c3",
+        "period": 1,
+        "minute": 15,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 2016,
+          "name": "M. Zaccagni"
+        },
+        "related_player": null,
+        "text": "Yellow card for M. Zaccagni (Lazio) for foul.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "26d6ba65d4db7e50",
+        "period": 1,
+        "minute": 23,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2602,
+          "name": "V. Carboni"
+        },
+        "related_player": null,
+        "text": "Attempt missed. V. Carboni (Monza), header. xG 0.38.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "ed0b6dd5d0f71580",
+        "period": 1,
+        "minute": 25,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 2025,
+          "name": "Patric"
+        },
+        "related_player": null,
+        "text": "Attempt missed. Patric (Lazio), right-footed shot from a corner. xG 0.06.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "c74e5633f7d970a3",
+        "period": 1,
+        "minute": 28,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 4903,
+          "name": "C. Immobile"
+        },
+        "related_player": null,
+        "text": "Attempt saved. C. Immobile (Lazio), right-footed shot. xG 0.26.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "cd353aaef815113a",
+        "period": 1,
+        "minute": 32,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2016,
+          "name": "M. Zaccagni"
+        },
+        "related_player": {
+          "id": 948,
+          "name": "N. Casale"
+        },
+        "text": "Substitution, Lazio: N. Casale comes on for M. Zaccagni.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "8fc40e37a24507f1",
+        "period": 1,
+        "minute": 35,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 948,
+          "name": "N. Casale"
+        },
+        "related_player": null,
+        "text": "Yellow card for N. Casale (Lazio) for foul.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "aacd1ae4540fdd1b",
+        "period": 1,
+        "minute": 35,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 28564,
+          "name": "M. Pessina"
+        },
+        "related_player": null,
+        "text": "Attempt saved. M. Pessina (Monza), left-footed shot from a set piece. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "b9bf936d77733d51",
+        "period": 1,
+        "minute": 37,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 974,
+          "name": "W. Bondo"
+        },
+        "related_player": null,
+        "text": "Attempt saved. W. Bondo (Monza), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "569ef3c935d5fb5a",
+        "period": 1,
+        "minute": 38,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 974,
+          "name": "W. Bondo"
+        },
+        "related_player": null,
+        "text": "Attempt missed. W. Bondo (Monza), header. xG 0.12.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "eacdef892dff151d",
+        "period": 1,
+        "minute": 38,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 68496,
+          "name": "L. Alberto"
+        },
+        "related_player": null,
+        "text": "Attempt missed. L. Alberto (Lazio), right-footed shot on the counter. xG 0.09.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "f9fe10b2ba4465ce",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 430,
+          "name": "D. Kamada"
+        },
+        "related_player": null,
+        "text": "Yellow card for D. Kamada (Lazio) for foul.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "ffddcfd30f870d8a",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "2 minutes of added time.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "8f22f83fcdb42d35",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Half-time. Monza 0-1 Lazio.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "f4fc89adb0ae903e",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "The second half is under way.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "e41a1c7fec67b2b4",
+        "period": 2,
+        "minute": 49,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 4200,
+          "name": "G. Kyriakopoulos"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. G. Kyriakopoulos (Monza), left-footed shot. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "35986b92db821f7b",
+        "period": 2,
+        "minute": 54,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 2009,
+          "name": "A. Romagnoli"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Romagnoli (Lazio), header from a corner. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "09ba4e89c94bf679",
+        "period": 2,
+        "minute": 56,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 2009,
+          "name": "A. Romagnoli"
+        },
+        "related_player": null,
+        "text": "Yellow card for A. Romagnoli (Lazio) for foul.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "e7f38e4cc8a4e54f",
+        "period": 2,
+        "minute": 65,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 68496,
+          "name": "L. Alberto"
+        },
+        "related_player": {
+          "id": 3833,
+          "name": "D. Cataldi"
+        },
+        "text": "Substitution, Lazio: D. Cataldi comes on for L. Alberto.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "8598970df770a63d",
+        "period": 2,
+        "minute": 65,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 4903,
+          "name": "C. Immobile"
+        },
+        "related_player": {
+          "id": 2018,
+          "name": "T. Castellanos"
+        },
+        "text": "Substitution, Lazio: T. Castellanos comes on for C. Immobile.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "2289e853d86b1411",
+        "period": 2,
+        "minute": 65,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 430,
+          "name": "D. Kamada"
+        },
+        "related_player": {
+          "id": 2012,
+          "name": "M. Vecino"
+        },
+        "text": "Substitution, Lazio: M. Vecino comes on for D. Kamada.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "29eda0e5282f1181",
+        "period": 2,
+        "minute": 68,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 2025,
+          "name": "Patric"
+        },
+        "related_player": null,
+        "text": "Yellow card for Patric (Lazio) for foul.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "60e72a8562d94f0a",
+        "period": 2,
+        "minute": 69,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 28556,
+          "name": "A. Colpani"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. A. Colpani (Monza), left-footed shot from a free kick. xG 0.07.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "edd2aa72e23be963",
+        "period": 2,
+        "minute": 70,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 982,
+          "name": "A. Zerbin"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Zerbin (Monza), right-footed shot. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "13215c9e15e1127c",
+        "period": 2,
+        "minute": 71,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 2602,
+          "name": "V. Carboni"
+        },
+        "related_player": {
+          "id": 3866,
+          "name": "J. Akpa"
+        },
+        "text": "Substitution, Monza: J. Akpa comes on for V. Carboni.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "6d8535e6ec5fc36a",
+        "period": 2,
+        "minute": 71,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 28565,
+          "name": "S. Birindelli"
+        },
+        "related_player": {
+          "id": 64301,
+          "name": "G. Donati"
+        },
+        "text": "Substitution, Monza: G. Donati comes on for S. Birindelli.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "9a2db99ed6467dd7",
+        "period": 2,
+        "minute": 71,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 4200,
+          "name": "G. Kyriakopoulos"
+        },
+        "related_player": {
+          "id": 28557,
+          "name": "D. Mota"
+        },
+        "text": "Substitution, Monza: D. Mota comes on for G. Kyriakopoulos.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "19f26ac778a073b8",
+        "period": 2,
+        "minute": 73,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 2561,
+          "name": "M. Đurić"
+        },
+        "related_player": null,
+        "text": "Goal! Monza 1-1 Lazio. M. Đurić (Monza) scores.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "c1eeab724f1e5227",
+        "period": 2,
+        "minute": 73,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 28564,
+          "name": "M. Pessina"
+        },
+        "related_player": null,
+        "text": "Attempt saved. M. Pessina (Monza), header. xG 0.13.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "6b29fa43f87cbf5a",
+        "period": 2,
+        "minute": 75,
+        "added_time": null,
+        "second": null,
+        "type": "var",
+        "team": "home",
+        "player": {
+          "id": 2561,
+          "name": "M. Đurić"
+        },
+        "related_player": null,
+        "text": "VAR: goal for Monza ruled out.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "9117d16390bb62b7",
+        "period": 2,
+        "minute": 78,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 982,
+          "name": "A. Zerbin"
+        },
+        "related_player": {
+          "id": 26685,
+          "name": "L. Caldirola"
+        },
+        "text": "Substitution, Monza: L. Caldirola comes on for A. Zerbin.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "c707d7cb6a78ab2f",
+        "period": 2,
+        "minute": 82,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 3624,
+          "name": "F. Anderson"
+        },
+        "related_player": {
+          "id": 2019,
+          "name": "Pedro"
+        },
+        "text": "Substitution, Lazio: Pedro comes on for F. Anderson.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "956c741521d9b28c",
+        "period": 2,
+        "minute": 83,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "away",
+        "player": {
+          "id": 2012,
+          "name": "M. Vecino"
+        },
+        "related_player": null,
+        "text": "Goal! Monza 1-2 Lazio. M. Vecino (Lazio) scores.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": true
+      },
+      {
+        "id": "2bbbebbefa3ec169",
+        "period": 2,
+        "minute": 86,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 974,
+          "name": "W. Bondo"
+        },
+        "related_player": {
+          "id": 39297,
+          "name": "G. Caprari"
+        },
+        "text": "Substitution, Monza: G. Caprari comes on for W. Bondo.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "13282ff9359ac62d",
+        "period": 2,
+        "minute": 86,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 3866,
+          "name": "J. Akpa"
+        },
+        "related_player": null,
+        "text": "Attempt missed. J. Akpa (Monza), left-footed shot. xG 0.08.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "4340190ba21e6fe7",
+        "period": 2,
+        "minute": 89,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 28556,
+          "name": "A. Colpani"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. A. Colpani (Monza), left-footed shot from a corner. xG 0.06.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "2f91813f45d74250",
+        "period": 2,
+        "minute": 89,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 1323,
+          "name": "P. Marí"
+        },
+        "related_player": null,
+        "text": "Attempt saved. P. Marí (Monza), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "d48cecdd027b4953",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "5 minutes of added time.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "b81ebb084fed3224",
+        "period": 2,
+        "minute": 90,
+        "added_time": 1,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 2011,
+          "name": "M. Guendouzi"
+        },
+        "related_player": null,
+        "text": "Attempt saved. M. Guendouzi (Lazio), right-footed shot. xG 0.05.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "4770506f2ef4460f",
+        "period": 2,
+        "minute": 90,
+        "added_time": 2,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 2561,
+          "name": "M. Đurić"
+        },
+        "related_player": {
+          "id": 28564,
+          "name": "M. Pessina"
+        },
+        "text": "Goal! Monza 2-2 Lazio. M. Đurić (Monza) scores, assisted by M. Pessina.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": true
+      },
+      {
+        "id": "c302c68cc1c95da7",
+        "period": 2,
+        "minute": 90,
+        "added_time": 5,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 2012,
+          "name": "M. Vecino"
+        },
+        "related_player": null,
+        "text": "Yellow card for M. Vecino (Lazio) for foul.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "c5e8f94e7becef8b",
+        "period": 2,
+        "minute": 90,
+        "added_time": 6,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 64301,
+          "name": "G. Donati"
+        },
+        "related_player": null,
+        "text": "Yellow card for G. Donati (Monza) for argument.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "d7c767fc51726b2c",
+        "period": 2,
+        "minute": 90,
+        "added_time": 6,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 3833,
+          "name": "D. Cataldi"
+        },
+        "related_player": null,
+        "text": "Yellow card for D. Cataldi (Lazio) for argument.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "ca4c3daa465d6603",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Full-time. Monza 2-2 Lazio.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": true
+      }
+    ]
+  },
+  "heatmaps": {
+    "event_id": 313091,
+    "count": 0,
+    "heatmaps": []
+  },
+  "availability": {
+    "event_id": 313091,
+    "status": "finished",
+    "lineup_status": "confirmed",
+    "available": {
+      "stats": true,
+      "lineups": true,
+      "incidents": true,
+      "shotmap": true,
+      "xg": true,
+      "momentum": true,
+      "average_positions": true,
+      "player_stats": true,
+      "prediction": false,
+      "broadcasts": false
+    },
+    "stat_keys": [
+      "accurate_passes",
+      "aerial_duels",
+      "ball_possession",
+      "big_chances",
+      "big_chances_missed",
+      "big_chances_scored",
+      "big_saves",
+      "blocked_shots",
+      "clearances",
+      "corner_kicks",
+      "crosses",
+      "dispossessed",
+      "dribbles",
+      "duels",
+      "errors_lead_to_a_goal",
+      "expected_goals",
+      "expected_goals_on_target",
+      "final_third_entries",
+      "final_third_phase",
+      "fouled_in_final_third",
+      "fouls",
+      "free_kicks",
+      "goal_kicks",
+      "goalkeeper_saves",
+      "goals_prevented",
+      "ground_duels",
+      "hit_woodwork",
+      "interceptions",
+      "long_balls",
+      "offsides",
+      "pass_accuracy_pct",
+      "passes",
+      "recoveries",
+      "red_cards",
+      "shots_inside_box",
+      "shots_off_target",
+      "shots_on_target",
+      "shots_outside_box",
+      "tackles",
+      "tackles_won",
+      "through_balls",
+      "throw_ins",
+      "total_saves",
+      "total_shots",
+      "total_tackles",
+      "touches_in_penalty_area",
+      "xg",
+      "yellow_cards"
+    ]
+  },
+  "route_status": {
+    "incidents": "http_ok",
+    "commentary": "http_ok",
+    "heatmaps": "http_ok",
+    "availability": "http_ok"
+  },
+  "event_detail": {
+    "id": 313091,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 1286,
+    "home_team": "Monza",
+    "away_team_id": 70,
+    "away_team": "Lazio",
+    "home_coach_id": 1917,
+    "away_coach_id": 1896,
+    "home_coach": {
+      "id": 1917,
+      "name": "Ivan Jurić",
+      "short_name": "I. Jurić",
+      "country": "Croatia",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-4-2-1",
+      "pressing_intensity": 0.438,
+      "defensive_line": "mid",
+      "top_styles": [
+        "terrorist_fb",
+        "ball_dominant"
+      ]
+    },
+    "away_coach": {
+      "id": 1896,
+      "name": "Gennaro Gattuso",
+      "short_name": "G. Gattuso",
+      "country": "Italy",
+      "tactical_profile": "attacking",
+      "preferred_formation": "4-3-3",
+      "pressing_intensity": 0.5,
+      "defensive_line": "mid",
+      "top_styles": [
+        "tiki_taka",
+        "ball_dominant"
+      ]
+    },
+    "referee_id": 2414,
+    "venue_id": 751,
+    "event_date": "2024-05-04T16:00:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 35,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 35",
+    "period": "",
+    "current_minute": 95,
+    "period_started_at": null,
+    "home_score": 2,
+    "away_score": 2,
+    "home_score_ht": 0,
+    "away_score_ht": 1,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "websocket_plus": false,
+  "live_websocket": false,
+  "data_quality_note": "Incidents/commentary are event timelines. Heatmaps are player touch coordinates only. They must not be interpreted as pass or ball-recovery action coordinates."
+}

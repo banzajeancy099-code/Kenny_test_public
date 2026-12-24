@@ -1,0 +1,1498 @@
+{
+  "collection_status": "experimental_raw_capture",
+  "source": "Bzzoiro Football API v2",
+  "event_id": 312992,
+  "season": "2023-24",
+  "collected_at_utc": "2026-12-24T20:53:40.819510+00:00",
+  "fixture": {
+    "id": 312992,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 62,
+    "home_team": "SSC Napoli",
+    "away_team_id": 59,
+    "away_team": "Genoa",
+    "home_coach_id": 483,
+    "away_coach_id": 472,
+    "home_coach": {
+      "id": 483,
+      "name": "Massimiliano Allegri",
+      "short_name": "M. Allegri",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "4-3-3",
+      "pressing_intensity": 0.38,
+      "defensive_line": "mid",
+      "top_styles": [
+        "tiki_taka",
+        "false_9"
+      ]
+    },
+    "away_coach": {
+      "id": 472,
+      "name": "Daniele De Rossi",
+      "short_name": "D. De Rossi",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-4-2-1",
+      "pressing_intensity": 0.497,
+      "defensive_line": "mid",
+      "top_styles": [
+        "park_the_bus",
+        "set_piece"
+      ]
+    },
+    "referee_id": 2341,
+    "venue_id": 62,
+    "event_date": "2024-02-17T14:00:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 25,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 25",
+    "period": "",
+    "current_minute": 95,
+    "period_started_at": null,
+    "home_score": 1,
+    "away_score": 1,
+    "home_score_ht": 0,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "incidents": {
+    "event_id": 312992,
+    "incidents": [
+      {
+        "text": "FT",
+        "type": "period",
+        "minute": 90,
+        "is_live": false,
+        "away_score": 1,
+        "home_score": 1
+      },
+      {
+        "type": "card",
+        "minute": 90,
+        "player": "Vitinha",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 2598,
+        "added_time": 3
+      },
+      {
+        "type": "substitution",
+        "minute": 90,
+        "is_home": false,
+        "player_in": "G. Cittadini",
+        "added_time": 2,
+        "player_out": "S. Sabelli",
+        "player_in_id": 27791,
+        "player_out_id": 2601
+      },
+      {
+        "type": "substitution",
+        "minute": 90,
+        "is_home": false,
+        "player_in": "K. Strootman",
+        "added_time": 1,
+        "player_out": "M. Badelj",
+        "player_in_id": 119183,
+        "player_out_id": 98965
+      },
+      {
+        "type": "goal",
+        "assist": "G. Di Lorenzo",
+        "minute": 90,
+        "player": "C. Ngonge",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 1846,
+        "added_time": null,
+        "away_score": 1,
+        "home_score": 1
+      },
+      {
+        "type": "injuryTime",
+        "length": 5,
+        "minute": 90
+      },
+      {
+        "type": "substitution",
+        "minute": 83,
+        "is_home": false,
+        "player_in": "Vitinha",
+        "added_time": null,
+        "player_out": "A. Guðmundsson",
+        "player_in_id": 2598,
+        "player_out_id": 1333
+      },
+      {
+        "type": "substitution",
+        "minute": 75,
+        "is_home": true,
+        "player_in": "G. Raspadori",
+        "added_time": null,
+        "player_out": "G. Simeone",
+        "player_in_id": 782,
+        "player_out_id": 4080
+      },
+      {
+        "type": "substitution",
+        "minute": 75,
+        "is_home": false,
+        "player_in": "R. Malinovskyi",
+        "added_time": null,
+        "player_out": "J. Messias",
+        "player_in_id": 2593,
+        "player_out_id": 4031
+      },
+      {
+        "type": "substitution",
+        "minute": 75,
+        "is_home": false,
+        "player_in": "C. Ekuban",
+        "added_time": null,
+        "player_out": "M. Retegui",
+        "player_in_id": 2599,
+        "player_out_id": 8140
+      },
+      {
+        "type": "substitution",
+        "minute": 65,
+        "is_home": true,
+        "player_in": "M. Olivera",
+        "added_time": null,
+        "player_out": "P. Mazzocchi",
+        "player_in_id": 1089,
+        "player_out_id": 1101
+      },
+      {
+        "type": "substitution",
+        "minute": 59,
+        "is_home": true,
+        "player_in": "C. Ngonge",
+        "added_time": null,
+        "player_out": "M. Politano",
+        "player_in_id": 1846,
+        "player_out_id": 1093
+      },
+      {
+        "type": "substitution",
+        "minute": 59,
+        "is_home": true,
+        "player_in": "J. Lindstrøm",
+        "added_time": null,
+        "player_out": "H. J. Traorè",
+        "player_in_id": 4745,
+        "player_out_id": 4749
+      },
+      {
+        "type": "card",
+        "minute": 54,
+        "player": "G. Di Lorenzo",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 1086,
+        "added_time": null
+      },
+      {
+        "type": "card",
+        "minute": 50,
+        "player": "J. Vásquez",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 2591,
+        "added_time": null
+      },
+      {
+        "type": "goal",
+        "minute": 47,
+        "player": "M. Frendrup",
+        "is_home": false,
+        "goal_type": "regular",
+        "player_id": 2594,
+        "added_time": null,
+        "away_score": 1,
+        "home_score": 0
+      },
+      {
+        "type": "substitution",
+        "minute": 46,
+        "is_home": true,
+        "player_in": "Natan",
+        "added_time": null,
+        "player_out": "L. Østigård",
+        "player_in_id": 1571,
+        "player_out_id": 2590
+      },
+      {
+        "text": "HT",
+        "type": "period",
+        "minute": 45,
+        "is_live": false,
+        "away_score": 0,
+        "home_score": 0
+      },
+      {
+        "type": "injuryTime",
+        "length": 2,
+        "minute": 45
+      },
+      {
+        "type": "card",
+        "minute": 42,
+        "player": "K. Kvaratskhelia",
+        "reason": "Argument",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 2252,
+        "added_time": null
+      },
+      {
+        "type": "card",
+        "minute": 26,
+        "player": "L. Østigård",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 2590,
+        "added_time": null
+      }
+    ]
+  },
+  "commentary": {
+    "event_id": 312992,
+    "status": "finished",
+    "has_play_by_play": false,
+    "commentary": [
+      {
+        "id": "275ba4d537711c8f",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Kick-off: SSC Napoli vs Genoa.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "e3ffdc2c2192f894",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 2596,
+          "name": "A. Martín"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. A. Martín (Genoa), left-footed shot. xG 0.01.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "e97f237fdf3202b3",
+        "period": 1,
+        "minute": 2,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 4080,
+          "name": "G. Simeone"
+        },
+        "related_player": null,
+        "text": "Attempt missed. G. Simeone (SSC Napoli), right-footed shot. xG 0.06.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "143967a9d713ab16",
+        "period": 1,
+        "minute": 3,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 2252,
+          "name": "K. Kvaratskhelia"
+        },
+        "related_player": null,
+        "text": "Attempt saved. K. Kvaratskhelia (SSC Napoli), right-footed shot. xG 0.06.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "347b8e8af979c515",
+        "period": 1,
+        "minute": 6,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1101,
+          "name": "P. Mazzocchi"
+        },
+        "related_player": null,
+        "text": "Attempt missed. P. Mazzocchi (SSC Napoli), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "77c5a03cf1f7e081",
+        "period": 1,
+        "minute": 7,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 8140,
+          "name": "M. Retegui"
+        },
+        "related_player": null,
+        "text": "Attempt saved. M. Retegui (Genoa), header. xG 0.06.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "fd2400732e46f63c",
+        "period": 1,
+        "minute": 12,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1093,
+          "name": "M. Politano"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. M. Politano (SSC Napoli), left-footed shot. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "600364e949496d42",
+        "period": 1,
+        "minute": 14,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 4080,
+          "name": "G. Simeone"
+        },
+        "related_player": null,
+        "text": "Attempt missed. G. Simeone (SSC Napoli), right-footed shot. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "7db6a4fddcf6b66c",
+        "period": 1,
+        "minute": 15,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 4034,
+          "name": "F. Anguissa"
+        },
+        "related_player": null,
+        "text": "Attempt saved. F. Anguissa (SSC Napoli), left-footed shot. xG 0.05.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "18d363150b93116f",
+        "period": 1,
+        "minute": 25,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 4080,
+          "name": "G. Simeone"
+        },
+        "related_player": null,
+        "text": "Attempt missed. G. Simeone (SSC Napoli), header from a corner. xG 0.06.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "28e84336a7c7b434",
+        "period": 1,
+        "minute": 26,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 2590,
+          "name": "L. Østigård"
+        },
+        "related_player": null,
+        "text": "Yellow card for L. Østigård (SSC Napoli) for foul.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "298986a111735e99",
+        "period": 1,
+        "minute": 27,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 8140,
+          "name": "M. Retegui"
+        },
+        "related_player": null,
+        "text": "Attempt saved. M. Retegui (Genoa), header. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "089185d3aef2252d",
+        "period": 1,
+        "minute": 29,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 2591,
+          "name": "J. Vásquez"
+        },
+        "related_player": null,
+        "text": "Attempt missed. J. Vásquez (Genoa), left-footed shot from a corner. xG 0.07.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "5570ba27ff1c2336",
+        "period": 1,
+        "minute": 32,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 8140,
+          "name": "M. Retegui"
+        },
+        "related_player": null,
+        "text": "Attempt saved. M. Retegui (Genoa), right-footed shot. xG 0.05.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "10a65db319bb5b49",
+        "period": 1,
+        "minute": 37,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 4749,
+          "name": "H. J. Traorè"
+        },
+        "related_player": null,
+        "text": "Attempt missed. H. J. Traorè (SSC Napoli), right-footed shot. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "11f864ff01a32ba6",
+        "period": 1,
+        "minute": 42,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 2252,
+          "name": "K. Kvaratskhelia"
+        },
+        "related_player": null,
+        "text": "Yellow card for K. Kvaratskhelia (SSC Napoli) for argument.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ffddcfd30f870d8a",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "2 minutes of added time.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "6c1732099ddd3448",
+        "period": 1,
+        "minute": 45,
+        "added_time": 2,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 2252,
+          "name": "K. Kvaratskhelia"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. K. Kvaratskhelia (SSC Napoli), right-footed shot. xG 0.09.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8f22f83fcdb42d35",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Half-time. SSC Napoli 0-0 Genoa.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f4fc89adb0ae903e",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "The second half is under way.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "a1669cf15fc3a50d",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 2590,
+          "name": "L. Østigård"
+        },
+        "related_player": {
+          "id": 1571,
+          "name": "Natan"
+        },
+        "text": "Substitution, SSC Napoli: Natan comes on for L. Østigård.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8d26f3177317fe62",
+        "period": 2,
+        "minute": 47,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "away",
+        "player": {
+          "id": 2594,
+          "name": "M. Frendrup"
+        },
+        "related_player": null,
+        "text": "Goal! SSC Napoli 0-1 Genoa. M. Frendrup (Genoa) scores.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "49c30de1520d5154",
+        "period": 2,
+        "minute": 50,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 2591,
+          "name": "J. Vásquez"
+        },
+        "related_player": null,
+        "text": "Yellow card for J. Vásquez (Genoa) for foul.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "d64ec1cd4fb795f1",
+        "period": 2,
+        "minute": 52,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1093,
+          "name": "M. Politano"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Politano (SSC Napoli), left-footed shot from a free kick. xG 0.07.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "9a2fb476cfd2b8fa",
+        "period": 2,
+        "minute": 54,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 1086,
+          "name": "G. Di Lorenzo"
+        },
+        "related_player": null,
+        "text": "Yellow card for G. Di Lorenzo (SSC Napoli) for foul.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "26096145cd17fa34",
+        "period": 2,
+        "minute": 56,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 4749,
+          "name": "H. J. Traorè"
+        },
+        "related_player": null,
+        "text": "Attempt saved. H. J. Traorè (SSC Napoli), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "16a67dcecb8a75cb",
+        "period": 2,
+        "minute": 57,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1093,
+          "name": "M. Politano"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. M. Politano (SSC Napoli), left-footed shot. xG 0.09.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "efe1f2cc321101db",
+        "period": 2,
+        "minute": 59,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1093,
+          "name": "M. Politano"
+        },
+        "related_player": {
+          "id": 1846,
+          "name": "C. Ngonge"
+        },
+        "text": "Substitution, SSC Napoli: C. Ngonge comes on for M. Politano.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "f781a2ebdced43cb",
+        "period": 2,
+        "minute": 59,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 4749,
+          "name": "H. J. Traorè"
+        },
+        "related_player": {
+          "id": 4745,
+          "name": "J. Lindstrøm"
+        },
+        "text": "Substitution, SSC Napoli: J. Lindstrøm comes on for H. J. Traorè.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "eac5400d8b4e739d",
+        "period": 2,
+        "minute": 59,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2252,
+          "name": "K. Kvaratskhelia"
+        },
+        "related_player": null,
+        "text": "Attempt missed. K. Kvaratskhelia (SSC Napoli), right-footed shot. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "c3af510613dbe10b",
+        "period": 2,
+        "minute": 61,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1571,
+          "name": "Natan"
+        },
+        "related_player": null,
+        "text": "Attempt missed. Natan (SSC Napoli), header from a corner. xG 0.09.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "e5ca9725eda2fc94",
+        "period": 2,
+        "minute": 65,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1101,
+          "name": "P. Mazzocchi"
+        },
+        "related_player": {
+          "id": 1089,
+          "name": "M. Olivera"
+        },
+        "text": "Substitution, SSC Napoli: M. Olivera comes on for P. Mazzocchi.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "a74ebafe05f56acd",
+        "period": 2,
+        "minute": 69,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 1846,
+          "name": "C. Ngonge"
+        },
+        "related_player": null,
+        "text": "Attempt saved. C. Ngonge (SSC Napoli), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "d65f7748f5d4a0c3",
+        "period": 2,
+        "minute": 71,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1571,
+          "name": "Natan"
+        },
+        "related_player": null,
+        "text": "Attempt missed. Natan (SSC Napoli), header from a corner. xG 0.01.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "395ea4090d7cbe84",
+        "period": 2,
+        "minute": 72,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1846,
+          "name": "C. Ngonge"
+        },
+        "related_player": null,
+        "text": "Attempt missed. C. Ngonge (SSC Napoli), header. xG 0.08.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "c7525f6b5cedf38c",
+        "period": 2,
+        "minute": 74,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 4034,
+          "name": "F. Anguissa"
+        },
+        "related_player": null,
+        "text": "Attempt missed. F. Anguissa (SSC Napoli), header from a corner. xG 0.15.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "7b21ccbf49617fc9",
+        "period": 2,
+        "minute": 75,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 4080,
+          "name": "G. Simeone"
+        },
+        "related_player": {
+          "id": 782,
+          "name": "G. Raspadori"
+        },
+        "text": "Substitution, SSC Napoli: G. Raspadori comes on for G. Simeone.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "d58451e58c429b2b",
+        "period": 2,
+        "minute": 75,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 4031,
+          "name": "J. Messias"
+        },
+        "related_player": {
+          "id": 2593,
+          "name": "R. Malinovskyi"
+        },
+        "text": "Substitution, Genoa: R. Malinovskyi comes on for J. Messias.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "8b9989df045af4e3",
+        "period": 2,
+        "minute": 75,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 8140,
+          "name": "M. Retegui"
+        },
+        "related_player": {
+          "id": 2599,
+          "name": "C. Ekuban"
+        },
+        "text": "Substitution, Genoa: C. Ekuban comes on for M. Retegui.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "2b3cacfef0506916",
+        "period": 2,
+        "minute": 80,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 1846,
+          "name": "C. Ngonge"
+        },
+        "related_player": null,
+        "text": "Attempt saved. C. Ngonge (SSC Napoli), left-footed shot from a free kick. xG 0.05.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "d53bcca97e344c01",
+        "period": 2,
+        "minute": 83,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1333,
+          "name": "A. Guðmundsson"
+        },
+        "related_player": {
+          "id": 2598,
+          "name": "Vitinha"
+        },
+        "text": "Substitution, Genoa: Vitinha comes on for A. Guðmundsson.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "b1e4d68fe9488fea",
+        "period": 2,
+        "minute": 87,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1846,
+          "name": "C. Ngonge"
+        },
+        "related_player": null,
+        "text": "Attempt missed. C. Ngonge (SSC Napoli), left-footed shot from a corner. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "74b6124690e441a9",
+        "period": 2,
+        "minute": 87,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 2252,
+          "name": "K. Kvaratskhelia"
+        },
+        "related_player": null,
+        "text": "Attempt saved. K. Kvaratskhelia (SSC Napoli), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "45390fe5d07875cd",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 1846,
+          "name": "C. Ngonge"
+        },
+        "related_player": {
+          "id": 1086,
+          "name": "G. Di Lorenzo"
+        },
+        "text": "Goal! SSC Napoli 1-1 Genoa. C. Ngonge (SSC Napoli) scores, assisted by G. Di Lorenzo.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "d48cecdd027b4953",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "5 minutes of added time.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "aafbda0a269f6762",
+        "period": 2,
+        "minute": 90,
+        "added_time": 1,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 98965,
+          "name": "M. Badelj"
+        },
+        "related_player": {
+          "id": 119183,
+          "name": "K. Strootman"
+        },
+        "text": "Substitution, Genoa: K. Strootman comes on for M. Badelj.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "8c950dbe4549db7b",
+        "period": 2,
+        "minute": 90,
+        "added_time": 2,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2601,
+          "name": "S. Sabelli"
+        },
+        "related_player": {
+          "id": 27791,
+          "name": "G. Cittadini"
+        },
+        "text": "Substitution, Genoa: G. Cittadini comes on for S. Sabelli.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "8290702698e68b34",
+        "period": 2,
+        "minute": 90,
+        "added_time": 3,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 2598,
+          "name": "Vitinha"
+        },
+        "related_player": null,
+        "text": "Yellow card for Vitinha (Genoa) for foul.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "ac6a80fd4a5e32cb",
+        "period": 2,
+        "minute": 90,
+        "added_time": 3,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 4745,
+          "name": "J. Lindstrøm"
+        },
+        "related_player": null,
+        "text": "Attempt missed. J. Lindstrøm (SSC Napoli), header. xG 0.03.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "f7c390e2b789c5c1",
+        "period": 2,
+        "minute": 90,
+        "added_time": 6,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 782,
+          "name": "G. Raspadori"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. G. Raspadori (SSC Napoli), right-footed shot. xG 0.03.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "d51fcbc21625bb92",
+        "period": 2,
+        "minute": 90,
+        "added_time": 8,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 4745,
+          "name": "J. Lindstrøm"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. J. Lindstrøm (SSC Napoli), right-footed shot from a free kick. xG 0.05.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "ca4c3daa465d6603",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Full-time. SSC Napoli 1-1 Genoa.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": true
+      }
+    ]
+  },
+  "heatmaps": {
+    "event_id": 312992,
+    "count": 0,
+    "heatmaps": []
+  },
+  "availability": {
+    "event_id": 312992,
+    "status": "finished",
+    "lineup_status": "confirmed",
+    "available": {
+      "stats": true,
+      "lineups": true,
+      "incidents": true,
+      "shotmap": true,
+      "xg": true,
+      "momentum": true,
+      "average_positions": true,
+      "player_stats": true,
+      "prediction": false,
+      "broadcasts": false
+    },
+    "stat_keys": [
+      "accurate_passes",
+      "aerial_duels",
+      "ball_possession",
+      "big_chances",
+      "big_chances_missed",
+      "big_chances_scored",
+      "blocked_shots",
+      "clearances",
+      "corner_kicks",
+      "crosses",
+      "dispossessed",
+      "dribbles",
+      "duels",
+      "expected_goals",
+      "expected_goals_on_target",
+      "final_third_entries",
+      "fouled_in_final_third",
+      "fouls",
+      "free_kicks",
+      "goal_kicks",
+      "goalkeeper_saves",
+      "goals_prevented",
+      "ground_duels",
+      "interceptions",
+      "long_balls",
+      "offsides",
+      "pass_accuracy_pct",
+      "passes",
+      "recoveries",
+      "red_cards",
+      "shots_inside_box",
+      "shots_off_target",
+      "shots_on_target",
+      "shots_outside_box",
+      "tackles",
+      "tackles_won",
+      "throw_ins",
+      "total_saves",
+      "total_shots",
+      "total_tackles",
+      "xg",
+      "yellow_cards"
+    ]
+  },
+  "route_status": {
+    "incidents": "http_ok",
+    "commentary": "http_ok",
+    "heatmaps": "http_ok",
+    "availability": "http_ok"
+  },
+  "event_detail": {
+    "id": 312992,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 62,
+    "home_team": "SSC Napoli",
+    "away_team_id": 59,
+    "away_team": "Genoa",
+    "home_coach_id": 483,
+    "away_coach_id": 472,
+    "home_coach": {
+      "id": 483,
+      "name": "Massimiliano Allegri",
+      "short_name": "M. Allegri",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "4-3-3",
+      "pressing_intensity": 0.38,
+      "defensive_line": "mid",
+      "top_styles": [
+        "tiki_taka",
+        "false_9"
+      ]
+    },
+    "away_coach": {
+      "id": 472,
+      "name": "Daniele De Rossi",
+      "short_name": "D. De Rossi",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-4-2-1",
+      "pressing_intensity": 0.497,
+      "defensive_line": "mid",
+      "top_styles": [
+        "park_the_bus",
+        "set_piece"
+      ]
+    },
+    "referee_id": 2341,
+    "venue_id": 62,
+    "event_date": "2024-02-17T14:00:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 25,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 25",
+    "period": "",
+    "current_minute": 95,
+    "period_started_at": null,
+    "home_score": 1,
+    "away_score": 1,
+    "home_score_ht": 0,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "websocket_plus": false,
+  "live_websocket": false,
+  "data_quality_note": "Incidents/commentary are event timelines. Heatmaps are player touch coordinates only. They must not be interpreted as pass or ball-recovery action coordinates."
+}

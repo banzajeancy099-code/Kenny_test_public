@@ -1,0 +1,1510 @@
+{
+  "collection_status": "experimental_raw_capture",
+  "source": "Bzzoiro Football API v2",
+  "event_id": 313085,
+  "season": "2023-24",
+  "collected_at_utc": "2026-12-24T20:59:13.176027+00:00",
+  "fixture": {
+    "id": 313085,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 66,
+    "home_team": "Bologna",
+    "away_team_id": 75,
+    "away_team": "Udinese",
+    "home_coach_id": 457,
+    "away_coach_id": 4726,
+    "home_coach": {
+      "id": 457,
+      "name": "Raffaele Palladino",
+      "short_name": "R. Palladino",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-4-3",
+      "pressing_intensity": 0.564,
+      "defensive_line": "mid",
+      "top_styles": [
+        "tiki_taka",
+        "false_9"
+      ]
+    },
+    "away_coach": {
+      "id": 4726,
+      "name": "Paolo Zanetti",
+      "short_name": "P. Zanetti",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-5-2",
+      "pressing_intensity": 0.402,
+      "defensive_line": "low",
+      "top_styles": [
+        "park_the_bus",
+        "low_block"
+      ]
+    },
+    "referee_id": 2341,
+    "venue_id": 66,
+    "event_date": "2024-04-28T13:00:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 34,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 34",
+    "period": "",
+    "current_minute": 96,
+    "period_started_at": null,
+    "home_score": 1,
+    "away_score": 1,
+    "home_score_ht": 0,
+    "away_score_ht": 1,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "incidents": {
+    "event_id": 313085,
+    "incidents": [
+      {
+        "text": "FT",
+        "type": "period",
+        "minute": 90,
+        "is_live": false,
+        "away_score": 1,
+        "home_score": 1
+      },
+      {
+        "type": "card",
+        "minute": 90,
+        "player": "J. Ferreira",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 29221,
+        "added_time": 2
+      },
+      {
+        "type": "injuryTime",
+        "length": 6,
+        "minute": 90
+      },
+      {
+        "type": "card",
+        "minute": 89,
+        "player": "K. Davis",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 2572,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 87,
+        "is_home": true,
+        "player_in": "C. Lykogiannīs",
+        "added_time": null,
+        "player_out": "D. Ndoye",
+        "player_in_id": 964,
+        "player_out_id": 551
+      },
+      {
+        "type": "substitution",
+        "minute": 87,
+        "is_home": true,
+        "player_in": "G. Fabbian",
+        "added_time": null,
+        "player_out": "J. Zirkzee",
+        "player_in_id": 968,
+        "player_out_id": 1798
+      },
+      {
+        "type": "substitution",
+        "minute": 87,
+        "is_home": false,
+        "player_in": "J. Zemura",
+        "added_time": null,
+        "player_out": "H. Kamara",
+        "player_in_id": 2570,
+        "player_out_id": 3919
+      },
+      {
+        "type": "substitution",
+        "minute": 87,
+        "is_home": false,
+        "player_in": "Brenner",
+        "added_time": null,
+        "player_out": "M. Payero",
+        "player_in_id": 9167,
+        "player_out_id": 976
+      },
+      {
+        "type": "card",
+        "minute": 82,
+        "player": "M. Payero",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 976,
+        "added_time": null
+      },
+      {
+        "type": "goal",
+        "minute": 78,
+        "player": "A. Saelemaekers",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 1991,
+        "added_time": null,
+        "away_score": 1,
+        "home_score": 1
+      },
+      {
+        "type": "card",
+        "minute": 75,
+        "player": "J. Zirkzee",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 1798,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 69,
+        "is_home": false,
+        "player_in": "O. Zarraga",
+        "added_time": null,
+        "player_out": "R. Pereyra",
+        "player_in_id": 2577,
+        "player_out_id": 11178
+      },
+      {
+        "type": "substitution",
+        "minute": 69,
+        "is_home": false,
+        "player_in": "K. Davis",
+        "added_time": null,
+        "player_out": "L. Lucca",
+        "player_in_id": 2572,
+        "player_out_id": 1095
+      },
+      {
+        "type": "substitution",
+        "minute": 68,
+        "is_home": true,
+        "player_in": "T. Corazza",
+        "added_time": null,
+        "player_out": "S. Posch",
+        "player_in_id": 4815,
+        "player_out_id": 2832
+      },
+      {
+        "type": "card",
+        "minute": 68,
+        "player": "N. Pérez",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 4735,
+        "added_time": null
+      },
+      {
+        "type": "card",
+        "minute": 64,
+        "player": "S. Beukema",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellowRed",
+        "player_id": 1083,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 60,
+        "is_home": false,
+        "player_in": "J. Ferreira",
+        "added_time": null,
+        "player_out": "K. Ehizibue",
+        "player_in_id": 29221,
+        "player_out_id": 2575
+      },
+      {
+        "type": "card",
+        "minute": 55,
+        "player": "S. Beukema",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 1083,
+        "added_time": null
+      },
+      {
+        "type": "card",
+        "minute": 53,
+        "player": "L. Lucca",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 1095,
+        "added_time": null
+      },
+      {
+        "type": "card",
+        "minute": 50,
+        "player": "M. Okoye",
+        "reason": "Time wasting",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 2562,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 46,
+        "is_home": true,
+        "player_in": "R. Orsolini",
+        "added_time": null,
+        "player_out": "O. E. Azzouzi",
+        "player_in_id": 953,
+        "player_out_id": 2097
+      },
+      {
+        "text": "HT",
+        "type": "period",
+        "minute": 45,
+        "is_live": false,
+        "away_score": 1,
+        "home_score": 0
+      },
+      {
+        "type": "goal",
+        "minute": 45,
+        "player": "M. Payero",
+        "is_home": false,
+        "goal_type": "regular",
+        "player_id": 976,
+        "added_time": 1,
+        "away_score": 1,
+        "home_score": 0
+      },
+      {
+        "type": "injuryTime",
+        "length": 3,
+        "minute": 45
+      },
+      {
+        "type": "card",
+        "minute": 42,
+        "player": "K. Ehizibue",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 2575,
+        "added_time": null
+      }
+    ]
+  },
+  "commentary": {
+    "event_id": 313085,
+    "status": "finished",
+    "has_play_by_play": false,
+    "commentary": [
+      {
+        "id": "275ba4d537711c8f",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Kick-off: Bologna vs Udinese.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "0005767747e558bd",
+        "period": 1,
+        "minute": 27,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 2832,
+          "name": "S. Posch"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. S. Posch (Bologna), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "98e6ba5f8e441edc",
+        "period": 1,
+        "minute": 42,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 2575,
+          "name": "K. Ehizibue"
+        },
+        "related_player": null,
+        "text": "Yellow card for K. Ehizibue (Udinese) for foul.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "a773c267291288c2",
+        "period": 1,
+        "minute": 44,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1660,
+          "name": "M. Aebischer"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Aebischer (Bologna), right-footed shot from a corner. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "29818b92ff734d07",
+        "period": 1,
+        "minute": 44,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1798,
+          "name": "J. Zirkzee"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. J. Zirkzee (Bologna), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ffddcfd30f870d8a",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "3 minutes of added time.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "54c4b82a361b77ff",
+        "period": 1,
+        "minute": 45,
+        "added_time": 1,
+        "second": null,
+        "type": "goal",
+        "team": "away",
+        "player": {
+          "id": 976,
+          "name": "M. Payero"
+        },
+        "related_player": null,
+        "text": "Goal! Bologna 0-1 Udinese. M. Payero (Udinese) scores.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "c7a800bc27d7d1a8",
+        "period": 1,
+        "minute": 45,
+        "added_time": 1,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 1095,
+          "name": "L. Lucca"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. L. Lucca (Udinese), right-footed shot. xG 0.07.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "a28dbee7690416f4",
+        "period": 1,
+        "minute": 45,
+        "added_time": 4,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 4735,
+          "name": "N. Pérez"
+        },
+        "related_player": null,
+        "text": "Attempt missed. N. Pérez (Udinese), header from a set piece. xG 0.17.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "8f22f83fcdb42d35",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Half-time. Bologna 0-1 Udinese.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "f4fc89adb0ae903e",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "The second half is under way.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "15ec17ecfbf5d978",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 2097,
+          "name": "O. E. Azzouzi"
+        },
+        "related_player": {
+          "id": 953,
+          "name": "R. Orsolini"
+        },
+        "text": "Substitution, Bologna: R. Orsolini comes on for O. E. Azzouzi.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "26cbf436dacb738b",
+        "period": 2,
+        "minute": 50,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 2562,
+          "name": "M. Okoye"
+        },
+        "related_player": null,
+        "text": "Yellow card for M. Okoye (Udinese) for time wasting.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "caeacf57dda4f128",
+        "period": 2,
+        "minute": 50,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2832,
+          "name": "S. Posch"
+        },
+        "related_player": null,
+        "text": "Attempt missed. S. Posch (Bologna), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "0e6d3917337391cb",
+        "period": 2,
+        "minute": 50,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1798,
+          "name": "J. Zirkzee"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. J. Zirkzee (Bologna), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "ac8b1c89b67df955",
+        "period": 2,
+        "minute": 52,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 949,
+          "name": "J. Lucumí"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. J. Lucumí (Bologna), header from a corner. xG 0.15.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "881c95464871c021",
+        "period": 2,
+        "minute": 53,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 1095,
+          "name": "L. Lucca"
+        },
+        "related_player": null,
+        "text": "Yellow card for L. Lucca (Udinese) for foul.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "ba63d7e33c85c659",
+        "period": 2,
+        "minute": 54,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 1660,
+          "name": "M. Aebischer"
+        },
+        "related_player": null,
+        "text": "Attempt saved. M. Aebischer (Bologna), right-footed shot. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "394a02f5e8fe8895",
+        "period": 2,
+        "minute": 55,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 1083,
+          "name": "S. Beukema"
+        },
+        "related_player": null,
+        "text": "Yellow card for S. Beukema (Bologna) for foul.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "f0567e9a4f58ce3d",
+        "period": 2,
+        "minute": 59,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 551,
+          "name": "D. Ndoye"
+        },
+        "related_player": null,
+        "text": "Attempt saved. D. Ndoye (Bologna), right-footed shot. xG 0.06.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "208debbfab2e2352",
+        "period": 2,
+        "minute": 59,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1660,
+          "name": "M. Aebischer"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. M. Aebischer (Bologna), left-footed shot. xG 0.07.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "9be6f8cad13dc6e3",
+        "period": 2,
+        "minute": 60,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2575,
+          "name": "K. Ehizibue"
+        },
+        "related_player": {
+          "id": 29221,
+          "name": "J. Ferreira"
+        },
+        "text": "Substitution, Udinese: J. Ferreira comes on for K. Ehizibue.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "bcdc92a6f3603149",
+        "period": 2,
+        "minute": 64,
+        "added_time": null,
+        "second": null,
+        "type": "second_yellow_card",
+        "team": "home",
+        "player": {
+          "id": 1083,
+          "name": "S. Beukema"
+        },
+        "related_player": null,
+        "text": "Second yellow card for S. Beukema (Bologna), who is sent off.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "c1265647ffeba78c",
+        "period": 2,
+        "minute": 64,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1991,
+          "name": "A. Saelemaekers"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. A. Saelemaekers (Bologna), right-footed shot. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "5ab5d57b647280a3",
+        "period": 2,
+        "minute": 65,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 4621,
+          "name": "T. Kristensen"
+        },
+        "related_player": null,
+        "text": "Attempt saved. T. Kristensen (Udinese), header from a set piece. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "4058119527f8529a",
+        "period": 2,
+        "minute": 68,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 2832,
+          "name": "S. Posch"
+        },
+        "related_player": {
+          "id": 4815,
+          "name": "T. Corazza"
+        },
+        "text": "Substitution, Bologna: T. Corazza comes on for S. Posch.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "85a3c9d21553893c",
+        "period": 2,
+        "minute": 68,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 4735,
+          "name": "N. Pérez"
+        },
+        "related_player": null,
+        "text": "Yellow card for N. Pérez (Udinese) for foul.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "6bce962d548da9e6",
+        "period": 2,
+        "minute": 69,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 11178,
+          "name": "R. Pereyra"
+        },
+        "related_player": {
+          "id": 2577,
+          "name": "O. Zarraga"
+        },
+        "text": "Substitution, Udinese: O. Zarraga comes on for R. Pereyra.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "de185e353dcc39ee",
+        "period": 2,
+        "minute": 69,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1095,
+          "name": "L. Lucca"
+        },
+        "related_player": {
+          "id": 2572,
+          "name": "K. Davis"
+        },
+        "text": "Substitution, Udinese: K. Davis comes on for L. Lucca.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "d38c2499333e490e",
+        "period": 2,
+        "minute": 70,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 1319,
+          "name": "L. Samardžić"
+        },
+        "related_player": null,
+        "text": "Attempt saved. L. Samardžić (Udinese), left-footed shot. xG 0.01.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "62d95dea31d85be7",
+        "period": 2,
+        "minute": 72,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 551,
+          "name": "D. Ndoye"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. D. Ndoye (Bologna), left-footed shot on the counter. xG 0.05.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "cfdb602b26024f20",
+        "period": 2,
+        "minute": 74,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 364,
+          "name": "J. Bijol"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. J. Bijol (Udinese), header from a corner. xG 0.09.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "ff3d03f0376ac55a",
+        "period": 2,
+        "minute": 75,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 1798,
+          "name": "J. Zirkzee"
+        },
+        "related_player": null,
+        "text": "Yellow card for J. Zirkzee (Bologna) for foul.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "046a1f51041204bd",
+        "period": 2,
+        "minute": 78,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 1991,
+          "name": "A. Saelemaekers"
+        },
+        "related_player": null,
+        "text": "Goal! Bologna 1-1 Udinese. A. Saelemaekers (Bologna) scores.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "70cfab1b4863c0fb",
+        "period": 2,
+        "minute": 82,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 976,
+          "name": "M. Payero"
+        },
+        "related_player": null,
+        "text": "Yellow card for M. Payero (Udinese) for foul.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "c426c6b6ed7b1f75",
+        "period": 2,
+        "minute": 86,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 2577,
+          "name": "O. Zarraga"
+        },
+        "related_player": null,
+        "text": "Attempt missed. O. Zarraga (Udinese), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "5d3ce9dda6e7f74d",
+        "period": 2,
+        "minute": 87,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 551,
+          "name": "D. Ndoye"
+        },
+        "related_player": {
+          "id": 964,
+          "name": "C. Lykogiannīs"
+        },
+        "text": "Substitution, Bologna: C. Lykogiannīs comes on for D. Ndoye.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "739e534a2d6ac858",
+        "period": 2,
+        "minute": 87,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1798,
+          "name": "J. Zirkzee"
+        },
+        "related_player": {
+          "id": 968,
+          "name": "G. Fabbian"
+        },
+        "text": "Substitution, Bologna: G. Fabbian comes on for J. Zirkzee.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "36bfe727bacb6cfa",
+        "period": 2,
+        "minute": 87,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 3919,
+          "name": "H. Kamara"
+        },
+        "related_player": {
+          "id": 2570,
+          "name": "J. Zemura"
+        },
+        "text": "Substitution, Udinese: J. Zemura comes on for H. Kamara.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "580ad251efabdfd0",
+        "period": 2,
+        "minute": 87,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 976,
+          "name": "M. Payero"
+        },
+        "related_player": {
+          "id": 9167,
+          "name": "Brenner"
+        },
+        "text": "Substitution, Udinese: Brenner comes on for M. Payero.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "282efe1a61024f1e",
+        "period": 2,
+        "minute": 88,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 1991,
+          "name": "A. Saelemaekers"
+        },
+        "related_player": null,
+        "text": "Attempt saved. A. Saelemaekers (Bologna), left-footed shot. xG 0.08.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "24d142db08998e14",
+        "period": 2,
+        "minute": 89,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 2572,
+          "name": "K. Davis"
+        },
+        "related_player": null,
+        "text": "Yellow card for K. Davis (Udinese) for foul.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "7dfe436223ea26cc",
+        "period": 2,
+        "minute": 89,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1991,
+          "name": "A. Saelemaekers"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Saelemaekers (Bologna), left-footed shot. xG 0.11.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "d48cecdd027b4953",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "6 minutes of added time.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "f1b9c444863541d0",
+        "period": 2,
+        "minute": 90,
+        "added_time": 1,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 1319,
+          "name": "L. Samardžić"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. L. Samardžić (Udinese), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "590da91e530bfc58",
+        "period": 2,
+        "minute": 90,
+        "added_time": 2,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 29221,
+          "name": "J. Ferreira"
+        },
+        "related_player": null,
+        "text": "Yellow card for J. Ferreira (Udinese) for foul.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "14e23ffea97af7e8",
+        "period": 2,
+        "minute": 90,
+        "added_time": 3,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 953,
+          "name": "R. Orsolini"
+        },
+        "related_player": null,
+        "text": "Attempt missed. R. Orsolini (Bologna), header. xG 0.06.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "01f1a886d598d19e",
+        "period": 2,
+        "minute": 90,
+        "added_time": 5,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 1864,
+          "name": "Walace"
+        },
+        "related_player": null,
+        "text": "Attempt saved. Walace (Udinese), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "a9e2546afcde02fe",
+        "period": 2,
+        "minute": 90,
+        "added_time": 5,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 9167,
+          "name": "Brenner"
+        },
+        "related_player": null,
+        "text": "Attempt missed. Brenner (Udinese), left-footed shot. xG 0.12.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "e44210625ce1c192",
+        "period": 2,
+        "minute": 90,
+        "added_time": 5,
+        "second": null,
+        "type": "shot_post",
+        "team": "away",
+        "player": {
+          "id": 2572,
+          "name": "K. Davis"
+        },
+        "related_player": null,
+        "text": "Off the woodwork! K. Davis (Udinese), left-footed shot. xG 0.07.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "ca4c3daa465d6603",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Full-time. Bologna 1-1 Udinese.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": true
+      }
+    ]
+  },
+  "heatmaps": {
+    "event_id": 313085,
+    "count": 0,
+    "heatmaps": []
+  },
+  "availability": {
+    "event_id": 313085,
+    "status": "finished",
+    "lineup_status": "confirmed",
+    "available": {
+      "stats": true,
+      "lineups": true,
+      "incidents": true,
+      "shotmap": true,
+      "xg": true,
+      "momentum": true,
+      "average_positions": true,
+      "player_stats": true,
+      "prediction": false,
+      "broadcasts": false
+    },
+    "stat_keys": [
+      "accurate_passes",
+      "aerial_duels",
+      "ball_possession",
+      "blocked_shots",
+      "clearances",
+      "corner_kicks",
+      "crosses",
+      "dispossessed",
+      "dribbles",
+      "duels",
+      "expected_goals",
+      "expected_goals_on_target",
+      "final_third_entries",
+      "fouled_in_final_third",
+      "fouls",
+      "free_kicks",
+      "goal_kicks",
+      "goalkeeper_saves",
+      "goals_prevented",
+      "ground_duels",
+      "hit_woodwork",
+      "interceptions",
+      "long_balls",
+      "offsides",
+      "pass_accuracy_pct",
+      "passes",
+      "recoveries",
+      "red_cards",
+      "shots_inside_box",
+      "shots_off_target",
+      "shots_on_target",
+      "shots_outside_box",
+      "tackles",
+      "tackles_won",
+      "through_balls",
+      "throw_ins",
+      "total_saves",
+      "total_shots",
+      "total_tackles",
+      "xg",
+      "yellow_cards"
+    ]
+  },
+  "route_status": {
+    "incidents": "http_ok",
+    "commentary": "http_ok",
+    "heatmaps": "http_ok",
+    "availability": "http_ok"
+  },
+  "event_detail": {
+    "id": 313085,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 66,
+    "home_team": "Bologna",
+    "away_team_id": 75,
+    "away_team": "Udinese",
+    "home_coach_id": 457,
+    "away_coach_id": 4726,
+    "home_coach": {
+      "id": 457,
+      "name": "Raffaele Palladino",
+      "short_name": "R. Palladino",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-4-3",
+      "pressing_intensity": 0.564,
+      "defensive_line": "mid",
+      "top_styles": [
+        "tiki_taka",
+        "false_9"
+      ]
+    },
+    "away_coach": {
+      "id": 4726,
+      "name": "Paolo Zanetti",
+      "short_name": "P. Zanetti",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-5-2",
+      "pressing_intensity": 0.402,
+      "defensive_line": "low",
+      "top_styles": [
+        "park_the_bus",
+        "low_block"
+      ]
+    },
+    "referee_id": 2341,
+    "venue_id": 66,
+    "event_date": "2024-04-28T13:00:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 34,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 34",
+    "period": "",
+    "current_minute": 96,
+    "period_started_at": null,
+    "home_score": 1,
+    "away_score": 1,
+    "home_score_ht": 0,
+    "away_score_ht": 1,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "websocket_plus": false,
+  "live_websocket": false,
+  "data_quality_note": "Incidents/commentary are event timelines. Heatmaps are player touch coordinates only. They must not be interpreted as pass or ball-recovery action coordinates."
+}

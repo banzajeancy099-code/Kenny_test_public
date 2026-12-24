@@ -1,0 +1,1359 @@
+{
+  "collection_status": "experimental_raw_capture",
+  "source": "Bzzoiro Football API v2",
+  "event_id": 313003,
+  "season": "2023-24",
+  "collected_at_utc": "2026-12-24T20:54:22.424279+00:00",
+  "fixture": {
+    "id": 313003,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 59,
+    "home_team": "Genoa",
+    "away_team_id": 75,
+    "away_team": "Udinese",
+    "home_coach_id": 472,
+    "away_coach_id": 4726,
+    "home_coach": {
+      "id": 472,
+      "name": "Daniele De Rossi",
+      "short_name": "D. De Rossi",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-4-2-1",
+      "pressing_intensity": 0.497,
+      "defensive_line": "mid",
+      "top_styles": [
+        "park_the_bus",
+        "set_piece"
+      ]
+    },
+    "away_coach": {
+      "id": 4726,
+      "name": "Paolo Zanetti",
+      "short_name": "P. Zanetti",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-5-2",
+      "pressing_intensity": 0.402,
+      "defensive_line": "low",
+      "top_styles": [
+        "park_the_bus",
+        "low_block"
+      ]
+    },
+    "referee_id": 2160,
+    "venue_id": 59,
+    "event_date": "2024-02-24T19:45:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 26,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 26",
+    "period": "",
+    "current_minute": 94,
+    "period_started_at": null,
+    "home_score": 2,
+    "away_score": 0,
+    "home_score_ht": 2,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "incidents": {
+    "event_id": 313003,
+    "incidents": [
+      {
+        "text": "FT",
+        "type": "period",
+        "minute": 90,
+        "is_live": false,
+        "away_score": 0,
+        "home_score": 2
+      },
+      {
+        "type": "injuryTime",
+        "length": 4,
+        "minute": 90
+      },
+      {
+        "type": "substitution",
+        "minute": 87,
+        "is_home": true,
+        "player_in": "K. Strootman",
+        "added_time": null,
+        "player_out": "M. Badelj",
+        "player_in_id": 119183,
+        "player_out_id": 98965
+      },
+      {
+        "type": "substitution",
+        "minute": 86,
+        "is_home": false,
+        "player_in": "O. Zarraga",
+        "added_time": null,
+        "player_out": "S. Lovrić",
+        "player_in_id": 2577,
+        "player_out_id": 2584
+      },
+      {
+        "type": "card",
+        "minute": 86,
+        "player": "F. Ebosele",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 6649,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 79,
+        "is_home": true,
+        "player_in": "C. Ekuban",
+        "added_time": null,
+        "player_out": "M. Retegui",
+        "player_in_id": 2599,
+        "player_out_id": 8140
+      },
+      {
+        "type": "substitution",
+        "minute": 78,
+        "is_home": true,
+        "player_in": "D. Spence",
+        "added_time": null,
+        "player_out": "S. Sabelli",
+        "player_in_id": 735,
+        "player_out_id": 2601
+      },
+      {
+        "type": "substitution",
+        "minute": 78,
+        "is_home": true,
+        "player_in": "R. Malinovskyi",
+        "added_time": null,
+        "player_out": "J. Messias",
+        "player_in_id": 2593,
+        "player_out_id": 4031
+      },
+      {
+        "type": "substitution",
+        "minute": 78,
+        "is_home": false,
+        "player_in": "K. Davis",
+        "added_time": null,
+        "player_out": "F. Thauvin",
+        "player_in_id": 2572,
+        "player_out_id": 1414
+      },
+      {
+        "type": "substitution",
+        "minute": 54,
+        "is_home": true,
+        "player_in": "A. Vogliacco",
+        "added_time": null,
+        "player_out": "J. Vásquez",
+        "player_in_id": 3281,
+        "player_out_id": 2591
+      },
+      {
+        "type": "substitution",
+        "minute": 54,
+        "is_home": false,
+        "player_in": "H. Kamara",
+        "added_time": null,
+        "player_out": "J. Zemura",
+        "player_in_id": 3919,
+        "player_out_id": 2570
+      },
+      {
+        "type": "substitution",
+        "minute": 54,
+        "is_home": false,
+        "player_in": "J. Ferreira",
+        "added_time": null,
+        "player_out": "L. Samardžić",
+        "player_in_id": 29221,
+        "player_out_id": 1319
+      },
+      {
+        "type": "card",
+        "minute": 48,
+        "player": "T. Kristensen",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellowRed",
+        "player_id": 4621,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 46,
+        "is_home": false,
+        "player_in": "F. Ebosele",
+        "added_time": null,
+        "player_out": "K. Ehizibue",
+        "player_in_id": 6649,
+        "player_out_id": 2575
+      },
+      {
+        "text": "HT",
+        "type": "period",
+        "minute": 45,
+        "is_live": false,
+        "away_score": 0,
+        "home_score": 2
+      },
+      {
+        "type": "injuryTime",
+        "length": 1,
+        "minute": 45
+      },
+      {
+        "type": "card",
+        "minute": 41,
+        "player": "T. Kristensen",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 4621,
+        "added_time": null
+      },
+      {
+        "type": "goal",
+        "assist": "A. Guðmundsson",
+        "minute": 40,
+        "player": "M. Bani",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 28721,
+        "added_time": null,
+        "away_score": 0,
+        "home_score": 2
+      },
+      {
+        "type": "goal",
+        "minute": 36,
+        "player": "M. Retegui",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 8140,
+        "added_time": null,
+        "away_score": 0,
+        "home_score": 1
+      },
+      {
+        "type": "card",
+        "minute": 30,
+        "player": "K. De Winter",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 2004,
+        "added_time": null
+      },
+      {
+        "type": "card",
+        "minute": 1,
+        "player": "L. Giannetti",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 6584,
+        "added_time": null
+      }
+    ]
+  },
+  "commentary": {
+    "event_id": 313003,
+    "status": "finished",
+    "has_play_by_play": false,
+    "commentary": [
+      {
+        "id": "275ba4d537711c8f",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Kick-off: Genoa vs Udinese.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "81ee1bbbcb853a34",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 6584,
+          "name": "L. Giannetti"
+        },
+        "related_player": null,
+        "text": "Yellow card for L. Giannetti (Udinese) for foul.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "189e0fbc80483053",
+        "period": 1,
+        "minute": 4,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 2575,
+          "name": "K. Ehizibue"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. K. Ehizibue (Udinese), right-footed shot. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "bd65185d732e6af2",
+        "period": 1,
+        "minute": 9,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 1864,
+          "name": "Walace"
+        },
+        "related_player": null,
+        "text": "Attempt saved. Walace (Udinese), right-footed shot. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "417ee5a9b94a0bc9",
+        "period": 1,
+        "minute": 17,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1333,
+          "name": "A. Guðmundsson"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. A. Guðmundsson (Genoa), left-footed shot. xG 0.07.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "a2107ed7f00049d3",
+        "period": 1,
+        "minute": 25,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 1095,
+          "name": "L. Lucca"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. L. Lucca (Udinese), header from a set piece. xG 0.10.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "0096d72266cf4cf0",
+        "period": 1,
+        "minute": 26,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 2596,
+          "name": "A. Martín"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. A. Martín (Genoa), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "7ea8b9f02d6758fb",
+        "period": 1,
+        "minute": 26,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 2591,
+          "name": "J. Vásquez"
+        },
+        "related_player": null,
+        "text": "Attempt saved. J. Vásquez (Genoa), left-footed shot. xG 0.17.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "9b1aa511b4d0995b",
+        "period": 1,
+        "minute": 26,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 8140,
+          "name": "M. Retegui"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Retegui (Genoa), header. xG 0.08.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8df2167ce0738cf9",
+        "period": 1,
+        "minute": 28,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 4031,
+          "name": "J. Messias"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. J. Messias (Genoa), left-footed shot from a free kick. xG 0.07.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "03372d2244885176",
+        "period": 1,
+        "minute": 30,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 2004,
+          "name": "K. De Winter"
+        },
+        "related_player": null,
+        "text": "Yellow card for K. De Winter (Genoa) for foul.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ef32c93a80df54d3",
+        "period": 1,
+        "minute": 32,
+        "added_time": null,
+        "second": null,
+        "type": "shot_post",
+        "team": "home",
+        "player": {
+          "id": 2591,
+          "name": "J. Vásquez"
+        },
+        "related_player": null,
+        "text": "Off the woodwork! J. Vásquez (Genoa), header from a corner. xG 0.05.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "0929fd90e62f07ba",
+        "period": 1,
+        "minute": 34,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 1414,
+          "name": "F. Thauvin"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. F. Thauvin (Udinese), left-footed shot on the counter. xG 0.11.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "9288a690860575e7",
+        "period": 1,
+        "minute": 36,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 8140,
+          "name": "M. Retegui"
+        },
+        "related_player": null,
+        "text": "Goal! Genoa 1-0 Udinese. M. Retegui (Genoa) scores.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "e364777c4123031f",
+        "period": 1,
+        "minute": 40,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 28721,
+          "name": "M. Bani"
+        },
+        "related_player": {
+          "id": 1333,
+          "name": "A. Guðmundsson"
+        },
+        "text": "Goal! Genoa 2-0 Udinese. M. Bani (Genoa) scores, assisted by A. Guðmundsson.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "566dec658b1bf3a3",
+        "period": 1,
+        "minute": 41,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 4621,
+          "name": "T. Kristensen"
+        },
+        "related_player": null,
+        "text": "Yellow card for T. Kristensen (Udinese) for foul.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "4179e839cd1cd8c5",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1333,
+          "name": "A. Guðmundsson"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. A. Guðmundsson (Genoa), left-footed shot. xG 0.07.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ffddcfd30f870d8a",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "1 minute of added time.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8f22f83fcdb42d35",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Half-time. Genoa 2-0 Udinese.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f4fc89adb0ae903e",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "The second half is under way.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "338c04b0f70433de",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2575,
+          "name": "K. Ehizibue"
+        },
+        "related_player": {
+          "id": 6649,
+          "name": "F. Ebosele"
+        },
+        "text": "Substitution, Udinese: F. Ebosele comes on for K. Ehizibue.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "c93df4d4ca8aba9a",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 4031,
+          "name": "J. Messias"
+        },
+        "related_player": null,
+        "text": "Attempt missed. J. Messias (Genoa), left-footed shot on the counter. xG 0.04.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "5695b9d6bccac1d4",
+        "period": 2,
+        "minute": 48,
+        "added_time": null,
+        "second": null,
+        "type": "second_yellow_card",
+        "team": "away",
+        "player": {
+          "id": 4621,
+          "name": "T. Kristensen"
+        },
+        "related_player": null,
+        "text": "Second yellow card for T. Kristensen (Udinese), who is sent off.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "30834c26ba59881c",
+        "period": 2,
+        "minute": 50,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2596,
+          "name": "A. Martín"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Martín (Genoa), left-footed shot from a free kick. xG 0.03.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "6173720a29ea3abc",
+        "period": 2,
+        "minute": 54,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 2591,
+          "name": "J. Vásquez"
+        },
+        "related_player": {
+          "id": 3281,
+          "name": "A. Vogliacco"
+        },
+        "text": "Substitution, Genoa: A. Vogliacco comes on for J. Vásquez.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "204d58b8328b4008",
+        "period": 2,
+        "minute": 54,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2570,
+          "name": "J. Zemura"
+        },
+        "related_player": {
+          "id": 3919,
+          "name": "H. Kamara"
+        },
+        "text": "Substitution, Udinese: H. Kamara comes on for J. Zemura.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "26b939a2e0bda5c2",
+        "period": 2,
+        "minute": 54,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1319,
+          "name": "L. Samardžić"
+        },
+        "related_player": {
+          "id": 29221,
+          "name": "J. Ferreira"
+        },
+        "text": "Substitution, Udinese: J. Ferreira comes on for L. Samardžić.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "abdbc73f45e50ffb",
+        "period": 2,
+        "minute": 61,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 98965,
+          "name": "M. Badelj"
+        },
+        "related_player": null,
+        "text": "Attempt saved. M. Badelj (Genoa), right-footed shot from a corner. xG 0.04.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "20b6d7b262a6c80f",
+        "period": 2,
+        "minute": 65,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2594,
+          "name": "M. Frendrup"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Frendrup (Genoa), right-footed shot from a corner. xG 0.04.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "2c6eacb9295d1387",
+        "period": 2,
+        "minute": 71,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1333,
+          "name": "A. Guðmundsson"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Guðmundsson (Genoa), right-footed shot. xG 0.08.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8d457cef373aa7b1",
+        "period": 2,
+        "minute": 75,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 4735,
+          "name": "N. Pérez"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. N. Pérez (Udinese), header from a corner. xG 0.04.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "6733090a6fbf0c4f",
+        "period": 2,
+        "minute": 77,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 8140,
+          "name": "M. Retegui"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Retegui (Genoa), left-footed shot. xG 0.07.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f44582772c0e0b57",
+        "period": 2,
+        "minute": 78,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 2601,
+          "name": "S. Sabelli"
+        },
+        "related_player": {
+          "id": 735,
+          "name": "D. Spence"
+        },
+        "text": "Substitution, Genoa: D. Spence comes on for S. Sabelli.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "a0683244f7912ba9",
+        "period": 2,
+        "minute": 78,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 4031,
+          "name": "J. Messias"
+        },
+        "related_player": {
+          "id": 2593,
+          "name": "R. Malinovskyi"
+        },
+        "text": "Substitution, Genoa: R. Malinovskyi comes on for J. Messias.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d7b5fc7cd3badf49",
+        "period": 2,
+        "minute": 78,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1414,
+          "name": "F. Thauvin"
+        },
+        "related_player": {
+          "id": 2572,
+          "name": "K. Davis"
+        },
+        "text": "Substitution, Udinese: K. Davis comes on for F. Thauvin.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8d279668be6ee6c1",
+        "period": 2,
+        "minute": 79,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 8140,
+          "name": "M. Retegui"
+        },
+        "related_player": {
+          "id": 2599,
+          "name": "C. Ekuban"
+        },
+        "text": "Substitution, Genoa: C. Ekuban comes on for M. Retegui.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d932789974fe5089",
+        "period": 2,
+        "minute": 82,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 2594,
+          "name": "M. Frendrup"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. M. Frendrup (Genoa), right-footed shot. xG 0.11.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8b8f5ac5d616e62a",
+        "period": 2,
+        "minute": 84,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 2593,
+          "name": "R. Malinovskyi"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. R. Malinovskyi (Genoa), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "51076075d9b2ab36",
+        "period": 2,
+        "minute": 85,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1333,
+          "name": "A. Guðmundsson"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. A. Guðmundsson (Genoa), left-footed shot from a corner. xG 0.04.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "1009b1566bb6636c",
+        "period": 2,
+        "minute": 86,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2584,
+          "name": "S. Lovrić"
+        },
+        "related_player": {
+          "id": 2577,
+          "name": "O. Zarraga"
+        },
+        "text": "Substitution, Udinese: O. Zarraga comes on for S. Lovrić.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "77cfe33dfa86a9e7",
+        "period": 2,
+        "minute": 86,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 6649,
+          "name": "F. Ebosele"
+        },
+        "related_player": null,
+        "text": "Yellow card for F. Ebosele (Udinese) for foul.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ae19c640cbd4efd9",
+        "period": 2,
+        "minute": 87,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 98965,
+          "name": "M. Badelj"
+        },
+        "related_player": {
+          "id": 119183,
+          "name": "K. Strootman"
+        },
+        "text": "Substitution, Genoa: K. Strootman comes on for M. Badelj.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d48cecdd027b4953",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "4 minutes of added time.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "c763500f1abaa9df",
+        "period": 2,
+        "minute": 90,
+        "added_time": 1,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1333,
+          "name": "A. Guðmundsson"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Guðmundsson (Genoa), right-footed shot. xG 0.06.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ca4c3daa465d6603",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Full-time. Genoa 2-0 Udinese.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": true
+      }
+    ]
+  },
+  "heatmaps": {
+    "event_id": 313003,
+    "count": 0,
+    "heatmaps": []
+  },
+  "availability": {
+    "event_id": 313003,
+    "status": "finished",
+    "lineup_status": "confirmed",
+    "available": {
+      "stats": true,
+      "lineups": true,
+      "incidents": true,
+      "shotmap": true,
+      "xg": true,
+      "momentum": true,
+      "average_positions": true,
+      "player_stats": true,
+      "prediction": false,
+      "broadcasts": false
+    },
+    "stat_keys": [
+      "accurate_passes",
+      "aerial_duels",
+      "ball_possession",
+      "big_chances",
+      "big_chances_scored",
+      "blocked_shots",
+      "clearances",
+      "corner_kicks",
+      "crosses",
+      "dispossessed",
+      "dribbles",
+      "duels",
+      "expected_goals",
+      "expected_goals_on_target",
+      "final_third_entries",
+      "fouled_in_final_third",
+      "fouls",
+      "free_kicks",
+      "goal_kicks",
+      "goalkeeper_saves",
+      "goals_prevented",
+      "ground_duels",
+      "hit_woodwork",
+      "interceptions",
+      "long_balls",
+      "offsides",
+      "pass_accuracy_pct",
+      "passes",
+      "recoveries",
+      "red_cards",
+      "shots_inside_box",
+      "shots_off_target",
+      "shots_on_target",
+      "shots_outside_box",
+      "tackles",
+      "tackles_won",
+      "through_balls",
+      "throw_ins",
+      "total_saves",
+      "total_shots",
+      "total_tackles",
+      "xg",
+      "yellow_cards"
+    ]
+  },
+  "route_status": {
+    "incidents": "http_ok",
+    "commentary": "http_ok",
+    "heatmaps": "http_ok",
+    "availability": "http_ok"
+  },
+  "event_detail": {
+    "id": 313003,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 59,
+    "home_team": "Genoa",
+    "away_team_id": 75,
+    "away_team": "Udinese",
+    "home_coach_id": 472,
+    "away_coach_id": 4726,
+    "home_coach": {
+      "id": 472,
+      "name": "Daniele De Rossi",
+      "short_name": "D. De Rossi",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-4-2-1",
+      "pressing_intensity": 0.497,
+      "defensive_line": "mid",
+      "top_styles": [
+        "park_the_bus",
+        "set_piece"
+      ]
+    },
+    "away_coach": {
+      "id": 4726,
+      "name": "Paolo Zanetti",
+      "short_name": "P. Zanetti",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-5-2",
+      "pressing_intensity": 0.402,
+      "defensive_line": "low",
+      "top_styles": [
+        "park_the_bus",
+        "low_block"
+      ]
+    },
+    "referee_id": 2160,
+    "venue_id": 59,
+    "event_date": "2024-02-24T19:45:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 26,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 26",
+    "period": "",
+    "current_minute": 94,
+    "period_started_at": null,
+    "home_score": 2,
+    "away_score": 0,
+    "home_score_ht": 2,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "websocket_plus": false,
+  "live_websocket": false,
+  "data_quality_note": "Incidents/commentary are event timelines. Heatmaps are player touch coordinates only. They must not be interpreted as pass or ball-recovery action coordinates."
+}

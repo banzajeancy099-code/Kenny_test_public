@@ -1,0 +1,1313 @@
+{
+  "collection_status": "experimental_raw_capture",
+  "source": "Bzzoiro Football API v2",
+  "event_id": 312827,
+  "season": "2023-24",
+  "collected_at_utc": "2026-12-24T20:42:17.948546+00:00",
+  "fixture": {
+    "id": 312827,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 70,
+    "home_team": "Lazio",
+    "away_team_id": 71,
+    "away_team": "Atalanta",
+    "home_coach_id": null,
+    "away_coach_id": null,
+    "home_coach": null,
+    "away_coach": null,
+    "referee_id": null,
+    "venue_id": null,
+    "event_date": "2023-10-08T13:00:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 8,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 8",
+    "period": "",
+    "current_minute": 95,
+    "period_started_at": null,
+    "home_score": 3,
+    "away_score": 2,
+    "home_score_ht": 2,
+    "away_score_ht": 1,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "incidents": {
+    "event_id": 312827,
+    "incidents": [
+      {
+        "text": "FT",
+        "type": "period",
+        "minute": 90,
+        "is_live": false,
+        "away_score": 2,
+        "home_score": 3
+      },
+      {
+        "type": "injuryTime",
+        "length": 5,
+        "minute": 90
+      },
+      {
+        "type": "card",
+        "minute": 84,
+        "player": "M. Vecino",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 2012,
+        "added_time": null
+      },
+      {
+        "type": "goal",
+        "assist": "T. Castellanos",
+        "minute": 83,
+        "player": "M. Vecino",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 2012,
+        "added_time": null,
+        "away_score": 2,
+        "home_score": 3
+      },
+      {
+        "type": "substitution",
+        "minute": 81,
+        "is_home": false,
+        "player_in": "M. Bakker",
+        "added_time": null,
+        "player_out": "D. Zappacosta",
+        "player_in_id": 9033,
+        "player_out_id": 1304
+      },
+      {
+        "type": "substitution",
+        "minute": 81,
+        "is_home": false,
+        "player_in": "E. Holm",
+        "added_time": null,
+        "player_out": "M. Ruggeri",
+        "player_in_id": 960,
+        "player_out_id": 780
+      },
+      {
+        "type": "card",
+        "minute": 79,
+        "player": "M. Ruggeri",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 780,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 77,
+        "is_home": true,
+        "player_in": "D. Cataldi",
+        "added_time": null,
+        "player_out": "N. Rovella",
+        "player_in_id": 3833,
+        "player_out_id": 4685
+      },
+      {
+        "type": "substitution",
+        "minute": 77,
+        "is_home": true,
+        "player_in": "G. Isaksen",
+        "added_time": null,
+        "player_out": "F. Anderson",
+        "player_in_id": 2014,
+        "player_out_id": 3624
+      },
+      {
+        "type": "substitution",
+        "minute": 70,
+        "is_home": false,
+        "player_in": "L. Muriel",
+        "added_time": null,
+        "player_out": "C. De Ketelaere",
+        "player_in_id": 9577,
+        "player_out_id": 1305
+      },
+      {
+        "type": "substitution",
+        "minute": 64,
+        "is_home": true,
+        "player_in": "D. Kamada",
+        "added_time": null,
+        "player_out": "M. Guendouzi",
+        "player_in_id": 430,
+        "player_out_id": 2011
+      },
+      {
+        "type": "goal",
+        "assist": "T. Koopmeiners",
+        "minute": 63,
+        "player": "S. Kolašinac",
+        "is_home": false,
+        "goal_type": "regular",
+        "player_id": 1312,
+        "added_time": null,
+        "away_score": 2,
+        "home_score": 2
+      },
+      {
+        "type": "substitution",
+        "minute": 60,
+        "is_home": false,
+        "player_in": "A. Lookman",
+        "added_time": null,
+        "player_out": "G. Scamacca",
+        "player_in_id": 1306,
+        "player_out_id": 1307
+      },
+      {
+        "type": "substitution",
+        "minute": 56,
+        "is_home": true,
+        "player_in": "Pedro",
+        "added_time": null,
+        "player_out": "M. Zaccagni",
+        "player_in_id": 2019,
+        "player_out_id": 2016
+      },
+      {
+        "type": "substitution",
+        "minute": 55,
+        "is_home": true,
+        "player_in": "M. Vecino",
+        "added_time": null,
+        "player_out": "L. Alberto",
+        "player_in_id": 2012,
+        "player_out_id": 68496
+      },
+      {
+        "type": "substitution",
+        "minute": 46,
+        "is_home": false,
+        "player_in": "T. Koopmeiners",
+        "added_time": null,
+        "player_out": "M. Pašalić",
+        "player_in_id": 2178,
+        "player_out_id": 1309
+      },
+      {
+        "text": "HT",
+        "type": "period",
+        "minute": 45,
+        "is_live": false,
+        "away_score": 1,
+        "home_score": 2
+      },
+      {
+        "type": "injuryTime",
+        "length": 3,
+        "minute": 45
+      },
+      {
+        "type": "goal",
+        "assist": "M. Ruggeri",
+        "minute": 33,
+        "player": "Éderson",
+        "is_home": false,
+        "goal_type": "regular",
+        "player_id": 1302,
+        "added_time": null,
+        "away_score": 1,
+        "home_score": 2
+      },
+      {
+        "type": "goal",
+        "assist": "F. Anderson",
+        "minute": 11,
+        "player": "T. Castellanos",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 2018,
+        "added_time": null,
+        "away_score": 0,
+        "home_score": 2
+      },
+      {
+        "type": "goal",
+        "minute": 5,
+        "player": "C. De Ketelaere",
+        "is_home": true,
+        "goal_type": "ownGoal",
+        "player_id": 1305,
+        "added_time": null,
+        "away_score": 0,
+        "home_score": 1
+      },
+      {
+        "type": "card",
+        "minute": 0,
+        "player": "M. Sarri",
+        "reason": "Argument",
+        "is_home": true,
+        "card_type": "red",
+        "player_id": null,
+        "added_time": null,
+        "is_manager": true
+      }
+    ]
+  },
+  "commentary": {
+    "event_id": 312827,
+    "status": "finished",
+    "has_play_by_play": false,
+    "commentary": [
+      {
+        "id": "275ba4d537711c8f",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Kick-off: Lazio vs Atalanta.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d4a56eafd5a49478",
+        "period": 1,
+        "minute": 0,
+        "added_time": null,
+        "second": null,
+        "type": "red_card",
+        "team": "home",
+        "player": {
+          "id": null,
+          "name": "M. Sarri"
+        },
+        "related_player": null,
+        "text": "Red card! M. Sarri (Lazio) is sent off for argument.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "68e84975fbc447f7",
+        "period": 1,
+        "minute": 5,
+        "added_time": null,
+        "second": null,
+        "type": "own_goal",
+        "team": "home",
+        "player": {
+          "id": 1305,
+          "name": "C. De Ketelaere"
+        },
+        "related_player": null,
+        "text": "Goal! Lazio 1-0 Atalanta. Own goal by C. De Ketelaere.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "23ef1417ce90cd70",
+        "period": 1,
+        "minute": 11,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 2018,
+          "name": "T. Castellanos"
+        },
+        "related_player": {
+          "id": 3624,
+          "name": "F. Anderson"
+        },
+        "text": "Goal! Lazio 2-0 Atalanta. T. Castellanos (Lazio) scores, assisted by F. Anderson.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "e4f855c4f7023303",
+        "period": 1,
+        "minute": 14,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 948,
+          "name": "N. Casale"
+        },
+        "related_player": null,
+        "text": "Attempt saved. N. Casale (Lazio), left-footed shot from a set piece. xG 0.49.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "780051df17d0f7c8",
+        "period": 1,
+        "minute": 14,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 68496,
+          "name": "L. Alberto"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. L. Alberto (Lazio), right-footed shot from a set piece. xG 0.02.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f5b0edae443c0fba",
+        "period": 1,
+        "minute": 18,
+        "added_time": null,
+        "second": null,
+        "type": "shot_post",
+        "team": "home",
+        "player": {
+          "id": 2011,
+          "name": "M. Guendouzi"
+        },
+        "related_player": null,
+        "text": "Off the woodwork! M. Guendouzi (Lazio), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "96861ffba9bf055a",
+        "period": 1,
+        "minute": 21,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 4685,
+          "name": "N. Rovella"
+        },
+        "related_player": null,
+        "text": "Attempt missed. N. Rovella (Lazio), right-footed shot from a set piece. xG 0.01.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "5b11046f3a68f73b",
+        "period": 1,
+        "minute": 25,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 1309,
+          "name": "M. Pašalić"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Pašalić (Atalanta), header. xG 0.31.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "1468b0218ba8a305",
+        "period": 1,
+        "minute": 26,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 3624,
+          "name": "F. Anderson"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. F. Anderson (Lazio), right-footed shot. xG 0.01.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "e4fd2b7633a2a084",
+        "period": 1,
+        "minute": 33,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "away",
+        "player": {
+          "id": 1302,
+          "name": "Éderson"
+        },
+        "related_player": {
+          "id": 780,
+          "name": "M. Ruggeri"
+        },
+        "text": "Goal! Lazio 2-1 Atalanta. Éderson (Atalanta) scores, assisted by M. Ruggeri.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "99adf26d45519f48",
+        "period": 1,
+        "minute": 36,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 1304,
+          "name": "D. Zappacosta"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. D. Zappacosta (Atalanta), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "36d41616705d8023",
+        "period": 1,
+        "minute": 37,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 1305,
+          "name": "C. De Ketelaere"
+        },
+        "related_player": null,
+        "text": "Attempt missed. C. De Ketelaere (Atalanta), header from a corner. xG 0.05.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "3d0dfb7a1183e9f1",
+        "period": 1,
+        "minute": 38,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 4685,
+          "name": "N. Rovella"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. N. Rovella (Lazio), right-footed shot. xG 0.03.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "59b03aa8eff91868",
+        "period": 1,
+        "minute": 38,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 2016,
+          "name": "M. Zaccagni"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. M. Zaccagni (Lazio), right-footed shot. xG 0.03.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "b7f26b88e992e307",
+        "period": 1,
+        "minute": 40,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 1304,
+          "name": "D. Zappacosta"
+        },
+        "related_player": null,
+        "text": "Attempt missed. D. Zappacosta (Atalanta), left-footed shot. xG 0.05.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "16771062dcd89cb6",
+        "period": 1,
+        "minute": 42,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 1307,
+          "name": "G. Scamacca"
+        },
+        "related_player": null,
+        "text": "Attempt missed. G. Scamacca (Atalanta), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "ffddcfd30f870d8a",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "3 minutes of added time.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "8f22f83fcdb42d35",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Half-time. Lazio 2-1 Atalanta.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "f4fc89adb0ae903e",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "The second half is under way.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "b6e60811fec5b990",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1309,
+          "name": "M. Pašalić"
+        },
+        "related_player": {
+          "id": 2178,
+          "name": "T. Koopmeiners"
+        },
+        "text": "Substitution, Atalanta: T. Koopmeiners comes on for M. Pašalić.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "edcf13a783148e01",
+        "period": 2,
+        "minute": 49,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 1305,
+          "name": "C. De Ketelaere"
+        },
+        "related_player": null,
+        "text": "Attempt saved. C. De Ketelaere (Atalanta), left-footed shot. xG 0.08.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "0915e813c74af53a",
+        "period": 2,
+        "minute": 55,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 68496,
+          "name": "L. Alberto"
+        },
+        "related_player": {
+          "id": 2012,
+          "name": "M. Vecino"
+        },
+        "text": "Substitution, Lazio: M. Vecino comes on for L. Alberto.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "a66219981fe5c75c",
+        "period": 2,
+        "minute": 56,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 2016,
+          "name": "M. Zaccagni"
+        },
+        "related_player": {
+          "id": 2019,
+          "name": "Pedro"
+        },
+        "text": "Substitution, Lazio: Pedro comes on for M. Zaccagni.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "bb09eca5c8865535",
+        "period": 2,
+        "minute": 58,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 1307,
+          "name": "G. Scamacca"
+        },
+        "related_player": null,
+        "text": "Attempt missed. G. Scamacca (Atalanta), right-footed shot. xG 0.07.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "ece5ad7e346c1512",
+        "period": 2,
+        "minute": 60,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1307,
+          "name": "G. Scamacca"
+        },
+        "related_player": {
+          "id": 1306,
+          "name": "A. Lookman"
+        },
+        "text": "Substitution, Atalanta: A. Lookman comes on for G. Scamacca.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "9fe0d7179d0a860b",
+        "period": 2,
+        "minute": 63,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "away",
+        "player": {
+          "id": 1312,
+          "name": "S. Kolašinac"
+        },
+        "related_player": {
+          "id": null,
+          "name": "T. Koopmeiners"
+        },
+        "text": "Goal! Lazio 2-2 Atalanta. S. Kolašinac (Atalanta) scores, assisted by T. Koopmeiners.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": true
+      },
+      {
+        "id": "82d4c07923539d55",
+        "period": 2,
+        "minute": 64,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 2011,
+          "name": "M. Guendouzi"
+        },
+        "related_player": {
+          "id": 430,
+          "name": "D. Kamada"
+        },
+        "text": "Substitution, Lazio: D. Kamada comes on for M. Guendouzi.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "cea2b3ca3450e4d2",
+        "period": 2,
+        "minute": 70,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1305,
+          "name": "C. De Ketelaere"
+        },
+        "related_player": {
+          "id": 9577,
+          "name": "L. Muriel"
+        },
+        "text": "Substitution, Atalanta: L. Muriel comes on for C. De Ketelaere.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "53fbd60dc5caa45e",
+        "period": 2,
+        "minute": 74,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 430,
+          "name": "D. Kamada"
+        },
+        "related_player": null,
+        "text": "Attempt saved. D. Kamada (Lazio), header. xG 0.03.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "18cda99f5526547c",
+        "period": 2,
+        "minute": 75,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2019,
+          "name": "Pedro"
+        },
+        "related_player": null,
+        "text": "Attempt missed. Pedro (Lazio), left-footed shot. xG 0.03.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "595f01b85992de61",
+        "period": 2,
+        "minute": 77,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 4685,
+          "name": "N. Rovella"
+        },
+        "related_player": {
+          "id": 3833,
+          "name": "D. Cataldi"
+        },
+        "text": "Substitution, Lazio: D. Cataldi comes on for N. Rovella.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "b793d47ca9699749",
+        "period": 2,
+        "minute": 77,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 3624,
+          "name": "F. Anderson"
+        },
+        "related_player": {
+          "id": 2014,
+          "name": "G. Isaksen"
+        },
+        "text": "Substitution, Lazio: G. Isaksen comes on for F. Anderson.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "548500c285c53385",
+        "period": 2,
+        "minute": 79,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 780,
+          "name": "M. Ruggeri"
+        },
+        "related_player": null,
+        "text": "Yellow card for M. Ruggeri (Atalanta) for foul.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "7cb2c59a6c851461",
+        "period": 2,
+        "minute": 80,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2014,
+          "name": "G. Isaksen"
+        },
+        "related_player": null,
+        "text": "Attempt missed. G. Isaksen (Lazio), left-footed shot from a free kick. xG 0.05.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "36acbacd8f2c0f31",
+        "period": 2,
+        "minute": 81,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1304,
+          "name": "D. Zappacosta"
+        },
+        "related_player": {
+          "id": 9033,
+          "name": "M. Bakker"
+        },
+        "text": "Substitution, Atalanta: M. Bakker comes on for D. Zappacosta.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "ff13c96edfc21c98",
+        "period": 2,
+        "minute": 81,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 780,
+          "name": "M. Ruggeri"
+        },
+        "related_player": {
+          "id": 960,
+          "name": "E. Holm"
+        },
+        "text": "Substitution, Atalanta: E. Holm comes on for M. Ruggeri.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "fada813f40e8561b",
+        "period": 2,
+        "minute": 83,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 2012,
+          "name": "M. Vecino"
+        },
+        "related_player": {
+          "id": 2018,
+          "name": "T. Castellanos"
+        },
+        "text": "Goal! Lazio 3-2 Atalanta. M. Vecino (Lazio) scores, assisted by T. Castellanos.",
+        "score": {
+          "home": 3,
+          "away": 2
+        },
+        "important": true
+      },
+      {
+        "id": "4def82a30e7116fa",
+        "period": 2,
+        "minute": 84,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 2012,
+          "name": "M. Vecino"
+        },
+        "related_player": null,
+        "text": "Yellow card for M. Vecino (Lazio).",
+        "score": {
+          "home": 3,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "84f61777d3f92162",
+        "period": 2,
+        "minute": 88,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 4038,
+          "name": "G. Scalvini"
+        },
+        "related_player": null,
+        "text": "Attempt missed. G. Scalvini (Atalanta), header from a corner. xG 0.05.",
+        "score": {
+          "home": 3,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "561e883400253426",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 9577,
+          "name": "L. Muriel"
+        },
+        "related_player": null,
+        "text": "Attempt saved. L. Muriel (Atalanta), right-footed shot. xG 0.11.",
+        "score": {
+          "home": 3,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "d48cecdd027b4953",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "5 minutes of added time.",
+        "score": {
+          "home": 3,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "dd1fb4b682678f16",
+        "period": 2,
+        "minute": 90,
+        "added_time": 4,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 9577,
+          "name": "L. Muriel"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. L. Muriel (Atalanta), right-footed shot from a free kick. xG 0.03.",
+        "score": {
+          "home": 3,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "ca4c3daa465d6603",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Full-time. Lazio 3-2 Atalanta.",
+        "score": {
+          "home": 3,
+          "away": 2
+        },
+        "important": true
+      }
+    ]
+  },
+  "heatmaps": {
+    "event_id": 312827,
+    "count": 0,
+    "heatmaps": []
+  },
+  "availability": {
+    "event_id": 312827,
+    "status": "finished",
+    "lineup_status": "confirmed",
+    "available": {
+      "stats": true,
+      "lineups": true,
+      "incidents": true,
+      "shotmap": true,
+      "xg": true,
+      "momentum": true,
+      "average_positions": true,
+      "player_stats": true,
+      "prediction": false,
+      "broadcasts": false
+    },
+    "stat_keys": [
+      "accurate_passes",
+      "aerial_duels",
+      "ball_possession",
+      "big_chances",
+      "big_chances_missed",
+      "big_chances_scored",
+      "blocked_shots",
+      "clearances",
+      "corner_kicks",
+      "crosses",
+      "dispossessed",
+      "dribbles",
+      "duels",
+      "expected_goals",
+      "expected_goals_on_target",
+      "final_third_entries",
+      "fouled_in_final_third",
+      "fouls",
+      "free_kicks",
+      "goal_kicks",
+      "goalkeeper_saves",
+      "goals_prevented",
+      "ground_duels",
+      "hit_woodwork",
+      "interceptions",
+      "long_balls",
+      "offsides",
+      "pass_accuracy_pct",
+      "passes",
+      "recoveries",
+      "red_cards",
+      "shots_inside_box",
+      "shots_off_target",
+      "shots_on_target",
+      "shots_outside_box",
+      "tackles",
+      "tackles_won",
+      "through_balls",
+      "throw_ins",
+      "total_saves",
+      "total_shots",
+      "total_tackles",
+      "xg",
+      "yellow_cards"
+    ]
+  },
+  "route_status": {
+    "incidents": "http_ok",
+    "commentary": "http_ok",
+    "heatmaps": "http_ok",
+    "availability": "http_ok"
+  },
+  "event_detail": {
+    "id": 312827,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 70,
+    "home_team": "Lazio",
+    "away_team_id": 71,
+    "away_team": "Atalanta",
+    "home_coach_id": null,
+    "away_coach_id": null,
+    "home_coach": null,
+    "away_coach": null,
+    "referee_id": null,
+    "venue_id": null,
+    "event_date": "2023-10-08T13:00:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 8,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 8",
+    "period": "",
+    "current_minute": 95,
+    "period_started_at": null,
+    "home_score": 3,
+    "away_score": 2,
+    "home_score_ht": 2,
+    "away_score_ht": 1,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "websocket_plus": false,
+  "live_websocket": false,
+  "data_quality_note": "Incidents/commentary are event timelines. Heatmaps are player touch coordinates only. They must not be interpreted as pass or ball-recovery action coordinates."
+}

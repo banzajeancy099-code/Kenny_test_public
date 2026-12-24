@@ -1,0 +1,1442 @@
+{
+  "collection_status": "experimental_raw_capture",
+  "source": "Bzzoiro Football API v2",
+  "event_id": 313020,
+  "season": "2023-24",
+  "collected_at_utc": "2026-12-24T20:55:30.554949+00:00",
+  "fixture": {
+    "id": 313020,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 62,
+    "home_team": "SSC Napoli",
+    "away_team_id": 78,
+    "away_team": "Torino",
+    "home_coach_id": 483,
+    "away_coach_id": 1040,
+    "home_coach": {
+      "id": 483,
+      "name": "Massimiliano Allegri",
+      "short_name": "M. Allegri",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "4-3-3",
+      "pressing_intensity": 0.38,
+      "defensive_line": "mid",
+      "top_styles": [
+        "tiki_taka",
+        "false_9"
+      ]
+    },
+    "away_coach": {
+      "id": 1040,
+      "name": "Ignazio Abate",
+      "short_name": "I. Abate",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-5-2",
+      "pressing_intensity": 0.36,
+      "defensive_line": "mid",
+      "top_styles": [
+        "park_the_bus",
+        "terrorist_fb"
+      ]
+    },
+    "referee_id": 2637,
+    "venue_id": 62,
+    "event_date": "2024-03-08T19:45:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 28,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 28",
+    "period": "",
+    "current_minute": 96,
+    "period_started_at": null,
+    "home_score": 1,
+    "away_score": 1,
+    "home_score_ht": 0,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "incidents": {
+    "event_id": 313020,
+    "incidents": [
+      {
+        "text": "FT",
+        "type": "period",
+        "minute": 90,
+        "is_live": false,
+        "away_score": 1,
+        "home_score": 1
+      },
+      {
+        "type": "substitution",
+        "minute": 90,
+        "is_home": true,
+        "player_in": "J. Lindstrøm",
+        "added_time": 2,
+        "player_out": "S. Lobotka",
+        "player_in_id": 4745,
+        "player_out_id": 1087
+      },
+      {
+        "type": "injuryTime",
+        "length": 6,
+        "minute": 90
+      },
+      {
+        "type": "substitution",
+        "minute": 88,
+        "is_home": false,
+        "player_in": "M. Vojvoda",
+        "added_time": null,
+        "player_out": "K. Linetty",
+        "player_in_id": 2822,
+        "player_out_id": 6566
+      },
+      {
+        "type": "substitution",
+        "minute": 87,
+        "is_home": false,
+        "player_in": "V. Lazaro",
+        "added_time": null,
+        "player_out": "R. Bellanova",
+        "player_in_id": 1848,
+        "player_out_id": 1301
+      },
+      {
+        "type": "substitution",
+        "minute": 79,
+        "is_home": true,
+        "player_in": "M. Olivera",
+        "added_time": null,
+        "player_out": "M. Rui",
+        "player_in_id": 1089,
+        "player_out_id": 119577
+      },
+      {
+        "type": "substitution",
+        "minute": 76,
+        "is_home": false,
+        "player_in": "S. Sazonov",
+        "added_time": null,
+        "player_out": "K. Djidji",
+        "player_in_id": 5674,
+        "player_out_id": 119077
+      },
+      {
+        "type": "substitution",
+        "minute": 67,
+        "is_home": true,
+        "player_in": "H. J. Traorè",
+        "added_time": null,
+        "player_out": "P. Zieliński",
+        "player_in_id": 4749,
+        "player_out_id": 1689
+      },
+      {
+        "type": "substitution",
+        "minute": 67,
+        "is_home": true,
+        "player_in": "G. Raspadori",
+        "added_time": null,
+        "player_out": "M. Politano",
+        "player_in_id": 782,
+        "player_out_id": 1093
+      },
+      {
+        "type": "goal",
+        "minute": 64,
+        "player": "A. Sanabria",
+        "is_home": false,
+        "goal_type": "regular",
+        "player_id": 983,
+        "added_time": null,
+        "away_score": 1,
+        "home_score": 1
+      },
+      {
+        "type": "substitution",
+        "minute": 63,
+        "is_home": false,
+        "player_in": "A. Sanabria",
+        "added_time": null,
+        "player_out": "P. Pellegri",
+        "player_in_id": 983,
+        "player_out_id": 27358
+      },
+      {
+        "type": "goal",
+        "assist": "M. Rui",
+        "minute": 61,
+        "player": "K. Kvaratskhelia",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 2252,
+        "added_time": null,
+        "away_score": 0,
+        "home_score": 1
+      },
+      {
+        "text": "HT",
+        "type": "period",
+        "minute": 45,
+        "is_live": false,
+        "away_score": 0,
+        "home_score": 0
+      },
+      {
+        "type": "card",
+        "minute": 45,
+        "player": "A. Buongiorno",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 1085,
+        "added_time": 3
+      },
+      {
+        "type": "injuryTime",
+        "length": 3,
+        "minute": 45
+      },
+      {
+        "type": "card",
+        "minute": 39,
+        "player": "J. Jesus",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 1100,
+        "added_time": null
+      },
+      {
+        "type": "card",
+        "minute": 36,
+        "player": "V. Osimhen",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 4216,
+        "added_time": null
+      },
+      {
+        "type": "card",
+        "minute": 31,
+        "player": "D. Zapata",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 1845,
+        "added_time": null
+      }
+    ]
+  },
+  "commentary": {
+    "event_id": 313020,
+    "status": "finished",
+    "has_play_by_play": false,
+    "commentary": [
+      {
+        "id": "275ba4d537711c8f",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Kick-off: SSC Napoli vs Torino.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "06a3a87ad79bdd02",
+        "period": 1,
+        "minute": 5,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1093,
+          "name": "M. Politano"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. M. Politano (SSC Napoli), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "0217b7b28a73f51e",
+        "period": 1,
+        "minute": 14,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 2252,
+          "name": "K. Kvaratskhelia"
+        },
+        "related_player": null,
+        "text": "Attempt saved. K. Kvaratskhelia (SSC Napoli), right-footed shot. xG 0.15.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "5b824e7a4f54921f",
+        "period": 1,
+        "minute": 15,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 4216,
+          "name": "V. Osimhen"
+        },
+        "related_player": null,
+        "text": "Attempt missed. V. Osimhen (SSC Napoli), header from a corner. xG 0.11.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8b3f1383e9aa00c0",
+        "period": 1,
+        "minute": 24,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 4216,
+          "name": "V. Osimhen"
+        },
+        "related_player": null,
+        "text": "Attempt missed. V. Osimhen (SSC Napoli), header. xG 0.23.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "a8a566738ffd763a",
+        "period": 1,
+        "minute": 28,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 1845,
+          "name": "D. Zapata"
+        },
+        "related_player": null,
+        "text": "Attempt saved. D. Zapata (Torino), right-footed shot. xG 0.07.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "034657885d513bfb",
+        "period": 1,
+        "minute": 29,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 1845,
+          "name": "D. Zapata"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. D. Zapata (Torino), header from a corner. xG 0.08.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "eaff5cfa882fb0eb",
+        "period": 1,
+        "minute": 31,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 1845,
+          "name": "D. Zapata"
+        },
+        "related_player": null,
+        "text": "Yellow card for D. Zapata (Torino) for foul.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "beaa2af1a9d32a45",
+        "period": 1,
+        "minute": 36,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 4216,
+          "name": "V. Osimhen"
+        },
+        "related_player": null,
+        "text": "Yellow card for V. Osimhen (SSC Napoli) for foul.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "57c62531d9861c62",
+        "period": 1,
+        "minute": 39,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 1100,
+          "name": "J. Jesus"
+        },
+        "related_player": null,
+        "text": "Yellow card for J. Jesus (SSC Napoli) for foul.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "82e252368c2c7a57",
+        "period": 1,
+        "minute": 41,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2252,
+          "name": "K. Kvaratskhelia"
+        },
+        "related_player": null,
+        "text": "Attempt missed. K. Kvaratskhelia (SSC Napoli), right-footed shot on the counter. xG 0.01.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "c3ac6ce982f9e7bd",
+        "period": 1,
+        "minute": 41,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 1085,
+          "name": "A. Buongiorno"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Buongiorno (Torino), header from a corner. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "6904f4ab5a582210",
+        "period": 1,
+        "minute": 41,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 1582,
+          "name": "R. Rodríguez"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. R. Rodríguez (Torino), left-footed shot from a free kick. xG 0.06.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "69625fc7d6dc3717",
+        "period": 1,
+        "minute": 43,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 2252,
+          "name": "K. Kvaratskhelia"
+        },
+        "related_player": null,
+        "text": "Attempt saved. K. Kvaratskhelia (SSC Napoli), header. xG 0.06.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ffddcfd30f870d8a",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "3 minutes of added time.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "85e4d5398c997060",
+        "period": 1,
+        "minute": 45,
+        "added_time": 3,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 1085,
+          "name": "A. Buongiorno"
+        },
+        "related_player": null,
+        "text": "Yellow card for A. Buongiorno (Torino) for foul.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8f22f83fcdb42d35",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Half-time. SSC Napoli 0-0 Torino.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f4fc89adb0ae903e",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "The second half is under way.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "6da379aa6935c1a6",
+        "period": 2,
+        "minute": 51,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 1093,
+          "name": "M. Politano"
+        },
+        "related_player": null,
+        "text": "Attempt saved. M. Politano (SSC Napoli), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "45e7b7410180c9df",
+        "period": 2,
+        "minute": 55,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 1845,
+          "name": "D. Zapata"
+        },
+        "related_player": null,
+        "text": "Attempt missed. D. Zapata (Torino), header from a corner. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ef6e44b4cc03dade",
+        "period": 2,
+        "minute": 56,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 1582,
+          "name": "R. Rodríguez"
+        },
+        "related_player": null,
+        "text": "Attempt missed. R. Rodríguez (Torino), left-footed shot. xG 0.01.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "70a827901fdf3f12",
+        "period": 2,
+        "minute": 60,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 1841,
+          "name": "G. Gineitis"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. G. Gineitis (Torino), left-footed shot. xG 0.05.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "1a449cda7276ee01",
+        "period": 2,
+        "minute": 61,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 2252,
+          "name": "K. Kvaratskhelia"
+        },
+        "related_player": {
+          "id": 119577,
+          "name": "M. Rui"
+        },
+        "text": "Goal! SSC Napoli 1-0 Torino. K. Kvaratskhelia (SSC Napoli) scores, assisted by M. Rui.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "933dd4ea66caa747",
+        "period": 2,
+        "minute": 63,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 27358,
+          "name": "P. Pellegri"
+        },
+        "related_player": {
+          "id": 983,
+          "name": "A. Sanabria"
+        },
+        "text": "Substitution, Torino: A. Sanabria comes on for P. Pellegri.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f44d6a9648570f9a",
+        "period": 2,
+        "minute": 64,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "away",
+        "player": {
+          "id": 983,
+          "name": "A. Sanabria"
+        },
+        "related_player": null,
+        "text": "Goal! SSC Napoli 1-1 Torino. A. Sanabria (Torino) scores.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "16b2c1edb59a907d",
+        "period": 2,
+        "minute": 64,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 983,
+          "name": "A. Sanabria"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Sanabria (Torino), right-footed shot from a corner. xG 0.31.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "ad187f1c35212108",
+        "period": 2,
+        "minute": 64,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 1845,
+          "name": "D. Zapata"
+        },
+        "related_player": null,
+        "text": "Attempt missed. D. Zapata (Torino), header from a corner. xG 0.12.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "75d7ef78c4c61b01",
+        "period": 2,
+        "minute": 67,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1689,
+          "name": "P. Zieliński"
+        },
+        "related_player": {
+          "id": 4749,
+          "name": "H. J. Traorè"
+        },
+        "text": "Substitution, SSC Napoli: H. J. Traorè comes on for P. Zieliński.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "0705c0cd14228036",
+        "period": 2,
+        "minute": 67,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1093,
+          "name": "M. Politano"
+        },
+        "related_player": {
+          "id": 782,
+          "name": "G. Raspadori"
+        },
+        "text": "Substitution, SSC Napoli: G. Raspadori comes on for M. Politano.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "e01bf0c8081576e3",
+        "period": 2,
+        "minute": 76,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 119077,
+          "name": "K. Djidji"
+        },
+        "related_player": {
+          "id": 5674,
+          "name": "S. Sazonov"
+        },
+        "text": "Substitution, Torino: S. Sazonov comes on for K. Djidji.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "c72e2206ea53189e",
+        "period": 2,
+        "minute": 76,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 782,
+          "name": "G. Raspadori"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. G. Raspadori (SSC Napoli), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "1106e2e252061f23",
+        "period": 2,
+        "minute": 77,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 1100,
+          "name": "J. Jesus"
+        },
+        "related_player": null,
+        "text": "Attempt saved. J. Jesus (SSC Napoli), header from a corner. xG 0.06.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "95f86bedb8fe6952",
+        "period": 2,
+        "minute": 77,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 4216,
+          "name": "V. Osimhen"
+        },
+        "related_player": null,
+        "text": "Attempt saved. V. Osimhen (SSC Napoli), right-footed shot from a corner. xG 0.04.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "428fdc5afdcfb26e",
+        "period": 2,
+        "minute": 79,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 119577,
+          "name": "M. Rui"
+        },
+        "related_player": {
+          "id": 1089,
+          "name": "M. Olivera"
+        },
+        "text": "Substitution, SSC Napoli: M. Olivera comes on for M. Rui.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "824808b0b3004ce8",
+        "period": 2,
+        "minute": 81,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 1301,
+          "name": "R. Bellanova"
+        },
+        "related_player": null,
+        "text": "Attempt missed. R. Bellanova (Torino), right-footed shot on the counter. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "b9e7653f3b7a55b0",
+        "period": 2,
+        "minute": 82,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 4749,
+          "name": "H. Traoré"
+        },
+        "related_player": null,
+        "text": "Attempt saved. H. Traoré (SSC Napoli), right-footed shot. xG 0.01.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "f6842d1ec53a4c4a",
+        "period": 2,
+        "minute": 83,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 2252,
+          "name": "K. Kvaratskhelia"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. K. Kvaratskhelia (SSC Napoli), left-footed shot. xG 0.04.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "692298ffbde17087",
+        "period": 2,
+        "minute": 84,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1089,
+          "name": "M. Olivera"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Olivera (SSC Napoli), header from a corner. xG 0.05.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "dc1b8f45e18d515e",
+        "period": 2,
+        "minute": 84,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2590,
+          "name": "L. Østigård"
+        },
+        "related_player": null,
+        "text": "Attempt missed. L. Østigård (SSC Napoli), header from a corner. xG 0.05.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "8a18e85c37173cdc",
+        "period": 2,
+        "minute": 86,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 2252,
+          "name": "K. Kvaratskhelia"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. K. Kvaratskhelia (SSC Napoli), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "2cc7db4c6a6f5f65",
+        "period": 2,
+        "minute": 86,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 2252,
+          "name": "K. Kvaratskhelia"
+        },
+        "related_player": null,
+        "text": "Attempt saved. K. Kvaratskhelia (SSC Napoli), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "a6046b74dbe65b15",
+        "period": 2,
+        "minute": 87,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1301,
+          "name": "R. Bellanova"
+        },
+        "related_player": {
+          "id": 1848,
+          "name": "V. Lazaro"
+        },
+        "text": "Substitution, Torino: V. Lazaro comes on for R. Bellanova.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "b1e4d68fe9488fea",
+        "period": 2,
+        "minute": 87,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1086,
+          "name": "G. Di Lorenzo"
+        },
+        "related_player": null,
+        "text": "Attempt missed. G. Di Lorenzo (SSC Napoli), header from a corner. xG 0.13.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "c9ad1d43d99c6326",
+        "period": 2,
+        "minute": 88,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 6566,
+          "name": "K. Linetty"
+        },
+        "related_player": {
+          "id": 2822,
+          "name": "M. Vojvoda"
+        },
+        "text": "Substitution, Torino: M. Vojvoda comes on for K. Linetty.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "0624cf7d984ed82e",
+        "period": 2,
+        "minute": 89,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 782,
+          "name": "G. Raspadori"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. G. Raspadori (SSC Napoli), right-footed shot from a corner. xG 0.01.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "d48cecdd027b4953",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "6 minutes of added time.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "7b80f120223a5901",
+        "period": 2,
+        "minute": 90,
+        "added_time": 2,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1087,
+          "name": "S. Lobotka"
+        },
+        "related_player": {
+          "id": 4745,
+          "name": "J. Lindstrøm"
+        },
+        "text": "Substitution, SSC Napoli: J. Lindstrøm comes on for S. Lobotka.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "cc41d45c1a82d11a",
+        "period": 2,
+        "minute": 90,
+        "added_time": 2,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1086,
+          "name": "G. Di Lorenzo"
+        },
+        "related_player": null,
+        "text": "Attempt missed. G. Di Lorenzo (SSC Napoli), header. xG 0.08.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "21ea8d1cca6c1802",
+        "period": 2,
+        "minute": 90,
+        "added_time": 3,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2252,
+          "name": "K. Kvaratskhelia"
+        },
+        "related_player": null,
+        "text": "Attempt missed. K. Kvaratskhelia (SSC Napoli), right-footed shot. xG 0.03.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "471e1462c473ff2d",
+        "period": 2,
+        "minute": 90,
+        "added_time": 5,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 4216,
+          "name": "V. Osimhen"
+        },
+        "related_player": null,
+        "text": "Attempt missed. V. Osimhen (SSC Napoli), header from a corner. xG 0.06.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "ca4c3daa465d6603",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Full-time. SSC Napoli 1-1 Torino.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": true
+      }
+    ]
+  },
+  "heatmaps": {
+    "event_id": 313020,
+    "count": 0,
+    "heatmaps": []
+  },
+  "availability": {
+    "event_id": 313020,
+    "status": "finished",
+    "lineup_status": "confirmed",
+    "available": {
+      "stats": true,
+      "lineups": true,
+      "incidents": true,
+      "shotmap": true,
+      "xg": true,
+      "momentum": true,
+      "average_positions": true,
+      "player_stats": true,
+      "prediction": false,
+      "broadcasts": false
+    },
+    "stat_keys": [
+      "accurate_passes",
+      "aerial_duels",
+      "ball_possession",
+      "big_chances",
+      "big_chances_missed",
+      "big_chances_scored",
+      "blocked_shots",
+      "clearances",
+      "corner_kicks",
+      "crosses",
+      "dispossessed",
+      "dribbles",
+      "duels",
+      "expected_goals",
+      "expected_goals_on_target",
+      "final_third_entries",
+      "fouled_in_final_third",
+      "fouls",
+      "free_kicks",
+      "goal_kicks",
+      "goalkeeper_saves",
+      "goals_prevented",
+      "ground_duels",
+      "interceptions",
+      "long_balls",
+      "offsides",
+      "pass_accuracy_pct",
+      "passes",
+      "recoveries",
+      "red_cards",
+      "shots_inside_box",
+      "shots_off_target",
+      "shots_on_target",
+      "shots_outside_box",
+      "tackles",
+      "tackles_won",
+      "throw_ins",
+      "total_saves",
+      "total_shots",
+      "total_tackles",
+      "xg",
+      "yellow_cards"
+    ]
+  },
+  "route_status": {
+    "incidents": "http_ok",
+    "commentary": "http_ok",
+    "heatmaps": "http_ok",
+    "availability": "http_ok"
+  },
+  "event_detail": {
+    "id": 313020,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 62,
+    "home_team": "SSC Napoli",
+    "away_team_id": 78,
+    "away_team": "Torino",
+    "home_coach_id": 483,
+    "away_coach_id": 1040,
+    "home_coach": {
+      "id": 483,
+      "name": "Massimiliano Allegri",
+      "short_name": "M. Allegri",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "4-3-3",
+      "pressing_intensity": 0.38,
+      "defensive_line": "mid",
+      "top_styles": [
+        "tiki_taka",
+        "false_9"
+      ]
+    },
+    "away_coach": {
+      "id": 1040,
+      "name": "Ignazio Abate",
+      "short_name": "I. Abate",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-5-2",
+      "pressing_intensity": 0.36,
+      "defensive_line": "mid",
+      "top_styles": [
+        "park_the_bus",
+        "terrorist_fb"
+      ]
+    },
+    "referee_id": 2637,
+    "venue_id": 62,
+    "event_date": "2024-03-08T19:45:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 28,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 28",
+    "period": "",
+    "current_minute": 96,
+    "period_started_at": null,
+    "home_score": 1,
+    "away_score": 1,
+    "home_score_ht": 0,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "websocket_plus": false,
+  "live_websocket": false,
+  "data_quality_note": "Incidents/commentary are event timelines. Heatmaps are player touch coordinates only. They must not be interpreted as pass or ball-recovery action coordinates."
+}

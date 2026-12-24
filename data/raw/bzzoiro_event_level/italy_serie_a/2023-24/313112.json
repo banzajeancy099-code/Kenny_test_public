@@ -1,0 +1,1295 @@
+{
+  "collection_status": "experimental_raw_capture",
+  "source": "Bzzoiro Football API v2",
+  "event_id": 313112,
+  "season": "2023-24",
+  "collected_at_utc": "2026-12-24T21:00:47.375283+00:00",
+  "fixture": {
+    "id": 313112,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 78,
+    "home_team": "Torino",
+    "away_team_id": 63,
+    "away_team": "AC Milan",
+    "home_coach_id": 1040,
+    "away_coach_id": 1813,
+    "home_coach": {
+      "id": 1040,
+      "name": "Ignazio Abate",
+      "short_name": "I. Abate",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-5-2",
+      "pressing_intensity": 0.36,
+      "defensive_line": "mid",
+      "top_styles": [
+        "park_the_bus",
+        "terrorist_fb"
+      ]
+    },
+    "away_coach": {
+      "id": 1813,
+      "name": "Rúben Amorim",
+      "short_name": "R. Amorim",
+      "country": "Portugal",
+      "tactical_profile": "attacking",
+      "preferred_formation": "3-4-2-1",
+      "pressing_intensity": 0.443,
+      "defensive_line": "mid",
+      "top_styles": [
+        "tiki_taka",
+        "false_9"
+      ]
+    },
+    "referee_id": 2399,
+    "venue_id": 76,
+    "event_date": "2024-05-18T18:45:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 37,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 37",
+    "period": "",
+    "current_minute": 94,
+    "period_started_at": null,
+    "home_score": 3,
+    "away_score": 1,
+    "home_score_ht": 2,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "incidents": {
+    "event_id": 313112,
+    "incidents": [
+      {
+        "text": "FT",
+        "type": "period",
+        "minute": 90,
+        "is_live": false,
+        "away_score": 1,
+        "home_score": 3
+      },
+      {
+        "type": "card",
+        "minute": 90,
+        "player": "S. Ricci",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 1999,
+        "added_time": 5
+      },
+      {
+        "type": "injuryTime",
+        "length": 4,
+        "minute": 90
+      },
+      {
+        "type": "substitution",
+        "minute": 80,
+        "is_home": true,
+        "player_in": "M. Lovato",
+        "added_time": null,
+        "player_out": "A. Buongiorno",
+        "player_in_id": 27380,
+        "player_out_id": 1085
+      },
+      {
+        "type": "substitution",
+        "minute": 77,
+        "is_home": false,
+        "player_in": "T. Pobega",
+        "added_time": null,
+        "player_out": "I. Bennacer",
+        "player_in_id": 951,
+        "player_out_id": 15418
+      },
+      {
+        "type": "substitution",
+        "minute": 77,
+        "is_home": false,
+        "player_in": "O. Giroud",
+        "added_time": null,
+        "player_out": "Y. Musah",
+        "player_in_id": 1455,
+        "player_out_id": 1316
+      },
+      {
+        "type": "card",
+        "minute": 77,
+        "player": "F. Tomori",
+        "reason": "Argument",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 1988,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 74,
+        "is_home": true,
+        "player_in": "V. Lazaro",
+        "added_time": null,
+        "player_out": "R. Bellanova",
+        "player_in_id": 1848,
+        "player_out_id": 1301
+      },
+      {
+        "type": "substitution",
+        "minute": 74,
+        "is_home": true,
+        "player_in": "A. Sanabria",
+        "added_time": null,
+        "player_out": "P. Pellegri",
+        "player_in_id": 983,
+        "player_out_id": 27358
+      },
+      {
+        "type": "substitution",
+        "minute": 65,
+        "is_home": false,
+        "player_in": "A. Florenzi",
+        "added_time": null,
+        "player_out": "F. Terracciano",
+        "player_in_id": 98906,
+        "player_out_id": 971
+      },
+      {
+        "type": "substitution",
+        "minute": 61,
+        "is_home": true,
+        "player_in": "M. Vojvoda",
+        "added_time": null,
+        "player_out": "R. Rodríguez",
+        "player_in_id": 2822,
+        "player_out_id": 1582
+      },
+      {
+        "type": "substitution",
+        "minute": 61,
+        "is_home": false,
+        "player_in": "R. Leão",
+        "added_time": null,
+        "player_out": "N. Okafor",
+        "player_in_id": 1997,
+        "player_out_id": 374
+      },
+      {
+        "type": "goal",
+        "minute": 55,
+        "player": "I. Bennacer",
+        "is_home": false,
+        "goal_type": "penalty",
+        "player_id": 15418,
+        "added_time": null,
+        "away_score": 1,
+        "home_score": 3
+      },
+      {
+        "type": "goal",
+        "assist": "P. Pellegri",
+        "minute": 46,
+        "player": "R. Rodríguez",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 1582,
+        "added_time": null,
+        "away_score": 0,
+        "home_score": 3
+      },
+      {
+        "text": "HT",
+        "type": "period",
+        "minute": 45,
+        "is_live": false,
+        "away_score": 0,
+        "home_score": 2
+      },
+      {
+        "type": "injuryTime",
+        "length": 2,
+        "minute": 45
+      },
+      {
+        "type": "goal",
+        "assist": "R. Bellanova",
+        "minute": 40,
+        "player": "I. Ilić",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 4079,
+        "added_time": null,
+        "away_score": 0,
+        "home_score": 2
+      },
+      {
+        "type": "goal",
+        "assist": "R. Rodríguez",
+        "minute": 26,
+        "player": "D. Zapata",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 1845,
+        "added_time": null,
+        "away_score": 0,
+        "home_score": 1
+      }
+    ]
+  },
+  "commentary": {
+    "event_id": 313112,
+    "status": "finished",
+    "has_play_by_play": false,
+    "commentary": [
+      {
+        "id": "275ba4d537711c8f",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Kick-off: Torino vs AC Milan.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "9c6f8ebe16388fe5",
+        "period": 1,
+        "minute": 5,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 4079,
+          "name": "I. Ilić"
+        },
+        "related_player": null,
+        "text": "Attempt missed. I. Ilić (Torino), left-footed shot from a set piece. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "e88b2aa315c3f1c9",
+        "period": 1,
+        "minute": 5,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 4079,
+          "name": "I. Ilić"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. I. Ilić (Torino), left-footed shot from a free kick. xG 0.06.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d23b38935b74990b",
+        "period": 1,
+        "minute": 8,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 3820,
+          "name": "C. Pulišić"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. C. Pulišić (AC Milan), right-footed shot. xG 0.05.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "68f80f5c83a3902e",
+        "period": 1,
+        "minute": 19,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1835,
+          "name": "A. Tameze"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Tameze (Torino), right-footed shot from a set piece. xG 0.27.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "c3600ccfcae46c49",
+        "period": 1,
+        "minute": 25,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 374,
+          "name": "N. Okafor"
+        },
+        "related_player": null,
+        "text": "Attempt missed. N. Okafor (AC Milan), right-footed shot. xG 0.05.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "48cbb1bfe556dc35",
+        "period": 1,
+        "minute": 26,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 1845,
+          "name": "D. Zapata"
+        },
+        "related_player": {
+          "id": 1582,
+          "name": "R. Rodríguez"
+        },
+        "text": "Goal! Torino 1-0 AC Milan. D. Zapata (Torino) scores, assisted by R. Rodríguez.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "56404f3026aef93a",
+        "period": 1,
+        "minute": 33,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 3820,
+          "name": "C. Pulišić"
+        },
+        "related_player": null,
+        "text": "Attempt missed. C. Pulišić (AC Milan), header. xG 0.09.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "a0f6131992c35f3c",
+        "period": 1,
+        "minute": 40,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 4079,
+          "name": "I. Ilić"
+        },
+        "related_player": {
+          "id": 1301,
+          "name": "R. Bellanova"
+        },
+        "text": "Goal! Torino 2-0 AC Milan. I. Ilić (Torino) scores, assisted by R. Bellanova.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "4ac7a7feecfb2083",
+        "period": 1,
+        "minute": 42,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 3820,
+          "name": "C. Pulišić"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. C. Pulišić (AC Milan), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "17cff8e4f4ef54a5",
+        "period": 1,
+        "minute": 43,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 1316,
+          "name": "Y. Musah"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. Y. Musah (AC Milan), right-footed shot from a corner. xG 0.01.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "4b1cf395c81ec065",
+        "period": 1,
+        "minute": 44,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 1301,
+          "name": "R. Bellanova"
+        },
+        "related_player": null,
+        "text": "Attempt saved. R. Bellanova (Torino), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ffddcfd30f870d8a",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "2 minutes of added time.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8f22f83fcdb42d35",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Half-time. Torino 2-0 AC Milan.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f4fc89adb0ae903e",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "The second half is under way.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "4a48f7119c5c5963",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 1582,
+          "name": "R. Rodríguez"
+        },
+        "related_player": {
+          "id": 27358,
+          "name": "P. Pellegri"
+        },
+        "text": "Goal! Torino 3-0 AC Milan. R. Rodríguez (Torino) scores, assisted by P. Pellegri.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "ff9934e2877fa88a",
+        "period": 2,
+        "minute": 50,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 11376,
+          "name": "L. Jović"
+        },
+        "related_player": null,
+        "text": "Attempt saved. L. Jović (AC Milan), right-footed shot. xG 0.17.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "1c042178f77ed72c",
+        "period": 2,
+        "minute": 52,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 850,
+          "name": "T. Reijnders"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. T. Reijnders (AC Milan), left-footed shot. xG 0.04.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "6405b0403ac3ffc1",
+        "period": 2,
+        "minute": 55,
+        "added_time": null,
+        "second": null,
+        "type": "penalty_goal",
+        "team": "away",
+        "player": {
+          "id": 15418,
+          "name": "I. Bennacer"
+        },
+        "related_player": null,
+        "text": "Goal! Torino 3-1 AC Milan. I. Bennacer (AC Milan) converts the penalty.",
+        "score": {
+          "home": 3,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "ee50f655a14fca3f",
+        "period": 2,
+        "minute": 56,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 374,
+          "name": "N. Okafor"
+        },
+        "related_player": null,
+        "text": "Attempt missed. N. Okafor (AC Milan), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 3,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "e1ba3de92154fbfd",
+        "period": 2,
+        "minute": 59,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 1845,
+          "name": "D. Zapata"
+        },
+        "related_player": null,
+        "text": "Attempt saved. D. Zapata (Torino), header from a corner. xG 0.02.",
+        "score": {
+          "home": 3,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "5cb28c73fe99b469",
+        "period": 2,
+        "minute": 60,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 11376,
+          "name": "L. Jović"
+        },
+        "related_player": null,
+        "text": "Attempt missed. L. Jović (AC Milan), right-footed shot from a corner. xG 0.09.",
+        "score": {
+          "home": 3,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "a203a9e157db5688",
+        "period": 2,
+        "minute": 61,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1582,
+          "name": "R. Rodríguez"
+        },
+        "related_player": {
+          "id": 2822,
+          "name": "M. Vojvoda"
+        },
+        "text": "Substitution, Torino: M. Vojvoda comes on for R. Rodríguez.",
+        "score": {
+          "home": 3,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "ff9135d1c639c859",
+        "period": 2,
+        "minute": 61,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 374,
+          "name": "N. Okafor"
+        },
+        "related_player": {
+          "id": 1997,
+          "name": "R. Leão"
+        },
+        "text": "Substitution, AC Milan: R. Leão comes on for N. Okafor.",
+        "score": {
+          "home": 3,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "c04a5983ee930139",
+        "period": 2,
+        "minute": 62,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 1316,
+          "name": "Y. Musah"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. Y. Musah (AC Milan), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 3,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "d5bf9591169d99e7",
+        "period": 2,
+        "minute": 63,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 2176,
+          "name": "P. Kalulu"
+        },
+        "related_player": null,
+        "text": "Attempt missed. P. Kalulu (AC Milan), header from a corner. xG 0.04.",
+        "score": {
+          "home": 3,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "d5da9dbb6cc716fe",
+        "period": 2,
+        "minute": 65,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 971,
+          "name": "F. Terracciano"
+        },
+        "related_player": {
+          "id": 98906,
+          "name": "A. Florenzi"
+        },
+        "text": "Substitution, AC Milan: A. Florenzi comes on for F. Terracciano.",
+        "score": {
+          "home": 3,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "fedd56834bb172b1",
+        "period": 2,
+        "minute": 67,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 6566,
+          "name": "K. Linetty"
+        },
+        "related_player": null,
+        "text": "Attempt missed. K. Linetty (Torino), right-footed shot. xG 0.03.",
+        "score": {
+          "home": 3,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "39c76adef0c0c0d6",
+        "period": 2,
+        "minute": 71,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 3820,
+          "name": "C. Pulišić"
+        },
+        "related_player": null,
+        "text": "Attempt missed. C. Pulišić (AC Milan), header from a corner. xG 0.17.",
+        "score": {
+          "home": 3,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "0b8405304ad33951",
+        "period": 2,
+        "minute": 74,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1301,
+          "name": "R. Bellanova"
+        },
+        "related_player": {
+          "id": 1848,
+          "name": "V. Lazaro"
+        },
+        "text": "Substitution, Torino: V. Lazaro comes on for R. Bellanova.",
+        "score": {
+          "home": 3,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "4f5ac0371ad1aee1",
+        "period": 2,
+        "minute": 74,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 27358,
+          "name": "P. Pellegri"
+        },
+        "related_player": {
+          "id": 983,
+          "name": "A. Sanabria"
+        },
+        "text": "Substitution, Torino: A. Sanabria comes on for P. Pellegri.",
+        "score": {
+          "home": 3,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "975dedfd2909f55b",
+        "period": 2,
+        "minute": 77,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 15418,
+          "name": "I. Bennacer"
+        },
+        "related_player": {
+          "id": 951,
+          "name": "T. Pobega"
+        },
+        "text": "Substitution, AC Milan: T. Pobega comes on for I. Bennacer.",
+        "score": {
+          "home": 3,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "62732322f7ec80b4",
+        "period": 2,
+        "minute": 77,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1316,
+          "name": "Y. Musah"
+        },
+        "related_player": {
+          "id": 1455,
+          "name": "O. Giroud"
+        },
+        "text": "Substitution, AC Milan: O. Giroud comes on for Y. Musah.",
+        "score": {
+          "home": 3,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "cd027756b269af46",
+        "period": 2,
+        "minute": 77,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 1988,
+          "name": "F. Tomori"
+        },
+        "related_player": null,
+        "text": "Yellow card for F. Tomori (AC Milan) for argument.",
+        "score": {
+          "home": 3,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "b697fc86f958a5c6",
+        "period": 2,
+        "minute": 80,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1085,
+          "name": "A. Buongiorno"
+        },
+        "related_player": {
+          "id": 27380,
+          "name": "M. Lovato"
+        },
+        "text": "Substitution, Torino: M. Lovato comes on for A. Buongiorno.",
+        "score": {
+          "home": 3,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "2ed9e9cf8061cb6b",
+        "period": 2,
+        "minute": 83,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 1455,
+          "name": "O. Giroud"
+        },
+        "related_player": null,
+        "text": "Attempt missed. O. Giroud (AC Milan), header from a corner. xG 0.01.",
+        "score": {
+          "home": 3,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "285c195712207dfa",
+        "period": 2,
+        "minute": 85,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1848,
+          "name": "V. Lazaro"
+        },
+        "related_player": null,
+        "text": "Attempt missed. V. Lazaro (Torino), right-footed shot from a free kick. xG 0.07.",
+        "score": {
+          "home": 3,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "21a2437e3d678732",
+        "period": 2,
+        "minute": 87,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 1997,
+          "name": "R. Leão"
+        },
+        "related_player": null,
+        "text": "Attempt saved. R. Leão (AC Milan), right-footed shot on the counter. xG 0.36.",
+        "score": {
+          "home": 3,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "561e883400253426",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 850,
+          "name": "T. Reijnders"
+        },
+        "related_player": null,
+        "text": "Attempt saved. T. Reijnders (AC Milan), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 3,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "d48cecdd027b4953",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "4 minutes of added time.",
+        "score": {
+          "home": 3,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "c763500f1abaa9df",
+        "period": 2,
+        "minute": 90,
+        "added_time": 1,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 6566,
+          "name": "K. Linetty"
+        },
+        "related_player": null,
+        "text": "Attempt missed. K. Linetty (Torino), right-footed shot. xG 0.10.",
+        "score": {
+          "home": 3,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "d3f960424f96bb21",
+        "period": 2,
+        "minute": 90,
+        "added_time": 5,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 1999,
+          "name": "S. Ricci"
+        },
+        "related_player": null,
+        "text": "Yellow card for S. Ricci (Torino) for foul.",
+        "score": {
+          "home": 3,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "ca4c3daa465d6603",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Full-time. Torino 3-1 AC Milan.",
+        "score": {
+          "home": 3,
+          "away": 1
+        },
+        "important": true
+      }
+    ]
+  },
+  "heatmaps": {
+    "event_id": 313112,
+    "count": 0,
+    "heatmaps": []
+  },
+  "availability": {
+    "event_id": 313112,
+    "status": "finished",
+    "lineup_status": "confirmed",
+    "available": {
+      "stats": true,
+      "lineups": true,
+      "incidents": true,
+      "shotmap": true,
+      "xg": true,
+      "momentum": true,
+      "average_positions": true,
+      "player_stats": true,
+      "prediction": false,
+      "broadcasts": false
+    },
+    "stat_keys": [
+      "accurate_passes",
+      "aerial_duels",
+      "ball_possession",
+      "big_chances",
+      "big_chances_scored",
+      "big_saves",
+      "blocked_shots",
+      "clearances",
+      "corner_kicks",
+      "crosses",
+      "dispossessed",
+      "dribbles",
+      "duels",
+      "expected_goals",
+      "expected_goals_on_target",
+      "final_third_entries",
+      "final_third_phase",
+      "fouled_in_final_third",
+      "fouls",
+      "free_kicks",
+      "goal_kicks",
+      "goalkeeper_saves",
+      "goals_prevented",
+      "ground_duels",
+      "interceptions",
+      "long_balls",
+      "offsides",
+      "pass_accuracy_pct",
+      "passes",
+      "recoveries",
+      "red_cards",
+      "shots_inside_box",
+      "shots_off_target",
+      "shots_on_target",
+      "shots_outside_box",
+      "tackles",
+      "tackles_won",
+      "through_balls",
+      "throw_ins",
+      "total_saves",
+      "total_shots",
+      "total_tackles",
+      "touches_in_penalty_area",
+      "xg",
+      "yellow_cards"
+    ]
+  },
+  "route_status": {
+    "incidents": "http_ok",
+    "commentary": "http_ok",
+    "heatmaps": "http_ok",
+    "availability": "http_ok"
+  },
+  "event_detail": {
+    "id": 313112,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 78,
+    "home_team": "Torino",
+    "away_team_id": 63,
+    "away_team": "AC Milan",
+    "home_coach_id": 1040,
+    "away_coach_id": 1813,
+    "home_coach": {
+      "id": 1040,
+      "name": "Ignazio Abate",
+      "short_name": "I. Abate",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-5-2",
+      "pressing_intensity": 0.36,
+      "defensive_line": "mid",
+      "top_styles": [
+        "park_the_bus",
+        "terrorist_fb"
+      ]
+    },
+    "away_coach": {
+      "id": 1813,
+      "name": "Rúben Amorim",
+      "short_name": "R. Amorim",
+      "country": "Portugal",
+      "tactical_profile": "attacking",
+      "preferred_formation": "3-4-2-1",
+      "pressing_intensity": 0.443,
+      "defensive_line": "mid",
+      "top_styles": [
+        "tiki_taka",
+        "false_9"
+      ]
+    },
+    "referee_id": 2399,
+    "venue_id": 76,
+    "event_date": "2024-05-18T18:45:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 37,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 37",
+    "period": "",
+    "current_minute": 94,
+    "period_started_at": null,
+    "home_score": 3,
+    "away_score": 1,
+    "home_score_ht": 2,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "websocket_plus": false,
+  "live_websocket": false,
+  "data_quality_note": "Incidents/commentary are event timelines. Heatmaps are player touch coordinates only. They must not be interpreted as pass or ball-recovery action coordinates."
+}

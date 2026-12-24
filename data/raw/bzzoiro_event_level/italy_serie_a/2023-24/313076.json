@@ -1,0 +1,1231 @@
+{
+  "collection_status": "experimental_raw_capture",
+  "source": "Bzzoiro Football API v2",
+  "event_id": 313076,
+  "season": "2023-24",
+  "collected_at_utc": "2026-12-24T20:58:44.096849+00:00",
+  "fixture": {
+    "id": 313076,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 1284,
+    "home_team": "Salernitana",
+    "away_team_id": 68,
+    "away_team": "Fiorentina",
+    "home_coach_id": 4677,
+    "away_coach_id": 278,
+    "home_coach": {
+      "id": 4677,
+      "name": "Vito di Bari",
+      "short_name": "V. d. Bari",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-4-2-1",
+      "pressing_intensity": 0.465,
+      "defensive_line": "high",
+      "top_styles": [
+        "cross_pray",
+        "wing_play"
+      ]
+    },
+    "away_coach": {
+      "id": 278,
+      "name": "Paolo Vanoli",
+      "short_name": "P. Vanoli",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "4-3-3",
+      "pressing_intensity": 0.419,
+      "defensive_line": "high",
+      "top_styles": [
+        "ball_dominant",
+        "total_football"
+      ]
+    },
+    "referee_id": 2384,
+    "venue_id": 749,
+    "event_date": "2024-04-21T16:00:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 33,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 33",
+    "period": "",
+    "current_minute": 95,
+    "period_started_at": null,
+    "home_score": 0,
+    "away_score": 2,
+    "home_score_ht": 0,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "incidents": {
+    "event_id": 313076,
+    "incidents": [
+      {
+        "text": "FT",
+        "type": "period",
+        "minute": 90,
+        "is_live": false,
+        "away_score": 2,
+        "home_score": 0
+      },
+      {
+        "type": "goal",
+        "assist": "R. Mandragora",
+        "minute": 90,
+        "player": "J. Ikoné",
+        "is_home": false,
+        "goal_type": "regular",
+        "player_id": 2085,
+        "added_time": 5,
+        "away_score": 2,
+        "home_score": 0
+      },
+      {
+        "type": "injuryTime",
+        "length": 5,
+        "minute": 90
+      },
+      {
+        "type": "substitution",
+        "minute": 87,
+        "is_home": false,
+        "player_in": "N. Milenković",
+        "added_time": null,
+        "player_out": "A. Barák",
+        "player_in_id": 544,
+        "player_out_id": 29265
+      },
+      {
+        "type": "substitution",
+        "minute": 84,
+        "is_home": true,
+        "player_in": "Simy",
+        "added_time": null,
+        "player_out": "T. Bašić",
+        "player_in_id": 116368,
+        "player_out_id": 2013
+      },
+      {
+        "type": "substitution",
+        "minute": 84,
+        "is_home": true,
+        "player_in": "A. Zanoli",
+        "added_time": null,
+        "player_out": "J. Sambia",
+        "player_in_id": 2566,
+        "player_out_id": 59872
+      },
+      {
+        "type": "substitution",
+        "minute": 82,
+        "is_home": false,
+        "player_in": "D. Faraoni",
+        "added_time": null,
+        "player_out": "M. Kayode",
+        "player_in_id": 28842,
+        "player_out_id": 463
+      },
+      {
+        "type": "substitution",
+        "minute": 82,
+        "is_home": false,
+        "player_in": "R. Mandragora",
+        "added_time": null,
+        "player_out": "A. Duncan",
+        "player_in_id": 1327,
+        "player_out_id": 29734
+      },
+      {
+        "type": "goal",
+        "assist": "L. Ranieri",
+        "minute": 80,
+        "player": "C. Kouamé",
+        "is_home": false,
+        "goal_type": "regular",
+        "player_id": 1342,
+        "added_time": null,
+        "away_score": 1,
+        "home_score": 0
+      },
+      {
+        "type": "card",
+        "minute": 77,
+        "player": "L. Martinez Quarta",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 16871,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 70,
+        "is_home": false,
+        "player_in": "Arthur",
+        "added_time": null,
+        "player_out": "M. López",
+        "player_in_id": 613,
+        "player_out_id": 4129
+      },
+      {
+        "type": "substitution",
+        "minute": 70,
+        "is_home": false,
+        "player_in": "C. Kouamé",
+        "added_time": null,
+        "player_out": "G. Castrovilli",
+        "player_in_id": 1342,
+        "player_out_id": 27055
+      },
+      {
+        "type": "substitution",
+        "minute": 68,
+        "is_home": true,
+        "player_in": "S. Weissman",
+        "added_time": null,
+        "player_out": "C. Ikwuemesi",
+        "player_in_id": 30354,
+        "player_out_id": 7214
+      },
+      {
+        "type": "substitution",
+        "minute": 68,
+        "is_home": true,
+        "player_in": "A. Martegani",
+        "added_time": null,
+        "player_out": "A. Candreva",
+        "player_in_id": 22019,
+        "player_out_id": 119116
+      },
+      {
+        "type": "substitution",
+        "minute": 63,
+        "is_home": true,
+        "player_in": "M. Pellegrino",
+        "added_time": null,
+        "player_out": "L. Pirola",
+        "player_in_id": 22024,
+        "player_out_id": 3479
+      },
+      {
+        "type": "card",
+        "minute": 60,
+        "player": "A. Candreva",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 119116,
+        "added_time": null
+      },
+      {
+        "type": "card",
+        "minute": 47,
+        "player": "L. Ranieri",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 1324,
+        "added_time": null
+      },
+      {
+        "text": "HT",
+        "type": "period",
+        "minute": 45,
+        "is_live": false,
+        "away_score": 0,
+        "home_score": 0
+      },
+      {
+        "type": "card",
+        "minute": 45,
+        "player": "T. Bašić",
+        "reason": "Argument",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 2013,
+        "added_time": null
+      },
+      {
+        "type": "card",
+        "minute": 45,
+        "player": "R. Sottil",
+        "reason": "Argument",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 1819,
+        "added_time": null
+      },
+      {
+        "type": "card",
+        "minute": 18,
+        "player": "M. López",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 4129,
+        "added_time": null
+      }
+    ]
+  },
+  "commentary": {
+    "event_id": 313076,
+    "status": "finished",
+    "has_play_by_play": false,
+    "commentary": [
+      {
+        "id": "275ba4d537711c8f",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Kick-off: Salernitana vs Fiorentina.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "87435ffadadcedb0",
+        "period": 1,
+        "minute": 11,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 2085,
+          "name": "J. Ikoné"
+        },
+        "related_player": null,
+        "text": "Attempt saved. J. Ikoné (Fiorentina), left-footed shot. xG 0.06.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "a75326f297c89853",
+        "period": 1,
+        "minute": 12,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 1819,
+          "name": "R. Sottil"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. R. Sottil (Fiorentina), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "b6daf3a2afa2f0bf",
+        "period": 1,
+        "minute": 18,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 4129,
+          "name": "M. López"
+        },
+        "related_player": null,
+        "text": "Yellow card for M. López (Fiorentina) for foul.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "1865f5e599430850",
+        "period": 1,
+        "minute": 37,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 59872,
+          "name": "J. Sambia"
+        },
+        "related_player": null,
+        "text": "Attempt missed. J. Sambia (Salernitana), header from a corner. xG 0.05.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "3136a7cc86b243ed",
+        "period": 1,
+        "minute": 37,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 7214,
+          "name": "C. Ikwuemesi"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. C. Ikwuemesi (Salernitana), right-footed shot on the counter. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "3325ae3b6de6d55c",
+        "period": 1,
+        "minute": 38,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 2013,
+          "name": "T. Bašić"
+        },
+        "related_player": null,
+        "text": "Attempt saved. T. Bašić (Salernitana), left-footed shot from a corner. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "e3c4d584744d9a33",
+        "period": 1,
+        "minute": 39,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 2085,
+          "name": "J. Ikoné"
+        },
+        "related_player": null,
+        "text": "Attempt saved. J. Ikoné (Fiorentina), left-footed shot from a corner. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "fa49f323815f3336",
+        "period": 1,
+        "minute": 42,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 2085,
+          "name": "J. Ikoné"
+        },
+        "related_player": null,
+        "text": "Attempt missed. J. Ikoné (Fiorentina), right-footed shot. xG 0.30.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "9adf4db700213493",
+        "period": 1,
+        "minute": 42,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 1324,
+          "name": "L. Ranieri"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. L. Ranieri (Fiorentina), left-footed shot. xG 0.12.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "e3c611b9e4d1db68",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 2013,
+          "name": "T. Bašić"
+        },
+        "related_player": null,
+        "text": "Yellow card for T. Bašić (Salernitana) for argument.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "478dea7049dd1d58",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 1819,
+          "name": "R. Sottil"
+        },
+        "related_player": null,
+        "text": "Yellow card for R. Sottil (Fiorentina) for argument.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8f22f83fcdb42d35",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Half-time. Salernitana 0-0 Fiorentina.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f4fc89adb0ae903e",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "The second half is under way.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "faa91ac8ce9be82c",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 1819,
+          "name": "R. Sottil"
+        },
+        "related_player": null,
+        "text": "Attempt saved. R. Sottil (Fiorentina), right-footed shot on the counter. xG 0.33.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "6d3cddeeb449406a",
+        "period": 2,
+        "minute": 47,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 1324,
+          "name": "L. Ranieri"
+        },
+        "related_player": null,
+        "text": "Yellow card for L. Ranieri (Fiorentina) for foul.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f50309d331860a38",
+        "period": 2,
+        "minute": 53,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 407,
+          "name": "L. Tchaouna"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. L. Tchaouna (Salernitana), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "32700b2b3b3b6127",
+        "period": 2,
+        "minute": 55,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 29734,
+          "name": "A. Duncan"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Duncan (Fiorentina), left-footed shot. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "276cb48abfddb65a",
+        "period": 2,
+        "minute": 58,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 119116,
+          "name": "A. Candreva"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Candreva (Salernitana), right-footed shot from a set piece. xG 0.06.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "b5ae803e04efc767",
+        "period": 2,
+        "minute": 60,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 119116,
+          "name": "A. Candreva"
+        },
+        "related_player": null,
+        "text": "Yellow card for A. Candreva (Salernitana) for foul.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "843110202f0edea6",
+        "period": 2,
+        "minute": 63,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 3479,
+          "name": "L. Pirola"
+        },
+        "related_player": {
+          "id": 22024,
+          "name": "M. Pellegrino"
+        },
+        "text": "Substitution, Salernitana: M. Pellegrino comes on for L. Pirola.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "e2c0113289bb199a",
+        "period": 2,
+        "minute": 68,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 7214,
+          "name": "C. Ikwuemesi"
+        },
+        "related_player": {
+          "id": 30354,
+          "name": "S. Weissman"
+        },
+        "text": "Substitution, Salernitana: S. Weissman comes on for C. Ikwuemesi.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "9b5625cf6be41ae0",
+        "period": 2,
+        "minute": 68,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 119116,
+          "name": "A. Candreva"
+        },
+        "related_player": {
+          "id": 22019,
+          "name": "A. Martegani"
+        },
+        "text": "Substitution, Salernitana: A. Martegani comes on for A. Candreva.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "858177d992f0c9f4",
+        "period": 2,
+        "minute": 70,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 4129,
+          "name": "M. López"
+        },
+        "related_player": {
+          "id": 613,
+          "name": "Arthur"
+        },
+        "text": "Substitution, Fiorentina: Arthur comes on for M. López.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "80bf308821c3943f",
+        "period": 2,
+        "minute": 70,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 27055,
+          "name": "G. Castrovilli"
+        },
+        "related_player": {
+          "id": 1342,
+          "name": "C. Kouamé"
+        },
+        "text": "Substitution, Fiorentina: C. Kouamé comes on for G. Castrovilli.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "497aa0b949956fbe",
+        "period": 2,
+        "minute": 76,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 1342,
+          "name": "C. Kouamé"
+        },
+        "related_player": null,
+        "text": "Attempt saved. C. Kouamé (Fiorentina), left-footed shot on the counter. xG 0.30.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "1fc260413dec731f",
+        "period": 2,
+        "minute": 77,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 16871,
+          "name": "L. Martinez Quarta"
+        },
+        "related_player": null,
+        "text": "Yellow card for L. Martinez Quarta (Fiorentina) for foul.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "37a28985c97906d4",
+        "period": 2,
+        "minute": 80,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "away",
+        "player": {
+          "id": 1342,
+          "name": "C. Kouamé"
+        },
+        "related_player": {
+          "id": 1324,
+          "name": "L. Ranieri"
+        },
+        "text": "Goal! Salernitana 0-1 Fiorentina. C. Kouamé (Fiorentina) scores, assisted by L. Ranieri.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "d847689c1898c298",
+        "period": 2,
+        "minute": 82,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 463,
+          "name": "M. Kayode"
+        },
+        "related_player": {
+          "id": 28842,
+          "name": "D. Faraoni"
+        },
+        "text": "Substitution, Fiorentina: D. Faraoni comes on for M. Kayode.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "4eaff91c7f14962b",
+        "period": 2,
+        "minute": 82,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 29734,
+          "name": "A. Duncan"
+        },
+        "related_player": {
+          "id": 1327,
+          "name": "R. Mandragora"
+        },
+        "text": "Substitution, Fiorentina: R. Mandragora comes on for A. Duncan.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "60602c6b609f34c5",
+        "period": 2,
+        "minute": 84,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 2013,
+          "name": "T. Bašić"
+        },
+        "related_player": {
+          "id": 116368,
+          "name": "Simy"
+        },
+        "text": "Substitution, Salernitana: Simy comes on for T. Bašić.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "ec88e4291e9f1742",
+        "period": 2,
+        "minute": 84,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 59872,
+          "name": "J. Sambia"
+        },
+        "related_player": {
+          "id": 2566,
+          "name": "A. Zanoli"
+        },
+        "text": "Substitution, Salernitana: A. Zanoli comes on for J. Sambia.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "b716da0542500d11",
+        "period": 2,
+        "minute": 87,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 29265,
+          "name": "A. Barák"
+        },
+        "related_player": {
+          "id": 544,
+          "name": "N. Milenković"
+        },
+        "text": "Substitution, Fiorentina: N. Milenković comes on for A. Barák.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "2a50be801b7c4b76",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 1819,
+          "name": "R. Sottil"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. R. Sottil (Fiorentina), left-footed shot on the counter. xG 0.07.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "d48cecdd027b4953",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "5 minutes of added time.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "a04c74c25254f27a",
+        "period": 2,
+        "minute": 90,
+        "added_time": 5,
+        "second": null,
+        "type": "goal",
+        "team": "away",
+        "player": {
+          "id": 2085,
+          "name": "J. Ikoné"
+        },
+        "related_player": {
+          "id": null,
+          "name": "R. Mandragora"
+        },
+        "text": "Goal! Salernitana 0-2 Fiorentina. J. Ikoné (Fiorentina) scores, assisted by R. Mandragora.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": true
+      },
+      {
+        "id": "2a4065146de196a2",
+        "period": 2,
+        "minute": 90,
+        "added_time": 5,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 1327,
+          "name": "R. Mandragora"
+        },
+        "related_player": null,
+        "text": "Attempt saved. R. Mandragora (Fiorentina), left-footed shot. xG 0.18.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "ca4c3daa465d6603",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Full-time. Salernitana 0-2 Fiorentina.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": true
+      }
+    ]
+  },
+  "heatmaps": {
+    "event_id": 313076,
+    "count": 0,
+    "heatmaps": []
+  },
+  "availability": {
+    "event_id": 313076,
+    "status": "finished",
+    "lineup_status": "confirmed",
+    "available": {
+      "stats": true,
+      "lineups": true,
+      "incidents": true,
+      "shotmap": true,
+      "xg": true,
+      "momentum": true,
+      "average_positions": true,
+      "player_stats": true,
+      "prediction": false,
+      "broadcasts": false
+    },
+    "stat_keys": [
+      "accurate_passes",
+      "aerial_duels",
+      "ball_possession",
+      "big_chances",
+      "big_chances_missed",
+      "big_chances_scored",
+      "blocked_shots",
+      "clearances",
+      "corner_kicks",
+      "crosses",
+      "dispossessed",
+      "dribbles",
+      "duels",
+      "expected_goals",
+      "expected_goals_on_target",
+      "final_third_entries",
+      "fouled_in_final_third",
+      "fouls",
+      "free_kicks",
+      "goal_kicks",
+      "goalkeeper_saves",
+      "goals_prevented",
+      "ground_duels",
+      "interceptions",
+      "long_balls",
+      "offsides",
+      "pass_accuracy_pct",
+      "passes",
+      "recoveries",
+      "red_cards",
+      "shots_inside_box",
+      "shots_off_target",
+      "shots_on_target",
+      "shots_outside_box",
+      "tackles",
+      "tackles_won",
+      "through_balls",
+      "throw_ins",
+      "total_saves",
+      "total_shots",
+      "total_tackles",
+      "xg",
+      "yellow_cards"
+    ]
+  },
+  "route_status": {
+    "incidents": "http_ok",
+    "commentary": "http_ok",
+    "heatmaps": "http_ok",
+    "availability": "http_ok"
+  },
+  "event_detail": {
+    "id": 313076,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 1284,
+    "home_team": "Salernitana",
+    "away_team_id": 68,
+    "away_team": "Fiorentina",
+    "home_coach_id": 4677,
+    "away_coach_id": 278,
+    "home_coach": {
+      "id": 4677,
+      "name": "Vito di Bari",
+      "short_name": "V. d. Bari",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-4-2-1",
+      "pressing_intensity": 0.465,
+      "defensive_line": "high",
+      "top_styles": [
+        "cross_pray",
+        "wing_play"
+      ]
+    },
+    "away_coach": {
+      "id": 278,
+      "name": "Paolo Vanoli",
+      "short_name": "P. Vanoli",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "4-3-3",
+      "pressing_intensity": 0.419,
+      "defensive_line": "high",
+      "top_styles": [
+        "ball_dominant",
+        "total_football"
+      ]
+    },
+    "referee_id": 2384,
+    "venue_id": 749,
+    "event_date": "2024-04-21T16:00:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 33,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 33",
+    "period": "",
+    "current_minute": 95,
+    "period_started_at": null,
+    "home_score": 0,
+    "away_score": 2,
+    "home_score_ht": 0,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "websocket_plus": false,
+  "live_websocket": false,
+  "data_quality_note": "Incidents/commentary are event timelines. Heatmaps are player touch coordinates only. They must not be interpreted as pass or ball-recovery action coordinates."
+}

@@ -1,0 +1,1229 @@
+{
+  "collection_status": "experimental_raw_capture",
+  "source": "Bzzoiro Football API v2",
+  "event_id": 312990,
+  "season": "2023-24",
+  "collected_at_utc": "2026-12-24T20:53:33.244418+00:00",
+  "fixture": {
+    "id": 312990,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 78,
+    "home_team": "Torino",
+    "away_team_id": 60,
+    "away_team": "Lecce",
+    "home_coach_id": 1040,
+    "away_coach_id": null,
+    "home_coach": {
+      "id": 1040,
+      "name": "Ignazio Abate",
+      "short_name": "I. Abate",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-5-2",
+      "pressing_intensity": 0.36,
+      "defensive_line": "mid",
+      "top_styles": [
+        "park_the_bus",
+        "terrorist_fb"
+      ]
+    },
+    "away_coach": null,
+    "referee_id": 2257,
+    "venue_id": 76,
+    "event_date": "2024-02-16T18:00:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 25,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 25",
+    "period": "",
+    "current_minute": 94,
+    "period_started_at": null,
+    "home_score": 2,
+    "away_score": 0,
+    "home_score_ht": 0,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "incidents": {
+    "event_id": 312990,
+    "incidents": [
+      {
+        "text": "FT",
+        "type": "period",
+        "minute": 90,
+        "is_live": false,
+        "away_score": 0,
+        "home_score": 2
+      },
+      {
+        "type": "injuryTime",
+        "length": 4,
+        "minute": 90
+      },
+      {
+        "type": "substitution",
+        "minute": 88,
+        "is_home": true,
+        "player_in": "D. Okereke",
+        "added_time": null,
+        "player_out": "D. Zapata",
+        "player_in_id": 4852,
+        "player_out_id": 1845
+      },
+      {
+        "type": "substitution",
+        "minute": 88,
+        "is_home": true,
+        "player_in": "G. Gineitis",
+        "added_time": null,
+        "player_out": "I. Ilić",
+        "player_in_id": 1841,
+        "player_out_id": 4079
+      },
+      {
+        "type": "goal",
+        "assist": "M. Vojvoda",
+        "minute": 81,
+        "player": "D. Zapata",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 1845,
+        "added_time": null,
+        "away_score": 0,
+        "home_score": 2
+      },
+      {
+        "type": "substitution",
+        "minute": 79,
+        "is_home": false,
+        "player_in": "N. Krstović",
+        "added_time": null,
+        "player_out": "R. Piccoli",
+        "player_in_id": 1311,
+        "player_out_id": 1331
+      },
+      {
+        "type": "substitution",
+        "minute": 79,
+        "is_home": false,
+        "player_in": "A. Gallo",
+        "added_time": null,
+        "player_out": "P. Dorgu",
+        "player_in_id": 1812,
+        "player_out_id": 1801
+      },
+      {
+        "type": "card",
+        "minute": 78,
+        "player": "P. Dorgu",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 1801,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 76,
+        "is_home": true,
+        "player_in": "M. Vojvoda",
+        "added_time": null,
+        "player_out": "V. Lazaro",
+        "player_in_id": 2822,
+        "player_out_id": 1848
+      },
+      {
+        "type": "substitution",
+        "minute": 74,
+        "is_home": false,
+        "player_in": "A. Touba",
+        "added_time": null,
+        "player_out": "R. Oudin",
+        "player_in_id": 2944,
+        "player_out_id": 47905
+      },
+      {
+        "type": "card",
+        "minute": 70,
+        "player": "M. Pongračić",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellowRed",
+        "player_id": 1322,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 62,
+        "is_home": true,
+        "player_in": "A. Sanabria",
+        "added_time": null,
+        "player_out": "P. Pellegri",
+        "player_in_id": 983,
+        "player_out_id": 27358
+      },
+      {
+        "type": "substitution",
+        "minute": 62,
+        "is_home": true,
+        "player_in": "K. Linetty",
+        "added_time": null,
+        "player_out": "N. Vlašić",
+        "player_in_id": 6566,
+        "player_out_id": 1844
+      },
+      {
+        "type": "substitution",
+        "minute": 61,
+        "is_home": false,
+        "player_in": "M. Kaba",
+        "added_time": null,
+        "player_out": "A. Blin",
+        "player_in_id": 1821,
+        "player_out_id": 28716
+      },
+      {
+        "type": "substitution",
+        "minute": 61,
+        "is_home": false,
+        "player_in": "N. Sansone",
+        "added_time": null,
+        "player_out": "H. Rafia",
+        "player_in_id": 98486,
+        "player_out_id": 4909
+      },
+      {
+        "type": "card",
+        "minute": 51,
+        "player": "A. Blin",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 28716,
+        "added_time": null
+      },
+      {
+        "type": "goal",
+        "minute": 50,
+        "player": "R. Bellanova",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 1301,
+        "added_time": null,
+        "away_score": 0,
+        "home_score": 1
+      },
+      {
+        "text": "HT",
+        "type": "period",
+        "minute": 45,
+        "is_live": false,
+        "away_score": 0,
+        "home_score": 0
+      },
+      {
+        "type": "card",
+        "minute": 44,
+        "player": "K. Djidji",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 119077,
+        "added_time": null
+      },
+      {
+        "type": "card",
+        "minute": 41,
+        "player": "M. Pongračić",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 1322,
+        "added_time": null
+      }
+    ]
+  },
+  "commentary": {
+    "event_id": 312990,
+    "status": "finished",
+    "has_play_by_play": false,
+    "commentary": [
+      {
+        "id": "275ba4d537711c8f",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Kick-off: Torino vs Lecce.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "a6ceb28cd6d40dd0",
+        "period": 1,
+        "minute": 12,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1301,
+          "name": "R. Bellanova"
+        },
+        "related_player": null,
+        "text": "Attempt missed. R. Bellanova (Torino), header from a corner. xG 0.06.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "653ca65df7cfb025",
+        "period": 1,
+        "minute": 13,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 1331,
+          "name": "R. Piccoli"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. R. Piccoli (Lecce), right-footed shot from a corner. xG 0.11.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d0707656b259e9ad",
+        "period": 1,
+        "minute": 14,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 972,
+          "name": "F. Baschirotto"
+        },
+        "related_player": null,
+        "text": "Attempt missed. F. Baschirotto (Lecce), header from a corner. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d02a09359289a2d6",
+        "period": 1,
+        "minute": 19,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1301,
+          "name": "R. Bellanova"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. R. Bellanova (Torino), left-footed shot. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "91dbb5892b9a75da",
+        "period": 1,
+        "minute": 19,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1301,
+          "name": "R. Bellanova"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. R. Bellanova (Torino), left-footed shot. xG 0.01.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8f430d51662d8ba6",
+        "period": 1,
+        "minute": 29,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 1845,
+          "name": "D. Zapata"
+        },
+        "related_player": null,
+        "text": "Attempt saved. D. Zapata (Torino), right-footed shot. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "b839dea27582ec37",
+        "period": 1,
+        "minute": 39,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1845,
+          "name": "D. Zapata"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. D. Zapata (Torino), header. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ab380a098e0bc38d",
+        "period": 1,
+        "minute": 41,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 1322,
+          "name": "M. Pongračić"
+        },
+        "related_player": null,
+        "text": "Yellow card for M. Pongračić (Lecce) for foul.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "75cee55bbb64a6d2",
+        "period": 1,
+        "minute": 43,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1844,
+          "name": "N. Vlašić"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. N. Vlašić (Torino), right-footed shot. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "05e1ae3c56626053",
+        "period": 1,
+        "minute": 44,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 119077,
+          "name": "K. Djidji"
+        },
+        "related_player": null,
+        "text": "Yellow card for K. Djidji (Torino) for foul.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8f22f83fcdb42d35",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Half-time. Torino 0-0 Lecce.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f4fc89adb0ae903e",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "The second half is under way.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "5fdb71ac7e414bc5",
+        "period": 2,
+        "minute": 48,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 2558,
+          "name": "P. Almqvist"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. P. Almqvist (Lecce), right-footed shot on the counter. xG 0.13.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d1accc68ae184765",
+        "period": 2,
+        "minute": 50,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 1301,
+          "name": "R. Bellanova"
+        },
+        "related_player": null,
+        "text": "Goal! Torino 1-0 Lecce. R. Bellanova (Torino) scores.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "395fea2bede86189",
+        "period": 2,
+        "minute": 51,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 28716,
+          "name": "A. Blin"
+        },
+        "related_player": null,
+        "text": "Yellow card for A. Blin (Lecce) for foul.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "4fbcf638816990f3",
+        "period": 2,
+        "minute": 51,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 1331,
+          "name": "R. Piccoli"
+        },
+        "related_player": null,
+        "text": "Attempt saved. R. Piccoli (Lecce), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "1d1b0f956d738526",
+        "period": 2,
+        "minute": 52,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1301,
+          "name": "R. Bellanova"
+        },
+        "related_player": null,
+        "text": "Attempt missed. R. Bellanova (Torino), header from a corner. xG 0.20.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "c1576550c940619c",
+        "period": 2,
+        "minute": 58,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 1813,
+          "name": "Y. Ramadani"
+        },
+        "related_player": null,
+        "text": "Attempt saved. Y. Ramadani (Lecce), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f6817a59dd37710b",
+        "period": 2,
+        "minute": 61,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 28716,
+          "name": "A. Blin"
+        },
+        "related_player": {
+          "id": 1821,
+          "name": "M. Kaba"
+        },
+        "text": "Substitution, Lecce: M. Kaba comes on for A. Blin.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "cb21fd3d0aa52c2b",
+        "period": 2,
+        "minute": 61,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 4909,
+          "name": "H. Rafia"
+        },
+        "related_player": {
+          "id": 98486,
+          "name": "N. Sansone"
+        },
+        "text": "Substitution, Lecce: N. Sansone comes on for H. Rafia.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "176f5d34c981486e",
+        "period": 2,
+        "minute": 62,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 27358,
+          "name": "P. Pellegri"
+        },
+        "related_player": {
+          "id": 983,
+          "name": "A. Sanabria"
+        },
+        "text": "Substitution, Torino: A. Sanabria comes on for P. Pellegri.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "59169d6658434fa4",
+        "period": 2,
+        "minute": 62,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1844,
+          "name": "N. Vlašić"
+        },
+        "related_player": {
+          "id": 6566,
+          "name": "K. Linetty"
+        },
+        "text": "Substitution, Torino: K. Linetty comes on for N. Vlašić.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "b172660b675b52d3",
+        "period": 2,
+        "minute": 63,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1999,
+          "name": "S. Ricci"
+        },
+        "related_player": null,
+        "text": "Attempt missed. S. Ricci (Torino), header. xG 0.03.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "a4d3afd01cc9e143",
+        "period": 2,
+        "minute": 68,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 1821,
+          "name": "M. Kaba"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Kaba (Lecce), right-footed shot from a throw-in. xG 0.06.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "cdcc482d5038c5e2",
+        "period": 2,
+        "minute": 70,
+        "added_time": null,
+        "second": null,
+        "type": "second_yellow_card",
+        "team": "away",
+        "player": {
+          "id": 1322,
+          "name": "M. Pongračić"
+        },
+        "related_player": null,
+        "text": "Second yellow card for M. Pongračić (Lecce), who is sent off.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "462fab9885756ae2",
+        "period": 2,
+        "minute": 71,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 983,
+          "name": "A. Sanabria"
+        },
+        "related_player": null,
+        "text": "Attempt saved. A. Sanabria (Torino), header from a set piece. xG 0.50.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "27b28a460d01d904",
+        "period": 2,
+        "minute": 72,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 983,
+          "name": "A. Sanabria"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Sanabria (Torino), right-footed shot. xG 0.25.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "e99ca5327d222e09",
+        "period": 2,
+        "minute": 74,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 47905,
+          "name": "R. Oudin"
+        },
+        "related_player": {
+          "id": 2944,
+          "name": "A. Touba"
+        },
+        "text": "Substitution, Lecce: A. Touba comes on for R. Oudin.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "28c348a7290aa1b4",
+        "period": 2,
+        "minute": 76,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1848,
+          "name": "V. Lazaro"
+        },
+        "related_player": {
+          "id": 2822,
+          "name": "M. Vojvoda"
+        },
+        "text": "Substitution, Torino: M. Vojvoda comes on for V. Lazaro.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ff4767831db7a109",
+        "period": 2,
+        "minute": 78,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 1801,
+          "name": "P. Dorgu"
+        },
+        "related_player": null,
+        "text": "Yellow card for P. Dorgu (Lecce) for foul.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "7f34a84232e20942",
+        "period": 2,
+        "minute": 78,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 1331,
+          "name": "R. Piccoli"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. R. Piccoli (Lecce), right-footed shot from a corner. xG 0.05.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "473d46d142f97f4b",
+        "period": 2,
+        "minute": 79,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1331,
+          "name": "R. Piccoli"
+        },
+        "related_player": {
+          "id": 1311,
+          "name": "N. Krstović"
+        },
+        "text": "Substitution, Lecce: N. Krstović comes on for R. Piccoli.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "db3f0b9068316252",
+        "period": 2,
+        "minute": 79,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1801,
+          "name": "P. Dorgu"
+        },
+        "related_player": {
+          "id": 1812,
+          "name": "A. Gallo"
+        },
+        "text": "Substitution, Lecce: A. Gallo comes on for P. Dorgu.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "550a965214cc69e9",
+        "period": 2,
+        "minute": 81,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 1845,
+          "name": "D. Zapata"
+        },
+        "related_player": {
+          "id": null,
+          "name": "M. Vojvoda"
+        },
+        "text": "Goal! Torino 2-0 Lecce. D. Zapata (Torino) scores, assisted by M. Vojvoda.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "3b9f274e9296202e",
+        "period": 2,
+        "minute": 85,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 1812,
+          "name": "A. Gallo"
+        },
+        "related_player": null,
+        "text": "Attempt saved. A. Gallo (Lecce), left-footed shot. xG 0.03.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f051a9d0d64c60fc",
+        "period": 2,
+        "minute": 88,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1845,
+          "name": "D. Zapata"
+        },
+        "related_player": {
+          "id": 4852,
+          "name": "D. Okereke"
+        },
+        "text": "Substitution, Torino: D. Okereke comes on for D. Zapata.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f379962986422950",
+        "period": 2,
+        "minute": 88,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 4079,
+          "name": "I. Ilić"
+        },
+        "related_player": {
+          "id": 1841,
+          "name": "G. Gineitis"
+        },
+        "text": "Substitution, Torino: G. Gineitis comes on for I. Ilić.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d48cecdd027b4953",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "4 minutes of added time.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ca4c3daa465d6603",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Full-time. Torino 2-0 Lecce.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": true
+      }
+    ]
+  },
+  "heatmaps": {
+    "event_id": 312990,
+    "count": 0,
+    "heatmaps": []
+  },
+  "availability": {
+    "event_id": 312990,
+    "status": "finished",
+    "lineup_status": "confirmed",
+    "available": {
+      "stats": true,
+      "lineups": true,
+      "incidents": true,
+      "shotmap": true,
+      "xg": true,
+      "momentum": true,
+      "average_positions": true,
+      "player_stats": true,
+      "prediction": false,
+      "broadcasts": false
+    },
+    "stat_keys": [
+      "accurate_passes",
+      "aerial_duels",
+      "ball_possession",
+      "big_chances",
+      "big_chances_missed",
+      "blocked_shots",
+      "clearances",
+      "corner_kicks",
+      "crosses",
+      "dispossessed",
+      "dribbles",
+      "duels",
+      "expected_goals",
+      "expected_goals_on_target",
+      "final_third_entries",
+      "fouled_in_final_third",
+      "fouls",
+      "free_kicks",
+      "goal_kicks",
+      "goalkeeper_saves",
+      "goals_prevented",
+      "ground_duels",
+      "interceptions",
+      "long_balls",
+      "offsides",
+      "pass_accuracy_pct",
+      "passes",
+      "recoveries",
+      "red_cards",
+      "shots_inside_box",
+      "shots_off_target",
+      "shots_on_target",
+      "shots_outside_box",
+      "tackles",
+      "tackles_won",
+      "throw_ins",
+      "total_saves",
+      "total_shots",
+      "total_tackles",
+      "xg",
+      "yellow_cards"
+    ]
+  },
+  "route_status": {
+    "incidents": "http_ok",
+    "commentary": "http_ok",
+    "heatmaps": "http_ok",
+    "availability": "http_ok"
+  },
+  "event_detail": {
+    "id": 312990,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 78,
+    "home_team": "Torino",
+    "away_team_id": 60,
+    "away_team": "Lecce",
+    "home_coach_id": 1040,
+    "away_coach_id": null,
+    "home_coach": {
+      "id": 1040,
+      "name": "Ignazio Abate",
+      "short_name": "I. Abate",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-5-2",
+      "pressing_intensity": 0.36,
+      "defensive_line": "mid",
+      "top_styles": [
+        "park_the_bus",
+        "terrorist_fb"
+      ]
+    },
+    "away_coach": null,
+    "referee_id": 2257,
+    "venue_id": 76,
+    "event_date": "2024-02-16T18:00:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 25,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 25",
+    "period": "",
+    "current_minute": 94,
+    "period_started_at": null,
+    "home_score": 2,
+    "away_score": 0,
+    "home_score_ht": 0,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "websocket_plus": false,
+  "live_websocket": false,
+  "data_quality_note": "Incidents/commentary are event timelines. Heatmaps are player touch coordinates only. They must not be interpreted as pass or ball-recovery action coordinates."
+}

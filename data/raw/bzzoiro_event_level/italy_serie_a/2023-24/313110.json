@@ -1,0 +1,1391 @@
+{
+  "collection_status": "experimental_raw_capture",
+  "source": "Bzzoiro Football API v2",
+  "event_id": 313110,
+  "season": "2023-24",
+  "collected_at_utc": "2026-12-24T21:00:42.648156+00:00",
+  "fixture": {
+    "id": 313110,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 68,
+    "home_team": "Fiorentina",
+    "away_team_id": 62,
+    "away_team": "SSC Napoli",
+    "home_coach_id": 278,
+    "away_coach_id": 483,
+    "home_coach": {
+      "id": 278,
+      "name": "Paolo Vanoli",
+      "short_name": "P. Vanoli",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "4-3-3",
+      "pressing_intensity": 0.419,
+      "defensive_line": "high",
+      "top_styles": [
+        "ball_dominant",
+        "total_football"
+      ]
+    },
+    "away_coach": {
+      "id": 483,
+      "name": "Massimiliano Allegri",
+      "short_name": "M. Allegri",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "4-3-3",
+      "pressing_intensity": 0.38,
+      "defensive_line": "mid",
+      "top_styles": [
+        "tiki_taka",
+        "false_9"
+      ]
+    },
+    "referee_id": 2384,
+    "venue_id": 68,
+    "event_date": "2024-05-17T18:45:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 37,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 37",
+    "period": "",
+    "current_minute": 95,
+    "period_started_at": null,
+    "home_score": 2,
+    "away_score": 2,
+    "home_score_ht": 2,
+    "away_score_ht": 1,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "incidents": {
+    "event_id": 313110,
+    "incidents": [
+      {
+        "text": "FT",
+        "type": "period",
+        "minute": 90,
+        "is_live": false,
+        "away_score": 2,
+        "home_score": 2
+      },
+      {
+        "type": "injuryTime",
+        "length": 5,
+        "minute": 90
+      },
+      {
+        "type": "substitution",
+        "minute": 87,
+        "is_home": true,
+        "player_in": "M. López",
+        "added_time": null,
+        "player_out": "Arthur",
+        "player_in_id": 4129,
+        "player_out_id": 613
+      },
+      {
+        "type": "substitution",
+        "minute": 86,
+        "is_home": false,
+        "player_in": "J. Lindstrøm",
+        "added_time": null,
+        "player_out": "K. Kvaratskhelia",
+        "player_in_id": 4745,
+        "player_out_id": 2252
+      },
+      {
+        "type": "card",
+        "minute": 84,
+        "player": "R. Mandragora",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 1327,
+        "added_time": null
+      },
+      {
+        "type": "varDecision",
+        "minute": 81,
+        "player": "A. Belotti",
+        "is_home": true,
+        "decision": "penaltyAwarded",
+        "confirmed": false,
+        "player_id": 4630,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 78,
+        "is_home": true,
+        "player_in": "F. Parisi",
+        "added_time": null,
+        "player_out": "C. Biraghi",
+        "player_in_id": 1329,
+        "player_out_id": 3810
+      },
+      {
+        "type": "substitution",
+        "minute": 78,
+        "is_home": true,
+        "player_in": "R. Mandragora",
+        "added_time": null,
+        "player_out": "L. Beltrán",
+        "player_in_id": 1327,
+        "player_out_id": 936
+      },
+      {
+        "type": "substitution",
+        "minute": 76,
+        "is_home": false,
+        "player_in": "C. Ngonge",
+        "added_time": null,
+        "player_out": "M. Politano",
+        "player_in_id": 1846,
+        "player_out_id": 1093
+      },
+      {
+        "type": "substitution",
+        "minute": 76,
+        "is_home": false,
+        "player_in": "G. Raspadori",
+        "added_time": null,
+        "player_out": "G. Simeone",
+        "player_in_id": 782,
+        "player_out_id": 4080
+      },
+      {
+        "type": "card",
+        "minute": 70,
+        "player": "J. Cajuste",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 6149,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 67,
+        "is_home": true,
+        "player_in": "A. Belotti",
+        "added_time": null,
+        "player_out": "M. Nzola",
+        "player_in_id": 4630,
+        "player_out_id": 1664
+      },
+      {
+        "type": "substitution",
+        "minute": 66,
+        "is_home": true,
+        "player_in": "J. Ikoné",
+        "added_time": null,
+        "player_out": "C. Kouamé",
+        "player_in_id": 2085,
+        "player_out_id": 1342
+      },
+      {
+        "type": "goal",
+        "minute": 57,
+        "player": "K. Kvaratskhelia",
+        "is_home": false,
+        "goal_type": "regular",
+        "player_id": 2252,
+        "added_time": null,
+        "away_score": 2,
+        "home_score": 2
+      },
+      {
+        "text": "HT",
+        "type": "period",
+        "minute": 45,
+        "is_live": false,
+        "away_score": 1,
+        "home_score": 2
+      },
+      {
+        "type": "injuryTime",
+        "length": 2,
+        "minute": 45
+      },
+      {
+        "type": "goal",
+        "minute": 42,
+        "player": "M. Nzola",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 1664,
+        "added_time": null,
+        "away_score": 1,
+        "home_score": 2
+      },
+      {
+        "type": "card",
+        "minute": 41,
+        "player": "K. Kvaratskhelia",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 2252,
+        "added_time": null
+      },
+      {
+        "type": "goal",
+        "minute": 40,
+        "player": "C. Biraghi",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 3810,
+        "added_time": null,
+        "away_score": 1,
+        "home_score": 1
+      },
+      {
+        "type": "goal",
+        "assist": "M. Politano",
+        "minute": 8,
+        "player": "A. Rrahmani",
+        "is_home": false,
+        "goal_type": "regular",
+        "player_id": 1084,
+        "added_time": null,
+        "away_score": 1,
+        "home_score": 0
+      }
+    ]
+  },
+  "commentary": {
+    "event_id": 313110,
+    "status": "finished",
+    "has_play_by_play": false,
+    "commentary": [
+      {
+        "id": "275ba4d537711c8f",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Kick-off: Fiorentina vs SSC Napoli.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "4bf6cd7ea9f1593c",
+        "period": 1,
+        "minute": 8,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "away",
+        "player": {
+          "id": 1084,
+          "name": "A. Rrahmani"
+        },
+        "related_player": {
+          "id": 1093,
+          "name": "M. Politano"
+        },
+        "text": "Goal! Fiorentina 0-1 SSC Napoli. A. Rrahmani (SSC Napoli) scores, assisted by M. Politano.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "1c820ab859e50663",
+        "period": 1,
+        "minute": 12,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 6149,
+          "name": "J. Cajuste"
+        },
+        "related_player": null,
+        "text": "Attempt missed. J. Cajuste (SSC Napoli), left-footed shot. xG 0.21.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "589dc3f00aa67dc7",
+        "period": 1,
+        "minute": 13,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 2252,
+          "name": "K. Kvaratskhelia"
+        },
+        "related_player": null,
+        "text": "Attempt missed. K. Kvaratskhelia (SSC Napoli), left-footed shot. xG 0.12.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "1e22149837407cbb",
+        "period": 1,
+        "minute": 14,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 2252,
+          "name": "K. Kvaratskhelia"
+        },
+        "related_player": null,
+        "text": "Attempt missed. K. Kvaratskhelia (SSC Napoli), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "b79f03b56da6d429",
+        "period": 1,
+        "minute": 15,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 1093,
+          "name": "M. Politano"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Politano (SSC Napoli), left-footed shot. xG 0.01.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "12555a2911b7b363",
+        "period": 1,
+        "minute": 15,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 2252,
+          "name": "K. Kvaratskhelia"
+        },
+        "related_player": null,
+        "text": "Attempt missed. K. Kvaratskhelia (SSC Napoli), right-footed shot. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "d82f8d2213d60071",
+        "period": 1,
+        "minute": 18,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 24512,
+          "name": "G. Bonaventura"
+        },
+        "related_player": null,
+        "text": "Attempt missed. G. Bonaventura (Fiorentina), right-footed shot from a corner. xG 0.01.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "00430f0e746f76b2",
+        "period": 1,
+        "minute": 24,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 936,
+          "name": "L. Beltrán"
+        },
+        "related_player": null,
+        "text": "Attempt saved. L. Beltrán (Fiorentina), right-footed shot. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "5b5b74edfdc2f3c8",
+        "period": 1,
+        "minute": 25,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 768,
+          "name": "N. González"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. N. González (Fiorentina), left-footed shot. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "9b1aa511b4d0995b",
+        "period": 1,
+        "minute": 26,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 3810,
+          "name": "C. Biraghi"
+        },
+        "related_player": null,
+        "text": "Attempt missed. C. Biraghi (Fiorentina), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "c9037fec02a44fc6",
+        "period": 1,
+        "minute": 32,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 1664,
+          "name": "M. Nzola"
+        },
+        "related_player": null,
+        "text": "Attempt saved. M. Nzola (Fiorentina), header from a throw-in. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "9876704da4599d62",
+        "period": 1,
+        "minute": 35,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1342,
+          "name": "C. Kouamé"
+        },
+        "related_player": null,
+        "text": "Attempt missed. C. Kouamé (Fiorentina), right-footed shot. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "3d088c388ee7578f",
+        "period": 1,
+        "minute": 40,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 3810,
+          "name": "C. Biraghi"
+        },
+        "related_player": null,
+        "text": "Goal! Fiorentina 1-1 SSC Napoli. C. Biraghi (Fiorentina) scores.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "0a217388e9f0d942",
+        "period": 1,
+        "minute": 41,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 2252,
+          "name": "K. Kvaratskhelia"
+        },
+        "related_player": null,
+        "text": "Yellow card for K. Kvaratskhelia (SSC Napoli) for foul.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "ad77422dbe4a9543",
+        "period": 1,
+        "minute": 42,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 1664,
+          "name": "M. Nzola"
+        },
+        "related_player": null,
+        "text": "Goal! Fiorentina 2-1 SSC Napoli. M. Nzola (Fiorentina) scores.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "ffddcfd30f870d8a",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "2 minutes of added time.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "924045c138216525",
+        "period": 1,
+        "minute": 45,
+        "added_time": 1,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 768,
+          "name": "N. González"
+        },
+        "related_player": null,
+        "text": "Attempt missed. N. González (Fiorentina), header. xG 0.16.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "8f22f83fcdb42d35",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Half-time. Fiorentina 2-1 SSC Napoli.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "f4fc89adb0ae903e",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "The second half is under way.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "d5ef79cab5fa4e68",
+        "period": 2,
+        "minute": 48,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 768,
+          "name": "N. González"
+        },
+        "related_player": null,
+        "text": "Attempt saved. N. González (Fiorentina), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "e3b8da85440a57fa",
+        "period": 2,
+        "minute": 49,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 936,
+          "name": "L. Beltrán"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. L. Beltrán (Fiorentina), right-footed shot from a corner. xG 0.01.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "6b1634eea9a60200",
+        "period": 2,
+        "minute": 50,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 2252,
+          "name": "K. Kvaratskhelia"
+        },
+        "related_player": null,
+        "text": "Attempt missed. K. Kvaratskhelia (SSC Napoli), right-footed shot. xG 0.12.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "579684a4f63e5a9e",
+        "period": 2,
+        "minute": 51,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 6149,
+          "name": "J. Cajuste"
+        },
+        "related_player": null,
+        "text": "Attempt missed. J. Cajuste (SSC Napoli), header. xG 0.11.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "b179decd21f26388",
+        "period": 2,
+        "minute": 53,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 3810,
+          "name": "C. Biraghi"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. C. Biraghi (Fiorentina), left-footed shot from a free kick. xG 0.04.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "408d522f1ad0197b",
+        "period": 2,
+        "minute": 57,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "away",
+        "player": {
+          "id": 2252,
+          "name": "K. Kvaratskhelia"
+        },
+        "related_player": null,
+        "text": "Goal! Fiorentina 2-2 SSC Napoli. K. Kvaratskhelia (SSC Napoli) scores.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": true
+      },
+      {
+        "id": "03234e872fb3a18f",
+        "period": 2,
+        "minute": 63,
+        "added_time": null,
+        "second": null,
+        "type": "shot_post",
+        "team": "away",
+        "player": {
+          "id": 1093,
+          "name": "M. Politano"
+        },
+        "related_player": null,
+        "text": "Off the woodwork! M. Politano (SSC Napoli), left-footed shot. xG 0.05.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "22510ee815e29d79",
+        "period": 2,
+        "minute": 66,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1342,
+          "name": "C. Kouamé"
+        },
+        "related_player": {
+          "id": 2085,
+          "name": "J. Ikoné"
+        },
+        "text": "Substitution, Fiorentina: J. Ikoné comes on for C. Kouamé.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "e2c49fac580d1a20",
+        "period": 2,
+        "minute": 67,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1664,
+          "name": "M. Nzola"
+        },
+        "related_player": {
+          "id": 4630,
+          "name": "A. Belotti"
+        },
+        "text": "Substitution, Fiorentina: A. Belotti comes on for M. Nzola.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "3a8beb86f05dbe74",
+        "period": 2,
+        "minute": 70,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 6149,
+          "name": "J. Cajuste"
+        },
+        "related_player": null,
+        "text": "Yellow card for J. Cajuste (SSC Napoli) for foul.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "02172260de0ab682",
+        "period": 2,
+        "minute": 71,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 4080,
+          "name": "G. Simeone"
+        },
+        "related_player": null,
+        "text": "Attempt missed. G. Simeone (SSC Napoli), right-footed shot on the counter. xG 0.05.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "7f7805390a9e5c25",
+        "period": 2,
+        "minute": 74,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 768,
+          "name": "N. González"
+        },
+        "related_player": null,
+        "text": "Attempt missed. N. González (Fiorentina), left-footed shot from a free kick. xG 0.07.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "b49d5f3ef334e50d",
+        "period": 2,
+        "minute": 75,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 1093,
+          "name": "M. Politano"
+        },
+        "related_player": null,
+        "text": "Attempt saved. M. Politano (SSC Napoli), left-footed shot. xG 0.03.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "947f71a9a2a66093",
+        "period": 2,
+        "minute": 76,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1093,
+          "name": "M. Politano"
+        },
+        "related_player": {
+          "id": 1846,
+          "name": "C. Ngonge"
+        },
+        "text": "Substitution, SSC Napoli: C. Ngonge comes on for M. Politano.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "d7908ab075de9a1f",
+        "period": 2,
+        "minute": 76,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 4080,
+          "name": "G. Simeone"
+        },
+        "related_player": {
+          "id": 782,
+          "name": "G. Raspadori"
+        },
+        "text": "Substitution, SSC Napoli: G. Raspadori comes on for G. Simeone.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "bd24affe8ad69216",
+        "period": 2,
+        "minute": 77,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 1084,
+          "name": "A. Rrahmani"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Rrahmani (SSC Napoli), header from a corner. xG 0.14.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "1c0d520d6c06713a",
+        "period": 2,
+        "minute": 78,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 3810,
+          "name": "C. Biraghi"
+        },
+        "related_player": {
+          "id": 1329,
+          "name": "F. Parisi"
+        },
+        "text": "Substitution, Fiorentina: F. Parisi comes on for C. Biraghi.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "5776c880c36ca0b8",
+        "period": 2,
+        "minute": 78,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 936,
+          "name": "L. Beltrán"
+        },
+        "related_player": {
+          "id": 1327,
+          "name": "R. Mandragora"
+        },
+        "text": "Substitution, Fiorentina: R. Mandragora comes on for L. Beltrán.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "dac1185b1542d88c",
+        "period": 2,
+        "minute": 81,
+        "added_time": null,
+        "second": null,
+        "type": "var",
+        "team": "home",
+        "player": {
+          "id": 4630,
+          "name": "A. Belotti"
+        },
+        "related_player": null,
+        "text": "VAR: penalty awarded to Fiorentina.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": true
+      },
+      {
+        "id": "a6a9f14eb232ae48",
+        "period": 2,
+        "minute": 83,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 4630,
+          "name": "A. Belotti"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. A. Belotti (Fiorentina), left-footed shot. xG 0.07.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "d38e15cabf9e5485",
+        "period": 2,
+        "minute": 84,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 1327,
+          "name": "R. Mandragora"
+        },
+        "related_player": null,
+        "text": "Yellow card for R. Mandragora (Fiorentina) for foul.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "9a2010d05793a487",
+        "period": 2,
+        "minute": 86,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2252,
+          "name": "K. Kvaratskhelia"
+        },
+        "related_player": {
+          "id": 4745,
+          "name": "J. Lindstrøm"
+        },
+        "text": "Substitution, SSC Napoli: J. Lindstrøm comes on for K. Kvaratskhelia.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "bf683cd0c108d579",
+        "period": 2,
+        "minute": 87,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 613,
+          "name": "Arthur"
+        },
+        "related_player": {
+          "id": 4129,
+          "name": "M. López"
+        },
+        "text": "Substitution, Fiorentina: M. López comes on for Arthur.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "d48cecdd027b4953",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "5 minutes of added time.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "ff0295047003fe5e",
+        "period": 2,
+        "minute": 90,
+        "added_time": 4,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 782,
+          "name": "G. Raspadori"
+        },
+        "related_player": null,
+        "text": "Attempt missed. G. Raspadori (SSC Napoli), right-footed shot. xG 0.06.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "78281009184c29be",
+        "period": 2,
+        "minute": 90,
+        "added_time": 6,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 1087,
+          "name": "S. Lobotka"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. S. Lobotka (SSC Napoli), right-footed shot from a set piece. xG 0.02.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "ca4c3daa465d6603",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Full-time. Fiorentina 2-2 SSC Napoli.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": true
+      }
+    ]
+  },
+  "heatmaps": {
+    "event_id": 313110,
+    "count": 0,
+    "heatmaps": []
+  },
+  "availability": {
+    "event_id": 313110,
+    "status": "finished",
+    "lineup_status": "confirmed",
+    "available": {
+      "stats": true,
+      "lineups": true,
+      "incidents": true,
+      "shotmap": true,
+      "xg": true,
+      "momentum": true,
+      "average_positions": true,
+      "player_stats": true,
+      "prediction": false,
+      "broadcasts": false
+    },
+    "stat_keys": [
+      "accurate_passes",
+      "aerial_duels",
+      "ball_possession",
+      "big_chances",
+      "big_chances_missed",
+      "big_chances_scored",
+      "big_saves",
+      "blocked_shots",
+      "clearances",
+      "corner_kicks",
+      "crosses",
+      "dispossessed",
+      "dribbles",
+      "duels",
+      "errors_lead_to_a_goal",
+      "expected_goals",
+      "expected_goals_on_target",
+      "final_third_entries",
+      "final_third_phase",
+      "fouled_in_final_third",
+      "fouls",
+      "free_kicks",
+      "goal_kicks",
+      "goalkeeper_saves",
+      "goals_prevented",
+      "ground_duels",
+      "high_claims",
+      "hit_woodwork",
+      "interceptions",
+      "long_balls",
+      "offsides",
+      "pass_accuracy_pct",
+      "passes",
+      "punches",
+      "recoveries",
+      "red_cards",
+      "shots_inside_box",
+      "shots_off_target",
+      "shots_on_target",
+      "shots_outside_box",
+      "tackles",
+      "tackles_won",
+      "throw_ins",
+      "total_saves",
+      "total_shots",
+      "total_tackles",
+      "touches_in_penalty_area",
+      "xg",
+      "yellow_cards"
+    ]
+  },
+  "route_status": {
+    "incidents": "http_ok",
+    "commentary": "http_ok",
+    "heatmaps": "http_ok",
+    "availability": "http_ok"
+  },
+  "event_detail": {
+    "id": 313110,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 68,
+    "home_team": "Fiorentina",
+    "away_team_id": 62,
+    "away_team": "SSC Napoli",
+    "home_coach_id": 278,
+    "away_coach_id": 483,
+    "home_coach": {
+      "id": 278,
+      "name": "Paolo Vanoli",
+      "short_name": "P. Vanoli",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "4-3-3",
+      "pressing_intensity": 0.419,
+      "defensive_line": "high",
+      "top_styles": [
+        "ball_dominant",
+        "total_football"
+      ]
+    },
+    "away_coach": {
+      "id": 483,
+      "name": "Massimiliano Allegri",
+      "short_name": "M. Allegri",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "4-3-3",
+      "pressing_intensity": 0.38,
+      "defensive_line": "mid",
+      "top_styles": [
+        "tiki_taka",
+        "false_9"
+      ]
+    },
+    "referee_id": 2384,
+    "venue_id": 68,
+    "event_date": "2024-05-17T18:45:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 37,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 37",
+    "period": "",
+    "current_minute": 95,
+    "period_started_at": null,
+    "home_score": 2,
+    "away_score": 2,
+    "home_score_ht": 2,
+    "away_score_ht": 1,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "websocket_plus": false,
+  "live_websocket": false,
+  "data_quality_note": "Incidents/commentary are event timelines. Heatmaps are player touch coordinates only. They must not be interpreted as pass or ball-recovery action coordinates."
+}

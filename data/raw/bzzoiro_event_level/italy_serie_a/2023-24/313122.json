@@ -1,0 +1,1363 @@
+{
+  "collection_status": "experimental_raw_capture",
+  "source": "Bzzoiro Football API v2",
+  "event_id": 313122,
+  "season": "2023-24",
+  "collected_at_utc": "2026-12-24T21:01:31.437958+00:00",
+  "fixture": {
+    "id": 313122,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 73,
+    "home_team": "Juventus",
+    "away_team_id": 1286,
+    "away_team": "Monza",
+    "home_coach_id": 471,
+    "away_coach_id": 1917,
+    "home_coach": {
+      "id": 471,
+      "name": "Luciano Spalletti",
+      "short_name": "L. Spalletti",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "4-2-3-1",
+      "pressing_intensity": 0.465,
+      "defensive_line": "mid",
+      "top_styles": [
+        "tiki_taka",
+        "false_9"
+      ]
+    },
+    "away_coach": {
+      "id": 1917,
+      "name": "Ivan Jurić",
+      "short_name": "I. Jurić",
+      "country": "Croatia",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-4-2-1",
+      "pressing_intensity": 0.438,
+      "defensive_line": "mid",
+      "top_styles": [
+        "terrorist_fb",
+        "ball_dominant"
+      ]
+    },
+    "referee_id": 1841,
+    "venue_id": 72,
+    "event_date": "2024-05-25T16:00:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 38,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 38",
+    "period": "",
+    "current_minute": 94,
+    "period_started_at": null,
+    "home_score": 2,
+    "away_score": 0,
+    "home_score_ht": 2,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "incidents": {
+    "event_id": 313122,
+    "incidents": [
+      {
+        "text": "FT",
+        "type": "period",
+        "minute": 90,
+        "is_live": false,
+        "away_score": 0,
+        "home_score": 2
+      },
+      {
+        "type": "varDecision",
+        "minute": 90,
+        "player": "D. Mota",
+        "is_home": false,
+        "decision": "penaltyNotAwarded",
+        "confirmed": true,
+        "player_id": 28557,
+        "added_time": 6
+      },
+      {
+        "type": "card",
+        "minute": 90,
+        "player": "A. Zerbin",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellowRed",
+        "player_id": 982,
+        "added_time": null
+      },
+      {
+        "type": "injuryTime",
+        "length": 4,
+        "minute": 90
+      },
+      {
+        "type": "substitution",
+        "minute": 88,
+        "is_home": true,
+        "player_in": "F. Miretti",
+        "added_time": null,
+        "player_out": "K. Yıldız",
+        "player_in_id": 2188,
+        "player_out_id": 2184
+      },
+      {
+        "type": "substitution",
+        "minute": 81,
+        "is_home": false,
+        "player_in": "A. Ferraris",
+        "added_time": null,
+        "player_out": "V. Carboni",
+        "player_in_id": 29232,
+        "player_out_id": 2602
+      },
+      {
+        "type": "substitution",
+        "minute": 79,
+        "is_home": true,
+        "player_in": "H. Caviglia",
+        "added_time": null,
+        "player_out": "N. Fagioli",
+        "player_in_id": 1341,
+        "player_out_id": 1325
+      },
+      {
+        "type": "substitution",
+        "minute": 74,
+        "is_home": false,
+        "player_in": "G. Kyriakopoulos",
+        "added_time": null,
+        "player_out": "P. Pereira",
+        "player_in_id": 4200,
+        "player_out_id": 6747
+      },
+      {
+        "type": "substitution",
+        "minute": 74,
+        "is_home": true,
+        "player_in": "T. Djaló",
+        "added_time": null,
+        "player_out": "A. Sandro",
+        "player_in_id": 5831,
+        "player_out_id": 51
+      },
+      {
+        "type": "substitution",
+        "minute": 73,
+        "is_home": true,
+        "player_in": "D. Vlahović",
+        "added_time": null,
+        "player_out": "A. Milik",
+        "player_in_id": 2185,
+        "player_out_id": 5662
+      },
+      {
+        "type": "card",
+        "minute": 67,
+        "player": "A. Zerbin",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 982,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 65,
+        "is_home": false,
+        "player_in": "A. Zerbin",
+        "added_time": null,
+        "player_out": "S. Birindelli",
+        "player_in_id": 982,
+        "player_out_id": 28565
+      },
+      {
+        "type": "card",
+        "minute": 63,
+        "player": "K. Yıldız",
+        "reason": "Argument",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 2184,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 46,
+        "is_home": false,
+        "player_in": "W. Bondo",
+        "added_time": null,
+        "player_out": "R. Gagliardini",
+        "player_in_id": 974,
+        "player_out_id": 2618
+      },
+      {
+        "type": "substitution",
+        "minute": 46,
+        "is_home": false,
+        "player_in": "M. Đurić",
+        "added_time": null,
+        "player_out": "A. Colpani",
+        "player_in_id": 2561,
+        "player_out_id": 28556
+      },
+      {
+        "type": "substitution",
+        "minute": 46,
+        "is_home": true,
+        "player_in": "C. Pinsoglio",
+        "added_time": null,
+        "player_out": "M. Perin",
+        "player_in_id": 4504,
+        "player_out_id": 2175
+      },
+      {
+        "text": "HT",
+        "type": "period",
+        "minute": 45,
+        "is_live": false,
+        "away_score": 0,
+        "home_score": 2
+      },
+      {
+        "type": "injuryTime",
+        "length": 1,
+        "minute": 45
+      },
+      {
+        "type": "card",
+        "minute": 38,
+        "player": "V. Carboni",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 2602,
+        "added_time": null
+      },
+      {
+        "type": "goal",
+        "assist": "N. Fagioli",
+        "minute": 28,
+        "player": "A. Sandro",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 51,
+        "added_time": null,
+        "away_score": 0,
+        "home_score": 2
+      },
+      {
+        "type": "goal",
+        "minute": 26,
+        "player": "F. Chiesa",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 337,
+        "added_time": null,
+        "away_score": 0,
+        "home_score": 1
+      }
+    ]
+  },
+  "commentary": {
+    "event_id": 313122,
+    "status": "finished",
+    "has_play_by_play": false,
+    "commentary": [
+      {
+        "id": "275ba4d537711c8f",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Kick-off: Juventus vs Monza.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "91a70f8ab68d1a2c",
+        "period": 1,
+        "minute": 9,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 28556,
+          "name": "A. Colpani"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. A. Colpani (Monza), right-footed shot from a set piece. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "eceb10989e5765fa",
+        "period": 1,
+        "minute": 9,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 39296,
+          "name": "A. Izzo"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. A. Izzo (Monza), left-footed shot from a set piece. xG 0.08.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "076481d1f39dabaa",
+        "period": 1,
+        "minute": 9,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 103208,
+          "name": "D. D'Ambrosio"
+        },
+        "related_player": null,
+        "text": "Attempt saved. D. D'Ambrosio (Monza), header from a set piece. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "52a98180ad256da4",
+        "period": 1,
+        "minute": 17,
+        "added_time": null,
+        "second": null,
+        "type": "shot_post",
+        "team": "home",
+        "player": {
+          "id": 1325,
+          "name": "N. Fagioli"
+        },
+        "related_player": null,
+        "text": "Off the woodwork! N. Fagioli (Juventus), right-footed shot. xG 0.10.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "cfd287b68e3042d2",
+        "period": 1,
+        "minute": 21,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 337,
+          "name": "F. Chiesa"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. F. Chiesa (Juventus), right-footed shot on the counter. xG 0.05.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "164b402c11560d8a",
+        "period": 1,
+        "minute": 23,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 5662,
+          "name": "A. Milik"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. A. Milik (Juventus), left-footed shot. xG 0.01.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "59e16002937740e5",
+        "period": 1,
+        "minute": 25,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2184,
+          "name": "K. Yıldız"
+        },
+        "related_player": null,
+        "text": "Attempt missed. K. Yıldız (Juventus), right-footed shot. xG 0.14.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "3013851f2b8c73cf",
+        "period": 1,
+        "minute": 26,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 337,
+          "name": "F. Chiesa"
+        },
+        "related_player": null,
+        "text": "Goal! Juventus 1-0 Monza. F. Chiesa (Juventus) scores.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "38df1f4c82e71751",
+        "period": 1,
+        "minute": 28,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 51,
+          "name": "A. Sandro"
+        },
+        "related_player": {
+          "id": 1325,
+          "name": "N. Fagioli"
+        },
+        "text": "Goal! Juventus 2-0 Monza. A. Sandro (Juventus) scores, assisted by N. Fagioli.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "2fa5f8175ef916d5",
+        "period": 1,
+        "minute": 28,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 5662,
+          "name": "A. Milik"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. A. Milik (Juventus), left-footed shot. xG 0.05.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "99adf26d45519f48",
+        "period": 1,
+        "minute": 36,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 28556,
+          "name": "A. Colpani"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. A. Colpani (Monza), left-footed shot from a free kick. xG 0.04.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "cae194cc79a2eb21",
+        "period": 1,
+        "minute": 38,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 2602,
+          "name": "V. Carboni"
+        },
+        "related_player": null,
+        "text": "Yellow card for V. Carboni (Monza) for foul.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8a3d2c9d1cc6f03e",
+        "period": 1,
+        "minute": 39,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 2602,
+          "name": "V. Carboni"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. V. Carboni (Monza), left-footed shot. xG 0.04.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ffddcfd30f870d8a",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "1 minute of added time.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ce65784ad6c93503",
+        "period": 1,
+        "minute": 45,
+        "added_time": 1,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 2602,
+          "name": "V. Carboni"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. V. Carboni (Monza), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8f22f83fcdb42d35",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Half-time. Juventus 2-0 Monza.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f4fc89adb0ae903e",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "The second half is under way.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8cbca5d6c61b2198",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2618,
+          "name": "R. Gagliardini"
+        },
+        "related_player": {
+          "id": 974,
+          "name": "W. Bondo"
+        },
+        "text": "Substitution, Monza: W. Bondo comes on for R. Gagliardini.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "cbb87f45f6541696",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 28556,
+          "name": "A. Colpani"
+        },
+        "related_player": {
+          "id": 2561,
+          "name": "M. Đurić"
+        },
+        "text": "Substitution, Monza: M. Đurić comes on for A. Colpani.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "7f7b9ef2e5ff3313",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 2175,
+          "name": "M. Perin"
+        },
+        "related_player": {
+          "id": 4504,
+          "name": "C. Pinsoglio"
+        },
+        "text": "Substitution, Juventus: C. Pinsoglio comes on for M. Perin.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "c93df4d4ca8aba9a",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 811,
+          "name": "C. Alcaraz"
+        },
+        "related_player": null,
+        "text": "Attempt missed. C. Alcaraz (Juventus), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "a08925ae6539d0aa",
+        "period": 2,
+        "minute": 47,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 974,
+          "name": "W. Bondo"
+        },
+        "related_player": null,
+        "text": "Attempt saved. W. Bondo (Monza), right-footed shot. xG 0.05.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "2cb9da99a99307d7",
+        "period": 2,
+        "minute": 52,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 28565,
+          "name": "S. Birindelli"
+        },
+        "related_player": null,
+        "text": "Attempt saved. S. Birindelli (Monza), left-footed shot. xG 0.07.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "9eb0f3b595b6bbd2",
+        "period": 2,
+        "minute": 52,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 28564,
+          "name": "M. Pessina"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. M. Pessina (Monza), left-footed shot. xG 0.03.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "924d1c085cd164be",
+        "period": 2,
+        "minute": 53,
+        "added_time": null,
+        "second": null,
+        "type": "shot_post",
+        "team": "home",
+        "player": {
+          "id": 337,
+          "name": "F. Chiesa"
+        },
+        "related_player": null,
+        "text": "Off the woodwork! F. Chiesa (Juventus), right-footed shot. xG 0.03.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "9b052f65cd0cccb0",
+        "period": 2,
+        "minute": 55,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 28565,
+          "name": "S. Birindelli"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. S. Birindelli (Monza), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8709c623bd625d2f",
+        "period": 2,
+        "minute": 61,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 337,
+          "name": "F. Chiesa"
+        },
+        "related_player": null,
+        "text": "Attempt saved. F. Chiesa (Juventus), left-footed shot. xG 0.25.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "7267f1489ca3b303",
+        "period": 2,
+        "minute": 63,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 2184,
+          "name": "K. Yıldız"
+        },
+        "related_player": null,
+        "text": "Yellow card for K. Yıldız (Juventus) for argument.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "57565d853ce6c202",
+        "period": 2,
+        "minute": 65,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 28565,
+          "name": "S. Birindelli"
+        },
+        "related_player": {
+          "id": 982,
+          "name": "A. Zerbin"
+        },
+        "text": "Substitution, Monza: A. Zerbin comes on for S. Birindelli.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "7bfa48c22b602df4",
+        "period": 2,
+        "minute": 67,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 982,
+          "name": "A. Zerbin"
+        },
+        "related_player": null,
+        "text": "Yellow card for A. Zerbin (Monza) for foul.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "00af25204c52ea23",
+        "period": 2,
+        "minute": 71,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 2184,
+          "name": "K. Yıldız"
+        },
+        "related_player": null,
+        "text": "Attempt saved. K. Yıldız (Juventus), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f88397df34786193",
+        "period": 2,
+        "minute": 73,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 5662,
+          "name": "A. Milik"
+        },
+        "related_player": {
+          "id": 2185,
+          "name": "D. Vlahović"
+        },
+        "text": "Substitution, Juventus: D. Vlahović comes on for A. Milik.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "328b3f2b60ed4cb1",
+        "period": 2,
+        "minute": 74,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 6747,
+          "name": "P. Pereira"
+        },
+        "related_player": {
+          "id": 4200,
+          "name": "G. Kyriakopoulos"
+        },
+        "text": "Substitution, Monza: G. Kyriakopoulos comes on for P. Pereira.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "b9956074db56b6a5",
+        "period": 2,
+        "minute": 74,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 51,
+          "name": "A. Sandro"
+        },
+        "related_player": {
+          "id": 5831,
+          "name": "T. Djaló"
+        },
+        "text": "Substitution, Juventus: T. Djaló comes on for A. Sandro.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "1cdb1063a16411a9",
+        "period": 2,
+        "minute": 75,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 2561,
+          "name": "M. Đurić"
+        },
+        "related_player": null,
+        "text": "Attempt saved. M. Đurić (Monza), header. xG 0.18.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "e7047e22a3f7051a",
+        "period": 2,
+        "minute": 76,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 4200,
+          "name": "G. Kyriakopoulos"
+        },
+        "related_player": null,
+        "text": "Attempt missed. G. Kyriakopoulos (Monza), right-footed shot. xG 0.03.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "09133af34b0bdf06",
+        "period": 2,
+        "minute": 78,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 811,
+          "name": "C. Alcaraz"
+        },
+        "related_player": null,
+        "text": "Attempt missed. C. Alcaraz (Juventus), header from a corner. xG 0.02.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "89a04a8c53e03267",
+        "period": 2,
+        "minute": 79,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1325,
+          "name": "N. Fagioli"
+        },
+        "related_player": {
+          "id": 1341,
+          "name": "H. Caviglia"
+        },
+        "text": "Substitution, Juventus: H. Caviglia comes on for N. Fagioli.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "1be675c282cea470",
+        "period": 2,
+        "minute": 81,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2602,
+          "name": "V. Carboni"
+        },
+        "related_player": {
+          "id": 29232,
+          "name": "A. Ferraris"
+        },
+        "text": "Substitution, Monza: A. Ferraris comes on for V. Carboni.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "da282468d2ea98ee",
+        "period": 2,
+        "minute": 88,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 2184,
+          "name": "K. Yıldız"
+        },
+        "related_player": {
+          "id": 2188,
+          "name": "F. Miretti"
+        },
+        "text": "Substitution, Juventus: F. Miretti comes on for K. Yıldız.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "95593ccd3477fcf8",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "second_yellow_card",
+        "team": "away",
+        "player": {
+          "id": 982,
+          "name": "A. Zerbin"
+        },
+        "related_player": null,
+        "text": "Second yellow card for A. Zerbin (Monza), who is sent off.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "d48cecdd027b4953",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "4 minutes of added time.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "c41487c89dac35bf",
+        "period": 2,
+        "minute": 90,
+        "added_time": 6,
+        "second": null,
+        "type": "var",
+        "team": "away",
+        "player": {
+          "id": 28557,
+          "name": "D. Mota"
+        },
+        "related_player": null,
+        "text": "VAR: no penalty for Monza.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ca4c3daa465d6603",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Full-time. Juventus 2-0 Monza.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": true
+      }
+    ]
+  },
+  "heatmaps": {
+    "event_id": 313122,
+    "count": 0,
+    "heatmaps": []
+  },
+  "availability": {
+    "event_id": 313122,
+    "status": "finished",
+    "lineup_status": "confirmed",
+    "available": {
+      "stats": true,
+      "lineups": true,
+      "incidents": true,
+      "shotmap": true,
+      "xg": true,
+      "momentum": true,
+      "average_positions": true,
+      "player_stats": true,
+      "prediction": false,
+      "broadcasts": false
+    },
+    "stat_keys": [
+      "accurate_passes",
+      "aerial_duels",
+      "ball_possession",
+      "big_chances",
+      "big_chances_missed",
+      "big_chances_scored",
+      "big_saves",
+      "blocked_shots",
+      "clearances",
+      "corner_kicks",
+      "crosses",
+      "dispossessed",
+      "dribbles",
+      "duels",
+      "expected_goals",
+      "expected_goals_on_target",
+      "final_third_entries",
+      "final_third_phase",
+      "fouled_in_final_third",
+      "fouls",
+      "free_kicks",
+      "goal_kicks",
+      "goalkeeper_saves",
+      "goals_prevented",
+      "ground_duels",
+      "hit_woodwork",
+      "interceptions",
+      "long_balls",
+      "offsides",
+      "pass_accuracy_pct",
+      "passes",
+      "recoveries",
+      "red_cards",
+      "shots_inside_box",
+      "shots_off_target",
+      "shots_on_target",
+      "shots_outside_box",
+      "tackles",
+      "tackles_won",
+      "through_balls",
+      "throw_ins",
+      "total_saves",
+      "total_shots",
+      "total_tackles",
+      "touches_in_penalty_area",
+      "xg",
+      "yellow_cards"
+    ]
+  },
+  "route_status": {
+    "incidents": "http_ok",
+    "commentary": "http_ok",
+    "heatmaps": "http_ok",
+    "availability": "http_ok"
+  },
+  "event_detail": {
+    "id": 313122,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 73,
+    "home_team": "Juventus",
+    "away_team_id": 1286,
+    "away_team": "Monza",
+    "home_coach_id": 471,
+    "away_coach_id": 1917,
+    "home_coach": {
+      "id": 471,
+      "name": "Luciano Spalletti",
+      "short_name": "L. Spalletti",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "4-2-3-1",
+      "pressing_intensity": 0.465,
+      "defensive_line": "mid",
+      "top_styles": [
+        "tiki_taka",
+        "false_9"
+      ]
+    },
+    "away_coach": {
+      "id": 1917,
+      "name": "Ivan Jurić",
+      "short_name": "I. Jurić",
+      "country": "Croatia",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-4-2-1",
+      "pressing_intensity": 0.438,
+      "defensive_line": "mid",
+      "top_styles": [
+        "terrorist_fb",
+        "ball_dominant"
+      ]
+    },
+    "referee_id": 1841,
+    "venue_id": 72,
+    "event_date": "2024-05-25T16:00:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 38,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 38",
+    "period": "",
+    "current_minute": 94,
+    "period_started_at": null,
+    "home_score": 2,
+    "away_score": 0,
+    "home_score_ht": 2,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "websocket_plus": false,
+  "live_websocket": false,
+  "data_quality_note": "Incidents/commentary are event timelines. Heatmaps are player touch coordinates only. They must not be interpreted as pass or ball-recovery action coordinates."
+}

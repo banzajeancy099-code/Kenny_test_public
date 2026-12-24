@@ -1,0 +1,1292 @@
+{
+  "collection_status": "experimental_raw_capture",
+  "source": "Bzzoiro Football API v2",
+  "event_id": 312834,
+  "season": "2023-24",
+  "collected_at_utc": "2026-12-24T20:42:54.551242+00:00",
+  "fixture": {
+    "id": 312834,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 66,
+    "home_team": "Bologna",
+    "away_team_id": 1277,
+    "away_team": "Frosinone",
+    "home_coach_id": null,
+    "away_coach_id": null,
+    "home_coach": null,
+    "away_coach": null,
+    "referee_id": null,
+    "venue_id": 66,
+    "event_date": "2023-10-22T13:00:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 9,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 9",
+    "period": "",
+    "current_minute": 95,
+    "period_started_at": null,
+    "home_score": 2,
+    "away_score": 1,
+    "home_score_ht": 2,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "incidents": {
+    "event_id": 312834,
+    "incidents": [
+      {
+        "text": "FT",
+        "type": "period",
+        "minute": 90,
+        "is_live": false,
+        "away_score": 1,
+        "home_score": 2
+      },
+      {
+        "type": "card",
+        "minute": 90,
+        "player": "L. Mazzitelli",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellowRed",
+        "player_id": 4106,
+        "added_time": 3
+      },
+      {
+        "type": "injuryTime",
+        "length": 5,
+        "minute": 90
+      },
+      {
+        "type": "card",
+        "minute": 87,
+        "player": "L. Mazzitelli",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 4106,
+        "added_time": null
+      },
+      {
+        "type": "card",
+        "minute": 87,
+        "player": "J. Zirkzee",
+        "reason": "Argument",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 1798,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 85,
+        "is_home": false,
+        "player_in": "K. Jorge",
+        "added_time": null,
+        "player_out": "A. Oyono",
+        "player_in_id": 3813,
+        "player_out_id": 15535
+      },
+      {
+        "type": "substitution",
+        "minute": 84,
+        "is_home": true,
+        "player_in": "O. E. Azzouzi",
+        "added_time": null,
+        "player_out": "R. Freuler",
+        "player_in_id": 2097,
+        "player_out_id": 4266
+      },
+      {
+        "type": "substitution",
+        "minute": 84,
+        "is_home": true,
+        "player_in": "T. Corazza",
+        "added_time": null,
+        "player_out": "L. De Silvestri",
+        "player_in_id": 4815,
+        "player_out_id": 965
+      },
+      {
+        "type": "substitution",
+        "minute": 83,
+        "is_home": true,
+        "player_in": "N. Moro",
+        "added_time": null,
+        "player_out": "A. Saelemaekers",
+        "player_in_id": 952,
+        "player_out_id": 1991
+      },
+      {
+        "type": "substitution",
+        "minute": 75,
+        "is_home": false,
+        "player_in": "M. Brescianini",
+        "added_time": null,
+        "player_out": "E. Barrenechea",
+        "player_in_id": 1318,
+        "player_out_id": 2057
+      },
+      {
+        "type": "substitution",
+        "minute": 75,
+        "is_home": false,
+        "player_in": "A. Ibrahimović",
+        "added_time": null,
+        "player_out": "Reinier",
+        "player_in_id": 2449,
+        "player_out_id": 22
+      },
+      {
+        "type": "substitution",
+        "minute": 74,
+        "is_home": true,
+        "player_in": "V. Kristiansen",
+        "added_time": null,
+        "player_out": "C. Lykogiannīs",
+        "player_in_id": 6959,
+        "player_out_id": 964
+      },
+      {
+        "type": "substitution",
+        "minute": 74,
+        "is_home": true,
+        "player_in": "D. Ndoye",
+        "added_time": null,
+        "player_out": "R. Orsolini",
+        "player_in_id": 551,
+        "player_out_id": 953
+      },
+      {
+        "type": "goal",
+        "minute": 63,
+        "player": "M. Soulé",
+        "is_home": false,
+        "goal_type": "penalty",
+        "player_id": 1066,
+        "added_time": null,
+        "away_score": 1,
+        "home_score": 2
+      },
+      {
+        "type": "varDecision",
+        "minute": 61,
+        "player": "M. Çuni",
+        "is_home": false,
+        "decision": "penaltyNotAwarded",
+        "confirmed": false,
+        "player_id": 39238,
+        "added_time": null
+      },
+      {
+        "type": "card",
+        "minute": 59,
+        "player": "M. Aebischer",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 1660,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 56,
+        "is_home": false,
+        "player_in": "M. Çuni",
+        "added_time": null,
+        "player_out": "W. Cheddira",
+        "player_in_id": 39238,
+        "player_out_id": 2866
+      },
+      {
+        "type": "substitution",
+        "minute": 56,
+        "is_home": false,
+        "player_in": "J. Báez",
+        "added_time": null,
+        "player_out": "L. Garritano",
+        "player_in_id": 100555,
+        "player_out_id": 117196
+      },
+      {
+        "text": "HT",
+        "type": "period",
+        "minute": 45,
+        "is_live": false,
+        "away_score": 0,
+        "home_score": 2
+      },
+      {
+        "type": "goal",
+        "minute": 22,
+        "player": "L. De Silvestri",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 965,
+        "added_time": null,
+        "away_score": 0,
+        "home_score": 2
+      },
+      {
+        "type": "goal",
+        "minute": 19,
+        "player": "L. Ferguson",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 966,
+        "added_time": null,
+        "away_score": 0,
+        "home_score": 1
+      }
+    ]
+  },
+  "commentary": {
+    "event_id": 312834,
+    "status": "finished",
+    "has_play_by_play": false,
+    "commentary": [
+      {
+        "id": "275ba4d537711c8f",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Kick-off: Bologna vs Frosinone.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "6e514c5852089a3d",
+        "period": 1,
+        "minute": 12,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 4266,
+          "name": "R. Freuler"
+        },
+        "related_player": null,
+        "text": "Attempt saved. R. Freuler (Bologna), right-footed shot. xG 0.05.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "65da21d3f9fec216",
+        "period": 1,
+        "minute": 17,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 15535,
+          "name": "A. Oyono"
+        },
+        "related_player": null,
+        "text": "Attempt saved. A. Oyono (Frosinone), left-footed shot. xG 0.05.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "0c56c0c88205a448",
+        "period": 1,
+        "minute": 19,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 966,
+          "name": "L. Ferguson"
+        },
+        "related_player": null,
+        "text": "Goal! Bologna 1-0 Frosinone. L. Ferguson (Bologna) scores.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "201b12ba190c4254",
+        "period": 1,
+        "minute": 19,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1991,
+          "name": "A. Saelemaekers"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Saelemaekers (Bologna), left-footed shot. xG 0.05.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "eca48d9903fe91fc",
+        "period": 1,
+        "minute": 22,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 965,
+          "name": "L. De Silvestri"
+        },
+        "related_player": null,
+        "text": "Goal! Bologna 2-0 Frosinone. L. De Silvestri (Bologna) scores.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "63bd317b9f0d755a",
+        "period": 1,
+        "minute": 24,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 965,
+          "name": "L. De Silvestri"
+        },
+        "related_player": null,
+        "text": "Attempt missed. L. De Silvestri (Bologna), header from a corner. xG 0.02.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d75190151b614a5e",
+        "period": 1,
+        "minute": 29,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 117196,
+          "name": "L. Garritano"
+        },
+        "related_player": null,
+        "text": "Attempt missed. L. Garritano (Frosinone), header. xG 0.02.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "96a0ef3c76872e15",
+        "period": 1,
+        "minute": 31,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 953,
+          "name": "R. Orsolini"
+        },
+        "related_player": null,
+        "text": "Attempt saved. R. Orsolini (Bologna), right-footed shot. xG 0.04.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "22494816b0e01d98",
+        "period": 1,
+        "minute": 32,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 1066,
+          "name": "M. Soulé"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Soulé (Frosinone), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "e22ece8f95689858",
+        "period": 1,
+        "minute": 40,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 4106,
+          "name": "L. Mazzitelli"
+        },
+        "related_player": null,
+        "text": "Attempt saved. L. Mazzitelli (Frosinone), right-footed shot from a corner. xG 0.01.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "7aa555b87ff0b0fe",
+        "period": 1,
+        "minute": 42,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 4106,
+          "name": "L. Mazzitelli"
+        },
+        "related_player": null,
+        "text": "Attempt saved. L. Mazzitelli (Frosinone), right-footed shot from a free kick. xG 0.07.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "9f29d0933416172f",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 2057,
+          "name": "E. Barrenechea"
+        },
+        "related_player": null,
+        "text": "Attempt missed. E. Barrenechea (Frosinone), right-footed shot from a corner. xG 0.04.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "fddf8f81643796e0",
+        "period": 1,
+        "minute": 45,
+        "added_time": 2,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 2866,
+          "name": "W. Cheddira"
+        },
+        "related_player": null,
+        "text": "Attempt saved. W. Cheddira (Frosinone), header. xG 0.13.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8f22f83fcdb42d35",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Half-time. Bologna 2-0 Frosinone.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f4fc89adb0ae903e",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "The second half is under way.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "4f4dfea4588d2a49",
+        "period": 2,
+        "minute": 56,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2866,
+          "name": "W. Cheddira"
+        },
+        "related_player": {
+          "id": 39238,
+          "name": "M. Çuni"
+        },
+        "text": "Substitution, Frosinone: M. Çuni comes on for W. Cheddira.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "2a776dc201f43b65",
+        "period": 2,
+        "minute": 56,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 117196,
+          "name": "L. Garritano"
+        },
+        "related_player": {
+          "id": 100555,
+          "name": "J. Báez"
+        },
+        "text": "Substitution, Frosinone: J. Báez comes on for L. Garritano.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "443ef073e6a31469",
+        "period": 2,
+        "minute": 57,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 4106,
+          "name": "L. Mazzitelli"
+        },
+        "related_player": null,
+        "text": "Attempt missed. L. Mazzitelli (Frosinone), left-footed shot. xG 0.07.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d456a6770ba993b1",
+        "period": 2,
+        "minute": 59,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 1660,
+          "name": "M. Aebischer"
+        },
+        "related_player": null,
+        "text": "Yellow card for M. Aebischer (Bologna) for foul.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "a858c590103aa755",
+        "period": 2,
+        "minute": 61,
+        "added_time": null,
+        "second": null,
+        "type": "var",
+        "team": "away",
+        "player": {
+          "id": 39238,
+          "name": "M. Çuni"
+        },
+        "related_player": null,
+        "text": "VAR: no penalty for Frosinone.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "0fb5cdb95a652aa8",
+        "period": 2,
+        "minute": 63,
+        "added_time": null,
+        "second": null,
+        "type": "penalty_goal",
+        "team": "away",
+        "player": {
+          "id": 1066,
+          "name": "M. Soulé"
+        },
+        "related_player": null,
+        "text": "Goal! Bologna 2-1 Frosinone. M. Soulé (Frosinone) converts the penalty.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "c4cd0150a978b715",
+        "period": 2,
+        "minute": 66,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 39238,
+          "name": "M. Çuni"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. M. Çuni (Frosinone), right-footed shot. xG 0.06.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "a1c03b21691a68fb",
+        "period": 2,
+        "minute": 68,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 953,
+          "name": "R. Orsolini"
+        },
+        "related_player": null,
+        "text": "Attempt missed. R. Orsolini (Bologna), left-footed shot on the counter. xG 0.08.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "bfe5a95b03ac1faf",
+        "period": 2,
+        "minute": 72,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1798,
+          "name": "J. Zirkzee"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. J. Zirkzee (Bologna), left-footed shot from a set piece. xG 0.01.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "f8e1bccf22e9e37b",
+        "period": 2,
+        "minute": 74,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 964,
+          "name": "C. Lykogiannīs"
+        },
+        "related_player": {
+          "id": 6959,
+          "name": "V. Kristiansen"
+        },
+        "text": "Substitution, Bologna: V. Kristiansen comes on for C. Lykogiannīs.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "f22517f5a636dae4",
+        "period": 2,
+        "minute": 74,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 953,
+          "name": "R. Orsolini"
+        },
+        "related_player": {
+          "id": 551,
+          "name": "D. Ndoye"
+        },
+        "text": "Substitution, Bologna: D. Ndoye comes on for R. Orsolini.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "c1b6d443342b4a68",
+        "period": 2,
+        "minute": 75,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2057,
+          "name": "E. Barrenechea"
+        },
+        "related_player": {
+          "id": 1318,
+          "name": "M. Brescianini"
+        },
+        "text": "Substitution, Frosinone: M. Brescianini comes on for E. Barrenechea.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "fab9ec944b68a99c",
+        "period": 2,
+        "minute": 75,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 22,
+          "name": "Reinier"
+        },
+        "related_player": {
+          "id": 2449,
+          "name": "A. Ibrahimović"
+        },
+        "text": "Substitution, Frosinone: A. Ibrahimović comes on for Reinier.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "e43fa6adeb27934f",
+        "period": 2,
+        "minute": 75,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 6959,
+          "name": "V. Kristiansen"
+        },
+        "related_player": null,
+        "text": "Attempt missed. V. Kristiansen (Bologna), left-footed shot. xG 0.06.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "07853337d745d149",
+        "period": 2,
+        "minute": 82,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1991,
+          "name": "A. Saelemaekers"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Saelemaekers (Bologna), right-footed shot from a free kick. xG 0.05.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "a303e510da947f3e",
+        "period": 2,
+        "minute": 83,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1991,
+          "name": "A. Saelemaekers"
+        },
+        "related_player": {
+          "id": 952,
+          "name": "N. Moro"
+        },
+        "text": "Substitution, Bologna: N. Moro comes on for A. Saelemaekers.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "7cb1c3c211148a44",
+        "period": 2,
+        "minute": 84,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 4266,
+          "name": "R. Freuler"
+        },
+        "related_player": {
+          "id": 2097,
+          "name": "O. E. Azzouzi"
+        },
+        "text": "Substitution, Bologna: O. E. Azzouzi comes on for R. Freuler.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "2aa2659139abcdf9",
+        "period": 2,
+        "minute": 84,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 965,
+          "name": "L. De Silvestri"
+        },
+        "related_player": {
+          "id": 4815,
+          "name": "T. Corazza"
+        },
+        "text": "Substitution, Bologna: T. Corazza comes on for L. De Silvestri.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "a6bb2b90b9849e77",
+        "period": 2,
+        "minute": 85,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 15535,
+          "name": "A. Oyono"
+        },
+        "related_player": {
+          "id": 3813,
+          "name": "K. Jorge"
+        },
+        "text": "Substitution, Frosinone: K. Jorge comes on for A. Oyono.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "5c5b72ed96dd2f5a",
+        "period": 2,
+        "minute": 85,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 27792,
+          "name": "R. Marchizza"
+        },
+        "related_player": null,
+        "text": "Attempt missed. R. Marchizza (Frosinone), right-footed shot from a corner. xG 0.11.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "3b2cf1fe870ab9fc",
+        "period": 2,
+        "minute": 87,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 4106,
+          "name": "L. Mazzitelli"
+        },
+        "related_player": null,
+        "text": "Yellow card for L. Mazzitelli (Frosinone) for foul.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "cd80b1b5d65ae1df",
+        "period": 2,
+        "minute": 87,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 1798,
+          "name": "J. Zirkzee"
+        },
+        "related_player": null,
+        "text": "Yellow card for J. Zirkzee (Bologna) for argument.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "a1115084a9d520f3",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 551,
+          "name": "D. Ndoye"
+        },
+        "related_player": null,
+        "text": "Attempt saved. D. Ndoye (Bologna), left-footed shot. xG 0.15.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "d48cecdd027b4953",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "5 minutes of added time.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "17ec4e51a5059524",
+        "period": 2,
+        "minute": 90,
+        "added_time": 3,
+        "second": null,
+        "type": "second_yellow_card",
+        "team": "away",
+        "player": {
+          "id": 4106,
+          "name": "L. Mazzitelli"
+        },
+        "related_player": null,
+        "text": "Second yellow card for L. Mazzitelli (Frosinone), who is sent off.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "ad8eb0fe790195cc",
+        "period": 2,
+        "minute": 90,
+        "added_time": 5,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 27792,
+          "name": "R. Marchizza"
+        },
+        "related_player": null,
+        "text": "Attempt missed. R. Marchizza (Frosinone), left-footed shot. xG 0.15.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "ddc5bece2ffc1d7f",
+        "period": 2,
+        "minute": 90,
+        "added_time": 5,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 551,
+          "name": "D. Ndoye"
+        },
+        "related_player": null,
+        "text": "Attempt saved. D. Ndoye (Bologna), left-footed shot. xG 0.06.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "ca4c3daa465d6603",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Full-time. Bologna 2-1 Frosinone.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": true
+      }
+    ]
+  },
+  "heatmaps": {
+    "event_id": 312834,
+    "count": 0,
+    "heatmaps": []
+  },
+  "availability": {
+    "event_id": 312834,
+    "status": "finished",
+    "lineup_status": "confirmed",
+    "available": {
+      "stats": true,
+      "lineups": true,
+      "incidents": true,
+      "shotmap": true,
+      "xg": true,
+      "momentum": true,
+      "average_positions": true,
+      "player_stats": true,
+      "prediction": false,
+      "broadcasts": false
+    },
+    "stat_keys": [
+      "accurate_passes",
+      "aerial_duels",
+      "ball_possession",
+      "big_chances",
+      "big_chances_missed",
+      "big_chances_scored",
+      "blocked_shots",
+      "clearances",
+      "corner_kicks",
+      "crosses",
+      "dispossessed",
+      "dribbles",
+      "duels",
+      "expected_goals",
+      "expected_goals_on_target",
+      "final_third_entries",
+      "fouled_in_final_third",
+      "fouls",
+      "free_kicks",
+      "goal_kicks",
+      "goalkeeper_saves",
+      "goals_prevented",
+      "ground_duels",
+      "interceptions",
+      "long_balls",
+      "offsides",
+      "pass_accuracy_pct",
+      "passes",
+      "recoveries",
+      "red_cards",
+      "shots_inside_box",
+      "shots_off_target",
+      "shots_on_target",
+      "shots_outside_box",
+      "tackles",
+      "tackles_won",
+      "through_balls",
+      "throw_ins",
+      "total_saves",
+      "total_shots",
+      "total_tackles",
+      "xg",
+      "yellow_cards"
+    ]
+  },
+  "route_status": {
+    "incidents": "http_ok",
+    "commentary": "http_ok",
+    "heatmaps": "http_ok",
+    "availability": "http_ok"
+  },
+  "event_detail": {
+    "id": 312834,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 66,
+    "home_team": "Bologna",
+    "away_team_id": 1277,
+    "away_team": "Frosinone",
+    "home_coach_id": null,
+    "away_coach_id": null,
+    "home_coach": null,
+    "away_coach": null,
+    "referee_id": null,
+    "venue_id": 66,
+    "event_date": "2023-10-22T13:00:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 9,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 9",
+    "period": "",
+    "current_minute": 95,
+    "period_started_at": null,
+    "home_score": 2,
+    "away_score": 1,
+    "home_score_ht": 2,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "websocket_plus": false,
+  "live_websocket": false,
+  "data_quality_note": "Incidents/commentary are event timelines. Heatmaps are player touch coordinates only. They must not be interpreted as pass or ball-recovery action coordinates."
+}

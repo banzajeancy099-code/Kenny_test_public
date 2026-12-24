@@ -1,0 +1,1440 @@
+{
+  "collection_status": "experimental_raw_capture",
+  "source": "Bzzoiro Football API v2",
+  "event_id": 313096,
+  "season": "2023-24",
+  "collected_at_utc": "2026-12-24T20:59:40.730040+00:00",
+  "fixture": {
+    "id": 313096,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 63,
+    "home_team": "AC Milan",
+    "away_team_id": 59,
+    "away_team": "Genoa",
+    "home_coach_id": 1813,
+    "away_coach_id": 472,
+    "home_coach": {
+      "id": 1813,
+      "name": "Rúben Amorim",
+      "short_name": "R. Amorim",
+      "country": "Portugal",
+      "tactical_profile": "attacking",
+      "preferred_formation": "3-4-2-1",
+      "pressing_intensity": 0.443,
+      "defensive_line": "mid",
+      "top_styles": [
+        "tiki_taka",
+        "false_9"
+      ]
+    },
+    "away_coach": {
+      "id": 472,
+      "name": "Daniele De Rossi",
+      "short_name": "D. De Rossi",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-4-2-1",
+      "pressing_intensity": 0.497,
+      "defensive_line": "mid",
+      "top_styles": [
+        "park_the_bus",
+        "set_piece"
+      ]
+    },
+    "referee_id": 3246,
+    "venue_id": 63,
+    "event_date": "2024-05-05T16:00:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 35,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 35",
+    "period": "",
+    "current_minute": 95,
+    "period_started_at": null,
+    "home_score": 3,
+    "away_score": 3,
+    "home_score_ht": 1,
+    "away_score_ht": 1,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "incidents": {
+    "event_id": 313096,
+    "incidents": [
+      {
+        "text": "FT",
+        "type": "period",
+        "minute": 90,
+        "is_live": false,
+        "away_score": 3,
+        "home_score": 3
+      },
+      {
+        "type": "card",
+        "minute": 90,
+        "player": "J. Vásquez",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 2591,
+        "added_time": 4
+      },
+      {
+        "type": "injuryTime",
+        "length": 5,
+        "minute": 90
+      },
+      {
+        "type": "goal",
+        "minute": 87,
+        "player": "M. Thiaw",
+        "is_home": false,
+        "goal_type": "ownGoal",
+        "player_id": 700,
+        "added_time": null,
+        "away_score": 3,
+        "home_score": 3
+      },
+      {
+        "type": "substitution",
+        "minute": 87,
+        "is_home": false,
+        "player_in": "C. Papadopoulos",
+        "added_time": null,
+        "player_out": "C. Ekuban",
+        "player_in_id": 10770,
+        "player_out_id": 2599
+      },
+      {
+        "type": "substitution",
+        "minute": 86,
+        "is_home": false,
+        "player_in": "G. Cittadini",
+        "added_time": null,
+        "player_out": "A. Vogliacco",
+        "player_in_id": 27791,
+        "player_out_id": 3281
+      },
+      {
+        "type": "substitution",
+        "minute": 81,
+        "is_home": true,
+        "player_in": "M. Thiaw",
+        "added_time": null,
+        "player_out": "S. Chukwueze",
+        "player_in_id": 700,
+        "player_out_id": 835
+      },
+      {
+        "type": "substitution",
+        "minute": 80,
+        "is_home": true,
+        "player_in": "P. Kalulu",
+        "added_time": null,
+        "player_out": "A. Florenzi",
+        "player_in_id": 2176,
+        "player_out_id": 98906
+      },
+      {
+        "type": "substitution",
+        "minute": 80,
+        "is_home": true,
+        "player_in": "Y. Adli",
+        "added_time": null,
+        "player_out": "I. Bennacer",
+        "player_in_id": 7981,
+        "player_out_id": 15418
+      },
+      {
+        "type": "goal",
+        "assist": "C. Pulišić",
+        "minute": 75,
+        "player": "O. Giroud",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 1455,
+        "added_time": null,
+        "away_score": 2,
+        "home_score": 3
+      },
+      {
+        "type": "substitution",
+        "minute": 74,
+        "is_home": false,
+        "player_in": "R. Haps",
+        "added_time": null,
+        "player_out": "A. Martín",
+        "player_in_id": 29746,
+        "player_out_id": 2596
+      },
+      {
+        "type": "substitution",
+        "minute": 74,
+        "is_home": false,
+        "player_in": "K. Strootman",
+        "added_time": null,
+        "player_out": "M. Badelj",
+        "player_in_id": 119183,
+        "player_out_id": 98965
+      },
+      {
+        "type": "goal",
+        "assist": "A. Florenzi",
+        "minute": 72,
+        "player": "M. Gabbia",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 1989,
+        "added_time": null,
+        "away_score": 2,
+        "home_score": 2
+      },
+      {
+        "type": "substitution",
+        "minute": 67,
+        "is_home": true,
+        "player_in": "N. Okafor",
+        "added_time": null,
+        "player_out": "R. Leão",
+        "player_in_id": 374,
+        "player_out_id": 1997
+      },
+      {
+        "type": "goal",
+        "assist": "A. Vogliacco",
+        "minute": 48,
+        "player": "C. Ekuban",
+        "is_home": false,
+        "goal_type": "regular",
+        "player_id": 2599,
+        "added_time": null,
+        "away_score": 2,
+        "home_score": 1
+      },
+      {
+        "text": "HT",
+        "type": "period",
+        "minute": 45,
+        "is_live": false,
+        "away_score": 1,
+        "home_score": 1
+      },
+      {
+        "type": "goal",
+        "assist": "S. Chukwueze",
+        "minute": 45,
+        "player": "A. Florenzi",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 98906,
+        "added_time": null,
+        "away_score": 1,
+        "home_score": 1
+      },
+      {
+        "type": "injuryTime",
+        "length": 1,
+        "minute": 45
+      },
+      {
+        "type": "card",
+        "minute": 43,
+        "player": "T. Reijnders",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 850,
+        "added_time": null
+      },
+      {
+        "type": "goal",
+        "minute": 5,
+        "player": "M. Retegui",
+        "is_home": false,
+        "goal_type": "penalty",
+        "player_id": 8140,
+        "added_time": null,
+        "away_score": 1,
+        "home_score": 0
+      }
+    ]
+  },
+  "commentary": {
+    "event_id": 313096,
+    "status": "finished",
+    "has_play_by_play": false,
+    "commentary": [
+      {
+        "id": "275ba4d537711c8f",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Kick-off: AC Milan vs Genoa.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "7e5c0e7e46a058d4",
+        "period": 1,
+        "minute": 5,
+        "added_time": null,
+        "second": null,
+        "type": "penalty_goal",
+        "team": "away",
+        "player": {
+          "id": 8140,
+          "name": "M. Retegui"
+        },
+        "related_player": null,
+        "text": "Goal! AC Milan 0-1 Genoa. M. Retegui (Genoa) converts the penalty.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "10ffdb5e7194dc73",
+        "period": 1,
+        "minute": 7,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 3820,
+          "name": "C. Pulišić"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. C. Pulišić (AC Milan), right-footed shot. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "6a7198d89078995b",
+        "period": 1,
+        "minute": 13,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 3820,
+          "name": "C. Pulišić"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. C. Pulišić (AC Milan), right-footed shot from a corner. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "7b0c46b7c9b760cd",
+        "period": 1,
+        "minute": 14,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 7994,
+          "name": "T. Hernández"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. T. Hernández (AC Milan), left-footed shot. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "6b1af2096aa7f500",
+        "period": 1,
+        "minute": 16,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 850,
+          "name": "T. Reijnders"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. T. Reijnders (AC Milan), right-footed shot from a set piece. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "48970737f9f770be",
+        "period": 1,
+        "minute": 16,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1455,
+          "name": "O. Giroud"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. O. Giroud (AC Milan), left-footed shot from a free kick. xG 0.07.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "a7c493e46b0a62e5",
+        "period": 1,
+        "minute": 19,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1997,
+          "name": "R. Leão"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. R. Leão (AC Milan), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "05d77fa4e77c738a",
+        "period": 1,
+        "minute": 22,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 15418,
+          "name": "I. Bennacer"
+        },
+        "related_player": null,
+        "text": "Attempt missed. I. Bennacer (AC Milan), left-footed shot. xG 0.07.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "369deadcd44b9fc4",
+        "period": 1,
+        "minute": 22,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 7994,
+          "name": "T. Hernández"
+        },
+        "related_player": null,
+        "text": "Attempt missed. T. Hernández (AC Milan), left-footed shot. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "a6191b4f5f9f353f",
+        "period": 1,
+        "minute": 24,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 850,
+          "name": "T. Reijnders"
+        },
+        "related_player": null,
+        "text": "Attempt missed. T. Reijnders (AC Milan), right-footed shot. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "62e367cf3b1556be",
+        "period": 1,
+        "minute": 29,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 2594,
+          "name": "M. Frendrup"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Frendrup (Genoa), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "58ffa8530fdbe89a",
+        "period": 1,
+        "minute": 36,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1455,
+          "name": "O. Giroud"
+        },
+        "related_player": null,
+        "text": "Attempt missed. O. Giroud (AC Milan), left-footed shot. xG 0.10.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "90b3390e2d2818e3",
+        "period": 1,
+        "minute": 38,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 1997,
+          "name": "R. Leão"
+        },
+        "related_player": null,
+        "text": "Attempt saved. R. Leão (AC Milan), right-footed shot. xG 0.14.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "39a18fd9b89c914a",
+        "period": 1,
+        "minute": 39,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1997,
+          "name": "R. Leão"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. R. Leão (AC Milan), right-footed shot from a corner. xG 0.07.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "133650ddb052f139",
+        "period": 1,
+        "minute": 39,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 7994,
+          "name": "T. Hernández"
+        },
+        "related_player": null,
+        "text": "Attempt saved. T. Hernández (AC Milan), header from a corner. xG 0.07.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "3c52ef70acb4869d",
+        "period": 1,
+        "minute": 39,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 3820,
+          "name": "C. Pulišić"
+        },
+        "related_player": null,
+        "text": "Attempt saved. C. Pulišić (AC Milan), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "7122db0052fb6fc4",
+        "period": 1,
+        "minute": 40,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1989,
+          "name": "M. Gabbia"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Gabbia (AC Milan), header from a corner. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "57c97b76640f0043",
+        "period": 1,
+        "minute": 43,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 850,
+          "name": "T. Reijnders"
+        },
+        "related_player": null,
+        "text": "Yellow card for T. Reijnders (AC Milan) for foul.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "df7cce5647b38d06",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 98906,
+          "name": "A. Florenzi"
+        },
+        "related_player": {
+          "id": 835,
+          "name": "S. Chukwueze"
+        },
+        "text": "Goal! AC Milan 1-1 Genoa. A. Florenzi (AC Milan) scores, assisted by S. Chukwueze.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "ffddcfd30f870d8a",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "1 minute of added time.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "8f22f83fcdb42d35",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Half-time. AC Milan 1-1 Genoa.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "f4fc89adb0ae903e",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "The second half is under way.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "c5af05bf4d0b6f32",
+        "period": 2,
+        "minute": 48,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "away",
+        "player": {
+          "id": 2599,
+          "name": "C. Ekuban"
+        },
+        "related_player": {
+          "id": 3281,
+          "name": "A. Vogliacco"
+        },
+        "text": "Goal! AC Milan 1-2 Genoa. C. Ekuban (Genoa) scores, assisted by A. Vogliacco.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": true
+      },
+      {
+        "id": "12cd2a4b311b4cf0",
+        "period": 2,
+        "minute": 48,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 2595,
+          "name": "M. Thorsby"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. M. Thorsby (Genoa), right-footed shot. xG 0.04.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "b85a1acae4482d9d",
+        "period": 2,
+        "minute": 58,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 835,
+          "name": "S. Chukwueze"
+        },
+        "related_player": null,
+        "text": "Attempt missed. S. Chukwueze (AC Milan), left-footed shot. xG 0.04.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "110ca2f5a1d847ac",
+        "period": 2,
+        "minute": 64,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 7994,
+          "name": "T. Hernández"
+        },
+        "related_player": null,
+        "text": "Attempt saved. T. Hernández (AC Milan), left-footed shot on the counter. xG 0.18.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "73c2eaed7ea9e676",
+        "period": 2,
+        "minute": 64,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1997,
+          "name": "R. Leão"
+        },
+        "related_player": null,
+        "text": "Attempt missed. R. Leão (AC Milan), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "357f4217cb02bfc1",
+        "period": 2,
+        "minute": 67,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1997,
+          "name": "R. Leão"
+        },
+        "related_player": {
+          "id": 374,
+          "name": "N. Okafor"
+        },
+        "text": "Substitution, AC Milan: N. Okafor comes on for R. Leão.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "218fef5851fe6572",
+        "period": 2,
+        "minute": 67,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 98906,
+          "name": "A. Florenzi"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Florenzi (AC Milan), right-footed shot. xG 0.04.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "c220026e7b5d3685",
+        "period": 2,
+        "minute": 69,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1455,
+          "name": "O. Giroud"
+        },
+        "related_player": null,
+        "text": "Attempt missed. O. Giroud (AC Milan), left-footed shot. xG 0.53.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "9b880376e9965989",
+        "period": 2,
+        "minute": 70,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 98906,
+          "name": "A. Florenzi"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Florenzi (AC Milan), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "85751eb003246b0b",
+        "period": 2,
+        "minute": 72,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 1989,
+          "name": "M. Gabbia"
+        },
+        "related_player": {
+          "id": 98906,
+          "name": "A. Florenzi"
+        },
+        "text": "Goal! AC Milan 2-2 Genoa. M. Gabbia (AC Milan) scores, assisted by A. Florenzi.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": true
+      },
+      {
+        "id": "789cc71cad49ca59",
+        "period": 2,
+        "minute": 74,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2596,
+          "name": "A. Martín"
+        },
+        "related_player": {
+          "id": 29746,
+          "name": "R. Haps"
+        },
+        "text": "Substitution, Genoa: R. Haps comes on for A. Martín.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "959a167da74f1d24",
+        "period": 2,
+        "minute": 74,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 98965,
+          "name": "M. Badelj"
+        },
+        "related_player": {
+          "id": 119183,
+          "name": "K. Strootman"
+        },
+        "text": "Substitution, Genoa: K. Strootman comes on for M. Badelj.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "a96a970f43633c8d",
+        "period": 2,
+        "minute": 75,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 1455,
+          "name": "O. Giroud"
+        },
+        "related_player": {
+          "id": 3820,
+          "name": "C. Pulišić"
+        },
+        "text": "Goal! AC Milan 3-2 Genoa. O. Giroud (AC Milan) scores, assisted by C. Pulišić.",
+        "score": {
+          "home": 3,
+          "away": 2
+        },
+        "important": true
+      },
+      {
+        "id": "46dcd5782f954034",
+        "period": 2,
+        "minute": 79,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 8140,
+          "name": "M. Retegui"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Retegui (Genoa), header. xG 0.02.",
+        "score": {
+          "home": 3,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "c0e63ed1db487558",
+        "period": 2,
+        "minute": 80,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 98906,
+          "name": "A. Florenzi"
+        },
+        "related_player": {
+          "id": 2176,
+          "name": "P. Kalulu"
+        },
+        "text": "Substitution, AC Milan: P. Kalulu comes on for A. Florenzi.",
+        "score": {
+          "home": 3,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "ef1b97a9f65278f8",
+        "period": 2,
+        "minute": 80,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 15418,
+          "name": "I. Bennacer"
+        },
+        "related_player": {
+          "id": 7981,
+          "name": "Y. Adli"
+        },
+        "text": "Substitution, AC Milan: Y. Adli comes on for I. Bennacer.",
+        "score": {
+          "home": 3,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "ff0bd9f3f85c586c",
+        "period": 2,
+        "minute": 81,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 835,
+          "name": "S. Chukwueze"
+        },
+        "related_player": {
+          "id": 700,
+          "name": "M. Thiaw"
+        },
+        "text": "Substitution, AC Milan: M. Thiaw comes on for S. Chukwueze.",
+        "score": {
+          "home": 3,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "450253fac572e03c",
+        "period": 2,
+        "minute": 84,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 29746,
+          "name": "R. Haps"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. R. Haps (Genoa), header. xG 0.02.",
+        "score": {
+          "home": 3,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "993e58296add19ad",
+        "period": 2,
+        "minute": 86,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 3281,
+          "name": "A. Vogliacco"
+        },
+        "related_player": {
+          "id": 27791,
+          "name": "G. Cittadini"
+        },
+        "text": "Substitution, Genoa: G. Cittadini comes on for A. Vogliacco.",
+        "score": {
+          "home": 3,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "315a79659df97282",
+        "period": 2,
+        "minute": 87,
+        "added_time": null,
+        "second": null,
+        "type": "own_goal",
+        "team": "away",
+        "player": {
+          "id": 700,
+          "name": "M. Thiaw"
+        },
+        "related_player": null,
+        "text": "Goal! AC Milan 3-3 Genoa. Own goal by M. Thiaw.",
+        "score": {
+          "home": 3,
+          "away": 3
+        },
+        "important": true
+      },
+      {
+        "id": "2ed336a9f98e8938",
+        "period": 2,
+        "minute": 87,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2599,
+          "name": "C. Ekuban"
+        },
+        "related_player": {
+          "id": 10770,
+          "name": "C. Papadopoulos"
+        },
+        "text": "Substitution, Genoa: C. Papadopoulos comes on for C. Ekuban.",
+        "score": {
+          "home": 3,
+          "away": 3
+        },
+        "important": false
+      },
+      {
+        "id": "d48cecdd027b4953",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "5 minutes of added time.",
+        "score": {
+          "home": 3,
+          "away": 3
+        },
+        "important": false
+      },
+      {
+        "id": "21ea8d1cca6c1802",
+        "period": 2,
+        "minute": 90,
+        "added_time": 3,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 7994,
+          "name": "T. Hernández"
+        },
+        "related_player": null,
+        "text": "Attempt missed. T. Hernández (AC Milan), left-footed shot. xG 0.15.",
+        "score": {
+          "home": 3,
+          "away": 3
+        },
+        "important": false
+      },
+      {
+        "id": "c61aa1f085a1ee5b",
+        "period": 2,
+        "minute": 90,
+        "added_time": 4,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 2591,
+          "name": "J. Vásquez"
+        },
+        "related_player": null,
+        "text": "Yellow card for J. Vásquez (Genoa) for foul.",
+        "score": {
+          "home": 3,
+          "away": 3
+        },
+        "important": false
+      },
+      {
+        "id": "471e1462c473ff2d",
+        "period": 2,
+        "minute": 90,
+        "added_time": 5,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1455,
+          "name": "O. Giroud"
+        },
+        "related_player": null,
+        "text": "Attempt missed. O. Giroud (AC Milan), header from a set piece. xG 0.07.",
+        "score": {
+          "home": 3,
+          "away": 3
+        },
+        "important": false
+      },
+      {
+        "id": "ca4c3daa465d6603",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Full-time. AC Milan 3-3 Genoa.",
+        "score": {
+          "home": 3,
+          "away": 3
+        },
+        "important": true
+      }
+    ]
+  },
+  "heatmaps": {
+    "event_id": 313096,
+    "count": 0,
+    "heatmaps": []
+  },
+  "availability": {
+    "event_id": 313096,
+    "status": "finished",
+    "lineup_status": "confirmed",
+    "available": {
+      "stats": true,
+      "lineups": true,
+      "incidents": true,
+      "shotmap": true,
+      "xg": true,
+      "momentum": true,
+      "average_positions": true,
+      "player_stats": true,
+      "prediction": false,
+      "broadcasts": false
+    },
+    "stat_keys": [
+      "accurate_passes",
+      "aerial_duels",
+      "ball_possession",
+      "big_chances",
+      "big_chances_missed",
+      "big_chances_scored",
+      "blocked_shots",
+      "clearances",
+      "corner_kicks",
+      "crosses",
+      "dispossessed",
+      "dribbles",
+      "duels",
+      "expected_goals",
+      "expected_goals_on_target",
+      "final_third_entries",
+      "fouled_in_final_third",
+      "fouls",
+      "free_kicks",
+      "goal_kicks",
+      "goalkeeper_saves",
+      "goals_prevented",
+      "ground_duels",
+      "hit_woodwork",
+      "interceptions",
+      "long_balls",
+      "offsides",
+      "pass_accuracy_pct",
+      "passes",
+      "recoveries",
+      "red_cards",
+      "shots_inside_box",
+      "shots_off_target",
+      "shots_on_target",
+      "shots_outside_box",
+      "tackles",
+      "tackles_won",
+      "through_balls",
+      "throw_ins",
+      "total_saves",
+      "total_shots",
+      "total_tackles",
+      "xg",
+      "yellow_cards"
+    ]
+  },
+  "route_status": {
+    "incidents": "http_ok",
+    "commentary": "http_ok",
+    "heatmaps": "http_ok",
+    "availability": "http_ok"
+  },
+  "event_detail": {
+    "id": 313096,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 63,
+    "home_team": "AC Milan",
+    "away_team_id": 59,
+    "away_team": "Genoa",
+    "home_coach_id": 1813,
+    "away_coach_id": 472,
+    "home_coach": {
+      "id": 1813,
+      "name": "Rúben Amorim",
+      "short_name": "R. Amorim",
+      "country": "Portugal",
+      "tactical_profile": "attacking",
+      "preferred_formation": "3-4-2-1",
+      "pressing_intensity": 0.443,
+      "defensive_line": "mid",
+      "top_styles": [
+        "tiki_taka",
+        "false_9"
+      ]
+    },
+    "away_coach": {
+      "id": 472,
+      "name": "Daniele De Rossi",
+      "short_name": "D. De Rossi",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-4-2-1",
+      "pressing_intensity": 0.497,
+      "defensive_line": "mid",
+      "top_styles": [
+        "park_the_bus",
+        "set_piece"
+      ]
+    },
+    "referee_id": 3246,
+    "venue_id": 63,
+    "event_date": "2024-05-05T16:00:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 35,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 35",
+    "period": "",
+    "current_minute": 95,
+    "period_started_at": null,
+    "home_score": 3,
+    "away_score": 3,
+    "home_score_ht": 1,
+    "away_score_ht": 1,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "websocket_plus": false,
+  "live_websocket": false,
+  "data_quality_note": "Incidents/commentary are event timelines. Heatmaps are player touch coordinates only. They must not be interpreted as pass or ball-recovery action coordinates."
+}

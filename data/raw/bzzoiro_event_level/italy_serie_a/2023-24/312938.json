@@ -1,0 +1,1661 @@
+{
+  "collection_status": "experimental_raw_capture",
+  "source": "Bzzoiro Football API v2",
+  "event_id": 312938,
+  "season": "2023-24",
+  "collected_at_utc": "2026-12-24T20:49:48.849982+00:00",
+  "fixture": {
+    "id": 312938,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 1284,
+    "home_team": "Salernitana",
+    "away_team_id": 73,
+    "away_team": "Juventus",
+    "home_coach_id": null,
+    "away_coach_id": null,
+    "home_coach": null,
+    "away_coach": null,
+    "referee_id": null,
+    "venue_id": 749,
+    "event_date": "2024-01-07T17:00:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 19,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 19",
+    "period": "",
+    "current_minute": 95,
+    "period_started_at": null,
+    "home_score": 1,
+    "away_score": 2,
+    "home_score_ht": 1,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "incidents": {
+    "event_id": 312938,
+    "incidents": [
+      {
+        "text": "FT",
+        "type": "period",
+        "minute": 90,
+        "is_live": false,
+        "away_score": 2,
+        "home_score": 1
+      },
+      {
+        "type": "card",
+        "minute": 90,
+        "player": "A. Rabiot",
+        "reason": "Time wasting",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 1994,
+        "added_time": 3
+      },
+      {
+        "type": "card",
+        "minute": 90,
+        "player": "D. Vlahović",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 2185,
+        "added_time": 2
+      },
+      {
+        "type": "goal",
+        "assist": "Danilo",
+        "minute": 90,
+        "player": "D. Vlahović",
+        "is_home": false,
+        "sequence": [
+          {
+            "end": {
+              "x": 22.1,
+              "y": 92.4
+            },
+            "pid": 49,
+            "pos": {
+              "x": 56.1,
+              "y": 59.7
+            },
+            "event": "pass",
+            "player": "Danilo"
+          },
+          {
+            "end": {
+              "x": 9.7,
+              "y": 54.8
+            },
+            "pid": 2179,
+            "pos": {
+              "x": 22.1,
+              "y": 92.4
+            },
+            "event": "ball-movement",
+            "player": "W. McKennie"
+          },
+          {
+            "end": {
+              "x": 9.7,
+              "y": 54.8
+            },
+            "pid": 2179,
+            "pos": {
+              "x": 11.4,
+              "y": 76.1
+            },
+            "event": "pass",
+            "player": "W. McKennie"
+          },
+          {
+            "end": {
+              "x": 9,
+              "y": 52.3
+            },
+            "pid": 49,
+            "pos": {
+              "x": 9.7,
+              "y": 54.8
+            },
+            "event": "ball-movement",
+            "player": "Danilo"
+          },
+          {
+            "end": {
+              "x": 9,
+              "y": 52.3
+            },
+            "pid": 49,
+            "pos": {
+              "x": 18.4,
+              "y": 95.5
+            },
+            "event": "pass",
+            "assist": true,
+            "player": "Danilo"
+          },
+          {
+            "gk": {
+              "x": 1.4,
+              "y": 52
+            },
+            "gm": {
+              "x": 66.13,
+              "y": 83.17
+            },
+            "pid": 2185,
+            "pos": {
+              "x": 9.4,
+              "y": 54
+            },
+            "body": "head",
+            "event": "goal",
+            "player": "D. Vlahović"
+          }
+        ],
+        "goal_type": "regular",
+        "player_id": 2185,
+        "added_time": 1,
+        "away_score": 2,
+        "home_score": 1
+      },
+      {
+        "type": "injuryTime",
+        "length": 5,
+        "minute": 90
+      },
+      {
+        "type": "substitution",
+        "minute": 89,
+        "is_home": true,
+        "player_in": "A. Martegani",
+        "added_time": null,
+        "player_out": "J. Sambia",
+        "player_in_id": 22019,
+        "player_out_id": 59872
+      },
+      {
+        "type": "substitution",
+        "minute": 81,
+        "is_home": false,
+        "player_in": "J. Nonge",
+        "added_time": null,
+        "player_out": "T. Weah",
+        "player_in_id": 6579,
+        "player_out_id": 1923
+      },
+      {
+        "type": "substitution",
+        "minute": 77,
+        "is_home": true,
+        "player_in": "C. Ikwuemesi",
+        "added_time": null,
+        "player_out": "Simy",
+        "player_in_id": 7214,
+        "player_out_id": 116368
+      },
+      {
+        "type": "card",
+        "minute": 73,
+        "player": "D. Rugani",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 4077,
+        "added_time": null
+      },
+      {
+        "type": "card",
+        "minute": 69,
+        "player": "W. McKennie",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 2179,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 68,
+        "is_home": false,
+        "player_in": "F. Miretti",
+        "added_time": null,
+        "player_out": "K. Yıldız",
+        "player_in_id": 2188,
+        "player_out_id": 2184
+      },
+      {
+        "type": "goal",
+        "assist": "D. Vlahović",
+        "minute": 65,
+        "player": "S. I. Junior",
+        "is_home": false,
+        "sequence": [
+          {
+            "end": {
+              "x": 28.9,
+              "y": 77.5
+            },
+            "pid": 49,
+            "pos": {
+              "x": 37.5,
+              "y": 76.8
+            },
+            "event": "pass",
+            "player": "Danilo"
+          },
+          {
+            "end": {
+              "x": 10.1,
+              "y": 75.2
+            },
+            "pid": 2179,
+            "pos": {
+              "x": 29.2,
+              "y": 79.2
+            },
+            "event": "pass",
+            "player": "W. McKennie"
+          },
+          {
+            "end": {
+              "x": 7.8,
+              "y": 78.1
+            },
+            "pid": 5662,
+            "pos": {
+              "x": 8.4,
+              "y": 73
+            },
+            "event": "pass",
+            "player": "A. Milik"
+          },
+          {
+            "end": {
+              "x": 7.5,
+              "y": 52
+            },
+            "pid": 1923,
+            "pos": {
+              "x": 1.8,
+              "y": 74.3
+            },
+            "event": "pass",
+            "player": "T. Weah"
+          },
+          {
+            "gk": {
+              "x": 0.9,
+              "y": 54.3
+            },
+            "gm": {
+              "x": 40.7,
+              "y": 69.83
+            },
+            "pid": 2185,
+            "pos": {
+              "x": 8.7,
+              "y": 50.9
+            },
+            "event": "miss",
+            "player": "D. Vlahović"
+          },
+          {
+            "gk": {
+              "x": 1.5,
+              "y": 46.4
+            },
+            "gm": {
+              "x": 61.29,
+              "y": 47.33
+            },
+            "pid": 4970,
+            "pos": {
+              "x": 5.4,
+              "y": 41.1
+            },
+            "body": "left-foot",
+            "event": "goal",
+            "player": "S. I. Junior"
+          }
+        ],
+        "goal_type": "regular",
+        "player_id": 4970,
+        "added_time": null,
+        "away_score": 1,
+        "home_score": 1
+      },
+      {
+        "type": "substitution",
+        "minute": 59,
+        "is_home": false,
+        "player_in": "A. Milik",
+        "added_time": null,
+        "player_out": "H. Caviglia",
+        "player_in_id": 5662,
+        "player_out_id": 1341
+      },
+      {
+        "type": "substitution",
+        "minute": 56,
+        "is_home": true,
+        "player_in": "D. Bronn",
+        "added_time": null,
+        "player_out": "L. Tchaouna",
+        "player_in_id": 7603,
+        "player_out_id": 407
+      },
+      {
+        "type": "card",
+        "minute": 53,
+        "player": "G. Maggiore",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellowRed",
+        "player_id": 46983,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 46,
+        "is_home": false,
+        "player_in": "D. Rugani",
+        "added_time": null,
+        "player_out": "F. Gatti",
+        "player_in_id": 4077,
+        "player_out_id": 2193
+      },
+      {
+        "type": "substitution",
+        "minute": 46,
+        "is_home": false,
+        "player_in": "S. I. Junior",
+        "added_time": null,
+        "player_out": "F. Kostić",
+        "player_in_id": 4970,
+        "player_out_id": 2182
+      },
+      {
+        "text": "HT",
+        "type": "period",
+        "minute": 45,
+        "is_live": false,
+        "away_score": 0,
+        "home_score": 1
+      },
+      {
+        "type": "card",
+        "minute": 43,
+        "player": "F. Gatti",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 2193,
+        "added_time": null
+      },
+      {
+        "type": "goal",
+        "assist": "L. Tchaouna",
+        "minute": 39,
+        "player": "G. Maggiore",
+        "is_home": true,
+        "sequence": [
+          {
+            "end": {
+              "x": 46.7,
+              "y": 9.2
+            },
+            "pid": 59872,
+            "pos": {
+              "x": 58.5,
+              "y": 3.1
+            },
+            "event": "pass",
+            "player": "J. Sambia"
+          },
+          {
+            "end": {
+              "x": 30.6,
+              "y": 35.6
+            },
+            "pid": 3147,
+            "pos": {
+              "x": 45.9,
+              "y": 10.7
+            },
+            "event": "pass",
+            "player": "F. Daniliuc"
+          },
+          {
+            "end": {
+              "x": 95.3,
+              "y": 13.5
+            },
+            "pid": 8193,
+            "pos": {
+              "x": 34.5,
+              "y": 33.3
+            },
+            "event": "pass",
+            "player": "N. Gyömbér"
+          },
+          {
+            "end": {
+              "x": 84.5,
+              "y": 27.4
+            },
+            "pid": 59872,
+            "pos": {
+              "x": 94.9,
+              "y": 13.3
+            },
+            "event": "pass",
+            "player": "J. Sambia"
+          },
+          {
+            "end": {
+              "x": 80.2,
+              "y": 41.3
+            },
+            "pid": 407,
+            "pos": {
+              "x": 85.8,
+              "y": 31.1
+            },
+            "event": "pass",
+            "assist": true,
+            "player": "L. Tchaouna"
+          },
+          {
+            "gk": {
+              "x": 98.6,
+              "y": 47.8
+            },
+            "gm": {
+              "x": 26.34,
+              "y": 77.83
+            },
+            "pid": 46983,
+            "pos": {
+              "x": 84.4,
+              "y": 44.9
+            },
+            "body": "left-foot",
+            "event": "goal",
+            "player": "G. Maggiore"
+          }
+        ],
+        "goal_type": "regular",
+        "player_id": 46983,
+        "added_time": null,
+        "away_score": 0,
+        "home_score": 1
+      },
+      {
+        "type": "card",
+        "minute": 32,
+        "player": "G. Maggiore",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 46983,
+        "added_time": null
+      },
+      {
+        "type": "card",
+        "minute": 19,
+        "player": "N. Gyömbér",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 8193,
+        "added_time": null
+      },
+      {
+        "type": "card",
+        "minute": 0,
+        "player": "F. Inzaghi",
+        "reason": "Argument",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": null,
+        "added_time": null,
+        "is_manager": true
+      }
+    ]
+  },
+  "commentary": {
+    "event_id": 312938,
+    "status": "finished",
+    "has_play_by_play": false,
+    "commentary": [
+      {
+        "id": "275ba4d537711c8f",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Kick-off: Salernitana vs Juventus.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "bc0fac603583c04c",
+        "period": 1,
+        "minute": 0,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": null,
+          "name": "F. Inzaghi"
+        },
+        "related_player": null,
+        "text": "Yellow card for F. Inzaghi (Salernitana) for argument.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "e9c9bdd54c6d2efa",
+        "period": 1,
+        "minute": 4,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 59872,
+          "name": "J. Sambia"
+        },
+        "related_player": null,
+        "text": "Attempt saved. J. Sambia (Salernitana), left-footed shot. xG 0.13.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d23b38935b74990b",
+        "period": 1,
+        "minute": 8,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 49,
+          "name": "Danilo"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. Danilo (Juventus), header from a corner. xG 0.19.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d77fc5d20c2d6d1c",
+        "period": 1,
+        "minute": 12,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 2185,
+          "name": "D. Vlahović"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. D. Vlahović (Juventus), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "43ca4bacdc4bdeff",
+        "period": 1,
+        "minute": 19,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 8193,
+          "name": "N. Gyömbér"
+        },
+        "related_player": null,
+        "text": "Yellow card for N. Gyömbér (Salernitana) for foul.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "939b7375c320b0d9",
+        "period": 1,
+        "minute": 19,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 6358,
+          "name": "M. Łęgowski"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Łęgowski (Salernitana), right-footed shot. xG 0.06.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "50317abbfb3be411",
+        "period": 1,
+        "minute": 32,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 46983,
+          "name": "G. Maggiore"
+        },
+        "related_player": null,
+        "text": "Yellow card for G. Maggiore (Salernitana) for foul.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "c085bc414a6cd1ad",
+        "period": 1,
+        "minute": 32,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 1923,
+          "name": "T. Weah"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. T. Weah (Juventus), right-footed shot. xG 0.09.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "0e1a56d1f97235b6",
+        "period": 1,
+        "minute": 32,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 1341,
+          "name": "H. Caviglia"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. H. Caviglia (Juventus), right-footed shot. xG 0.05.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "fafcc537e845faf3",
+        "period": 1,
+        "minute": 39,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 46983,
+          "name": "G. Maggiore"
+        },
+        "related_player": {
+          "id": 407,
+          "name": "L. Tchaouna"
+        },
+        "text": "Goal! Salernitana 1-0 Juventus. G. Maggiore (Salernitana) scores, assisted by L. Tchaouna.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "0a604e2a9747903d",
+        "period": 1,
+        "minute": 42,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 2185,
+          "name": "D. Vlahović"
+        },
+        "related_player": null,
+        "text": "Attempt missed. D. Vlahović (Juventus), header from a set piece. xG 0.05.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "cb6325a44f6c9ed1",
+        "period": 1,
+        "minute": 43,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 2193,
+          "name": "F. Gatti"
+        },
+        "related_player": null,
+        "text": "Yellow card for F. Gatti (Juventus) for foul.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8f22f83fcdb42d35",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Half-time. Salernitana 1-0 Juventus.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f4fc89adb0ae903e",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "The second half is under way.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "1a7d8f0e6d8351a9",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2193,
+          "name": "F. Gatti"
+        },
+        "related_player": {
+          "id": 4077,
+          "name": "D. Rugani"
+        },
+        "text": "Substitution, Juventus: D. Rugani comes on for F. Gatti.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d2788ee5341c742a",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2182,
+          "name": "F. Kostić"
+        },
+        "related_player": {
+          "id": 4970,
+          "name": "S. I. Junior"
+        },
+        "text": "Substitution, Juventus: S. I. Junior comes on for F. Kostić.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "fb54a570bf447494",
+        "period": 2,
+        "minute": 49,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 2179,
+          "name": "W. McKennie"
+        },
+        "related_player": null,
+        "text": "Attempt missed. W. McKennie (Juventus), header. xG 0.54.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "47cad2459d4a7996",
+        "period": 2,
+        "minute": 53,
+        "added_time": null,
+        "second": null,
+        "type": "second_yellow_card",
+        "team": "home",
+        "player": {
+          "id": 46983,
+          "name": "G. Maggiore"
+        },
+        "related_player": null,
+        "text": "Second yellow card for G. Maggiore (Salernitana), who is sent off.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "3dbb6e802ea95fe0",
+        "period": 2,
+        "minute": 54,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 1341,
+          "name": "H. Caviglia"
+        },
+        "related_player": null,
+        "text": "Attempt missed. H. Caviglia (Juventus), right-footed shot from a free kick. xG 0.05.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8749e325c935f13d",
+        "period": 2,
+        "minute": 56,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 407,
+          "name": "L. Tchaouna"
+        },
+        "related_player": {
+          "id": 7603,
+          "name": "D. Bronn"
+        },
+        "text": "Substitution, Salernitana: D. Bronn comes on for L. Tchaouna.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "b7308161e6089771",
+        "period": 2,
+        "minute": 58,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 2184,
+          "name": "K. Yıldız"
+        },
+        "related_player": null,
+        "text": "Attempt missed. K. Yıldız (Juventus), header. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ce4f6780ae1d3499",
+        "period": 2,
+        "minute": 59,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1341,
+          "name": "H. Caviglia"
+        },
+        "related_player": {
+          "id": 5662,
+          "name": "A. Milik"
+        },
+        "text": "Substitution, Juventus: A. Milik comes on for H. Caviglia.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "582fc80001edabfb",
+        "period": 2,
+        "minute": 61,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 2185,
+          "name": "D. Vlahović"
+        },
+        "related_player": null,
+        "text": "Attempt missed. D. Vlahović (Juventus), left-footed shot. xG 0.09.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d3c299418e47cde2",
+        "period": 2,
+        "minute": 64,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 5662,
+          "name": "A. Milik"
+        },
+        "related_player": null,
+        "text": "Attempt saved. A. Milik (Juventus), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "b0cbcb7e963e7a93",
+        "period": 2,
+        "minute": 65,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "away",
+        "player": {
+          "id": 4970,
+          "name": "S. I. Junior"
+        },
+        "related_player": {
+          "id": 2185,
+          "name": "D. Vlahović"
+        },
+        "text": "Goal! Salernitana 1-1 Juventus. S. I. Junior (Juventus) scores, assisted by D. Vlahović.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "4de64b762ebf2cb8",
+        "period": 2,
+        "minute": 65,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 2185,
+          "name": "D. Vlahović"
+        },
+        "related_player": null,
+        "text": "Attempt missed. D. Vlahović (Juventus), right-footed shot. xG 0.45.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "ed424ab59d46a056",
+        "period": 2,
+        "minute": 66,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 2620,
+          "name": "D. Bradarić"
+        },
+        "related_player": null,
+        "text": "Attempt saved. D. Bradarić (Salernitana), left-footed shot. xG 0.03.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "2e11d69932dc0e4f",
+        "period": 2,
+        "minute": 68,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2184,
+          "name": "K. Yıldız"
+        },
+        "related_player": {
+          "id": 2188,
+          "name": "F. Miretti"
+        },
+        "text": "Substitution, Juventus: F. Miretti comes on for K. Yıldız.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "e0e75a61d6909cf2",
+        "period": 2,
+        "minute": 69,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 2179,
+          "name": "W. McKennie"
+        },
+        "related_player": null,
+        "text": "Yellow card for W. McKennie (Juventus) for foul.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "4c627e20fbd6dc8c",
+        "period": 2,
+        "minute": 70,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 116368,
+          "name": "Simy"
+        },
+        "related_player": null,
+        "text": "Attempt missed. Simy (Salernitana), right-footed shot. xG 0.31.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "ddd5db439431ad01",
+        "period": 2,
+        "minute": 73,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 4077,
+          "name": "D. Rugani"
+        },
+        "related_player": null,
+        "text": "Yellow card for D. Rugani (Juventus) for foul.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "de6e11d286554621",
+        "period": 2,
+        "minute": 74,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 7603,
+          "name": "D. Bronn"
+        },
+        "related_player": null,
+        "text": "Attempt missed. D. Bronn (Salernitana), header from a set piece. xG 0.03.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "e5f9ffb440840054",
+        "period": 2,
+        "minute": 76,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 2185,
+          "name": "D. Vlahović"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. D. Vlahović (Juventus), left-footed shot. xG 0.12.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "3e23c582f70f1466",
+        "period": 2,
+        "minute": 77,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 116368,
+          "name": "Simy"
+        },
+        "related_player": {
+          "id": 7214,
+          "name": "C. Ikwuemesi"
+        },
+        "text": "Substitution, Salernitana: C. Ikwuemesi comes on for Simy.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "c09cec992402d1a9",
+        "period": 2,
+        "minute": 77,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 4970,
+          "name": "S. I. Junior"
+        },
+        "related_player": null,
+        "text": "Attempt missed. S. I. Junior (Juventus), right-footed shot. xG 0.04.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "0cb0a1f6dd1e43a6",
+        "period": 2,
+        "minute": 78,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 4970,
+          "name": "S. I. Junior"
+        },
+        "related_player": null,
+        "text": "Attempt missed. S. I. Junior (Juventus), left-footed shot. xG 0.05.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "7a4b08ed121066ed",
+        "period": 2,
+        "minute": 78,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 49,
+          "name": "Danilo"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. Danilo (Juventus), right-footed shot. xG 0.03.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "075668b4d237ac3c",
+        "period": 2,
+        "minute": 80,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 6358,
+          "name": "M. Łęgowski"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. M. Łęgowski (Salernitana), left-footed shot from a set piece. xG 0.05.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "8c1b9eb07de39c50",
+        "period": 2,
+        "minute": 81,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1923,
+          "name": "T. Weah"
+        },
+        "related_player": {
+          "id": 6579,
+          "name": "J. Nonge"
+        },
+        "text": "Substitution, Juventus: J. Nonge comes on for T. Weah.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "cb9f2b3f58e6850a",
+        "period": 2,
+        "minute": 87,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 7214,
+          "name": "C. Ikwuemesi"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. C. Ikwuemesi (Salernitana), right-footed shot. xG 0.04.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "db18a4228a6eada9",
+        "period": 2,
+        "minute": 89,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 59872,
+          "name": "J. Sambia"
+        },
+        "related_player": {
+          "id": 22019,
+          "name": "A. Martegani"
+        },
+        "text": "Substitution, Salernitana: A. Martegani comes on for J. Sambia.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "4f59c90439fa5278",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 5662,
+          "name": "A. Milik"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Milik (Juventus), left-footed shot. xG 0.03.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "d48cecdd027b4953",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "5 minutes of added time.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "f98fce950c297b9c",
+        "period": 2,
+        "minute": 90,
+        "added_time": 1,
+        "second": null,
+        "type": "goal",
+        "team": "away",
+        "player": {
+          "id": 2185,
+          "name": "D. Vlahović"
+        },
+        "related_player": {
+          "id": 49,
+          "name": "Danilo"
+        },
+        "text": "Goal! Salernitana 1-2 Juventus. D. Vlahović (Juventus) scores, assisted by Danilo.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": true
+      },
+      {
+        "id": "bab46922911e11c0",
+        "period": 2,
+        "minute": 90,
+        "added_time": 2,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 2185,
+          "name": "D. Vlahović"
+        },
+        "related_player": null,
+        "text": "Yellow card for D. Vlahović (Juventus).",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "a1e74db1332ba0a6",
+        "period": 2,
+        "minute": 90,
+        "added_time": 3,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 1994,
+          "name": "A. Rabiot"
+        },
+        "related_player": null,
+        "text": "Yellow card for A. Rabiot (Juventus) for time wasting.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "ca4c3daa465d6603",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Full-time. Salernitana 1-2 Juventus.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": true
+      }
+    ]
+  },
+  "heatmaps": {
+    "event_id": 312938,
+    "count": 0,
+    "heatmaps": []
+  },
+  "availability": {
+    "event_id": 312938,
+    "status": "finished",
+    "lineup_status": "confirmed",
+    "available": {
+      "stats": true,
+      "lineups": true,
+      "incidents": true,
+      "shotmap": true,
+      "xg": true,
+      "momentum": true,
+      "average_positions": true,
+      "player_stats": true,
+      "prediction": false,
+      "broadcasts": false
+    },
+    "stat_keys": [
+      "accurate_passes",
+      "aerial_duels",
+      "ball_possession",
+      "big_chances",
+      "big_chances_missed",
+      "big_chances_scored",
+      "big_saves",
+      "blocked_shots",
+      "clearances",
+      "corner_kicks",
+      "crosses",
+      "dispossessed",
+      "dribbles",
+      "duels",
+      "expected_goals",
+      "expected_goals_on_target",
+      "final_third_entries",
+      "final_third_phase",
+      "fouled_in_final_third",
+      "fouls",
+      "free_kicks",
+      "goal_kicks",
+      "goalkeeper_saves",
+      "goals_prevented",
+      "ground_duels",
+      "interceptions",
+      "long_balls",
+      "offsides",
+      "pass_accuracy_pct",
+      "passes",
+      "recoveries",
+      "red_cards",
+      "shots_inside_box",
+      "shots_off_target",
+      "shots_on_target",
+      "shots_outside_box",
+      "tackles",
+      "tackles_won",
+      "throw_ins",
+      "total_saves",
+      "total_shots",
+      "total_tackles",
+      "touches_in_penalty_area",
+      "xg",
+      "yellow_cards"
+    ]
+  },
+  "route_status": {
+    "incidents": "http_ok",
+    "commentary": "http_ok",
+    "heatmaps": "http_ok",
+    "availability": "http_ok"
+  },
+  "event_detail": {
+    "id": 312938,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 1284,
+    "home_team": "Salernitana",
+    "away_team_id": 73,
+    "away_team": "Juventus",
+    "home_coach_id": null,
+    "away_coach_id": null,
+    "home_coach": null,
+    "away_coach": null,
+    "referee_id": null,
+    "venue_id": 749,
+    "event_date": "2024-01-07T17:00:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 19,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 19",
+    "period": "",
+    "current_minute": 95,
+    "period_started_at": null,
+    "home_score": 1,
+    "away_score": 2,
+    "home_score_ht": 1,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "websocket_plus": false,
+  "live_websocket": false,
+  "data_quality_note": "Incidents/commentary are event timelines. Heatmaps are player touch coordinates only. They must not be interpreted as pass or ball-recovery action coordinates."
+}

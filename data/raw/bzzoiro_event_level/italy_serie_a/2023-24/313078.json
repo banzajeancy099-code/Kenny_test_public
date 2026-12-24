@@ -1,0 +1,1470 @@
+{
+  "collection_status": "experimental_raw_capture",
+  "source": "Bzzoiro Football API v2",
+  "event_id": 313078,
+  "season": "2023-24",
+  "collected_at_utc": "2026-12-24T20:58:51.034365+00:00",
+  "fixture": {
+    "id": 313078,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 65,
+    "home_team": "AS Roma",
+    "away_team_id": 66,
+    "away_team": "Bologna",
+    "home_coach_id": 440,
+    "away_coach_id": 457,
+    "home_coach": {
+      "id": 440,
+      "name": "Gian Piero Gasperini",
+      "short_name": "G. P. Gasperini",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-4-2-1",
+      "pressing_intensity": 0.531,
+      "defensive_line": "low",
+      "top_styles": [
+        "tiki_taka",
+        "false_9"
+      ]
+    },
+    "away_coach": {
+      "id": 457,
+      "name": "Raffaele Palladino",
+      "short_name": "R. Palladino",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-4-3",
+      "pressing_intensity": 0.564,
+      "defensive_line": "mid",
+      "top_styles": [
+        "tiki_taka",
+        "false_9"
+      ]
+    },
+    "referee_id": 1762,
+    "venue_id": 65,
+    "event_date": "2024-04-22T16:30:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 33,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 33",
+    "period": "",
+    "current_minute": 96,
+    "period_started_at": null,
+    "home_score": 1,
+    "away_score": 3,
+    "home_score_ht": 0,
+    "away_score_ht": 2,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "incidents": {
+    "event_id": 313078,
+    "incidents": [
+      {
+        "text": "FT",
+        "type": "period",
+        "minute": 90,
+        "is_live": false,
+        "away_score": 3,
+        "home_score": 1
+      },
+      {
+        "type": "injuryTime",
+        "length": 6,
+        "minute": 90
+      },
+      {
+        "type": "substitution",
+        "minute": 85,
+        "is_home": true,
+        "player_in": "J. Costa",
+        "added_time": null,
+        "player_out": "B. Cristante",
+        "player_in_id": 8494,
+        "player_out_id": 1063
+      },
+      {
+        "type": "substitution",
+        "minute": 80,
+        "is_home": false,
+        "player_in": "G. Fabbian",
+        "added_time": null,
+        "player_out": "D. Ndoye",
+        "player_in_id": 968,
+        "player_out_id": 551
+      },
+      {
+        "type": "substitution",
+        "minute": 80,
+        "is_home": false,
+        "player_in": "L. De Silvestri",
+        "added_time": null,
+        "player_out": "S. Posch",
+        "player_in_id": 965,
+        "player_out_id": 2832
+      },
+      {
+        "type": "substitution",
+        "minute": 80,
+        "is_home": false,
+        "player_in": "V. Kristiansen",
+        "added_time": null,
+        "player_out": "R. Calafiori",
+        "player_in_id": 6959,
+        "player_out_id": 446
+      },
+      {
+        "type": "substitution",
+        "minute": 77,
+        "is_home": false,
+        "player_in": "K. Urbański",
+        "added_time": null,
+        "player_out": "O. E. Azzouzi",
+        "player_in_id": 14046,
+        "player_out_id": 2097
+      },
+      {
+        "type": "substitution",
+        "minute": 72,
+        "is_home": true,
+        "player_in": "T. Baldanzi",
+        "added_time": null,
+        "player_out": "S. El Shaarawy",
+        "player_in_id": 1069,
+        "player_out_id": 1073
+      },
+      {
+        "type": "substitution",
+        "minute": 69,
+        "is_home": false,
+        "player_in": "S. Castro",
+        "added_time": null,
+        "player_out": "J. Zirkzee",
+        "player_in_id": 956,
+        "player_out_id": 1798
+      },
+      {
+        "type": "goal",
+        "assist": "J. Zirkzee",
+        "minute": 65,
+        "player": "A. Saelemaekers",
+        "is_home": false,
+        "goal_type": "regular",
+        "player_id": 1991,
+        "added_time": null,
+        "away_score": 3,
+        "home_score": 1
+      },
+      {
+        "type": "card",
+        "minute": 63,
+        "player": "R. Freuler",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 4266,
+        "added_time": null
+      },
+      {
+        "type": "card",
+        "minute": 63,
+        "player": "D. Llorente",
+        "reason": "Argument",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 1587,
+        "added_time": null
+      },
+      {
+        "type": "goal",
+        "minute": 55,
+        "player": "S. Azmoun",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 55771,
+        "added_time": null,
+        "away_score": 2,
+        "home_score": 1
+      },
+      {
+        "type": "substitution",
+        "minute": 52,
+        "is_home": true,
+        "player_in": "L. Spinazzola",
+        "added_time": null,
+        "player_out": "Angeliño",
+        "player_in_id": 1099,
+        "player_out_id": 4583
+      },
+      {
+        "type": "substitution",
+        "minute": 52,
+        "is_home": true,
+        "player_in": "S. Azmoun",
+        "added_time": null,
+        "player_out": "T. Abraham",
+        "player_in_id": 55771,
+        "player_out_id": 5837
+      },
+      {
+        "type": "substitution",
+        "minute": 52,
+        "is_home": true,
+        "player_in": "R. Karsdorp",
+        "added_time": null,
+        "player_out": "Z. Çelik",
+        "player_in_id": 109974,
+        "player_out_id": 1062
+      },
+      {
+        "text": "HT",
+        "type": "period",
+        "minute": 45,
+        "is_live": false,
+        "away_score": 2,
+        "home_score": 0
+      },
+      {
+        "type": "goal",
+        "assist": "O. E. Azzouzi",
+        "minute": 45,
+        "player": "J. Zirkzee",
+        "is_home": false,
+        "goal_type": "regular",
+        "player_id": 1798,
+        "added_time": null,
+        "away_score": 2,
+        "home_score": 0
+      },
+      {
+        "type": "injuryTime",
+        "length": 2,
+        "minute": 45
+      },
+      {
+        "type": "card",
+        "minute": 40,
+        "player": "S. El Shaarawy",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 1073,
+        "added_time": null
+      },
+      {
+        "type": "card",
+        "minute": 33,
+        "player": "L. Pellegrini",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 1067,
+        "added_time": null
+      },
+      {
+        "type": "goal",
+        "assist": "R. Calafiori",
+        "minute": 14,
+        "player": "O. E. Azzouzi",
+        "is_home": false,
+        "goal_type": "regular",
+        "player_id": 2097,
+        "added_time": null,
+        "away_score": 1,
+        "home_score": 0
+      },
+      {
+        "type": "card",
+        "minute": 13,
+        "player": "Angeliño",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 4583,
+        "added_time": null
+      },
+      {
+        "type": "card",
+        "minute": 6,
+        "player": "L. Paredes",
+        "reason": "Argument",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 16872,
+        "added_time": null
+      },
+      {
+        "type": "card",
+        "minute": 6,
+        "player": "J. Zirkzee",
+        "reason": "Argument",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 1798,
+        "added_time": null
+      }
+    ]
+  },
+  "commentary": {
+    "event_id": 313078,
+    "status": "finished",
+    "has_play_by_play": false,
+    "commentary": [
+      {
+        "id": "275ba4d537711c8f",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Kick-off: AS Roma vs Bologna.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "458c57374e358fb5",
+        "period": 1,
+        "minute": 3,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 1660,
+          "name": "M. Aebischer"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. M. Aebischer (Bologna), right-footed shot. xG 0.00.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "e6594cae72a3ad3d",
+        "period": 1,
+        "minute": 6,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 16872,
+          "name": "L. Paredes"
+        },
+        "related_player": null,
+        "text": "Yellow card for L. Paredes (AS Roma) for argument.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "a6547c3bae3cd43b",
+        "period": 1,
+        "minute": 6,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 1798,
+          "name": "J. Zirkzee"
+        },
+        "related_player": null,
+        "text": "Yellow card for J. Zirkzee (Bologna) for argument.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f3e6ea4c861eda44",
+        "period": 1,
+        "minute": 9,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1073,
+          "name": "S. El Shaarawy"
+        },
+        "related_player": null,
+        "text": "Attempt missed. S. El Shaarawy (AS Roma), right-footed shot. xG 0.15.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "537efc0b43fa0f69",
+        "period": 1,
+        "minute": 13,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 4583,
+          "name": "Angeliño"
+        },
+        "related_player": null,
+        "text": "Yellow card for Angeliño (AS Roma) for foul.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "66eb7b2630867bf1",
+        "period": 1,
+        "minute": 14,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "away",
+        "player": {
+          "id": 2097,
+          "name": "O. E. Azzouzi"
+        },
+        "related_player": {
+          "id": 446,
+          "name": "R. Calafiori"
+        },
+        "text": "Goal! AS Roma 0-1 Bologna. O. E. Azzouzi (Bologna) scores, assisted by R. Calafiori.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "6adb3b8f347625ab",
+        "period": 1,
+        "minute": 20,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 16872,
+          "name": "L. Paredes"
+        },
+        "related_player": null,
+        "text": "Attempt missed. L. Paredes (AS Roma), left-footed shot. xG 0.13.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "623a1d77b6c9bfe7",
+        "period": 1,
+        "minute": 22,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 2832,
+          "name": "S. Posch"
+        },
+        "related_player": null,
+        "text": "Attempt missed. S. Posch (Bologna), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "29e634147e1beaa5",
+        "period": 1,
+        "minute": 24,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1073,
+          "name": "S. El Shaarawy"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. S. El Shaarawy (AS Roma), left-footed shot. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "3280c5c6ac05998a",
+        "period": 1,
+        "minute": 25,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1071,
+          "name": "P. Dybala"
+        },
+        "related_player": null,
+        "text": "Attempt missed. P. Dybala (AS Roma), left-footed shot from a corner. xG 0.13.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "67889eec06e9c3bc",
+        "period": 1,
+        "minute": 33,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 1067,
+          "name": "L. Pellegrini"
+        },
+        "related_player": null,
+        "text": "Yellow card for L. Pellegrini (AS Roma) for foul.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "31673c7fc4177578",
+        "period": 1,
+        "minute": 40,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 1073,
+          "name": "S. El Shaarawy"
+        },
+        "related_player": null,
+        "text": "Yellow card for S. El Shaarawy (AS Roma) for foul.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "e40c568aa2a00a69",
+        "period": 1,
+        "minute": 42,
+        "added_time": null,
+        "second": null,
+        "type": "shot_post",
+        "team": "away",
+        "player": {
+          "id": 1991,
+          "name": "A. Saelemaekers"
+        },
+        "related_player": null,
+        "text": "Off the woodwork! A. Saelemaekers (Bologna), right-footed shot from a free kick. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "ab3594ccd0495653",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "away",
+        "player": {
+          "id": 1798,
+          "name": "J. Zirkzee"
+        },
+        "related_player": {
+          "id": 2097,
+          "name": "O. El Azzouzi"
+        },
+        "text": "Goal! AS Roma 0-2 Bologna. J. Zirkzee (Bologna) scores, assisted by O. E. Azzouzi.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": true
+      },
+      {
+        "id": "ffddcfd30f870d8a",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "2 minutes of added time.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "8f22f83fcdb42d35",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Half-time. AS Roma 0-2 Bologna.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "f4fc89adb0ae903e",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "The second half is under way.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "b49c04f27d71e27e",
+        "period": 2,
+        "minute": 50,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1073,
+          "name": "S. El Shaarawy"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. S. El Shaarawy (AS Roma), right-footed shot from a corner. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "be17b18e885d3ff5",
+        "period": 2,
+        "minute": 52,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 4583,
+          "name": "Angeliño"
+        },
+        "related_player": {
+          "id": 1099,
+          "name": "L. Spinazzola"
+        },
+        "text": "Substitution, AS Roma: L. Spinazzola comes on for Angeliño.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "2ed43b7376cc0c39",
+        "period": 2,
+        "minute": 52,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 5837,
+          "name": "T. Abraham"
+        },
+        "related_player": {
+          "id": 55771,
+          "name": "S. Azmoun"
+        },
+        "text": "Substitution, AS Roma: S. Azmoun comes on for T. Abraham.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "76f962d42a8b8a24",
+        "period": 2,
+        "minute": 52,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1062,
+          "name": "Z. Çelik"
+        },
+        "related_player": {
+          "id": 109974,
+          "name": "R. Karsdorp"
+        },
+        "text": "Substitution, AS Roma: R. Karsdorp comes on for Z. Çelik.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "8a30398ea0de2159",
+        "period": 2,
+        "minute": 53,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 16872,
+          "name": "L. Paredes"
+        },
+        "related_player": null,
+        "text": "Attempt saved. L. Paredes (AS Roma), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "b064ac50401093f0",
+        "period": 2,
+        "minute": 55,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 55771,
+          "name": "S. Azmoun"
+        },
+        "related_player": null,
+        "text": "Goal! AS Roma 1-2 Bologna. S. Azmoun (AS Roma) scores.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": true
+      },
+      {
+        "id": "06dc41e1b7d23490",
+        "period": 2,
+        "minute": 55,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 55771,
+          "name": "S. Azmoun"
+        },
+        "related_player": null,
+        "text": "Attempt saved. S. Azmoun (AS Roma), right-footed shot from a corner. xG 0.38.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "fa25ebfa3fbef2ce",
+        "period": 2,
+        "minute": 55,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 55771,
+          "name": "S. Azmoun"
+        },
+        "related_player": null,
+        "text": "Attempt saved. S. Azmoun (AS Roma), header from a corner. xG 0.24.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "86dbc3181fdb0cc9",
+        "period": 2,
+        "minute": 61,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 551,
+          "name": "D. Ndoye"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. D. Ndoye (Bologna), left-footed shot. xG 0.03.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "807243d616c32b03",
+        "period": 2,
+        "minute": 63,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 4266,
+          "name": "R. Freuler"
+        },
+        "related_player": null,
+        "text": "Yellow card for R. Freuler (Bologna) for foul.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "587a76de3897d20d",
+        "period": 2,
+        "minute": 63,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 1587,
+          "name": "D. Llorente"
+        },
+        "related_player": null,
+        "text": "Yellow card for D. Llorente (AS Roma) for argument.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "2fcbbe01beebd0f9",
+        "period": 2,
+        "minute": 65,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "away",
+        "player": {
+          "id": 1991,
+          "name": "A. Saelemaekers"
+        },
+        "related_player": {
+          "id": 1798,
+          "name": "J. Zirkzee"
+        },
+        "text": "Goal! AS Roma 1-3 Bologna. A. Saelemaekers (Bologna) scores, assisted by J. Zirkzee.",
+        "score": {
+          "home": 1,
+          "away": 3
+        },
+        "important": true
+      },
+      {
+        "id": "7e2606d30122a567",
+        "period": 2,
+        "minute": 67,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 1991,
+          "name": "A. Saelemaekers"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. A. Saelemaekers (Bologna), left-footed shot. xG 0.04.",
+        "score": {
+          "home": 1,
+          "away": 3
+        },
+        "important": false
+      },
+      {
+        "id": "6afc91c62f5b2f94",
+        "period": 2,
+        "minute": 69,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1798,
+          "name": "J. Zirkzee"
+        },
+        "related_player": {
+          "id": 956,
+          "name": "S. Castro"
+        },
+        "text": "Substitution, Bologna: S. Castro comes on for J. Zirkzee.",
+        "score": {
+          "home": 1,
+          "away": 3
+        },
+        "important": false
+      },
+      {
+        "id": "b1e5734b5438855f",
+        "period": 2,
+        "minute": 72,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1073,
+          "name": "S. El Shaarawy"
+        },
+        "related_player": {
+          "id": 1069,
+          "name": "T. Baldanzi"
+        },
+        "text": "Substitution, AS Roma: T. Baldanzi comes on for S. El Shaarawy.",
+        "score": {
+          "home": 1,
+          "away": 3
+        },
+        "important": false
+      },
+      {
+        "id": "a5d77d7d84a0e925",
+        "period": 2,
+        "minute": 77,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2097,
+          "name": "O. E. Azzouzi"
+        },
+        "related_player": {
+          "id": 14046,
+          "name": "K. Urbański"
+        },
+        "text": "Substitution, Bologna: K. Urbański comes on for O. E. Azzouzi.",
+        "score": {
+          "home": 1,
+          "away": 3
+        },
+        "important": false
+      },
+      {
+        "id": "6c748c6ebd15549b",
+        "period": 2,
+        "minute": 80,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 551,
+          "name": "D. Ndoye"
+        },
+        "related_player": {
+          "id": 968,
+          "name": "G. Fabbian"
+        },
+        "text": "Substitution, Bologna: G. Fabbian comes on for D. Ndoye.",
+        "score": {
+          "home": 1,
+          "away": 3
+        },
+        "important": false
+      },
+      {
+        "id": "0ebfc081b04269b3",
+        "period": 2,
+        "minute": 80,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2832,
+          "name": "S. Posch"
+        },
+        "related_player": {
+          "id": 965,
+          "name": "L. De Silvestri"
+        },
+        "text": "Substitution, Bologna: L. De Silvestri comes on for S. Posch.",
+        "score": {
+          "home": 1,
+          "away": 3
+        },
+        "important": false
+      },
+      {
+        "id": "33fba173105b57cb",
+        "period": 2,
+        "minute": 80,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 446,
+          "name": "R. Calafiori"
+        },
+        "related_player": {
+          "id": 6959,
+          "name": "V. Kristiansen"
+        },
+        "text": "Substitution, Bologna: V. Kristiansen comes on for R. Calafiori.",
+        "score": {
+          "home": 1,
+          "away": 3
+        },
+        "important": false
+      },
+      {
+        "id": "8509ebe8e90661d5",
+        "period": 2,
+        "minute": 82,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1069,
+          "name": "T. Baldanzi"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. T. Baldanzi (AS Roma), left-footed shot. xG 0.07.",
+        "score": {
+          "home": 1,
+          "away": 3
+        },
+        "important": false
+      },
+      {
+        "id": "15bec7db520e87fd",
+        "period": 2,
+        "minute": 83,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1063,
+          "name": "B. Cristante"
+        },
+        "related_player": null,
+        "text": "Attempt missed. B. Cristante (AS Roma), header from a corner. xG 0.42.",
+        "score": {
+          "home": 1,
+          "away": 3
+        },
+        "important": false
+      },
+      {
+        "id": "58cfc1e5abcf7e03",
+        "period": 2,
+        "minute": 85,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1063,
+          "name": "B. Cristante"
+        },
+        "related_player": {
+          "id": 8494,
+          "name": "J. Costa"
+        },
+        "text": "Substitution, AS Roma: J. Costa comes on for B. Cristante.",
+        "score": {
+          "home": 1,
+          "away": 3
+        },
+        "important": false
+      },
+      {
+        "id": "c559d169fec604a4",
+        "period": 2,
+        "minute": 86,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1067,
+          "name": "L. Pellegrini"
+        },
+        "related_player": null,
+        "text": "Attempt missed. L. Pellegrini (AS Roma), left-footed shot. xG 0.16.",
+        "score": {
+          "home": 1,
+          "away": 3
+        },
+        "important": false
+      },
+      {
+        "id": "d48cecdd027b4953",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "6 minutes of added time.",
+        "score": {
+          "home": 1,
+          "away": 3
+        },
+        "important": false
+      },
+      {
+        "id": "2477d496ff76f132",
+        "period": 2,
+        "minute": 90,
+        "added_time": 1,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 956,
+          "name": "S. Castro"
+        },
+        "related_player": null,
+        "text": "Attempt missed. S. Castro (Bologna), right-footed shot on the counter. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 3
+        },
+        "important": false
+      },
+      {
+        "id": "c4997ef7a31b1adc",
+        "period": 2,
+        "minute": 90,
+        "added_time": 2,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 1991,
+          "name": "A. Saelemaekers"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Saelemaekers (Bologna), right-footed shot. xG 0.03.",
+        "score": {
+          "home": 1,
+          "away": 3
+        },
+        "important": false
+      },
+      {
+        "id": "d007aeb0ca62b8c5",
+        "period": 2,
+        "minute": 90,
+        "added_time": 3,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1071,
+          "name": "P. Dybala"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. P. Dybala (AS Roma), left-footed shot. xG 0.05.",
+        "score": {
+          "home": 1,
+          "away": 3
+        },
+        "important": false
+      },
+      {
+        "id": "3e05d48b1de0f621",
+        "period": 2,
+        "minute": 90,
+        "added_time": 4,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 109974,
+          "name": "R. Karsdorp"
+        },
+        "related_player": null,
+        "text": "Attempt missed. R. Karsdorp (AS Roma), right-footed shot from a set piece. xG 0.01.",
+        "score": {
+          "home": 1,
+          "away": 3
+        },
+        "important": false
+      },
+      {
+        "id": "ad8eb0fe790195cc",
+        "period": 2,
+        "minute": 90,
+        "added_time": 5,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 956,
+          "name": "S. Castro"
+        },
+        "related_player": null,
+        "text": "Attempt missed. S. Castro (Bologna), left-footed shot on the counter. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 3
+        },
+        "important": false
+      },
+      {
+        "id": "ca4c3daa465d6603",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Full-time. AS Roma 1-3 Bologna.",
+        "score": {
+          "home": 1,
+          "away": 3
+        },
+        "important": true
+      }
+    ]
+  },
+  "heatmaps": {
+    "event_id": 313078,
+    "count": 0,
+    "heatmaps": []
+  },
+  "availability": {
+    "event_id": 313078,
+    "status": "finished",
+    "lineup_status": "confirmed",
+    "available": {
+      "stats": true,
+      "lineups": true,
+      "incidents": true,
+      "shotmap": true,
+      "xg": true,
+      "momentum": true,
+      "average_positions": true,
+      "player_stats": true,
+      "prediction": false,
+      "broadcasts": false
+    },
+    "stat_keys": [
+      "accurate_passes",
+      "aerial_duels",
+      "ball_possession",
+      "big_chances",
+      "big_chances_missed",
+      "big_chances_scored",
+      "blocked_shots",
+      "clearances",
+      "corner_kicks",
+      "crosses",
+      "dispossessed",
+      "dribbles",
+      "duels",
+      "expected_goals",
+      "expected_goals_on_target",
+      "final_third_entries",
+      "fouled_in_final_third",
+      "fouls",
+      "free_kicks",
+      "goal_kicks",
+      "goalkeeper_saves",
+      "goals_prevented",
+      "ground_duels",
+      "hit_woodwork",
+      "interceptions",
+      "long_balls",
+      "offsides",
+      "pass_accuracy_pct",
+      "passes",
+      "recoveries",
+      "red_cards",
+      "shots_inside_box",
+      "shots_off_target",
+      "shots_on_target",
+      "shots_outside_box",
+      "tackles",
+      "tackles_won",
+      "through_balls",
+      "throw_ins",
+      "total_saves",
+      "total_shots",
+      "total_tackles",
+      "xg",
+      "yellow_cards"
+    ]
+  },
+  "route_status": {
+    "incidents": "http_ok",
+    "commentary": "http_ok",
+    "heatmaps": "http_ok",
+    "availability": "http_ok"
+  },
+  "event_detail": {
+    "id": 313078,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 65,
+    "home_team": "AS Roma",
+    "away_team_id": 66,
+    "away_team": "Bologna",
+    "home_coach_id": 440,
+    "away_coach_id": 457,
+    "home_coach": {
+      "id": 440,
+      "name": "Gian Piero Gasperini",
+      "short_name": "G. P. Gasperini",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-4-2-1",
+      "pressing_intensity": 0.531,
+      "defensive_line": "low",
+      "top_styles": [
+        "tiki_taka",
+        "false_9"
+      ]
+    },
+    "away_coach": {
+      "id": 457,
+      "name": "Raffaele Palladino",
+      "short_name": "R. Palladino",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-4-3",
+      "pressing_intensity": 0.564,
+      "defensive_line": "mid",
+      "top_styles": [
+        "tiki_taka",
+        "false_9"
+      ]
+    },
+    "referee_id": 1762,
+    "venue_id": 65,
+    "event_date": "2024-04-22T16:30:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 33,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 33",
+    "period": "",
+    "current_minute": 96,
+    "period_started_at": null,
+    "home_score": 1,
+    "away_score": 3,
+    "home_score_ht": 0,
+    "away_score_ht": 2,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "websocket_plus": false,
+  "live_websocket": false,
+  "data_quality_note": "Incidents/commentary are event timelines. Heatmaps are player touch coordinates only. They must not be interpreted as pass or ball-recovery action coordinates."
+}

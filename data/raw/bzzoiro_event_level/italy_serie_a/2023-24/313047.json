@@ -1,0 +1,1241 @@
+{
+  "collection_status": "experimental_raw_capture",
+  "source": "Bzzoiro Football API v2",
+  "event_id": 313047,
+  "season": "2023-24",
+  "collected_at_utc": "2026-12-24T20:57:00.782970+00:00",
+  "fixture": {
+    "id": 313047,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 61,
+    "home_team": "Sassuolo",
+    "away_team_id": 75,
+    "away_team": "Udinese",
+    "home_coach_id": 419,
+    "away_coach_id": 4726,
+    "home_coach": {
+      "id": 419,
+      "name": "Roberto D'Aversa",
+      "short_name": "R. D'Aversa",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-5-2",
+      "pressing_intensity": 0.371,
+      "defensive_line": "high",
+      "top_styles": [
+        "chaos_ball",
+        "terrorist_fb"
+      ]
+    },
+    "away_coach": {
+      "id": 4726,
+      "name": "Paolo Zanetti",
+      "short_name": "P. Zanetti",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-5-2",
+      "pressing_intensity": 0.402,
+      "defensive_line": "low",
+      "top_styles": [
+        "park_the_bus",
+        "low_block"
+      ]
+    },
+    "referee_id": 2318,
+    "venue_id": 61,
+    "event_date": "2024-04-01T13:00:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 30,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 30",
+    "period": "",
+    "current_minute": 93,
+    "period_started_at": null,
+    "home_score": 1,
+    "away_score": 1,
+    "home_score_ht": 1,
+    "away_score_ht": 1,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "incidents": {
+    "event_id": 313047,
+    "incidents": [
+      {
+        "text": "FT",
+        "type": "period",
+        "minute": 90,
+        "is_live": false,
+        "away_score": 1,
+        "home_score": 1
+      },
+      {
+        "type": "substitution",
+        "minute": 90,
+        "is_home": true,
+        "player_in": "C. Volpato",
+        "added_time": 1,
+        "player_out": "A. Laurienté",
+        "player_in_id": 2854,
+        "player_out_id": 2853
+      },
+      {
+        "type": "substitution",
+        "minute": 90,
+        "is_home": false,
+        "player_in": "K. Ehizibue",
+        "added_time": null,
+        "player_out": "F. Thauvin",
+        "player_in_id": 2575,
+        "player_out_id": 1414
+      },
+      {
+        "type": "injuryTime",
+        "length": 3,
+        "minute": 90
+      },
+      {
+        "type": "substitution",
+        "minute": 89,
+        "is_home": false,
+        "player_in": "I. Success",
+        "added_time": null,
+        "player_out": "L. Lucca",
+        "player_in_id": 119300,
+        "player_out_id": 1095
+      },
+      {
+        "type": "substitution",
+        "minute": 80,
+        "is_home": true,
+        "player_in": "S. Castillejo",
+        "added_time": null,
+        "player_out": "M. Henrique",
+        "player_in_id": 120078,
+        "player_out_id": 1874
+      },
+      {
+        "type": "substitution",
+        "minute": 79,
+        "is_home": true,
+        "player_in": "N. Bajrami",
+        "added_time": null,
+        "player_out": "G. Defrel",
+        "player_in_id": 6793,
+        "player_out_id": 39196
+      },
+      {
+        "type": "substitution",
+        "minute": 77,
+        "is_home": false,
+        "player_in": "O. Zarraga",
+        "added_time": null,
+        "player_out": "S. Lovrić",
+        "player_in_id": 2577,
+        "player_out_id": 2584
+      },
+      {
+        "type": "substitution",
+        "minute": 72,
+        "is_home": true,
+        "player_in": "D. Boloca",
+        "added_time": null,
+        "player_out": "U. Račić",
+        "player_in_id": 4562,
+        "player_out_id": 10684
+      },
+      {
+        "text": "HT",
+        "type": "period",
+        "minute": 45,
+        "is_live": false,
+        "away_score": 1,
+        "home_score": 1
+      },
+      {
+        "type": "injuryTime",
+        "length": 1,
+        "minute": 45
+      },
+      {
+        "type": "goal",
+        "minute": 44,
+        "player": "F. Thauvin",
+        "is_home": false,
+        "goal_type": "regular",
+        "player_id": 1414,
+        "added_time": null,
+        "away_score": 1,
+        "home_score": 1
+      },
+      {
+        "type": "goal",
+        "assist": "M. Henrique",
+        "minute": 41,
+        "player": "G. Defrel",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 39196,
+        "added_time": null,
+        "away_score": 0,
+        "home_score": 1
+      },
+      {
+        "type": "card",
+        "minute": 40,
+        "player": "J. Doig",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 2847,
+        "added_time": null
+      },
+      {
+        "type": "card",
+        "minute": 25,
+        "player": "J. Bijol",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 364,
+        "added_time": null
+      },
+      {
+        "type": "card",
+        "minute": 16,
+        "player": "L. Lucca",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 1095,
+        "added_time": null
+      }
+    ]
+  },
+  "commentary": {
+    "event_id": 313047,
+    "status": "finished",
+    "has_play_by_play": false,
+    "commentary": [
+      {
+        "id": "275ba4d537711c8f",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Kick-off: Sassuolo vs Udinese.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "6e34c0e6f097428f",
+        "period": 1,
+        "minute": 5,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 116373,
+          "name": "G. M. Ferrari"
+        },
+        "related_player": null,
+        "text": "Attempt saved. G. M. Ferrari (Sassuolo), header from a set piece. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "22273a3cc0661397",
+        "period": 1,
+        "minute": 10,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2852,
+          "name": "A. Pinamonti"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Pinamonti (Sassuolo), left-footed shot. xG 0.23.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "355c3c7fa39cb3b8",
+        "period": 1,
+        "minute": 10,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2853,
+          "name": "A. Laurienté"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Laurienté (Sassuolo), left-footed shot. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "c2e19f5eaf518bdc",
+        "period": 1,
+        "minute": 15,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 1095,
+          "name": "L. Lucca"
+        },
+        "related_player": null,
+        "text": "Attempt missed. L. Lucca (Udinese), right-footed shot. xG 0.06.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "63e673fa93f9e293",
+        "period": 1,
+        "minute": 16,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 1095,
+          "name": "L. Lucca"
+        },
+        "related_player": null,
+        "text": "Yellow card for L. Lucca (Udinese) for foul.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "bc31e100faef69ab",
+        "period": 1,
+        "minute": 22,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 2584,
+          "name": "S. Lovrić"
+        },
+        "related_player": null,
+        "text": "Attempt saved. S. Lovrić (Udinese), right-footed shot. xG 0.13.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "98edcecfc80f70e6",
+        "period": 1,
+        "minute": 25,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 364,
+          "name": "J. Bijol"
+        },
+        "related_player": null,
+        "text": "Yellow card for J. Bijol (Udinese) for foul.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "72e79ba65aa25da3",
+        "period": 1,
+        "minute": 27,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 10684,
+          "name": "U. Račić"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. U. Račić (Sassuolo), right-footed shot from a free kick. xG 0.17.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "5fa5449f7aa78b5a",
+        "period": 1,
+        "minute": 28,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 1414,
+          "name": "F. Thauvin"
+        },
+        "related_player": null,
+        "text": "Attempt missed. F. Thauvin (Udinese), left-footed shot. xG 0.20.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "00b8bf87850113d6",
+        "period": 1,
+        "minute": 31,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2853,
+          "name": "A. Laurienté"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Laurienté (Sassuolo), left-footed shot. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "a5afc91ac7b8aa8d",
+        "period": 1,
+        "minute": 33,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 1095,
+          "name": "L. Lucca"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. L. Lucca (Udinese), right-footed shot. xG 0.12.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "caa75b52a7a7a429",
+        "period": 1,
+        "minute": 33,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 2584,
+          "name": "S. Lovrić"
+        },
+        "related_player": null,
+        "text": "Attempt missed. S. Lovrić (Udinese), left-footed shot. xG 0.26.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "25c29e02dc0bb65d",
+        "period": 1,
+        "minute": 35,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 3919,
+          "name": "H. Kamara"
+        },
+        "related_player": null,
+        "text": "Attempt missed. H. Kamara (Udinese), left-footed shot. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "a66d65dbb46b66e6",
+        "period": 1,
+        "minute": 35,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 1095,
+          "name": "L. Lucca"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. L. Lucca (Udinese), right-footed shot. xG 0.10.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "dc8186cf78aa98f0",
+        "period": 1,
+        "minute": 36,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2850,
+          "name": "K. Thorstvedt"
+        },
+        "related_player": null,
+        "text": "Attempt missed. K. Thorstvedt (Sassuolo), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "dea2e9fdbc49010e",
+        "period": 1,
+        "minute": 40,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 2847,
+          "name": "J. Doig"
+        },
+        "related_player": null,
+        "text": "Yellow card for J. Doig (Sassuolo) for foul.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "3c61f9530eed35b2",
+        "period": 1,
+        "minute": 41,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 39196,
+          "name": "G. Defrel"
+        },
+        "related_player": {
+          "id": 1874,
+          "name": "M. Henrique"
+        },
+        "text": "Goal! Sassuolo 1-0 Udinese. G. Defrel (Sassuolo) scores, assisted by M. Henrique.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "47022f582f487628",
+        "period": 1,
+        "minute": 44,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "away",
+        "player": {
+          "id": 1414,
+          "name": "F. Thauvin"
+        },
+        "related_player": null,
+        "text": "Goal! Sassuolo 1-1 Udinese. F. Thauvin (Udinese) scores.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "ffddcfd30f870d8a",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "1 minute of added time.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "8f22f83fcdb42d35",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Half-time. Sassuolo 1-1 Udinese.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "f4fc89adb0ae903e",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "The second half is under way.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "2b93e7f542f8b220",
+        "period": 2,
+        "minute": 49,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 2584,
+          "name": "S. Lovrić"
+        },
+        "related_player": null,
+        "text": "Attempt missed. S. Lovrić (Udinese), right-footed shot. xG 0.14.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "71a7f19148096a76",
+        "period": 2,
+        "minute": 51,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 1414,
+          "name": "F. Thauvin"
+        },
+        "related_player": null,
+        "text": "Attempt missed. F. Thauvin (Udinese), left-footed shot. xG 0.04.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "a384ae985eadc729",
+        "period": 2,
+        "minute": 54,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 2852,
+          "name": "A. Pinamonti"
+        },
+        "related_player": null,
+        "text": "Attempt saved. A. Pinamonti (Sassuolo), right-footed shot. xG 0.09.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "597b8d44b2a12706",
+        "period": 2,
+        "minute": 56,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2852,
+          "name": "A. Pinamonti"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Pinamonti (Sassuolo), right-footed shot. xG 0.03.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "c6ee98b082648832",
+        "period": 2,
+        "minute": 64,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 10684,
+          "name": "U. Račić"
+        },
+        "related_player": null,
+        "text": "Attempt saved. U. Račić (Sassuolo), header from a corner. xG 0.01.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "d20d8d2bbd847bed",
+        "period": 2,
+        "minute": 65,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 39196,
+          "name": "G. Defrel"
+        },
+        "related_player": null,
+        "text": "Attempt saved. G. Defrel (Sassuolo), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "55f0c5739c717429",
+        "period": 2,
+        "minute": 68,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 1414,
+          "name": "F. Thauvin"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. F. Thauvin (Udinese), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "b9e7c844be73b6d8",
+        "period": 2,
+        "minute": 72,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 10684,
+          "name": "U. Račić"
+        },
+        "related_player": {
+          "id": 4562,
+          "name": "D. Boloca"
+        },
+        "text": "Substitution, Sassuolo: D. Boloca comes on for U. Račić.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "6bde9074e31fc36c",
+        "period": 2,
+        "minute": 77,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2584,
+          "name": "S. Lovrić"
+        },
+        "related_player": {
+          "id": 2577,
+          "name": "O. Zarraga"
+        },
+        "text": "Substitution, Udinese: O. Zarraga comes on for S. Lovrić.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "420c60e49c9e21a4",
+        "period": 2,
+        "minute": 79,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 39196,
+          "name": "G. Defrel"
+        },
+        "related_player": {
+          "id": 6793,
+          "name": "N. Bajrami"
+        },
+        "text": "Substitution, Sassuolo: N. Bajrami comes on for G. Defrel.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "5b017a816cb74117",
+        "period": 2,
+        "minute": 79,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2853,
+          "name": "A. Laurienté"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Laurienté (Sassuolo), right-footed shot from a corner. xG 0.01.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "1c3b13c3dc07705a",
+        "period": 2,
+        "minute": 80,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1874,
+          "name": "M. Henrique"
+        },
+        "related_player": {
+          "id": 120078,
+          "name": "S. Castillejo"
+        },
+        "text": "Substitution, Sassuolo: S. Castillejo comes on for M. Henrique.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "6794389d7a3811c3",
+        "period": 2,
+        "minute": 82,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2852,
+          "name": "A. Pinamonti"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Pinamonti (Sassuolo), header. xG 0.11.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "51076075d9b2ab36",
+        "period": 2,
+        "minute": 85,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 2847,
+          "name": "J. Doig"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. J. Doig (Sassuolo), left-footed shot. xG 0.01.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "0f6d802259a43353",
+        "period": 2,
+        "minute": 89,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1095,
+          "name": "L. Lucca"
+        },
+        "related_player": {
+          "id": 119300,
+          "name": "I. Success"
+        },
+        "text": "Substitution, Udinese: I. Success comes on for L. Lucca.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "a3346bd9c629b286",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1414,
+          "name": "F. Thauvin"
+        },
+        "related_player": {
+          "id": 2575,
+          "name": "K. Ehizibue"
+        },
+        "text": "Substitution, Udinese: K. Ehizibue comes on for F. Thauvin.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "d48cecdd027b4953",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "3 minutes of added time.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "3f7d8dd88b8e69a4",
+        "period": 2,
+        "minute": 90,
+        "added_time": 1,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 2853,
+          "name": "A. Laurienté"
+        },
+        "related_player": {
+          "id": 2854,
+          "name": "C. Volpato"
+        },
+        "text": "Substitution, Sassuolo: C. Volpato comes on for A. Laurienté.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "56aaf533ac3824da",
+        "period": 2,
+        "minute": 90,
+        "added_time": 1,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 2575,
+          "name": "K. Ehizibue"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. K. Ehizibue (Udinese), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "ca4c3daa465d6603",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Full-time. Sassuolo 1-1 Udinese.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": true
+      }
+    ]
+  },
+  "heatmaps": {
+    "event_id": 313047,
+    "count": 0,
+    "heatmaps": []
+  },
+  "availability": {
+    "event_id": 313047,
+    "status": "finished",
+    "lineup_status": "confirmed",
+    "available": {
+      "stats": true,
+      "lineups": true,
+      "incidents": true,
+      "shotmap": true,
+      "xg": true,
+      "momentum": true,
+      "average_positions": true,
+      "player_stats": true,
+      "prediction": false,
+      "broadcasts": false
+    },
+    "stat_keys": [
+      "accurate_passes",
+      "aerial_duels",
+      "ball_possession",
+      "big_chances",
+      "big_chances_missed",
+      "big_chances_scored",
+      "blocked_shots",
+      "clearances",
+      "corner_kicks",
+      "crosses",
+      "dispossessed",
+      "dribbles",
+      "duels",
+      "expected_goals",
+      "expected_goals_on_target",
+      "final_third_entries",
+      "fouled_in_final_third",
+      "fouls",
+      "free_kicks",
+      "goal_kicks",
+      "goalkeeper_saves",
+      "goals_prevented",
+      "ground_duels",
+      "hit_woodwork",
+      "interceptions",
+      "long_balls",
+      "offsides",
+      "pass_accuracy_pct",
+      "passes",
+      "recoveries",
+      "red_cards",
+      "shots_inside_box",
+      "shots_off_target",
+      "shots_on_target",
+      "shots_outside_box",
+      "tackles",
+      "tackles_won",
+      "through_balls",
+      "throw_ins",
+      "total_saves",
+      "total_shots",
+      "total_tackles",
+      "xg",
+      "yellow_cards"
+    ]
+  },
+  "route_status": {
+    "incidents": "http_ok",
+    "commentary": "http_ok",
+    "heatmaps": "http_ok",
+    "availability": "http_ok"
+  },
+  "event_detail": {
+    "id": 313047,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 61,
+    "home_team": "Sassuolo",
+    "away_team_id": 75,
+    "away_team": "Udinese",
+    "home_coach_id": 419,
+    "away_coach_id": 4726,
+    "home_coach": {
+      "id": 419,
+      "name": "Roberto D'Aversa",
+      "short_name": "R. D'Aversa",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-5-2",
+      "pressing_intensity": 0.371,
+      "defensive_line": "high",
+      "top_styles": [
+        "chaos_ball",
+        "terrorist_fb"
+      ]
+    },
+    "away_coach": {
+      "id": 4726,
+      "name": "Paolo Zanetti",
+      "short_name": "P. Zanetti",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-5-2",
+      "pressing_intensity": 0.402,
+      "defensive_line": "low",
+      "top_styles": [
+        "park_the_bus",
+        "low_block"
+      ]
+    },
+    "referee_id": 2318,
+    "venue_id": 61,
+    "event_date": "2024-04-01T13:00:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 30,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 30",
+    "period": "",
+    "current_minute": 93,
+    "period_started_at": null,
+    "home_score": 1,
+    "away_score": 1,
+    "home_score_ht": 1,
+    "away_score_ht": 1,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "websocket_plus": false,
+  "live_websocket": false,
+  "data_quality_note": "Incidents/commentary are event timelines. Heatmaps are player touch coordinates only. They must not be interpreted as pass or ball-recovery action coordinates."
+}

@@ -1,0 +1,1318 @@
+{
+  "collection_status": "experimental_raw_capture",
+  "source": "Bzzoiro Football API v2",
+  "event_id": 313057,
+  "season": "2023-24",
+  "collected_at_utc": "2026-12-24T20:57:37.272217+00:00",
+  "fixture": {
+    "id": 313057,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 76,
+    "home_team": "Hellas Verona",
+    "away_team_id": 59,
+    "away_team": "Genoa",
+    "home_coach_id": 1912,
+    "away_coach_id": 472,
+    "home_coach": {
+      "id": 1912,
+      "name": "Marco Baroni",
+      "short_name": "M. Baroni",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "4-2-3-1",
+      "pressing_intensity": 0.47,
+      "defensive_line": "mid",
+      "top_styles": [
+        "terrorist_fb",
+        "anti_football"
+      ]
+    },
+    "away_coach": {
+      "id": 472,
+      "name": "Daniele De Rossi",
+      "short_name": "D. De Rossi",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-4-2-1",
+      "pressing_intensity": 0.497,
+      "defensive_line": "mid",
+      "top_styles": [
+        "park_the_bus",
+        "set_piece"
+      ]
+    },
+    "referee_id": 2137,
+    "venue_id": 75,
+    "event_date": "2024-04-07T16:00:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 31,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 31",
+    "period": "",
+    "current_minute": 95,
+    "period_started_at": null,
+    "home_score": 1,
+    "away_score": 2,
+    "home_score_ht": 1,
+    "away_score_ht": 1,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "incidents": {
+    "event_id": 313057,
+    "incidents": [
+      {
+        "text": "FT",
+        "type": "period",
+        "minute": 90,
+        "is_live": false,
+        "away_score": 2,
+        "home_score": 1
+      },
+      {
+        "type": "injuryTime",
+        "length": 5,
+        "minute": 90
+      },
+      {
+        "type": "substitution",
+        "minute": 88,
+        "is_home": false,
+        "player_in": "D. Ankeye",
+        "added_time": null,
+        "player_out": "A. Guðmundsson",
+        "player_in_id": 76208,
+        "player_out_id": 1333
+      },
+      {
+        "type": "substitution",
+        "minute": 83,
+        "is_home": true,
+        "player_in": "M. Folorunsho",
+        "added_time": null,
+        "player_out": "S. Serdar",
+        "player_in_id": 2205,
+        "player_out_id": 4326
+      },
+      {
+        "type": "substitution",
+        "minute": 78,
+        "is_home": false,
+        "player_in": "D. Spence",
+        "added_time": null,
+        "player_out": "S. Sabelli",
+        "player_in_id": 735,
+        "player_out_id": 2601
+      },
+      {
+        "type": "substitution",
+        "minute": 73,
+        "is_home": true,
+        "player_in": "T. Henry",
+        "added_time": null,
+        "player_out": "F. Bonazzoli",
+        "player_in_id": 7638,
+        "player_out_id": 979
+      },
+      {
+        "type": "varDecision",
+        "minute": 72,
+        "player": "K. Świderski",
+        "is_home": true,
+        "decision": "goalAwarded",
+        "confirmed": false,
+        "player_id": 2950,
+        "added_time": null
+      },
+      {
+        "type": "card",
+        "minute": 67,
+        "player": "S. Serdar",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 4326,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 66,
+        "is_home": false,
+        "player_in": "E. Bohinen",
+        "added_time": null,
+        "player_out": "M. Badelj",
+        "player_in_id": 29739,
+        "player_out_id": 98965
+      },
+      {
+        "type": "substitution",
+        "minute": 66,
+        "is_home": false,
+        "player_in": "M. Thorsby",
+        "added_time": null,
+        "player_out": "C. Ekuban",
+        "player_in_id": 2595,
+        "player_out_id": 2599
+      },
+      {
+        "type": "substitution",
+        "minute": 62,
+        "is_home": true,
+        "player_in": "S. Mitrović",
+        "added_time": null,
+        "player_out": "T. Suslov",
+        "player_in_id": 4868,
+        "player_out_id": 12069
+      },
+      {
+        "type": "substitution",
+        "minute": 62,
+        "is_home": true,
+        "player_in": "K. Świderski",
+        "added_time": null,
+        "player_out": "D. Lazović",
+        "player_in_id": 2950,
+        "player_out_id": 98489
+      },
+      {
+        "type": "goal",
+        "minute": 58,
+        "player": "A. Guðmundsson",
+        "is_home": false,
+        "goal_type": "regular",
+        "player_id": 1333,
+        "added_time": null,
+        "away_score": 2,
+        "home_score": 1
+      },
+      {
+        "type": "substitution",
+        "minute": 46,
+        "is_home": true,
+        "player_in": "D. Silva",
+        "added_time": null,
+        "player_out": "O. Duda",
+        "player_in_id": 3260,
+        "player_out_id": 8042
+      },
+      {
+        "text": "HT",
+        "type": "period",
+        "minute": 45,
+        "is_live": false,
+        "away_score": 1,
+        "home_score": 1
+      },
+      {
+        "type": "goal",
+        "minute": 45,
+        "player": "C. Ekuban",
+        "is_home": false,
+        "goal_type": "regular",
+        "player_id": 2599,
+        "added_time": null,
+        "away_score": 1,
+        "home_score": 1
+      },
+      {
+        "type": "injuryTime",
+        "length": 1,
+        "minute": 45
+      },
+      {
+        "type": "card",
+        "minute": 40,
+        "player": "O. Duda",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 8042,
+        "added_time": null
+      },
+      {
+        "type": "card",
+        "minute": 25,
+        "player": "A. Guðmundsson",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 1333,
+        "added_time": null
+      },
+      {
+        "type": "card",
+        "minute": 24,
+        "player": "F. Centonze",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 1138,
+        "added_time": null
+      },
+      {
+        "type": "goal",
+        "assist": "D. Lazović",
+        "minute": 8,
+        "player": "F. Bonazzoli",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 979,
+        "added_time": null,
+        "away_score": 0,
+        "home_score": 1
+      }
+    ]
+  },
+  "commentary": {
+    "event_id": 313057,
+    "status": "finished",
+    "has_play_by_play": false,
+    "commentary": [
+      {
+        "id": "275ba4d537711c8f",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Kick-off: Hellas Verona vs Genoa.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "6ef0e75a800ce51a",
+        "period": 1,
+        "minute": 5,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 2591,
+          "name": "J. Vásquez"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. J. Vásquez (Genoa), left-footed shot. xG 0.13.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "a9c8743e659eec32",
+        "period": 1,
+        "minute": 8,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 979,
+          "name": "F. Bonazzoli"
+        },
+        "related_player": {
+          "id": 98489,
+          "name": "D. Lazović"
+        },
+        "text": "Goal! Hellas Verona 1-0 Genoa. F. Bonazzoli (Hellas Verona) scores, assisted by D. Lazović.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "f477f55a3d51a3db",
+        "period": 1,
+        "minute": 16,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 98489,
+          "name": "D. Lazović"
+        },
+        "related_player": null,
+        "text": "Attempt missed. D. Lazović (Hellas Verona), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "0a77f45a5f300543",
+        "period": 1,
+        "minute": 17,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 2021,
+          "name": "T. Noslin"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. T. Noslin (Hellas Verona), right-footed shot. xG 0.05.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "04870c1446753a55",
+        "period": 1,
+        "minute": 18,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2189,
+          "name": "J. Cabal"
+        },
+        "related_player": null,
+        "text": "Attempt missed. J. Cabal (Hellas Verona), header from a corner. xG 0.04.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "1b2595184c40db06",
+        "period": 1,
+        "minute": 20,
+        "added_time": null,
+        "second": null,
+        "type": "shot_post",
+        "team": "away",
+        "player": {
+          "id": 2591,
+          "name": "J. Vásquez"
+        },
+        "related_player": null,
+        "text": "Off the woodwork! J. Vásquez (Genoa), header from a corner. xG 0.03.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "b722a5f580948c5b",
+        "period": 1,
+        "minute": 24,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 1138,
+          "name": "F. Centonze"
+        },
+        "related_player": null,
+        "text": "Yellow card for F. Centonze (Hellas Verona) for foul.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "c123a0f61216ddf4",
+        "period": 1,
+        "minute": 24,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 2599,
+          "name": "C. Ekuban"
+        },
+        "related_player": null,
+        "text": "Attempt missed. C. Ekuban (Genoa), header from a corner. xG 0.11.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "2392d66bc39c4113",
+        "period": 1,
+        "minute": 25,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 1333,
+          "name": "A. Guðmundsson"
+        },
+        "related_player": null,
+        "text": "Yellow card for A. Guðmundsson (Genoa) for foul.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "22261248121290de",
+        "period": 1,
+        "minute": 29,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 2594,
+          "name": "M. Frendrup"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Frendrup (Genoa), right-footed shot. xG 0.10.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "6d14cc2a9c8c8ac5",
+        "period": 1,
+        "minute": 34,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 4326,
+          "name": "S. Serdar"
+        },
+        "related_player": null,
+        "text": "Attempt saved. S. Serdar (Hellas Verona), left-footed shot. xG 0.21.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "4e64b2c7093985bf",
+        "period": 1,
+        "minute": 39,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 2594,
+          "name": "M. Frendrup"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. M. Frendrup (Genoa), right-footed shot. xG 0.03.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "4590e047148552e4",
+        "period": 1,
+        "minute": 40,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 8042,
+          "name": "O. Duda"
+        },
+        "related_player": null,
+        "text": "Yellow card for O. Duda (Hellas Verona) for foul.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "2c3a823e93e48e0d",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "away",
+        "player": {
+          "id": 2599,
+          "name": "C. Ekuban"
+        },
+        "related_player": null,
+        "text": "Goal! Hellas Verona 1-1 Genoa. C. Ekuban (Genoa) scores.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "ffddcfd30f870d8a",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "1 minute of added time.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "8f22f83fcdb42d35",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Half-time. Hellas Verona 1-1 Genoa.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "f4fc89adb0ae903e",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "The second half is under way.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "7f99529c7b90202b",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 8042,
+          "name": "O. Duda"
+        },
+        "related_player": {
+          "id": 3260,
+          "name": "D. Silva"
+        },
+        "text": "Substitution, Hellas Verona: D. Silva comes on for O. Duda.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "745ce7c81a2e4dda",
+        "period": 2,
+        "minute": 51,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 4326,
+          "name": "S. Serdar"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. S. Serdar (Hellas Verona), right-footed shot. xG 0.01.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "40047beb0dd56c14",
+        "period": 2,
+        "minute": 57,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 2591,
+          "name": "J. Vásquez"
+        },
+        "related_player": null,
+        "text": "Attempt saved. J. Vásquez (Genoa), left-footed shot. xG 0.12.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "a50fd9eac499f7b4",
+        "period": 2,
+        "minute": 58,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "away",
+        "player": {
+          "id": 1333,
+          "name": "A. Guðmundsson"
+        },
+        "related_player": null,
+        "text": "Goal! Hellas Verona 1-2 Genoa. A. Guðmundsson (Genoa) scores.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": true
+      },
+      {
+        "id": "b4dfece00b8ea758",
+        "period": 2,
+        "minute": 62,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 12069,
+          "name": "T. Suslov"
+        },
+        "related_player": {
+          "id": 4868,
+          "name": "S. Mitrović"
+        },
+        "text": "Substitution, Hellas Verona: S. Mitrović comes on for T. Suslov.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "c20a9931276ee8f3",
+        "period": 2,
+        "minute": 62,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 98489,
+          "name": "D. Lazović"
+        },
+        "related_player": {
+          "id": 2950,
+          "name": "K. Świderski"
+        },
+        "text": "Substitution, Hellas Verona: K. Świderski comes on for D. Lazović.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "20b6d7b262a6c80f",
+        "period": 2,
+        "minute": 65,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2021,
+          "name": "T. Noslin"
+        },
+        "related_player": null,
+        "text": "Attempt missed. T. Noslin (Hellas Verona), right-footed shot. xG 0.03.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "3bc8af0694dadd53",
+        "period": 2,
+        "minute": 65,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 2950,
+          "name": "K. Świderski"
+        },
+        "related_player": null,
+        "text": "Attempt saved. K. Świderski (Hellas Verona), left-footed shot. xG 0.18.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "d3f8fa0d8406e987",
+        "period": 2,
+        "minute": 66,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 98965,
+          "name": "M. Badelj"
+        },
+        "related_player": {
+          "id": 29739,
+          "name": "E. Bohinen"
+        },
+        "text": "Substitution, Genoa: E. Bohinen comes on for M. Badelj.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "aa83f5435ca93d61",
+        "period": 2,
+        "minute": 66,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2599,
+          "name": "C. Ekuban"
+        },
+        "related_player": {
+          "id": 2595,
+          "name": "M. Thorsby"
+        },
+        "text": "Substitution, Genoa: M. Thorsby comes on for C. Ekuban.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "ee9efb9490d8318b",
+        "period": 2,
+        "minute": 67,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 4326,
+          "name": "S. Serdar"
+        },
+        "related_player": null,
+        "text": "Yellow card for S. Serdar (Hellas Verona) for foul.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "08dbef8160593732",
+        "period": 2,
+        "minute": 70,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 2595,
+          "name": "M. Thorsby"
+        },
+        "related_player": null,
+        "text": "Attempt saved. M. Thorsby (Genoa), header. xG 0.34.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "b624f32b53d9612c",
+        "period": 2,
+        "minute": 72,
+        "added_time": null,
+        "second": null,
+        "type": "var",
+        "team": "home",
+        "player": {
+          "id": 2950,
+          "name": "K. Świderski"
+        },
+        "related_player": null,
+        "text": "VAR check complete: the goal for Hellas Verona stands.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "71b56ec609b6efde",
+        "period": 2,
+        "minute": 73,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 979,
+          "name": "F. Bonazzoli"
+        },
+        "related_player": {
+          "id": 7638,
+          "name": "T. Henry"
+        },
+        "text": "Substitution, Hellas Verona: T. Henry comes on for F. Bonazzoli.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "7fd1c1189e46172f",
+        "period": 2,
+        "minute": 76,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 2601,
+          "name": "S. Sabelli"
+        },
+        "related_player": null,
+        "text": "Attempt missed. S. Sabelli (Genoa), right-footed shot on the counter. xG 0.05.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "4126acb1dac14c2b",
+        "period": 2,
+        "minute": 78,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2601,
+          "name": "S. Sabelli"
+        },
+        "related_player": {
+          "id": 735,
+          "name": "D. Spence"
+        },
+        "text": "Substitution, Genoa: D. Spence comes on for S. Sabelli.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "4656b6db989c06f0",
+        "period": 2,
+        "minute": 80,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 4031,
+          "name": "J. Messias"
+        },
+        "related_player": null,
+        "text": "Attempt saved. J. Messias (Genoa), left-footed shot. xG 0.07.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "930c8acf438d611e",
+        "period": 2,
+        "minute": 83,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 4326,
+          "name": "S. Serdar"
+        },
+        "related_player": {
+          "id": 2205,
+          "name": "M. Folorunsho"
+        },
+        "text": "Substitution, Hellas Verona: M. Folorunsho comes on for S. Serdar.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "44ff808d203b2ce7",
+        "period": 2,
+        "minute": 86,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2950,
+          "name": "K. Świderski"
+        },
+        "related_player": null,
+        "text": "Attempt missed. K. Świderski (Hellas Verona), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "769888ed2ec2b62f",
+        "period": 2,
+        "minute": 88,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1333,
+          "name": "A. Guðmundsson"
+        },
+        "related_player": {
+          "id": 76208,
+          "name": "D. Ankeye"
+        },
+        "text": "Substitution, Genoa: D. Ankeye comes on for A. Guðmundsson.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "4340190ba21e6fe7",
+        "period": 2,
+        "minute": 89,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 4868,
+          "name": "S. Mitrović"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. S. Mitrović (Hellas Verona), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "d48cecdd027b4953",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "5 minutes of added time.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "253a77ac5a9670a6",
+        "period": 2,
+        "minute": 90,
+        "added_time": 2,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 3260,
+          "name": "D. Silva"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. D. Silva (Hellas Verona), right-footed shot from a set piece. xG 0.01.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "bba9f6966405c278",
+        "period": 2,
+        "minute": 90,
+        "added_time": 3,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2205,
+          "name": "M. Folorunsho"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Folorunsho (Hellas Verona), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "ca4c3daa465d6603",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Full-time. Hellas Verona 1-2 Genoa.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": true
+      }
+    ]
+  },
+  "heatmaps": {
+    "event_id": 313057,
+    "count": 0,
+    "heatmaps": []
+  },
+  "availability": {
+    "event_id": 313057,
+    "status": "finished",
+    "lineup_status": "confirmed",
+    "available": {
+      "stats": true,
+      "lineups": true,
+      "incidents": true,
+      "shotmap": true,
+      "xg": true,
+      "momentum": true,
+      "average_positions": true,
+      "player_stats": true,
+      "prediction": false,
+      "broadcasts": false
+    },
+    "stat_keys": [
+      "accurate_passes",
+      "aerial_duels",
+      "ball_possession",
+      "big_chances",
+      "big_chances_missed",
+      "big_chances_scored",
+      "blocked_shots",
+      "clearances",
+      "corner_kicks",
+      "crosses",
+      "dispossessed",
+      "dribbles",
+      "duels",
+      "expected_goals",
+      "expected_goals_on_target",
+      "final_third_entries",
+      "fouled_in_final_third",
+      "fouls",
+      "free_kicks",
+      "goal_kicks",
+      "goalkeeper_saves",
+      "goals_prevented",
+      "ground_duels",
+      "hit_woodwork",
+      "interceptions",
+      "long_balls",
+      "offsides",
+      "pass_accuracy_pct",
+      "passes",
+      "recoveries",
+      "red_cards",
+      "shots_inside_box",
+      "shots_off_target",
+      "shots_on_target",
+      "shots_outside_box",
+      "tackles",
+      "tackles_won",
+      "through_balls",
+      "throw_ins",
+      "total_saves",
+      "total_shots",
+      "total_tackles",
+      "xg",
+      "yellow_cards"
+    ]
+  },
+  "route_status": {
+    "incidents": "http_ok",
+    "commentary": "http_ok",
+    "heatmaps": "http_ok",
+    "availability": "http_ok"
+  },
+  "event_detail": {
+    "id": 313057,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 76,
+    "home_team": "Hellas Verona",
+    "away_team_id": 59,
+    "away_team": "Genoa",
+    "home_coach_id": 1912,
+    "away_coach_id": 472,
+    "home_coach": {
+      "id": 1912,
+      "name": "Marco Baroni",
+      "short_name": "M. Baroni",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "4-2-3-1",
+      "pressing_intensity": 0.47,
+      "defensive_line": "mid",
+      "top_styles": [
+        "terrorist_fb",
+        "anti_football"
+      ]
+    },
+    "away_coach": {
+      "id": 472,
+      "name": "Daniele De Rossi",
+      "short_name": "D. De Rossi",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-4-2-1",
+      "pressing_intensity": 0.497,
+      "defensive_line": "mid",
+      "top_styles": [
+        "park_the_bus",
+        "set_piece"
+      ]
+    },
+    "referee_id": 2137,
+    "venue_id": 75,
+    "event_date": "2024-04-07T16:00:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 31,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 31",
+    "period": "",
+    "current_minute": 95,
+    "period_started_at": null,
+    "home_score": 1,
+    "away_score": 2,
+    "home_score_ht": 1,
+    "away_score_ht": 1,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "websocket_plus": false,
+  "live_websocket": false,
+  "data_quality_note": "Incidents/commentary are event timelines. Heatmaps are player touch coordinates only. They must not be interpreted as pass or ball-recovery action coordinates."
+}

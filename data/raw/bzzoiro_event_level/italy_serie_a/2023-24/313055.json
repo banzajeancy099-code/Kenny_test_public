@@ -1,0 +1,1392 @@
+{
+  "collection_status": "experimental_raw_capture",
+  "source": "Bzzoiro Football API v2",
+  "event_id": 313055,
+  "season": "2023-24",
+  "collected_at_utc": "2026-12-24T20:57:30.014646+00:00",
+  "fixture": {
+    "id": 313055,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 1286,
+    "home_team": "Monza",
+    "away_team_id": 62,
+    "away_team": "SSC Napoli",
+    "home_coach_id": 1917,
+    "away_coach_id": 483,
+    "home_coach": {
+      "id": 1917,
+      "name": "Ivan Jurić",
+      "short_name": "I. Jurić",
+      "country": "Croatia",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-4-2-1",
+      "pressing_intensity": 0.438,
+      "defensive_line": "mid",
+      "top_styles": [
+        "terrorist_fb",
+        "ball_dominant"
+      ]
+    },
+    "away_coach": {
+      "id": 483,
+      "name": "Massimiliano Allegri",
+      "short_name": "M. Allegri",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "4-3-3",
+      "pressing_intensity": 0.38,
+      "defensive_line": "mid",
+      "top_styles": [
+        "tiki_taka",
+        "false_9"
+      ]
+    },
+    "referee_id": 1764,
+    "venue_id": 751,
+    "event_date": "2024-04-07T13:00:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 31,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 31",
+    "period": "",
+    "current_minute": 94,
+    "period_started_at": null,
+    "home_score": 2,
+    "away_score": 4,
+    "home_score_ht": 1,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "incidents": {
+    "event_id": 313055,
+    "incidents": [
+      {
+        "text": "FT",
+        "type": "period",
+        "minute": 90,
+        "is_live": false,
+        "away_score": 4,
+        "home_score": 2
+      },
+      {
+        "type": "injuryTime",
+        "length": 4,
+        "minute": 90
+      },
+      {
+        "type": "card",
+        "minute": 87,
+        "player": "L. Caldirola",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 26685,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 80,
+        "is_home": false,
+        "player_in": "M. Rui",
+        "added_time": null,
+        "player_out": "M. Olivera",
+        "player_in_id": 119577,
+        "player_out_id": 1089
+      },
+      {
+        "type": "substitution",
+        "minute": 76,
+        "is_home": true,
+        "player_in": "G. Kyriakopoulos",
+        "added_time": null,
+        "player_out": "S. Birindelli",
+        "player_in_id": 4200,
+        "player_out_id": 28565
+      },
+      {
+        "type": "substitution",
+        "minute": 76,
+        "is_home": true,
+        "player_in": "V. Carboni",
+        "added_time": null,
+        "player_out": "R. Gagliardini",
+        "player_in_id": 2602,
+        "player_out_id": 2618
+      },
+      {
+        "type": "goal",
+        "minute": 69,
+        "player": "G. Raspadori",
+        "is_home": false,
+        "goal_type": "regular",
+        "player_id": 782,
+        "added_time": null,
+        "away_score": 4,
+        "home_score": 2
+      },
+      {
+        "type": "substitution",
+        "minute": 68,
+        "is_home": false,
+        "player_in": "G. Raspadori",
+        "added_time": null,
+        "player_out": "K. Kvaratskhelia",
+        "player_in_id": 782,
+        "player_out_id": 2252
+      },
+      {
+        "type": "substitution",
+        "minute": 68,
+        "is_home": false,
+        "player_in": "J. Cajuste",
+        "added_time": null,
+        "player_out": "P. Zieliński",
+        "player_in_id": 6149,
+        "player_out_id": 1689
+      },
+      {
+        "type": "goal",
+        "assist": "S. Birindelli",
+        "minute": 62,
+        "player": "A. Colpani",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 28556,
+        "added_time": null,
+        "away_score": 3,
+        "home_score": 2
+      },
+      {
+        "type": "goal",
+        "assist": "K. Kvaratskhelia",
+        "minute": 61,
+        "player": "P. Zieliński",
+        "is_home": false,
+        "goal_type": "regular",
+        "player_id": 1689,
+        "added_time": null,
+        "away_score": 3,
+        "home_score": 1
+      },
+      {
+        "type": "goal",
+        "minute": 57,
+        "player": "M. Politano",
+        "is_home": false,
+        "goal_type": "regular",
+        "player_id": 1093,
+        "added_time": null,
+        "away_score": 2,
+        "home_score": 1
+      },
+      {
+        "type": "goal",
+        "assist": "F. Anguissa",
+        "minute": 55,
+        "player": "V. Osimhen",
+        "is_home": false,
+        "goal_type": "regular",
+        "player_id": 4216,
+        "added_time": null,
+        "away_score": 1,
+        "home_score": 1
+      },
+      {
+        "type": "substitution",
+        "minute": 54,
+        "is_home": false,
+        "player_in": "M. Politano",
+        "added_time": null,
+        "player_out": "C. Ngonge",
+        "player_in_id": 1093,
+        "player_out_id": 1846
+      },
+      {
+        "type": "substitution",
+        "minute": 54,
+        "is_home": true,
+        "player_in": "P. Ciurria",
+        "added_time": null,
+        "player_out": "A. Zerbin",
+        "player_in_id": 28560,
+        "player_out_id": 982
+      },
+      {
+        "type": "substitution",
+        "minute": 54,
+        "is_home": true,
+        "player_in": "W. Bondo",
+        "added_time": null,
+        "player_out": "J. Akpa",
+        "player_in_id": 974,
+        "player_out_id": 3866
+      },
+      {
+        "type": "card",
+        "minute": 46,
+        "player": "J. Akpa",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 3866,
+        "added_time": null
+      },
+      {
+        "text": "HT",
+        "type": "period",
+        "minute": 45,
+        "is_live": false,
+        "away_score": 0,
+        "home_score": 1
+      },
+      {
+        "type": "injuryTime",
+        "length": 4,
+        "minute": 45
+      },
+      {
+        "type": "card",
+        "minute": 41,
+        "player": "C. Ngonge",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 1846,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 27,
+        "is_home": true,
+        "player_in": "D. Maldini",
+        "added_time": null,
+        "player_out": "D. Mota",
+        "player_in_id": 1320,
+        "player_out_id": 28557
+      },
+      {
+        "type": "goal",
+        "assist": "A. Zerbin",
+        "minute": 9,
+        "player": "M. Đurić",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 2561,
+        "added_time": null,
+        "away_score": 0,
+        "home_score": 1
+      },
+      {
+        "type": "card",
+        "minute": 0,
+        "player": "G. Donati",
+        "reason": "Argument",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 64301,
+        "added_time": null
+      }
+    ]
+  },
+  "commentary": {
+    "event_id": 313055,
+    "status": "finished",
+    "has_play_by_play": false,
+    "commentary": [
+      {
+        "id": "275ba4d537711c8f",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Kick-off: Monza vs SSC Napoli.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "26a863b93f6374a0",
+        "period": 1,
+        "minute": 0,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 64301,
+          "name": "G. Donati"
+        },
+        "related_player": null,
+        "text": "Yellow card for G. Donati (Monza) for argument.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "028017497100a028",
+        "period": 1,
+        "minute": 5,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 2252,
+          "name": "K. Kvaratskhelia"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. K. Kvaratskhelia (SSC Napoli), right-footed shot. xG 0.05.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "a7c682a7c51e39ac",
+        "period": 1,
+        "minute": 9,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 2561,
+          "name": "M. Đurić"
+        },
+        "related_player": {
+          "id": 982,
+          "name": "A. Zerbin"
+        },
+        "text": "Goal! Monza 1-0 SSC Napoli. M. Đurić (Monza) scores, assisted by A. Zerbin.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "1bf7f29dab266752",
+        "period": 1,
+        "minute": 17,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 1086,
+          "name": "G. Di Lorenzo"
+        },
+        "related_player": null,
+        "text": "Attempt missed. G. Di Lorenzo (SSC Napoli), right-footed shot from a corner. xG 0.20.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "c3443b806a504e9e",
+        "period": 1,
+        "minute": 17,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 1089,
+          "name": "M. Olivera"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. M. Olivera (SSC Napoli), header from a corner. xG 0.01.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "208f897e4afc14cd",
+        "period": 1,
+        "minute": 25,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 1846,
+          "name": "C. Ngonge"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. C. Ngonge (SSC Napoli), right-footed shot. xG 0.03.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "6c3ec2bcf05b83e5",
+        "period": 1,
+        "minute": 27,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 28557,
+          "name": "D. Mota"
+        },
+        "related_player": {
+          "id": 1320,
+          "name": "D. Maldini"
+        },
+        "text": "Substitution, Monza: D. Maldini comes on for D. Mota.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "c085bc414a6cd1ad",
+        "period": 1,
+        "minute": 32,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 2252,
+          "name": "K. Kvaratskhelia"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. K. Kvaratskhelia (SSC Napoli), right-footed shot. xG 0.06.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "fc252c1ce752a5f5",
+        "period": 1,
+        "minute": 38,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1320,
+          "name": "D. Maldini"
+        },
+        "related_player": null,
+        "text": "Attempt missed. D. Maldini (Monza), right-footed shot on the counter. xG 0.12.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "b2ff7d385992d542",
+        "period": 1,
+        "minute": 39,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1320,
+          "name": "D. Maldini"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. D. Maldini (Monza), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "47b2310a2ef07de3",
+        "period": 1,
+        "minute": 40,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 2252,
+          "name": "K. Kvaratskhelia"
+        },
+        "related_player": null,
+        "text": "Attempt saved. K. Kvaratskhelia (SSC Napoli), right-footed shot. xG 0.16.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "6fafbb4a3a97c935",
+        "period": 1,
+        "minute": 41,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 1846,
+          "name": "C. Ngonge"
+        },
+        "related_player": null,
+        "text": "Yellow card for C. Ngonge (SSC Napoli) for foul.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "5407a81b2df0d788",
+        "period": 1,
+        "minute": 43,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 1084,
+          "name": "A. Rrahmani"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. A. Rrahmani (SSC Napoli), header from a corner. xG 0.05.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d5fd4ee18bcf457a",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 2252,
+          "name": "K. Kvaratskhelia"
+        },
+        "related_player": null,
+        "text": "Attempt missed. K. Kvaratskhelia (SSC Napoli), right-footed shot. xG 0.06.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ffddcfd30f870d8a",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "4 minutes of added time.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "09cb575c1ab97c55",
+        "period": 1,
+        "minute": 45,
+        "added_time": 3,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 3866,
+          "name": "J. Akpa"
+        },
+        "related_player": null,
+        "text": "Attempt missed. J. Akpa (Monza), right-footed shot. xG 0.03.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8f22f83fcdb42d35",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Half-time. Monza 1-0 SSC Napoli.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f4fc89adb0ae903e",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "The second half is under way.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "497fceffe7e77108",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 3866,
+          "name": "J. Akpa"
+        },
+        "related_player": null,
+        "text": "Yellow card for J. Akpa (Monza) for foul.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "af5cbfea7c2dc528",
+        "period": 2,
+        "minute": 48,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 1846,
+          "name": "C. Ngonge"
+        },
+        "related_player": null,
+        "text": "Attempt missed. C. Ngonge (SSC Napoli), left-footed shot from a free kick. xG 0.03.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "3957fd98a9b90749",
+        "period": 2,
+        "minute": 54,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1846,
+          "name": "C. Ngonge"
+        },
+        "related_player": {
+          "id": 1093,
+          "name": "M. Politano"
+        },
+        "text": "Substitution, SSC Napoli: M. Politano comes on for C. Ngonge.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "a95f75add48abe43",
+        "period": 2,
+        "minute": 54,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 982,
+          "name": "A. Zerbin"
+        },
+        "related_player": {
+          "id": 28560,
+          "name": "P. Ciurria"
+        },
+        "text": "Substitution, Monza: P. Ciurria comes on for A. Zerbin.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "b5c4e4c456d898ff",
+        "period": 2,
+        "minute": 54,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 3866,
+          "name": "J. Akpa"
+        },
+        "related_player": {
+          "id": 974,
+          "name": "W. Bondo"
+        },
+        "text": "Substitution, Monza: W. Bondo comes on for J. Akpa.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "86a6f8eb90c3152a",
+        "period": 2,
+        "minute": 54,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1320,
+          "name": "D. Maldini"
+        },
+        "related_player": null,
+        "text": "Attempt missed. D. Maldini (Monza), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ccd3bac23a6b9b92",
+        "period": 2,
+        "minute": 55,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "away",
+        "player": {
+          "id": 4216,
+          "name": "V. Osimhen"
+        },
+        "related_player": {
+          "id": 4034,
+          "name": "F. Anguissa"
+        },
+        "text": "Goal! Monza 1-1 SSC Napoli. V. Osimhen (SSC Napoli) scores, assisted by F. Anguissa.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "608e8d962e0caf8e",
+        "period": 2,
+        "minute": 57,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "away",
+        "player": {
+          "id": 1093,
+          "name": "M. Politano"
+        },
+        "related_player": null,
+        "text": "Goal! Monza 1-2 SSC Napoli. M. Politano (SSC Napoli) scores.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": true
+      },
+      {
+        "id": "ef4ef1c732163541",
+        "period": 2,
+        "minute": 57,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 1689,
+          "name": "P. Zieliński"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. P. Zieliński (SSC Napoli), left-footed shot. xG 0.04.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "0846b68a60afe1b6",
+        "period": 2,
+        "minute": 61,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "away",
+        "player": {
+          "id": 1689,
+          "name": "P. Zieliński"
+        },
+        "related_player": {
+          "id": 2252,
+          "name": "K. Kvaratskhelia"
+        },
+        "text": "Goal! Monza 1-3 SSC Napoli. P. Zieliński (SSC Napoli) scores, assisted by K. Kvaratskhelia.",
+        "score": {
+          "home": 1,
+          "away": 3
+        },
+        "important": true
+      },
+      {
+        "id": "9b8b27256dee8b0a",
+        "period": 2,
+        "minute": 61,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 2252,
+          "name": "K. Kvaratskhelia"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. K. Kvaratskhelia (SSC Napoli), right-footed shot. xG 0.05.",
+        "score": {
+          "home": 1,
+          "away": 3
+        },
+        "important": false
+      },
+      {
+        "id": "2378d1f23d051e8d",
+        "period": 2,
+        "minute": 62,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 28556,
+          "name": "A. Colpani"
+        },
+        "related_player": {
+          "id": 28565,
+          "name": "S. Birindelli"
+        },
+        "text": "Goal! Monza 2-3 SSC Napoli. A. Colpani (Monza) scores, assisted by S. Birindelli.",
+        "score": {
+          "home": 2,
+          "away": 3
+        },
+        "important": true
+      },
+      {
+        "id": "476d230cc37629e7",
+        "period": 2,
+        "minute": 63,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 4216,
+          "name": "V. Osimhen"
+        },
+        "related_player": null,
+        "text": "Attempt saved. V. Osimhen (SSC Napoli), right-footed shot. xG 0.29.",
+        "score": {
+          "home": 2,
+          "away": 3
+        },
+        "important": false
+      },
+      {
+        "id": "88f866f853a0ea48",
+        "period": 2,
+        "minute": 68,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2252,
+          "name": "K. Kvaratskhelia"
+        },
+        "related_player": {
+          "id": 782,
+          "name": "G. Raspadori"
+        },
+        "text": "Substitution, SSC Napoli: G. Raspadori comes on for K. Kvaratskhelia.",
+        "score": {
+          "home": 2,
+          "away": 3
+        },
+        "important": false
+      },
+      {
+        "id": "f29da167d43800c3",
+        "period": 2,
+        "minute": 68,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1689,
+          "name": "P. Zieliński"
+        },
+        "related_player": {
+          "id": 6149,
+          "name": "J. Cajuste"
+        },
+        "text": "Substitution, SSC Napoli: J. Cajuste comes on for P. Zieliński.",
+        "score": {
+          "home": 2,
+          "away": 3
+        },
+        "important": false
+      },
+      {
+        "id": "059ec71cf3e1eb85",
+        "period": 2,
+        "minute": 68,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 1086,
+          "name": "G. Di Lorenzo"
+        },
+        "related_player": null,
+        "text": "Attempt saved. G. Di Lorenzo (SSC Napoli), right-footed shot. xG 0.13.",
+        "score": {
+          "home": 2,
+          "away": 3
+        },
+        "important": false
+      },
+      {
+        "id": "23d3dd1f8510b0a9",
+        "period": 2,
+        "minute": 69,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "away",
+        "player": {
+          "id": 782,
+          "name": "G. Raspadori"
+        },
+        "related_player": null,
+        "text": "Goal! Monza 2-4 SSC Napoli. G. Raspadori (SSC Napoli) scores.",
+        "score": {
+          "home": 2,
+          "away": 4
+        },
+        "important": true
+      },
+      {
+        "id": "06c5d3144e16f82f",
+        "period": 2,
+        "minute": 70,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 1086,
+          "name": "G. Di Lorenzo"
+        },
+        "related_player": null,
+        "text": "Attempt missed. G. Di Lorenzo (SSC Napoli), left-footed shot. xG 0.03.",
+        "score": {
+          "home": 2,
+          "away": 4
+        },
+        "important": false
+      },
+      {
+        "id": "bbb287c367d8f6e3",
+        "period": 2,
+        "minute": 74,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 4216,
+          "name": "V. Osimhen"
+        },
+        "related_player": null,
+        "text": "Attempt saved. V. Osimhen (SSC Napoli), right-footed shot. xG 0.11.",
+        "score": {
+          "home": 2,
+          "away": 4
+        },
+        "important": false
+      },
+      {
+        "id": "1a252fc640a675e7",
+        "period": 2,
+        "minute": 76,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 28565,
+          "name": "S. Birindelli"
+        },
+        "related_player": {
+          "id": 4200,
+          "name": "G. Kyriakopoulos"
+        },
+        "text": "Substitution, Monza: G. Kyriakopoulos comes on for S. Birindelli.",
+        "score": {
+          "home": 2,
+          "away": 4
+        },
+        "important": false
+      },
+      {
+        "id": "7e700f12c8e748d3",
+        "period": 2,
+        "minute": 76,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 2618,
+          "name": "R. Gagliardini"
+        },
+        "related_player": {
+          "id": 2602,
+          "name": "V. Carboni"
+        },
+        "text": "Substitution, Monza: V. Carboni comes on for R. Gagliardini.",
+        "score": {
+          "home": 2,
+          "away": 4
+        },
+        "important": false
+      },
+      {
+        "id": "4054b73b680081dd",
+        "period": 2,
+        "minute": 80,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1089,
+          "name": "M. Olivera"
+        },
+        "related_player": {
+          "id": 119577,
+          "name": "M. Rui"
+        },
+        "text": "Substitution, SSC Napoli: M. Rui comes on for M. Olivera.",
+        "score": {
+          "home": 2,
+          "away": 4
+        },
+        "important": false
+      },
+      {
+        "id": "d58f818ba7e8d067",
+        "period": 2,
+        "minute": 87,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 26685,
+          "name": "L. Caldirola"
+        },
+        "related_player": null,
+        "text": "Yellow card for L. Caldirola (Monza) for foul.",
+        "score": {
+          "home": 2,
+          "away": 4
+        },
+        "important": false
+      },
+      {
+        "id": "d48cecdd027b4953",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "4 minutes of added time.",
+        "score": {
+          "home": 2,
+          "away": 4
+        },
+        "important": false
+      },
+      {
+        "id": "471e1462c473ff2d",
+        "period": 2,
+        "minute": 90,
+        "added_time": 5,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2561,
+          "name": "M. Đurić"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Đurić (Monza), header from a corner. xG 0.07.",
+        "score": {
+          "home": 2,
+          "away": 4
+        },
+        "important": false
+      },
+      {
+        "id": "ca4c3daa465d6603",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Full-time. Monza 2-4 SSC Napoli.",
+        "score": {
+          "home": 2,
+          "away": 4
+        },
+        "important": true
+      }
+    ]
+  },
+  "heatmaps": {
+    "event_id": 313055,
+    "count": 0,
+    "heatmaps": []
+  },
+  "availability": {
+    "event_id": 313055,
+    "status": "finished",
+    "lineup_status": "confirmed",
+    "available": {
+      "stats": true,
+      "lineups": true,
+      "incidents": true,
+      "shotmap": true,
+      "xg": true,
+      "momentum": true,
+      "average_positions": true,
+      "player_stats": true,
+      "prediction": false,
+      "broadcasts": false
+    },
+    "stat_keys": [
+      "accurate_passes",
+      "aerial_duels",
+      "ball_possession",
+      "big_chances",
+      "big_chances_missed",
+      "big_chances_scored",
+      "blocked_shots",
+      "clearances",
+      "corner_kicks",
+      "crosses",
+      "dispossessed",
+      "dribbles",
+      "duels",
+      "expected_goals",
+      "expected_goals_on_target",
+      "final_third_entries",
+      "fouled_in_final_third",
+      "fouls",
+      "free_kicks",
+      "goal_kicks",
+      "goalkeeper_saves",
+      "goals_prevented",
+      "ground_duels",
+      "interceptions",
+      "long_balls",
+      "offsides",
+      "pass_accuracy_pct",
+      "passes",
+      "recoveries",
+      "red_cards",
+      "shots_inside_box",
+      "shots_off_target",
+      "shots_on_target",
+      "shots_outside_box",
+      "tackles",
+      "tackles_won",
+      "through_balls",
+      "throw_ins",
+      "total_saves",
+      "total_shots",
+      "total_tackles",
+      "xg",
+      "yellow_cards"
+    ]
+  },
+  "route_status": {
+    "incidents": "http_ok",
+    "commentary": "http_ok",
+    "heatmaps": "http_ok",
+    "availability": "http_ok"
+  },
+  "event_detail": {
+    "id": 313055,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 1286,
+    "home_team": "Monza",
+    "away_team_id": 62,
+    "away_team": "SSC Napoli",
+    "home_coach_id": 1917,
+    "away_coach_id": 483,
+    "home_coach": {
+      "id": 1917,
+      "name": "Ivan Jurić",
+      "short_name": "I. Jurić",
+      "country": "Croatia",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-4-2-1",
+      "pressing_intensity": 0.438,
+      "defensive_line": "mid",
+      "top_styles": [
+        "terrorist_fb",
+        "ball_dominant"
+      ]
+    },
+    "away_coach": {
+      "id": 483,
+      "name": "Massimiliano Allegri",
+      "short_name": "M. Allegri",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "4-3-3",
+      "pressing_intensity": 0.38,
+      "defensive_line": "mid",
+      "top_styles": [
+        "tiki_taka",
+        "false_9"
+      ]
+    },
+    "referee_id": 1764,
+    "venue_id": 751,
+    "event_date": "2024-04-07T13:00:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 31,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 31",
+    "period": "",
+    "current_minute": 94,
+    "period_started_at": null,
+    "home_score": 2,
+    "away_score": 4,
+    "home_score_ht": 1,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "websocket_plus": false,
+  "live_websocket": false,
+  "data_quality_note": "Incidents/commentary are event timelines. Heatmaps are player touch coordinates only. They must not be interpreted as pass or ball-recovery action coordinates."
+}

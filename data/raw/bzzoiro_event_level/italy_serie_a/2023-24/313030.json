@@ -1,0 +1,1411 @@
+{
+  "collection_status": "experimental_raw_capture",
+  "source": "Bzzoiro Football API v2",
+  "event_id": 313030,
+  "season": "2023-24",
+  "collected_at_utc": "2026-12-24T20:55:59.069715+00:00",
+  "fixture": {
+    "id": 313030,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 1276,
+    "home_team": "Empoli",
+    "away_team_id": 66,
+    "away_team": "Bologna",
+    "home_coach_id": 5320,
+    "away_coach_id": 457,
+    "home_coach": {
+      "id": 5320,
+      "name": "Lorenzo Tonelli",
+      "short_name": "L. Tonelli",
+      "country": "Italy",
+      "tactical_profile": "defensive",
+      "preferred_formation": "3-4-2-1",
+      "pressing_intensity": 0.29,
+      "defensive_line": "mid",
+      "top_styles": [
+        "terrorist_fb",
+        "park_the_bus"
+      ]
+    },
+    "away_coach": {
+      "id": 457,
+      "name": "Raffaele Palladino",
+      "short_name": "R. Palladino",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-4-3",
+      "pressing_intensity": 0.564,
+      "defensive_line": "mid",
+      "top_styles": [
+        "tiki_taka",
+        "false_9"
+      ]
+    },
+    "referee_id": 2318,
+    "venue_id": 741,
+    "event_date": "2024-03-15T19:45:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 29,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 29",
+    "period": "",
+    "current_minute": 95,
+    "period_started_at": null,
+    "home_score": 0,
+    "away_score": 1,
+    "home_score_ht": 0,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "incidents": {
+    "event_id": 313030,
+    "incidents": [
+      {
+        "text": "FT",
+        "type": "period",
+        "minute": 90,
+        "is_live": false,
+        "away_score": 1,
+        "home_score": 0
+      },
+      {
+        "type": "card",
+        "minute": 90,
+        "player": "R. Freuler",
+        "reason": "Time wasting",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 4266,
+        "added_time": 7
+      },
+      {
+        "type": "card",
+        "minute": 90,
+        "player": "Y. Maleh",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 1829,
+        "added_time": 6
+      },
+      {
+        "type": "goal",
+        "minute": 90,
+        "player": "G. Fabbian",
+        "is_home": false,
+        "goal_type": "regular",
+        "player_id": 968,
+        "added_time": 4,
+        "away_score": 1,
+        "home_score": 0
+      },
+      {
+        "type": "injuryTime",
+        "length": 5,
+        "minute": 90
+      },
+      {
+        "type": "substitution",
+        "minute": 79,
+        "is_home": false,
+        "player_in": "M. Aebischer",
+        "added_time": null,
+        "player_out": "L. Ferguson",
+        "player_in_id": 1660,
+        "player_out_id": 966
+      },
+      {
+        "type": "substitution",
+        "minute": 79,
+        "is_home": false,
+        "player_in": "G. Fabbian",
+        "added_time": null,
+        "player_out": "K. Urbański",
+        "player_in_id": 968,
+        "player_out_id": 14046
+      },
+      {
+        "type": "substitution",
+        "minute": 75,
+        "is_home": true,
+        "player_in": "A. Cerri",
+        "added_time": null,
+        "player_out": "N. Cambiaghi",
+        "player_in_id": 2842,
+        "player_out_id": 958
+      },
+      {
+        "type": "substitution",
+        "minute": 75,
+        "is_home": true,
+        "player_in": "F. Caputo",
+        "added_time": null,
+        "player_out": "M. Niang",
+        "player_in_id": 117019,
+        "player_out_id": 6756
+      },
+      {
+        "type": "substitution",
+        "minute": 72,
+        "is_home": false,
+        "player_in": "T. Corazza",
+        "added_time": null,
+        "player_out": "S. Beukema",
+        "player_in_id": 4815,
+        "player_out_id": 1083
+      },
+      {
+        "type": "substitution",
+        "minute": 72,
+        "is_home": false,
+        "player_in": "S. Castro",
+        "added_time": null,
+        "player_out": "J. Odgaard",
+        "player_in_id": 956,
+        "player_out_id": 954
+      },
+      {
+        "type": "substitution",
+        "minute": 66,
+        "is_home": true,
+        "player_in": "T. Ebuehi",
+        "added_time": null,
+        "player_out": "E. Gyasi",
+        "player_in_id": 27378,
+        "player_out_id": 28708
+      },
+      {
+        "type": "substitution",
+        "minute": 66,
+        "is_home": true,
+        "player_in": "V. Kovalenko",
+        "added_time": null,
+        "player_out": "S. Żurkowski",
+        "player_in_id": 98473,
+        "player_out_id": 29497
+      },
+      {
+        "type": "substitution",
+        "minute": 57,
+        "is_home": false,
+        "player_in": "R. Orsolini",
+        "added_time": null,
+        "player_out": "D. Ndoye",
+        "player_in_id": 953,
+        "player_out_id": 551
+      },
+      {
+        "type": "substitution",
+        "minute": 46,
+        "is_home": true,
+        "player_in": "L. Cacace",
+        "added_time": null,
+        "player_out": "G. Pezzella",
+        "player_in_id": 6946,
+        "player_out_id": 978
+      },
+      {
+        "text": "HT",
+        "type": "period",
+        "minute": 45,
+        "is_live": false,
+        "away_score": 0,
+        "home_score": 0
+      },
+      {
+        "type": "card",
+        "minute": 30,
+        "player": "G. Pezzella",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 978,
+        "added_time": null
+      },
+      {
+        "type": "card",
+        "minute": 28,
+        "player": "S. Luperto",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 2201,
+        "added_time": null
+      }
+    ]
+  },
+  "commentary": {
+    "event_id": 313030,
+    "status": "finished",
+    "has_play_by_play": false,
+    "commentary": [
+      {
+        "id": "275ba4d537711c8f",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Kick-off: Empoli vs Bologna.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "9c3ab754c108ab64",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 954,
+          "name": "J. Odgaard"
+        },
+        "related_player": null,
+        "text": "Attempt missed. J. Odgaard (Bologna), left-footed shot. xG 0.01.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "387870e31359e91e",
+        "period": 1,
+        "minute": 4,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 958,
+          "name": "N. Cambiaghi"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. N. Cambiaghi (Empoli), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ee09005689549526",
+        "period": 1,
+        "minute": 9,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 14046,
+          "name": "K. Urbański"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. K. Urbański (Bologna), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "497eccaa2b7ceae0",
+        "period": 1,
+        "minute": 10,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 1083,
+          "name": "S. Beukema"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. S. Beukema (Bologna), header from a corner. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "5a4b554205ba8b36",
+        "period": 1,
+        "minute": 18,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 14046,
+          "name": "K. Urbański"
+        },
+        "related_player": null,
+        "text": "Attempt saved. K. Urbański (Bologna), right-footed shot from a corner. xG 0.19.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "5784c6240943e048",
+        "period": 1,
+        "minute": 18,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 1083,
+          "name": "S. Beukema"
+        },
+        "related_player": null,
+        "text": "Attempt saved. S. Beukema (Bologna), header from a corner. xG 0.09.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "cd3f5934f663fe43",
+        "period": 1,
+        "minute": 19,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 14046,
+          "name": "K. Urbański"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. K. Urbański (Bologna), right-footed shot. xG 0.21.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "659f5b3cf1a96169",
+        "period": 1,
+        "minute": 19,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 1083,
+          "name": "S. Beukema"
+        },
+        "related_player": null,
+        "text": "Attempt saved. S. Beukema (Bologna), left-footed shot. xG 0.15.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d7900f52c0831933",
+        "period": 1,
+        "minute": 19,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 14046,
+          "name": "K. Urbański"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. K. Urbański (Bologna), header. xG 0.08.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "74aa1bfb89436859",
+        "period": 1,
+        "minute": 26,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 29497,
+          "name": "S. Żurkowski"
+        },
+        "related_player": null,
+        "text": "Attempt missed. S. Żurkowski (Empoli), left-footed shot. xG 0.07.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "6f0e9b799f4ce590",
+        "period": 1,
+        "minute": 28,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 2201,
+          "name": "S. Luperto"
+        },
+        "related_player": null,
+        "text": "Yellow card for S. Luperto (Empoli) for foul.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f486463878e0a1d0",
+        "period": 1,
+        "minute": 30,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 978,
+          "name": "G. Pezzella"
+        },
+        "related_player": null,
+        "text": "Yellow card for G. Pezzella (Empoli) for foul.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "65ab531251255ce4",
+        "period": 1,
+        "minute": 34,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 954,
+          "name": "J. Odgaard"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. J. Odgaard (Bologna), left-footed shot. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "5829c53688388d81",
+        "period": 1,
+        "minute": 39,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 551,
+          "name": "D. Ndoye"
+        },
+        "related_player": null,
+        "text": "Attempt saved. D. Ndoye (Bologna), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ef4e7b0e1e7aba1a",
+        "period": 1,
+        "minute": 41,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 6756,
+          "name": "M. Niang"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Niang (Empoli), header from a set piece. xG 0.01.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "3bfadc4581046a20",
+        "period": 1,
+        "minute": 44,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 28719,
+          "name": "B. Bereszyński"
+        },
+        "related_player": null,
+        "text": "Attempt missed. B. Bereszyński (Empoli), right-footed shot from a corner. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8f22f83fcdb42d35",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Half-time. Empoli 0-0 Bologna.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f4fc89adb0ae903e",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "The second half is under way.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "a9b9b3bf0d0ba952",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 978,
+          "name": "G. Pezzella"
+        },
+        "related_player": {
+          "id": 6946,
+          "name": "L. Cacace"
+        },
+        "text": "Substitution, Empoli: L. Cacace comes on for G. Pezzella.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "eb5d097b5a87a493",
+        "period": 2,
+        "minute": 48,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 11160,
+          "name": "R. Marin"
+        },
+        "related_player": null,
+        "text": "Attempt missed. R. Marin (Empoli), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "cc78370f4fc08960",
+        "period": 2,
+        "minute": 48,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 2201,
+          "name": "S. Luperto"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. S. Luperto (Empoli), left-footed shot. xG 0.06.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "a3d87c655fb15d24",
+        "period": 2,
+        "minute": 48,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 954,
+          "name": "J. Odgaard"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. J. Odgaard (Bologna), right-footed shot. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "47130d40caf0386d",
+        "period": 2,
+        "minute": 51,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 958,
+          "name": "N. Cambiaghi"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. N. Cambiaghi (Empoli), left-footed shot. xG 0.07.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "2b604a88ac32f9d9",
+        "period": 2,
+        "minute": 53,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 6756,
+          "name": "M. Niang"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Niang (Empoli), right-footed shot. xG 0.30.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "18a9d37b471ad198",
+        "period": 2,
+        "minute": 56,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 6756,
+          "name": "M. Niang"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Niang (Empoli), header from a corner. xG 0.39.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "151240d2f334d09e",
+        "period": 2,
+        "minute": 57,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 551,
+          "name": "D. Ndoye"
+        },
+        "related_player": {
+          "id": 953,
+          "name": "R. Orsolini"
+        },
+        "text": "Substitution, Bologna: R. Orsolini comes on for D. Ndoye.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "5cb28c73fe99b469",
+        "period": 2,
+        "minute": 60,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 954,
+          "name": "J. Odgaard"
+        },
+        "related_player": null,
+        "text": "Attempt missed. J. Odgaard (Bologna), header. xG 0.15.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "56e5bc7c8ea4d9f6",
+        "period": 2,
+        "minute": 65,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 14046,
+          "name": "K. Urbański"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. K. Urbański (Bologna), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "c8c8c20a496397ba",
+        "period": 2,
+        "minute": 66,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 28708,
+          "name": "E. Gyasi"
+        },
+        "related_player": {
+          "id": 27378,
+          "name": "T. Ebuehi"
+        },
+        "text": "Substitution, Empoli: T. Ebuehi comes on for E. Gyasi.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "0b43411da90d0216",
+        "period": 2,
+        "minute": 66,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 29497,
+          "name": "S. Żurkowski"
+        },
+        "related_player": {
+          "id": 98473,
+          "name": "V. Kovalenko"
+        },
+        "text": "Substitution, Empoli: V. Kovalenko comes on for S. Żurkowski.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "dd866ff87c079784",
+        "period": 2,
+        "minute": 67,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 6756,
+          "name": "M. Niang"
+        },
+        "related_player": null,
+        "text": "Attempt saved. M. Niang (Empoli), left-footed shot. xG 0.01.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "81ba327d78f57235",
+        "period": 2,
+        "minute": 72,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1083,
+          "name": "S. Beukema"
+        },
+        "related_player": {
+          "id": 4815,
+          "name": "T. Corazza"
+        },
+        "text": "Substitution, Bologna: T. Corazza comes on for S. Beukema.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "dee443aa74b8137b",
+        "period": 2,
+        "minute": 72,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 954,
+          "name": "J. Odgaard"
+        },
+        "related_player": {
+          "id": 956,
+          "name": "S. Castro"
+        },
+        "text": "Substitution, Bologna: S. Castro comes on for J. Odgaard.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "2003a1e379c2e67e",
+        "period": 2,
+        "minute": 75,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 958,
+          "name": "N. Cambiaghi"
+        },
+        "related_player": {
+          "id": 2842,
+          "name": "A. Cerri"
+        },
+        "text": "Substitution, Empoli: A. Cerri comes on for N. Cambiaghi.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "540d390d1c701f58",
+        "period": 2,
+        "minute": 75,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 6756,
+          "name": "M. Niang"
+        },
+        "related_player": {
+          "id": 117019,
+          "name": "F. Caputo"
+        },
+        "text": "Substitution, Empoli: F. Caputo comes on for M. Niang.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "a5a2e8b74c40e123",
+        "period": 2,
+        "minute": 79,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 966,
+          "name": "L. Ferguson"
+        },
+        "related_player": {
+          "id": 1660,
+          "name": "M. Aebischer"
+        },
+        "text": "Substitution, Bologna: M. Aebischer comes on for L. Ferguson.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d48ceab565aab9b1",
+        "period": 2,
+        "minute": 79,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 14046,
+          "name": "K. Urbański"
+        },
+        "related_player": {
+          "id": 968,
+          "name": "G. Fabbian"
+        },
+        "text": "Substitution, Bologna: G. Fabbian comes on for K. Urbański.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "24dbae098a502f6c",
+        "period": 2,
+        "minute": 81,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 1991,
+          "name": "A. Saelemaekers"
+        },
+        "related_player": null,
+        "text": "Attempt saved. A. Saelemaekers (Bologna), right-footed shot. xG 0.46.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "4c8c41b937e6a200",
+        "period": 2,
+        "minute": 83,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 956,
+          "name": "S. Castro"
+        },
+        "related_player": null,
+        "text": "Attempt saved. S. Castro (Bologna), right-footed shot. xG 0.10.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d5de99eb913495f1",
+        "period": 2,
+        "minute": 84,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 968,
+          "name": "G. Fabbian"
+        },
+        "related_player": null,
+        "text": "Attempt saved. G. Fabbian (Bologna), right-footed shot. xG 0.17.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "b81efbec1c5d4433",
+        "period": 2,
+        "minute": 86,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 953,
+          "name": "R. Orsolini"
+        },
+        "related_player": null,
+        "text": "Attempt missed. R. Orsolini (Bologna), left-footed shot. xG 0.43.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "4e60da762e3c2b65",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 949,
+          "name": "J. Lucumí"
+        },
+        "related_player": null,
+        "text": "Attempt missed. J. Lucumí (Bologna), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d48cecdd027b4953",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "5 minutes of added time.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "e01195d78a68a3ff",
+        "period": 2,
+        "minute": 90,
+        "added_time": 4,
+        "second": null,
+        "type": "goal",
+        "team": "away",
+        "player": {
+          "id": 968,
+          "name": "G. Fabbian"
+        },
+        "related_player": null,
+        "text": "Goal! Empoli 0-1 Bologna. G. Fabbian (Bologna) scores.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "378d825c317b57f1",
+        "period": 2,
+        "minute": 90,
+        "added_time": 4,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 446,
+          "name": "R. Calafiori"
+        },
+        "related_player": null,
+        "text": "Attempt saved. R. Calafiori (Bologna), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "fe06a68f63dc4382",
+        "period": 2,
+        "minute": 90,
+        "added_time": 6,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 1829,
+          "name": "Y. Maleh"
+        },
+        "related_player": null,
+        "text": "Yellow card for Y. Maleh (Empoli) for foul.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "30e41b8abd1f4f43",
+        "period": 2,
+        "minute": 90,
+        "added_time": 7,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 4266,
+          "name": "R. Freuler"
+        },
+        "related_player": null,
+        "text": "Yellow card for R. Freuler (Bologna) for time wasting.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "ca4c3daa465d6603",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Full-time. Empoli 0-1 Bologna.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": true
+      }
+    ]
+  },
+  "heatmaps": {
+    "event_id": 313030,
+    "count": 0,
+    "heatmaps": []
+  },
+  "availability": {
+    "event_id": 313030,
+    "status": "finished",
+    "lineup_status": "confirmed",
+    "available": {
+      "stats": true,
+      "lineups": true,
+      "incidents": true,
+      "shotmap": true,
+      "xg": true,
+      "momentum": true,
+      "average_positions": true,
+      "player_stats": true,
+      "prediction": false,
+      "broadcasts": false
+    },
+    "stat_keys": [
+      "accurate_passes",
+      "aerial_duels",
+      "ball_possession",
+      "big_chances",
+      "big_chances_missed",
+      "blocked_shots",
+      "clearances",
+      "corner_kicks",
+      "crosses",
+      "dispossessed",
+      "dribbles",
+      "duels",
+      "expected_goals",
+      "expected_goals_on_target",
+      "final_third_entries",
+      "fouled_in_final_third",
+      "fouls",
+      "free_kicks",
+      "goal_kicks",
+      "goalkeeper_saves",
+      "goals_prevented",
+      "ground_duels",
+      "interceptions",
+      "long_balls",
+      "offsides",
+      "pass_accuracy_pct",
+      "passes",
+      "recoveries",
+      "red_cards",
+      "shots_inside_box",
+      "shots_off_target",
+      "shots_on_target",
+      "shots_outside_box",
+      "tackles",
+      "tackles_won",
+      "through_balls",
+      "throw_ins",
+      "total_saves",
+      "total_shots",
+      "total_tackles",
+      "xg",
+      "yellow_cards"
+    ]
+  },
+  "route_status": {
+    "incidents": "http_ok",
+    "commentary": "http_ok",
+    "heatmaps": "http_ok",
+    "availability": "http_ok"
+  },
+  "event_detail": {
+    "id": 313030,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 1276,
+    "home_team": "Empoli",
+    "away_team_id": 66,
+    "away_team": "Bologna",
+    "home_coach_id": 5320,
+    "away_coach_id": 457,
+    "home_coach": {
+      "id": 5320,
+      "name": "Lorenzo Tonelli",
+      "short_name": "L. Tonelli",
+      "country": "Italy",
+      "tactical_profile": "defensive",
+      "preferred_formation": "3-4-2-1",
+      "pressing_intensity": 0.29,
+      "defensive_line": "mid",
+      "top_styles": [
+        "terrorist_fb",
+        "park_the_bus"
+      ]
+    },
+    "away_coach": {
+      "id": 457,
+      "name": "Raffaele Palladino",
+      "short_name": "R. Palladino",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-4-3",
+      "pressing_intensity": 0.564,
+      "defensive_line": "mid",
+      "top_styles": [
+        "tiki_taka",
+        "false_9"
+      ]
+    },
+    "referee_id": 2318,
+    "venue_id": 741,
+    "event_date": "2024-03-15T19:45:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 29,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 29",
+    "period": "",
+    "current_minute": 95,
+    "period_started_at": null,
+    "home_score": 0,
+    "away_score": 1,
+    "home_score_ht": 0,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "websocket_plus": false,
+  "live_websocket": false,
+  "data_quality_note": "Incidents/commentary are event timelines. Heatmaps are player touch coordinates only. They must not be interpreted as pass or ball-recovery action coordinates."
+}

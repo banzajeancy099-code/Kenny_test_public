@@ -1,0 +1,1299 @@
+{
+  "collection_status": "experimental_raw_capture",
+  "source": "Bzzoiro Football API v2",
+  "event_id": 312905,
+  "season": "2023-24",
+  "collected_at_utc": "2026-12-24T20:47:53.157706+00:00",
+  "fixture": {
+    "id": 312905,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 68,
+    "home_team": "Fiorentina",
+    "away_team_id": 76,
+    "away_team": "Hellas Verona",
+    "home_coach_id": null,
+    "away_coach_id": null,
+    "home_coach": null,
+    "away_coach": null,
+    "referee_id": null,
+    "venue_id": 68,
+    "event_date": "2023-12-17T14:00:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 16,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 16",
+    "period": "",
+    "current_minute": 94,
+    "period_started_at": null,
+    "home_score": 1,
+    "away_score": 0,
+    "home_score_ht": 0,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "incidents": {
+    "event_id": 312905,
+    "incidents": [
+      {
+        "text": "FT",
+        "type": "period",
+        "minute": 90,
+        "is_live": false,
+        "away_score": 0,
+        "home_score": 1
+      },
+      {
+        "type": "injuryTime",
+        "length": 4,
+        "minute": 90
+      },
+      {
+        "type": "substitution",
+        "minute": 85,
+        "is_home": true,
+        "player_in": "Y. Mina",
+        "added_time": null,
+        "player_out": "R. Mandragora",
+        "player_in_id": 3921,
+        "player_out_id": 1327
+      },
+      {
+        "type": "substitution",
+        "minute": 84,
+        "is_home": false,
+        "player_in": "J. Mboula",
+        "added_time": null,
+        "player_out": "M. Folorunsho",
+        "player_in_id": 31818,
+        "player_out_id": 2205
+      },
+      {
+        "type": "goal",
+        "minute": 78,
+        "player": "L. Beltrán",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 936,
+        "added_time": null,
+        "away_score": 0,
+        "home_score": 1
+      },
+      {
+        "type": "substitution",
+        "minute": 76,
+        "is_home": false,
+        "player_in": "R. Saponara",
+        "added_time": null,
+        "player_out": "D. Lazović",
+        "player_in_id": 119048,
+        "player_out_id": 98489
+      },
+      {
+        "type": "substitution",
+        "minute": 72,
+        "is_home": true,
+        "player_in": "N. Milenković",
+        "added_time": null,
+        "player_out": "L. Martinez Quarta",
+        "player_in_id": 544,
+        "player_out_id": 16871
+      },
+      {
+        "type": "card",
+        "minute": 67,
+        "player": "P. Dawidowicz",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 14002,
+        "added_time": null
+      },
+      {
+        "type": "card",
+        "minute": 65,
+        "player": "A. Barák",
+        "reason": "Argument",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 29265,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 63,
+        "is_home": false,
+        "player_in": "P. Dawidowicz",
+        "added_time": null,
+        "player_out": "T. Suslov",
+        "player_in_id": 14002,
+        "player_out_id": 12069
+      },
+      {
+        "type": "substitution",
+        "minute": 63,
+        "is_home": false,
+        "player_in": "T. Henry",
+        "added_time": null,
+        "player_out": "M. Đurić",
+        "player_in_id": 7638,
+        "player_out_id": 2561
+      },
+      {
+        "type": "substitution",
+        "minute": 46,
+        "is_home": false,
+        "player_in": "B. Amione",
+        "added_time": null,
+        "player_out": "G. Magnani",
+        "player_in_id": 10004,
+        "player_out_id": 28722
+      },
+      {
+        "type": "substitution",
+        "minute": 46,
+        "is_home": true,
+        "player_in": "A. Barák",
+        "added_time": null,
+        "player_out": "M. Nzola",
+        "player_in_id": 29265,
+        "player_out_id": 1664
+      },
+      {
+        "type": "substitution",
+        "minute": 46,
+        "is_home": true,
+        "player_in": "C. Kouamé",
+        "added_time": null,
+        "player_out": "R. Sottil",
+        "player_in_id": 1342,
+        "player_out_id": 1819
+      },
+      {
+        "type": "substitution",
+        "minute": 46,
+        "is_home": true,
+        "player_in": "Arthur",
+        "added_time": null,
+        "player_out": "M. López",
+        "player_in_id": 613,
+        "player_out_id": 4129
+      },
+      {
+        "text": "HT",
+        "type": "period",
+        "minute": 45,
+        "is_live": false,
+        "away_score": 0,
+        "home_score": 0
+      },
+      {
+        "type": "injuryTime",
+        "length": 1,
+        "minute": 45
+      },
+      {
+        "type": "card",
+        "minute": 36,
+        "player": "C. Biraghi",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 3810,
+        "added_time": null
+      },
+      {
+        "type": "penalty_missed",
+        "minute": 3,
+        "player": "M. Đurić",
+        "reason": "saved",
+        "is_home": false,
+        "player_id": 2561,
+        "added_time": null
+      },
+      {
+        "type": "card",
+        "minute": 2,
+        "player": "P. Terracciano",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 2001,
+        "added_time": null
+      },
+      {
+        "type": "varDecision",
+        "minute": 2,
+        "player": "M. Folorunsho",
+        "is_home": false,
+        "decision": "penaltyNotAwarded",
+        "confirmed": false,
+        "player_id": 2205,
+        "added_time": null
+      }
+    ]
+  },
+  "commentary": {
+    "event_id": 312905,
+    "status": "finished",
+    "has_play_by_play": false,
+    "commentary": [
+      {
+        "id": "275ba4d537711c8f",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Kick-off: Fiorentina vs Hellas Verona.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "764f9d6b4fd13bc4",
+        "period": 1,
+        "minute": 2,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 2001,
+          "name": "P. Terracciano"
+        },
+        "related_player": null,
+        "text": "Yellow card for P. Terracciano (Fiorentina) for foul.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "add6f46b1706d917",
+        "period": 1,
+        "minute": 2,
+        "added_time": null,
+        "second": null,
+        "type": "var",
+        "team": "away",
+        "player": {
+          "id": 2205,
+          "name": "M. Folorunsho"
+        },
+        "related_player": null,
+        "text": "VAR: no penalty for Hellas Verona.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ed399332b86d3203",
+        "period": 1,
+        "minute": 3,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 1846,
+          "name": "C. Ngonge"
+        },
+        "related_player": null,
+        "text": "Attempt missed. C. Ngonge (Hellas Verona), left-footed shot from a set piece. xG 0.83.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "39c3d397543a926d",
+        "period": 1,
+        "minute": 3,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 12069,
+          "name": "T. Suslov"
+        },
+        "related_player": null,
+        "text": "Attempt saved. T. Suslov (Hellas Verona), right-footed shot from a set piece. xG 0.17.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "efd7068dc4318f88",
+        "period": 1,
+        "minute": 3,
+        "added_time": null,
+        "second": null,
+        "type": "penalty_missed",
+        "team": "away",
+        "player": {
+          "id": 2561,
+          "name": "M. Đurić"
+        },
+        "related_player": null,
+        "text": "Penalty missed! M. Đurić (Hellas Verona), saved.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "5f8a6c561157bb91",
+        "period": 1,
+        "minute": 4,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 10676,
+          "name": "M. Hongla"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. M. Hongla (Hellas Verona), right-footed shot from a corner. xG 0.07.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "9643ac0697e9d429",
+        "period": 1,
+        "minute": 8,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 1846,
+          "name": "C. Ngonge"
+        },
+        "related_player": null,
+        "text": "Attempt saved. C. Ngonge (Hellas Verona), left-footed shot. xG 0.31.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "bcee24e3cc5f8aaf",
+        "period": 1,
+        "minute": 8,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 98489,
+          "name": "D. Lazović"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. D. Lazović (Hellas Verona), header. xG 0.07.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "2826bf240b5131e5",
+        "period": 1,
+        "minute": 9,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 2205,
+          "name": "M. Folorunsho"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Folorunsho (Hellas Verona), header from a corner. xG 0.14.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "331caa9e3f5e32dc",
+        "period": 1,
+        "minute": 20,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1664,
+          "name": "M. Nzola"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. M. Nzola (Fiorentina), header. xG 0.07.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "eec73b0e1f5b2bbf",
+        "period": 1,
+        "minute": 31,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 98489,
+          "name": "D. Lazović"
+        },
+        "related_player": null,
+        "text": "Attempt missed. D. Lazović (Hellas Verona), right-footed shot. xG 0.15.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "2b2d1d7b57a86dce",
+        "period": 1,
+        "minute": 31,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 1846,
+          "name": "C. Ngonge"
+        },
+        "related_player": null,
+        "text": "Attempt saved. C. Ngonge (Hellas Verona), left-footed shot. xG 0.39.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "33f6fb0d7b0d7d38",
+        "period": 1,
+        "minute": 36,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 3810,
+          "name": "C. Biraghi"
+        },
+        "related_player": null,
+        "text": "Yellow card for C. Biraghi (Fiorentina) for foul.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d6c1f619e7791a62",
+        "period": 1,
+        "minute": 37,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 2205,
+          "name": "M. Folorunsho"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. M. Folorunsho (Hellas Verona), left-footed shot from a corner. xG 0.06.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "a473e76706984fd0",
+        "period": 1,
+        "minute": 37,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 2205,
+          "name": "M. Folorunsho"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. M. Folorunsho (Hellas Verona), right-footed shot from a corner. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f2fcc6026a3d8bf6",
+        "period": 1,
+        "minute": 41,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 12069,
+          "name": "T. Suslov"
+        },
+        "related_player": null,
+        "text": "Attempt missed. T. Suslov (Hellas Verona), left-footed shot from a free kick. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f8ea42908d3506e4",
+        "period": 1,
+        "minute": 44,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 2205,
+          "name": "M. Folorunsho"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Folorunsho (Hellas Verona), header. xG 0.09.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ffddcfd30f870d8a",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "1 minute of added time.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8f22f83fcdb42d35",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Half-time. Fiorentina 0-0 Hellas Verona.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f4fc89adb0ae903e",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "The second half is under way.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "008f0c2454252ee6",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 28722,
+          "name": "G. Magnani"
+        },
+        "related_player": {
+          "id": 10004,
+          "name": "B. Amione"
+        },
+        "text": "Substitution, Hellas Verona: B. Amione comes on for G. Magnani.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "37527483729c6c77",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1664,
+          "name": "M. Nzola"
+        },
+        "related_player": {
+          "id": 29265,
+          "name": "A. Barák"
+        },
+        "text": "Substitution, Fiorentina: A. Barák comes on for M. Nzola.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "5c3c13f21e252120",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1819,
+          "name": "R. Sottil"
+        },
+        "related_player": {
+          "id": 1342,
+          "name": "C. Kouamé"
+        },
+        "text": "Substitution, Fiorentina: C. Kouamé comes on for R. Sottil.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "22b424d67faf0f84",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 4129,
+          "name": "M. López"
+        },
+        "related_player": {
+          "id": 613,
+          "name": "Arthur"
+        },
+        "text": "Substitution, Fiorentina: Arthur comes on for M. López.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "bd20421478e925ed",
+        "period": 2,
+        "minute": 47,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2085,
+          "name": "J. Ikoné"
+        },
+        "related_player": null,
+        "text": "Attempt missed. J. Ikoné (Fiorentina), left-footed shot. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "edcf13a783148e01",
+        "period": 2,
+        "minute": 49,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 10004,
+          "name": "B. Amione"
+        },
+        "related_player": null,
+        "text": "Attempt saved. B. Amione (Hellas Verona), header from a corner. xG 0.15.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "b28594d5e66dc63d",
+        "period": 2,
+        "minute": 49,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 2561,
+          "name": "M. Đurić"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Đurić (Hellas Verona), header from a corner. xG 0.05.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d7728667643674e3",
+        "period": 2,
+        "minute": 52,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 12069,
+          "name": "T. Suslov"
+        },
+        "related_player": null,
+        "text": "Attempt saved. T. Suslov (Hellas Verona), left-footed shot. xG 0.05.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f8d6bab29fca5760",
+        "period": 2,
+        "minute": 61,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 1342,
+          "name": "C. Kouamé"
+        },
+        "related_player": null,
+        "text": "Attempt saved. C. Kouamé (Fiorentina), right-footed shot. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "a134b50671d7a5b9",
+        "period": 2,
+        "minute": 63,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 12069,
+          "name": "T. Suslov"
+        },
+        "related_player": {
+          "id": 14002,
+          "name": "P. Dawidowicz"
+        },
+        "text": "Substitution, Hellas Verona: P. Dawidowicz comes on for T. Suslov.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "b774a2ad59474fc2",
+        "period": 2,
+        "minute": 63,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2561,
+          "name": "M. Đurić"
+        },
+        "related_player": {
+          "id": 7638,
+          "name": "T. Henry"
+        },
+        "text": "Substitution, Hellas Verona: T. Henry comes on for M. Đurić.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "377cf4db320c5bbe",
+        "period": 2,
+        "minute": 65,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 29265,
+          "name": "A. Barák"
+        },
+        "related_player": null,
+        "text": "Yellow card for A. Barák (Fiorentina) for argument.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "677751e2a9771705",
+        "period": 2,
+        "minute": 67,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 14002,
+          "name": "P. Dawidowicz"
+        },
+        "related_player": null,
+        "text": "Yellow card for P. Dawidowicz (Hellas Verona) for foul.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "a7c2a8b0976bb426",
+        "period": 2,
+        "minute": 69,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 1299,
+          "name": "I. Hien"
+        },
+        "related_player": null,
+        "text": "Attempt saved. I. Hien (Hellas Verona), shot from a corner. xG 0.01.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d18ad2978dd7a03d",
+        "period": 2,
+        "minute": 72,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 16871,
+          "name": "L. Martinez Quarta"
+        },
+        "related_player": {
+          "id": 544,
+          "name": "N. Milenković"
+        },
+        "text": "Substitution, Fiorentina: N. Milenković comes on for L. Martinez Quarta.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ffa385e6a688ecb3",
+        "period": 2,
+        "minute": 74,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 1327,
+          "name": "R. Mandragora"
+        },
+        "related_player": null,
+        "text": "Attempt saved. R. Mandragora (Fiorentina), left-footed shot. xG 0.21.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "53474788fe103635",
+        "period": 2,
+        "minute": 76,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 98489,
+          "name": "D. Lazović"
+        },
+        "related_player": {
+          "id": 119048,
+          "name": "R. Saponara"
+        },
+        "text": "Substitution, Hellas Verona: R. Saponara comes on for D. Lazović.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "73b3effce00fbec5",
+        "period": 2,
+        "minute": 78,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 936,
+          "name": "L. Beltrán"
+        },
+        "related_player": null,
+        "text": "Goal! Fiorentina 1-0 Hellas Verona. L. Beltrán (Fiorentina) scores.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "96aea08d2c0fbdda",
+        "period": 2,
+        "minute": 84,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2205,
+          "name": "M. Folorunsho"
+        },
+        "related_player": {
+          "id": 31818,
+          "name": "J. Mboula"
+        },
+        "text": "Substitution, Hellas Verona: J. Mboula comes on for M. Folorunsho.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "c10c1cf351565099",
+        "period": 2,
+        "minute": 85,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1327,
+          "name": "R. Mandragora"
+        },
+        "related_player": {
+          "id": 3921,
+          "name": "Y. Mina"
+        },
+        "text": "Substitution, Fiorentina: Y. Mina comes on for R. Mandragora.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "45f5f4ff7412a508",
+        "period": 2,
+        "minute": 85,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 14002,
+          "name": "P. Dawidowicz"
+        },
+        "related_player": null,
+        "text": "Attempt missed. P. Dawidowicz (Hellas Verona), right-footed shot. xG 0.06.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d48cecdd027b4953",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "4 minutes of added time.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "10a467f02fc7cc49",
+        "period": 2,
+        "minute": 90,
+        "added_time": 5,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 119048,
+          "name": "R. Saponara"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. R. Saponara (Hellas Verona), right-footed shot. xG 0.01.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ca4c3daa465d6603",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Full-time. Fiorentina 1-0 Hellas Verona.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": true
+      }
+    ]
+  },
+  "heatmaps": {
+    "event_id": 312905,
+    "count": 0,
+    "heatmaps": []
+  },
+  "availability": {
+    "event_id": 312905,
+    "status": "finished",
+    "lineup_status": "confirmed",
+    "available": {
+      "stats": true,
+      "lineups": true,
+      "incidents": true,
+      "shotmap": true,
+      "xg": true,
+      "momentum": true,
+      "average_positions": true,
+      "player_stats": true,
+      "prediction": false,
+      "broadcasts": false
+    },
+    "stat_keys": [
+      "accurate_passes",
+      "aerial_duels",
+      "ball_possession",
+      "big_chances",
+      "big_chances_missed",
+      "blocked_shots",
+      "clearances",
+      "corner_kicks",
+      "crosses",
+      "dispossessed",
+      "dribbles",
+      "duels",
+      "expected_goals",
+      "expected_goals_on_target",
+      "final_third_entries",
+      "fouled_in_final_third",
+      "fouls",
+      "free_kicks",
+      "goal_kicks",
+      "goalkeeper_saves",
+      "goals_prevented",
+      "ground_duels",
+      "interceptions",
+      "long_balls",
+      "offsides",
+      "pass_accuracy_pct",
+      "passes",
+      "recoveries",
+      "red_cards",
+      "shots_inside_box",
+      "shots_off_target",
+      "shots_on_target",
+      "shots_outside_box",
+      "tackles",
+      "tackles_won",
+      "throw_ins",
+      "total_saves",
+      "total_shots",
+      "total_tackles",
+      "xg",
+      "yellow_cards"
+    ]
+  },
+  "route_status": {
+    "incidents": "http_ok",
+    "commentary": "http_ok",
+    "heatmaps": "http_ok",
+    "availability": "http_ok"
+  },
+  "event_detail": {
+    "id": 312905,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 68,
+    "home_team": "Fiorentina",
+    "away_team_id": 76,
+    "away_team": "Hellas Verona",
+    "home_coach_id": null,
+    "away_coach_id": null,
+    "home_coach": null,
+    "away_coach": null,
+    "referee_id": null,
+    "venue_id": 68,
+    "event_date": "2023-12-17T14:00:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 16,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 16",
+    "period": "",
+    "current_minute": 94,
+    "period_started_at": null,
+    "home_score": 1,
+    "away_score": 0,
+    "home_score_ht": 0,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "websocket_plus": false,
+  "live_websocket": false,
+  "data_quality_note": "Incidents/commentary are event timelines. Heatmaps are player touch coordinates only. They must not be interpreted as pass or ball-recovery action coordinates."
+}

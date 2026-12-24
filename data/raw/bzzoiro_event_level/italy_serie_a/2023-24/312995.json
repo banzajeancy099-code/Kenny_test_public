@@ -1,0 +1,1387 @@
+{
+  "collection_status": "experimental_raw_capture",
+  "source": "Bzzoiro Football API v2",
+  "event_id": 312995,
+  "season": "2023-24",
+  "collected_at_utc": "2026-12-24T20:53:50.966669+00:00",
+  "fixture": {
+    "id": 312995,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 70,
+    "home_team": "Lazio",
+    "away_team_id": 66,
+    "away_team": "Bologna",
+    "home_coach_id": 1896,
+    "away_coach_id": 457,
+    "home_coach": {
+      "id": 1896,
+      "name": "Gennaro Gattuso",
+      "short_name": "G. Gattuso",
+      "country": "Italy",
+      "tactical_profile": "attacking",
+      "preferred_formation": "4-3-3",
+      "pressing_intensity": 0.5,
+      "defensive_line": "mid",
+      "top_styles": [
+        "tiki_taka",
+        "ball_dominant"
+      ]
+    },
+    "away_coach": {
+      "id": 457,
+      "name": "Raffaele Palladino",
+      "short_name": "R. Palladino",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-4-3",
+      "pressing_intensity": 0.564,
+      "defensive_line": "mid",
+      "top_styles": [
+        "tiki_taka",
+        "false_9"
+      ]
+    },
+    "referee_id": 1762,
+    "venue_id": 65,
+    "event_date": "2024-02-18T11:30:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 25,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 25",
+    "period": "",
+    "current_minute": 94,
+    "period_started_at": null,
+    "home_score": 1,
+    "away_score": 2,
+    "home_score_ht": 1,
+    "away_score_ht": 1,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "incidents": {
+    "event_id": 312995,
+    "incidents": [
+      {
+        "text": "FT",
+        "type": "period",
+        "minute": 90,
+        "is_live": false,
+        "away_score": 2,
+        "home_score": 1
+      },
+      {
+        "type": "card",
+        "minute": 90,
+        "player": "M. Aebischer",
+        "reason": "Time wasting",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 1660,
+        "added_time": 3
+      },
+      {
+        "type": "injuryTime",
+        "length": 4,
+        "minute": 90
+      },
+      {
+        "type": "substitution",
+        "minute": 85,
+        "is_home": false,
+        "player_in": "C. Lykogiannīs",
+        "added_time": null,
+        "player_out": "R. Orsolini",
+        "player_in_id": 964,
+        "player_out_id": 953
+      },
+      {
+        "type": "substitution",
+        "minute": 85,
+        "is_home": false,
+        "player_in": "R. Calafiori",
+        "added_time": null,
+        "player_out": "V. Kristiansen",
+        "player_in_id": 446,
+        "player_out_id": 6959
+      },
+      {
+        "type": "card",
+        "minute": 78,
+        "player": "A. Marušić",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 2007,
+        "added_time": null
+      },
+      {
+        "type": "goal",
+        "assist": "V. Kristiansen",
+        "minute": 78,
+        "player": "J. Zirkzee",
+        "is_home": false,
+        "goal_type": "regular",
+        "player_id": 1798,
+        "added_time": null,
+        "away_score": 2,
+        "home_score": 1
+      },
+      {
+        "type": "substitution",
+        "minute": 77,
+        "is_home": true,
+        "player_in": "L. Pellegrini",
+        "added_time": null,
+        "player_out": "M. Lazzari",
+        "player_in_id": 2010,
+        "player_out_id": 3834
+      },
+      {
+        "type": "substitution",
+        "minute": 76,
+        "is_home": true,
+        "player_in": "D. Kamada",
+        "added_time": null,
+        "player_out": "L. Alberto",
+        "player_in_id": 430,
+        "player_out_id": 68496
+      },
+      {
+        "type": "substitution",
+        "minute": 73,
+        "is_home": false,
+        "player_in": "K. Urbański",
+        "added_time": null,
+        "player_out": "G. Fabbian",
+        "player_in_id": 14046,
+        "player_out_id": 968
+      },
+      {
+        "type": "substitution",
+        "minute": 73,
+        "is_home": false,
+        "player_in": "M. Aebischer",
+        "added_time": null,
+        "player_out": "O. E. Azzouzi",
+        "player_in_id": 1660,
+        "player_out_id": 2097
+      },
+      {
+        "type": "substitution",
+        "minute": 73,
+        "is_home": false,
+        "player_in": "D. Ndoye",
+        "added_time": null,
+        "player_out": "A. Saelemaekers",
+        "player_in_id": 551,
+        "player_out_id": 1991
+      },
+      {
+        "type": "substitution",
+        "minute": 65,
+        "is_home": true,
+        "player_in": "T. Castellanos",
+        "added_time": null,
+        "player_out": "C. Immobile",
+        "player_in_id": 2018,
+        "player_out_id": 4903
+      },
+      {
+        "type": "substitution",
+        "minute": 65,
+        "is_home": true,
+        "player_in": "Pedro",
+        "added_time": null,
+        "player_out": "G. Isaksen",
+        "player_in_id": 2019,
+        "player_out_id": 2014
+      },
+      {
+        "type": "card",
+        "minute": 46,
+        "player": "O. E. Azzouzi",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 2097,
+        "added_time": null
+      },
+      {
+        "text": "HT",
+        "type": "period",
+        "minute": 45,
+        "is_live": false,
+        "away_score": 1,
+        "home_score": 1
+      },
+      {
+        "type": "injuryTime",
+        "length": 3,
+        "minute": 45
+      },
+      {
+        "type": "varDecision",
+        "minute": 40,
+        "player": "O. E. Azzouzi",
+        "is_home": false,
+        "decision": "goalNotAwarded",
+        "confirmed": false,
+        "player_id": 2097,
+        "added_time": null
+      },
+      {
+        "type": "goal",
+        "assist": "G. Fabbian",
+        "minute": 39,
+        "player": "O. E. Azzouzi",
+        "is_home": false,
+        "goal_type": "regular",
+        "player_id": 2097,
+        "added_time": null,
+        "away_score": 1,
+        "home_score": 1
+      },
+      {
+        "type": "card",
+        "minute": 35,
+        "player": "D. Cataldi",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 3833,
+        "added_time": null
+      },
+      {
+        "type": "card",
+        "minute": 25,
+        "player": "G. Fabbian",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 968,
+        "added_time": null
+      },
+      {
+        "type": "goal",
+        "assist": "C. Immobile",
+        "minute": 18,
+        "player": "G. Isaksen",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 2014,
+        "added_time": null,
+        "away_score": 0,
+        "home_score": 1
+      },
+      {
+        "type": "substitution",
+        "minute": 11,
+        "is_home": true,
+        "player_in": "N. Casale",
+        "added_time": null,
+        "player_out": "Patric",
+        "player_in_id": 948,
+        "player_out_id": 2025
+      }
+    ]
+  },
+  "commentary": {
+    "event_id": 312995,
+    "status": "finished",
+    "has_play_by_play": false,
+    "commentary": [
+      {
+        "id": "275ba4d537711c8f",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Kick-off: Lazio vs Bologna.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "443c75c66b1caf97",
+        "period": 1,
+        "minute": 2,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 966,
+          "name": "L. Ferguson"
+        },
+        "related_player": null,
+        "text": "Attempt missed. L. Ferguson (Bologna), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "b729d07aa2c78979",
+        "period": 1,
+        "minute": 7,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 4903,
+          "name": "C. Immobile"
+        },
+        "related_player": null,
+        "text": "Attempt saved. C. Immobile (Lazio), right-footed shot. xG 0.15.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "6b99be02572950ac",
+        "period": 1,
+        "minute": 8,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 4903,
+          "name": "C. Immobile"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. C. Immobile (Lazio), left-footed shot. xG 0.08.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "b6bf6d92922d3b61",
+        "period": 1,
+        "minute": 11,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 2025,
+          "name": "Patric"
+        },
+        "related_player": {
+          "id": 948,
+          "name": "N. Casale"
+        },
+        "text": "Substitution, Lazio: N. Casale comes on for Patric.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "74eb27838a93021a",
+        "period": 1,
+        "minute": 18,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 2014,
+          "name": "G. Isaksen"
+        },
+        "related_player": {
+          "id": 4903,
+          "name": "C. Immobile"
+        },
+        "text": "Goal! Lazio 1-0 Bologna. G. Isaksen (Lazio) scores, assisted by C. Immobile.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "22e8623860e2c179",
+        "period": 1,
+        "minute": 22,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 953,
+          "name": "R. Orsolini"
+        },
+        "related_player": null,
+        "text": "Attempt missed. R. Orsolini (Bologna), left-footed shot. xG 0.31.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "54e043d308e9914c",
+        "period": 1,
+        "minute": 24,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 4903,
+          "name": "C. Immobile"
+        },
+        "related_player": null,
+        "text": "Attempt saved. C. Immobile (Lazio), right-footed shot. xG 0.30.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "abb892d1e562036b",
+        "period": 1,
+        "minute": 25,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 968,
+          "name": "G. Fabbian"
+        },
+        "related_player": null,
+        "text": "Yellow card for G. Fabbian (Bologna) for foul.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "96a0ef3c76872e15",
+        "period": 1,
+        "minute": 31,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 2014,
+          "name": "G. Isaksen"
+        },
+        "related_player": null,
+        "text": "Attempt saved. G. Isaksen (Lazio), left-footed shot. xG 0.07.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f53edb7a30bc686c",
+        "period": 1,
+        "minute": 35,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 3833,
+          "name": "D. Cataldi"
+        },
+        "related_player": null,
+        "text": "Yellow card for D. Cataldi (Lazio) for foul.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "a0fee0ee0dab208e",
+        "period": 1,
+        "minute": 37,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 1991,
+          "name": "A. Saelemaekers"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Saelemaekers (Bologna), right-footed shot from a free kick. xG 0.04.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "9bc30e1b78b49f49",
+        "period": 1,
+        "minute": 39,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "away",
+        "player": {
+          "id": 2097,
+          "name": "O. E. Azzouzi"
+        },
+        "related_player": {
+          "id": 968,
+          "name": "G. Fabbian"
+        },
+        "text": "Goal! Lazio 1-1 Bologna. O. E. Azzouzi (Bologna) scores, assisted by G. Fabbian.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "c31c35a83335352b",
+        "period": 1,
+        "minute": 40,
+        "added_time": null,
+        "second": null,
+        "type": "var",
+        "team": "away",
+        "player": {
+          "id": 2097,
+          "name": "O. E. Azzouzi"
+        },
+        "related_player": null,
+        "text": "VAR: goal for Bologna ruled out.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "168c17068fbf594c",
+        "period": 1,
+        "minute": 42,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 2011,
+          "name": "M. Guendouzi"
+        },
+        "related_player": null,
+        "text": "Attempt saved. M. Guendouzi (Lazio), right-footed shot. xG 0.01.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "ac9d75a7c3808bbc",
+        "period": 1,
+        "minute": 44,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 2011,
+          "name": "M. Guendouzi"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. M. Guendouzi (Lazio), right-footed shot from a corner. xG 0.07.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "c917401f3592b14d",
+        "period": 1,
+        "minute": 44,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 948,
+          "name": "N. Casale"
+        },
+        "related_player": null,
+        "text": "Attempt missed. N. Casale (Lazio), header from a corner. xG 0.12.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "ffddcfd30f870d8a",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "3 minutes of added time.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "8f22f83fcdb42d35",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Half-time. Lazio 1-1 Bologna.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "f4fc89adb0ae903e",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "The second half is under way.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "968fdccb9cb7fe4b",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 2097,
+          "name": "O. E. Azzouzi"
+        },
+        "related_player": null,
+        "text": "Yellow card for O. E. Azzouzi (Bologna) for foul.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "a2857f01c8f23f03",
+        "period": 2,
+        "minute": 52,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 966,
+          "name": "L. Ferguson"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. L. Ferguson (Bologna), right-footed shot. xG 0.04.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "36e892f3dd7348b7",
+        "period": 2,
+        "minute": 53,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 953,
+          "name": "R. Orsolini"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. R. Orsolini (Bologna), right-footed shot from a corner. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "117b9ae42adff853",
+        "period": 2,
+        "minute": 54,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 1798,
+          "name": "J. Zirkzee"
+        },
+        "related_player": null,
+        "text": "Attempt saved. J. Zirkzee (Bologna), right-footed shot. xG 0.04.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "3c8d4ae8f718a50f",
+        "period": 2,
+        "minute": 58,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 2832,
+          "name": "S. Posch"
+        },
+        "related_player": null,
+        "text": "Attempt missed. S. Posch (Bologna), header from a corner. xG 0.15.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "568cc16a87bc1fde",
+        "period": 2,
+        "minute": 65,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 4903,
+          "name": "C. Immobile"
+        },
+        "related_player": {
+          "id": 2018,
+          "name": "T. Castellanos"
+        },
+        "text": "Substitution, Lazio: T. Castellanos comes on for C. Immobile.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "4ae140b34408d0de",
+        "period": 2,
+        "minute": 65,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 2014,
+          "name": "G. Isaksen"
+        },
+        "related_player": {
+          "id": 2019,
+          "name": "Pedro"
+        },
+        "text": "Substitution, Lazio: Pedro comes on for G. Isaksen.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "745dabb1749081bf",
+        "period": 2,
+        "minute": 71,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 2018,
+          "name": "T. Castellanos"
+        },
+        "related_player": null,
+        "text": "Attempt saved. T. Castellanos (Lazio), header. xG 0.03.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "d4fda9482e791114",
+        "period": 2,
+        "minute": 73,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 968,
+          "name": "G. Fabbian"
+        },
+        "related_player": {
+          "id": 14046,
+          "name": "K. Urbański"
+        },
+        "text": "Substitution, Bologna: K. Urbański comes on for G. Fabbian.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "bc58b8e602c5c0bb",
+        "period": 2,
+        "minute": 73,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2097,
+          "name": "O. E. Azzouzi"
+        },
+        "related_player": {
+          "id": 1660,
+          "name": "M. Aebischer"
+        },
+        "text": "Substitution, Bologna: M. Aebischer comes on for O. E. Azzouzi.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "2481e35273a49154",
+        "period": 2,
+        "minute": 73,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1991,
+          "name": "A. Saelemaekers"
+        },
+        "related_player": {
+          "id": 551,
+          "name": "D. Ndoye"
+        },
+        "text": "Substitution, Bologna: D. Ndoye comes on for A. Saelemaekers.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "3cdf2f2417b89de7",
+        "period": 2,
+        "minute": 76,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 68496,
+          "name": "L. Alberto"
+        },
+        "related_player": {
+          "id": 430,
+          "name": "D. Kamada"
+        },
+        "text": "Substitution, Lazio: D. Kamada comes on for L. Alberto.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "3e4188a48038f9a1",
+        "period": 2,
+        "minute": 77,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 3834,
+          "name": "M. Lazzari"
+        },
+        "related_player": {
+          "id": 2010,
+          "name": "L. Pellegrini"
+        },
+        "text": "Substitution, Lazio: L. Pellegrini comes on for M. Lazzari.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "f65af36f786112d2",
+        "period": 2,
+        "minute": 78,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "away",
+        "player": {
+          "id": 1798,
+          "name": "J. Zirkzee"
+        },
+        "related_player": {
+          "id": 6959,
+          "name": "V. Kristiansen"
+        },
+        "text": "Goal! Lazio 1-2 Bologna. J. Zirkzee (Bologna) scores, assisted by V. Kristiansen.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": true
+      },
+      {
+        "id": "d5977e9476cece06",
+        "period": 2,
+        "minute": 78,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 2007,
+          "name": "A. Marušić"
+        },
+        "related_player": null,
+        "text": "Yellow card for A. Marušić (Lazio) for foul.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "3001e5a7d5ac34ce",
+        "period": 2,
+        "minute": 85,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 953,
+          "name": "R. Orsolini"
+        },
+        "related_player": {
+          "id": 964,
+          "name": "C. Lykogiannīs"
+        },
+        "text": "Substitution, Bologna: C. Lykogiannīs comes on for R. Orsolini.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "0390b5574829c8e9",
+        "period": 2,
+        "minute": 85,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 6959,
+          "name": "V. Kristiansen"
+        },
+        "related_player": {
+          "id": 446,
+          "name": "R. Calafiori"
+        },
+        "text": "Substitution, Bologna: R. Calafiori comes on for V. Kristiansen.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "bacad5d1c7fada85",
+        "period": 2,
+        "minute": 87,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 964,
+          "name": "C. Lykogiannīs"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. C. Lykogiannīs (Bologna), left-footed shot. xG 0.04.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "30bd2ecb206b1bd0",
+        "period": 2,
+        "minute": 89,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 1798,
+          "name": "J. Zirkzee"
+        },
+        "related_player": null,
+        "text": "Attempt missed. J. Zirkzee (Bologna), header. xG 0.09.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "d48cecdd027b4953",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "4 minutes of added time.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "b29968a34911dfe7",
+        "period": 2,
+        "minute": 90,
+        "added_time": 1,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 2019,
+          "name": "Pedro"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. Pedro (Lazio), right-footed shot from a set piece. xG 0.03.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "e97512c849696873",
+        "period": 2,
+        "minute": 90,
+        "added_time": 1,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 430,
+          "name": "D. Kamada"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. D. Kamada (Lazio), right-footed shot from a set piece. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "1f41e7ad33397528",
+        "period": 2,
+        "minute": 90,
+        "added_time": 3,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 1660,
+          "name": "M. Aebischer"
+        },
+        "related_player": null,
+        "text": "Yellow card for M. Aebischer (Bologna) for time wasting.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "c4671e65afd4c8bf",
+        "period": 2,
+        "minute": 90,
+        "added_time": 4,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 2010,
+          "name": "L. Pellegrini"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. L. Pellegrini (Lazio), left-footed shot from a set piece. xG 0.01.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "ca4c3daa465d6603",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Full-time. Lazio 1-2 Bologna.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": true
+      }
+    ]
+  },
+  "heatmaps": {
+    "event_id": 312995,
+    "count": 0,
+    "heatmaps": []
+  },
+  "availability": {
+    "event_id": 312995,
+    "status": "finished",
+    "lineup_status": "confirmed",
+    "available": {
+      "stats": true,
+      "lineups": true,
+      "incidents": true,
+      "shotmap": true,
+      "xg": true,
+      "momentum": true,
+      "average_positions": true,
+      "player_stats": true,
+      "prediction": false,
+      "broadcasts": false
+    },
+    "stat_keys": [
+      "accurate_passes",
+      "aerial_duels",
+      "ball_possession",
+      "big_chances",
+      "big_chances_scored",
+      "blocked_shots",
+      "clearances",
+      "corner_kicks",
+      "crosses",
+      "dispossessed",
+      "dribbles",
+      "duels",
+      "expected_goals",
+      "expected_goals_on_target",
+      "final_third_entries",
+      "fouled_in_final_third",
+      "fouls",
+      "free_kicks",
+      "goal_kicks",
+      "goalkeeper_saves",
+      "goals_prevented",
+      "ground_duels",
+      "interceptions",
+      "long_balls",
+      "offsides",
+      "pass_accuracy_pct",
+      "passes",
+      "recoveries",
+      "red_cards",
+      "shots_inside_box",
+      "shots_off_target",
+      "shots_on_target",
+      "shots_outside_box",
+      "tackles",
+      "tackles_won",
+      "through_balls",
+      "throw_ins",
+      "total_saves",
+      "total_shots",
+      "total_tackles",
+      "xg",
+      "yellow_cards"
+    ]
+  },
+  "route_status": {
+    "incidents": "http_ok",
+    "commentary": "http_ok",
+    "heatmaps": "http_ok",
+    "availability": "http_ok"
+  },
+  "event_detail": {
+    "id": 312995,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 70,
+    "home_team": "Lazio",
+    "away_team_id": 66,
+    "away_team": "Bologna",
+    "home_coach_id": 1896,
+    "away_coach_id": 457,
+    "home_coach": {
+      "id": 1896,
+      "name": "Gennaro Gattuso",
+      "short_name": "G. Gattuso",
+      "country": "Italy",
+      "tactical_profile": "attacking",
+      "preferred_formation": "4-3-3",
+      "pressing_intensity": 0.5,
+      "defensive_line": "mid",
+      "top_styles": [
+        "tiki_taka",
+        "ball_dominant"
+      ]
+    },
+    "away_coach": {
+      "id": 457,
+      "name": "Raffaele Palladino",
+      "short_name": "R. Palladino",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-4-3",
+      "pressing_intensity": 0.564,
+      "defensive_line": "mid",
+      "top_styles": [
+        "tiki_taka",
+        "false_9"
+      ]
+    },
+    "referee_id": 1762,
+    "venue_id": 65,
+    "event_date": "2024-02-18T11:30:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 25,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 25",
+    "period": "",
+    "current_minute": 94,
+    "period_started_at": null,
+    "home_score": 1,
+    "away_score": 2,
+    "home_score_ht": 1,
+    "away_score_ht": 1,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "websocket_plus": false,
+  "live_websocket": false,
+  "data_quality_note": "Incidents/commentary are event timelines. Heatmaps are player touch coordinates only. They must not be interpreted as pass or ball-recovery action coordinates."
+}

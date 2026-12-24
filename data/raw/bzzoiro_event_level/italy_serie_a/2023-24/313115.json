@@ -1,0 +1,1262 @@
+{
+  "collection_status": "experimental_raw_capture",
+  "source": "Bzzoiro Football API v2",
+  "event_id": 313115,
+  "season": "2023-24",
+  "collected_at_utc": "2026-12-24T21:00:56.551766+00:00",
+  "fixture": {
+    "id": 313115,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 75,
+    "home_team": "Udinese",
+    "away_team_id": 1276,
+    "away_team": "Empoli",
+    "home_coach_id": 4726,
+    "away_coach_id": 5341,
+    "home_coach": {
+      "id": 4726,
+      "name": "Paolo Zanetti",
+      "short_name": "P. Zanetti",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-5-2",
+      "pressing_intensity": 0.402,
+      "defensive_line": "low",
+      "top_styles": [
+        "park_the_bus",
+        "low_block"
+      ]
+    },
+    "away_coach": {
+      "id": 5341,
+      "name": "Lorenzo Tonelli",
+      "short_name": "L. Tonelli",
+      "country": "Italy",
+      "tactical_profile": "attacking",
+      "preferred_formation": "3-5-2",
+      "pressing_intensity": null,
+      "defensive_line": "",
+      "top_styles": []
+    },
+    "referee_id": 1761,
+    "venue_id": 74,
+    "event_date": "2024-05-19T13:00:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 37,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 37",
+    "period": "",
+    "current_minute": 95,
+    "period_started_at": null,
+    "home_score": 1,
+    "away_score": 1,
+    "home_score_ht": 0,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "incidents": {
+    "event_id": 313115,
+    "incidents": [
+      {
+        "text": "FT",
+        "type": "period",
+        "minute": 90,
+        "is_live": false,
+        "away_score": 1,
+        "home_score": 1
+      },
+      {
+        "type": "goal",
+        "minute": 90,
+        "player": "L. Samardžić",
+        "is_home": true,
+        "goal_type": "penalty",
+        "player_id": 1319,
+        "added_time": 14,
+        "away_score": 1,
+        "home_score": 1
+      },
+      {
+        "type": "card",
+        "minute": 90,
+        "player": "J. Fazzini",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 3893,
+        "added_time": 12
+      },
+      {
+        "type": "varDecision",
+        "minute": 90,
+        "player": "M. Payero",
+        "is_home": true,
+        "decision": "penaltyNotAwarded",
+        "confirmed": false,
+        "player_id": 976,
+        "added_time": 9
+      },
+      {
+        "type": "card",
+        "minute": 90,
+        "player": "R. Marin",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 11160,
+        "added_time": 6
+      },
+      {
+        "type": "goal",
+        "minute": 90,
+        "player": "M. Niang",
+        "is_home": false,
+        "goal_type": "penalty",
+        "player_id": 6756,
+        "added_time": null,
+        "away_score": 1,
+        "home_score": 0
+      },
+      {
+        "type": "injuryTime",
+        "length": 5,
+        "minute": 90
+      },
+      {
+        "type": "substitution",
+        "minute": 87,
+        "is_home": true,
+        "player_in": "J. Ferreira",
+        "added_time": null,
+        "player_out": "H. Kamara",
+        "player_in_id": 29221,
+        "player_out_id": 3919
+      },
+      {
+        "type": "substitution",
+        "minute": 87,
+        "is_home": true,
+        "player_in": "O. Zarraga",
+        "added_time": null,
+        "player_out": "Walace",
+        "player_in_id": 2577,
+        "player_out_id": 1864
+      },
+      {
+        "type": "substitution",
+        "minute": 81,
+        "is_home": false,
+        "player_in": "N. Cambiaghi",
+        "added_time": null,
+        "player_out": "M. Cancellieri",
+        "player_in_id": 958,
+        "player_out_id": 4452
+      },
+      {
+        "type": "substitution",
+        "minute": 81,
+        "is_home": false,
+        "player_in": "R. Marin",
+        "added_time": null,
+        "player_out": "A. Grassi",
+        "player_in_id": 11160,
+        "player_out_id": 981
+      },
+      {
+        "type": "card",
+        "minute": 75,
+        "player": "E. Gyasi",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 28708,
+        "added_time": null
+      },
+      {
+        "type": "card",
+        "minute": 64,
+        "player": "A. Ismajli",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 4078,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 59,
+        "is_home": false,
+        "player_in": "J. Fazzini",
+        "added_time": null,
+        "player_out": "S. Bastoni",
+        "player_in_id": 3893,
+        "player_out_id": 27058
+      },
+      {
+        "type": "substitution",
+        "minute": 59,
+        "is_home": false,
+        "player_in": "S. Walukiewicz",
+        "added_time": null,
+        "player_out": "B. Bereszyński",
+        "player_in_id": 2844,
+        "player_out_id": 28719
+      },
+      {
+        "type": "substitution",
+        "minute": 55,
+        "is_home": true,
+        "player_in": "K. Davis",
+        "added_time": null,
+        "player_out": "Brenner",
+        "player_in_id": 2572,
+        "player_out_id": 9167
+      },
+      {
+        "type": "substitution",
+        "minute": 55,
+        "is_home": true,
+        "player_in": "F. Ebosele",
+        "added_time": null,
+        "player_out": "K. Ehizibue",
+        "player_in_id": 6649,
+        "player_out_id": 2575
+      },
+      {
+        "type": "card",
+        "minute": 54,
+        "player": "S. Bastoni",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 27058,
+        "added_time": null
+      },
+      {
+        "text": "HT",
+        "type": "period",
+        "minute": 45,
+        "is_live": false,
+        "away_score": 0,
+        "home_score": 0
+      },
+      {
+        "type": "injuryTime",
+        "length": 5,
+        "minute": 45
+      },
+      {
+        "type": "varDecision",
+        "minute": 39,
+        "player": "Y. Maleh",
+        "is_home": false,
+        "decision": "goalAwarded",
+        "confirmed": false,
+        "player_id": 1829,
+        "added_time": null
+      },
+      {
+        "type": "card",
+        "minute": 34,
+        "player": "N. Pérez",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 4735,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 30,
+        "is_home": false,
+        "player_in": "M. Niang",
+        "added_time": null,
+        "player_out": "A. Cerri",
+        "player_in_id": 6756,
+        "player_out_id": 2842
+      },
+      {
+        "type": "substitution",
+        "minute": 7,
+        "is_home": true,
+        "player_in": "Brenner",
+        "added_time": null,
+        "player_out": "I. Success",
+        "player_in_id": 9167,
+        "player_out_id": 119300
+      },
+      {
+        "type": "card",
+        "minute": 4,
+        "player": "A. Grassi",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 981,
+        "added_time": null
+      },
+      {
+        "type": "card",
+        "minute": 0,
+        "player": "A. Grassi",
+        "reason": "Argument",
+        "is_home": false,
+        "card_type": "yellowRed",
+        "player_id": 981,
+        "added_time": null
+      }
+    ]
+  },
+  "commentary": {
+    "event_id": 313115,
+    "status": "finished",
+    "has_play_by_play": false,
+    "commentary": [
+      {
+        "id": "275ba4d537711c8f",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Kick-off: Udinese vs Empoli.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d959677efd8e6ae9",
+        "period": 1,
+        "minute": 0,
+        "added_time": null,
+        "second": null,
+        "type": "second_yellow_card",
+        "team": "away",
+        "player": {
+          "id": 981,
+          "name": "A. Grassi"
+        },
+        "related_player": null,
+        "text": "Second yellow card for A. Grassi (Empoli), who is sent off.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "ef207520ba714a11",
+        "period": 1,
+        "minute": 4,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 981,
+          "name": "A. Grassi"
+        },
+        "related_player": null,
+        "text": "Yellow card for A. Grassi (Empoli) for foul.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "0bb6bd25218348ad",
+        "period": 1,
+        "minute": 7,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 119300,
+          "name": "I. Success"
+        },
+        "related_player": {
+          "id": 9167,
+          "name": "Brenner"
+        },
+        "text": "Substitution, Udinese: Brenner comes on for I. Success.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "dc109666d5621c69",
+        "period": 1,
+        "minute": 8,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 981,
+          "name": "A. Grassi"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Grassi (Empoli), header from a corner. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "79ac2840bb0880d9",
+        "period": 1,
+        "minute": 11,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1864,
+          "name": "Walace"
+        },
+        "related_player": null,
+        "text": "Attempt missed. Walace (Udinese), right-footed shot from a corner. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "5a685067018b96c8",
+        "period": 1,
+        "minute": 12,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 3919,
+          "name": "H. Kamara"
+        },
+        "related_player": null,
+        "text": "Attempt missed. H. Kamara (Udinese), left-footed shot from a set piece. xG 0.01.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8f67aea25f3015e4",
+        "period": 1,
+        "minute": 25,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 1864,
+          "name": "Walace"
+        },
+        "related_player": null,
+        "text": "Attempt saved. Walace (Udinese), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "a53469e5cd1d6ad0",
+        "period": 1,
+        "minute": 30,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2842,
+          "name": "A. Cerri"
+        },
+        "related_player": {
+          "id": 6756,
+          "name": "M. Niang"
+        },
+        "text": "Substitution, Empoli: M. Niang comes on for A. Cerri.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "5c0f246df3b2c313",
+        "period": 1,
+        "minute": 34,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 4735,
+          "name": "N. Pérez"
+        },
+        "related_player": null,
+        "text": "Yellow card for N. Pérez (Udinese) for foul.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "bc20915e2ba1426d",
+        "period": 1,
+        "minute": 39,
+        "added_time": null,
+        "second": null,
+        "type": "var",
+        "team": "away",
+        "player": {
+          "id": 1829,
+          "name": "Y. Maleh"
+        },
+        "related_player": null,
+        "text": "VAR check complete: the goal for Empoli stands.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ffddcfd30f870d8a",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "5 minutes of added time.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8f22f83fcdb42d35",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Half-time. Udinese 0-0 Empoli.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f4fc89adb0ae903e",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "The second half is under way.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ad5c924ec9784502",
+        "period": 2,
+        "minute": 54,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 27058,
+          "name": "S. Bastoni"
+        },
+        "related_player": null,
+        "text": "Yellow card for S. Bastoni (Empoli) for foul.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8bc90336075d7944",
+        "period": 2,
+        "minute": 55,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 9167,
+          "name": "Brenner"
+        },
+        "related_player": {
+          "id": 2572,
+          "name": "K. Davis"
+        },
+        "text": "Substitution, Udinese: K. Davis comes on for Brenner.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "e6d27e3ecae5d782",
+        "period": 2,
+        "minute": 55,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 2575,
+          "name": "K. Ehizibue"
+        },
+        "related_player": {
+          "id": 6649,
+          "name": "F. Ebosele"
+        },
+        "text": "Substitution, Udinese: F. Ebosele comes on for K. Ehizibue.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "c3f3517115598632",
+        "period": 2,
+        "minute": 57,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2572,
+          "name": "K. Davis"
+        },
+        "related_player": null,
+        "text": "Attempt missed. K. Davis (Udinese), header. xG 0.20.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d1abc190d2dda939",
+        "period": 2,
+        "minute": 59,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 27058,
+          "name": "S. Bastoni"
+        },
+        "related_player": {
+          "id": 3893,
+          "name": "J. Fazzini"
+        },
+        "text": "Substitution, Empoli: J. Fazzini comes on for S. Bastoni.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "4a62a970f3516d8e",
+        "period": 2,
+        "minute": 59,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 28719,
+          "name": "B. Bereszyński"
+        },
+        "related_player": {
+          "id": 2844,
+          "name": "S. Walukiewicz"
+        },
+        "text": "Substitution, Empoli: S. Walukiewicz comes on for B. Bereszyński.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "1c926cc4a5313a2d",
+        "period": 2,
+        "minute": 64,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 4078,
+          "name": "A. Ismajli"
+        },
+        "related_player": null,
+        "text": "Yellow card for A. Ismajli (Empoli) for foul.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "aabb65bd85a6b18c",
+        "period": 2,
+        "minute": 74,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1319,
+          "name": "L. Samardžić"
+        },
+        "related_player": null,
+        "text": "Attempt missed. L. Samardžić (Udinese), left-footed shot from a free kick. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "c6c1e8d3b102df11",
+        "period": 2,
+        "minute": 75,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 28708,
+          "name": "E. Gyasi"
+        },
+        "related_player": null,
+        "text": "Yellow card for E. Gyasi (Empoli) for foul.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "524224e90727c324",
+        "period": 2,
+        "minute": 81,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 4452,
+          "name": "M. Cancellieri"
+        },
+        "related_player": {
+          "id": 958,
+          "name": "N. Cambiaghi"
+        },
+        "text": "Substitution, Empoli: N. Cambiaghi comes on for M. Cancellieri.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "1dfadc8f043f763b",
+        "period": 2,
+        "minute": 81,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 981,
+          "name": "A. Grassi"
+        },
+        "related_player": {
+          "id": 11160,
+          "name": "R. Marin"
+        },
+        "text": "Substitution, Empoli: R. Marin comes on for A. Grassi.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d3a0c180f4ac9424",
+        "period": 2,
+        "minute": 87,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 3919,
+          "name": "H. Kamara"
+        },
+        "related_player": {
+          "id": 29221,
+          "name": "J. Ferreira"
+        },
+        "text": "Substitution, Udinese: J. Ferreira comes on for H. Kamara.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "aac1f4b708e11f44",
+        "period": 2,
+        "minute": 87,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1864,
+          "name": "Walace"
+        },
+        "related_player": {
+          "id": 2577,
+          "name": "O. Zarraga"
+        },
+        "text": "Substitution, Udinese: O. Zarraga comes on for Walace.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "a805a4126f1e80a0",
+        "period": 2,
+        "minute": 88,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 6756,
+          "name": "M. Niang"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. M. Niang (Empoli), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "19ba74d1ea266cc3",
+        "period": 2,
+        "minute": 89,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 4078,
+          "name": "A. Ismajli"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Ismajli (Empoli), header from a corner. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "b5da1f7ed961c056",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "penalty_goal",
+        "team": "away",
+        "player": {
+          "id": 6756,
+          "name": "M. Niang"
+        },
+        "related_player": null,
+        "text": "Goal! Udinese 0-1 Empoli. M. Niang (Empoli) converts the penalty.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "d48cecdd027b4953",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "5 minutes of added time.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "24fea7e652b20391",
+        "period": 2,
+        "minute": 90,
+        "added_time": 6,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 11160,
+          "name": "R. Marin"
+        },
+        "related_player": null,
+        "text": "Yellow card for R. Marin (Empoli) for foul.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "dc3397c4253e0f76",
+        "period": 2,
+        "minute": 90,
+        "added_time": 8,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 364,
+          "name": "J. Bijol"
+        },
+        "related_player": null,
+        "text": "Attempt missed. J. Bijol (Udinese), right-footed shot from a corner. xG 0.63.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "2a69c1919b9ee985",
+        "period": 2,
+        "minute": 90,
+        "added_time": 8,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1319,
+          "name": "L. Samardžić"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. L. Samardžić (Udinese), left-footed shot from a free kick. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "b5953209dda5b36c",
+        "period": 2,
+        "minute": 90,
+        "added_time": 9,
+        "second": null,
+        "type": "var",
+        "team": "home",
+        "player": {
+          "id": 976,
+          "name": "M. Payero"
+        },
+        "related_player": null,
+        "text": "VAR: no penalty for Udinese.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "1d33d60816102f1c",
+        "period": 2,
+        "minute": 90,
+        "added_time": 12,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 3893,
+          "name": "J. Fazzini"
+        },
+        "related_player": null,
+        "text": "Yellow card for J. Fazzini (Empoli) for foul.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "9a47261810ebf572",
+        "period": 2,
+        "minute": 90,
+        "added_time": 14,
+        "second": null,
+        "type": "penalty_goal",
+        "team": "home",
+        "player": {
+          "id": 1319,
+          "name": "L. Samardžić"
+        },
+        "related_player": null,
+        "text": "Goal! Udinese 1-1 Empoli. L. Samardžić (Udinese) converts the penalty.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "ca4c3daa465d6603",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Full-time. Udinese 1-1 Empoli.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": true
+      }
+    ]
+  },
+  "heatmaps": {
+    "event_id": 313115,
+    "count": 0,
+    "heatmaps": []
+  },
+  "availability": {
+    "event_id": 313115,
+    "status": "finished",
+    "lineup_status": "confirmed",
+    "available": {
+      "stats": true,
+      "lineups": true,
+      "incidents": true,
+      "shotmap": true,
+      "xg": true,
+      "momentum": true,
+      "average_positions": true,
+      "player_stats": true,
+      "prediction": false,
+      "broadcasts": false
+    },
+    "stat_keys": [
+      "accurate_passes",
+      "aerial_duels",
+      "ball_possession",
+      "big_chances",
+      "big_chances_missed",
+      "big_chances_scored",
+      "blocked_shots",
+      "clearances",
+      "corner_kicks",
+      "crosses",
+      "dispossessed",
+      "dribbles",
+      "duels",
+      "expected_goals",
+      "expected_goals_on_target",
+      "final_third_entries",
+      "final_third_phase",
+      "fouled_in_final_third",
+      "fouls",
+      "free_kicks",
+      "goal_kicks",
+      "goalkeeper_saves",
+      "goals_prevented",
+      "ground_duels",
+      "high_claims",
+      "interceptions",
+      "long_balls",
+      "offsides",
+      "pass_accuracy_pct",
+      "passes",
+      "punches",
+      "recoveries",
+      "red_cards",
+      "shots_inside_box",
+      "shots_off_target",
+      "shots_on_target",
+      "shots_outside_box",
+      "tackles",
+      "tackles_won",
+      "throw_ins",
+      "total_saves",
+      "total_shots",
+      "total_tackles",
+      "touches_in_penalty_area",
+      "xg",
+      "yellow_cards"
+    ]
+  },
+  "route_status": {
+    "incidents": "http_ok",
+    "commentary": "http_ok",
+    "heatmaps": "http_ok",
+    "availability": "http_ok"
+  },
+  "event_detail": {
+    "id": 313115,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 75,
+    "home_team": "Udinese",
+    "away_team_id": 1276,
+    "away_team": "Empoli",
+    "home_coach_id": 4726,
+    "away_coach_id": 5341,
+    "home_coach": {
+      "id": 4726,
+      "name": "Paolo Zanetti",
+      "short_name": "P. Zanetti",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-5-2",
+      "pressing_intensity": 0.402,
+      "defensive_line": "low",
+      "top_styles": [
+        "park_the_bus",
+        "low_block"
+      ]
+    },
+    "away_coach": {
+      "id": 5341,
+      "name": "Lorenzo Tonelli",
+      "short_name": "L. Tonelli",
+      "country": "Italy",
+      "tactical_profile": "attacking",
+      "preferred_formation": "3-5-2",
+      "pressing_intensity": null,
+      "defensive_line": "",
+      "top_styles": []
+    },
+    "referee_id": 1761,
+    "venue_id": 74,
+    "event_date": "2024-05-19T13:00:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 37,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 37",
+    "period": "",
+    "current_minute": 95,
+    "period_started_at": null,
+    "home_score": 1,
+    "away_score": 1,
+    "home_score_ht": 0,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "websocket_plus": false,
+  "live_websocket": false,
+  "data_quality_note": "Incidents/commentary are event timelines. Heatmaps are player touch coordinates only. They must not be interpreted as pass or ball-recovery action coordinates."
+}

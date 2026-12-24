@@ -1,0 +1,1490 @@
+{
+  "collection_status": "experimental_raw_capture",
+  "source": "Bzzoiro Football API v2",
+  "event_id": 312980,
+  "season": "2023-24",
+  "collected_at_utc": "2026-12-24T20:52:37.343042+00:00",
+  "fixture": {
+    "id": 312980,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 1284,
+    "home_team": "Salernitana",
+    "away_team_id": 1276,
+    "away_team": "Empoli",
+    "home_coach_id": 4677,
+    "away_coach_id": 5320,
+    "home_coach": {
+      "id": 4677,
+      "name": "Vito di Bari",
+      "short_name": "V. d. Bari",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-4-2-1",
+      "pressing_intensity": 0.465,
+      "defensive_line": "high",
+      "top_styles": [
+        "cross_pray",
+        "wing_play"
+      ]
+    },
+    "away_coach": {
+      "id": 5320,
+      "name": "Lorenzo Tonelli",
+      "short_name": "L. Tonelli",
+      "country": "Italy",
+      "tactical_profile": "defensive",
+      "preferred_formation": "3-4-2-1",
+      "pressing_intensity": 0.29,
+      "defensive_line": "mid",
+      "top_styles": [
+        "terrorist_fb",
+        "park_the_bus"
+      ]
+    },
+    "referee_id": 2345,
+    "venue_id": 749,
+    "event_date": "2024-02-09T19:45:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 24,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 24",
+    "period": "",
+    "current_minute": 96,
+    "period_started_at": null,
+    "home_score": 1,
+    "away_score": 3,
+    "home_score_ht": 0,
+    "away_score_ht": 1,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "incidents": {
+    "event_id": 312980,
+    "incidents": [
+      {
+        "text": "FT",
+        "type": "period",
+        "minute": 90,
+        "is_live": false,
+        "away_score": 3,
+        "home_score": 1
+      },
+      {
+        "type": "goal",
+        "assist": "M. Niang",
+        "minute": 90,
+        "player": "M. Cancellieri",
+        "is_home": false,
+        "goal_type": "regular",
+        "player_id": 4452,
+        "added_time": 4,
+        "away_score": 3,
+        "home_score": 1
+      },
+      {
+        "type": "card",
+        "minute": 90,
+        "player": "D. Bradarić",
+        "reason": "Argument",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 2620,
+        "added_time": 3
+      },
+      {
+        "type": "injuryTime",
+        "length": 6,
+        "minute": 90
+      },
+      {
+        "type": "goal",
+        "minute": 88,
+        "player": "M. Niang",
+        "is_home": false,
+        "goal_type": "penalty",
+        "player_id": 6756,
+        "added_time": null,
+        "away_score": 2,
+        "home_score": 1
+      },
+      {
+        "type": "substitution",
+        "minute": 78,
+        "is_home": false,
+        "player_in": "V. Kovalenko",
+        "added_time": null,
+        "player_out": "S. Żurkowski",
+        "player_in_id": 98473,
+        "player_out_id": 29497
+      },
+      {
+        "type": "substitution",
+        "minute": 78,
+        "is_home": false,
+        "player_in": "M. Cancellieri",
+        "added_time": null,
+        "player_out": "N. Cambiaghi",
+        "player_in_id": 4452,
+        "player_out_id": 958
+      },
+      {
+        "type": "card",
+        "minute": 77,
+        "player": "T. Bašić",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 2013,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 76,
+        "is_home": true,
+        "player_in": "L. Coulibaly",
+        "added_time": null,
+        "player_out": "G. Maggiore",
+        "player_in_id": 1814,
+        "player_out_id": 46983
+      },
+      {
+        "type": "substitution",
+        "minute": 70,
+        "is_home": false,
+        "player_in": "M. Niang",
+        "added_time": null,
+        "player_out": "A. Cerri",
+        "player_in_id": 6756,
+        "player_out_id": 2842
+      },
+      {
+        "type": "substitution",
+        "minute": 70,
+        "is_home": false,
+        "player_in": "J. Fazzini",
+        "added_time": null,
+        "player_out": "Y. Maleh",
+        "player_in_id": 3893,
+        "player_out_id": 1829
+      },
+      {
+        "type": "goal",
+        "assist": "A. Candreva",
+        "minute": 69,
+        "player": "S. Weissman",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 30354,
+        "added_time": null,
+        "away_score": 1,
+        "home_score": 1
+      },
+      {
+        "type": "substitution",
+        "minute": 59,
+        "is_home": true,
+        "player_in": "L. Tchaouna",
+        "added_time": null,
+        "player_out": "G. Kastanos",
+        "player_in_id": 407,
+        "player_out_id": 4109
+      },
+      {
+        "type": "substitution",
+        "minute": 59,
+        "is_home": true,
+        "player_in": "L. Pirola",
+        "added_time": null,
+        "player_out": "J. Boateng",
+        "player_in_id": 3479,
+        "player_out_id": 116056
+      },
+      {
+        "type": "substitution",
+        "minute": 46,
+        "is_home": true,
+        "player_in": "J. Sambia",
+        "added_time": null,
+        "player_out": "A. Zanoli",
+        "player_in_id": 59872,
+        "player_out_id": 2566
+      },
+      {
+        "text": "HT",
+        "type": "period",
+        "minute": 45,
+        "is_live": false,
+        "away_score": 1,
+        "home_score": 0
+      },
+      {
+        "type": "injuryTime",
+        "length": 3,
+        "minute": 45
+      },
+      {
+        "type": "card",
+        "minute": 42,
+        "player": "A. Zanoli",
+        "reason": "Argument",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 2566,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 41,
+        "is_home": true,
+        "player_in": "S. Weissman",
+        "added_time": null,
+        "player_out": "N. Pierozzi",
+        "player_in_id": 30354,
+        "player_out_id": 28712
+      },
+      {
+        "type": "goal",
+        "minute": 23,
+        "player": "A. Zanoli",
+        "is_home": false,
+        "goal_type": "ownGoal",
+        "player_id": 2566,
+        "added_time": null,
+        "away_score": 1,
+        "home_score": 0
+      },
+      {
+        "type": "card",
+        "minute": 21,
+        "player": "Y. Maleh",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 1829,
+        "added_time": null
+      },
+      {
+        "type": "card",
+        "minute": 0,
+        "player": "A. Cerri",
+        "reason": "Argument",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 2842,
+        "added_time": null
+      }
+    ]
+  },
+  "commentary": {
+    "event_id": 312980,
+    "status": "finished",
+    "has_play_by_play": false,
+    "commentary": [
+      {
+        "id": "275ba4d537711c8f",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Kick-off: Salernitana vs Empoli.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "3789574385544f29",
+        "period": 1,
+        "minute": 0,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 2842,
+          "name": "A. Cerri"
+        },
+        "related_player": null,
+        "text": "Yellow card for A. Cerri (Empoli) for argument.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d49ffb4557df0e04",
+        "period": 1,
+        "minute": 9,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 4078,
+          "name": "A. Ismajli"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Ismajli (Empoli), header from a corner. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "9596439725ab411e",
+        "period": 1,
+        "minute": 18,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 119116,
+          "name": "A. Candreva"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. A. Candreva (Salernitana), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ff6f324e9c138b1a",
+        "period": 1,
+        "minute": 20,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 2842,
+          "name": "A. Cerri"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. A. Cerri (Empoli), header from a corner. xG 0.22.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "42758f97be43cef3",
+        "period": 1,
+        "minute": 21,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 1829,
+          "name": "Y. Maleh"
+        },
+        "related_player": null,
+        "text": "Yellow card for Y. Maleh (Empoli) for foul.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "7c32ba778bb0082d",
+        "period": 1,
+        "minute": 22,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 46983,
+          "name": "G. Maggiore"
+        },
+        "related_player": null,
+        "text": "Attempt missed. G. Maggiore (Salernitana), header from a set piece. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f6056e8c179e6358",
+        "period": 1,
+        "minute": 23,
+        "added_time": null,
+        "second": null,
+        "type": "own_goal",
+        "team": "away",
+        "player": {
+          "id": 2566,
+          "name": "A. Zanoli"
+        },
+        "related_player": null,
+        "text": "Goal! Salernitana 0-1 Empoli. Own goal by A. Zanoli.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "22b21786df482bca",
+        "period": 1,
+        "minute": 31,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 28708,
+          "name": "E. Gyasi"
+        },
+        "related_player": null,
+        "text": "Attempt missed. E. Gyasi (Empoli), header. xG 0.06.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "a06102cd00dc61a9",
+        "period": 1,
+        "minute": 35,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 2842,
+          "name": "A. Cerri"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Cerri (Empoli), header. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "7b1384104e2d6c4c",
+        "period": 1,
+        "minute": 36,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 981,
+          "name": "A. Grassi"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. A. Grassi (Empoli), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "84bb45224a93a06a",
+        "period": 1,
+        "minute": 37,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 2620,
+          "name": "D. Bradarić"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. D. Bradarić (Salernitana), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "d4e150a2f876b252",
+        "period": 1,
+        "minute": 38,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2015,
+          "name": "B. Dia"
+        },
+        "related_player": null,
+        "text": "Attempt missed. B. Dia (Salernitana), left-footed shot. xG 0.12.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "e32f75d96103f018",
+        "period": 1,
+        "minute": 41,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 28712,
+          "name": "N. Pierozzi"
+        },
+        "related_player": {
+          "id": 30354,
+          "name": "S. Weissman"
+        },
+        "text": "Substitution, Salernitana: S. Weissman comes on for N. Pierozzi.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "feecd707f5acd8b0",
+        "period": 1,
+        "minute": 42,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 2566,
+          "name": "A. Zanoli"
+        },
+        "related_player": null,
+        "text": "Yellow card for A. Zanoli (Salernitana) for argument.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "75ff6c7e34365054",
+        "period": 1,
+        "minute": 43,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 29497,
+          "name": "S. Żurkowski"
+        },
+        "related_player": null,
+        "text": "Attempt missed. S. Żurkowski (Empoli), right-footed shot. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "bcb0d59108c2ed98",
+        "period": 1,
+        "minute": 44,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 981,
+          "name": "A. Grassi"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Grassi (Empoli), header from a corner. xG 0.10.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "092f4f7de743b901",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 4109,
+          "name": "G. Kastanos"
+        },
+        "related_player": null,
+        "text": "Attempt saved. G. Kastanos (Salernitana), right-footed shot. xG 0.06.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "21f464c6cd590046",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 119116,
+          "name": "A. Candreva"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. A. Candreva (Salernitana), right-footed shot. xG 0.01.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "ffddcfd30f870d8a",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "3 minutes of added time.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "8f22f83fcdb42d35",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Half-time. Salernitana 0-1 Empoli.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "f4fc89adb0ae903e",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "The second half is under way.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "ef2b520c40799ba5",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 2566,
+          "name": "A. Zanoli"
+        },
+        "related_player": {
+          "id": 59872,
+          "name": "J. Sambia"
+        },
+        "text": "Substitution, Salernitana: J. Sambia comes on for A. Zanoli.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "e3b5d1820637bbf0",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 29497,
+          "name": "S. Żurkowski"
+        },
+        "related_player": null,
+        "text": "Attempt saved. S. Żurkowski (Empoli), header. xG 0.10.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "0559ff4105e9edd4",
+        "period": 2,
+        "minute": 49,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 1829,
+          "name": "Y. Maleh"
+        },
+        "related_player": null,
+        "text": "Attempt missed. Y. Maleh (Empoli), header. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "509c290a8ad08717",
+        "period": 2,
+        "minute": 51,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 958,
+          "name": "N. Cambiaghi"
+        },
+        "related_player": null,
+        "text": "Attempt missed. N. Cambiaghi (Empoli), left-footed shot on the counter. xG 0.06.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "c7e7ce60a8cfeb6d",
+        "period": 2,
+        "minute": 51,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 2842,
+          "name": "A. Cerri"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. A. Cerri (Empoli), right-footed shot on the counter. xG 0.06.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "e2e62618cab2d159",
+        "period": 2,
+        "minute": 52,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 119116,
+          "name": "A. Candreva"
+        },
+        "related_player": null,
+        "text": "Attempt saved. A. Candreva (Salernitana), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "f26f5e73420ee12a",
+        "period": 2,
+        "minute": 57,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2015,
+          "name": "B. Dia"
+        },
+        "related_player": null,
+        "text": "Attempt missed. B. Dia (Salernitana), right-footed shot. xG 0.09.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "9ec378b641f759d1",
+        "period": 2,
+        "minute": 58,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 6946,
+          "name": "L. Cacace"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. L. Cacace (Empoli), left-footed shot. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "045e71710bb87572",
+        "period": 2,
+        "minute": 59,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 4109,
+          "name": "G. Kastanos"
+        },
+        "related_player": {
+          "id": 407,
+          "name": "L. Tchaouna"
+        },
+        "text": "Substitution, Salernitana: L. Tchaouna comes on for G. Kastanos.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "1a6071720d1691ea",
+        "period": 2,
+        "minute": 59,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 116056,
+          "name": "J. Boateng"
+        },
+        "related_player": {
+          "id": 3479,
+          "name": "L. Pirola"
+        },
+        "text": "Substitution, Salernitana: L. Pirola comes on for J. Boateng.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "8755cefb83146dee",
+        "period": 2,
+        "minute": 61,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 46983,
+          "name": "G. Maggiore"
+        },
+        "related_player": null,
+        "text": "Attempt missed. G. Maggiore (Salernitana), header. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "c04a5983ee930139",
+        "period": 2,
+        "minute": 62,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 6946,
+          "name": "L. Cacace"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. L. Cacace (Empoli), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "bbb514d7d495b089",
+        "period": 2,
+        "minute": 64,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 6946,
+          "name": "L. Cacace"
+        },
+        "related_player": null,
+        "text": "Attempt missed. L. Cacace (Empoli), left-footed shot from a corner. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "b09c67f1b5b64e4b",
+        "period": 2,
+        "minute": 65,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 3479,
+          "name": "L. Pirola"
+        },
+        "related_player": null,
+        "text": "Attempt saved. L. Pirola (Salernitana), header from a corner. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "d01ce421e8cb5034",
+        "period": 2,
+        "minute": 69,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 30354,
+          "name": "S. Weissman"
+        },
+        "related_player": {
+          "id": 119116,
+          "name": "A. Candreva"
+        },
+        "text": "Goal! Salernitana 1-1 Empoli. S. Weissman (Salernitana) scores, assisted by A. Candreva.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "03adad341c39d6f5",
+        "period": 2,
+        "minute": 70,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2842,
+          "name": "A. Cerri"
+        },
+        "related_player": {
+          "id": 6756,
+          "name": "M. Niang"
+        },
+        "text": "Substitution, Empoli: M. Niang comes on for A. Cerri.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "4ce6c63c93586edd",
+        "period": 2,
+        "minute": 70,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1829,
+          "name": "Y. Maleh"
+        },
+        "related_player": {
+          "id": 3893,
+          "name": "J. Fazzini"
+        },
+        "text": "Substitution, Empoli: J. Fazzini comes on for Y. Maleh.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "2264a22d3043dd62",
+        "period": 2,
+        "minute": 75,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 29497,
+          "name": "S. Żurkowski"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. S. Żurkowski (Empoli), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "8416130e6656b9d5",
+        "period": 2,
+        "minute": 76,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 46983,
+          "name": "G. Maggiore"
+        },
+        "related_player": {
+          "id": 1814,
+          "name": "L. Coulibaly"
+        },
+        "text": "Substitution, Salernitana: L. Coulibaly comes on for G. Maggiore.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "35aa9a696e5c0556",
+        "period": 2,
+        "minute": 77,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 2013,
+          "name": "T. Bašić"
+        },
+        "related_player": null,
+        "text": "Yellow card for T. Bašić (Salernitana) for foul.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "3a0d7dfee31b3dee",
+        "period": 2,
+        "minute": 78,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 29497,
+          "name": "S. Żurkowski"
+        },
+        "related_player": {
+          "id": 98473,
+          "name": "V. Kovalenko"
+        },
+        "text": "Substitution, Empoli: V. Kovalenko comes on for S. Żurkowski.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "443b213a6923a026",
+        "period": 2,
+        "minute": 78,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 958,
+          "name": "N. Cambiaghi"
+        },
+        "related_player": {
+          "id": 4452,
+          "name": "M. Cancellieri"
+        },
+        "text": "Substitution, Empoli: M. Cancellieri comes on for N. Cambiaghi.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "285c195712207dfa",
+        "period": 2,
+        "minute": 85,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 30354,
+          "name": "S. Weissman"
+        },
+        "related_player": null,
+        "text": "Attempt missed. S. Weissman (Salernitana), header. xG 0.07.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "e046f75469edf36a",
+        "period": 2,
+        "minute": 88,
+        "added_time": null,
+        "second": null,
+        "type": "penalty_goal",
+        "team": "away",
+        "player": {
+          "id": 6756,
+          "name": "M. Niang"
+        },
+        "related_player": null,
+        "text": "Goal! Salernitana 1-2 Empoli. M. Niang (Empoli) converts the penalty.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": true
+      },
+      {
+        "id": "d48cecdd027b4953",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "6 minutes of added time.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "0fd7a434de534b5c",
+        "period": 2,
+        "minute": 90,
+        "added_time": 3,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 2620,
+          "name": "D. Bradarić"
+        },
+        "related_player": null,
+        "text": "Yellow card for D. Bradarić (Salernitana) for argument.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "7158747e9056dd6e",
+        "period": 2,
+        "minute": 90,
+        "added_time": 3,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 2013,
+          "name": "T. Bašić"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. T. Bašić (Salernitana), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "df74ea0dbdc663bf",
+        "period": 2,
+        "minute": 90,
+        "added_time": 4,
+        "second": null,
+        "type": "goal",
+        "team": "away",
+        "player": {
+          "id": 4452,
+          "name": "M. Cancellieri"
+        },
+        "related_player": {
+          "id": null,
+          "name": "M. Niang"
+        },
+        "text": "Goal! Salernitana 1-3 Empoli. M. Cancellieri (Empoli) scores, assisted by M. Niang.",
+        "score": {
+          "home": 1,
+          "away": 3
+        },
+        "important": true
+      },
+      {
+        "id": "ca4c3daa465d6603",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Full-time. Salernitana 1-3 Empoli.",
+        "score": {
+          "home": 1,
+          "away": 3
+        },
+        "important": true
+      }
+    ]
+  },
+  "heatmaps": {
+    "event_id": 312980,
+    "count": 0,
+    "heatmaps": []
+  },
+  "availability": {
+    "event_id": 312980,
+    "status": "finished",
+    "lineup_status": "confirmed",
+    "available": {
+      "stats": true,
+      "lineups": true,
+      "incidents": true,
+      "shotmap": true,
+      "xg": true,
+      "momentum": true,
+      "average_positions": true,
+      "player_stats": true,
+      "prediction": false,
+      "broadcasts": false
+    },
+    "stat_keys": [
+      "accurate_passes",
+      "aerial_duels",
+      "ball_possession",
+      "big_chances",
+      "big_chances_scored",
+      "blocked_shots",
+      "clearances",
+      "corner_kicks",
+      "crosses",
+      "dispossessed",
+      "dribbles",
+      "duels",
+      "expected_goals",
+      "expected_goals_on_target",
+      "final_third_entries",
+      "fouled_in_final_third",
+      "fouls",
+      "free_kicks",
+      "goal_kicks",
+      "goalkeeper_saves",
+      "goals_prevented",
+      "ground_duels",
+      "interceptions",
+      "long_balls",
+      "offsides",
+      "pass_accuracy_pct",
+      "passes",
+      "recoveries",
+      "red_cards",
+      "shots_inside_box",
+      "shots_off_target",
+      "shots_on_target",
+      "shots_outside_box",
+      "tackles",
+      "tackles_won",
+      "throw_ins",
+      "total_saves",
+      "total_shots",
+      "total_tackles",
+      "xg",
+      "yellow_cards"
+    ]
+  },
+  "route_status": {
+    "incidents": "http_ok",
+    "commentary": "http_ok",
+    "heatmaps": "http_ok",
+    "availability": "http_ok"
+  },
+  "event_detail": {
+    "id": 312980,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 1284,
+    "home_team": "Salernitana",
+    "away_team_id": 1276,
+    "away_team": "Empoli",
+    "home_coach_id": 4677,
+    "away_coach_id": 5320,
+    "home_coach": {
+      "id": 4677,
+      "name": "Vito di Bari",
+      "short_name": "V. d. Bari",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-4-2-1",
+      "pressing_intensity": 0.465,
+      "defensive_line": "high",
+      "top_styles": [
+        "cross_pray",
+        "wing_play"
+      ]
+    },
+    "away_coach": {
+      "id": 5320,
+      "name": "Lorenzo Tonelli",
+      "short_name": "L. Tonelli",
+      "country": "Italy",
+      "tactical_profile": "defensive",
+      "preferred_formation": "3-4-2-1",
+      "pressing_intensity": 0.29,
+      "defensive_line": "mid",
+      "top_styles": [
+        "terrorist_fb",
+        "park_the_bus"
+      ]
+    },
+    "referee_id": 2345,
+    "venue_id": 749,
+    "event_date": "2024-02-09T19:45:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 24,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 24",
+    "period": "",
+    "current_minute": 96,
+    "period_started_at": null,
+    "home_score": 1,
+    "away_score": 3,
+    "home_score_ht": 0,
+    "away_score_ht": 1,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "websocket_plus": false,
+  "live_websocket": false,
+  "data_quality_note": "Incidents/commentary are event timelines. Heatmaps are player touch coordinates only. They must not be interpreted as pass or ball-recovery action coordinates."
+}

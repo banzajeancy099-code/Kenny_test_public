@@ -1,0 +1,1639 @@
+{
+  "collection_status": "experimental_raw_capture",
+  "source": "Bzzoiro Football API v2",
+  "event_id": 313025,
+  "season": "2023-24",
+  "collected_at_utc": "2026-12-24T20:55:47.581048+00:00",
+  "fixture": {
+    "id": 313025,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 60,
+    "home_team": "Lecce",
+    "away_team_id": 76,
+    "away_team": "Hellas Verona",
+    "home_coach_id": 456,
+    "away_coach_id": 1912,
+    "home_coach": {
+      "id": 456,
+      "name": "Eusebio Di Francesco",
+      "short_name": "E. D. Francesco",
+      "country": "Italy",
+      "tactical_profile": "defensive",
+      "preferred_formation": "4-3-3",
+      "pressing_intensity": 0.413,
+      "defensive_line": "mid",
+      "top_styles": [
+        "terrorist_fb",
+        "park_the_bus"
+      ]
+    },
+    "away_coach": {
+      "id": 1912,
+      "name": "Marco Baroni",
+      "short_name": "M. Baroni",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "4-2-3-1",
+      "pressing_intensity": 0.47,
+      "defensive_line": "mid",
+      "top_styles": [
+        "terrorist_fb",
+        "anti_football"
+      ]
+    },
+    "referee_id": 2250,
+    "venue_id": 60,
+    "event_date": "2024-03-10T11:30:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 28,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 28",
+    "period": "",
+    "current_minute": 95,
+    "period_started_at": null,
+    "home_score": 0,
+    "away_score": 1,
+    "home_score_ht": 0,
+    "away_score_ht": 1,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "incidents": {
+    "event_id": 313025,
+    "incidents": [
+      {
+        "text": "FT",
+        "type": "period",
+        "minute": 90,
+        "is_live": false,
+        "away_score": 1,
+        "home_score": 0
+      },
+      {
+        "type": "card",
+        "minute": 90,
+        "player": "T. Henry",
+        "reason": "Violent conduct",
+        "is_home": false,
+        "card_type": "red",
+        "player_id": 7638,
+        "added_time": 8
+      },
+      {
+        "type": "card",
+        "minute": 90,
+        "player": "M. Pongračić",
+        "reason": "Argument",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 1322,
+        "added_time": 1
+      },
+      {
+        "type": "card",
+        "minute": 90,
+        "player": "T. Henry",
+        "reason": "Argument",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 7638,
+        "added_time": 1
+      },
+      {
+        "type": "injuryTime",
+        "length": 5,
+        "minute": 90
+      },
+      {
+        "type": "substitution",
+        "minute": 86,
+        "is_home": false,
+        "player_in": "T. Henry",
+        "added_time": null,
+        "player_out": "T. Suslov",
+        "player_in_id": 7638,
+        "player_out_id": 12069
+      },
+      {
+        "type": "card",
+        "minute": 84,
+        "player": "D. Silva",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 3260,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 80,
+        "is_home": true,
+        "player_in": "S. Pierotti",
+        "added_time": null,
+        "player_out": "R. Oudin",
+        "player_in_id": 1815,
+        "player_out_id": 47905
+      },
+      {
+        "type": "substitution",
+        "minute": 80,
+        "is_home": true,
+        "player_in": "A. Blin",
+        "added_time": null,
+        "player_out": "Y. Ramadani",
+        "player_in_id": 28716,
+        "player_out_id": 1813
+      },
+      {
+        "type": "card",
+        "minute": 79,
+        "player": "N. Sansone",
+        "reason": "Argument",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 98486,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 76,
+        "is_home": false,
+        "player_in": "D. Silva",
+        "added_time": null,
+        "player_out": "S. Serdar",
+        "player_in_id": 3260,
+        "player_out_id": 4326
+      },
+      {
+        "type": "substitution",
+        "minute": 76,
+        "is_home": false,
+        "player_in": "S. Mitrović",
+        "added_time": null,
+        "player_out": "D. Lazović",
+        "player_in_id": 4868,
+        "player_out_id": 98489
+      },
+      {
+        "type": "substitution",
+        "minute": 70,
+        "is_home": true,
+        "player_in": "P. Dorgu",
+        "added_time": null,
+        "player_out": "A. Gallo",
+        "player_in_id": 1801,
+        "player_out_id": 1812
+      },
+      {
+        "type": "substitution",
+        "minute": 70,
+        "is_home": true,
+        "player_in": "N. Sansone",
+        "added_time": null,
+        "player_out": "L. Banda",
+        "player_in_id": 98486,
+        "player_out_id": 1817
+      },
+      {
+        "type": "substitution",
+        "minute": 60,
+        "is_home": true,
+        "player_in": "R. Piccoli",
+        "added_time": null,
+        "player_out": "P. Almqvist",
+        "player_in_id": 1331,
+        "player_out_id": 2558
+      },
+      {
+        "type": "substitution",
+        "minute": 58,
+        "is_home": false,
+        "player_in": "K. Świderski",
+        "added_time": null,
+        "player_out": "T. Noslin",
+        "player_in_id": 2950,
+        "player_out_id": 2021
+      },
+      {
+        "type": "substitution",
+        "minute": 58,
+        "is_home": false,
+        "player_in": "F. Centonze",
+        "added_time": null,
+        "player_out": "J. Tchatchoua",
+        "player_in_id": 1138,
+        "player_out_id": 526
+      },
+      {
+        "text": "HT",
+        "type": "period",
+        "minute": 45,
+        "is_live": false,
+        "away_score": 1,
+        "home_score": 0
+      },
+      {
+        "type": "injuryTime",
+        "length": 2,
+        "minute": 45
+      },
+      {
+        "type": "card",
+        "minute": 43,
+        "player": "J. Tchatchoua",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 526,
+        "added_time": null
+      },
+      {
+        "type": "card",
+        "minute": 37,
+        "player": "L. Banda",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 1817,
+        "added_time": null
+      },
+      {
+        "type": "varDecision",
+        "minute": 24,
+        "player": "L. Banda",
+        "is_home": true,
+        "decision": "penaltyAwarded",
+        "confirmed": false,
+        "player_id": 1817,
+        "added_time": null
+      },
+      {
+        "type": "goal",
+        "assist": "T. Suslov",
+        "minute": 17,
+        "player": "M. Folorunsho",
+        "is_home": false,
+        "sequence": [
+          {
+            "end": {
+              "x": 35.3,
+              "y": 19.8
+            },
+            "pid": 98489,
+            "pos": {
+              "x": 27.3,
+              "y": 10.9
+            },
+            "event": "pass",
+            "player": "D. Lazović"
+          },
+          {
+            "end": {
+              "x": 47.5,
+              "y": 30.6
+            },
+            "pid": 4326,
+            "pos": {
+              "x": 35,
+              "y": 20.7
+            },
+            "event": "pass",
+            "player": "S. Serdar"
+          },
+          {
+            "end": {
+              "x": 47.2,
+              "y": 65.5
+            },
+            "pid": 499,
+            "pos": {
+              "x": 47.4,
+              "y": 29.4
+            },
+            "event": "pass",
+            "player": "D. Coppola"
+          },
+          {
+            "end": {
+              "x": 37,
+              "y": 60.3
+            },
+            "pid": 28722,
+            "pos": {
+              "x": 43.2,
+              "y": 76.4
+            },
+            "event": "pass",
+            "player": "G. Magnani"
+          },
+          {
+            "end": {
+              "x": 27.5,
+              "y": 59.1
+            },
+            "pid": 12069,
+            "pos": {
+              "x": 37,
+              "y": 59.9
+            },
+            "event": "pass",
+            "assist": true,
+            "player": "T. Suslov"
+          },
+          {
+            "gk": {
+              "x": 1.5,
+              "y": 50.2
+            },
+            "gm": {
+              "x": 27.96,
+              "y": 92.67
+            },
+            "pid": 2205,
+            "pos": {
+              "x": 23.4,
+              "y": 49.6
+            },
+            "body": "left-foot",
+            "event": "goal",
+            "player": "M. Folorunsho"
+          }
+        ],
+        "goal_type": "regular",
+        "player_id": 2205,
+        "added_time": null,
+        "away_score": 1,
+        "home_score": 0
+      },
+      {
+        "type": "card",
+        "minute": 0,
+        "player": "R. D'Aversa",
+        "reason": "Argument",
+        "is_home": true,
+        "card_type": "red",
+        "player_id": null,
+        "added_time": null,
+        "is_manager": true
+      }
+    ]
+  },
+  "commentary": {
+    "event_id": 313025,
+    "status": "finished",
+    "has_play_by_play": false,
+    "commentary": [
+      {
+        "id": "275ba4d537711c8f",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Kick-off: Lecce vs Hellas Verona.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "e0bce00a7a43073b",
+        "period": 1,
+        "minute": 0,
+        "added_time": null,
+        "second": null,
+        "type": "red_card",
+        "team": "home",
+        "player": {
+          "id": null,
+          "name": "R. D'Aversa"
+        },
+        "related_player": null,
+        "text": "Red card! R. D'Aversa (Lecce) is sent off for argument.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "9cfb0a288958be5a",
+        "period": 1,
+        "minute": 2,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 2021,
+          "name": "T. Noslin"
+        },
+        "related_player": null,
+        "text": "Attempt saved. T. Noslin (Hellas Verona), right-footed shot. xG 0.07.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "489612d304cb05aa",
+        "period": 1,
+        "minute": 5,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 98489,
+          "name": "D. Lazović"
+        },
+        "related_player": null,
+        "text": "Attempt missed. D. Lazović (Hellas Verona), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "6c76614bbc67277f",
+        "period": 1,
+        "minute": 11,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 98489,
+          "name": "D. Lazović"
+        },
+        "related_player": null,
+        "text": "Attempt saved. D. Lazović (Hellas Verona), header. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "bf9850ea9dc5a5db",
+        "period": 1,
+        "minute": 14,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 1817,
+          "name": "L. Banda"
+        },
+        "related_player": null,
+        "text": "Attempt saved. L. Banda (Lecce), right-footed shot. xG 0.38.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "5956430ca54b812d",
+        "period": 1,
+        "minute": 14,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 2205,
+          "name": "M. Folorunsho"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Folorunsho (Hellas Verona), header from a corner. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d09b51a49088ae76",
+        "period": 1,
+        "minute": 15,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1817,
+          "name": "L. Banda"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. L. Banda (Lecce), left-footed shot. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "022bc0a8a8afcd50",
+        "period": 1,
+        "minute": 15,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1817,
+          "name": "L. Banda"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. L. Banda (Lecce), right-footed shot. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "a04a5231a06ccfa6",
+        "period": 1,
+        "minute": 17,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "away",
+        "player": {
+          "id": 2205,
+          "name": "M. Folorunsho"
+        },
+        "related_player": {
+          "id": 12069,
+          "name": "T. Suslov"
+        },
+        "text": "Goal! Lecce 0-1 Hellas Verona. M. Folorunsho (Hellas Verona) scores, assisted by T. Suslov.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "3f47c410e3ec2a54",
+        "period": 1,
+        "minute": 21,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 2205,
+          "name": "M. Folorunsho"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Folorunsho (Hellas Verona), right-footed shot. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "164b402c11560d8a",
+        "period": 1,
+        "minute": 23,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1817,
+          "name": "L. Banda"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. L. Banda (Lecce), right-footed shot on the counter. xG 0.05.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "ba63d0dd4a01d376",
+        "period": 1,
+        "minute": 24,
+        "added_time": null,
+        "second": null,
+        "type": "var",
+        "team": "home",
+        "player": {
+          "id": 1817,
+          "name": "L. Banda"
+        },
+        "related_player": null,
+        "text": "VAR: penalty awarded to Lecce.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "69f83c3c293e964d",
+        "period": 1,
+        "minute": 26,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 1311,
+          "name": "N. Krstović"
+        },
+        "related_player": null,
+        "text": "Attempt saved. N. Krstović (Lecce), right-footed shot. xG 0.16.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "ebf46e357ca1c067",
+        "period": 1,
+        "minute": 32,
+        "added_time": null,
+        "second": null,
+        "type": "shot_post",
+        "team": "home",
+        "player": {
+          "id": 2558,
+          "name": "P. Almqvist"
+        },
+        "related_player": null,
+        "text": "Off the woodwork! P. Almqvist (Lecce), left-footed shot. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "15b00bc56b9e0dd4",
+        "period": 1,
+        "minute": 34,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 12069,
+          "name": "T. Suslov"
+        },
+        "related_player": null,
+        "text": "Attempt missed. T. Suslov (Hellas Verona), left-footed shot from a free kick. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "04f6b4577f236e9e",
+        "period": 1,
+        "minute": 37,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 1817,
+          "name": "L. Banda"
+        },
+        "related_player": null,
+        "text": "Yellow card for L. Banda (Lecce) for foul.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "a2bb1305ae2a0269",
+        "period": 1,
+        "minute": 42,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 8042,
+          "name": "O. Duda"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. O. Duda (Hellas Verona), right-footed shot from a corner. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "e8f68764fb07234a",
+        "period": 1,
+        "minute": 43,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 526,
+          "name": "J. Tchatchoua"
+        },
+        "related_player": null,
+        "text": "Yellow card for J. Tchatchoua (Hellas Verona) for foul.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "0a2e12f5055d8168",
+        "period": 1,
+        "minute": 44,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 1311,
+          "name": "N. Krstović"
+        },
+        "related_player": null,
+        "text": "Attempt saved. N. Krstović (Lecce), header. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "ffddcfd30f870d8a",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "2 minutes of added time.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "8f22f83fcdb42d35",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Half-time. Lecce 0-1 Hellas Verona.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "f4fc89adb0ae903e",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "The second half is under way.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "f3a61657fd35b883",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 2558,
+          "name": "P. Almqvist"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. P. Almqvist (Lecce), right-footed shot. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "26b09bb585d86cbc",
+        "period": 2,
+        "minute": 55,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1311,
+          "name": "N. Krstović"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. N. Krstović (Lecce), shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "fae5478ac3b31ec8",
+        "period": 2,
+        "minute": 58,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2021,
+          "name": "T. Noslin"
+        },
+        "related_player": {
+          "id": 2950,
+          "name": "K. Świderski"
+        },
+        "text": "Substitution, Hellas Verona: K. Świderski comes on for T. Noslin.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "64d0506eb9e88c0a",
+        "period": 2,
+        "minute": 58,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 526,
+          "name": "J. Tchatchoua"
+        },
+        "related_player": {
+          "id": 1138,
+          "name": "F. Centonze"
+        },
+        "text": "Substitution, Hellas Verona: F. Centonze comes on for J. Tchatchoua.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "f286a82620c877eb",
+        "period": 2,
+        "minute": 59,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 499,
+          "name": "D. Coppola"
+        },
+        "related_player": null,
+        "text": "Attempt missed. D. Coppola (Hellas Verona), right-footed shot from a corner. xG 0.23.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "fe7b86c7d8939fc5",
+        "period": 2,
+        "minute": 59,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 8042,
+          "name": "O. Duda"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. O. Duda (Hellas Verona), right-footed shot. xG 0.05.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "d55d2b8c91e3e9db",
+        "period": 2,
+        "minute": 60,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 2558,
+          "name": "P. Almqvist"
+        },
+        "related_player": {
+          "id": 1331,
+          "name": "R. Piccoli"
+        },
+        "text": "Substitution, Lecce: R. Piccoli comes on for P. Almqvist.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "7c9f0eaf24e82d27",
+        "period": 2,
+        "minute": 62,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1311,
+          "name": "N. Krstović"
+        },
+        "related_player": null,
+        "text": "Attempt missed. N. Krstović (Lecce), header from a set piece. xG 0.05.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "afb3195911cd0832",
+        "period": 2,
+        "minute": 66,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 12069,
+          "name": "T. Suslov"
+        },
+        "related_player": null,
+        "text": "Attempt missed. T. Suslov (Hellas Verona), right-footed shot from a corner. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "95d94870cc85201b",
+        "period": 2,
+        "minute": 70,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1812,
+          "name": "A. Gallo"
+        },
+        "related_player": {
+          "id": 1801,
+          "name": "P. Dorgu"
+        },
+        "text": "Substitution, Lecce: P. Dorgu comes on for A. Gallo.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "dbffd69dd4890ec1",
+        "period": 2,
+        "minute": 70,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1817,
+          "name": "L. Banda"
+        },
+        "related_player": {
+          "id": 98486,
+          "name": "N. Sansone"
+        },
+        "text": "Substitution, Lecce: N. Sansone comes on for L. Banda.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "bfe5a95b03ac1faf",
+        "period": 2,
+        "minute": 72,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1311,
+          "name": "N. Krstović"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. N. Krstović (Lecce), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "ec3c278d9037a46c",
+        "period": 2,
+        "minute": 73,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 8042,
+          "name": "O. Duda"
+        },
+        "related_player": null,
+        "text": "Attempt missed. O. Duda (Hellas Verona), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "84f3457a1474d7bc",
+        "period": 2,
+        "minute": 74,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1311,
+          "name": "N. Krstović"
+        },
+        "related_player": null,
+        "text": "Attempt missed. N. Krstović (Lecce), right-footed shot. xG 0.01.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "fa167ee01b422792",
+        "period": 2,
+        "minute": 76,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 4326,
+          "name": "S. Serdar"
+        },
+        "related_player": {
+          "id": 3260,
+          "name": "D. Silva"
+        },
+        "text": "Substitution, Hellas Verona: D. Silva comes on for S. Serdar.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "606d586935fbeb28",
+        "period": 2,
+        "minute": 76,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 98489,
+          "name": "D. Lazović"
+        },
+        "related_player": {
+          "id": 4868,
+          "name": "S. Mitrović"
+        },
+        "text": "Substitution, Hellas Verona: S. Mitrović comes on for D. Lazović.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "b95c246806e6f6cd",
+        "period": 2,
+        "minute": 79,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 98486,
+          "name": "N. Sansone"
+        },
+        "related_player": null,
+        "text": "Yellow card for N. Sansone (Lecce) for argument.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "94ce393de1f46216",
+        "period": 2,
+        "minute": 80,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 47905,
+          "name": "R. Oudin"
+        },
+        "related_player": {
+          "id": 1815,
+          "name": "S. Pierotti"
+        },
+        "text": "Substitution, Lecce: S. Pierotti comes on for R. Oudin.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "0ff797e26fb4e4fe",
+        "period": 2,
+        "minute": 80,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1813,
+          "name": "Y. Ramadani"
+        },
+        "related_player": {
+          "id": 28716,
+          "name": "A. Blin"
+        },
+        "text": "Substitution, Lecce: A. Blin comes on for Y. Ramadani.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "70d763bd9a2d3ea5",
+        "period": 2,
+        "minute": 84,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 3260,
+          "name": "D. Silva"
+        },
+        "related_player": null,
+        "text": "Yellow card for D. Silva (Hellas Verona) for foul.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "285c195712207dfa",
+        "period": 2,
+        "minute": 85,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 972,
+          "name": "F. Baschirotto"
+        },
+        "related_player": null,
+        "text": "Attempt missed. F. Baschirotto (Lecce), header from a set piece. xG 0.01.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "b013d34f046ea883",
+        "period": 2,
+        "minute": 86,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 12069,
+          "name": "T. Suslov"
+        },
+        "related_player": {
+          "id": 7638,
+          "name": "T. Henry"
+        },
+        "text": "Substitution, Hellas Verona: T. Henry comes on for T. Suslov.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "21a2437e3d678732",
+        "period": 2,
+        "minute": 87,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 7638,
+          "name": "T. Henry"
+        },
+        "related_player": null,
+        "text": "Attempt saved. T. Henry (Hellas Verona), right-footed shot on the counter. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "99a949a7f5a52d05",
+        "period": 2,
+        "minute": 88,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 28716,
+          "name": "A. Blin"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. A. Blin (Lecce), header from a throw-in. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "d48cecdd027b4953",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "5 minutes of added time.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "b22136fdb31c67bf",
+        "period": 2,
+        "minute": 90,
+        "added_time": 1,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 1322,
+          "name": "M. Pongračić"
+        },
+        "related_player": null,
+        "text": "Yellow card for M. Pongračić (Lecce) for argument.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "854c3248ce79895a",
+        "period": 2,
+        "minute": 90,
+        "added_time": 1,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 7638,
+          "name": "T. Henry"
+        },
+        "related_player": null,
+        "text": "Yellow card for T. Henry (Hellas Verona) for argument.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "bba9f6966405c278",
+        "period": 2,
+        "minute": 90,
+        "added_time": 3,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1815,
+          "name": "S. Pierotti"
+        },
+        "related_player": null,
+        "text": "Attempt missed. S. Pierotti (Lecce), right-footed shot. xG 0.11.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "86b9609148e93253",
+        "period": 2,
+        "minute": 90,
+        "added_time": 8,
+        "second": null,
+        "type": "red_card",
+        "team": "away",
+        "player": {
+          "id": 7638,
+          "name": "T. Henry"
+        },
+        "related_player": null,
+        "text": "Red card! T. Henry (Hellas Verona) is sent off for violent conduct.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "ca4c3daa465d6603",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Full-time. Lecce 0-1 Hellas Verona.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": true
+      }
+    ]
+  },
+  "heatmaps": {
+    "event_id": 313025,
+    "count": 0,
+    "heatmaps": []
+  },
+  "availability": {
+    "event_id": 313025,
+    "status": "finished",
+    "lineup_status": "confirmed",
+    "available": {
+      "stats": true,
+      "lineups": true,
+      "incidents": true,
+      "shotmap": true,
+      "xg": true,
+      "momentum": true,
+      "average_positions": true,
+      "player_stats": true,
+      "prediction": false,
+      "broadcasts": false
+    },
+    "stat_keys": [
+      "accurate_passes",
+      "aerial_duels",
+      "ball_possession",
+      "big_chances",
+      "big_chances_missed",
+      "big_saves",
+      "blocked_shots",
+      "clearances",
+      "corner_kicks",
+      "crosses",
+      "dispossessed",
+      "dribbles",
+      "duels",
+      "errors_lead_to_a_shot",
+      "expected_goals",
+      "final_third_entries",
+      "final_third_phase",
+      "fouled_in_final_third",
+      "fouls",
+      "free_kicks",
+      "goal_kicks",
+      "goalkeeper_saves",
+      "goals_prevented",
+      "ground_duels",
+      "high_claims",
+      "hit_woodwork",
+      "interceptions",
+      "long_balls",
+      "offsides",
+      "pass_accuracy_pct",
+      "passes",
+      "punches",
+      "recoveries",
+      "red_cards",
+      "shots_inside_box",
+      "shots_off_target",
+      "shots_on_target",
+      "shots_outside_box",
+      "tackles",
+      "tackles_won",
+      "throw_ins",
+      "total_saves",
+      "total_shots",
+      "total_tackles",
+      "touches_in_penalty_area",
+      "xg",
+      "yellow_cards"
+    ]
+  },
+  "route_status": {
+    "incidents": "http_ok",
+    "commentary": "http_ok",
+    "heatmaps": "http_ok",
+    "availability": "http_ok"
+  },
+  "event_detail": {
+    "id": 313025,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 60,
+    "home_team": "Lecce",
+    "away_team_id": 76,
+    "away_team": "Hellas Verona",
+    "home_coach_id": 456,
+    "away_coach_id": 1912,
+    "home_coach": {
+      "id": 456,
+      "name": "Eusebio Di Francesco",
+      "short_name": "E. D. Francesco",
+      "country": "Italy",
+      "tactical_profile": "defensive",
+      "preferred_formation": "4-3-3",
+      "pressing_intensity": 0.413,
+      "defensive_line": "mid",
+      "top_styles": [
+        "terrorist_fb",
+        "park_the_bus"
+      ]
+    },
+    "away_coach": {
+      "id": 1912,
+      "name": "Marco Baroni",
+      "short_name": "M. Baroni",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "4-2-3-1",
+      "pressing_intensity": 0.47,
+      "defensive_line": "mid",
+      "top_styles": [
+        "terrorist_fb",
+        "anti_football"
+      ]
+    },
+    "referee_id": 2250,
+    "venue_id": 60,
+    "event_date": "2024-03-10T11:30:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 28,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 28",
+    "period": "",
+    "current_minute": 95,
+    "period_started_at": null,
+    "home_score": 0,
+    "away_score": 1,
+    "home_score_ht": 0,
+    "away_score_ht": 1,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "websocket_plus": false,
+  "live_websocket": false,
+  "data_quality_note": "Incidents/commentary are event timelines. Heatmaps are player touch coordinates only. They must not be interpreted as pass or ball-recovery action coordinates."
+}

@@ -1,0 +1,1206 @@
+{
+  "collection_status": "experimental_raw_capture",
+  "source": "Bzzoiro Football API v2",
+  "event_id": 312920,
+  "season": "2023-24",
+  "collected_at_utc": "2026-12-24T20:48:50.696609+00:00",
+  "fixture": {
+    "id": 312920,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 68,
+    "home_team": "Fiorentina",
+    "away_team_id": 78,
+    "away_team": "Torino",
+    "home_coach_id": null,
+    "away_coach_id": null,
+    "home_coach": null,
+    "away_coach": null,
+    "referee_id": null,
+    "venue_id": 68,
+    "event_date": "2023-12-29T17:30:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 18,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 18",
+    "period": "",
+    "current_minute": 95,
+    "period_started_at": null,
+    "home_score": 1,
+    "away_score": 0,
+    "home_score_ht": 0,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "incidents": {
+    "event_id": 312920,
+    "incidents": [
+      {
+        "text": "FT",
+        "type": "period",
+        "minute": 90,
+        "is_live": false,
+        "away_score": 0,
+        "home_score": 1
+      },
+      {
+        "type": "injuryTime",
+        "length": 5,
+        "minute": 90
+      },
+      {
+        "type": "card",
+        "minute": 89,
+        "player": "K. Djidji",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 119077,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 88,
+        "is_home": true,
+        "player_in": "L. Martinez Quarta",
+        "added_time": null,
+        "player_out": "G. Bonaventura",
+        "player_in_id": 16871,
+        "player_out_id": 24512
+      },
+      {
+        "type": "substitution",
+        "minute": 88,
+        "is_home": true,
+        "player_in": "R. Sottil",
+        "added_time": null,
+        "player_out": "J. Ikoné",
+        "player_in_id": 1819,
+        "player_out_id": 2085
+      },
+      {
+        "type": "card",
+        "minute": 87,
+        "player": "J. Ikoné",
+        "reason": "Time wasting",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 2085,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 87,
+        "is_home": false,
+        "player_in": "D. Seck",
+        "added_time": null,
+        "player_out": "A. Tameze",
+        "player_in_id": 12997,
+        "player_out_id": 1835
+      },
+      {
+        "type": "goal",
+        "assist": "M. Kayode",
+        "minute": 83,
+        "player": "L. Ranieri",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 1324,
+        "added_time": null,
+        "away_score": 0,
+        "home_score": 1
+      },
+      {
+        "type": "substitution",
+        "minute": 79,
+        "is_home": false,
+        "player_in": "M. Vojvoda",
+        "added_time": null,
+        "player_out": "R. Bellanova",
+        "player_in_id": 2822,
+        "player_out_id": 1301
+      },
+      {
+        "type": "substitution",
+        "minute": 78,
+        "is_home": false,
+        "player_in": "K. Djidji",
+        "added_time": null,
+        "player_out": "N. Vlašić",
+        "player_in_id": 119077,
+        "player_out_id": 1844
+      },
+      {
+        "type": "substitution",
+        "minute": 77,
+        "is_home": true,
+        "player_in": "F. Parisi",
+        "added_time": null,
+        "player_out": "C. Biraghi",
+        "player_in_id": 1329,
+        "player_out_id": 3810
+      },
+      {
+        "type": "card",
+        "minute": 75,
+        "player": "L. Ranieri",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 1324,
+        "added_time": null
+      },
+      {
+        "type": "card",
+        "minute": 68,
+        "player": "M. Kayode",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 463,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 65,
+        "is_home": true,
+        "player_in": "R. Mandragora",
+        "added_time": null,
+        "player_out": "Arthur",
+        "player_in_id": 1327,
+        "player_out_id": 613
+      },
+      {
+        "type": "substitution",
+        "minute": 64,
+        "is_home": true,
+        "player_in": "M. Nzola",
+        "added_time": null,
+        "player_out": "L. Beltrán",
+        "player_in_id": 1664,
+        "player_out_id": 936
+      },
+      {
+        "type": "substitution",
+        "minute": 62,
+        "is_home": false,
+        "player_in": "A. Sanabria",
+        "added_time": null,
+        "player_out": "P. Pellegri",
+        "player_in_id": 983,
+        "player_out_id": 27358
+      },
+      {
+        "type": "substitution",
+        "minute": 62,
+        "is_home": false,
+        "player_in": "K. Linetty",
+        "added_time": null,
+        "player_out": "S. Ricci",
+        "player_in_id": 6566,
+        "player_out_id": 1999
+      },
+      {
+        "type": "card",
+        "minute": 55,
+        "player": "S. Ricci",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 1999,
+        "added_time": null
+      },
+      {
+        "text": "HT",
+        "type": "period",
+        "minute": 45,
+        "is_live": false,
+        "away_score": 0,
+        "home_score": 0
+      },
+      {
+        "type": "injuryTime",
+        "length": 1,
+        "minute": 45
+      },
+      {
+        "type": "card",
+        "minute": 24,
+        "player": "C. Biraghi",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 3810,
+        "added_time": null
+      }
+    ]
+  },
+  "commentary": {
+    "event_id": 312920,
+    "status": "finished",
+    "has_play_by_play": false,
+    "commentary": [
+      {
+        "id": "275ba4d537711c8f",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Kick-off: Fiorentina vs Torino.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "4d818b0f44e2a5f0",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 27358,
+          "name": "P. Pellegri"
+        },
+        "related_player": null,
+        "text": "Attempt saved. P. Pellegri (Torino), header. xG 0.08.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "b3ccdd98dbad2e78",
+        "period": 1,
+        "minute": 6,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 4079,
+          "name": "I. Ilić"
+        },
+        "related_player": null,
+        "text": "Attempt missed. I. Ilić (Torino), left-footed shot from a free kick. xG 0.06.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d02a09359289a2d6",
+        "period": 1,
+        "minute": 19,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 544,
+          "name": "N. Milenković"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. N. Milenković (Fiorentina), right-footed shot from a set piece. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "14550b385fbc1013",
+        "period": 1,
+        "minute": 24,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 3810,
+          "name": "C. Biraghi"
+        },
+        "related_player": null,
+        "text": "Yellow card for C. Biraghi (Fiorentina) for foul.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "3a658bf9e0190471",
+        "period": 1,
+        "minute": 25,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 1845,
+          "name": "D. Zapata"
+        },
+        "related_player": null,
+        "text": "Attempt saved. D. Zapata (Torino), header from a set piece. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "dc8186cf78aa98f0",
+        "period": 1,
+        "minute": 36,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 29734,
+          "name": "A. Duncan"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Duncan (Fiorentina), left-footed shot from a set piece. xG 0.01.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "76c4fd69e1068caa",
+        "period": 1,
+        "minute": 37,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 1845,
+          "name": "D. Zapata"
+        },
+        "related_player": null,
+        "text": "Attempt missed. D. Zapata (Torino), right-footed shot. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "b72cba342def9117",
+        "period": 1,
+        "minute": 37,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 1848,
+          "name": "V. Lazaro"
+        },
+        "related_player": null,
+        "text": "Attempt saved. V. Lazaro (Torino), right-footed shot. xG 0.09.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "dce8888c188064f2",
+        "period": 1,
+        "minute": 42,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 24512,
+          "name": "G. Bonaventura"
+        },
+        "related_player": null,
+        "text": "Attempt missed. G. Bonaventura (Fiorentina), header. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "da9b95b85daed9a9",
+        "period": 1,
+        "minute": 43,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 2085,
+          "name": "J. Ikoné"
+        },
+        "related_player": null,
+        "text": "Attempt saved. J. Ikoné (Fiorentina), left-footed shot. xG 0.06.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ffddcfd30f870d8a",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "1 minute of added time.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8f22f83fcdb42d35",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Half-time. Fiorentina 0-0 Torino.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f4fc89adb0ae903e",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "The second half is under way.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "3b3053b5c5b999a7",
+        "period": 2,
+        "minute": 55,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 1999,
+          "name": "S. Ricci"
+        },
+        "related_player": null,
+        "text": "Yellow card for S. Ricci (Torino) for foul.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "368c1718f1c49925",
+        "period": 2,
+        "minute": 56,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1342,
+          "name": "C. Kouamé"
+        },
+        "related_player": null,
+        "text": "Attempt missed. C. Kouamé (Fiorentina), header from a set piece. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ad4ad4c44ba79490",
+        "period": 2,
+        "minute": 61,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 24512,
+          "name": "G. Bonaventura"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. G. Bonaventura (Fiorentina), left-footed shot from a set piece. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "25b2a523e7770302",
+        "period": 2,
+        "minute": 62,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 27358,
+          "name": "P. Pellegri"
+        },
+        "related_player": {
+          "id": 983,
+          "name": "A. Sanabria"
+        },
+        "text": "Substitution, Torino: A. Sanabria comes on for P. Pellegri.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "c599c1ce97623057",
+        "period": 2,
+        "minute": 62,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1999,
+          "name": "S. Ricci"
+        },
+        "related_player": {
+          "id": 6566,
+          "name": "K. Linetty"
+        },
+        "text": "Substitution, Torino: K. Linetty comes on for S. Ricci.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f243e572c4aa5ab7",
+        "period": 2,
+        "minute": 64,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 936,
+          "name": "L. Beltrán"
+        },
+        "related_player": {
+          "id": 1664,
+          "name": "M. Nzola"
+        },
+        "text": "Substitution, Fiorentina: M. Nzola comes on for L. Beltrán.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "7cdc4846f81e4dfa",
+        "period": 2,
+        "minute": 64,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 936,
+          "name": "L. Beltrán"
+        },
+        "related_player": null,
+        "text": "Attempt missed. L. Beltrán (Fiorentina), header from a set piece. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "fa8a7961b0842e73",
+        "period": 2,
+        "minute": 65,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 613,
+          "name": "Arthur"
+        },
+        "related_player": {
+          "id": 1327,
+          "name": "R. Mandragora"
+        },
+        "text": "Substitution, Fiorentina: R. Mandragora comes on for Arthur.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "0f35d657a0d942dc",
+        "period": 2,
+        "minute": 68,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 463,
+          "name": "M. Kayode"
+        },
+        "related_player": null,
+        "text": "Yellow card for M. Kayode (Fiorentina) for foul.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "5ceb3f815a568d88",
+        "period": 2,
+        "minute": 71,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 3810,
+          "name": "C. Biraghi"
+        },
+        "related_player": null,
+        "text": "Attempt saved. C. Biraghi (Fiorentina), right-footed shot. xG 0.01.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "4d6c9377cdfe1a5e",
+        "period": 2,
+        "minute": 75,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 1324,
+          "name": "L. Ranieri"
+        },
+        "related_player": null,
+        "text": "Yellow card for L. Ranieri (Fiorentina) for foul.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "1c886f45caa76ac1",
+        "period": 2,
+        "minute": 76,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 1835,
+          "name": "A. Tameze"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Tameze (Torino), header from a set piece. xG 0.05.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "9e1c1524856a6d67",
+        "period": 2,
+        "minute": 77,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 3810,
+          "name": "C. Biraghi"
+        },
+        "related_player": {
+          "id": 1329,
+          "name": "F. Parisi"
+        },
+        "text": "Substitution, Fiorentina: F. Parisi comes on for C. Biraghi.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "7a96577c00f616b9",
+        "period": 2,
+        "minute": 78,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1844,
+          "name": "N. Vlašić"
+        },
+        "related_player": {
+          "id": 119077,
+          "name": "K. Djidji"
+        },
+        "text": "Substitution, Torino: K. Djidji comes on for N. Vlašić.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "93b88d1724ea2e3a",
+        "period": 2,
+        "minute": 79,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1301,
+          "name": "R. Bellanova"
+        },
+        "related_player": {
+          "id": 2822,
+          "name": "M. Vojvoda"
+        },
+        "text": "Substitution, Torino: M. Vojvoda comes on for R. Bellanova.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d932789974fe5089",
+        "period": 2,
+        "minute": 82,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1327,
+          "name": "R. Mandragora"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. R. Mandragora (Fiorentina), left-footed shot from a corner. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "6b7b2e92a26a24b7",
+        "period": 2,
+        "minute": 83,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 1324,
+          "name": "L. Ranieri"
+        },
+        "related_player": {
+          "id": 463,
+          "name": "M. Kayode"
+        },
+        "text": "Goal! Fiorentina 1-0 Torino. L. Ranieri (Fiorentina) scores, assisted by M. Kayode.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "b7bf5a059640f925",
+        "period": 2,
+        "minute": 87,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 2085,
+          "name": "J. Ikoné"
+        },
+        "related_player": null,
+        "text": "Yellow card for J. Ikoné (Fiorentina) for time wasting.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "7746d251605634f6",
+        "period": 2,
+        "minute": 87,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1835,
+          "name": "A. Tameze"
+        },
+        "related_player": {
+          "id": 12997,
+          "name": "D. Seck"
+        },
+        "text": "Substitution, Torino: D. Seck comes on for A. Tameze.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "632cdafdc6480391",
+        "period": 2,
+        "minute": 88,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 24512,
+          "name": "G. Bonaventura"
+        },
+        "related_player": {
+          "id": 16871,
+          "name": "L. Martinez Quarta"
+        },
+        "text": "Substitution, Fiorentina: L. Martinez Quarta comes on for G. Bonaventura.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ac6833d46890395f",
+        "period": 2,
+        "minute": 88,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 2085,
+          "name": "J. Ikoné"
+        },
+        "related_player": {
+          "id": 1819,
+          "name": "R. Sottil"
+        },
+        "text": "Substitution, Fiorentina: R. Sottil comes on for J. Ikoné.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "3bb493d051773a61",
+        "period": 2,
+        "minute": 89,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 119077,
+          "name": "K. Djidji"
+        },
+        "related_player": null,
+        "text": "Yellow card for K. Djidji (Torino) for foul.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "a9471c79f80e7f78",
+        "period": 2,
+        "minute": 89,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1342,
+          "name": "C. Kouamé"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. C. Kouamé (Fiorentina), left-footed shot from a set piece. xG 0.03.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "c59411de02ec02d6",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1819,
+          "name": "R. Sottil"
+        },
+        "related_player": null,
+        "text": "Attempt missed. R. Sottil (Fiorentina), left-footed shot. xG 0.07.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d48cecdd027b4953",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "5 minutes of added time.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ca4c3daa465d6603",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Full-time. Fiorentina 1-0 Torino.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": true
+      }
+    ]
+  },
+  "heatmaps": {
+    "event_id": 312920,
+    "count": 0,
+    "heatmaps": []
+  },
+  "availability": {
+    "event_id": 312920,
+    "status": "finished",
+    "lineup_status": "confirmed",
+    "available": {
+      "stats": true,
+      "lineups": true,
+      "incidents": true,
+      "shotmap": true,
+      "xg": true,
+      "momentum": true,
+      "average_positions": true,
+      "player_stats": true,
+      "prediction": false,
+      "broadcasts": false
+    },
+    "stat_keys": [
+      "accurate_passes",
+      "aerial_duels",
+      "ball_possession",
+      "big_chances",
+      "big_chances_missed",
+      "big_chances_scored",
+      "blocked_shots",
+      "clearances",
+      "corner_kicks",
+      "crosses",
+      "dispossessed",
+      "dribbles",
+      "duels",
+      "expected_goals",
+      "expected_goals_on_target",
+      "final_third_entries",
+      "fouled_in_final_third",
+      "fouls",
+      "free_kicks",
+      "goal_kicks",
+      "goalkeeper_saves",
+      "goals_prevented",
+      "ground_duels",
+      "interceptions",
+      "long_balls",
+      "offsides",
+      "pass_accuracy_pct",
+      "passes",
+      "recoveries",
+      "red_cards",
+      "shots_inside_box",
+      "shots_off_target",
+      "shots_on_target",
+      "shots_outside_box",
+      "tackles",
+      "tackles_won",
+      "through_balls",
+      "throw_ins",
+      "total_saves",
+      "total_shots",
+      "total_tackles",
+      "xg",
+      "yellow_cards"
+    ]
+  },
+  "route_status": {
+    "incidents": "http_ok",
+    "commentary": "http_ok",
+    "heatmaps": "http_ok",
+    "availability": "http_ok"
+  },
+  "event_detail": {
+    "id": 312920,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 68,
+    "home_team": "Fiorentina",
+    "away_team_id": 78,
+    "away_team": "Torino",
+    "home_coach_id": null,
+    "away_coach_id": null,
+    "home_coach": null,
+    "away_coach": null,
+    "referee_id": null,
+    "venue_id": 68,
+    "event_date": "2023-12-29T17:30:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 18,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 18",
+    "period": "",
+    "current_minute": 95,
+    "period_started_at": null,
+    "home_score": 1,
+    "away_score": 0,
+    "home_score_ht": 0,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "websocket_plus": false,
+  "live_websocket": false,
+  "data_quality_note": "Incidents/commentary are event timelines. Heatmaps are player touch coordinates only. They must not be interpreted as pass or ball-recovery action coordinates."
+}

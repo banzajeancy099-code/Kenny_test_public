@@ -1,0 +1,1399 @@
+{
+  "collection_status": "experimental_raw_capture",
+  "source": "Bzzoiro Football API v2",
+  "event_id": 313049,
+  "season": "2023-24",
+  "collected_at_utc": "2026-12-24T20:57:07.165583+00:00",
+  "fixture": {
+    "id": 313049,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 77,
+    "home_team": "Inter",
+    "away_team_id": 1276,
+    "away_team": "Empoli",
+    "home_coach_id": 439,
+    "away_coach_id": 5320,
+    "home_coach": {
+      "id": 439,
+      "name": "Cristian Chivu",
+      "short_name": "C. Chivu",
+      "country": "Romania",
+      "tactical_profile": "attacking",
+      "preferred_formation": "3-5-2",
+      "pressing_intensity": 0.454,
+      "defensive_line": "high",
+      "top_styles": [
+        "tiki_taka",
+        "ball_dominant"
+      ]
+    },
+    "away_coach": {
+      "id": 5320,
+      "name": "Lorenzo Tonelli",
+      "short_name": "L. Tonelli",
+      "country": "Italy",
+      "tactical_profile": "defensive",
+      "preferred_formation": "3-4-2-1",
+      "pressing_intensity": 0.29,
+      "defensive_line": "mid",
+      "top_styles": [
+        "terrorist_fb",
+        "park_the_bus"
+      ]
+    },
+    "referee_id": 2280,
+    "venue_id": 63,
+    "event_date": "2024-04-01T18:45:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 30,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 30",
+    "period": "",
+    "current_minute": 94,
+    "period_started_at": null,
+    "home_score": 2,
+    "away_score": 0,
+    "home_score_ht": 1,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "incidents": {
+    "event_id": 313049,
+    "incidents": [
+      {
+        "text": "FT",
+        "type": "period",
+        "minute": 90,
+        "is_live": false,
+        "away_score": 0,
+        "home_score": 2
+      },
+      {
+        "type": "injuryTime",
+        "length": 4,
+        "minute": 90
+      },
+      {
+        "type": "card",
+        "minute": 89,
+        "player": "L. Cacace",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 6946,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 84,
+        "is_home": true,
+        "player_in": "D. Frattesi",
+        "added_time": null,
+        "player_out": "H. Mkhitaryan",
+        "player_in_id": 1699,
+        "player_out_id": 1700
+      },
+      {
+        "type": "substitution",
+        "minute": 82,
+        "is_home": false,
+        "player_in": "M. Destro",
+        "added_time": null,
+        "player_out": "M. Niang",
+        "player_in_id": 119027,
+        "player_out_id": 6756
+      },
+      {
+        "type": "substitution",
+        "minute": 82,
+        "is_home": false,
+        "player_in": "M. Cancellieri",
+        "added_time": null,
+        "player_out": "E. Gyasi",
+        "player_in_id": 4452,
+        "player_out_id": 28708
+      },
+      {
+        "type": "goal",
+        "assist": "D. Dumfries",
+        "minute": 81,
+        "player": "A. Sánchez",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 1558,
+        "added_time": null,
+        "away_score": 0,
+        "home_score": 2
+      },
+      {
+        "type": "substitution",
+        "minute": 77,
+        "is_home": true,
+        "player_in": "A. Sánchez",
+        "added_time": null,
+        "player_out": "L. Martínez",
+        "player_in_id": 1558,
+        "player_out_id": 1687
+      },
+      {
+        "type": "substitution",
+        "minute": 77,
+        "is_home": true,
+        "player_in": "D. Dumfries",
+        "added_time": null,
+        "player_out": "A. Bastoni",
+        "player_in_id": 3981,
+        "player_out_id": 1681
+      },
+      {
+        "type": "substitution",
+        "minute": 73,
+        "is_home": false,
+        "player_in": "J. Fazzini",
+        "added_time": null,
+        "player_out": "S. Bastoni",
+        "player_in_id": 3893,
+        "player_out_id": 27058
+      },
+      {
+        "type": "substitution",
+        "minute": 73,
+        "is_home": false,
+        "player_in": "L. Cacace",
+        "added_time": null,
+        "player_out": "G. Pezzella",
+        "player_in_id": 6946,
+        "player_out_id": 978
+      },
+      {
+        "type": "substitution",
+        "minute": 69,
+        "is_home": true,
+        "player_in": "C. Augusto",
+        "added_time": null,
+        "player_out": "F. Dimarco",
+        "player_in_id": 1693,
+        "player_out_id": 1686
+      },
+      {
+        "type": "substitution",
+        "minute": 69,
+        "is_home": true,
+        "player_in": "K. Asllani",
+        "added_time": null,
+        "player_out": "H. Çalhanoğlu",
+        "player_in_id": 1840,
+        "player_out_id": 1684
+      },
+      {
+        "type": "card",
+        "minute": 65,
+        "player": "N. Cambiaghi",
+        "reason": "Argument",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 958,
+        "added_time": null
+      },
+      {
+        "text": "HT",
+        "type": "period",
+        "minute": 45,
+        "is_live": false,
+        "away_score": 0,
+        "home_score": 1
+      },
+      {
+        "type": "goal",
+        "assist": "A. Bastoni",
+        "minute": 5,
+        "player": "F. Dimarco",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 1686,
+        "added_time": null,
+        "away_score": 0,
+        "home_score": 1
+      }
+    ]
+  },
+  "commentary": {
+    "event_id": 313049,
+    "status": "finished",
+    "has_play_by_play": false,
+    "commentary": [
+      {
+        "id": "275ba4d537711c8f",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Kick-off: Inter vs Empoli.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "e0859e1a3b83450d",
+        "period": 1,
+        "minute": 4,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 1687,
+          "name": "L. Martínez"
+        },
+        "related_player": null,
+        "text": "Attempt saved. L. Martínez (Inter), header. xG 0.29.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ec69a654e5347176",
+        "period": 1,
+        "minute": 5,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 1686,
+          "name": "F. Dimarco"
+        },
+        "related_player": {
+          "id": 1681,
+          "name": "A. Bastoni"
+        },
+        "text": "Goal! Inter 1-0 Empoli. F. Dimarco (Inter) scores, assisted by A. Bastoni.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "6f2cb83968513ebc",
+        "period": 1,
+        "minute": 11,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 29497,
+          "name": "S. Żurkowski"
+        },
+        "related_player": null,
+        "text": "Attempt missed. S. Żurkowski (Empoli), left-footed shot. xG 0.03.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ec1d43f3d4a2ccb5",
+        "period": 1,
+        "minute": 14,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 29497,
+          "name": "S. Żurkowski"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. S. Żurkowski (Empoli), header. xG 0.10.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "b4de1385c79e4605",
+        "period": 1,
+        "minute": 17,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 6756,
+          "name": "M. Niang"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. M. Niang (Empoli), right-footed shot. xG 0.06.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "da7469d99c5b1d2f",
+        "period": 1,
+        "minute": 19,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 1681,
+          "name": "A. Bastoni"
+        },
+        "related_player": null,
+        "text": "Attempt saved. A. Bastoni (Inter), left-footed shot. xG 0.04.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "5db9838aa38ff9be",
+        "period": 1,
+        "minute": 22,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 6756,
+          "name": "M. Niang"
+        },
+        "related_player": null,
+        "text": "Attempt saved. M. Niang (Empoli), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "229cd9943305dce1",
+        "period": 1,
+        "minute": 23,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 1687,
+          "name": "L. Martínez"
+        },
+        "related_player": null,
+        "text": "Attempt saved. L. Martínez (Inter), left-footed shot. xG 0.07.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "80521522e477bfad",
+        "period": 1,
+        "minute": 27,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 11160,
+          "name": "R. Marin"
+        },
+        "related_player": null,
+        "text": "Attempt saved. R. Marin (Empoli), right-footed shot. xG 0.03.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "aae80c30bd1c7a37",
+        "period": 1,
+        "minute": 31,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 6756,
+          "name": "M. Niang"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Niang (Empoli), header. xG 0.07.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "84bb45224a93a06a",
+        "period": 1,
+        "minute": 37,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1700,
+          "name": "H. Mkhitaryan"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. H. Mkhitaryan (Inter), left-footed shot. xG 0.06.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "bff4d26ea7be3505",
+        "period": 1,
+        "minute": 40,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 958,
+          "name": "N. Cambiaghi"
+        },
+        "related_player": null,
+        "text": "Attempt saved. N. Cambiaghi (Empoli), right-footed shot from a set piece. xG 0.01.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "b3ab11b03e780aa5",
+        "period": 1,
+        "minute": 41,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 6756,
+          "name": "M. Niang"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. M. Niang (Empoli), right-footed shot on the counter. xG 0.03.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "061cbc4948241e2e",
+        "period": 1,
+        "minute": 44,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1684,
+          "name": "H. Çalhanoğlu"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. H. Çalhanoğlu (Inter), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "21f464c6cd590046",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1680,
+          "name": "F. Acerbi"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. F. Acerbi (Inter), right-footed shot from a corner. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8f22f83fcdb42d35",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Half-time. Inter 1-0 Empoli.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f4fc89adb0ae903e",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "The second half is under way.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "5c77304d7dda9b87",
+        "period": 2,
+        "minute": 51,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 2201,
+          "name": "S. Luperto"
+        },
+        "related_player": null,
+        "text": "Attempt missed. S. Luperto (Empoli), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "af9ebd7f3264c6a4",
+        "period": 2,
+        "minute": 52,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1683,
+          "name": "N. Barella"
+        },
+        "related_player": null,
+        "text": "Attempt missed. N. Barella (Inter), right-footed shot. xG 0.15.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d7dfdf68938f0231",
+        "period": 2,
+        "minute": 54,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1924,
+          "name": "B. Pavard"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. B. Pavard (Inter), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "4b1ef5c2be3a82cc",
+        "period": 2,
+        "minute": 56,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1688,
+          "name": "M. Thuram"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. M. Thuram (Inter), header. xG 0.09.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "07f3e4308cce8285",
+        "period": 2,
+        "minute": 58,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1700,
+          "name": "H. Mkhitaryan"
+        },
+        "related_player": null,
+        "text": "Attempt missed. H. Mkhitaryan (Inter), right-footed shot. xG 0.10.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "06afe3df7f3490c3",
+        "period": 2,
+        "minute": 61,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1684,
+          "name": "H. Çalhanoğlu"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. H. Çalhanoğlu (Inter), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "6e660aff987f6021",
+        "period": 2,
+        "minute": 62,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 27058,
+          "name": "S. Bastoni"
+        },
+        "related_player": null,
+        "text": "Attempt missed. S. Bastoni (Empoli), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "3bc04fd2091a5ca2",
+        "period": 2,
+        "minute": 65,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 958,
+          "name": "N. Cambiaghi"
+        },
+        "related_player": null,
+        "text": "Yellow card for N. Cambiaghi (Empoli) for argument.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ef0d958b74a291c6",
+        "period": 2,
+        "minute": 65,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1924,
+          "name": "B. Pavard"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. B. Pavard (Inter), right-footed shot. xG 0.06.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "6d8be8458d5d32cb",
+        "period": 2,
+        "minute": 67,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1686,
+          "name": "F. Dimarco"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. F. Dimarco (Inter), left-footed shot. xG 0.05.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "2f29ac00c13cd891",
+        "period": 2,
+        "minute": 67,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 958,
+          "name": "N. Cambiaghi"
+        },
+        "related_player": null,
+        "text": "Attempt missed. N. Cambiaghi (Empoli), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "3a1dce73488da1c9",
+        "period": 2,
+        "minute": 69,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1686,
+          "name": "F. Dimarco"
+        },
+        "related_player": {
+          "id": 1693,
+          "name": "C. Augusto"
+        },
+        "text": "Substitution, Inter: C. Augusto comes on for F. Dimarco.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "b1def6af6b0adeb0",
+        "period": 2,
+        "minute": 69,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1684,
+          "name": "H. Çalhanoğlu"
+        },
+        "related_player": {
+          "id": 1840,
+          "name": "K. Asllani"
+        },
+        "text": "Substitution, Inter: K. Asllani comes on for H. Çalhanoğlu.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "014115204fc3ef62",
+        "period": 2,
+        "minute": 71,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 1687,
+          "name": "L. Martínez"
+        },
+        "related_player": null,
+        "text": "Attempt saved. L. Martínez (Inter), right-footed shot. xG 0.05.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "e6e82fe2d7ddd0c5",
+        "period": 2,
+        "minute": 73,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 27058,
+          "name": "S. Bastoni"
+        },
+        "related_player": {
+          "id": 3893,
+          "name": "J. Fazzini"
+        },
+        "text": "Substitution, Empoli: J. Fazzini comes on for S. Bastoni.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "11d7a3e262512826",
+        "period": 2,
+        "minute": 73,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 978,
+          "name": "G. Pezzella"
+        },
+        "related_player": {
+          "id": 6946,
+          "name": "L. Cacace"
+        },
+        "text": "Substitution, Empoli: L. Cacace comes on for G. Pezzella.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "b4952829567386f9",
+        "period": 2,
+        "minute": 76,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 6946,
+          "name": "L. Cacace"
+        },
+        "related_player": null,
+        "text": "Attempt missed. L. Cacace (Empoli), right-footed shot from a corner. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "e0ed15b06d21d352",
+        "period": 2,
+        "minute": 77,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1687,
+          "name": "L. Martínez"
+        },
+        "related_player": {
+          "id": 1558,
+          "name": "A. Sánchez"
+        },
+        "text": "Substitution, Inter: A. Sánchez comes on for L. Martínez.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "37ff0853daf7d27d",
+        "period": 2,
+        "minute": 77,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1681,
+          "name": "A. Bastoni"
+        },
+        "related_player": {
+          "id": 3981,
+          "name": "D. Dumfries"
+        },
+        "text": "Substitution, Inter: D. Dumfries comes on for A. Bastoni.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "13fb939868694a26",
+        "period": 2,
+        "minute": 79,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 1840,
+          "name": "K. Asllani"
+        },
+        "related_player": null,
+        "text": "Attempt saved. K. Asllani (Inter), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "3115678c064f6e7c",
+        "period": 2,
+        "minute": 81,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 1558,
+          "name": "A. Sánchez"
+        },
+        "related_player": {
+          "id": null,
+          "name": "D. Dumfries"
+        },
+        "text": "Goal! Inter 2-0 Empoli. A. Sánchez (Inter) scores, assisted by D. Dumfries.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "3d2324fcb1bcf783",
+        "period": 2,
+        "minute": 81,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1924,
+          "name": "B. Pavard"
+        },
+        "related_player": null,
+        "text": "Attempt missed. B. Pavard (Inter), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "2bab5fd75d000ec7",
+        "period": 2,
+        "minute": 82,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 6756,
+          "name": "M. Niang"
+        },
+        "related_player": {
+          "id": 119027,
+          "name": "M. Destro"
+        },
+        "text": "Substitution, Empoli: M. Destro comes on for M. Niang.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "5f777a2a6762c1f3",
+        "period": 2,
+        "minute": 82,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 28708,
+          "name": "E. Gyasi"
+        },
+        "related_player": {
+          "id": 4452,
+          "name": "M. Cancellieri"
+        },
+        "text": "Substitution, Empoli: M. Cancellieri comes on for E. Gyasi.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "2acf25cec38fa93d",
+        "period": 2,
+        "minute": 84,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1700,
+          "name": "H. Mkhitaryan"
+        },
+        "related_player": {
+          "id": 1699,
+          "name": "D. Frattesi"
+        },
+        "text": "Substitution, Inter: D. Frattesi comes on for H. Mkhitaryan.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f43e6b362588b775",
+        "period": 2,
+        "minute": 86,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 3893,
+          "name": "J. Fazzini"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. J. Fazzini (Empoli), header from a corner. xG 0.05.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "04f6bb73211a82fd",
+        "period": 2,
+        "minute": 86,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 3893,
+          "name": "J. Fazzini"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. J. Fazzini (Empoli), right-footed shot from a set piece. xG 0.02.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "113c44cbd72f5756",
+        "period": 2,
+        "minute": 89,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 6946,
+          "name": "L. Cacace"
+        },
+        "related_player": null,
+        "text": "Yellow card for L. Cacace (Empoli) for foul.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d48cecdd027b4953",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "4 minutes of added time.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "7b00d77683001dac",
+        "period": 2,
+        "minute": 90,
+        "added_time": 4,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1699,
+          "name": "D. Frattesi"
+        },
+        "related_player": null,
+        "text": "Attempt missed. D. Frattesi (Inter), left-footed shot. xG 0.13.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ca4c3daa465d6603",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Full-time. Inter 2-0 Empoli.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": true
+      }
+    ]
+  },
+  "heatmaps": {
+    "event_id": 313049,
+    "count": 0,
+    "heatmaps": []
+  },
+  "availability": {
+    "event_id": 313049,
+    "status": "finished",
+    "lineup_status": "confirmed",
+    "available": {
+      "stats": true,
+      "lineups": true,
+      "incidents": true,
+      "shotmap": true,
+      "xg": true,
+      "momentum": true,
+      "average_positions": true,
+      "player_stats": true,
+      "prediction": false,
+      "broadcasts": false
+    },
+    "stat_keys": [
+      "accurate_passes",
+      "aerial_duels",
+      "ball_possession",
+      "big_chances",
+      "big_chances_missed",
+      "big_chances_scored",
+      "blocked_shots",
+      "clearances",
+      "corner_kicks",
+      "crosses",
+      "dispossessed",
+      "dribbles",
+      "duels",
+      "expected_goals",
+      "expected_goals_on_target",
+      "final_third_entries",
+      "fouled_in_final_third",
+      "fouls",
+      "free_kicks",
+      "goal_kicks",
+      "goalkeeper_saves",
+      "goals_prevented",
+      "ground_duels",
+      "hit_woodwork",
+      "interceptions",
+      "long_balls",
+      "offsides",
+      "pass_accuracy_pct",
+      "passes",
+      "recoveries",
+      "red_cards",
+      "shots_inside_box",
+      "shots_off_target",
+      "shots_on_target",
+      "shots_outside_box",
+      "tackles",
+      "tackles_won",
+      "through_balls",
+      "throw_ins",
+      "total_saves",
+      "total_shots",
+      "total_tackles",
+      "xg",
+      "yellow_cards"
+    ]
+  },
+  "route_status": {
+    "incidents": "http_ok",
+    "commentary": "http_ok",
+    "heatmaps": "http_ok",
+    "availability": "http_ok"
+  },
+  "event_detail": {
+    "id": 313049,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 77,
+    "home_team": "Inter",
+    "away_team_id": 1276,
+    "away_team": "Empoli",
+    "home_coach_id": 439,
+    "away_coach_id": 5320,
+    "home_coach": {
+      "id": 439,
+      "name": "Cristian Chivu",
+      "short_name": "C. Chivu",
+      "country": "Romania",
+      "tactical_profile": "attacking",
+      "preferred_formation": "3-5-2",
+      "pressing_intensity": 0.454,
+      "defensive_line": "high",
+      "top_styles": [
+        "tiki_taka",
+        "ball_dominant"
+      ]
+    },
+    "away_coach": {
+      "id": 5320,
+      "name": "Lorenzo Tonelli",
+      "short_name": "L. Tonelli",
+      "country": "Italy",
+      "tactical_profile": "defensive",
+      "preferred_formation": "3-4-2-1",
+      "pressing_intensity": 0.29,
+      "defensive_line": "mid",
+      "top_styles": [
+        "terrorist_fb",
+        "park_the_bus"
+      ]
+    },
+    "referee_id": 2280,
+    "venue_id": 63,
+    "event_date": "2024-04-01T18:45:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 30,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 30",
+    "period": "",
+    "current_minute": 94,
+    "period_started_at": null,
+    "home_score": 2,
+    "away_score": 0,
+    "home_score_ht": 1,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "websocket_plus": false,
+  "live_websocket": false,
+  "data_quality_note": "Incidents/commentary are event timelines. Heatmaps are player touch coordinates only. They must not be interpreted as pass or ball-recovery action coordinates."
+}

@@ -1,0 +1,1384 @@
+{
+  "collection_status": "experimental_raw_capture",
+  "source": "Bzzoiro Football API v2",
+  "event_id": 313050,
+  "season": "2023-24",
+  "collected_at_utc": "2026-12-24T20:57:11.784448+00:00",
+  "fixture": {
+    "id": 313050,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 1284,
+    "home_team": "Salernitana",
+    "away_team_id": 61,
+    "away_team": "Sassuolo",
+    "home_coach_id": 4677,
+    "away_coach_id": 419,
+    "home_coach": {
+      "id": 4677,
+      "name": "Vito di Bari",
+      "short_name": "V. d. Bari",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-4-2-1",
+      "pressing_intensity": 0.465,
+      "defensive_line": "high",
+      "top_styles": [
+        "cross_pray",
+        "wing_play"
+      ]
+    },
+    "away_coach": {
+      "id": 419,
+      "name": "Roberto D'Aversa",
+      "short_name": "R. D'Aversa",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-5-2",
+      "pressing_intensity": 0.371,
+      "defensive_line": "high",
+      "top_styles": [
+        "chaos_ball",
+        "terrorist_fb"
+      ]
+    },
+    "referee_id": 1763,
+    "venue_id": 749,
+    "event_date": "2024-04-05T18:45:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 31,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 31",
+    "period": "",
+    "current_minute": 95,
+    "period_started_at": null,
+    "home_score": 2,
+    "away_score": 2,
+    "home_score_ht": 0,
+    "away_score_ht": 2,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "incidents": {
+    "event_id": 313050,
+    "incidents": [
+      {
+        "text": "FT",
+        "type": "period",
+        "minute": 90,
+        "is_live": false,
+        "away_score": 2,
+        "home_score": 2
+      },
+      {
+        "type": "card",
+        "minute": 90,
+        "player": "E. Vignato",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 11591,
+        "added_time": 7
+      },
+      {
+        "type": "substitution",
+        "minute": 90,
+        "is_home": false,
+        "player_in": "M. Viti",
+        "added_time": 3,
+        "player_out": "G. Defrel",
+        "player_in_id": 1339,
+        "player_out_id": 39196
+      },
+      {
+        "type": "card",
+        "minute": 90,
+        "player": "U. Račić",
+        "reason": "Argument",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 10684,
+        "added_time": 1
+      },
+      {
+        "type": "goal",
+        "assist": "A. Zanoli",
+        "minute": 90,
+        "player": "G. Maggiore",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 46983,
+        "added_time": 1,
+        "away_score": 2,
+        "home_score": 2
+      },
+      {
+        "type": "injuryTime",
+        "length": 5,
+        "minute": 90
+      },
+      {
+        "type": "substitution",
+        "minute": 85,
+        "is_home": true,
+        "player_in": "Simy",
+        "added_time": null,
+        "player_out": "N. Pierozzi",
+        "player_in_id": 116368,
+        "player_out_id": 28712
+      },
+      {
+        "type": "card",
+        "minute": 82,
+        "player": "M. Kumbulla",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 2654,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 77,
+        "is_home": true,
+        "player_in": "E. Vignato",
+        "added_time": null,
+        "player_out": "L. Tchaouna",
+        "player_in_id": 11591,
+        "player_out_id": 407
+      },
+      {
+        "type": "substitution",
+        "minute": 77,
+        "is_home": true,
+        "player_in": "J. Boateng",
+        "added_time": null,
+        "player_out": "K. Manolas",
+        "player_in_id": 116056,
+        "player_out_id": 119259
+      },
+      {
+        "type": "substitution",
+        "minute": 73,
+        "is_home": false,
+        "player_in": "U. Račić",
+        "added_time": null,
+        "player_out": "K. Thorstvedt",
+        "player_in_id": 10684,
+        "player_out_id": 2850
+      },
+      {
+        "type": "substitution",
+        "minute": 73,
+        "is_home": false,
+        "player_in": "M. Henrique",
+        "added_time": null,
+        "player_out": "N. Bajrami",
+        "player_in_id": 1874,
+        "player_out_id": 6793
+      },
+      {
+        "type": "card",
+        "minute": 72,
+        "player": "L. Pirola",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 3479,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 69,
+        "is_home": false,
+        "player_in": "M. Kumbulla",
+        "added_time": null,
+        "player_out": "M. Erlić",
+        "player_in_id": 2654,
+        "player_out_id": 3243
+      },
+      {
+        "type": "card",
+        "minute": 67,
+        "player": "A. Laurienté",
+        "reason": "Argument",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 2853,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 64,
+        "is_home": true,
+        "player_in": "S. Weissman",
+        "added_time": null,
+        "player_out": "C. Ikwuemesi",
+        "player_in_id": 30354,
+        "player_out_id": 7214
+      },
+      {
+        "type": "card",
+        "minute": 62,
+        "player": "G. Maggiore",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 46983,
+        "added_time": null
+      },
+      {
+        "type": "goal",
+        "minute": 52,
+        "player": "A. Candreva",
+        "is_home": true,
+        "goal_type": "penalty",
+        "player_id": 119116,
+        "added_time": null,
+        "away_score": 2,
+        "home_score": 1
+      },
+      {
+        "type": "substitution",
+        "minute": 46,
+        "is_home": true,
+        "player_in": "A. Zanoli",
+        "added_time": null,
+        "player_out": "I. Gomis",
+        "player_in_id": 2566,
+        "player_out_id": 79518
+      },
+      {
+        "text": "HT",
+        "type": "period",
+        "minute": 45,
+        "is_live": false,
+        "away_score": 2,
+        "home_score": 0
+      },
+      {
+        "type": "injuryTime",
+        "length": 1,
+        "minute": 45
+      },
+      {
+        "type": "goal",
+        "assist": "A. Pinamonti",
+        "minute": 44,
+        "player": "N. Bajrami",
+        "is_home": false,
+        "goal_type": "regular",
+        "player_id": 6793,
+        "added_time": null,
+        "away_score": 2,
+        "home_score": 0
+      },
+      {
+        "type": "goal",
+        "assist": "N. Bajrami",
+        "minute": 37,
+        "player": "A. Laurienté",
+        "is_home": false,
+        "goal_type": "regular",
+        "player_id": 2853,
+        "added_time": null,
+        "away_score": 1,
+        "home_score": 0
+      },
+      {
+        "type": "varDecision",
+        "minute": 29,
+        "player": "A. Pinamonti",
+        "is_home": false,
+        "decision": "goalAwarded",
+        "confirmed": false,
+        "player_id": 2852,
+        "added_time": null
+      },
+      {
+        "type": "card",
+        "minute": 26,
+        "player": "N. Pierozzi",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 28712,
+        "added_time": null
+      }
+    ]
+  },
+  "commentary": {
+    "event_id": 313050,
+    "status": "finished",
+    "has_play_by_play": false,
+    "commentary": [
+      {
+        "id": "275ba4d537711c8f",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Kick-off: Salernitana vs Sassuolo.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "eee3f2e40648c600",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 407,
+          "name": "L. Tchaouna"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. L. Tchaouna (Salernitana), left-footed shot. xG 0.01.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "b40c5e0056f9c809",
+        "period": 1,
+        "minute": 25,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 116373,
+          "name": "G. M. Ferrari"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. G. M. Ferrari (Sassuolo), header from a set piece. xG 0.06.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "270b9830cae7564d",
+        "period": 1,
+        "minute": 26,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 28712,
+          "name": "N. Pierozzi"
+        },
+        "related_player": null,
+        "text": "Yellow card for N. Pierozzi (Salernitana) for foul.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8ae0794e022a3aaf",
+        "period": 1,
+        "minute": 29,
+        "added_time": null,
+        "second": null,
+        "type": "var",
+        "team": "away",
+        "player": {
+          "id": 2852,
+          "name": "A. Pinamonti"
+        },
+        "related_player": null,
+        "text": "VAR check complete: the goal for Sassuolo stands.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "a69f8d56bffeca71",
+        "period": 1,
+        "minute": 33,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 2852,
+          "name": "A. Pinamonti"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Pinamonti (Sassuolo), right-footed shot. xG 0.13.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "9876704da4599d62",
+        "period": 1,
+        "minute": 35,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1814,
+          "name": "L. Coulibaly"
+        },
+        "related_player": null,
+        "text": "Attempt missed. L. Coulibaly (Salernitana), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "86c87596b2b0d5d5",
+        "period": 1,
+        "minute": 37,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "away",
+        "player": {
+          "id": 2853,
+          "name": "A. Laurienté"
+        },
+        "related_player": {
+          "id": 6793,
+          "name": "N. Bajrami"
+        },
+        "text": "Goal! Salernitana 0-1 Sassuolo. A. Laurienté (Sassuolo) scores, assisted by N. Bajrami.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "00af83b95eda4f2e",
+        "period": 1,
+        "minute": 40,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 2852,
+          "name": "A. Pinamonti"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. A. Pinamonti (Sassuolo), right-footed shot. xG 0.15.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "a2bb1305ae2a0269",
+        "period": 1,
+        "minute": 42,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 2853,
+          "name": "A. Laurienté"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. A. Laurienté (Sassuolo), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "338e27b91edef38e",
+        "period": 1,
+        "minute": 44,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "away",
+        "player": {
+          "id": 6793,
+          "name": "N. Bajrami"
+        },
+        "related_player": {
+          "id": 2852,
+          "name": "A. Pinamonti"
+        },
+        "text": "Goal! Salernitana 0-2 Sassuolo. N. Bajrami (Sassuolo) scores, assisted by A. Pinamonti.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": true
+      },
+      {
+        "id": "ffddcfd30f870d8a",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "1 minute of added time.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "8f22f83fcdb42d35",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Half-time. Salernitana 0-2 Sassuolo.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "f4fc89adb0ae903e",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "The second half is under way.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "b39272587ea887fd",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 79518,
+          "name": "I. Gomis"
+        },
+        "related_player": {
+          "id": 2566,
+          "name": "A. Zanoli"
+        },
+        "text": "Substitution, Salernitana: A. Zanoli comes on for I. Gomis.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "7f4ae58db346b041",
+        "period": 2,
+        "minute": 47,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 2853,
+          "name": "A. Laurienté"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Laurienté (Sassuolo), right-footed shot from a corner. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "242da7a7300a3c9a",
+        "period": 2,
+        "minute": 47,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 2852,
+          "name": "A. Pinamonti"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. A. Pinamonti (Sassuolo), right-footed shot. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "4e8b979d97689a87",
+        "period": 2,
+        "minute": 52,
+        "added_time": null,
+        "second": null,
+        "type": "penalty_goal",
+        "team": "home",
+        "player": {
+          "id": 119116,
+          "name": "A. Candreva"
+        },
+        "related_player": null,
+        "text": "Goal! Salernitana 1-2 Sassuolo. A. Candreva (Salernitana) converts the penalty.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": true
+      },
+      {
+        "id": "0be13b27bf3e5eed",
+        "period": 2,
+        "minute": 55,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 2853,
+          "name": "A. Laurienté"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Laurienté (Sassuolo), left-footed shot. xG 0.16.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "ab286da18062431b",
+        "period": 2,
+        "minute": 55,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 2853,
+          "name": "A. Laurienté"
+        },
+        "related_player": null,
+        "text": "Attempt saved. A. Laurienté (Sassuolo), right-footed shot. xG 0.13.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "fc5ca193b7b606ef",
+        "period": 2,
+        "minute": 62,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 46983,
+          "name": "G. Maggiore"
+        },
+        "related_player": null,
+        "text": "Yellow card for G. Maggiore (Salernitana) for foul.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "aa118463ca369e81",
+        "period": 2,
+        "minute": 62,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 116373,
+          "name": "G. M. Ferrari"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. G. M. Ferrari (Sassuolo), header from a corner. xG 0.03.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "f62b1a8767a915d8",
+        "period": 2,
+        "minute": 64,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 7214,
+          "name": "C. Ikwuemesi"
+        },
+        "related_player": {
+          "id": 30354,
+          "name": "S. Weissman"
+        },
+        "text": "Substitution, Salernitana: S. Weissman comes on for C. Ikwuemesi.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "c6bfef00618b47df",
+        "period": 2,
+        "minute": 66,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 39196,
+          "name": "G. Defrel"
+        },
+        "related_player": null,
+        "text": "Attempt missed. G. Defrel (Sassuolo), left-footed shot. xG 0.03.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "cfc8ae6d16fcf931",
+        "period": 2,
+        "minute": 67,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 2853,
+          "name": "A. Laurienté"
+        },
+        "related_player": null,
+        "text": "Yellow card for A. Laurienté (Sassuolo) for argument.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "8b218ca77b1d64c2",
+        "period": 2,
+        "minute": 69,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 3243,
+          "name": "M. Erlić"
+        },
+        "related_player": {
+          "id": 2654,
+          "name": "M. Kumbulla"
+        },
+        "text": "Substitution, Sassuolo: M. Kumbulla comes on for M. Erlić.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "fb8cfca4f1611af4",
+        "period": 2,
+        "minute": 72,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 3479,
+          "name": "L. Pirola"
+        },
+        "related_player": null,
+        "text": "Yellow card for L. Pirola (Salernitana) for foul.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "e8fc32f810e1c682",
+        "period": 2,
+        "minute": 73,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2850,
+          "name": "K. Thorstvedt"
+        },
+        "related_player": {
+          "id": 10684,
+          "name": "U. Račić"
+        },
+        "text": "Substitution, Sassuolo: U. Račić comes on for K. Thorstvedt.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "2a66bc3deb0de89b",
+        "period": 2,
+        "minute": 73,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 6793,
+          "name": "N. Bajrami"
+        },
+        "related_player": {
+          "id": 1874,
+          "name": "M. Henrique"
+        },
+        "text": "Substitution, Sassuolo: M. Henrique comes on for N. Bajrami.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "b2dd540e012ab35a",
+        "period": 2,
+        "minute": 77,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 407,
+          "name": "L. Tchaouna"
+        },
+        "related_player": {
+          "id": 11591,
+          "name": "E. Vignato"
+        },
+        "text": "Substitution, Salernitana: E. Vignato comes on for L. Tchaouna.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "c4f2155dfc5a6b4a",
+        "period": 2,
+        "minute": 77,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 119259,
+          "name": "K. Manolas"
+        },
+        "related_player": {
+          "id": 116056,
+          "name": "J. Boateng"
+        },
+        "text": "Substitution, Salernitana: J. Boateng comes on for K. Manolas.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "ce978b805e219745",
+        "period": 2,
+        "minute": 79,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 2853,
+          "name": "A. Laurienté"
+        },
+        "related_player": null,
+        "text": "Attempt saved. A. Laurienté (Sassuolo), left-footed shot. xG 0.03.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "0db0d9deadff46f5",
+        "period": 2,
+        "minute": 80,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 2853,
+          "name": "A. Laurienté"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Laurienté (Sassuolo), right-footed shot from a corner. xG 0.01.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "52482801015462a8",
+        "period": 2,
+        "minute": 82,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 2654,
+          "name": "M. Kumbulla"
+        },
+        "related_player": null,
+        "text": "Yellow card for M. Kumbulla (Sassuolo) for foul.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "450253fac572e03c",
+        "period": 2,
+        "minute": 84,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 2852,
+          "name": "A. Pinamonti"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. A. Pinamonti (Sassuolo), left-footed shot. xG 0.06.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "3603c4dafd77947a",
+        "period": 2,
+        "minute": 85,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 28712,
+          "name": "N. Pierozzi"
+        },
+        "related_player": {
+          "id": 116368,
+          "name": "Simy"
+        },
+        "text": "Substitution, Salernitana: Simy comes on for N. Pierozzi.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "d48cecdd027b4953",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "5 minutes of added time.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "8eef40be2310b13b",
+        "period": 2,
+        "minute": 90,
+        "added_time": 1,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 46983,
+          "name": "G. Maggiore"
+        },
+        "related_player": {
+          "id": null,
+          "name": "A. Zanoli"
+        },
+        "text": "Goal! Salernitana 2-2 Sassuolo. G. Maggiore (Salernitana) scores, assisted by A. Zanoli.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": true
+      },
+      {
+        "id": "2ee60c8ec45c14dd",
+        "period": 2,
+        "minute": 90,
+        "added_time": 1,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 10684,
+          "name": "U. Račić"
+        },
+        "related_player": null,
+        "text": "Yellow card for U. Račić (Sassuolo) for argument.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "7c764679aec1cb3e",
+        "period": 2,
+        "minute": 90,
+        "added_time": 3,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 39196,
+          "name": "G. Defrel"
+        },
+        "related_player": {
+          "id": 1339,
+          "name": "M. Viti"
+        },
+        "text": "Substitution, Sassuolo: M. Viti comes on for G. Defrel.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "3e05d48b1de0f621",
+        "period": 2,
+        "minute": 90,
+        "added_time": 4,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 11591,
+          "name": "E. Vignato"
+        },
+        "related_player": null,
+        "text": "Attempt missed. E. Vignato (Salernitana), left-footed shot. xG 0.03.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "aeed005b15175a61",
+        "period": 2,
+        "minute": 90,
+        "added_time": 6,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 2852,
+          "name": "A. Pinamonti"
+        },
+        "related_player": null,
+        "text": "Attempt saved. A. Pinamonti (Sassuolo), right-footed shot. xG 0.04.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "36bc5b077b5b3621",
+        "period": 2,
+        "minute": 90,
+        "added_time": 7,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 11591,
+          "name": "E. Vignato"
+        },
+        "related_player": null,
+        "text": "Yellow card for E. Vignato (Salernitana) for foul.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "ca4c3daa465d6603",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Full-time. Salernitana 2-2 Sassuolo.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": true
+      }
+    ]
+  },
+  "heatmaps": {
+    "event_id": 313050,
+    "count": 0,
+    "heatmaps": []
+  },
+  "availability": {
+    "event_id": 313050,
+    "status": "finished",
+    "lineup_status": "confirmed",
+    "available": {
+      "stats": true,
+      "lineups": true,
+      "incidents": true,
+      "shotmap": true,
+      "xg": true,
+      "momentum": true,
+      "average_positions": true,
+      "player_stats": true,
+      "prediction": false,
+      "broadcasts": false
+    },
+    "stat_keys": [
+      "accurate_passes",
+      "aerial_duels",
+      "ball_possession",
+      "big_chances",
+      "big_chances_scored",
+      "blocked_shots",
+      "clearances",
+      "corner_kicks",
+      "crosses",
+      "dispossessed",
+      "dribbles",
+      "duels",
+      "expected_goals",
+      "expected_goals_on_target",
+      "final_third_entries",
+      "fouled_in_final_third",
+      "fouls",
+      "free_kicks",
+      "goal_kicks",
+      "goalkeeper_saves",
+      "goals_prevented",
+      "ground_duels",
+      "interceptions",
+      "long_balls",
+      "offsides",
+      "pass_accuracy_pct",
+      "passes",
+      "recoveries",
+      "red_cards",
+      "shots_inside_box",
+      "shots_off_target",
+      "shots_on_target",
+      "shots_outside_box",
+      "tackles",
+      "tackles_won",
+      "throw_ins",
+      "total_saves",
+      "total_shots",
+      "total_tackles",
+      "xg",
+      "yellow_cards"
+    ]
+  },
+  "route_status": {
+    "incidents": "http_ok",
+    "commentary": "http_ok",
+    "heatmaps": "http_ok",
+    "availability": "http_ok"
+  },
+  "event_detail": {
+    "id": 313050,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 1284,
+    "home_team": "Salernitana",
+    "away_team_id": 61,
+    "away_team": "Sassuolo",
+    "home_coach_id": 4677,
+    "away_coach_id": 419,
+    "home_coach": {
+      "id": 4677,
+      "name": "Vito di Bari",
+      "short_name": "V. d. Bari",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-4-2-1",
+      "pressing_intensity": 0.465,
+      "defensive_line": "high",
+      "top_styles": [
+        "cross_pray",
+        "wing_play"
+      ]
+    },
+    "away_coach": {
+      "id": 419,
+      "name": "Roberto D'Aversa",
+      "short_name": "R. D'Aversa",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-5-2",
+      "pressing_intensity": 0.371,
+      "defensive_line": "high",
+      "top_styles": [
+        "chaos_ball",
+        "terrorist_fb"
+      ]
+    },
+    "referee_id": 1763,
+    "venue_id": 749,
+    "event_date": "2024-04-05T18:45:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 31,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 31",
+    "period": "",
+    "current_minute": 95,
+    "period_started_at": null,
+    "home_score": 2,
+    "away_score": 2,
+    "home_score_ht": 0,
+    "away_score_ht": 2,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "websocket_plus": false,
+  "live_websocket": false,
+  "data_quality_note": "Incidents/commentary are event timelines. Heatmaps are player touch coordinates only. They must not be interpreted as pass or ball-recovery action coordinates."
+}

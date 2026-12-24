@@ -1,0 +1,1310 @@
+{
+  "collection_status": "experimental_raw_capture",
+  "source": "Bzzoiro Football API v2",
+  "event_id": 313008,
+  "season": "2023-24",
+  "collected_at_utc": "2026-12-24T20:54:43.930399+00:00",
+  "fixture": {
+    "id": 313008,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 65,
+    "home_team": "AS Roma",
+    "away_team_id": 78,
+    "away_team": "Torino",
+    "home_coach_id": 440,
+    "away_coach_id": 1040,
+    "home_coach": {
+      "id": 440,
+      "name": "Gian Piero Gasperini",
+      "short_name": "G. P. Gasperini",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-4-2-1",
+      "pressing_intensity": 0.531,
+      "defensive_line": "low",
+      "top_styles": [
+        "tiki_taka",
+        "false_9"
+      ]
+    },
+    "away_coach": {
+      "id": 1040,
+      "name": "Ignazio Abate",
+      "short_name": "I. Abate",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-5-2",
+      "pressing_intensity": 0.36,
+      "defensive_line": "mid",
+      "top_styles": [
+        "park_the_bus",
+        "terrorist_fb"
+      ]
+    },
+    "referee_id": 2341,
+    "venue_id": 65,
+    "event_date": "2024-02-26T17:30:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 26,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 26",
+    "period": "",
+    "current_minute": 94,
+    "period_started_at": null,
+    "home_score": 3,
+    "away_score": 2,
+    "home_score_ht": 1,
+    "away_score_ht": 1,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "incidents": {
+    "event_id": 313008,
+    "incidents": [
+      {
+        "text": "FT",
+        "type": "period",
+        "minute": 90,
+        "is_live": false,
+        "away_score": 2,
+        "home_score": 3
+      },
+      {
+        "type": "injuryTime",
+        "length": 4,
+        "minute": 90
+      },
+      {
+        "type": "goal",
+        "minute": 88,
+        "player": "D. Huijsen",
+        "is_home": false,
+        "goal_type": "ownGoal",
+        "player_id": 3818,
+        "added_time": null,
+        "away_score": 2,
+        "home_score": 3
+      },
+      {
+        "type": "substitution",
+        "minute": 86,
+        "is_home": true,
+        "player_in": "R. Sanches",
+        "added_time": null,
+        "player_out": "L. Pellegrini",
+        "player_in_id": 4574,
+        "player_out_id": 1067
+      },
+      {
+        "type": "card",
+        "minute": 85,
+        "player": "B. Cristante",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 1063,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 81,
+        "is_home": false,
+        "player_in": "I. Ilić",
+        "added_time": null,
+        "player_out": "A. Masina",
+        "player_in_id": 4079,
+        "player_out_id": 1847
+      },
+      {
+        "type": "substitution",
+        "minute": 81,
+        "is_home": false,
+        "player_in": "D. Okereke",
+        "added_time": null,
+        "player_out": "A. Sanabria",
+        "player_in_id": 4852,
+        "player_out_id": 983
+      },
+      {
+        "type": "substitution",
+        "minute": 80,
+        "is_home": false,
+        "player_in": "K. Linetty",
+        "added_time": null,
+        "player_out": "G. Gineitis",
+        "player_in_id": 6566,
+        "player_out_id": 1841
+      },
+      {
+        "type": "substitution",
+        "minute": 78,
+        "is_home": true,
+        "player_in": "D. Huijsen",
+        "added_time": null,
+        "player_out": "C. Smalling",
+        "player_in_id": 3818,
+        "player_out_id": 8052
+      },
+      {
+        "type": "goal",
+        "assist": "R. Lukaku",
+        "minute": 69,
+        "player": "P. Dybala",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 1071,
+        "added_time": null,
+        "away_score": 1,
+        "home_score": 3
+      },
+      {
+        "type": "substitution",
+        "minute": 65,
+        "is_home": true,
+        "player_in": "R. Lukaku",
+        "added_time": null,
+        "player_out": "S. Azmoun",
+        "player_in_id": 8676,
+        "player_out_id": 55771
+      },
+      {
+        "type": "substitution",
+        "minute": 65,
+        "is_home": true,
+        "player_in": "E. Bove",
+        "added_time": null,
+        "player_out": "L. Paredes",
+        "player_in_id": 10615,
+        "player_out_id": 16872
+      },
+      {
+        "type": "substitution",
+        "minute": 64,
+        "is_home": true,
+        "player_in": "L. Spinazzola",
+        "added_time": null,
+        "player_out": "Angeliño",
+        "player_in_id": 1099,
+        "player_out_id": 4583
+      },
+      {
+        "type": "substitution",
+        "minute": 62,
+        "is_home": false,
+        "player_in": "R. Rodríguez",
+        "added_time": null,
+        "player_out": "V. Lazaro",
+        "player_in_id": 1582,
+        "player_out_id": 1848
+      },
+      {
+        "type": "goal",
+        "assist": "B. Cristante",
+        "minute": 57,
+        "player": "P. Dybala",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 1071,
+        "added_time": null,
+        "away_score": 1,
+        "home_score": 2
+      },
+      {
+        "text": "HT",
+        "type": "period",
+        "minute": 45,
+        "is_live": false,
+        "away_score": 1,
+        "home_score": 1
+      },
+      {
+        "type": "card",
+        "minute": 45,
+        "player": "E. Ndicka",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 1060,
+        "added_time": 1
+      },
+      {
+        "type": "injuryTime",
+        "length": 2,
+        "minute": 45
+      },
+      {
+        "type": "goal",
+        "assist": "R. Bellanova",
+        "minute": 44,
+        "player": "D. Zapata",
+        "is_home": false,
+        "goal_type": "regular",
+        "player_id": 1845,
+        "added_time": null,
+        "away_score": 1,
+        "home_score": 1
+      },
+      {
+        "type": "goal",
+        "minute": 42,
+        "player": "P. Dybala",
+        "is_home": true,
+        "goal_type": "penalty",
+        "player_id": 1071,
+        "added_time": null,
+        "away_score": 0,
+        "home_score": 1
+      },
+      {
+        "type": "card",
+        "minute": 33,
+        "player": "S. Ricci",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 1999,
+        "added_time": null
+      },
+      {
+        "type": "card",
+        "minute": 25,
+        "player": "V. Lazaro",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 1848,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 14,
+        "is_home": false,
+        "player_in": "S. Sazonov",
+        "added_time": null,
+        "player_out": "M. Lovato",
+        "player_in_id": 5674,
+        "player_out_id": 27380
+      }
+    ]
+  },
+  "commentary": {
+    "event_id": 313008,
+    "status": "finished",
+    "has_play_by_play": false,
+    "commentary": [
+      {
+        "id": "275ba4d537711c8f",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Kick-off: AS Roma vs Torino.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "7725a73f1ce98220",
+        "period": 1,
+        "minute": 5,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 1841,
+          "name": "G. Gineitis"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. G. Gineitis (Torino), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "28fa6aa2e00b5ddb",
+        "period": 1,
+        "minute": 5,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 1999,
+          "name": "S. Ricci"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. S. Ricci (Torino), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "357b9e2d6022979f",
+        "period": 1,
+        "minute": 6,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 1845,
+          "name": "D. Zapata"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. D. Zapata (Torino), right-footed shot. xG 0.01.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "67b1364056c04c9f",
+        "period": 1,
+        "minute": 9,
+        "added_time": null,
+        "second": null,
+        "type": "shot_post",
+        "team": "home",
+        "player": {
+          "id": 1347,
+          "name": "R. Kristensen"
+        },
+        "related_player": null,
+        "text": "Off the woodwork! R. Kristensen (AS Roma), left-footed shot. xG 0.30.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "40982767fcedb979",
+        "period": 1,
+        "minute": 13,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 983,
+          "name": "A. Sanabria"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Sanabria (Torino), right-footed shot from a set piece. xG 0.05.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "573b4a3dfc41b58e",
+        "period": 1,
+        "minute": 14,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 27380,
+          "name": "M. Lovato"
+        },
+        "related_player": {
+          "id": 5674,
+          "name": "S. Sazonov"
+        },
+        "text": "Substitution, Torino: S. Sazonov comes on for M. Lovato.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "befcecee1e5791ef",
+        "period": 1,
+        "minute": 17,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 983,
+          "name": "A. Sanabria"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. A. Sanabria (Torino), right-footed shot. xG 0.09.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "e106db3006389c8e",
+        "period": 1,
+        "minute": 23,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 983,
+          "name": "A. Sanabria"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. A. Sanabria (Torino), right-footed shot. xG 0.05.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d671abf456f6aa2b",
+        "period": 1,
+        "minute": 25,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 1848,
+          "name": "V. Lazaro"
+        },
+        "related_player": null,
+        "text": "Yellow card for V. Lazaro (Torino) for foul.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "228690b6e942eb46",
+        "period": 1,
+        "minute": 30,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 1999,
+          "name": "S. Ricci"
+        },
+        "related_player": null,
+        "text": "Attempt missed. S. Ricci (Torino), right-footed shot. xG 0.05.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "0982e4f5daa99e37",
+        "period": 1,
+        "minute": 33,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 1999,
+          "name": "S. Ricci"
+        },
+        "related_player": null,
+        "text": "Yellow card for S. Ricci (Torino) for foul.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "4181f362ab0d878d",
+        "period": 1,
+        "minute": 34,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1060,
+          "name": "E. Ndicka"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. E. Ndicka (AS Roma), header from a set piece. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "5249cc4cc99b1b4d",
+        "period": 1,
+        "minute": 39,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 119077,
+          "name": "K. Djidji"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. K. Djidji (Torino), right-footed shot. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "b884cebfc38ff95d",
+        "period": 1,
+        "minute": 42,
+        "added_time": null,
+        "second": null,
+        "type": "penalty_goal",
+        "team": "home",
+        "player": {
+          "id": 1071,
+          "name": "P. Dybala"
+        },
+        "related_player": null,
+        "text": "Goal! AS Roma 1-0 Torino. P. Dybala (AS Roma) converts the penalty.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "e123e531056c8df0",
+        "period": 1,
+        "minute": 44,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "away",
+        "player": {
+          "id": 1845,
+          "name": "D. Zapata"
+        },
+        "related_player": {
+          "id": 1301,
+          "name": "R. Bellanova"
+        },
+        "text": "Goal! AS Roma 1-1 Torino. D. Zapata (Torino) scores, assisted by R. Bellanova.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "ffddcfd30f870d8a",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "2 minutes of added time.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "d2f78c011fce9b4d",
+        "period": 1,
+        "minute": 45,
+        "added_time": 1,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 1060,
+          "name": "E. Ndicka"
+        },
+        "related_player": null,
+        "text": "Yellow card for E. Ndicka (AS Roma) for foul.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "b497d7222d79ec53",
+        "period": 1,
+        "minute": 45,
+        "added_time": 2,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 1844,
+          "name": "N. Vlašić"
+        },
+        "related_player": null,
+        "text": "Attempt saved. N. Vlašić (Torino), left-footed shot from a set piece. xG 0.01.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "8f22f83fcdb42d35",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Half-time. AS Roma 1-1 Torino.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "f4fc89adb0ae903e",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "The second half is under way.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "c70da29fe4b6edb4",
+        "period": 2,
+        "minute": 48,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 1848,
+          "name": "V. Lazaro"
+        },
+        "related_player": null,
+        "text": "Attempt saved. V. Lazaro (Torino), right-footed shot from a set piece. xG 0.01.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "22df9a3044efb1e2",
+        "period": 2,
+        "minute": 53,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1059,
+          "name": "G. Mancini"
+        },
+        "related_player": null,
+        "text": "Attempt missed. G. Mancini (AS Roma), header. xG 0.12.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "228bf4c79d298ffb",
+        "period": 2,
+        "minute": 57,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 1071,
+          "name": "P. Dybala"
+        },
+        "related_player": {
+          "id": 1063,
+          "name": "B. Cristante"
+        },
+        "text": "Goal! AS Roma 2-1 Torino. P. Dybala (AS Roma) scores, assisted by B. Cristante.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "694def87fceb7c67",
+        "period": 2,
+        "minute": 62,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1848,
+          "name": "V. Lazaro"
+        },
+        "related_player": {
+          "id": 1582,
+          "name": "R. Rodríguez"
+        },
+        "text": "Substitution, Torino: R. Rodríguez comes on for V. Lazaro.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "ebb593a634ef71b7",
+        "period": 2,
+        "minute": 64,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 4583,
+          "name": "Angeliño"
+        },
+        "related_player": {
+          "id": 1099,
+          "name": "L. Spinazzola"
+        },
+        "text": "Substitution, AS Roma: L. Spinazzola comes on for Angeliño.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "2cefa23e9e28a50a",
+        "period": 2,
+        "minute": 65,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 55771,
+          "name": "S. Azmoun"
+        },
+        "related_player": {
+          "id": 8676,
+          "name": "R. Lukaku"
+        },
+        "text": "Substitution, AS Roma: R. Lukaku comes on for S. Azmoun.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "a5880cf04de466f7",
+        "period": 2,
+        "minute": 65,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 16872,
+          "name": "L. Paredes"
+        },
+        "related_player": {
+          "id": 10615,
+          "name": "E. Bove"
+        },
+        "text": "Substitution, AS Roma: E. Bove comes on for L. Paredes.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "059ec71cf3e1eb85",
+        "period": 2,
+        "minute": 68,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 1847,
+          "name": "A. Masina"
+        },
+        "related_player": null,
+        "text": "Attempt saved. A. Masina (Torino), left-footed shot from a set piece. xG 0.15.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "aaca39581546f767",
+        "period": 2,
+        "minute": 69,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 1071,
+          "name": "P. Dybala"
+        },
+        "related_player": {
+          "id": null,
+          "name": "R. Lukaku"
+        },
+        "text": "Goal! AS Roma 3-1 Torino. P. Dybala (AS Roma) scores, assisted by R. Lukaku.",
+        "score": {
+          "home": 3,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "1cdb1063a16411a9",
+        "period": 2,
+        "minute": 75,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 1844,
+          "name": "N. Vlašić"
+        },
+        "related_player": null,
+        "text": "Attempt saved. N. Vlašić (Torino), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 3,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "c0d59fc2b2de11fe",
+        "period": 2,
+        "minute": 78,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 8052,
+          "name": "C. Smalling"
+        },
+        "related_player": {
+          "id": 3818,
+          "name": "D. Huijsen"
+        },
+        "text": "Substitution, AS Roma: D. Huijsen comes on for C. Smalling.",
+        "score": {
+          "home": 3,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "7da089cfc8314362",
+        "period": 2,
+        "minute": 80,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1841,
+          "name": "G. Gineitis"
+        },
+        "related_player": {
+          "id": 6566,
+          "name": "K. Linetty"
+        },
+        "text": "Substitution, Torino: K. Linetty comes on for G. Gineitis.",
+        "score": {
+          "home": 3,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "8f75f05a566de339",
+        "period": 2,
+        "minute": 81,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1847,
+          "name": "A. Masina"
+        },
+        "related_player": {
+          "id": 4079,
+          "name": "I. Ilić"
+        },
+        "text": "Substitution, Torino: I. Ilić comes on for A. Masina.",
+        "score": {
+          "home": 3,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "5974ca240892d131",
+        "period": 2,
+        "minute": 81,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 983,
+          "name": "A. Sanabria"
+        },
+        "related_player": {
+          "id": 4852,
+          "name": "D. Okereke"
+        },
+        "text": "Substitution, Torino: D. Okereke comes on for A. Sanabria.",
+        "score": {
+          "home": 3,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "0b89603b28b27f23",
+        "period": 2,
+        "minute": 85,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 1063,
+          "name": "B. Cristante"
+        },
+        "related_player": null,
+        "text": "Yellow card for B. Cristante (AS Roma) for foul.",
+        "score": {
+          "home": 3,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "b01373e94b2b2e53",
+        "period": 2,
+        "minute": 86,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1067,
+          "name": "L. Pellegrini"
+        },
+        "related_player": {
+          "id": 4574,
+          "name": "R. Sanches"
+        },
+        "text": "Substitution, AS Roma: R. Sanches comes on for L. Pellegrini.",
+        "score": {
+          "home": 3,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "ecf4c743c2fabd15",
+        "period": 2,
+        "minute": 88,
+        "added_time": null,
+        "second": null,
+        "type": "own_goal",
+        "team": "away",
+        "player": {
+          "id": 3818,
+          "name": "D. Huijsen"
+        },
+        "related_player": null,
+        "text": "Goal! AS Roma 3-2 Torino. Own goal by D. Huijsen.",
+        "score": {
+          "home": 3,
+          "away": 2
+        },
+        "important": true
+      },
+      {
+        "id": "b41898eebc098268",
+        "period": 2,
+        "minute": 88,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 4852,
+          "name": "D. Okereke"
+        },
+        "related_player": null,
+        "text": "Attempt saved. D. Okereke (Torino), right-footed shot. xG 0.03.",
+        "score": {
+          "home": 3,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "d48cecdd027b4953",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "4 minutes of added time.",
+        "score": {
+          "home": 3,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "ca4c3daa465d6603",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Full-time. AS Roma 3-2 Torino.",
+        "score": {
+          "home": 3,
+          "away": 2
+        },
+        "important": true
+      }
+    ]
+  },
+  "heatmaps": {
+    "event_id": 313008,
+    "count": 0,
+    "heatmaps": []
+  },
+  "availability": {
+    "event_id": 313008,
+    "status": "finished",
+    "lineup_status": "confirmed",
+    "available": {
+      "stats": true,
+      "lineups": true,
+      "incidents": true,
+      "shotmap": true,
+      "xg": true,
+      "momentum": true,
+      "average_positions": true,
+      "player_stats": true,
+      "prediction": false,
+      "broadcasts": false
+    },
+    "stat_keys": [
+      "accurate_passes",
+      "aerial_duels",
+      "ball_possession",
+      "big_chances",
+      "big_chances_missed",
+      "big_chances_scored",
+      "blocked_shots",
+      "clearances",
+      "corner_kicks",
+      "crosses",
+      "dispossessed",
+      "dribbles",
+      "duels",
+      "expected_goals",
+      "expected_goals_on_target",
+      "final_third_entries",
+      "fouled_in_final_third",
+      "fouls",
+      "free_kicks",
+      "goal_kicks",
+      "goalkeeper_saves",
+      "goals_prevented",
+      "ground_duels",
+      "hit_woodwork",
+      "interceptions",
+      "long_balls",
+      "offsides",
+      "pass_accuracy_pct",
+      "passes",
+      "recoveries",
+      "red_cards",
+      "shots_inside_box",
+      "shots_off_target",
+      "shots_on_target",
+      "shots_outside_box",
+      "tackles",
+      "tackles_won",
+      "throw_ins",
+      "total_saves",
+      "total_shots",
+      "total_tackles",
+      "xg",
+      "yellow_cards"
+    ]
+  },
+  "route_status": {
+    "incidents": "http_ok",
+    "commentary": "http_ok",
+    "heatmaps": "http_ok",
+    "availability": "http_ok"
+  },
+  "event_detail": {
+    "id": 313008,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 65,
+    "home_team": "AS Roma",
+    "away_team_id": 78,
+    "away_team": "Torino",
+    "home_coach_id": 440,
+    "away_coach_id": 1040,
+    "home_coach": {
+      "id": 440,
+      "name": "Gian Piero Gasperini",
+      "short_name": "G. P. Gasperini",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-4-2-1",
+      "pressing_intensity": 0.531,
+      "defensive_line": "low",
+      "top_styles": [
+        "tiki_taka",
+        "false_9"
+      ]
+    },
+    "away_coach": {
+      "id": 1040,
+      "name": "Ignazio Abate",
+      "short_name": "I. Abate",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-5-2",
+      "pressing_intensity": 0.36,
+      "defensive_line": "mid",
+      "top_styles": [
+        "park_the_bus",
+        "terrorist_fb"
+      ]
+    },
+    "referee_id": 2341,
+    "venue_id": 65,
+    "event_date": "2024-02-26T17:30:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 26,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 26",
+    "period": "",
+    "current_minute": 94,
+    "period_started_at": null,
+    "home_score": 3,
+    "away_score": 2,
+    "home_score_ht": 1,
+    "away_score_ht": 1,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "websocket_plus": false,
+  "live_websocket": false,
+  "data_quality_note": "Incidents/commentary are event timelines. Heatmaps are player touch coordinates only. They must not be interpreted as pass or ball-recovery action coordinates."
+}

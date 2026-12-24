@@ -1,0 +1,1488 @@
+{
+  "collection_status": "experimental_raw_capture",
+  "source": "Bzzoiro Football API v2",
+  "event_id": 312959,
+  "season": "2023-24",
+  "collected_at_utc": "2026-12-24T20:51:12.645179+00:00",
+  "fixture": {
+    "id": 312959,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 77,
+    "home_team": "Inter",
+    "away_team_id": 71,
+    "away_team": "Atalanta",
+    "home_coach_id": 439,
+    "away_coach_id": 313,
+    "home_coach": {
+      "id": 439,
+      "name": "Cristian Chivu",
+      "short_name": "C. Chivu",
+      "country": "Romania",
+      "tactical_profile": "attacking",
+      "preferred_formation": "3-5-2",
+      "pressing_intensity": 0.454,
+      "defensive_line": "high",
+      "top_styles": [
+        "tiki_taka",
+        "ball_dominant"
+      ]
+    },
+    "away_coach": {
+      "id": 313,
+      "name": "Maurizio Sarri",
+      "short_name": "M. Sarri",
+      "country": "Italy",
+      "tactical_profile": "attacking",
+      "preferred_formation": "4-2-3-1",
+      "pressing_intensity": 0.372,
+      "defensive_line": "high",
+      "top_styles": [
+        "ball_dominant",
+        "tiki_taka"
+      ]
+    },
+    "referee_id": 2144,
+    "venue_id": 63,
+    "event_date": "2024-02-28T19:45:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 21,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 21",
+    "period": "",
+    "current_minute": 95,
+    "period_started_at": null,
+    "home_score": 4,
+    "away_score": 0,
+    "home_score_ht": 2,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "incidents": {
+    "event_id": 312959,
+    "incidents": [
+      {
+        "text": "FT",
+        "type": "period",
+        "minute": 90,
+        "is_live": false,
+        "away_score": 0,
+        "home_score": 4
+      },
+      {
+        "type": "card",
+        "minute": 90,
+        "player": "A. Lookman",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 1306,
+        "added_time": 5
+      },
+      {
+        "type": "injuryTime",
+        "length": 5,
+        "minute": 90
+      },
+      {
+        "type": "card",
+        "minute": 89,
+        "player": "E. B. Touré",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 6631,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 76,
+        "is_home": false,
+        "player_in": "E. B. Touré",
+        "added_time": null,
+        "player_out": "C. De Ketelaere",
+        "player_in_id": 6631,
+        "player_out_id": 1305
+      },
+      {
+        "type": "card",
+        "minute": 76,
+        "player": "A. Bastoni",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 1681,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 73,
+        "is_home": true,
+        "player_in": "D. Klaassen",
+        "added_time": null,
+        "player_out": "D. Frattesi",
+        "player_in_id": 3772,
+        "player_out_id": 1699
+      },
+      {
+        "type": "goal",
+        "assist": "A. Sánchez",
+        "minute": 71,
+        "player": "D. Frattesi",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 1699,
+        "added_time": null,
+        "away_score": 0,
+        "home_score": 4
+      },
+      {
+        "type": "card",
+        "minute": 71,
+        "player": "M. Bakker",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 9033,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 69,
+        "is_home": true,
+        "player_in": "C. Augusto",
+        "added_time": null,
+        "player_out": "F. Dimarco",
+        "player_in_id": 1693,
+        "player_out_id": 1686
+      },
+      {
+        "type": "substitution",
+        "minute": 68,
+        "is_home": true,
+        "player_in": "A. Sánchez",
+        "added_time": null,
+        "player_out": "L. Martínez",
+        "player_in_id": 1558,
+        "player_out_id": 1687
+      },
+      {
+        "type": "card",
+        "minute": 65,
+        "player": "I. Hien",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 1299,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 62,
+        "is_home": true,
+        "player_in": "D. Frattesi",
+        "added_time": null,
+        "player_out": "H. Mkhitaryan",
+        "player_in_id": 1699,
+        "player_out_id": 1700
+      },
+      {
+        "type": "substitution",
+        "minute": 58,
+        "is_home": false,
+        "player_in": "I. Hien",
+        "added_time": null,
+        "player_out": "G. Scalvini",
+        "player_in_id": 1299,
+        "player_out_id": 4038
+      },
+      {
+        "type": "substitution",
+        "minute": 58,
+        "is_home": false,
+        "player_in": "M. Bakker",
+        "added_time": null,
+        "player_out": "S. Kolašinac",
+        "player_in_id": 9033,
+        "player_out_id": 1312
+      },
+      {
+        "type": "substitution",
+        "minute": 57,
+        "is_home": false,
+        "player_in": "M. N. Adopo",
+        "added_time": null,
+        "player_out": "T. Koopmeiners",
+        "player_in_id": 2203,
+        "player_out_id": 2178
+      },
+      {
+        "type": "substitution",
+        "minute": 57,
+        "is_home": false,
+        "player_in": "A. Lookman",
+        "added_time": null,
+        "player_out": "A. Miranchuk",
+        "player_in_id": 1306,
+        "player_out_id": 9679
+      },
+      {
+        "type": "goal",
+        "minute": 54,
+        "player": "F. Dimarco",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 1686,
+        "added_time": null,
+        "away_score": 0,
+        "home_score": 3
+      },
+      {
+        "type": "penalty_missed",
+        "minute": 54,
+        "player": "L. Martínez",
+        "reason": "saved",
+        "is_home": true,
+        "player_id": 1687,
+        "added_time": null
+      },
+      {
+        "type": "card",
+        "minute": 53,
+        "player": "B. Djimsiti",
+        "reason": "Argument",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 1300,
+        "added_time": null
+      },
+      {
+        "type": "varDecision",
+        "minute": 52,
+        "player": "D. Dumfries",
+        "is_home": true,
+        "decision": "penaltyNotAwarded",
+        "confirmed": false,
+        "player_id": 3981,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 46,
+        "is_home": true,
+        "player_in": "D. Dumfries",
+        "added_time": null,
+        "player_out": "M. Darmian",
+        "player_in_id": 3981,
+        "player_out_id": 4538
+      },
+      {
+        "text": "HT",
+        "type": "period",
+        "minute": 45,
+        "is_live": false,
+        "away_score": 0,
+        "home_score": 2
+      },
+      {
+        "type": "goal",
+        "assist": "B. Pavard",
+        "minute": 45,
+        "player": "L. Martínez",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 1687,
+        "added_time": 1,
+        "away_score": 0,
+        "home_score": 2
+      },
+      {
+        "type": "card",
+        "minute": 45,
+        "player": "Éderson",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 1302,
+        "added_time": null
+      },
+      {
+        "type": "injuryTime",
+        "length": 3,
+        "minute": 45
+      },
+      {
+        "type": "goal",
+        "assist": "H. Mkhitaryan",
+        "minute": 26,
+        "player": "M. Darmian",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 4538,
+        "added_time": null,
+        "away_score": 0,
+        "home_score": 1
+      },
+      {
+        "type": "card",
+        "minute": 22,
+        "player": "M. Darmian",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 4538,
+        "added_time": null
+      },
+      {
+        "type": "varDecision",
+        "minute": 12,
+        "player": "C. De Ketelaere",
+        "is_home": false,
+        "decision": "goalAwarded",
+        "confirmed": false,
+        "player_id": 1305,
+        "added_time": null
+      }
+    ]
+  },
+  "commentary": {
+    "event_id": 312959,
+    "status": "finished",
+    "has_play_by_play": false,
+    "commentary": [
+      {
+        "id": "275ba4d537711c8f",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Kick-off: Inter vs Atalanta.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "91f57a7fa13d9829",
+        "period": 1,
+        "minute": 4,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1686,
+          "name": "F. Dimarco"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. F. Dimarco (Inter), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "56ca1b9ff2444cd8",
+        "period": 1,
+        "minute": 10,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 1309,
+          "name": "M. Pašalić"
+        },
+        "related_player": null,
+        "text": "Attempt saved. M. Pašalić (Atalanta), right-footed shot. xG 0.06.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "cebe798e25e6b24a",
+        "period": 1,
+        "minute": 12,
+        "added_time": null,
+        "second": null,
+        "type": "var",
+        "team": "away",
+        "player": {
+          "id": 1305,
+          "name": "C. De Ketelaere"
+        },
+        "related_player": null,
+        "text": "VAR check complete: the goal for Atalanta stands.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8fab41ae7b0eff64",
+        "period": 1,
+        "minute": 16,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 9679,
+          "name": "A. Miranchuk"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Miranchuk (Atalanta), right-footed shot. xG 0.14.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "b7c481a0ca05f5a7",
+        "period": 1,
+        "minute": 17,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1840,
+          "name": "K. Asllani"
+        },
+        "related_player": null,
+        "text": "Attempt missed. K. Asllani (Inter), right-footed shot. xG 0.06.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "93fb74bd0e05d3c0",
+        "period": 1,
+        "minute": 22,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 4538,
+          "name": "M. Darmian"
+        },
+        "related_player": null,
+        "text": "Yellow card for M. Darmian (Inter) for foul.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "198da415cdc9fe0d",
+        "period": 1,
+        "minute": 25,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1687,
+          "name": "L. Martínez"
+        },
+        "related_player": null,
+        "text": "Attempt missed. L. Martínez (Inter), right-footed shot. xG 0.17.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "9ef9b46b7bf36f16",
+        "period": 1,
+        "minute": 26,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 4538,
+          "name": "M. Darmian"
+        },
+        "related_player": {
+          "id": 1700,
+          "name": "H. Mkhitaryan"
+        },
+        "text": "Goal! Inter 1-0 Atalanta. M. Darmian (Inter) scores, assisted by H. Mkhitaryan.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "424081a41cd65f2f",
+        "period": 1,
+        "minute": 29,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1686,
+          "name": "F. Dimarco"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. F. Dimarco (Inter), left-footed shot. xG 0.05.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8f430d51662d8ba6",
+        "period": 1,
+        "minute": 29,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 4538,
+          "name": "M. Darmian"
+        },
+        "related_player": null,
+        "text": "Attempt saved. M. Darmian (Inter), right-footed shot. xG 0.36.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "1e97356dbde1c285",
+        "period": 1,
+        "minute": 34,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1683,
+          "name": "N. Barella"
+        },
+        "related_player": null,
+        "text": "Attempt missed. N. Barella (Inter), right-footed shot from a corner. xG 0.01.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d1799d6f2617f762",
+        "period": 1,
+        "minute": 40,
+        "added_time": null,
+        "second": null,
+        "type": "shot_post",
+        "team": "home",
+        "player": {
+          "id": 1687,
+          "name": "L. Martínez"
+        },
+        "related_player": null,
+        "text": "Off the woodwork! L. Martínez (Inter), right-footed shot. xG 0.06.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "a504b1e76f06d65e",
+        "period": 1,
+        "minute": 41,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 1312,
+          "name": "S. Kolašinac"
+        },
+        "related_player": null,
+        "text": "Attempt missed. S. Kolašinac (Atalanta), left-footed shot. xG 0.03.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "aad5d096511b87e4",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 1302,
+          "name": "Éderson"
+        },
+        "related_player": null,
+        "text": "Yellow card for Éderson (Atalanta) for foul.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ffddcfd30f870d8a",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "3 minutes of added time.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d4c007befc138d65",
+        "period": 1,
+        "minute": 45,
+        "added_time": 1,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 1687,
+          "name": "L. Martínez"
+        },
+        "related_player": {
+          "id": 1924,
+          "name": "B. Pavard"
+        },
+        "text": "Goal! Inter 2-0 Atalanta. L. Martínez (Inter) scores, assisted by B. Pavard.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "8f22f83fcdb42d35",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Half-time. Inter 2-0 Atalanta.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f4fc89adb0ae903e",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "The second half is under way.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ab2710ca3e842f42",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 4538,
+          "name": "M. Darmian"
+        },
+        "related_player": {
+          "id": 3981,
+          "name": "D. Dumfries"
+        },
+        "text": "Substitution, Inter: D. Dumfries comes on for M. Darmian.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "85e62b5cea518e49",
+        "period": 2,
+        "minute": 48,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 1686,
+          "name": "F. Dimarco"
+        },
+        "related_player": null,
+        "text": "Attempt saved. F. Dimarco (Inter), left-footed shot. xG 0.03.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "e6ea77303e2b2898",
+        "period": 2,
+        "minute": 52,
+        "added_time": null,
+        "second": null,
+        "type": "var",
+        "team": "home",
+        "player": {
+          "id": 3981,
+          "name": "D. Dumfries"
+        },
+        "related_player": null,
+        "text": "VAR: no penalty for Inter.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "942d99f109b6230b",
+        "period": 2,
+        "minute": 53,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 1300,
+          "name": "B. Djimsiti"
+        },
+        "related_player": null,
+        "text": "Yellow card for B. Djimsiti (Atalanta) for argument.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "c1d2b7348a6484ce",
+        "period": 2,
+        "minute": 54,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 1686,
+          "name": "F. Dimarco"
+        },
+        "related_player": null,
+        "text": "Goal! Inter 3-0 Atalanta. F. Dimarco (Inter) scores.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "8a5a0c17cbc5b3d6",
+        "period": 2,
+        "minute": 54,
+        "added_time": null,
+        "second": null,
+        "type": "penalty_missed",
+        "team": "home",
+        "player": {
+          "id": 1687,
+          "name": "L. Martínez"
+        },
+        "related_player": null,
+        "text": "Penalty missed! L. Martínez (Inter), saved.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "9245cefb38767131",
+        "period": 2,
+        "minute": 56,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 1302,
+          "name": "Éderson"
+        },
+        "related_player": null,
+        "text": "Attempt missed. Éderson (Atalanta), right-footed shot. xG 0.04.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "cb2c997b478f3079",
+        "period": 2,
+        "minute": 57,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2178,
+          "name": "T. Koopmeiners"
+        },
+        "related_player": {
+          "id": 2203,
+          "name": "M. N. Adopo"
+        },
+        "text": "Substitution, Atalanta: M. N. Adopo comes on for T. Koopmeiners.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "fa5b61a2ff20ae53",
+        "period": 2,
+        "minute": 57,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 9679,
+          "name": "A. Miranchuk"
+        },
+        "related_player": {
+          "id": 1306,
+          "name": "A. Lookman"
+        },
+        "text": "Substitution, Atalanta: A. Lookman comes on for A. Miranchuk.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "7dc256d2448c0063",
+        "period": 2,
+        "minute": 58,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 4038,
+          "name": "G. Scalvini"
+        },
+        "related_player": {
+          "id": 1299,
+          "name": "I. Hien"
+        },
+        "text": "Substitution, Atalanta: I. Hien comes on for G. Scalvini.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "6e034caa16b44d61",
+        "period": 2,
+        "minute": 58,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1312,
+          "name": "S. Kolašinac"
+        },
+        "related_player": {
+          "id": 9033,
+          "name": "M. Bakker"
+        },
+        "text": "Substitution, Atalanta: M. Bakker comes on for S. Kolašinac.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "594c619e5ac8d413",
+        "period": 2,
+        "minute": 62,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1700,
+          "name": "H. Mkhitaryan"
+        },
+        "related_player": {
+          "id": 1699,
+          "name": "D. Frattesi"
+        },
+        "text": "Substitution, Inter: D. Frattesi comes on for H. Mkhitaryan.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "afa7a73e99af1ed7",
+        "period": 2,
+        "minute": 65,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 1299,
+          "name": "I. Hien"
+        },
+        "related_player": null,
+        "text": "Yellow card for I. Hien (Atalanta) for foul.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "eaffdf81649b8eeb",
+        "period": 2,
+        "minute": 65,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 3981,
+          "name": "D. Dumfries"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. D. Dumfries (Inter), left-footed shot. xG 0.04.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f2eeebe96404d7ee",
+        "period": 2,
+        "minute": 67,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 1302,
+          "name": "Éderson"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. Éderson (Atalanta), right-footed shot. xG 0.03.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "85542f2c501ead3d",
+        "period": 2,
+        "minute": 68,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1687,
+          "name": "L. Martínez"
+        },
+        "related_player": {
+          "id": 1558,
+          "name": "A. Sánchez"
+        },
+        "text": "Substitution, Inter: A. Sánchez comes on for L. Martínez.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "3a1dce73488da1c9",
+        "period": 2,
+        "minute": 69,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1686,
+          "name": "F. Dimarco"
+        },
+        "related_player": {
+          "id": 1693,
+          "name": "C. Augusto"
+        },
+        "text": "Substitution, Inter: C. Augusto comes on for F. Dimarco.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "b40302dd828798ad",
+        "period": 2,
+        "minute": 71,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 1699,
+          "name": "D. Frattesi"
+        },
+        "related_player": {
+          "id": null,
+          "name": "A. Sánchez"
+        },
+        "text": "Goal! Inter 4-0 Atalanta. D. Frattesi (Inter) scores, assisted by A. Sánchez.",
+        "score": {
+          "home": 4,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "746b85c1203f332c",
+        "period": 2,
+        "minute": 71,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 9033,
+          "name": "M. Bakker"
+        },
+        "related_player": null,
+        "text": "Yellow card for M. Bakker (Atalanta) for foul.",
+        "score": {
+          "home": 4,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "89e0f6427a935ae8",
+        "period": 2,
+        "minute": 73,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1699,
+          "name": "D. Frattesi"
+        },
+        "related_player": {
+          "id": 3772,
+          "name": "D. Klaassen"
+        },
+        "text": "Substitution, Inter: D. Klaassen comes on for D. Frattesi.",
+        "score": {
+          "home": 4,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "770b81961bdcde4b",
+        "period": 2,
+        "minute": 76,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1305,
+          "name": "C. De Ketelaere"
+        },
+        "related_player": {
+          "id": 6631,
+          "name": "E. B. Touré"
+        },
+        "text": "Substitution, Atalanta: E. B. Touré comes on for C. De Ketelaere.",
+        "score": {
+          "home": 4,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "be52fe163ff2ac87",
+        "period": 2,
+        "minute": 76,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 1681,
+          "name": "A. Bastoni"
+        },
+        "related_player": null,
+        "text": "Yellow card for A. Bastoni (Inter) for foul.",
+        "score": {
+          "home": 4,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f9a7ecb9b5c6acfb",
+        "period": 2,
+        "minute": 89,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 6631,
+          "name": "E. B. Touré"
+        },
+        "related_player": null,
+        "text": "Yellow card for E. B. Touré (Atalanta) for foul.",
+        "score": {
+          "home": 4,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d48cecdd027b4953",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "5 minutes of added time.",
+        "score": {
+          "home": 4,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "b29968a34911dfe7",
+        "period": 2,
+        "minute": 90,
+        "added_time": 1,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1693,
+          "name": "C. Augusto"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. C. Augusto (Inter), right-footed shot. xG 0.03.",
+        "score": {
+          "home": 4,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "3d1d17853c0c289b",
+        "period": 2,
+        "minute": 90,
+        "added_time": 3,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 9033,
+          "name": "M. Bakker"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Bakker (Atalanta), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 4,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8f49902391fcb89f",
+        "period": 2,
+        "minute": 90,
+        "added_time": 5,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 1306,
+          "name": "A. Lookman"
+        },
+        "related_player": null,
+        "text": "Yellow card for A. Lookman (Atalanta) for foul.",
+        "score": {
+          "home": 4,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ca4c3daa465d6603",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Full-time. Inter 4-0 Atalanta.",
+        "score": {
+          "home": 4,
+          "away": 0
+        },
+        "important": true
+      }
+    ]
+  },
+  "heatmaps": {
+    "event_id": 312959,
+    "count": 0,
+    "heatmaps": []
+  },
+  "availability": {
+    "event_id": 312959,
+    "status": "finished",
+    "lineup_status": "confirmed",
+    "available": {
+      "stats": true,
+      "lineups": true,
+      "incidents": true,
+      "shotmap": true,
+      "xg": true,
+      "momentum": true,
+      "average_positions": true,
+      "player_stats": true,
+      "prediction": false,
+      "broadcasts": false
+    },
+    "stat_keys": [
+      "accurate_passes",
+      "aerial_duels",
+      "ball_possession",
+      "big_chances",
+      "big_chances_missed",
+      "big_chances_scored",
+      "blocked_shots",
+      "clearances",
+      "corner_kicks",
+      "crosses",
+      "dispossessed",
+      "dribbles",
+      "duels",
+      "expected_goals",
+      "expected_goals_on_target",
+      "final_third_entries",
+      "fouled_in_final_third",
+      "fouls",
+      "free_kicks",
+      "goal_kicks",
+      "goalkeeper_saves",
+      "goals_prevented",
+      "ground_duels",
+      "hit_woodwork",
+      "interceptions",
+      "long_balls",
+      "offsides",
+      "pass_accuracy_pct",
+      "passes",
+      "recoveries",
+      "red_cards",
+      "shots_inside_box",
+      "shots_off_target",
+      "shots_on_target",
+      "shots_outside_box",
+      "tackles",
+      "tackles_won",
+      "throw_ins",
+      "total_saves",
+      "total_shots",
+      "total_tackles",
+      "xg",
+      "yellow_cards"
+    ]
+  },
+  "route_status": {
+    "incidents": "http_ok",
+    "commentary": "http_ok",
+    "heatmaps": "http_ok",
+    "availability": "http_ok"
+  },
+  "event_detail": {
+    "id": 312959,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 77,
+    "home_team": "Inter",
+    "away_team_id": 71,
+    "away_team": "Atalanta",
+    "home_coach_id": 439,
+    "away_coach_id": 313,
+    "home_coach": {
+      "id": 439,
+      "name": "Cristian Chivu",
+      "short_name": "C. Chivu",
+      "country": "Romania",
+      "tactical_profile": "attacking",
+      "preferred_formation": "3-5-2",
+      "pressing_intensity": 0.454,
+      "defensive_line": "high",
+      "top_styles": [
+        "tiki_taka",
+        "ball_dominant"
+      ]
+    },
+    "away_coach": {
+      "id": 313,
+      "name": "Maurizio Sarri",
+      "short_name": "M. Sarri",
+      "country": "Italy",
+      "tactical_profile": "attacking",
+      "preferred_formation": "4-2-3-1",
+      "pressing_intensity": 0.372,
+      "defensive_line": "high",
+      "top_styles": [
+        "ball_dominant",
+        "tiki_taka"
+      ]
+    },
+    "referee_id": 2144,
+    "venue_id": 63,
+    "event_date": "2024-02-28T19:45:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 21,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 21",
+    "period": "",
+    "current_minute": 95,
+    "period_started_at": null,
+    "home_score": 4,
+    "away_score": 0,
+    "home_score_ht": 2,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "websocket_plus": false,
+  "live_websocket": false,
+  "data_quality_note": "Incidents/commentary are event timelines. Heatmaps are player touch coordinates only. They must not be interpreted as pass or ball-recovery action coordinates."
+}

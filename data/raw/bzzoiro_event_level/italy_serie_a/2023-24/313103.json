@@ -1,0 +1,1393 @@
+{
+  "collection_status": "experimental_raw_capture",
+  "source": "Bzzoiro Football API v2",
+  "event_id": 313103,
+  "season": "2023-24",
+  "collected_at_utc": "2026-12-24T21:00:00.838092+00:00",
+  "fixture": {
+    "id": 313103,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 70,
+    "home_team": "Lazio",
+    "away_team_id": 1276,
+    "away_team": "Empoli",
+    "home_coach_id": 1896,
+    "away_coach_id": 5320,
+    "home_coach": {
+      "id": 1896,
+      "name": "Gennaro Gattuso",
+      "short_name": "G. Gattuso",
+      "country": "Italy",
+      "tactical_profile": "attacking",
+      "preferred_formation": "4-3-3",
+      "pressing_intensity": 0.5,
+      "defensive_line": "mid",
+      "top_styles": [
+        "tiki_taka",
+        "ball_dominant"
+      ]
+    },
+    "away_coach": {
+      "id": 5320,
+      "name": "Lorenzo Tonelli",
+      "short_name": "L. Tonelli",
+      "country": "Italy",
+      "tactical_profile": "defensive",
+      "preferred_formation": "3-4-2-1",
+      "pressing_intensity": 0.29,
+      "defensive_line": "mid",
+      "top_styles": [
+        "terrorist_fb",
+        "park_the_bus"
+      ]
+    },
+    "referee_id": 3234,
+    "venue_id": 65,
+    "event_date": "2024-05-12T10:30:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 36,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 36",
+    "period": "",
+    "current_minute": 95,
+    "period_started_at": null,
+    "home_score": 2,
+    "away_score": 0,
+    "home_score_ht": 1,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "incidents": {
+    "event_id": 313103,
+    "incidents": [
+      {
+        "text": "FT",
+        "type": "period",
+        "minute": 90,
+        "is_live": false,
+        "away_score": 0,
+        "home_score": 2
+      },
+      {
+        "type": "card",
+        "minute": 90,
+        "player": "A. Romagnoli",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 2009,
+        "added_time": 5
+      },
+      {
+        "type": "injuryTime",
+        "length": 5,
+        "minute": 90
+      },
+      {
+        "type": "goal",
+        "assist": "Pedro",
+        "minute": 89,
+        "player": "M. Vecino",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 2012,
+        "added_time": null,
+        "away_score": 0,
+        "home_score": 2
+      },
+      {
+        "type": "substitution",
+        "minute": 88,
+        "is_home": true,
+        "player_in": "D. Cataldi",
+        "added_time": null,
+        "player_out": "D. Kamada",
+        "player_in_id": 3833,
+        "player_out_id": 430
+      },
+      {
+        "type": "card",
+        "minute": 85,
+        "player": "N. Rovella",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 4685,
+        "added_time": null
+      },
+      {
+        "type": "card",
+        "minute": 77,
+        "player": "M. Lazzari",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 3834,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 77,
+        "is_home": false,
+        "player_in": "S. Shpendi",
+        "added_time": null,
+        "player_out": "S. Luperto",
+        "player_in_id": 27360,
+        "player_out_id": 2201
+      },
+      {
+        "type": "substitution",
+        "minute": 76,
+        "is_home": false,
+        "player_in": "J. Fazzini",
+        "added_time": null,
+        "player_out": "Y. Maleh",
+        "player_in_id": 3893,
+        "player_out_id": 1829
+      },
+      {
+        "type": "substitution",
+        "minute": 76,
+        "is_home": true,
+        "player_in": "Pedro",
+        "added_time": null,
+        "player_out": "M. Zaccagni",
+        "player_in_id": 2019,
+        "player_out_id": 2016
+      },
+      {
+        "type": "card",
+        "minute": 73,
+        "player": "E. Gyasi",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 28708,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 67,
+        "is_home": false,
+        "player_in": "M. Destro",
+        "added_time": null,
+        "player_out": "F. Caputo",
+        "player_in_id": 119027,
+        "player_out_id": 117019
+      },
+      {
+        "type": "substitution",
+        "minute": 66,
+        "is_home": false,
+        "player_in": "L. Cacace",
+        "added_time": null,
+        "player_out": "G. Pezzella",
+        "player_in_id": 6946,
+        "player_out_id": 978
+      },
+      {
+        "type": "substitution",
+        "minute": 65,
+        "is_home": true,
+        "player_in": "T. Castellanos",
+        "added_time": null,
+        "player_out": "C. Immobile",
+        "player_in_id": 2018,
+        "player_out_id": 4903
+      },
+      {
+        "type": "substitution",
+        "minute": 65,
+        "is_home": true,
+        "player_in": "M. Vecino",
+        "added_time": null,
+        "player_out": "M. Guendouzi",
+        "player_in_id": 2012,
+        "player_out_id": 2011
+      },
+      {
+        "type": "substitution",
+        "minute": 65,
+        "is_home": true,
+        "player_in": "N. Rovella",
+        "added_time": null,
+        "player_out": "F. Anderson",
+        "player_in_id": 4685,
+        "player_out_id": 3624
+      },
+      {
+        "type": "substitution",
+        "minute": 55,
+        "is_home": false,
+        "player_in": "N. Cambiaghi",
+        "added_time": null,
+        "player_out": "S. Bastoni",
+        "player_in_id": 958,
+        "player_out_id": 27058
+      },
+      {
+        "text": "HT",
+        "type": "period",
+        "minute": 45,
+        "is_live": false,
+        "away_score": 0,
+        "home_score": 1
+      },
+      {
+        "type": "goal",
+        "assist": "M. Zaccagni",
+        "minute": 45,
+        "player": "Patric",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 2025,
+        "added_time": 3,
+        "away_score": 0,
+        "home_score": 1
+      },
+      {
+        "type": "injuryTime",
+        "length": 2,
+        "minute": 45
+      }
+    ]
+  },
+  "commentary": {
+    "event_id": 313103,
+    "status": "finished",
+    "has_play_by_play": false,
+    "commentary": [
+      {
+        "id": "275ba4d537711c8f",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Kick-off: Lazio vs Empoli.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "6441b764bc239442",
+        "period": 1,
+        "minute": 8,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 11160,
+          "name": "R. Marin"
+        },
+        "related_player": null,
+        "text": "Attempt missed. R. Marin (Empoli), left-footed shot. xG 0.01.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "84dc7aee7ea13d1b",
+        "period": 1,
+        "minute": 11,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 3624,
+          "name": "F. Anderson"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. F. Anderson (Lazio), left-footed shot. xG 0.15.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "df247d7062a39e70",
+        "period": 1,
+        "minute": 19,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 27058,
+          "name": "S. Bastoni"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. S. Bastoni (Empoli), left-footed shot. xG 0.07.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "85db904e6070381f",
+        "period": 1,
+        "minute": 20,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 27058,
+          "name": "S. Bastoni"
+        },
+        "related_player": null,
+        "text": "Attempt missed. S. Bastoni (Empoli), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "431f1c8d7c5488b4",
+        "period": 1,
+        "minute": 24,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 4903,
+          "name": "C. Immobile"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. C. Immobile (Lazio), right-footed shot. xG 0.09.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "c8fb578a4fde29de",
+        "period": 1,
+        "minute": 27,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 4078,
+          "name": "A. Ismajli"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Ismajli (Empoli), header from a corner. xG 0.07.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "4033ded1f2b56736",
+        "period": 1,
+        "minute": 35,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 117019,
+          "name": "F. Caputo"
+        },
+        "related_player": null,
+        "text": "Attempt saved. F. Caputo (Empoli), right-footed shot. xG 0.38.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "14845ca80e9c4e39",
+        "period": 1,
+        "minute": 36,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 2201,
+          "name": "S. Luperto"
+        },
+        "related_player": null,
+        "text": "Attempt missed. S. Luperto (Empoli), header from a corner. xG 0.38.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "63855067b85461cd",
+        "period": 1,
+        "minute": 38,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 4903,
+          "name": "C. Immobile"
+        },
+        "related_player": null,
+        "text": "Attempt saved. C. Immobile (Lazio), right-footed shot. xG 0.06.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "39a18fd9b89c914a",
+        "period": 1,
+        "minute": 39,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 2011,
+          "name": "M. Guendouzi"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. M. Guendouzi (Lazio), right-footed shot. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "abc66a32cec8c558",
+        "period": 1,
+        "minute": 43,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 11160,
+          "name": "R. Marin"
+        },
+        "related_player": null,
+        "text": "Attempt missed. R. Marin (Empoli), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d5fd4ee18bcf457a",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 1829,
+          "name": "Y. Maleh"
+        },
+        "related_player": null,
+        "text": "Attempt missed. Y. Maleh (Empoli), left-footed shot. xG 0.05.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ffddcfd30f870d8a",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "2 minutes of added time.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "767a154be5f45933",
+        "period": 1,
+        "minute": 45,
+        "added_time": 2,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 2016,
+          "name": "M. Zaccagni"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. M. Zaccagni (Lazio), right-footed shot from a free kick. xG 0.05.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "e1f700568026136d",
+        "period": 1,
+        "minute": 45,
+        "added_time": 3,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 2025,
+          "name": "Patric"
+        },
+        "related_player": {
+          "id": 2016,
+          "name": "M. Zaccagni"
+        },
+        "text": "Goal! Lazio 1-0 Empoli. Patric (Lazio) scores, assisted by M. Zaccagni.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "8f22f83fcdb42d35",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Half-time. Lazio 1-0 Empoli.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f4fc89adb0ae903e",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "The second half is under way.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "3c8aa5711a645e46",
+        "period": 2,
+        "minute": 47,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 3624,
+          "name": "F. Anderson"
+        },
+        "related_player": null,
+        "text": "Attempt saved. F. Anderson (Lazio), left-footed shot. xG 0.03.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "b670915b4609b0c4",
+        "period": 2,
+        "minute": 55,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 27058,
+          "name": "S. Bastoni"
+        },
+        "related_player": {
+          "id": 958,
+          "name": "N. Cambiaghi"
+        },
+        "text": "Substitution, Empoli: N. Cambiaghi comes on for S. Bastoni.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "b4670588fc3552ae",
+        "period": 2,
+        "minute": 57,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 117019,
+          "name": "F. Caputo"
+        },
+        "related_player": null,
+        "text": "Attempt missed. F. Caputo (Empoli), right-footed shot. xG 0.09.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "803230333b99aba9",
+        "period": 2,
+        "minute": 59,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 3624,
+          "name": "F. Anderson"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. F. Anderson (Lazio), right-footed shot. xG 0.04.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "4df1b5d9640b8cf6",
+        "period": 2,
+        "minute": 63,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 11160,
+          "name": "R. Marin"
+        },
+        "related_player": null,
+        "text": "Attempt missed. R. Marin (Empoli), right-footed shot from a free kick. xG 0.05.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "568cc16a87bc1fde",
+        "period": 2,
+        "minute": 65,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 4903,
+          "name": "C. Immobile"
+        },
+        "related_player": {
+          "id": 2018,
+          "name": "T. Castellanos"
+        },
+        "text": "Substitution, Lazio: T. Castellanos comes on for C. Immobile.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ad922c587d635a2b",
+        "period": 2,
+        "minute": 65,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 2011,
+          "name": "M. Guendouzi"
+        },
+        "related_player": {
+          "id": 2012,
+          "name": "M. Vecino"
+        },
+        "text": "Substitution, Lazio: M. Vecino comes on for M. Guendouzi.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "23ee5af5c8f1cead",
+        "period": 2,
+        "minute": 65,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 3624,
+          "name": "F. Anderson"
+        },
+        "related_player": {
+          "id": 4685,
+          "name": "N. Rovella"
+        },
+        "text": "Substitution, Lazio: N. Rovella comes on for F. Anderson.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8088627bde85b847",
+        "period": 2,
+        "minute": 66,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 978,
+          "name": "G. Pezzella"
+        },
+        "related_player": {
+          "id": 6946,
+          "name": "L. Cacace"
+        },
+        "text": "Substitution, Empoli: L. Cacace comes on for G. Pezzella.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "7ac0be4947031926",
+        "period": 2,
+        "minute": 67,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 117019,
+          "name": "F. Caputo"
+        },
+        "related_player": {
+          "id": 119027,
+          "name": "M. Destro"
+        },
+        "text": "Substitution, Empoli: M. Destro comes on for F. Caputo.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "4f2a0cc0504e2b9f",
+        "period": 2,
+        "minute": 68,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2012,
+          "name": "M. Vecino"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Vecino (Lazio), right-footed shot. xG 0.07.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "014115204fc3ef62",
+        "period": 2,
+        "minute": 71,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 430,
+          "name": "D. Kamada"
+        },
+        "related_player": null,
+        "text": "Attempt saved. D. Kamada (Lazio), left-footed shot. xG 0.09.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "7492f84887b994c8",
+        "period": 2,
+        "minute": 73,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 28708,
+          "name": "E. Gyasi"
+        },
+        "related_player": null,
+        "text": "Yellow card for E. Gyasi (Empoli) for foul.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d2a1d9f1bdcd5812",
+        "period": 2,
+        "minute": 76,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1829,
+          "name": "Y. Maleh"
+        },
+        "related_player": {
+          "id": 3893,
+          "name": "J. Fazzini"
+        },
+        "text": "Substitution, Empoli: J. Fazzini comes on for Y. Maleh.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f61164b1297c723d",
+        "period": 2,
+        "minute": 76,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 2016,
+          "name": "M. Zaccagni"
+        },
+        "related_player": {
+          "id": 2019,
+          "name": "Pedro"
+        },
+        "text": "Substitution, Lazio: Pedro comes on for M. Zaccagni.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "cbaf88f16578ceb1",
+        "period": 2,
+        "minute": 77,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 3834,
+          "name": "M. Lazzari"
+        },
+        "related_player": null,
+        "text": "Yellow card for M. Lazzari (Lazio) for foul.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "019203541f541f42",
+        "period": 2,
+        "minute": 77,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2201,
+          "name": "S. Luperto"
+        },
+        "related_player": {
+          "id": 27360,
+          "name": "S. Shpendi"
+        },
+        "text": "Substitution, Empoli: S. Shpendi comes on for S. Luperto.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "311628b178af8946",
+        "period": 2,
+        "minute": 82,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 27360,
+          "name": "S. Shpendi"
+        },
+        "related_player": null,
+        "text": "Attempt missed. S. Shpendi (Empoli), header from a set piece. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "dfc40115d1b14e1d",
+        "period": 2,
+        "minute": 82,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 11160,
+          "name": "R. Marin"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. R. Marin (Empoli), right-footed shot from a set piece. xG 0.01.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "b95c269585616a42",
+        "period": 2,
+        "minute": 85,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 4685,
+          "name": "N. Rovella"
+        },
+        "related_player": null,
+        "text": "Yellow card for N. Rovella (Lazio) for foul.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "faab3cfd47d0cdcf",
+        "period": 2,
+        "minute": 87,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 27360,
+          "name": "S. Shpendi"
+        },
+        "related_player": null,
+        "text": "Attempt saved. S. Shpendi (Empoli), header from a corner. xG 0.01.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d9a1fe2a1b30b90c",
+        "period": 2,
+        "minute": 88,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 430,
+          "name": "D. Kamada"
+        },
+        "related_player": {
+          "id": 3833,
+          "name": "D. Cataldi"
+        },
+        "text": "Substitution, Lazio: D. Cataldi comes on for D. Kamada.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "547201344d775cd1",
+        "period": 2,
+        "minute": 89,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 2012,
+          "name": "M. Vecino"
+        },
+        "related_player": {
+          "id": null,
+          "name": "Pedro"
+        },
+        "text": "Goal! Lazio 2-0 Empoli. M. Vecino (Lazio) scores, assisted by Pedro.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "d48cecdd027b4953",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "5 minutes of added time.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "7e8da44814605a1f",
+        "period": 2,
+        "minute": 90,
+        "added_time": 1,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 958,
+          "name": "N. Cambiaghi"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. N. Cambiaghi (Empoli), right-footed shot from a set piece. xG 0.07.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "2bba03d189c1c71d",
+        "period": 2,
+        "minute": 90,
+        "added_time": 4,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 28719,
+          "name": "B. Bereszyński"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. B. Bereszyński (Empoli), right-footed shot from a corner. xG 0.03.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "c6f27366a5f9cf48",
+        "period": 2,
+        "minute": 90,
+        "added_time": 5,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 2009,
+          "name": "A. Romagnoli"
+        },
+        "related_player": null,
+        "text": "Yellow card for A. Romagnoli (Lazio) for foul.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "aeed005b15175a61",
+        "period": 2,
+        "minute": 90,
+        "added_time": 6,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 4452,
+          "name": "M. Cancellieri"
+        },
+        "related_player": null,
+        "text": "Attempt saved. M. Cancellieri (Empoli), left-footed shot from a free kick. xG 0.04.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ca4c3daa465d6603",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Full-time. Lazio 2-0 Empoli.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": true
+      }
+    ]
+  },
+  "heatmaps": {
+    "event_id": 313103,
+    "count": 0,
+    "heatmaps": []
+  },
+  "availability": {
+    "event_id": 313103,
+    "status": "finished",
+    "lineup_status": "confirmed",
+    "available": {
+      "stats": true,
+      "lineups": true,
+      "incidents": true,
+      "shotmap": true,
+      "xg": true,
+      "momentum": true,
+      "average_positions": true,
+      "player_stats": true,
+      "prediction": false,
+      "broadcasts": false
+    },
+    "stat_keys": [
+      "accurate_passes",
+      "aerial_duels",
+      "ball_possession",
+      "big_chances",
+      "big_chances_missed",
+      "big_chances_scored",
+      "blocked_shots",
+      "clearances",
+      "corner_kicks",
+      "crosses",
+      "dispossessed",
+      "dribbles",
+      "duels",
+      "expected_goals",
+      "expected_goals_on_target",
+      "final_third_entries",
+      "fouled_in_final_third",
+      "fouls",
+      "free_kicks",
+      "goal_kicks",
+      "goalkeeper_saves",
+      "goals_prevented",
+      "ground_duels",
+      "interceptions",
+      "long_balls",
+      "offsides",
+      "pass_accuracy_pct",
+      "passes",
+      "recoveries",
+      "red_cards",
+      "shots_inside_box",
+      "shots_off_target",
+      "shots_on_target",
+      "shots_outside_box",
+      "tackles",
+      "tackles_won",
+      "through_balls",
+      "throw_ins",
+      "total_saves",
+      "total_shots",
+      "total_tackles",
+      "xg",
+      "yellow_cards"
+    ]
+  },
+  "route_status": {
+    "incidents": "http_ok",
+    "commentary": "http_ok",
+    "heatmaps": "http_ok",
+    "availability": "http_ok"
+  },
+  "event_detail": {
+    "id": 313103,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 70,
+    "home_team": "Lazio",
+    "away_team_id": 1276,
+    "away_team": "Empoli",
+    "home_coach_id": 1896,
+    "away_coach_id": 5320,
+    "home_coach": {
+      "id": 1896,
+      "name": "Gennaro Gattuso",
+      "short_name": "G. Gattuso",
+      "country": "Italy",
+      "tactical_profile": "attacking",
+      "preferred_formation": "4-3-3",
+      "pressing_intensity": 0.5,
+      "defensive_line": "mid",
+      "top_styles": [
+        "tiki_taka",
+        "ball_dominant"
+      ]
+    },
+    "away_coach": {
+      "id": 5320,
+      "name": "Lorenzo Tonelli",
+      "short_name": "L. Tonelli",
+      "country": "Italy",
+      "tactical_profile": "defensive",
+      "preferred_formation": "3-4-2-1",
+      "pressing_intensity": 0.29,
+      "defensive_line": "mid",
+      "top_styles": [
+        "terrorist_fb",
+        "park_the_bus"
+      ]
+    },
+    "referee_id": 3234,
+    "venue_id": 65,
+    "event_date": "2024-05-12T10:30:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 36,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 36",
+    "period": "",
+    "current_minute": 95,
+    "period_started_at": null,
+    "home_score": 2,
+    "away_score": 0,
+    "home_score_ht": 1,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "websocket_plus": false,
+  "live_websocket": false,
+  "data_quality_note": "Incidents/commentary are event timelines. Heatmaps are player touch coordinates only. They must not be interpreted as pass or ball-recovery action coordinates."
+}

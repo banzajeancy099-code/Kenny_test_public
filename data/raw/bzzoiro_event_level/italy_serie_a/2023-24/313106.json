@@ -1,0 +1,1757 @@
+{
+  "collection_status": "experimental_raw_capture",
+  "source": "Bzzoiro Football API v2",
+  "event_id": 313106,
+  "season": "2023-24",
+  "collected_at_utc": "2026-12-24T21:00:21.820259+00:00",
+  "fixture": {
+    "id": 313106,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 73,
+    "home_team": "Juventus",
+    "away_team_id": 1284,
+    "away_team": "Salernitana",
+    "home_coach_id": 471,
+    "away_coach_id": 4677,
+    "home_coach": {
+      "id": 471,
+      "name": "Luciano Spalletti",
+      "short_name": "L. Spalletti",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "4-2-3-1",
+      "pressing_intensity": 0.465,
+      "defensive_line": "mid",
+      "top_styles": [
+        "tiki_taka",
+        "false_9"
+      ]
+    },
+    "away_coach": {
+      "id": 4677,
+      "name": "Vito di Bari",
+      "short_name": "V. d. Bari",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-4-2-1",
+      "pressing_intensity": 0.465,
+      "defensive_line": "high",
+      "top_styles": [
+        "cross_pray",
+        "wing_play"
+      ]
+    },
+    "referee_id": 3244,
+    "venue_id": 72,
+    "event_date": "2024-05-12T16:00:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 36,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 36",
+    "period": "",
+    "current_minute": 96,
+    "period_started_at": null,
+    "home_score": 1,
+    "away_score": 1,
+    "home_score_ht": 0,
+    "away_score_ht": 1,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "incidents": {
+    "event_id": 313106,
+    "incidents": [
+      {
+        "text": "FT",
+        "type": "period",
+        "minute": 90,
+        "is_live": false,
+        "away_score": 1,
+        "home_score": 1
+      },
+      {
+        "type": "card",
+        "minute": 90,
+        "player": "T. Bašić",
+        "reason": "Time wasting",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 2013,
+        "added_time": 7
+      },
+      {
+        "type": "card",
+        "minute": 90,
+        "player": "T. Pasalidis",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 102288,
+        "added_time": 3
+      },
+      {
+        "type": "goal",
+        "assist": "M. Locatelli",
+        "minute": 90,
+        "player": "A. Rabiot",
+        "is_home": true,
+        "sequence": [
+          {
+            "end": {
+              "x": 89.8,
+              "y": 66.3
+            },
+            "pid": 4970,
+            "pos": {
+              "x": 99.5,
+              "y": 99.5
+            },
+            "event": "corner",
+            "player": "S. I. Junior"
+          },
+          {
+            "end": {
+              "x": 95.9,
+              "y": 45.4
+            },
+            "pid": 2180,
+            "pos": {
+              "x": 95.7,
+              "y": 60.2
+            },
+            "event": "pass",
+            "assist": true,
+            "player": "M. Locatelli"
+          },
+          {
+            "gk": {
+              "x": 99.5,
+              "y": 52.3
+            },
+            "gm": {
+              "x": 66.13,
+              "y": 86.33
+            },
+            "pid": 1994,
+            "pos": {
+              "x": 97.4,
+              "y": 42.5
+            },
+            "body": "left-foot",
+            "event": "goal",
+            "player": "A. Rabiot"
+          }
+        ],
+        "goal_type": "regular",
+        "player_id": 1994,
+        "added_time": 1,
+        "away_score": 1,
+        "home_score": 1
+      },
+      {
+        "type": "substitution",
+        "minute": 90,
+        "is_home": false,
+        "player_in": "M. Pellegrino",
+        "added_time": 1,
+        "player_out": "J. Sambia",
+        "player_in_id": 22024,
+        "player_out_id": 59872
+      },
+      {
+        "type": "substitution",
+        "minute": 90,
+        "is_home": false,
+        "player_in": "T. Pasalidis",
+        "added_time": null,
+        "player_out": "A. Zanoli",
+        "player_in_id": 102288,
+        "player_out_id": 2566
+      },
+      {
+        "type": "injuryTime",
+        "length": 6,
+        "minute": 90
+      },
+      {
+        "type": "card",
+        "minute": 87,
+        "player": "V. Fiorillo",
+        "reason": "Time wasting",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 39226,
+        "added_time": null
+      },
+      {
+        "type": "card",
+        "minute": 85,
+        "player": "J. Sambia",
+        "reason": "Time wasting",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 59872,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 77,
+        "is_home": true,
+        "player_in": "K. Yıldız",
+        "added_time": null,
+        "player_out": "D. Rugani",
+        "player_in_id": 2184,
+        "player_out_id": 4077
+      },
+      {
+        "type": "substitution",
+        "minute": 76,
+        "is_home": true,
+        "player_in": "A. Milik",
+        "added_time": null,
+        "player_out": "D. Vlahović",
+        "player_in_id": 5662,
+        "player_out_id": 2185
+      },
+      {
+        "type": "substitution",
+        "minute": 73,
+        "is_home": false,
+        "player_in": "G. Kastanos",
+        "added_time": null,
+        "player_out": "C. Ikwuemesi",
+        "player_in_id": 4109,
+        "player_out_id": 7214
+      },
+      {
+        "type": "card",
+        "minute": 68,
+        "player": "A. Zanoli",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 2566,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 65,
+        "is_home": false,
+        "player_in": "M. Łęgowski",
+        "added_time": null,
+        "player_out": "E. Vignato",
+        "player_in_id": 6358,
+        "player_out_id": 11591
+      },
+      {
+        "type": "substitution",
+        "minute": 46,
+        "is_home": true,
+        "player_in": "F. Chiesa",
+        "added_time": null,
+        "player_out": "M. Kean",
+        "player_in_id": 337,
+        "player_out_id": 1330
+      },
+      {
+        "type": "substitution",
+        "minute": 46,
+        "is_home": true,
+        "player_in": "S. I. Junior",
+        "added_time": null,
+        "player_out": "F. Kostić",
+        "player_in_id": 4970,
+        "player_out_id": 2182
+      },
+      {
+        "type": "substitution",
+        "minute": 46,
+        "is_home": true,
+        "player_in": "F. Miretti",
+        "added_time": null,
+        "player_out": "W. McKennie",
+        "player_in_id": 2188,
+        "player_out_id": 2179
+      },
+      {
+        "text": "HT",
+        "type": "period",
+        "minute": 45,
+        "is_live": false,
+        "away_score": 1,
+        "home_score": 0
+      },
+      {
+        "type": "injuryTime",
+        "length": 4,
+        "minute": 45
+      },
+      {
+        "type": "goal",
+        "assist": "J. Sambia",
+        "minute": 27,
+        "player": "N. Pierozzi",
+        "is_home": false,
+        "sequence": [
+          {
+            "end": {
+              "x": 8.5,
+              "y": 58.8
+            },
+            "pid": 59872,
+            "pos": {
+              "x": 0.5,
+              "y": 99.5
+            },
+            "event": "corner",
+            "assist": true,
+            "player": "J. Sambia"
+          },
+          {
+            "gk": {
+              "x": 0.7,
+              "y": 51.6
+            },
+            "gm": {
+              "x": 70.43,
+              "y": 91.5
+            },
+            "pid": 28712,
+            "pos": {
+              "x": 7.9,
+              "y": 63.2
+            },
+            "body": "head",
+            "event": "goal",
+            "player": "N. Pierozzi"
+          }
+        ],
+        "goal_type": "regular",
+        "player_id": 28712,
+        "added_time": null,
+        "away_score": 1,
+        "home_score": 0
+      },
+      {
+        "type": "card",
+        "minute": 25,
+        "player": "A. Rabiot",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 1994,
+        "added_time": null
+      },
+      {
+        "type": "card",
+        "minute": 22,
+        "player": "D. Vlahović",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 2185,
+        "added_time": null
+      }
+    ]
+  },
+  "commentary": {
+    "event_id": 313106,
+    "status": "finished",
+    "has_play_by_play": false,
+    "commentary": [
+      {
+        "id": "275ba4d537711c8f",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Kick-off: Juventus vs Salernitana.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ae01c0bdb813e074",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 7214,
+          "name": "C. Ikwuemesi"
+        },
+        "related_player": null,
+        "text": "Attempt missed. C. Ikwuemesi (Salernitana), right-footed shot. xG 0.01.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "9c710d7cf389e3da",
+        "period": 1,
+        "minute": 3,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 2185,
+          "name": "D. Vlahović"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. D. Vlahović (Juventus), left-footed shot. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "382eec7f88e4fb18",
+        "period": 1,
+        "minute": 6,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 28712,
+          "name": "N. Pierozzi"
+        },
+        "related_player": null,
+        "text": "Attempt saved. N. Pierozzi (Salernitana), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d1903ae5e57e8bd9",
+        "period": 1,
+        "minute": 8,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 2185,
+          "name": "D. Vlahović"
+        },
+        "related_player": null,
+        "text": "Attempt saved. D. Vlahović (Juventus), left-footed shot. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "a03cec3f8a2ef2cc",
+        "period": 1,
+        "minute": 9,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2182,
+          "name": "F. Kostić"
+        },
+        "related_player": null,
+        "text": "Attempt missed. F. Kostić (Juventus), left-footed shot from a throw-in. xG 0.01.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "e7414ab43834602c",
+        "period": 1,
+        "minute": 10,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 2013,
+          "name": "T. Bašić"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. T. Bašić (Salernitana), left-footed shot. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "b21f635978925481",
+        "period": 1,
+        "minute": 22,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 2185,
+          "name": "D. Vlahović"
+        },
+        "related_player": null,
+        "text": "Yellow card for D. Vlahović (Juventus) for foul.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "00522cc3bdb8c8c1",
+        "period": 1,
+        "minute": 25,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 1994,
+          "name": "A. Rabiot"
+        },
+        "related_player": null,
+        "text": "Yellow card for A. Rabiot (Juventus) for foul.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "9653124c1e3aa9a2",
+        "period": 1,
+        "minute": 26,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 119257,
+          "name": "F. Fazio"
+        },
+        "related_player": null,
+        "text": "Attempt missed. F. Fazio (Salernitana), header from a set piece. xG 0.05.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f5c030d4f641b650",
+        "period": 1,
+        "minute": 27,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "away",
+        "player": {
+          "id": 28712,
+          "name": "N. Pierozzi"
+        },
+        "related_player": {
+          "id": 59872,
+          "name": "J. Sambia"
+        },
+        "text": "Goal! Juventus 0-1 Salernitana. N. Pierozzi (Salernitana) scores, assisted by J. Sambia.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "e3e007aa4a084cf9",
+        "period": 1,
+        "minute": 28,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1994,
+          "name": "A. Rabiot"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Rabiot (Juventus), left-footed shot. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "965e8bc926fdb9b2",
+        "period": 1,
+        "minute": 32,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 59872,
+          "name": "J. Sambia"
+        },
+        "related_player": null,
+        "text": "Attempt saved. J. Sambia (Salernitana), right-footed shot from a free kick. xG 0.05.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "60f880baedf93836",
+        "period": 1,
+        "minute": 35,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 4634,
+          "name": "Bremer"
+        },
+        "related_player": null,
+        "text": "Attempt missed. Bremer (Juventus), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "d06e51f052564b7d",
+        "period": 1,
+        "minute": 36,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 7214,
+          "name": "C. Ikwuemesi"
+        },
+        "related_player": null,
+        "text": "Attempt saved. C. Ikwuemesi (Salernitana), right-footed shot on the counter. xG 0.22.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "918d196bfb55731d",
+        "period": 1,
+        "minute": 36,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1330,
+          "name": "M. Kean"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. M. Kean (Juventus), left-footed shot. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "94483fad9dcc6a37",
+        "period": 1,
+        "minute": 40,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 59872,
+          "name": "J. Sambia"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. J. Sambia (Salernitana), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "5d6da47f1d3906f8",
+        "period": 1,
+        "minute": 43,
+        "added_time": null,
+        "second": null,
+        "type": "shot_post",
+        "team": "home",
+        "player": {
+          "id": 2187,
+          "name": "A. Cambiaso"
+        },
+        "related_player": null,
+        "text": "Off the woodwork! A. Cambiaso (Juventus), left-footed shot. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "ffddcfd30f870d8a",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "4 minutes of added time.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "824ec51aca540a1b",
+        "period": 1,
+        "minute": 45,
+        "added_time": 4,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2182,
+          "name": "F. Kostić"
+        },
+        "related_player": null,
+        "text": "Attempt missed. F. Kostić (Juventus), left-footed shot from a corner. xG 0.01.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "8f22f83fcdb42d35",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Half-time. Juventus 0-1 Salernitana.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "f4fc89adb0ae903e",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "The second half is under way.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "311fc97d0408207f",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1330,
+          "name": "M. Kean"
+        },
+        "related_player": {
+          "id": 337,
+          "name": "F. Chiesa"
+        },
+        "text": "Substitution, Juventus: F. Chiesa comes on for M. Kean.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "cbddf465d8bc91ef",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 2182,
+          "name": "F. Kostić"
+        },
+        "related_player": {
+          "id": 4970,
+          "name": "S. I. Junior"
+        },
+        "text": "Substitution, Juventus: S. I. Junior comes on for F. Kostić.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "14edae0fa71a8003",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 2179,
+          "name": "W. McKennie"
+        },
+        "related_player": {
+          "id": 2188,
+          "name": "F. Miretti"
+        },
+        "text": "Substitution, Juventus: F. Miretti comes on for W. McKennie.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "16b2e19d72a0b24e",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 4970,
+          "name": "S. I. Junior"
+        },
+        "related_player": null,
+        "text": "Attempt saved. S. I. Junior (Juventus), left-footed shot. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "de03f69635eb8859",
+        "period": 2,
+        "minute": 47,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 407,
+          "name": "L. Tchaouna"
+        },
+        "related_player": null,
+        "text": "Attempt missed. L. Tchaouna (Salernitana), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "84331aae928efa31",
+        "period": 2,
+        "minute": 50,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 28712,
+          "name": "N. Pierozzi"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. N. Pierozzi (Salernitana), header from a corner. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "ab87093571f52a39",
+        "period": 2,
+        "minute": 56,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 119257,
+          "name": "F. Fazio"
+        },
+        "related_player": null,
+        "text": "Attempt missed. F. Fazio (Salernitana), header from a set piece. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "77f532ff92dc9498",
+        "period": 2,
+        "minute": 57,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 337,
+          "name": "F. Chiesa"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. F. Chiesa (Juventus), right-footed shot. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "2a4b6742c71342f9",
+        "period": 2,
+        "minute": 59,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2185,
+          "name": "D. Vlahović"
+        },
+        "related_player": null,
+        "text": "Attempt missed. D. Vlahović (Juventus), right-footed shot on the counter. xG 0.51.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "12035613f156a909",
+        "period": 2,
+        "minute": 62,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 337,
+          "name": "F. Chiesa"
+        },
+        "related_player": null,
+        "text": "Attempt missed. F. Chiesa (Juventus), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "bb8206545e59b278",
+        "period": 2,
+        "minute": 63,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 337,
+          "name": "F. Chiesa"
+        },
+        "related_player": null,
+        "text": "Attempt missed. F. Chiesa (Juventus), left-footed shot from a corner. xG 0.01.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "d9687b430187f8e2",
+        "period": 2,
+        "minute": 63,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 2180,
+          "name": "M. Locatelli"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. M. Locatelli (Juventus), right-footed shot. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "9f7b77921ee0fafa",
+        "period": 2,
+        "minute": 63,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 337,
+          "name": "F. Chiesa"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. F. Chiesa (Juventus), left-footed shot. xG 0.07.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "a638d01cb422972a",
+        "period": 2,
+        "minute": 65,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 11591,
+          "name": "E. Vignato"
+        },
+        "related_player": {
+          "id": 6358,
+          "name": "M. Łęgowski"
+        },
+        "text": "Substitution, Salernitana: M. Łęgowski comes on for E. Vignato.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "b17dd9e5287efa44",
+        "period": 2,
+        "minute": 66,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2193,
+          "name": "F. Gatti"
+        },
+        "related_player": null,
+        "text": "Attempt missed. F. Gatti (Juventus), header from a set piece. xG 0.51.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "59d8c3739a572ebf",
+        "period": 2,
+        "minute": 67,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 2193,
+          "name": "F. Gatti"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. F. Gatti (Juventus), right-footed shot. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "d026496be067b4e4",
+        "period": 2,
+        "minute": 68,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 2566,
+          "name": "A. Zanoli"
+        },
+        "related_player": null,
+        "text": "Yellow card for A. Zanoli (Salernitana) for foul.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "46b973991df6da27",
+        "period": 2,
+        "minute": 73,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 7214,
+          "name": "C. Ikwuemesi"
+        },
+        "related_player": {
+          "id": 4109,
+          "name": "G. Kastanos"
+        },
+        "text": "Substitution, Salernitana: G. Kastanos comes on for C. Ikwuemesi.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "28767035ddfa2704",
+        "period": 2,
+        "minute": 76,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 2185,
+          "name": "D. Vlahović"
+        },
+        "related_player": {
+          "id": 5662,
+          "name": "A. Milik"
+        },
+        "text": "Substitution, Juventus: A. Milik comes on for D. Vlahović.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "00d782556f2e5e4f",
+        "period": 2,
+        "minute": 77,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 4077,
+          "name": "D. Rugani"
+        },
+        "related_player": {
+          "id": 2184,
+          "name": "K. Yıldız"
+        },
+        "text": "Substitution, Juventus: K. Yıldız comes on for D. Rugani.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "507922058318add0",
+        "period": 2,
+        "minute": 80,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 5662,
+          "name": "A. Milik"
+        },
+        "related_player": null,
+        "text": "Attempt saved. A. Milik (Juventus), header. xG 0.15.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "7b2da726b714a69c",
+        "period": 2,
+        "minute": 81,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 337,
+          "name": "F. Chiesa"
+        },
+        "related_player": null,
+        "text": "Attempt saved. F. Chiesa (Juventus), left-footed shot from a corner. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "5d397f44c1715ed7",
+        "period": 2,
+        "minute": 82,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 2184,
+          "name": "K. Yıldız"
+        },
+        "related_player": null,
+        "text": "Attempt saved. K. Yıldız (Juventus), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "98245d97f215fc8a",
+        "period": 2,
+        "minute": 84,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2188,
+          "name": "F. Miretti"
+        },
+        "related_player": null,
+        "text": "Attempt missed. F. Miretti (Juventus), right-footed shot. xG 0.23.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "7f736276d93559bf",
+        "period": 2,
+        "minute": 85,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 59872,
+          "name": "J. Sambia"
+        },
+        "related_player": null,
+        "text": "Yellow card for J. Sambia (Salernitana) for time wasting.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "aa1326f23bc4e213",
+        "period": 2,
+        "minute": 86,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 6358,
+          "name": "M. Łęgowski"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Łęgowski (Salernitana), right-footed shot. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "ae213244a2f39021",
+        "period": 2,
+        "minute": 87,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 39226,
+          "name": "V. Fiorillo"
+        },
+        "related_player": null,
+        "text": "Yellow card for V. Fiorillo (Salernitana) for time wasting.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "72b681f0c841f4be",
+        "period": 2,
+        "minute": 88,
+        "added_time": null,
+        "second": null,
+        "type": "shot_post",
+        "team": "home",
+        "player": {
+          "id": 2188,
+          "name": "F. Miretti"
+        },
+        "related_player": null,
+        "text": "Off the woodwork! F. Miretti (Juventus), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "44f366485c0d2304",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2566,
+          "name": "A. Zanoli"
+        },
+        "related_player": {
+          "id": 102288,
+          "name": "T. Pasalidis"
+        },
+        "text": "Substitution, Salernitana: T. Pasalidis comes on for A. Zanoli.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "d48cecdd027b4953",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "6 minutes of added time.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "fc34f4b041550619",
+        "period": 2,
+        "minute": 90,
+        "added_time": 1,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 1994,
+          "name": "A. Rabiot"
+        },
+        "related_player": {
+          "id": 2180,
+          "name": "M. Locatelli"
+        },
+        "text": "Goal! Juventus 1-1 Salernitana. A. Rabiot (Juventus) scores, assisted by M. Locatelli.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "051e2c96f0f5c421",
+        "period": 2,
+        "minute": 90,
+        "added_time": 1,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 59872,
+          "name": "J. Sambia"
+        },
+        "related_player": {
+          "id": 22024,
+          "name": "M. Pellegrino"
+        },
+        "text": "Substitution, Salernitana: M. Pellegrino comes on for J. Sambia.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "fbb290a433e8003d",
+        "period": 2,
+        "minute": 90,
+        "added_time": 1,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 5662,
+          "name": "A. Milik"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. A. Milik (Juventus), header. xG 0.07.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "dcec3c76c3fbdf8c",
+        "period": 2,
+        "minute": 90,
+        "added_time": 3,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 102288,
+          "name": "T. Pasalidis"
+        },
+        "related_player": null,
+        "text": "Yellow card for T. Pasalidis (Salernitana) for foul.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "48b03da0f2455145",
+        "period": 2,
+        "minute": 90,
+        "added_time": 6,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2188,
+          "name": "F. Miretti"
+        },
+        "related_player": null,
+        "text": "Attempt missed. F. Miretti (Juventus), right-footed shot. xG 0.08.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "592cec301c5ae03d",
+        "period": 2,
+        "minute": 90,
+        "added_time": 7,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 2013,
+          "name": "T. Bašić"
+        },
+        "related_player": null,
+        "text": "Yellow card for T. Bašić (Salernitana) for time wasting.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "ffdc85544f25207e",
+        "period": 2,
+        "minute": 90,
+        "added_time": 7,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 2013,
+          "name": "T. Bašić"
+        },
+        "related_player": null,
+        "text": "Attempt missed. T. Bašić (Salernitana), left-footed shot on the counter. xG 0.26.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "ca4c3daa465d6603",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Full-time. Juventus 1-1 Salernitana.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": true
+      }
+    ]
+  },
+  "heatmaps": {
+    "event_id": 313106,
+    "count": 0,
+    "heatmaps": []
+  },
+  "availability": {
+    "event_id": 313106,
+    "status": "finished",
+    "lineup_status": "confirmed",
+    "available": {
+      "stats": true,
+      "lineups": true,
+      "incidents": true,
+      "shotmap": true,
+      "xg": true,
+      "momentum": true,
+      "average_positions": true,
+      "player_stats": true,
+      "prediction": false,
+      "broadcasts": false
+    },
+    "stat_keys": [
+      "accurate_passes",
+      "aerial_duels",
+      "ball_possession",
+      "big_chances",
+      "big_chances_missed",
+      "big_chances_scored",
+      "big_saves",
+      "blocked_shots",
+      "clearances",
+      "corner_kicks",
+      "crosses",
+      "dispossessed",
+      "dribbles",
+      "duels",
+      "expected_goals",
+      "expected_goals_on_target",
+      "final_third_entries",
+      "final_third_phase",
+      "fouled_in_final_third",
+      "fouls",
+      "free_kicks",
+      "goal_kicks",
+      "goalkeeper_saves",
+      "goals_prevented",
+      "ground_duels",
+      "high_claims",
+      "hit_woodwork",
+      "interceptions",
+      "long_balls",
+      "offsides",
+      "pass_accuracy_pct",
+      "passes",
+      "punches",
+      "recoveries",
+      "red_cards",
+      "shots_inside_box",
+      "shots_off_target",
+      "shots_on_target",
+      "shots_outside_box",
+      "tackles",
+      "tackles_won",
+      "through_balls",
+      "throw_ins",
+      "total_saves",
+      "total_shots",
+      "total_tackles",
+      "touches_in_penalty_area",
+      "xg",
+      "yellow_cards"
+    ]
+  },
+  "route_status": {
+    "incidents": "http_ok",
+    "commentary": "http_ok",
+    "heatmaps": "http_ok",
+    "availability": "http_ok"
+  },
+  "event_detail": {
+    "id": 313106,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 73,
+    "home_team": "Juventus",
+    "away_team_id": 1284,
+    "away_team": "Salernitana",
+    "home_coach_id": 471,
+    "away_coach_id": 4677,
+    "home_coach": {
+      "id": 471,
+      "name": "Luciano Spalletti",
+      "short_name": "L. Spalletti",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "4-2-3-1",
+      "pressing_intensity": 0.465,
+      "defensive_line": "mid",
+      "top_styles": [
+        "tiki_taka",
+        "false_9"
+      ]
+    },
+    "away_coach": {
+      "id": 4677,
+      "name": "Vito di Bari",
+      "short_name": "V. d. Bari",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-4-2-1",
+      "pressing_intensity": 0.465,
+      "defensive_line": "high",
+      "top_styles": [
+        "cross_pray",
+        "wing_play"
+      ]
+    },
+    "referee_id": 3244,
+    "venue_id": 72,
+    "event_date": "2024-05-12T16:00:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 36,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 36",
+    "period": "",
+    "current_minute": 96,
+    "period_started_at": null,
+    "home_score": 1,
+    "away_score": 1,
+    "home_score_ht": 0,
+    "away_score_ht": 1,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "websocket_plus": false,
+  "live_websocket": false,
+  "data_quality_note": "Incidents/commentary are event timelines. Heatmaps are player touch coordinates only. They must not be interpreted as pass or ball-recovery action coordinates."
+}

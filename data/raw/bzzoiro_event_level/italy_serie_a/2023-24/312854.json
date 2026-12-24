@@ -1,0 +1,1363 @@
+{
+  "collection_status": "experimental_raw_capture",
+  "source": "Bzzoiro Football API v2",
+  "event_id": 312854,
+  "season": "2023-24",
+  "collected_at_utc": "2026-12-24T20:43:54.547537+00:00",
+  "fixture": {
+    "id": 312854,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 76,
+    "home_team": "Hellas Verona",
+    "away_team_id": 1286,
+    "away_team": "Monza",
+    "home_coach_id": null,
+    "away_coach_id": null,
+    "home_coach": null,
+    "away_coach": null,
+    "referee_id": null,
+    "venue_id": 75,
+    "event_date": "2023-11-05T11:30:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 11,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 11",
+    "period": "",
+    "current_minute": 94,
+    "period_started_at": null,
+    "home_score": 1,
+    "away_score": 3,
+    "home_score_ht": 0,
+    "away_score_ht": 1,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "incidents": {
+    "event_id": 312854,
+    "incidents": [
+      {
+        "text": "FT",
+        "type": "period",
+        "minute": 90,
+        "is_live": false,
+        "away_score": 3,
+        "home_score": 1
+      },
+      {
+        "type": "injuryTime",
+        "length": 4,
+        "minute": 90
+      },
+      {
+        "type": "goal",
+        "assist": "C. Ngonge",
+        "minute": 86,
+        "player": "M. Folorunsho",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 2205,
+        "added_time": null,
+        "away_score": 3,
+        "home_score": 1
+      },
+      {
+        "type": "substitution",
+        "minute": 85,
+        "is_home": false,
+        "player_in": "J. Akpa",
+        "added_time": null,
+        "player_out": "R. Gagliardini",
+        "player_in_id": 3866,
+        "player_out_id": 2618
+      },
+      {
+        "type": "substitution",
+        "minute": 85,
+        "is_home": false,
+        "player_in": "D. Mota",
+        "added_time": null,
+        "player_out": "L. Colombo",
+        "player_in_id": 28557,
+        "player_out_id": 2597
+      },
+      {
+        "type": "goal",
+        "assist": "G. Kyriakopoulos",
+        "minute": 84,
+        "player": "L. Caldirola",
+        "is_home": false,
+        "goal_type": "regular",
+        "player_id": 26685,
+        "added_time": null,
+        "away_score": 3,
+        "home_score": 0
+      },
+      {
+        "type": "substitution",
+        "minute": 75,
+        "is_home": true,
+        "player_in": "R. Saponara",
+        "added_time": null,
+        "player_out": "F. Bonazzoli",
+        "player_in_id": 119048,
+        "player_out_id": 979
+      },
+      {
+        "type": "substitution",
+        "minute": 75,
+        "is_home": true,
+        "player_in": "J. Tchatchoua",
+        "added_time": null,
+        "player_out": "D. Faraoni",
+        "player_in_id": 526,
+        "player_out_id": 28842
+      },
+      {
+        "type": "goal",
+        "assist": "V. Carboni",
+        "minute": 73,
+        "player": "L. Colombo",
+        "is_home": false,
+        "goal_type": "regular",
+        "player_id": 2597,
+        "added_time": null,
+        "away_score": 2,
+        "home_score": 0
+      },
+      {
+        "type": "card",
+        "minute": 70,
+        "player": "D. Faraoni",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 28842,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 66,
+        "is_home": false,
+        "player_in": "W. Bondo",
+        "added_time": null,
+        "player_out": "A. Colpani",
+        "player_in_id": 974,
+        "player_out_id": 28556
+      },
+      {
+        "type": "substitution",
+        "minute": 66,
+        "is_home": false,
+        "player_in": "V. Carboni",
+        "added_time": null,
+        "player_out": "S. Vignato",
+        "player_in_id": 2602,
+        "player_out_id": 24834
+      },
+      {
+        "type": "substitution",
+        "minute": 65,
+        "is_home": true,
+        "player_in": "C. Ngonge",
+        "added_time": null,
+        "player_out": "D. Lazović",
+        "player_in_id": 1846,
+        "player_out_id": 98489
+      },
+      {
+        "type": "substitution",
+        "minute": 59,
+        "is_home": false,
+        "player_in": "S. Birindelli",
+        "added_time": null,
+        "player_out": "P. Ciurria",
+        "player_in_id": 28565,
+        "player_out_id": 28560
+      },
+      {
+        "type": "substitution",
+        "minute": 46,
+        "is_home": true,
+        "player_in": "M. Hongla",
+        "added_time": null,
+        "player_out": "J. Doig",
+        "player_in_id": 10676,
+        "player_out_id": 2847
+      },
+      {
+        "text": "HT",
+        "type": "period",
+        "minute": 45,
+        "is_live": false,
+        "away_score": 1,
+        "home_score": 0
+      },
+      {
+        "type": "card",
+        "minute": 45,
+        "player": "L. Colombo",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 2597,
+        "added_time": null
+      },
+      {
+        "type": "injuryTime",
+        "length": 3,
+        "minute": 45
+      },
+      {
+        "type": "goal",
+        "assist": "A. Colpani",
+        "minute": 41,
+        "player": "L. Colombo",
+        "is_home": false,
+        "goal_type": "regular",
+        "player_id": 2597,
+        "added_time": null,
+        "away_score": 1,
+        "home_score": 0
+      },
+      {
+        "type": "substitution",
+        "minute": 30,
+        "is_home": true,
+        "player_in": "I. Hien",
+        "added_time": null,
+        "player_out": "P. Dawidowicz",
+        "player_in_id": 1299,
+        "player_out_id": 14002
+      },
+      {
+        "type": "card",
+        "minute": 25,
+        "player": "D. D'Ambrosio",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 103208,
+        "added_time": null
+      }
+    ]
+  },
+  "commentary": {
+    "event_id": 312854,
+    "status": "finished",
+    "has_play_by_play": false,
+    "commentary": [
+      {
+        "id": "275ba4d537711c8f",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Kick-off: Hellas Verona vs Monza.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "15b096a46aa75e7f",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 979,
+          "name": "F. Bonazzoli"
+        },
+        "related_player": null,
+        "text": "Attempt saved. F. Bonazzoli (Hellas Verona), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "1d046281f2c9020e",
+        "period": 1,
+        "minute": 8,
+        "added_time": null,
+        "second": null,
+        "type": "shot_post",
+        "team": "away",
+        "player": {
+          "id": 1323,
+          "name": "P. Marí"
+        },
+        "related_player": null,
+        "text": "Off the woodwork! P. Marí (Monza), left-footed shot from a corner. xG 0.09.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "e9718c1aaaeb4a26",
+        "period": 1,
+        "minute": 8,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 2597,
+          "name": "L. Colombo"
+        },
+        "related_player": null,
+        "text": "Attempt saved. L. Colombo (Monza), left-footed shot. xG 0.01.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "745ff38bc1e4cd47",
+        "period": 1,
+        "minute": 11,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 98489,
+          "name": "D. Lazović"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. D. Lazović (Hellas Verona), right-footed shot. xG 0.09.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "5e1234e0b3b36753",
+        "period": 1,
+        "minute": 12,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 2597,
+          "name": "L. Colombo"
+        },
+        "related_player": null,
+        "text": "Attempt saved. L. Colombo (Monza), left-footed shot. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "6e514c5852089a3d",
+        "period": 1,
+        "minute": 12,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 2205,
+          "name": "M. Folorunsho"
+        },
+        "related_player": null,
+        "text": "Attempt saved. M. Folorunsho (Hellas Verona), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "6abbfb1fb836d35a",
+        "period": 1,
+        "minute": 21,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 979,
+          "name": "F. Bonazzoli"
+        },
+        "related_player": null,
+        "text": "Attempt missed. F. Bonazzoli (Hellas Verona), left-footed shot. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8dc302e6e26b5e5c",
+        "period": 1,
+        "minute": 24,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 28556,
+          "name": "A. Colpani"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Colpani (Monza), header. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "6f0f09e497a9fbd8",
+        "period": 1,
+        "minute": 25,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 103208,
+          "name": "D. D'Ambrosio"
+        },
+        "related_player": null,
+        "text": "Yellow card for D. D'Ambrosio (Monza) for foul.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "b4048d30d63c6c92",
+        "period": 1,
+        "minute": 30,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 14002,
+          "name": "P. Dawidowicz"
+        },
+        "related_player": {
+          "id": 1299,
+          "name": "I. Hien"
+        },
+        "text": "Substitution, Hellas Verona: I. Hien comes on for P. Dawidowicz.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "4068aeceed0ac4ed",
+        "period": 1,
+        "minute": 30,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 2618,
+          "name": "R. Gagliardini"
+        },
+        "related_player": null,
+        "text": "Attempt missed. R. Gagliardini (Monza), header. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "e8ebbe992f420d3f",
+        "period": 1,
+        "minute": 32,
+        "added_time": null,
+        "second": null,
+        "type": "shot_post",
+        "team": "home",
+        "player": {
+          "id": 8042,
+          "name": "O. Duda"
+        },
+        "related_player": null,
+        "text": "Off the woodwork! O. Duda (Hellas Verona), right-footed shot. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "279c019a167e89a3",
+        "period": 1,
+        "minute": 39,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 28556,
+          "name": "A. Colpani"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Colpani (Monza), right-footed shot. xG 0.21.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "dafac2fc62506bcf",
+        "period": 1,
+        "minute": 41,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "away",
+        "player": {
+          "id": 2597,
+          "name": "L. Colombo"
+        },
+        "related_player": {
+          "id": 28556,
+          "name": "A. Colpani"
+        },
+        "text": "Goal! Hellas Verona 0-1 Monza. L. Colombo (Monza) scores, assisted by A. Colpani.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "41d4d42fbe559e9f",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 2597,
+          "name": "L. Colombo"
+        },
+        "related_player": null,
+        "text": "Yellow card for L. Colombo (Monza) for foul.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "ffddcfd30f870d8a",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "3 minutes of added time.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "8f22f83fcdb42d35",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Half-time. Hellas Verona 0-1 Monza.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "f4fc89adb0ae903e",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "The second half is under way.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "4d4db9d8b3b55ae2",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 2847,
+          "name": "J. Doig"
+        },
+        "related_player": {
+          "id": 10676,
+          "name": "M. Hongla"
+        },
+        "text": "Substitution, Hellas Verona: M. Hongla comes on for J. Doig.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "dbf732b7145aee29",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 979,
+          "name": "F. Bonazzoli"
+        },
+        "related_player": null,
+        "text": "Attempt missed. F. Bonazzoli (Hellas Verona), left-footed shot. xG 0.19.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "a8475e93441c0346",
+        "period": 2,
+        "minute": 55,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2561,
+          "name": "M. Đurić"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Đurić (Hellas Verona), header. xG 0.05.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "16a67dcecb8a75cb",
+        "period": 2,
+        "minute": 57,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 2205,
+          "name": "M. Folorunsho"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. M. Folorunsho (Hellas Verona), right-footed shot. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "db99667e9f536c34",
+        "period": 2,
+        "minute": 59,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 28560,
+          "name": "P. Ciurria"
+        },
+        "related_player": {
+          "id": 28565,
+          "name": "S. Birindelli"
+        },
+        "text": "Substitution, Monza: S. Birindelli comes on for P. Ciurria.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "eac5400d8b4e739d",
+        "period": 2,
+        "minute": 59,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 28842,
+          "name": "D. Faraoni"
+        },
+        "related_player": null,
+        "text": "Attempt missed. D. Faraoni (Hellas Verona), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "a18cd2bf385fd2c0",
+        "period": 2,
+        "minute": 61,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 979,
+          "name": "F. Bonazzoli"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. F. Bonazzoli (Hellas Verona), left-footed shot. xG 0.08.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "6e6ad08391edd23b",
+        "period": 2,
+        "minute": 63,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 971,
+          "name": "F. Terracciano"
+        },
+        "related_player": null,
+        "text": "Attempt saved. F. Terracciano (Hellas Verona), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "fa28d8d89abd8f19",
+        "period": 2,
+        "minute": 65,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 98489,
+          "name": "D. Lazović"
+        },
+        "related_player": {
+          "id": 1846,
+          "name": "C. Ngonge"
+        },
+        "text": "Substitution, Hellas Verona: C. Ngonge comes on for D. Lazović.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "2592bf7b9604d82e",
+        "period": 2,
+        "minute": 66,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 28556,
+          "name": "A. Colpani"
+        },
+        "related_player": {
+          "id": 974,
+          "name": "W. Bondo"
+        },
+        "text": "Substitution, Monza: W. Bondo comes on for A. Colpani.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "3fd15fbf18ea6bac",
+        "period": 2,
+        "minute": 66,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 24834,
+          "name": "S. Vignato"
+        },
+        "related_player": {
+          "id": 2602,
+          "name": "V. Carboni"
+        },
+        "text": "Substitution, Monza: V. Carboni comes on for S. Vignato.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "db9de0dce3f2c51e",
+        "period": 2,
+        "minute": 70,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 28842,
+          "name": "D. Faraoni"
+        },
+        "related_player": null,
+        "text": "Yellow card for D. Faraoni (Hellas Verona) for foul.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "0194aec6e03b0c37",
+        "period": 2,
+        "minute": 71,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 28565,
+          "name": "S. Birindelli"
+        },
+        "related_player": null,
+        "text": "Attempt saved. S. Birindelli (Monza), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "6c4b7ea81baf39d8",
+        "period": 2,
+        "minute": 72,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 2597,
+          "name": "L. Colombo"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. L. Colombo (Monza), left-footed shot. xG 0.05.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "203ccfc58557aa45",
+        "period": 2,
+        "minute": 73,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "away",
+        "player": {
+          "id": 2597,
+          "name": "L. Colombo"
+        },
+        "related_player": {
+          "id": null,
+          "name": "V. Carboni"
+        },
+        "text": "Goal! Hellas Verona 0-2 Monza. L. Colombo (Monza) scores, assisted by V. Carboni.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": true
+      },
+      {
+        "id": "f4cec7dad304c07a",
+        "period": 2,
+        "minute": 73,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 8042,
+          "name": "O. Duda"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. O. Duda (Hellas Verona), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "5ea89834cd4149a7",
+        "period": 2,
+        "minute": 73,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 28564,
+          "name": "M. Pessina"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. M. Pessina (Monza), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "a700dec328cb3c1b",
+        "period": 2,
+        "minute": 75,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 979,
+          "name": "F. Bonazzoli"
+        },
+        "related_player": {
+          "id": 119048,
+          "name": "R. Saponara"
+        },
+        "text": "Substitution, Hellas Verona: R. Saponara comes on for F. Bonazzoli.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "276bcf3aa7d93f84",
+        "period": 2,
+        "minute": 75,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 28842,
+          "name": "D. Faraoni"
+        },
+        "related_player": {
+          "id": 526,
+          "name": "J. Tchatchoua"
+        },
+        "text": "Substitution, Hellas Verona: J. Tchatchoua comes on for D. Faraoni.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "22a049e9025830e0",
+        "period": 2,
+        "minute": 78,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 1846,
+          "name": "C. Ngonge"
+        },
+        "related_player": null,
+        "text": "Attempt saved. C. Ngonge (Hellas Verona), left-footed shot. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "d932789974fe5089",
+        "period": 2,
+        "minute": 82,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 119048,
+          "name": "R. Saponara"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. R. Saponara (Hellas Verona), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "5b58a4eb8b18b500",
+        "period": 2,
+        "minute": 84,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "away",
+        "player": {
+          "id": 26685,
+          "name": "L. Caldirola"
+        },
+        "related_player": {
+          "id": 4200,
+          "name": "G. Kyriakopoulos"
+        },
+        "text": "Goal! Hellas Verona 0-3 Monza. L. Caldirola (Monza) scores, assisted by G. Kyriakopoulos.",
+        "score": {
+          "home": 0,
+          "away": 3
+        },
+        "important": true
+      },
+      {
+        "id": "210cacc5e4fc305a",
+        "period": 2,
+        "minute": 85,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2618,
+          "name": "R. Gagliardini"
+        },
+        "related_player": {
+          "id": 3866,
+          "name": "J. Akpa"
+        },
+        "text": "Substitution, Monza: J. Akpa comes on for R. Gagliardini.",
+        "score": {
+          "home": 0,
+          "away": 3
+        },
+        "important": false
+      },
+      {
+        "id": "6c3f74b6d272ca7d",
+        "period": 2,
+        "minute": 85,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2597,
+          "name": "L. Colombo"
+        },
+        "related_player": {
+          "id": 28557,
+          "name": "D. Mota"
+        },
+        "text": "Substitution, Monza: D. Mota comes on for L. Colombo.",
+        "score": {
+          "home": 0,
+          "away": 3
+        },
+        "important": false
+      },
+      {
+        "id": "25e9458b9182ab87",
+        "period": 2,
+        "minute": 86,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 2205,
+          "name": "M. Folorunsho"
+        },
+        "related_player": {
+          "id": null,
+          "name": "C. Ngonge"
+        },
+        "text": "Goal! Hellas Verona 1-3 Monza. M. Folorunsho (Hellas Verona) scores, assisted by C. Ngonge.",
+        "score": {
+          "home": 1,
+          "away": 3
+        },
+        "important": true
+      },
+      {
+        "id": "c59411de02ec02d6",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1846,
+          "name": "C. Ngonge"
+        },
+        "related_player": null,
+        "text": "Attempt missed. C. Ngonge (Hellas Verona), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 3
+        },
+        "important": false
+      },
+      {
+        "id": "d48cecdd027b4953",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "4 minutes of added time.",
+        "score": {
+          "home": 1,
+          "away": 3
+        },
+        "important": false
+      },
+      {
+        "id": "ca4c3daa465d6603",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Full-time. Hellas Verona 1-3 Monza.",
+        "score": {
+          "home": 1,
+          "away": 3
+        },
+        "important": true
+      }
+    ]
+  },
+  "heatmaps": {
+    "event_id": 312854,
+    "count": 0,
+    "heatmaps": []
+  },
+  "availability": {
+    "event_id": 312854,
+    "status": "finished",
+    "lineup_status": "confirmed",
+    "available": {
+      "stats": true,
+      "lineups": true,
+      "incidents": true,
+      "shotmap": true,
+      "xg": true,
+      "momentum": true,
+      "average_positions": true,
+      "player_stats": true,
+      "prediction": false,
+      "broadcasts": false
+    },
+    "stat_keys": [
+      "accurate_passes",
+      "aerial_duels",
+      "ball_possession",
+      "big_chances",
+      "big_chances_missed",
+      "big_chances_scored",
+      "big_saves",
+      "blocked_shots",
+      "clearances",
+      "corner_kicks",
+      "crosses",
+      "dispossessed",
+      "dribbles",
+      "duels",
+      "expected_goals",
+      "expected_goals_on_target",
+      "final_third_entries",
+      "final_third_phase",
+      "fouled_in_final_third",
+      "fouls",
+      "free_kicks",
+      "goal_kicks",
+      "goalkeeper_saves",
+      "goals_prevented",
+      "ground_duels",
+      "hit_woodwork",
+      "interceptions",
+      "long_balls",
+      "pass_accuracy_pct",
+      "passes",
+      "recoveries",
+      "red_cards",
+      "shots_inside_box",
+      "shots_off_target",
+      "shots_on_target",
+      "shots_outside_box",
+      "tackles",
+      "tackles_won",
+      "throw_ins",
+      "total_saves",
+      "total_shots",
+      "total_tackles",
+      "touches_in_penalty_area",
+      "xg",
+      "yellow_cards"
+    ]
+  },
+  "route_status": {
+    "incidents": "http_ok",
+    "commentary": "http_ok",
+    "heatmaps": "http_ok",
+    "availability": "http_ok"
+  },
+  "event_detail": {
+    "id": 312854,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 76,
+    "home_team": "Hellas Verona",
+    "away_team_id": 1286,
+    "away_team": "Monza",
+    "home_coach_id": null,
+    "away_coach_id": null,
+    "home_coach": null,
+    "away_coach": null,
+    "referee_id": null,
+    "venue_id": 75,
+    "event_date": "2023-11-05T11:30:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 11,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 11",
+    "period": "",
+    "current_minute": 94,
+    "period_started_at": null,
+    "home_score": 1,
+    "away_score": 3,
+    "home_score_ht": 0,
+    "away_score_ht": 1,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "websocket_plus": false,
+  "live_websocket": false,
+  "data_quality_note": "Incidents/commentary are event timelines. Heatmaps are player touch coordinates only. They must not be interpreted as pass or ball-recovery action coordinates."
+}

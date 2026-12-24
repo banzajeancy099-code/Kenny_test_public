@@ -1,0 +1,1531 @@
+{
+  "collection_status": "experimental_raw_capture",
+  "source": "Bzzoiro Football API v2",
+  "event_id": 312828,
+  "season": "2023-24",
+  "collected_at_utc": "2026-12-24T20:42:23.836393+00:00",
+  "fixture": {
+    "id": 312828,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 67,
+    "home_team": "Cagliari",
+    "away_team_id": 65,
+    "away_team": "AS Roma",
+    "home_coach_id": null,
+    "away_coach_id": null,
+    "home_coach": null,
+    "away_coach": null,
+    "referee_id": null,
+    "venue_id": 67,
+    "event_date": "2023-10-08T16:00:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 8,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 8",
+    "period": "",
+    "current_minute": 94,
+    "period_started_at": null,
+    "home_score": 1,
+    "away_score": 4,
+    "home_score_ht": 0,
+    "away_score_ht": 2,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "incidents": {
+    "event_id": 312828,
+    "incidents": [
+      {
+        "text": "FT",
+        "type": "period",
+        "minute": 90,
+        "is_live": false,
+        "away_score": 4,
+        "home_score": 1
+      },
+      {
+        "type": "injuryTime",
+        "length": 4,
+        "minute": 90
+      },
+      {
+        "type": "goal",
+        "minute": 87,
+        "player": "N. Nandez",
+        "is_home": true,
+        "goal_type": "penalty",
+        "player_id": 8135,
+        "added_time": null,
+        "away_score": 4,
+        "home_score": 1
+      },
+      {
+        "type": "varDecision",
+        "minute": 86,
+        "player": "N. Nandez",
+        "is_home": true,
+        "decision": "penaltyNotAwarded",
+        "confirmed": false,
+        "player_id": 8135,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 79,
+        "is_home": false,
+        "player_in": "Z. Çelik",
+        "added_time": null,
+        "player_out": "L. Paredes",
+        "player_in_id": 1062,
+        "player_out_id": 16872
+      },
+      {
+        "type": "substitution",
+        "minute": 74,
+        "is_home": true,
+        "player_in": "E. Shomurodov",
+        "added_time": null,
+        "player_out": "G. Oristanio",
+        "player_in_id": 6643,
+        "player_out_id": 2559
+      },
+      {
+        "type": "varDecision",
+        "minute": 73,
+        "player": "M. Prati",
+        "is_home": true,
+        "decision": "goalAwarded",
+        "confirmed": false,
+        "player_id": 2209,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 69,
+        "is_home": false,
+        "player_in": "R. Pagano",
+        "added_time": null,
+        "player_out": "H. Aouar",
+        "player_in_id": 39270,
+        "player_out_id": 8230
+      },
+      {
+        "type": "substitution",
+        "minute": 69,
+        "is_home": false,
+        "player_in": "R. Kristensen",
+        "added_time": null,
+        "player_out": "R. Karsdorp",
+        "player_in_id": 1347,
+        "player_out_id": 109974
+      },
+      {
+        "type": "substitution",
+        "minute": 68,
+        "is_home": true,
+        "player_in": "A. Dossena",
+        "added_time": null,
+        "player_out": "A. Obert",
+        "player_in_id": 8383,
+        "player_out_id": 2206
+      },
+      {
+        "type": "substitution",
+        "minute": 68,
+        "is_home": true,
+        "player_in": "L. Pavoletti",
+        "added_time": null,
+        "player_out": "A. Petagna",
+        "player_in_id": 2220,
+        "player_out_id": 28558
+      },
+      {
+        "type": "card",
+        "minute": 61,
+        "player": "A. Obert",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 2206,
+        "added_time": null
+      },
+      {
+        "type": "goal",
+        "assist": "L. Paredes",
+        "minute": 59,
+        "player": "R. Lukaku",
+        "is_home": false,
+        "goal_type": "regular",
+        "player_id": 8676,
+        "added_time": null,
+        "away_score": 4,
+        "home_score": 0
+      },
+      {
+        "type": "goal",
+        "assist": "L. Paredes",
+        "minute": 51,
+        "player": "A. Belotti",
+        "is_home": false,
+        "goal_type": "regular",
+        "player_id": 4630,
+        "added_time": null,
+        "away_score": 3,
+        "home_score": 0
+      },
+      {
+        "type": "varDecision",
+        "minute": 51,
+        "player": "A. Belotti",
+        "is_home": false,
+        "decision": "goalNotAwarded",
+        "confirmed": false,
+        "player_id": 4630,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 46,
+        "is_home": true,
+        "player_in": "G. Zappa",
+        "added_time": null,
+        "player_out": "P. Hatzidiakos",
+        "player_in_id": 2199,
+        "player_out_id": 3560
+      },
+      {
+        "text": "HT",
+        "type": "period",
+        "minute": 45,
+        "is_live": false,
+        "away_score": 2,
+        "home_score": 0
+      },
+      {
+        "type": "card",
+        "minute": 45,
+        "player": "E. Bove",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 10615,
+        "added_time": 2
+      },
+      {
+        "type": "injuryTime",
+        "length": 3,
+        "minute": 45
+      },
+      {
+        "type": "substitution",
+        "minute": 40,
+        "is_home": false,
+        "player_in": "A. Belotti",
+        "added_time": null,
+        "player_out": "P. Dybala",
+        "player_in_id": 4630,
+        "player_out_id": 1071
+      },
+      {
+        "type": "substitution",
+        "minute": 39,
+        "is_home": true,
+        "player_in": "Z. Luvumbo",
+        "added_time": null,
+        "player_out": "I. Sulemana",
+        "player_in_id": 2221,
+        "player_out_id": 967
+      },
+      {
+        "type": "card",
+        "minute": 32,
+        "player": "H. Aouar",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 8230,
+        "added_time": null
+      },
+      {
+        "type": "goal",
+        "assist": "R. Karsdorp",
+        "minute": 20,
+        "player": "R. Lukaku",
+        "is_home": false,
+        "goal_type": "regular",
+        "player_id": 8676,
+        "added_time": null,
+        "away_score": 2,
+        "home_score": 0
+      },
+      {
+        "type": "goal",
+        "assist": "L. Spinazzola",
+        "minute": 19,
+        "player": "H. Aouar",
+        "is_home": false,
+        "goal_type": "regular",
+        "player_id": 8230,
+        "added_time": null,
+        "away_score": 1,
+        "home_score": 0
+      },
+      {
+        "type": "card",
+        "minute": 14,
+        "player": "I. Sulemana",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 967,
+        "added_time": null
+      },
+      {
+        "type": "card",
+        "minute": 11,
+        "player": "L. Paredes",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 16872,
+        "added_time": null
+      },
+      {
+        "type": "card",
+        "minute": 0,
+        "player": "C. Ranieri",
+        "reason": "Argument",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": null,
+        "added_time": null,
+        "is_manager": true
+      },
+      {
+        "type": "card",
+        "minute": 0,
+        "player": "J. Mourinho",
+        "reason": "Argument",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": null,
+        "added_time": null,
+        "is_manager": true
+      }
+    ]
+  },
+  "commentary": {
+    "event_id": 312828,
+    "status": "finished",
+    "has_play_by_play": false,
+    "commentary": [
+      {
+        "id": "275ba4d537711c8f",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Kick-off: Cagliari vs AS Roma.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "a435f31416def1ce",
+        "period": 1,
+        "minute": 0,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": null,
+          "name": "C. Ranieri"
+        },
+        "related_player": null,
+        "text": "Yellow card for C. Ranieri (Cagliari) for argument.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "86825c528e0b1612",
+        "period": 1,
+        "minute": 0,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": null,
+          "name": "J. Mourinho"
+        },
+        "related_player": null,
+        "text": "Yellow card for J. Mourinho (AS Roma) for argument.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f54ea4681b0154ec",
+        "period": 1,
+        "minute": 10,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 28558,
+          "name": "A. Petagna"
+        },
+        "related_player": null,
+        "text": "Attempt saved. A. Petagna (Cagliari), header. xG 0.05.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "a940be97f22fb010",
+        "period": 1,
+        "minute": 11,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 16872,
+          "name": "L. Paredes"
+        },
+        "related_player": null,
+        "text": "Yellow card for L. Paredes (AS Roma) for foul.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "bda1b9c76e6c6453",
+        "period": 1,
+        "minute": 14,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 967,
+          "name": "I. Sulemana"
+        },
+        "related_player": null,
+        "text": "Yellow card for I. Sulemana (Cagliari) for foul.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "0873a0530f90633a",
+        "period": 1,
+        "minute": 17,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 1071,
+          "name": "P. Dybala"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. P. Dybala (AS Roma), left-footed shot from a free kick. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "61f643ed414ed958",
+        "period": 1,
+        "minute": 18,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 1071,
+          "name": "P. Dybala"
+        },
+        "related_player": null,
+        "text": "Attempt saved. P. Dybala (AS Roma), left-footed shot. xG 0.26.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "3537aee6bfedddf5",
+        "period": 1,
+        "minute": 18,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 16872,
+          "name": "L. Paredes"
+        },
+        "related_player": null,
+        "text": "Attempt missed. L. Paredes (AS Roma), right-footed shot from a set piece. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "108b473bde741d6e",
+        "period": 1,
+        "minute": 19,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "away",
+        "player": {
+          "id": 8230,
+          "name": "H. Aouar"
+        },
+        "related_player": {
+          "id": 1099,
+          "name": "L. Spinazzola"
+        },
+        "text": "Goal! Cagliari 0-1 AS Roma. H. Aouar (AS Roma) scores, assisted by L. Spinazzola.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "0f13d58b251fdd39",
+        "period": 1,
+        "minute": 20,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "away",
+        "player": {
+          "id": 8676,
+          "name": "R. Lukaku"
+        },
+        "related_player": {
+          "id": 109974,
+          "name": "R. Karsdorp"
+        },
+        "text": "Goal! Cagliari 0-2 AS Roma. R. Lukaku (AS Roma) scores, assisted by R. Karsdorp.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": true
+      },
+      {
+        "id": "d738a2d802e3c64d",
+        "period": 1,
+        "minute": 26,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 8135,
+          "name": "N. Nandez"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. N. Nandez (Cagliari), right-footed shot. xG 0.07.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "722ef10296278b0d",
+        "period": 1,
+        "minute": 30,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 28566,
+          "name": "P. Azzi"
+        },
+        "related_player": null,
+        "text": "Attempt missed. P. Azzi (Cagliari), header. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "2996058164489a17",
+        "period": 1,
+        "minute": 32,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 8230,
+          "name": "H. Aouar"
+        },
+        "related_player": null,
+        "text": "Yellow card for H. Aouar (AS Roma) for foul.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "26ed9782a5ddebf2",
+        "period": 1,
+        "minute": 39,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 967,
+          "name": "I. Sulemana"
+        },
+        "related_player": {
+          "id": 2221,
+          "name": "Z. Luvumbo"
+        },
+        "text": "Substitution, Cagliari: Z. Luvumbo comes on for I. Sulemana.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "180d8cd900fb9fe5",
+        "period": 1,
+        "minute": 40,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1071,
+          "name": "P. Dybala"
+        },
+        "related_player": {
+          "id": 4630,
+          "name": "A. Belotti"
+        },
+        "text": "Substitution, AS Roma: A. Belotti comes on for P. Dybala.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "ef7db9b1b0fd4d2e",
+        "period": 1,
+        "minute": 40,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 28566,
+          "name": "P. Azzi"
+        },
+        "related_player": null,
+        "text": "Attempt missed. P. Azzi (Cagliari), left-footed shot. xG 0.10.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "0bcc40ab8f08025b",
+        "period": 1,
+        "minute": 40,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 28566,
+          "name": "P. Azzi"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. P. Azzi (Cagliari), right-footed shot. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "3bfadc4581046a20",
+        "period": 1,
+        "minute": 44,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 7146,
+          "name": "M. Wieteska"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Wieteska (Cagliari), header from a set piece. xG 0.17.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "ffddcfd30f870d8a",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "3 minutes of added time.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "5ec3662846219920",
+        "period": 1,
+        "minute": 45,
+        "added_time": 2,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 10615,
+          "name": "E. Bove"
+        },
+        "related_player": null,
+        "text": "Yellow card for E. Bove (AS Roma) for foul.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "8f22f83fcdb42d35",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Half-time. Cagliari 0-2 AS Roma.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "f4fc89adb0ae903e",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "The second half is under way.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "4c72ad3ebf00428c",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 3560,
+          "name": "P. Hatzidiakos"
+        },
+        "related_player": {
+          "id": 2199,
+          "name": "G. Zappa"
+        },
+        "text": "Substitution, Cagliari: G. Zappa comes on for P. Hatzidiakos.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "d5ddbb31b9376a0c",
+        "period": 2,
+        "minute": 47,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 8676,
+          "name": "R. Lukaku"
+        },
+        "related_player": null,
+        "text": "Attempt missed. R. Lukaku (AS Roma), right-footed shot. xG 0.28.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "55514dde12713884",
+        "period": 2,
+        "minute": 51,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "away",
+        "player": {
+          "id": 4630,
+          "name": "A. Belotti"
+        },
+        "related_player": {
+          "id": 16872,
+          "name": "L. Paredes"
+        },
+        "text": "Goal! Cagliari 0-3 AS Roma. A. Belotti (AS Roma) scores, assisted by L. Paredes.",
+        "score": {
+          "home": 0,
+          "away": 3
+        },
+        "important": true
+      },
+      {
+        "id": "d15bce4dfe842c8f",
+        "period": 2,
+        "minute": 51,
+        "added_time": null,
+        "second": null,
+        "type": "var",
+        "team": "away",
+        "player": {
+          "id": 4630,
+          "name": "A. Belotti"
+        },
+        "related_player": null,
+        "text": "VAR: goal for AS Roma ruled out.",
+        "score": {
+          "home": 0,
+          "away": 3
+        },
+        "important": true
+      },
+      {
+        "id": "d936ca320f00f581",
+        "period": 2,
+        "minute": 56,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 8676,
+          "name": "R. Lukaku"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. R. Lukaku (AS Roma), header. xG 0.06.",
+        "score": {
+          "home": 0,
+          "away": 3
+        },
+        "important": false
+      },
+      {
+        "id": "09c70a83a0d060f9",
+        "period": 2,
+        "minute": 57,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 10615,
+          "name": "E. Bove"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. E. Bove (AS Roma), right-footed shot from a corner. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 3
+        },
+        "important": false
+      },
+      {
+        "id": "dd2138e9946a813d",
+        "period": 2,
+        "minute": 58,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 28558,
+          "name": "A. Petagna"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Petagna (Cagliari), left-footed shot. xG 0.08.",
+        "score": {
+          "home": 0,
+          "away": 3
+        },
+        "important": false
+      },
+      {
+        "id": "f302776708ce8fd6",
+        "period": 2,
+        "minute": 59,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "away",
+        "player": {
+          "id": 8676,
+          "name": "R. Lukaku"
+        },
+        "related_player": {
+          "id": 16872,
+          "name": "L. Paredes"
+        },
+        "text": "Goal! Cagliari 0-4 AS Roma. R. Lukaku (AS Roma) scores, assisted by L. Paredes.",
+        "score": {
+          "home": 0,
+          "away": 4
+        },
+        "important": true
+      },
+      {
+        "id": "214a6258c7224cfe",
+        "period": 2,
+        "minute": 61,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 2206,
+          "name": "A. Obert"
+        },
+        "related_player": null,
+        "text": "Yellow card for A. Obert (Cagliari) for foul.",
+        "score": {
+          "home": 0,
+          "away": 4
+        },
+        "important": false
+      },
+      {
+        "id": "1b9c174cfab34eaa",
+        "period": 2,
+        "minute": 66,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 1099,
+          "name": "L. Spinazzola"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. L. Spinazzola (AS Roma), right-footed shot from a set piece. xG 0.01.",
+        "score": {
+          "home": 0,
+          "away": 4
+        },
+        "important": false
+      },
+      {
+        "id": "ead0fc27c23f3c66",
+        "period": 2,
+        "minute": 68,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 2206,
+          "name": "A. Obert"
+        },
+        "related_player": {
+          "id": 8383,
+          "name": "A. Dossena"
+        },
+        "text": "Substitution, Cagliari: A. Dossena comes on for A. Obert.",
+        "score": {
+          "home": 0,
+          "away": 4
+        },
+        "important": false
+      },
+      {
+        "id": "0218c675a5cc8710",
+        "period": 2,
+        "minute": 68,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 28558,
+          "name": "A. Petagna"
+        },
+        "related_player": {
+          "id": 2220,
+          "name": "L. Pavoletti"
+        },
+        "text": "Substitution, Cagliari: L. Pavoletti comes on for A. Petagna.",
+        "score": {
+          "home": 0,
+          "away": 4
+        },
+        "important": false
+      },
+      {
+        "id": "4f2a0cc0504e2b9f",
+        "period": 2,
+        "minute": 68,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2209,
+          "name": "M. Prati"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Prati (Cagliari), left-footed shot. xG 0.07.",
+        "score": {
+          "home": 0,
+          "away": 4
+        },
+        "important": false
+      },
+      {
+        "id": "094d00002d4b6495",
+        "period": 2,
+        "minute": 69,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 8230,
+          "name": "H. Aouar"
+        },
+        "related_player": {
+          "id": 39270,
+          "name": "R. Pagano"
+        },
+        "text": "Substitution, AS Roma: R. Pagano comes on for H. Aouar.",
+        "score": {
+          "home": 0,
+          "away": 4
+        },
+        "important": false
+      },
+      {
+        "id": "5e1f193a23510b7e",
+        "period": 2,
+        "minute": 69,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 109974,
+          "name": "R. Karsdorp"
+        },
+        "related_player": {
+          "id": 1347,
+          "name": "R. Kristensen"
+        },
+        "text": "Substitution, AS Roma: R. Kristensen comes on for R. Karsdorp.",
+        "score": {
+          "home": 0,
+          "away": 4
+        },
+        "important": false
+      },
+      {
+        "id": "9b880376e9965989",
+        "period": 2,
+        "minute": 70,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2559,
+          "name": "G. Oristanio"
+        },
+        "related_player": null,
+        "text": "Attempt missed. G. Oristanio (Cagliari), left-footed shot. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 4
+        },
+        "important": false
+      },
+      {
+        "id": "6c6ba6fbfe100775",
+        "period": 2,
+        "minute": 72,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2220,
+          "name": "L. Pavoletti"
+        },
+        "related_player": null,
+        "text": "Attempt missed. L. Pavoletti (Cagliari), header. xG 0.07.",
+        "score": {
+          "home": 0,
+          "away": 4
+        },
+        "important": false
+      },
+      {
+        "id": "d564fa574c4b3951",
+        "period": 2,
+        "minute": 73,
+        "added_time": null,
+        "second": null,
+        "type": "var",
+        "team": "home",
+        "player": {
+          "id": 2209,
+          "name": "M. Prati"
+        },
+        "related_player": null,
+        "text": "VAR check complete: the goal for Cagliari stands.",
+        "score": {
+          "home": 0,
+          "away": 4
+        },
+        "important": false
+      },
+      {
+        "id": "1e39301e507ebaa3",
+        "period": 2,
+        "minute": 74,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 2559,
+          "name": "G. Oristanio"
+        },
+        "related_player": {
+          "id": 6643,
+          "name": "E. Shomurodov"
+        },
+        "text": "Substitution, Cagliari: E. Shomurodov comes on for G. Oristanio.",
+        "score": {
+          "home": 0,
+          "away": 4
+        },
+        "important": false
+      },
+      {
+        "id": "31604b2987639355",
+        "period": 2,
+        "minute": 75,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 2209,
+          "name": "M. Prati"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. M. Prati (Cagliari), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 4
+        },
+        "important": false
+      },
+      {
+        "id": "eb91d2e85a5540eb",
+        "period": 2,
+        "minute": 76,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 28566,
+          "name": "P. Azzi"
+        },
+        "related_player": null,
+        "text": "Attempt missed. P. Azzi (Cagliari), right-footed shot. xG 0.01.",
+        "score": {
+          "home": 0,
+          "away": 4
+        },
+        "important": false
+      },
+      {
+        "id": "e9586e85cbe80ac6",
+        "period": 2,
+        "minute": 79,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 16872,
+          "name": "L. Paredes"
+        },
+        "related_player": {
+          "id": 1062,
+          "name": "Z. Çelik"
+        },
+        "text": "Substitution, AS Roma: Z. Çelik comes on for L. Paredes.",
+        "score": {
+          "home": 0,
+          "away": 4
+        },
+        "important": false
+      },
+      {
+        "id": "5b017a816cb74117",
+        "period": 2,
+        "minute": 79,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2199,
+          "name": "G. Zappa"
+        },
+        "related_player": null,
+        "text": "Attempt missed. G. Zappa (Cagliari), left-footed shot. xG 0.06.",
+        "score": {
+          "home": 0,
+          "away": 4
+        },
+        "important": false
+      },
+      {
+        "id": "21eab506e483f5f0",
+        "period": 2,
+        "minute": 80,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2220,
+          "name": "L. Pavoletti"
+        },
+        "related_player": null,
+        "text": "Attempt missed. L. Pavoletti (Cagliari), left-footed shot. xG 0.09.",
+        "score": {
+          "home": 0,
+          "away": 4
+        },
+        "important": false
+      },
+      {
+        "id": "b53bda79a873581e",
+        "period": 2,
+        "minute": 86,
+        "added_time": null,
+        "second": null,
+        "type": "var",
+        "team": "home",
+        "player": {
+          "id": 8135,
+          "name": "N. Nandez"
+        },
+        "related_player": null,
+        "text": "VAR: no penalty for Cagliari.",
+        "score": {
+          "home": 0,
+          "away": 4
+        },
+        "important": false
+      },
+      {
+        "id": "f9e57ecf8b8ebc50",
+        "period": 2,
+        "minute": 87,
+        "added_time": null,
+        "second": null,
+        "type": "penalty_goal",
+        "team": "home",
+        "player": {
+          "id": 8135,
+          "name": "N. Nandez"
+        },
+        "related_player": null,
+        "text": "Goal! Cagliari 1-4 AS Roma. N. Nandez (Cagliari) converts the penalty.",
+        "score": {
+          "home": 1,
+          "away": 4
+        },
+        "important": true
+      },
+      {
+        "id": "d48cecdd027b4953",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "4 minutes of added time.",
+        "score": {
+          "home": 1,
+          "away": 4
+        },
+        "important": false
+      },
+      {
+        "id": "c4671e65afd4c8bf",
+        "period": 2,
+        "minute": 90,
+        "added_time": 4,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 2209,
+          "name": "M. Prati"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. M. Prati (Cagliari), right-footed shot from a free kick. xG 0.03.",
+        "score": {
+          "home": 1,
+          "away": 4
+        },
+        "important": false
+      },
+      {
+        "id": "ca4c3daa465d6603",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Full-time. Cagliari 1-4 AS Roma.",
+        "score": {
+          "home": 1,
+          "away": 4
+        },
+        "important": true
+      }
+    ]
+  },
+  "heatmaps": {
+    "event_id": 312828,
+    "count": 0,
+    "heatmaps": []
+  },
+  "availability": {
+    "event_id": 312828,
+    "status": "finished",
+    "lineup_status": "confirmed",
+    "available": {
+      "stats": true,
+      "lineups": true,
+      "incidents": true,
+      "shotmap": true,
+      "xg": true,
+      "momentum": true,
+      "average_positions": true,
+      "player_stats": true,
+      "prediction": false,
+      "broadcasts": false
+    },
+    "stat_keys": [
+      "accurate_passes",
+      "aerial_duels",
+      "ball_possession",
+      "big_chances",
+      "big_chances_missed",
+      "big_chances_scored",
+      "blocked_shots",
+      "clearances",
+      "corner_kicks",
+      "crosses",
+      "dispossessed",
+      "dribbles",
+      "duels",
+      "expected_goals",
+      "expected_goals_on_target",
+      "final_third_entries",
+      "fouled_in_final_third",
+      "fouls",
+      "free_kicks",
+      "goal_kicks",
+      "goalkeeper_saves",
+      "goals_prevented",
+      "ground_duels",
+      "interceptions",
+      "long_balls",
+      "offsides",
+      "pass_accuracy_pct",
+      "passes",
+      "recoveries",
+      "red_cards",
+      "shots_inside_box",
+      "shots_off_target",
+      "shots_on_target",
+      "shots_outside_box",
+      "tackles",
+      "tackles_won",
+      "through_balls",
+      "throw_ins",
+      "total_saves",
+      "total_shots",
+      "total_tackles",
+      "xg",
+      "yellow_cards"
+    ]
+  },
+  "route_status": {
+    "incidents": "http_ok",
+    "commentary": "http_ok",
+    "heatmaps": "http_ok",
+    "availability": "http_ok"
+  },
+  "event_detail": {
+    "id": 312828,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 67,
+    "home_team": "Cagliari",
+    "away_team_id": 65,
+    "away_team": "AS Roma",
+    "home_coach_id": null,
+    "away_coach_id": null,
+    "home_coach": null,
+    "away_coach": null,
+    "referee_id": null,
+    "venue_id": 67,
+    "event_date": "2023-10-08T16:00:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 8,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 8",
+    "period": "",
+    "current_minute": 94,
+    "period_started_at": null,
+    "home_score": 1,
+    "away_score": 4,
+    "home_score_ht": 0,
+    "away_score_ht": 2,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "websocket_plus": false,
+  "live_websocket": false,
+  "data_quality_note": "Incidents/commentary are event timelines. Heatmaps are player touch coordinates only. They must not be interpreted as pass or ball-recovery action coordinates."
+}

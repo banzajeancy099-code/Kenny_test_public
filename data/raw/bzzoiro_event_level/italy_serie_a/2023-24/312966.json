@@ -1,0 +1,1387 @@
+{
+  "collection_status": "experimental_raw_capture",
+  "source": "Bzzoiro Football API v2",
+  "event_id": 312966,
+  "season": "2023-24",
+  "collected_at_utc": "2026-12-24T20:51:37.164177+00:00",
+  "fixture": {
+    "id": 312966,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 1286,
+    "home_team": "Monza",
+    "away_team_id": 61,
+    "away_team": "Sassuolo",
+    "home_coach_id": 1917,
+    "away_coach_id": 419,
+    "home_coach": {
+      "id": 1917,
+      "name": "Ivan Jurić",
+      "short_name": "I. Jurić",
+      "country": "Croatia",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-4-2-1",
+      "pressing_intensity": 0.438,
+      "defensive_line": "mid",
+      "top_styles": [
+        "terrorist_fb",
+        "ball_dominant"
+      ]
+    },
+    "away_coach": {
+      "id": 419,
+      "name": "Roberto D'Aversa",
+      "short_name": "R. D'Aversa",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-5-2",
+      "pressing_intensity": 0.371,
+      "defensive_line": "high",
+      "top_styles": [
+        "chaos_ball",
+        "terrorist_fb"
+      ]
+    },
+    "referee_id": 2137,
+    "venue_id": 751,
+    "event_date": "2024-01-28T14:00:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 22,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 22",
+    "period": "",
+    "current_minute": 99,
+    "period_started_at": null,
+    "home_score": 1,
+    "away_score": 0,
+    "home_score_ht": 1,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "incidents": {
+    "event_id": 312966,
+    "incidents": [
+      {
+        "text": "FT",
+        "type": "period",
+        "minute": 90,
+        "is_live": false,
+        "away_score": 0,
+        "home_score": 1
+      },
+      {
+        "type": "card",
+        "minute": 90,
+        "player": "Ruan",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 2,
+        "added_time": 7
+      },
+      {
+        "type": "substitution",
+        "minute": 90,
+        "is_home": false,
+        "player_in": "E. Ceide",
+        "added_time": 1,
+        "player_out": "J. Doig",
+        "player_in_id": 50300,
+        "player_out_id": 2847
+      },
+      {
+        "type": "injuryTime",
+        "length": 9,
+        "minute": 90
+      },
+      {
+        "type": "substitution",
+        "minute": 87,
+        "is_home": true,
+        "player_in": "D. Bettella",
+        "added_time": null,
+        "player_out": "M. Pessina",
+        "player_in_id": 28844,
+        "player_out_id": 28564
+      },
+      {
+        "type": "substitution",
+        "minute": 87,
+        "is_home": true,
+        "player_in": "A. Izzo",
+        "added_time": null,
+        "player_out": "L. Caldirola",
+        "player_in_id": 39296,
+        "player_out_id": 26685
+      },
+      {
+        "type": "substitution",
+        "minute": 77,
+        "is_home": false,
+        "player_in": "L. Lipani",
+        "added_time": null,
+        "player_out": "D. Boloca",
+        "player_in_id": 3805,
+        "player_out_id": 4562
+      },
+      {
+        "type": "substitution",
+        "minute": 77,
+        "is_home": true,
+        "player_in": "A. Zerbin",
+        "added_time": null,
+        "player_out": "A. Colpani",
+        "player_in_id": 982,
+        "player_out_id": 28556
+      },
+      {
+        "type": "substitution",
+        "minute": 72,
+        "is_home": false,
+        "player_in": "C. Volpato",
+        "added_time": null,
+        "player_out": "K. Thorstvedt",
+        "player_in_id": 2854,
+        "player_out_id": 2850
+      },
+      {
+        "type": "card",
+        "minute": 68,
+        "player": "M. Pedersen",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 1838,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 57,
+        "is_home": true,
+        "player_in": "M. Đurić",
+        "added_time": null,
+        "player_out": "V. Carboni",
+        "player_in_id": 2561,
+        "player_out_id": 2602
+      },
+      {
+        "type": "substitution",
+        "minute": 46,
+        "is_home": false,
+        "player_in": "S. Mulattieri",
+        "added_time": null,
+        "player_out": "S. Castillejo",
+        "player_in_id": 4911,
+        "player_out_id": 120078
+      },
+      {
+        "type": "substitution",
+        "minute": 46,
+        "is_home": false,
+        "player_in": "M. Viti",
+        "added_time": null,
+        "player_out": "A. Laurienté",
+        "player_in_id": 1339,
+        "player_out_id": 2853
+      },
+      {
+        "type": "substitution",
+        "minute": 46,
+        "is_home": true,
+        "player_in": "W. Bondo",
+        "added_time": null,
+        "player_out": "J. Akpa",
+        "player_in_id": 974,
+        "player_out_id": 3866
+      },
+      {
+        "text": "HT",
+        "type": "period",
+        "minute": 45,
+        "is_live": false,
+        "away_score": 0,
+        "home_score": 1
+      },
+      {
+        "type": "injuryTime",
+        "length": 2,
+        "minute": 45
+      },
+      {
+        "type": "card",
+        "minute": 43,
+        "player": "M. Henrique",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 1874,
+        "added_time": null
+      },
+      {
+        "type": "card",
+        "minute": 42,
+        "player": "J. Akpa",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 3866,
+        "added_time": null
+      },
+      {
+        "type": "goal",
+        "assist": "D. Mota",
+        "minute": 31,
+        "player": "A. Colpani",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 28556,
+        "added_time": null,
+        "away_score": 0,
+        "home_score": 1
+      },
+      {
+        "type": "varDecision",
+        "minute": 24,
+        "player": "D. Mota",
+        "is_home": true,
+        "decision": "goalAwarded",
+        "confirmed": false,
+        "player_id": 28557,
+        "added_time": null
+      }
+    ]
+  },
+  "commentary": {
+    "event_id": 312966,
+    "status": "finished",
+    "has_play_by_play": false,
+    "commentary": [
+      {
+        "id": "275ba4d537711c8f",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Kick-off: Monza vs Sassuolo.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "550192efc0472d24",
+        "period": 1,
+        "minute": 3,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 28565,
+          "name": "S. Birindelli"
+        },
+        "related_player": null,
+        "text": "Attempt missed. S. Birindelli (Monza), right-footed shot. xG 0.05.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f01072e6849e8752",
+        "period": 1,
+        "minute": 5,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 28557,
+          "name": "D. Mota"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. D. Mota (Monza), left-footed shot from a corner. xG 0.01.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "60f7ffa95b01dc76",
+        "period": 1,
+        "minute": 8,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 2850,
+          "name": "K. Thorstvedt"
+        },
+        "related_player": null,
+        "text": "Attempt missed. K. Thorstvedt (Sassuolo), left-footed shot. xG 0.11.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "b25f386eb4e57378",
+        "period": 1,
+        "minute": 14,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 2850,
+          "name": "K. Thorstvedt"
+        },
+        "related_player": null,
+        "text": "Attempt missed. K. Thorstvedt (Sassuolo), left-footed shot. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8556ca2ef5de8e3c",
+        "period": 1,
+        "minute": 16,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 2850,
+          "name": "K. Thorstvedt"
+        },
+        "related_player": null,
+        "text": "Attempt saved. K. Thorstvedt (Sassuolo), left-footed shot from a corner. xG 0.12.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "058f3333d5b379e6",
+        "period": 1,
+        "minute": 16,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 2847,
+          "name": "J. Doig"
+        },
+        "related_player": null,
+        "text": "Attempt missed. J. Doig (Sassuolo), header from a corner. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "b3363cbd448fafc2",
+        "period": 1,
+        "minute": 24,
+        "added_time": null,
+        "second": null,
+        "type": "var",
+        "team": "home",
+        "player": {
+          "id": 28557,
+          "name": "D. Mota"
+        },
+        "related_player": null,
+        "text": "VAR check complete: the goal for Monza stands.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "bc1388c5893013b0",
+        "period": 1,
+        "minute": 25,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 3866,
+          "name": "J. Akpa"
+        },
+        "related_player": null,
+        "text": "Attempt missed. J. Akpa (Monza), right-footed shot. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "bfa57f7ad1e3c4f7",
+        "period": 1,
+        "minute": 26,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 2853,
+          "name": "A. Laurienté"
+        },
+        "related_player": null,
+        "text": "Attempt saved. A. Laurienté (Sassuolo), right-footed shot on the counter. xG 0.06.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "5a83b07e0721266d",
+        "period": 1,
+        "minute": 29,
+        "added_time": null,
+        "second": null,
+        "type": "shot_post",
+        "team": "away",
+        "player": {
+          "id": 2850,
+          "name": "K. Thorstvedt"
+        },
+        "related_player": null,
+        "text": "Off the woodwork! K. Thorstvedt (Sassuolo), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "beb0efbba71eb716",
+        "period": 1,
+        "minute": 30,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 4562,
+          "name": "D. Boloca"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. D. Boloca (Sassuolo), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "b838fb4856e60eee",
+        "period": 1,
+        "minute": 31,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 28556,
+          "name": "A. Colpani"
+        },
+        "related_player": {
+          "id": 28557,
+          "name": "D. Mota"
+        },
+        "text": "Goal! Monza 1-0 Sassuolo. A. Colpani (Monza) scores, assisted by D. Mota.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "ef47020b24dafb81",
+        "period": 1,
+        "minute": 41,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 103208,
+          "name": "D. D'Ambrosio"
+        },
+        "related_player": null,
+        "text": "Attempt missed. D. D'Ambrosio (Monza), header from a corner. xG 0.01.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "5dd933da0e968fbf",
+        "period": 1,
+        "minute": 42,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 3866,
+          "name": "J. Akpa"
+        },
+        "related_player": null,
+        "text": "Yellow card for J. Akpa (Monza) for foul.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "276819e4542f2650",
+        "period": 1,
+        "minute": 43,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 1874,
+          "name": "M. Henrique"
+        },
+        "related_player": null,
+        "text": "Yellow card for M. Henrique (Sassuolo) for foul.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "5bf14532bfd0b632",
+        "period": 1,
+        "minute": 43,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 2853,
+          "name": "A. Laurienté"
+        },
+        "related_player": null,
+        "text": "Attempt saved. A. Laurienté (Sassuolo), right-footed shot from a free kick. xG 0.03.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "86feb44df969df56",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 28560,
+          "name": "P. Ciurria"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. P. Ciurria (Monza), left-footed shot. xG 0.01.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ffddcfd30f870d8a",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "2 minutes of added time.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8f22f83fcdb42d35",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Half-time. Monza 1-0 Sassuolo.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f4fc89adb0ae903e",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "The second half is under way.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8da52a0be4e60c72",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 120078,
+          "name": "S. Castillejo"
+        },
+        "related_player": {
+          "id": 4911,
+          "name": "S. Mulattieri"
+        },
+        "text": "Substitution, Sassuolo: S. Mulattieri comes on for S. Castillejo.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "378e2506b1225341",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2853,
+          "name": "A. Laurienté"
+        },
+        "related_player": {
+          "id": 1339,
+          "name": "M. Viti"
+        },
+        "text": "Substitution, Sassuolo: M. Viti comes on for A. Laurienté.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "04ae7d0f776b5ca8",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 3866,
+          "name": "J. Akpa"
+        },
+        "related_player": {
+          "id": 974,
+          "name": "W. Bondo"
+        },
+        "text": "Substitution, Monza: W. Bondo comes on for J. Akpa.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "a7312a78743600f7",
+        "period": 2,
+        "minute": 48,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2602,
+          "name": "V. Carboni"
+        },
+        "related_player": null,
+        "text": "Attempt missed. V. Carboni (Monza), left-footed shot. xG 0.03.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "a2857f01c8f23f03",
+        "period": 2,
+        "minute": 52,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 2847,
+          "name": "J. Doig"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. J. Doig (Sassuolo), header. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ed88c7d669fc8e08",
+        "period": 2,
+        "minute": 54,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 1339,
+          "name": "M. Viti"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. M. Viti (Sassuolo), header from a corner. xG 0.05.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "84f1acdf24375f4b",
+        "period": 2,
+        "minute": 56,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 28557,
+          "name": "D. Mota"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. D. Mota (Monza), right-footed shot. xG 0.08.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "bf4a9db550f2c7b3",
+        "period": 2,
+        "minute": 57,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 2602,
+          "name": "V. Carboni"
+        },
+        "related_player": {
+          "id": 2561,
+          "name": "M. Đurić"
+        },
+        "text": "Substitution, Monza: M. Đurić comes on for V. Carboni.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f873c834a2d268bb",
+        "period": 2,
+        "minute": 60,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 974,
+          "name": "W. Bondo"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. W. Bondo (Monza), right-footed shot from a corner. xG 0.03.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8239d4d122228add",
+        "period": 2,
+        "minute": 60,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 28565,
+          "name": "S. Birindelli"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. S. Birindelli (Monza), left-footed shot. xG 0.04.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "56ef12756bae9c94",
+        "period": 2,
+        "minute": 68,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 1838,
+          "name": "M. Pedersen"
+        },
+        "related_player": null,
+        "text": "Yellow card for M. Pedersen (Sassuolo) for foul.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "661c3cad23508c96",
+        "period": 2,
+        "minute": 72,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2850,
+          "name": "K. Thorstvedt"
+        },
+        "related_player": {
+          "id": 2854,
+          "name": "C. Volpato"
+        },
+        "text": "Substitution, Sassuolo: C. Volpato comes on for K. Thorstvedt.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "0b445b9f6fc3570c",
+        "period": 2,
+        "minute": 76,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 28560,
+          "name": "P. Ciurria"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. P. Ciurria (Monza), left-footed shot. xG 0.01.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "bfcafaf71eb104d9",
+        "period": 2,
+        "minute": 77,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 4562,
+          "name": "D. Boloca"
+        },
+        "related_player": {
+          "id": 3805,
+          "name": "L. Lipani"
+        },
+        "text": "Substitution, Sassuolo: L. Lipani comes on for D. Boloca.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "eb8b01e204582162",
+        "period": 2,
+        "minute": 77,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 28556,
+          "name": "A. Colpani"
+        },
+        "related_player": {
+          "id": 982,
+          "name": "A. Zerbin"
+        },
+        "text": "Substitution, Monza: A. Zerbin comes on for A. Colpani.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "1fde24d5249f20e0",
+        "period": 2,
+        "minute": 81,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 4911,
+          "name": "S. Mulattieri"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. S. Mulattieri (Sassuolo), right-footed shot. xG 0.07.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "7d0a6a4ece4840f5",
+        "period": 2,
+        "minute": 82,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 2854,
+          "name": "C. Volpato"
+        },
+        "related_player": null,
+        "text": "Attempt missed. C. Volpato (Sassuolo), left-footed shot. xG 0.03.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "b7573df780e052f3",
+        "period": 2,
+        "minute": 87,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 28564,
+          "name": "M. Pessina"
+        },
+        "related_player": {
+          "id": 28844,
+          "name": "D. Bettella"
+        },
+        "text": "Substitution, Monza: D. Bettella comes on for M. Pessina.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "6734b0ed195520b2",
+        "period": 2,
+        "minute": 87,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 26685,
+          "name": "L. Caldirola"
+        },
+        "related_player": {
+          "id": 39296,
+          "name": "A. Izzo"
+        },
+        "text": "Substitution, Monza: A. Izzo comes on for L. Caldirola.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "2a50be801b7c4b76",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 2852,
+          "name": "A. Pinamonti"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. A. Pinamonti (Sassuolo), right-footed shot. xG 0.05.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d48cecdd027b4953",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "9 minutes of added time.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "3ae37ff01cf120d2",
+        "period": 2,
+        "minute": 90,
+        "added_time": 1,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2847,
+          "name": "J. Doig"
+        },
+        "related_player": {
+          "id": 50300,
+          "name": "E. Ceide"
+        },
+        "text": "Substitution, Sassuolo: E. Ceide comes on for J. Doig.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "21ea8d1cca6c1802",
+        "period": 2,
+        "minute": 90,
+        "added_time": 3,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 103208,
+          "name": "D. D'Ambrosio"
+        },
+        "related_player": null,
+        "text": "Attempt missed. D. D'Ambrosio (Monza), header from a set piece. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "56350bf30df8a5b7",
+        "period": 2,
+        "minute": 90,
+        "added_time": 4,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 4911,
+          "name": "S. Mulattieri"
+        },
+        "related_player": null,
+        "text": "Attempt missed. S. Mulattieri (Sassuolo), left-footed shot. xG 0.13.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "6bb8abe9a64b72e5",
+        "period": 2,
+        "minute": 90,
+        "added_time": 7,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 2,
+          "name": "Ruan"
+        },
+        "related_player": null,
+        "text": "Yellow card for Ruan (Sassuolo) for foul.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ca4c3daa465d6603",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Full-time. Monza 1-0 Sassuolo.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": true
+      }
+    ]
+  },
+  "heatmaps": {
+    "event_id": 312966,
+    "count": 0,
+    "heatmaps": []
+  },
+  "availability": {
+    "event_id": 312966,
+    "status": "finished",
+    "lineup_status": "confirmed",
+    "available": {
+      "stats": true,
+      "lineups": true,
+      "incidents": true,
+      "shotmap": true,
+      "xg": true,
+      "momentum": true,
+      "average_positions": true,
+      "player_stats": true,
+      "prediction": false,
+      "broadcasts": false
+    },
+    "stat_keys": [
+      "accurate_passes",
+      "aerial_duels",
+      "ball_possession",
+      "blocked_shots",
+      "clearances",
+      "corner_kicks",
+      "crosses",
+      "dispossessed",
+      "dribbles",
+      "duels",
+      "expected_goals",
+      "expected_goals_on_target",
+      "final_third_entries",
+      "final_third_phase",
+      "fouled_in_final_third",
+      "fouls",
+      "free_kicks",
+      "goal_kicks",
+      "goalkeeper_saves",
+      "goals_prevented",
+      "ground_duels",
+      "hit_woodwork",
+      "interceptions",
+      "long_balls",
+      "offsides",
+      "pass_accuracy_pct",
+      "passes",
+      "recoveries",
+      "red_cards",
+      "shots_inside_box",
+      "shots_off_target",
+      "shots_on_target",
+      "shots_outside_box",
+      "tackles",
+      "tackles_won",
+      "throw_ins",
+      "total_saves",
+      "total_shots",
+      "total_tackles",
+      "touches_in_penalty_area",
+      "xg",
+      "yellow_cards"
+    ]
+  },
+  "route_status": {
+    "incidents": "http_ok",
+    "commentary": "http_ok",
+    "heatmaps": "http_ok",
+    "availability": "http_ok"
+  },
+  "event_detail": {
+    "id": 312966,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 1286,
+    "home_team": "Monza",
+    "away_team_id": 61,
+    "away_team": "Sassuolo",
+    "home_coach_id": 1917,
+    "away_coach_id": 419,
+    "home_coach": {
+      "id": 1917,
+      "name": "Ivan Jurić",
+      "short_name": "I. Jurić",
+      "country": "Croatia",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-4-2-1",
+      "pressing_intensity": 0.438,
+      "defensive_line": "mid",
+      "top_styles": [
+        "terrorist_fb",
+        "ball_dominant"
+      ]
+    },
+    "away_coach": {
+      "id": 419,
+      "name": "Roberto D'Aversa",
+      "short_name": "R. D'Aversa",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-5-2",
+      "pressing_intensity": 0.371,
+      "defensive_line": "high",
+      "top_styles": [
+        "chaos_ball",
+        "terrorist_fb"
+      ]
+    },
+    "referee_id": 2137,
+    "venue_id": 751,
+    "event_date": "2024-01-28T14:00:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 22,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 22",
+    "period": "",
+    "current_minute": 99,
+    "period_started_at": null,
+    "home_score": 1,
+    "away_score": 0,
+    "home_score_ht": 1,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "websocket_plus": false,
+  "live_websocket": false,
+  "data_quality_note": "Incidents/commentary are event timelines. Heatmaps are player touch coordinates only. They must not be interpreted as pass or ball-recovery action coordinates."
+}

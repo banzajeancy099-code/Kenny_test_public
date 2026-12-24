@@ -1,0 +1,1284 @@
+{
+  "collection_status": "experimental_raw_capture",
+  "source": "Bzzoiro Football API v2",
+  "event_id": 312931,
+  "season": "2023-24",
+  "collected_at_utc": "2026-12-24T20:49:21.347282+00:00",
+  "fixture": {
+    "id": 312931,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 77,
+    "home_team": "Inter",
+    "away_team_id": 76,
+    "away_team": "Hellas Verona",
+    "home_coach_id": null,
+    "away_coach_id": null,
+    "home_coach": null,
+    "away_coach": null,
+    "referee_id": null,
+    "venue_id": null,
+    "event_date": "2024-01-06T11:30:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 19,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 19",
+    "period": "",
+    "current_minute": 95,
+    "period_started_at": null,
+    "home_score": 2,
+    "away_score": 1,
+    "home_score_ht": 1,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "incidents": {
+    "event_id": 312931,
+    "incidents": [
+      {
+        "type": "penalty_missed",
+        "minute": 90,
+        "player": "T. Henry",
+        "reason": "post",
+        "is_home": false,
+        "player_id": 7638,
+        "added_time": 10
+      },
+      {
+        "text": "FT",
+        "type": "period",
+        "minute": 90,
+        "is_live": false,
+        "away_score": 1,
+        "home_score": 2
+      },
+      {
+        "type": "varDecision",
+        "minute": 90,
+        "player": "G. Magnani",
+        "is_home": false,
+        "decision": "penaltyNotAwarded",
+        "confirmed": false,
+        "player_id": 28722,
+        "added_time": 9
+      },
+      {
+        "type": "card",
+        "minute": 90,
+        "player": "D. Lazović",
+        "reason": "Argument",
+        "is_home": false,
+        "card_type": "red",
+        "player_id": 98489,
+        "added_time": 5
+      },
+      {
+        "type": "goal",
+        "minute": 90,
+        "player": "D. Frattesi",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 1699,
+        "added_time": 3,
+        "away_score": 1,
+        "home_score": 2
+      },
+      {
+        "type": "substitution",
+        "minute": 90,
+        "is_home": false,
+        "player_in": "Charlys",
+        "added_time": 1,
+        "player_out": "T. Suslov",
+        "player_in_id": 4866,
+        "player_out_id": 12069
+      },
+      {
+        "type": "injuryTime",
+        "length": 5,
+        "minute": 90
+      },
+      {
+        "type": "substitution",
+        "minute": 87,
+        "is_home": false,
+        "player_in": "Y. Kallon",
+        "added_time": null,
+        "player_out": "C. Ngonge",
+        "player_in_id": 60426,
+        "player_out_id": 1846
+      },
+      {
+        "type": "substitution",
+        "minute": 83,
+        "is_home": true,
+        "player_in": "A. Sánchez",
+        "added_time": null,
+        "player_out": "B. Pavard",
+        "player_in_id": 1558,
+        "player_out_id": 1924
+      },
+      {
+        "type": "substitution",
+        "minute": 83,
+        "is_home": true,
+        "player_in": "D. Frattesi",
+        "added_time": null,
+        "player_out": "H. Mkhitaryan",
+        "player_in_id": 1699,
+        "player_out_id": 1700
+      },
+      {
+        "type": "card",
+        "minute": 78,
+        "player": "T. Suslov",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 12069,
+        "added_time": null
+      },
+      {
+        "type": "card",
+        "minute": 77,
+        "player": "D. Coppola",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 499,
+        "added_time": null
+      },
+      {
+        "type": "goal",
+        "assist": "O. Duda",
+        "minute": 74,
+        "player": "T. Henry",
+        "is_home": false,
+        "goal_type": "regular",
+        "player_id": 7638,
+        "added_time": null,
+        "away_score": 1,
+        "home_score": 1
+      },
+      {
+        "type": "substitution",
+        "minute": 73,
+        "is_home": false,
+        "player_in": "T. Henry",
+        "added_time": null,
+        "player_out": "M. Đurić",
+        "player_in_id": 7638,
+        "player_out_id": 2561
+      },
+      {
+        "type": "substitution",
+        "minute": 73,
+        "is_home": false,
+        "player_in": "J. Cabal",
+        "added_time": null,
+        "player_out": "J. Doig",
+        "player_in_id": 2189,
+        "player_out_id": 2847
+      },
+      {
+        "type": "substitution",
+        "minute": 73,
+        "is_home": true,
+        "player_in": "M. Arnautović",
+        "added_time": null,
+        "player_out": "M. Thuram",
+        "player_in_id": 3065,
+        "player_out_id": 1688
+      },
+      {
+        "type": "substitution",
+        "minute": 72,
+        "is_home": true,
+        "player_in": "F. Dimarco",
+        "added_time": null,
+        "player_out": "C. Augusto",
+        "player_in_id": 1686,
+        "player_out_id": 1693
+      },
+      {
+        "type": "substitution",
+        "minute": 61,
+        "is_home": true,
+        "player_in": "M. Darmian",
+        "added_time": null,
+        "player_out": "D. Dumfries",
+        "player_in_id": 4538,
+        "player_out_id": 3981
+      },
+      {
+        "type": "substitution",
+        "minute": 46,
+        "is_home": false,
+        "player_in": "D. Lazović",
+        "added_time": null,
+        "player_out": "J. Mboula",
+        "player_in_id": 98489,
+        "player_out_id": 31818
+      },
+      {
+        "text": "HT",
+        "type": "period",
+        "minute": 45,
+        "is_live": false,
+        "away_score": 0,
+        "home_score": 1
+      },
+      {
+        "type": "injuryTime",
+        "length": 1,
+        "minute": 45
+      },
+      {
+        "type": "goal",
+        "assist": "H. Mkhitaryan",
+        "minute": 13,
+        "player": "L. Martínez",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 1687,
+        "added_time": null,
+        "away_score": 0,
+        "home_score": 1
+      }
+    ]
+  },
+  "commentary": {
+    "event_id": 312931,
+    "status": "finished",
+    "has_play_by_play": false,
+    "commentary": [
+      {
+        "id": "275ba4d537711c8f",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Kick-off: Inter vs Hellas Verona.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "39c3d397543a926d",
+        "period": 1,
+        "minute": 3,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 12069,
+          "name": "T. Suslov"
+        },
+        "related_player": null,
+        "text": "Attempt saved. T. Suslov (Hellas Verona), left-footed shot. xG 0.12.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "c176978108598275",
+        "period": 1,
+        "minute": 9,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1693,
+          "name": "C. Augusto"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. C. Augusto (Inter), left-footed shot. xG 0.06.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "0c65c854b0079c24",
+        "period": 1,
+        "minute": 13,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 1687,
+          "name": "L. Martínez"
+        },
+        "related_player": {
+          "id": 1700,
+          "name": "H. Mkhitaryan"
+        },
+        "text": "Goal! Inter 1-0 Hellas Verona. L. Martínez (Inter) scores, assisted by H. Mkhitaryan.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "2283be58b869a51c",
+        "period": 1,
+        "minute": 22,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 1846,
+          "name": "C. Ngonge"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. C. Ngonge (Hellas Verona), right-footed shot. xG 0.09.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "bfa57f7ad1e3c4f7",
+        "period": 1,
+        "minute": 26,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 2561,
+          "name": "M. Đurić"
+        },
+        "related_player": null,
+        "text": "Attempt saved. M. Đurić (Hellas Verona), header. xG 0.13.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "e0e5c58e158e98d1",
+        "period": 1,
+        "minute": 27,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1700,
+          "name": "H. Mkhitaryan"
+        },
+        "related_player": null,
+        "text": "Attempt missed. H. Mkhitaryan (Inter), left-footed shot. xG 0.03.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "85b933b966f44cd8",
+        "period": 1,
+        "minute": 37,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1681,
+          "name": "A. Bastoni"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Bastoni (Inter), header from a set piece. xG 0.18.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ffddcfd30f870d8a",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "1 minute of added time.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "7b5fdd9f7981ed0b",
+        "period": 1,
+        "minute": 45,
+        "added_time": 1,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 499,
+          "name": "D. Coppola"
+        },
+        "related_player": null,
+        "text": "Attempt missed. D. Coppola (Hellas Verona), header from a set piece. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8f22f83fcdb42d35",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Half-time. Inter 1-0 Hellas Verona.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f4fc89adb0ae903e",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "The second half is under way.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "229f9387c5c6737c",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 31818,
+          "name": "J. Mboula"
+        },
+        "related_player": {
+          "id": 98489,
+          "name": "D. Lazović"
+        },
+        "text": "Substitution, Hellas Verona: D. Lazović comes on for J. Mboula.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "4178838396d51062",
+        "period": 2,
+        "minute": 47,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 12069,
+          "name": "T. Suslov"
+        },
+        "related_player": null,
+        "text": "Attempt missed. T. Suslov (Hellas Verona), left-footed shot. xG 0.04.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "fadfd415470edbd5",
+        "period": 2,
+        "minute": 59,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1688,
+          "name": "M. Thuram"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Thuram (Inter), header. xG 0.09.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "c085ea5d8d0cf502",
+        "period": 2,
+        "minute": 61,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 3981,
+          "name": "D. Dumfries"
+        },
+        "related_player": {
+          "id": 4538,
+          "name": "M. Darmian"
+        },
+        "text": "Substitution, Inter: M. Darmian comes on for D. Dumfries.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "e951afd315f1b88f",
+        "period": 2,
+        "minute": 66,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1684,
+          "name": "H. Çalhanoğlu"
+        },
+        "related_player": null,
+        "text": "Attempt missed. H. Çalhanoğlu (Inter), right-footed shot. xG 0.05.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "22972ddb49257791",
+        "period": 2,
+        "minute": 67,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1693,
+          "name": "C. Augusto"
+        },
+        "related_player": null,
+        "text": "Attempt missed. C. Augusto (Inter), header from a corner. xG 0.05.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d178242df7ae5203",
+        "period": 2,
+        "minute": 72,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1693,
+          "name": "C. Augusto"
+        },
+        "related_player": {
+          "id": 1686,
+          "name": "F. Dimarco"
+        },
+        "text": "Substitution, Inter: F. Dimarco comes on for C. Augusto.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ca5e5cf0a4ff1764",
+        "period": 2,
+        "minute": 73,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2561,
+          "name": "M. Đurić"
+        },
+        "related_player": {
+          "id": 7638,
+          "name": "T. Henry"
+        },
+        "text": "Substitution, Hellas Verona: T. Henry comes on for M. Đurić.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "a7e7537ff7a00ec1",
+        "period": 2,
+        "minute": 73,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2847,
+          "name": "J. Doig"
+        },
+        "related_player": {
+          "id": 2189,
+          "name": "J. Cabal"
+        },
+        "text": "Substitution, Hellas Verona: J. Cabal comes on for J. Doig.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "feab5f4be2d3501a",
+        "period": 2,
+        "minute": 73,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1688,
+          "name": "M. Thuram"
+        },
+        "related_player": {
+          "id": 3065,
+          "name": "M. Arnautović"
+        },
+        "text": "Substitution, Inter: M. Arnautović comes on for M. Thuram.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "442995b346af8f0a",
+        "period": 2,
+        "minute": 74,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "away",
+        "player": {
+          "id": 7638,
+          "name": "T. Henry"
+        },
+        "related_player": {
+          "id": 8042,
+          "name": "O. Duda"
+        },
+        "text": "Goal! Inter 1-1 Hellas Verona. T. Henry (Hellas Verona) scores, assisted by O. Duda.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "e44c9cf1bf39d35c",
+        "period": 2,
+        "minute": 77,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 499,
+          "name": "D. Coppola"
+        },
+        "related_player": null,
+        "text": "Yellow card for D. Coppola (Hellas Verona) for foul.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "806fe935a7860efe",
+        "period": 2,
+        "minute": 78,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 12069,
+          "name": "T. Suslov"
+        },
+        "related_player": null,
+        "text": "Yellow card for T. Suslov (Hellas Verona) for foul.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "e95acbff30d661b7",
+        "period": 2,
+        "minute": 79,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 1924,
+          "name": "B. Pavard"
+        },
+        "related_player": null,
+        "text": "Attempt saved. B. Pavard (Inter), header from a set piece. xG 0.03.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "53977f603b2e683a",
+        "period": 2,
+        "minute": 82,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 1687,
+          "name": "L. Martínez"
+        },
+        "related_player": null,
+        "text": "Attempt saved. L. Martínez (Inter), header. xG 0.12.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "4b814c22f5f59f86",
+        "period": 2,
+        "minute": 83,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1924,
+          "name": "B. Pavard"
+        },
+        "related_player": {
+          "id": 1558,
+          "name": "A. Sánchez"
+        },
+        "text": "Substitution, Inter: A. Sánchez comes on for B. Pavard.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "7303b422ef14b35c",
+        "period": 2,
+        "minute": 83,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1700,
+          "name": "H. Mkhitaryan"
+        },
+        "related_player": {
+          "id": 1699,
+          "name": "D. Frattesi"
+        },
+        "text": "Substitution, Inter: D. Frattesi comes on for H. Mkhitaryan.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "dd006263b2b1b82b",
+        "period": 2,
+        "minute": 87,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1846,
+          "name": "C. Ngonge"
+        },
+        "related_player": {
+          "id": 60426,
+          "name": "Y. Kallon"
+        },
+        "text": "Substitution, Hellas Verona: Y. Kallon comes on for C. Ngonge.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "4947d5451a481939",
+        "period": 2,
+        "minute": 88,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 1687,
+          "name": "L. Martínez"
+        },
+        "related_player": null,
+        "text": "Attempt saved. L. Martínez (Inter), header. xG 0.09.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "d48cecdd027b4953",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "5 minutes of added time.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "223aedae4d4d6b6d",
+        "period": 2,
+        "minute": 90,
+        "added_time": 1,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 12069,
+          "name": "T. Suslov"
+        },
+        "related_player": {
+          "id": 4866,
+          "name": "Charlys"
+        },
+        "text": "Substitution, Hellas Verona: Charlys comes on for T. Suslov.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "5382fad7ecea3756",
+        "period": 2,
+        "minute": 90,
+        "added_time": 2,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1680,
+          "name": "F. Acerbi"
+        },
+        "related_player": null,
+        "text": "Attempt missed. F. Acerbi (Inter), left-footed shot. xG 0.05.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "99ae3b9d66d5ee69",
+        "period": 2,
+        "minute": 90,
+        "added_time": 3,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 1699,
+          "name": "D. Frattesi"
+        },
+        "related_player": null,
+        "text": "Goal! Inter 2-1 Hellas Verona. D. Frattesi (Inter) scores.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "62f809ab643e02b6",
+        "period": 2,
+        "minute": 90,
+        "added_time": 3,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 1683,
+          "name": "N. Barella"
+        },
+        "related_player": null,
+        "text": "Attempt saved. N. Barella (Inter), right-footed shot from a corner. xG 0.01.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "9c7c774e386ae8aa",
+        "period": 2,
+        "minute": 90,
+        "added_time": 3,
+        "second": null,
+        "type": "shot_post",
+        "team": "home",
+        "player": {
+          "id": 1681,
+          "name": "A. Bastoni"
+        },
+        "related_player": null,
+        "text": "Off the woodwork! A. Bastoni (Inter), left-footed shot from a corner. xG 0.06.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "18641fd25abc3b60",
+        "period": 2,
+        "minute": 90,
+        "added_time": 5,
+        "second": null,
+        "type": "red_card",
+        "team": "away",
+        "player": {
+          "id": 98489,
+          "name": "D. Lazović"
+        },
+        "related_player": null,
+        "text": "Red card! D. Lazović (Hellas Verona) is sent off for argument.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "7e44b112a1fbdcbd",
+        "period": 2,
+        "minute": 90,
+        "added_time": 9,
+        "second": null,
+        "type": "var",
+        "team": "away",
+        "player": {
+          "id": 28722,
+          "name": "G. Magnani"
+        },
+        "related_player": null,
+        "text": "VAR: no penalty for Hellas Verona.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "78fb021c53031226",
+        "period": 2,
+        "minute": 90,
+        "added_time": 10,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 2205,
+          "name": "M. Folorunsho"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Folorunsho (Hellas Verona), header from a set piece. xG 0.04.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "b0aee828d9874870",
+        "period": 2,
+        "minute": 90,
+        "added_time": 10,
+        "second": null,
+        "type": "penalty_missed",
+        "team": "away",
+        "player": {
+          "id": 7638,
+          "name": "T. Henry"
+        },
+        "related_player": null,
+        "text": "Penalty missed! T. Henry (Hellas Verona), off the woodwork.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "5e6f6ca74efe5166",
+        "period": 2,
+        "minute": 90,
+        "added_time": 12,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1684,
+          "name": "H. Çalhanoğlu"
+        },
+        "related_player": null,
+        "text": "Attempt missed. H. Çalhanoğlu (Inter), right-footed shot. xG 0.08.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "ca4c3daa465d6603",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Full-time. Inter 2-1 Hellas Verona.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": true
+      }
+    ]
+  },
+  "heatmaps": {
+    "event_id": 312931,
+    "count": 0,
+    "heatmaps": []
+  },
+  "availability": {
+    "event_id": 312931,
+    "status": "finished",
+    "lineup_status": "confirmed",
+    "available": {
+      "stats": true,
+      "lineups": true,
+      "incidents": true,
+      "shotmap": true,
+      "xg": true,
+      "momentum": true,
+      "average_positions": true,
+      "player_stats": true,
+      "prediction": false,
+      "broadcasts": false
+    },
+    "stat_keys": [
+      "accurate_passes",
+      "aerial_duels",
+      "ball_possession",
+      "big_chances",
+      "big_chances_missed",
+      "big_chances_scored",
+      "blocked_shots",
+      "clearances",
+      "corner_kicks",
+      "crosses",
+      "dispossessed",
+      "dribbles",
+      "duels",
+      "expected_goals",
+      "expected_goals_on_target",
+      "final_third_entries",
+      "final_third_phase",
+      "fouled_in_final_third",
+      "fouls",
+      "free_kicks",
+      "goal_kicks",
+      "goalkeeper_saves",
+      "goals_prevented",
+      "ground_duels",
+      "high_claims",
+      "hit_woodwork",
+      "interceptions",
+      "long_balls",
+      "offsides",
+      "pass_accuracy_pct",
+      "passes",
+      "recoveries",
+      "red_cards",
+      "shots_inside_box",
+      "shots_off_target",
+      "shots_on_target",
+      "shots_outside_box",
+      "tackles",
+      "tackles_won",
+      "throw_ins",
+      "total_saves",
+      "total_shots",
+      "total_tackles",
+      "touches_in_penalty_area",
+      "xg",
+      "yellow_cards"
+    ]
+  },
+  "route_status": {
+    "incidents": "http_ok",
+    "commentary": "http_ok",
+    "heatmaps": "http_ok",
+    "availability": "http_ok"
+  },
+  "event_detail": {
+    "id": 312931,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 77,
+    "home_team": "Inter",
+    "away_team_id": 76,
+    "away_team": "Hellas Verona",
+    "home_coach_id": null,
+    "away_coach_id": null,
+    "home_coach": null,
+    "away_coach": null,
+    "referee_id": null,
+    "venue_id": null,
+    "event_date": "2024-01-06T11:30:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 19,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 19",
+    "period": "",
+    "current_minute": 95,
+    "period_started_at": null,
+    "home_score": 2,
+    "away_score": 1,
+    "home_score_ht": 1,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "websocket_plus": false,
+  "live_websocket": false,
+  "data_quality_note": "Incidents/commentary are event timelines. Heatmaps are player touch coordinates only. They must not be interpreted as pass or ball-recovery action coordinates."
+}

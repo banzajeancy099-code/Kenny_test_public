@@ -1,0 +1,1491 @@
+{
+  "collection_status": "experimental_raw_capture",
+  "source": "Bzzoiro Football API v2",
+  "event_id": 313024,
+  "season": "2023-24",
+  "collected_at_utc": "2026-12-24T20:55:44.342337+00:00",
+  "fixture": {
+    "id": 313024,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 59,
+    "home_team": "Genoa",
+    "away_team_id": 1286,
+    "away_team": "Monza",
+    "home_coach_id": 472,
+    "away_coach_id": 1917,
+    "home_coach": {
+      "id": 472,
+      "name": "Daniele De Rossi",
+      "short_name": "D. De Rossi",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-4-2-1",
+      "pressing_intensity": 0.497,
+      "defensive_line": "mid",
+      "top_styles": [
+        "park_the_bus",
+        "set_piece"
+      ]
+    },
+    "away_coach": {
+      "id": 1917,
+      "name": "Ivan Jurić",
+      "short_name": "I. Jurić",
+      "country": "Croatia",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-4-2-1",
+      "pressing_intensity": 0.438,
+      "defensive_line": "mid",
+      "top_styles": [
+        "terrorist_fb",
+        "ball_dominant"
+      ]
+    },
+    "referee_id": 2399,
+    "venue_id": 59,
+    "event_date": "2024-03-09T19:45:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 28,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 28",
+    "period": "",
+    "current_minute": 95,
+    "period_started_at": null,
+    "home_score": 2,
+    "away_score": 3,
+    "home_score_ht": 0,
+    "away_score_ht": 2,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "incidents": {
+    "event_id": 313024,
+    "incidents": [
+      {
+        "text": "FT",
+        "type": "period",
+        "minute": 90,
+        "is_live": false,
+        "away_score": 3,
+        "home_score": 2
+      },
+      {
+        "type": "injuryTime",
+        "length": 5,
+        "minute": 90
+      },
+      {
+        "type": "substitution",
+        "minute": 87,
+        "is_home": true,
+        "player_in": "M. Thorsby",
+        "added_time": null,
+        "player_out": "M. Badelj",
+        "player_in_id": 2595,
+        "player_out_id": 98965
+      },
+      {
+        "type": "substitution",
+        "minute": 86,
+        "is_home": false,
+        "player_in": "P. Pereira",
+        "added_time": null,
+        "player_out": "S. Birindelli",
+        "player_in_id": 6747,
+        "player_out_id": 28565
+      },
+      {
+        "type": "substitution",
+        "minute": 86,
+        "is_home": false,
+        "player_in": "J. Machín",
+        "added_time": null,
+        "player_out": "M. Pessina",
+        "player_in_id": 15545,
+        "player_out_id": 28564
+      },
+      {
+        "type": "substitution",
+        "minute": 84,
+        "is_home": true,
+        "player_in": "C. Ekuban",
+        "added_time": null,
+        "player_out": "S. Sabelli",
+        "player_in_id": 2599,
+        "player_out_id": 2601
+      },
+      {
+        "type": "goal",
+        "minute": 79,
+        "player": "D. Maldini",
+        "is_home": false,
+        "goal_type": "regular",
+        "player_id": 1320,
+        "added_time": null,
+        "away_score": 3,
+        "home_score": 2
+      },
+      {
+        "type": "substitution",
+        "minute": 75,
+        "is_home": false,
+        "player_in": "V. Carboni",
+        "added_time": null,
+        "player_out": "J. Akpa",
+        "player_in_id": 2602,
+        "player_out_id": 3866
+      },
+      {
+        "type": "substitution",
+        "minute": 75,
+        "is_home": false,
+        "player_in": "D. Maldini",
+        "added_time": null,
+        "player_out": "D. Mota",
+        "player_in_id": 1320,
+        "player_out_id": 28557
+      },
+      {
+        "type": "goal",
+        "minute": 68,
+        "player": "Vitinha",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 2598,
+        "added_time": null,
+        "away_score": 2,
+        "home_score": 2
+      },
+      {
+        "type": "substitution",
+        "minute": 63,
+        "is_home": false,
+        "player_in": "G. Kyriakopoulos",
+        "added_time": null,
+        "player_out": "A. Colpani",
+        "player_in_id": 4200,
+        "player_out_id": 28556
+      },
+      {
+        "type": "goal",
+        "minute": 52,
+        "player": "A. Guðmundsson",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 1333,
+        "added_time": null,
+        "away_score": 2,
+        "home_score": 1
+      },
+      {
+        "type": "penalty_missed",
+        "minute": 52,
+        "player": "A. Guðmundsson",
+        "reason": "saved",
+        "is_home": true,
+        "player_id": 1333,
+        "added_time": null
+      },
+      {
+        "type": "varDecision",
+        "minute": 50,
+        "player": "R. Malinovskyi",
+        "is_home": true,
+        "decision": "penaltyNotAwarded",
+        "confirmed": false,
+        "player_id": 2593,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 46,
+        "is_home": true,
+        "player_in": "R. Malinovskyi",
+        "added_time": null,
+        "player_out": "M. Frendrup",
+        "player_in_id": 2593,
+        "player_out_id": 2594
+      },
+      {
+        "type": "substitution",
+        "minute": 46,
+        "is_home": true,
+        "player_in": "Vitinha",
+        "added_time": null,
+        "player_out": "K. Strootman",
+        "player_in_id": 2598,
+        "player_out_id": 119183
+      },
+      {
+        "type": "substitution",
+        "minute": 46,
+        "is_home": true,
+        "player_in": "D. Spence",
+        "added_time": null,
+        "player_out": "A. Vogliacco",
+        "player_in_id": 735,
+        "player_out_id": 3281
+      },
+      {
+        "text": "HT",
+        "type": "period",
+        "minute": 45,
+        "is_live": false,
+        "away_score": 2,
+        "home_score": 0
+      },
+      {
+        "type": "injuryTime",
+        "length": 3,
+        "minute": 45
+      },
+      {
+        "type": "card",
+        "minute": 44,
+        "player": "M. Đurić",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 2561,
+        "added_time": null
+      },
+      {
+        "type": "goal",
+        "assist": "A. Colpani",
+        "minute": 18,
+        "player": "D. Mota",
+        "is_home": false,
+        "goal_type": "regular",
+        "player_id": 28557,
+        "added_time": null,
+        "away_score": 2,
+        "home_score": 0
+      },
+      {
+        "type": "card",
+        "minute": 17,
+        "player": "S. Sabelli",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 2601,
+        "added_time": null
+      },
+      {
+        "type": "goal",
+        "assist": "A. Colpani",
+        "minute": 8,
+        "player": "M. Pessina",
+        "is_home": false,
+        "goal_type": "regular",
+        "player_id": 28564,
+        "added_time": null,
+        "away_score": 1,
+        "home_score": 0
+      }
+    ]
+  },
+  "commentary": {
+    "event_id": 313024,
+    "status": "finished",
+    "has_play_by_play": false,
+    "commentary": [
+      {
+        "id": "275ba4d537711c8f",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Kick-off: Genoa vs Monza.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "b0c2a7e56da1e563",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 4031,
+          "name": "J. Messias"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. J. Messias (Genoa), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8a5f31469f275cbb",
+        "period": 1,
+        "minute": 5,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1333,
+          "name": "A. Guðmundsson"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Guðmundsson (Genoa), right-footed shot from a set piece. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "1b986c68eb648803",
+        "period": 1,
+        "minute": 8,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "away",
+        "player": {
+          "id": 28564,
+          "name": "M. Pessina"
+        },
+        "related_player": {
+          "id": 28556,
+          "name": "A. Colpani"
+        },
+        "text": "Goal! Genoa 0-1 Monza. M. Pessina (Monza) scores, assisted by A. Colpani.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "6b1af2096aa7f500",
+        "period": 1,
+        "minute": 16,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1333,
+          "name": "A. Guðmundsson"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. A. Guðmundsson (Genoa), right-footed shot from a set piece. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "1d6b59382a1b53e5",
+        "period": 1,
+        "minute": 17,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 2601,
+          "name": "S. Sabelli"
+        },
+        "related_player": null,
+        "text": "Yellow card for S. Sabelli (Genoa) for foul.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "04007cec53a22368",
+        "period": 1,
+        "minute": 18,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "away",
+        "player": {
+          "id": 28557,
+          "name": "D. Mota"
+        },
+        "related_player": {
+          "id": 28556,
+          "name": "A. Colpani"
+        },
+        "text": "Goal! Genoa 0-2 Monza. D. Mota (Monza) scores, assisted by A. Colpani.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": true
+      },
+      {
+        "id": "d92521f7447ba401",
+        "period": 1,
+        "minute": 23,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 28565,
+          "name": "S. Birindelli"
+        },
+        "related_player": null,
+        "text": "Attempt missed. S. Birindelli (Monza), right-footed shot on the counter. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "5e4b2d585093f972",
+        "period": 1,
+        "minute": 26,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 28557,
+          "name": "D. Mota"
+        },
+        "related_player": null,
+        "text": "Attempt missed. D. Mota (Monza), right-footed shot. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "1722fc355343280d",
+        "period": 1,
+        "minute": 26,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 28556,
+          "name": "A. Colpani"
+        },
+        "related_player": null,
+        "text": "Attempt saved. A. Colpani (Monza), left-footed shot. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "9e3fb11a1c4d1c0b",
+        "period": 1,
+        "minute": 33,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 4031,
+          "name": "J. Messias"
+        },
+        "related_player": null,
+        "text": "Attempt missed. J. Messias (Genoa), header from a corner. xG 0.11.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "eee6a6d8dfde0f4e",
+        "period": 1,
+        "minute": 42,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 3281,
+          "name": "A. Vogliacco"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Vogliacco (Genoa), right-footed shot. xG 0.18.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "15f61e89f585d784",
+        "period": 1,
+        "minute": 44,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 2561,
+          "name": "M. Đurić"
+        },
+        "related_player": null,
+        "text": "Yellow card for M. Đurić (Monza) for foul.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "ffddcfd30f870d8a",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "3 minutes of added time.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "fb93881199dcf0f0",
+        "period": 1,
+        "minute": 45,
+        "added_time": 2,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 28557,
+          "name": "D. Mota"
+        },
+        "related_player": null,
+        "text": "Attempt missed. D. Mota (Monza), left-footed shot. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "cb72e691cbdc6ccf",
+        "period": 1,
+        "minute": 45,
+        "added_time": 4,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2594,
+          "name": "M. Frendrup"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Frendrup (Genoa), header. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "8f22f83fcdb42d35",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Half-time. Genoa 0-2 Monza.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "f4fc89adb0ae903e",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "The second half is under way.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "7cbe2637e8b6a212",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 2594,
+          "name": "M. Frendrup"
+        },
+        "related_player": {
+          "id": 2593,
+          "name": "R. Malinovskyi"
+        },
+        "text": "Substitution, Genoa: R. Malinovskyi comes on for M. Frendrup.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "4b347b3530ea1dbe",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 119183,
+          "name": "K. Strootman"
+        },
+        "related_player": {
+          "id": 2598,
+          "name": "Vitinha"
+        },
+        "text": "Substitution, Genoa: Vitinha comes on for K. Strootman.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "3c2e4e820858f93f",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 3281,
+          "name": "A. Vogliacco"
+        },
+        "related_player": {
+          "id": 735,
+          "name": "D. Spence"
+        },
+        "text": "Substitution, Genoa: D. Spence comes on for A. Vogliacco.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "71da1ca5e934668c",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 2598,
+          "name": "Vitinha"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. Vitinha (Genoa), right-footed shot. xG 0.07.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "e0a2dc574002e5e6",
+        "period": 2,
+        "minute": 50,
+        "added_time": null,
+        "second": null,
+        "type": "var",
+        "team": "home",
+        "player": {
+          "id": 2593,
+          "name": "R. Malinovskyi"
+        },
+        "related_player": null,
+        "text": "VAR: no penalty for Genoa.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "99e13d823da0b2f0",
+        "period": 2,
+        "minute": 52,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 1333,
+          "name": "A. Guðmundsson"
+        },
+        "related_player": null,
+        "text": "Goal! Genoa 1-2 Monza. A. Guðmundsson (Genoa) scores.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": true
+      },
+      {
+        "id": "46825f5316154c45",
+        "period": 2,
+        "minute": 52,
+        "added_time": null,
+        "second": null,
+        "type": "penalty_missed",
+        "team": "home",
+        "player": {
+          "id": 1333,
+          "name": "A. Guðmundsson"
+        },
+        "related_player": null,
+        "text": "Penalty missed! A. Guðmundsson (Genoa), saved.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": true
+      },
+      {
+        "id": "bd21789bccbcde7d",
+        "period": 2,
+        "minute": 56,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 98965,
+          "name": "M. Badelj"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Badelj (Genoa), left-footed shot. xG 0.04.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "8ba8233d5a11affc",
+        "period": 2,
+        "minute": 58,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 2593,
+          "name": "R. Malinovskyi"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. R. Malinovskyi (Genoa), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "6ca2e13989465fed",
+        "period": 2,
+        "minute": 58,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 735,
+          "name": "D. Spence"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. D. Spence (Genoa), right-footed shot. xG 0.04.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "069d477a3dbe0c2f",
+        "period": 2,
+        "minute": 63,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 28556,
+          "name": "A. Colpani"
+        },
+        "related_player": {
+          "id": 4200,
+          "name": "G. Kyriakopoulos"
+        },
+        "text": "Substitution, Monza: G. Kyriakopoulos comes on for A. Colpani.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "bb8206545e59b278",
+        "period": 2,
+        "minute": 63,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2598,
+          "name": "Vitinha"
+        },
+        "related_player": null,
+        "text": "Attempt missed. Vitinha (Genoa), header. xG 0.04.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "af0e59b74ba0c253",
+        "period": 2,
+        "minute": 65,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 8140,
+          "name": "M. Retegui"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Retegui (Genoa), header from a corner. xG 0.03.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "3e095b720f2a0a8d",
+        "period": 2,
+        "minute": 68,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 2598,
+          "name": "Vitinha"
+        },
+        "related_player": null,
+        "text": "Goal! Genoa 2-2 Monza. Vitinha (Genoa) scores.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": true
+      },
+      {
+        "id": "be03343564837f96",
+        "period": 2,
+        "minute": 70,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 98965,
+          "name": "M. Badelj"
+        },
+        "related_player": null,
+        "text": "Attempt saved. M. Badelj (Genoa), left-footed shot from a set piece. xG 0.19.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "440e90fbfe75da0a",
+        "period": 2,
+        "minute": 70,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 2593,
+          "name": "R. Malinovskyi"
+        },
+        "related_player": null,
+        "text": "Attempt saved. R. Malinovskyi (Genoa), left-footed shot from a set piece. xG 0.01.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "20c9c7dc86331e9c",
+        "period": 2,
+        "minute": 72,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 98965,
+          "name": "M. Badelj"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Badelj (Genoa), header from a corner. xG 0.06.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "4e6b38ccd2eb4d35",
+        "period": 2,
+        "minute": 75,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 3866,
+          "name": "J. Akpa"
+        },
+        "related_player": {
+          "id": 2602,
+          "name": "V. Carboni"
+        },
+        "text": "Substitution, Monza: V. Carboni comes on for J. Akpa.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "051331b6a5fcdc7d",
+        "period": 2,
+        "minute": 75,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 28557,
+          "name": "D. Mota"
+        },
+        "related_player": {
+          "id": 1320,
+          "name": "D. Maldini"
+        },
+        "text": "Substitution, Monza: D. Maldini comes on for D. Mota.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "9363c3d725bad395",
+        "period": 2,
+        "minute": 77,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 8140,
+          "name": "M. Retegui"
+        },
+        "related_player": null,
+        "text": "Attempt saved. M. Retegui (Genoa), right-footed shot. xG 0.05.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "1576020175484925",
+        "period": 2,
+        "minute": 79,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "away",
+        "player": {
+          "id": 1320,
+          "name": "D. Maldini"
+        },
+        "related_player": null,
+        "text": "Goal! Genoa 2-3 Monza. D. Maldini (Monza) scores.",
+        "score": {
+          "home": 2,
+          "away": 3
+        },
+        "important": true
+      },
+      {
+        "id": "ce978b805e219745",
+        "period": 2,
+        "minute": 79,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 2602,
+          "name": "V. Carboni"
+        },
+        "related_player": null,
+        "text": "Attempt saved. V. Carboni (Monza), left-footed shot. xG 0.08.",
+        "score": {
+          "home": 2,
+          "away": 3
+        },
+        "important": false
+      },
+      {
+        "id": "d932789974fe5089",
+        "period": 2,
+        "minute": 82,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 2598,
+          "name": "Vitinha"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. Vitinha (Genoa), header. xG 0.02.",
+        "score": {
+          "home": 2,
+          "away": 3
+        },
+        "important": false
+      },
+      {
+        "id": "50c8380381e0304a",
+        "period": 2,
+        "minute": 84,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 2601,
+          "name": "S. Sabelli"
+        },
+        "related_player": {
+          "id": 2599,
+          "name": "C. Ekuban"
+        },
+        "text": "Substitution, Genoa: C. Ekuban comes on for S. Sabelli.",
+        "score": {
+          "home": 2,
+          "away": 3
+        },
+        "important": false
+      },
+      {
+        "id": "6c8c51c27812b697",
+        "period": 2,
+        "minute": 86,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 28565,
+          "name": "S. Birindelli"
+        },
+        "related_player": {
+          "id": 6747,
+          "name": "P. Pereira"
+        },
+        "text": "Substitution, Monza: P. Pereira comes on for S. Birindelli.",
+        "score": {
+          "home": 2,
+          "away": 3
+        },
+        "important": false
+      },
+      {
+        "id": "48cfe7415a4877b3",
+        "period": 2,
+        "minute": 86,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 28564,
+          "name": "M. Pessina"
+        },
+        "related_player": {
+          "id": 15545,
+          "name": "J. Machín"
+        },
+        "text": "Substitution, Monza: J. Machín comes on for M. Pessina.",
+        "score": {
+          "home": 2,
+          "away": 3
+        },
+        "important": false
+      },
+      {
+        "id": "937ed09fab381062",
+        "period": 2,
+        "minute": 87,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 98965,
+          "name": "M. Badelj"
+        },
+        "related_player": {
+          "id": 2595,
+          "name": "M. Thorsby"
+        },
+        "text": "Substitution, Genoa: M. Thorsby comes on for M. Badelj.",
+        "score": {
+          "home": 2,
+          "away": 3
+        },
+        "important": false
+      },
+      {
+        "id": "f596a36572101d49",
+        "period": 2,
+        "minute": 87,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 8140,
+          "name": "M. Retegui"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Retegui (Genoa), right-footed shot. xG 0.09.",
+        "score": {
+          "home": 2,
+          "away": 3
+        },
+        "important": false
+      },
+      {
+        "id": "cb9f2b3f58e6850a",
+        "period": 2,
+        "minute": 87,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1333,
+          "name": "A. Guðmundsson"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. A. Guðmundsson (Genoa), right-footed shot. xG 0.04.",
+        "score": {
+          "home": 2,
+          "away": 3
+        },
+        "important": false
+      },
+      {
+        "id": "d48cecdd027b4953",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "5 minutes of added time.",
+        "score": {
+          "home": 2,
+          "away": 3
+        },
+        "important": false
+      },
+      {
+        "id": "6bd4059b4f724d56",
+        "period": 2,
+        "minute": 90,
+        "added_time": 2,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 15545,
+          "name": "J. Machín"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. J. Machín (Monza), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 2,
+          "away": 3
+        },
+        "important": false
+      },
+      {
+        "id": "ca4c3daa465d6603",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Full-time. Genoa 2-3 Monza.",
+        "score": {
+          "home": 2,
+          "away": 3
+        },
+        "important": true
+      }
+    ]
+  },
+  "heatmaps": {
+    "event_id": 313024,
+    "count": 0,
+    "heatmaps": []
+  },
+  "availability": {
+    "event_id": 313024,
+    "status": "finished",
+    "lineup_status": "confirmed",
+    "available": {
+      "stats": true,
+      "lineups": true,
+      "incidents": true,
+      "shotmap": true,
+      "xg": true,
+      "momentum": true,
+      "average_positions": true,
+      "player_stats": true,
+      "prediction": false,
+      "broadcasts": false
+    },
+    "stat_keys": [
+      "accurate_passes",
+      "aerial_duels",
+      "ball_possession",
+      "big_chances",
+      "big_chances_missed",
+      "big_chances_scored",
+      "big_saves",
+      "blocked_shots",
+      "clearances",
+      "corner_kicks",
+      "crosses",
+      "dispossessed",
+      "dribbles",
+      "duels",
+      "errors_lead_to_a_goal",
+      "expected_goals",
+      "expected_goals_on_target",
+      "final_third_entries",
+      "final_third_phase",
+      "fouled_in_final_third",
+      "fouls",
+      "free_kicks",
+      "goal_kicks",
+      "goalkeeper_saves",
+      "goals_prevented",
+      "ground_duels",
+      "hit_woodwork",
+      "interceptions",
+      "long_balls",
+      "offsides",
+      "pass_accuracy_pct",
+      "passes",
+      "penalty_saves",
+      "punches",
+      "recoveries",
+      "red_cards",
+      "shots_inside_box",
+      "shots_off_target",
+      "shots_on_target",
+      "shots_outside_box",
+      "tackles",
+      "tackles_won",
+      "throw_ins",
+      "total_saves",
+      "total_shots",
+      "total_tackles",
+      "touches_in_penalty_area",
+      "xg",
+      "yellow_cards"
+    ]
+  },
+  "route_status": {
+    "incidents": "http_ok",
+    "commentary": "http_ok",
+    "heatmaps": "http_ok",
+    "availability": "http_ok"
+  },
+  "event_detail": {
+    "id": 313024,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 59,
+    "home_team": "Genoa",
+    "away_team_id": 1286,
+    "away_team": "Monza",
+    "home_coach_id": 472,
+    "away_coach_id": 1917,
+    "home_coach": {
+      "id": 472,
+      "name": "Daniele De Rossi",
+      "short_name": "D. De Rossi",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-4-2-1",
+      "pressing_intensity": 0.497,
+      "defensive_line": "mid",
+      "top_styles": [
+        "park_the_bus",
+        "set_piece"
+      ]
+    },
+    "away_coach": {
+      "id": 1917,
+      "name": "Ivan Jurić",
+      "short_name": "I. Jurić",
+      "country": "Croatia",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-4-2-1",
+      "pressing_intensity": 0.438,
+      "defensive_line": "mid",
+      "top_styles": [
+        "terrorist_fb",
+        "ball_dominant"
+      ]
+    },
+    "referee_id": 2399,
+    "venue_id": 59,
+    "event_date": "2024-03-09T19:45:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 28,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 28",
+    "period": "",
+    "current_minute": 95,
+    "period_started_at": null,
+    "home_score": 2,
+    "away_score": 3,
+    "home_score_ht": 0,
+    "away_score_ht": 2,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "websocket_plus": false,
+  "live_websocket": false,
+  "data_quality_note": "Incidents/commentary are event timelines. Heatmaps are player touch coordinates only. They must not be interpreted as pass or ball-recovery action coordinates."
+}

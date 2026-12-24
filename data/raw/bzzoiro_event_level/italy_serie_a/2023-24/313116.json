@@ -1,0 +1,1338 @@
+{
+  "collection_status": "experimental_raw_capture",
+  "source": "Bzzoiro Football API v2",
+  "event_id": 313116,
+  "season": "2023-24",
+  "collected_at_utc": "2026-12-24T21:00:59.245797+00:00",
+  "fixture": {
+    "id": 313116,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 77,
+    "home_team": "Inter",
+    "away_team_id": 70,
+    "away_team": "Lazio",
+    "home_coach_id": 439,
+    "away_coach_id": 1896,
+    "home_coach": {
+      "id": 439,
+      "name": "Cristian Chivu",
+      "short_name": "C. Chivu",
+      "country": "Romania",
+      "tactical_profile": "attacking",
+      "preferred_formation": "3-5-2",
+      "pressing_intensity": 0.454,
+      "defensive_line": "high",
+      "top_styles": [
+        "tiki_taka",
+        "ball_dominant"
+      ]
+    },
+    "away_coach": {
+      "id": 1896,
+      "name": "Gennaro Gattuso",
+      "short_name": "G. Gattuso",
+      "country": "Italy",
+      "tactical_profile": "attacking",
+      "preferred_formation": "4-3-3",
+      "pressing_intensity": 0.5,
+      "defensive_line": "mid",
+      "top_styles": [
+        "tiki_taka",
+        "ball_dominant"
+      ]
+    },
+    "referee_id": 2341,
+    "venue_id": 63,
+    "event_date": "2024-05-19T16:00:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 37,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 37",
+    "period": "",
+    "current_minute": 94,
+    "period_started_at": null,
+    "home_score": 1,
+    "away_score": 1,
+    "home_score_ht": 0,
+    "away_score_ht": 1,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "incidents": {
+    "event_id": 313116,
+    "incidents": [
+      {
+        "text": "FT",
+        "type": "period",
+        "minute": 90,
+        "is_live": false,
+        "away_score": 1,
+        "home_score": 1
+      },
+      {
+        "type": "injuryTime",
+        "length": 4,
+        "minute": 90
+      },
+      {
+        "type": "goal",
+        "assist": "A. Sánchez",
+        "minute": 87,
+        "player": "D. Dumfries",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 3981,
+        "added_time": null,
+        "away_score": 1,
+        "home_score": 1
+      },
+      {
+        "type": "substitution",
+        "minute": 78,
+        "is_home": false,
+        "player_in": "D. Cataldi",
+        "added_time": null,
+        "player_out": "M. Gila",
+        "player_in_id": 3833,
+        "player_out_id": 2008
+      },
+      {
+        "type": "substitution",
+        "minute": 77,
+        "is_home": true,
+        "player_in": "T. Buchanan",
+        "added_time": null,
+        "player_out": "F. Dimarco",
+        "player_in_id": 1769,
+        "player_out_id": 1686
+      },
+      {
+        "type": "substitution",
+        "minute": 76,
+        "is_home": true,
+        "player_in": "A. Sánchez",
+        "added_time": null,
+        "player_out": "H. Çalhanoğlu",
+        "player_in_id": 1558,
+        "player_out_id": 1684
+      },
+      {
+        "type": "substitution",
+        "minute": 72,
+        "is_home": false,
+        "player_in": "L. Alberto",
+        "added_time": null,
+        "player_out": "M. Zaccagni",
+        "player_in_id": 68496,
+        "player_out_id": 2016
+      },
+      {
+        "type": "substitution",
+        "minute": 72,
+        "is_home": false,
+        "player_in": "F. Anderson",
+        "added_time": null,
+        "player_out": "D. Kamada",
+        "player_in_id": 3624,
+        "player_out_id": 430
+      },
+      {
+        "type": "substitution",
+        "minute": 66,
+        "is_home": false,
+        "player_in": "M. Guendouzi",
+        "added_time": null,
+        "player_out": "N. Rovella",
+        "player_in_id": 2011,
+        "player_out_id": 4685
+      },
+      {
+        "type": "substitution",
+        "minute": 65,
+        "is_home": false,
+        "player_in": "E. Hysaj",
+        "added_time": null,
+        "player_out": "L. Pellegrini",
+        "player_in_id": 3835,
+        "player_out_id": 2010
+      },
+      {
+        "type": "substitution",
+        "minute": 64,
+        "is_home": true,
+        "player_in": "D. Frattesi",
+        "added_time": null,
+        "player_out": "H. Mkhitaryan",
+        "player_in_id": 1699,
+        "player_out_id": 1700
+      },
+      {
+        "type": "substitution",
+        "minute": 64,
+        "is_home": true,
+        "player_in": "D. Dumfries",
+        "added_time": null,
+        "player_out": "M. Darmian",
+        "player_in_id": 3981,
+        "player_out_id": 4538
+      },
+      {
+        "type": "substitution",
+        "minute": 64,
+        "is_home": true,
+        "player_in": "C. Augusto",
+        "added_time": null,
+        "player_out": "A. Bastoni",
+        "player_in_id": 1693,
+        "player_out_id": 1681
+      },
+      {
+        "type": "card",
+        "minute": 52,
+        "player": "N. Casale",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 948,
+        "added_time": null
+      },
+      {
+        "text": "HT",
+        "type": "period",
+        "minute": 45,
+        "is_live": false,
+        "away_score": 1,
+        "home_score": 0
+      },
+      {
+        "type": "injuryTime",
+        "length": 1,
+        "minute": 45
+      },
+      {
+        "type": "goal",
+        "assist": "N. Rovella",
+        "minute": 32,
+        "player": "D. Kamada",
+        "is_home": false,
+        "goal_type": "regular",
+        "player_id": 430,
+        "added_time": null,
+        "away_score": 1,
+        "home_score": 0
+      },
+      {
+        "type": "varDecision",
+        "minute": 5,
+        "player": "T. Castellanos",
+        "is_home": false,
+        "decision": "goalAwarded",
+        "confirmed": false,
+        "player_id": 2018,
+        "added_time": null
+      }
+    ]
+  },
+  "commentary": {
+    "event_id": 313116,
+    "status": "finished",
+    "has_play_by_play": false,
+    "commentary": [
+      {
+        "id": "275ba4d537711c8f",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Kick-off: Inter vs Lazio.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "6cb0bcfc4c8b1805",
+        "period": 1,
+        "minute": 3,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 1688,
+          "name": "M. Thuram"
+        },
+        "related_player": null,
+        "text": "Attempt saved. M. Thuram (Inter), left-footed shot. xG 0.32.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f113d9accf6e4ddd",
+        "period": 1,
+        "minute": 4,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1687,
+          "name": "L. Martínez"
+        },
+        "related_player": null,
+        "text": "Attempt missed. L. Martínez (Inter), header from a corner. xG 0.07.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "a047f262f2dd7898",
+        "period": 1,
+        "minute": 5,
+        "added_time": null,
+        "second": null,
+        "type": "var",
+        "team": "away",
+        "player": {
+          "id": 2018,
+          "name": "T. Castellanos"
+        },
+        "related_player": null,
+        "text": "VAR check complete: the goal for Lazio stands.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f2625fb84c845fa4",
+        "period": 1,
+        "minute": 6,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1687,
+          "name": "L. Martínez"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. L. Martínez (Inter), right-footed shot. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f98d2bddb65c43b7",
+        "period": 1,
+        "minute": 8,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 1686,
+          "name": "F. Dimarco"
+        },
+        "related_player": null,
+        "text": "Attempt saved. F. Dimarco (Inter), left-footed shot. xG 0.06.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "76d4334c2e60ceed",
+        "period": 1,
+        "minute": 8,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1687,
+          "name": "L. Martínez"
+        },
+        "related_player": null,
+        "text": "Attempt missed. L. Martínez (Inter), right-footed shot. xG 0.05.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "19d5187ce7aa8064",
+        "period": 1,
+        "minute": 14,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 2016,
+          "name": "M. Zaccagni"
+        },
+        "related_player": null,
+        "text": "Attempt saved. M. Zaccagni (Lazio), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "9173044bb5573380",
+        "period": 1,
+        "minute": 14,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 2018,
+          "name": "T. Castellanos"
+        },
+        "related_player": null,
+        "text": "Attempt saved. T. Castellanos (Lazio), right-footed shot. xG 0.32.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "9f65f635f891e8de",
+        "period": 1,
+        "minute": 25,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 2018,
+          "name": "T. Castellanos"
+        },
+        "related_player": null,
+        "text": "Attempt missed. T. Castellanos (Lazio), header. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "af51c5aa6b16a1af",
+        "period": 1,
+        "minute": 26,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1686,
+          "name": "F. Dimarco"
+        },
+        "related_player": null,
+        "text": "Attempt missed. F. Dimarco (Inter), left-footed shot. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "84e279198932a99c",
+        "period": 1,
+        "minute": 27,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 1686,
+          "name": "F. Dimarco"
+        },
+        "related_player": null,
+        "text": "Attempt saved. F. Dimarco (Inter), right-footed shot. xG 0.07.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "e6d2befe2fde8b47",
+        "period": 1,
+        "minute": 28,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 1686,
+          "name": "F. Dimarco"
+        },
+        "related_player": null,
+        "text": "Attempt saved. F. Dimarco (Inter), left-footed shot from a corner. xG 0.01.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d77446909e54725b",
+        "period": 1,
+        "minute": 32,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "away",
+        "player": {
+          "id": 430,
+          "name": "D. Kamada"
+        },
+        "related_player": {
+          "id": 4685,
+          "name": "N. Rovella"
+        },
+        "text": "Goal! Inter 0-1 Lazio. D. Kamada (Lazio) scores, assisted by N. Rovella.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "25c29e02dc0bb65d",
+        "period": 1,
+        "minute": 35,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 2016,
+          "name": "M. Zaccagni"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Zaccagni (Lazio), right-footed shot on the counter. xG 0.06.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "2b954d4c26c3ed8f",
+        "period": 1,
+        "minute": 42,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1688,
+          "name": "M. Thuram"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Thuram (Inter), header. xG 0.05.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "86feb44df969df56",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1683,
+          "name": "N. Barella"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. N. Barella (Inter), right-footed shot. xG 0.06.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "ffddcfd30f870d8a",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "1 minute of added time.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "88fa1309b48c9c98",
+        "period": 1,
+        "minute": 45,
+        "added_time": 1,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1688,
+          "name": "M. Thuram"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Thuram (Inter), right-footed shot. xG 0.14.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "d3063590bf4e8e3b",
+        "period": 1,
+        "minute": 45,
+        "added_time": 1,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1681,
+          "name": "A. Bastoni"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. A. Bastoni (Inter), left-footed shot. xG 0.07.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "8f22f83fcdb42d35",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Half-time. Inter 0-1 Lazio.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "f4fc89adb0ae903e",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "The second half is under way.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "30834c26ba59881c",
+        "period": 2,
+        "minute": 50,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1684,
+          "name": "H. Çalhanoğlu"
+        },
+        "related_player": null,
+        "text": "Attempt missed. H. Çalhanoğlu (Inter), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "ed8d576594877e12",
+        "period": 2,
+        "minute": 52,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 948,
+          "name": "N. Casale"
+        },
+        "related_player": null,
+        "text": "Yellow card for N. Casale (Lazio) for foul.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "b38b3523c622b49e",
+        "period": 2,
+        "minute": 58,
+        "added_time": null,
+        "second": null,
+        "type": "shot_post",
+        "team": "home",
+        "player": {
+          "id": 1687,
+          "name": "L. Martínez"
+        },
+        "related_player": null,
+        "text": "Off the woodwork! L. Martínez (Inter), header from a corner. xG 0.07.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "73e7e675f596707f",
+        "period": 2,
+        "minute": 58,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 1683,
+          "name": "N. Barella"
+        },
+        "related_player": null,
+        "text": "Attempt saved. N. Barella (Inter), header. xG 0.13.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "5e951081fcdec944",
+        "period": 2,
+        "minute": 62,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 2012,
+          "name": "M. Vecino"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Vecino (Lazio), left-footed shot. xG 0.07.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "fbbb2b094712eb9a",
+        "period": 2,
+        "minute": 64,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1700,
+          "name": "H. Mkhitaryan"
+        },
+        "related_player": {
+          "id": 1699,
+          "name": "D. Frattesi"
+        },
+        "text": "Substitution, Inter: D. Frattesi comes on for H. Mkhitaryan.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "c517005cda116a0a",
+        "period": 2,
+        "minute": 64,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 4538,
+          "name": "M. Darmian"
+        },
+        "related_player": {
+          "id": 3981,
+          "name": "D. Dumfries"
+        },
+        "text": "Substitution, Inter: D. Dumfries comes on for M. Darmian.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "2b63a2c7a169a99b",
+        "period": 2,
+        "minute": 64,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1681,
+          "name": "A. Bastoni"
+        },
+        "related_player": {
+          "id": 1693,
+          "name": "C. Augusto"
+        },
+        "text": "Substitution, Inter: C. Augusto comes on for A. Bastoni.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "1bf341bc458f32a6",
+        "period": 2,
+        "minute": 65,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2010,
+          "name": "L. Pellegrini"
+        },
+        "related_player": {
+          "id": 3835,
+          "name": "E. Hysaj"
+        },
+        "text": "Substitution, Lazio: E. Hysaj comes on for L. Pellegrini.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "d468da961833ce6b",
+        "period": 2,
+        "minute": 66,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 4685,
+          "name": "N. Rovella"
+        },
+        "related_player": {
+          "id": 2011,
+          "name": "M. Guendouzi"
+        },
+        "text": "Substitution, Lazio: M. Guendouzi comes on for N. Rovella.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "39c76adef0c0c0d6",
+        "period": 2,
+        "minute": 71,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 2011,
+          "name": "M. Guendouzi"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Guendouzi (Lazio), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "96c172a0ba1718ae",
+        "period": 2,
+        "minute": 72,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2016,
+          "name": "M. Zaccagni"
+        },
+        "related_player": {
+          "id": 68496,
+          "name": "L. Alberto"
+        },
+        "text": "Substitution, Lazio: L. Alberto comes on for M. Zaccagni.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "1d0b56ad59ef0739",
+        "period": 2,
+        "minute": 72,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 430,
+          "name": "D. Kamada"
+        },
+        "related_player": {
+          "id": 3624,
+          "name": "F. Anderson"
+        },
+        "text": "Substitution, Lazio: F. Anderson comes on for D. Kamada.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "b43a67cf97140b3b",
+        "period": 2,
+        "minute": 76,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1684,
+          "name": "H. Çalhanoğlu"
+        },
+        "related_player": {
+          "id": 1558,
+          "name": "A. Sánchez"
+        },
+        "text": "Substitution, Inter: A. Sánchez comes on for H. Çalhanoğlu.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "a8f41f23a33fc085",
+        "period": 2,
+        "minute": 77,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1686,
+          "name": "F. Dimarco"
+        },
+        "related_player": {
+          "id": 1769,
+          "name": "T. Buchanan"
+        },
+        "text": "Substitution, Inter: T. Buchanan comes on for F. Dimarco.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "a5d3724bd6a70263",
+        "period": 2,
+        "minute": 78,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2008,
+          "name": "M. Gila"
+        },
+        "related_player": {
+          "id": 3833,
+          "name": "D. Cataldi"
+        },
+        "text": "Substitution, Lazio: D. Cataldi comes on for M. Gila.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "fb3737550e8358df",
+        "period": 2,
+        "minute": 79,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1558,
+          "name": "A. Sánchez"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. A. Sánchez (Inter), right-footed shot from a free kick. xG 0.06.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "eca94ba66c61b287",
+        "period": 2,
+        "minute": 85,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 1687,
+          "name": "L. Martínez"
+        },
+        "related_player": null,
+        "text": "Attempt saved. L. Martínez (Inter), header. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "0aa9bbbae1bad948",
+        "period": 2,
+        "minute": 87,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 3981,
+          "name": "D. Dumfries"
+        },
+        "related_player": {
+          "id": null,
+          "name": "A. Sánchez"
+        },
+        "text": "Goal! Inter 1-1 Lazio. D. Dumfries (Inter) scores, assisted by A. Sánchez.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "d48cecdd027b4953",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "4 minutes of added time.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "56aaf533ac3824da",
+        "period": 2,
+        "minute": 90,
+        "added_time": 1,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 2018,
+          "name": "T. Castellanos"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. T. Castellanos (Lazio), left-footed shot. xG 0.04.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "05a28ce219212b49",
+        "period": 2,
+        "minute": 90,
+        "added_time": 1,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1558,
+          "name": "A. Sánchez"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Sánchez (Inter), right-footed shot. xG 0.03.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "ca4c3daa465d6603",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Full-time. Inter 1-1 Lazio.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": true
+      }
+    ]
+  },
+  "heatmaps": {
+    "event_id": 313116,
+    "count": 0,
+    "heatmaps": []
+  },
+  "availability": {
+    "event_id": 313116,
+    "status": "finished",
+    "lineup_status": "confirmed",
+    "available": {
+      "stats": true,
+      "lineups": true,
+      "incidents": true,
+      "shotmap": true,
+      "xg": true,
+      "momentum": true,
+      "average_positions": true,
+      "player_stats": true,
+      "prediction": false,
+      "broadcasts": false
+    },
+    "stat_keys": [
+      "accurate_passes",
+      "aerial_duels",
+      "ball_possession",
+      "big_chances",
+      "big_chances_missed",
+      "big_chances_scored",
+      "big_saves",
+      "blocked_shots",
+      "clearances",
+      "corner_kicks",
+      "crosses",
+      "dispossessed",
+      "dribbles",
+      "duels",
+      "errors_lead_to_a_shot",
+      "expected_goals",
+      "expected_goals_on_target",
+      "final_third_entries",
+      "final_third_phase",
+      "fouled_in_final_third",
+      "fouls",
+      "free_kicks",
+      "goal_kicks",
+      "goalkeeper_saves",
+      "goals_prevented",
+      "ground_duels",
+      "hit_woodwork",
+      "interceptions",
+      "long_balls",
+      "offsides",
+      "pass_accuracy_pct",
+      "passes",
+      "recoveries",
+      "red_cards",
+      "shots_inside_box",
+      "shots_off_target",
+      "shots_on_target",
+      "shots_outside_box",
+      "tackles",
+      "tackles_won",
+      "through_balls",
+      "throw_ins",
+      "total_saves",
+      "total_shots",
+      "total_tackles",
+      "touches_in_penalty_area",
+      "xg",
+      "yellow_cards"
+    ]
+  },
+  "route_status": {
+    "incidents": "http_ok",
+    "commentary": "http_ok",
+    "heatmaps": "http_ok",
+    "availability": "http_ok"
+  },
+  "event_detail": {
+    "id": 313116,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 77,
+    "home_team": "Inter",
+    "away_team_id": 70,
+    "away_team": "Lazio",
+    "home_coach_id": 439,
+    "away_coach_id": 1896,
+    "home_coach": {
+      "id": 439,
+      "name": "Cristian Chivu",
+      "short_name": "C. Chivu",
+      "country": "Romania",
+      "tactical_profile": "attacking",
+      "preferred_formation": "3-5-2",
+      "pressing_intensity": 0.454,
+      "defensive_line": "high",
+      "top_styles": [
+        "tiki_taka",
+        "ball_dominant"
+      ]
+    },
+    "away_coach": {
+      "id": 1896,
+      "name": "Gennaro Gattuso",
+      "short_name": "G. Gattuso",
+      "country": "Italy",
+      "tactical_profile": "attacking",
+      "preferred_formation": "4-3-3",
+      "pressing_intensity": 0.5,
+      "defensive_line": "mid",
+      "top_styles": [
+        "tiki_taka",
+        "ball_dominant"
+      ]
+    },
+    "referee_id": 2341,
+    "venue_id": 63,
+    "event_date": "2024-05-19T16:00:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 37,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 37",
+    "period": "",
+    "current_minute": 94,
+    "period_started_at": null,
+    "home_score": 1,
+    "away_score": 1,
+    "home_score_ht": 0,
+    "away_score_ht": 1,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "websocket_plus": false,
+  "live_websocket": false,
+  "data_quality_note": "Incidents/commentary are event timelines. Heatmaps are player touch coordinates only. They must not be interpreted as pass or ball-recovery action coordinates."
+}

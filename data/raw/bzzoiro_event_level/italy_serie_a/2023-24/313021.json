@@ -1,0 +1,1376 @@
+{
+  "collection_status": "experimental_raw_capture",
+  "source": "Bzzoiro Football API v2",
+  "event_id": 313021,
+  "season": "2023-24",
+  "collected_at_utc": "2026-12-24T20:55:35.338544+00:00",
+  "fixture": {
+    "id": 313021,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 67,
+    "home_team": "Cagliari",
+    "away_team_id": 1284,
+    "away_team": "Salernitana",
+    "home_coach_id": 236,
+    "away_coach_id": 4677,
+    "home_coach": {
+      "id": 236,
+      "name": "Fabio Pisacane",
+      "short_name": "F. Pisacane",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-5-2",
+      "pressing_intensity": 0.354,
+      "defensive_line": "mid",
+      "top_styles": [
+        "park_the_bus",
+        "terrorist_fb"
+      ]
+    },
+    "away_coach": {
+      "id": 4677,
+      "name": "Vito di Bari",
+      "short_name": "V. d. Bari",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-4-2-1",
+      "pressing_intensity": 0.465,
+      "defensive_line": "high",
+      "top_styles": [
+        "cross_pray",
+        "wing_play"
+      ]
+    },
+    "referee_id": 2160,
+    "venue_id": 67,
+    "event_date": "2024-03-09T14:00:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 28,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 28",
+    "period": "",
+    "current_minute": 94,
+    "period_started_at": null,
+    "home_score": 4,
+    "away_score": 2,
+    "home_score_ht": 2,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "incidents": {
+    "event_id": 313021,
+    "incidents": [
+      {
+        "text": "FT",
+        "type": "period",
+        "minute": 90,
+        "is_live": false,
+        "away_score": 2,
+        "home_score": 4
+      },
+      {
+        "type": "injuryTime",
+        "length": 4,
+        "minute": 90
+      },
+      {
+        "type": "substitution",
+        "minute": 87,
+        "is_home": false,
+        "player_in": "T. Bašić",
+        "added_time": null,
+        "player_out": "G. Kastanos",
+        "player_in_id": 2013,
+        "player_out_id": 4109
+      },
+      {
+        "type": "card",
+        "minute": 85,
+        "player": "J. Sambia",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 59872,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 77,
+        "is_home": true,
+        "player_in": "M. Wieteska",
+        "added_time": null,
+        "player_out": "T. Augello",
+        "player_in_id": 7146,
+        "player_out_id": 28710
+      },
+      {
+        "type": "goal",
+        "minute": 76,
+        "player": "E. Shomurodov",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 6643,
+        "added_time": null,
+        "away_score": 2,
+        "home_score": 4
+      },
+      {
+        "type": "substitution",
+        "minute": 74,
+        "is_home": false,
+        "player_in": "J. Sambia",
+        "added_time": null,
+        "player_out": "A. Zanoli",
+        "player_in_id": 59872,
+        "player_out_id": 2566
+      },
+      {
+        "type": "substitution",
+        "minute": 74,
+        "is_home": false,
+        "player_in": "I. Gomis",
+        "added_time": null,
+        "player_out": "L. Coulibaly",
+        "player_in_id": 79518,
+        "player_out_id": 1814
+      },
+      {
+        "type": "card",
+        "minute": 73,
+        "player": "G. Kastanos",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 4109,
+        "added_time": null
+      },
+      {
+        "type": "card",
+        "minute": 70,
+        "player": "T. Augello",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 28710,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 66,
+        "is_home": true,
+        "player_in": "P. Azzi",
+        "added_time": null,
+        "player_out": "J. Jankto",
+        "player_in_id": 28566,
+        "player_out_id": 99149
+      },
+      {
+        "type": "substitution",
+        "minute": 66,
+        "is_home": true,
+        "player_in": "N. Viola",
+        "added_time": null,
+        "player_out": "N. Nandez",
+        "player_in_id": 64289,
+        "player_out_id": 8135
+      },
+      {
+        "type": "substitution",
+        "minute": 66,
+        "is_home": true,
+        "player_in": "G. Oristanio",
+        "added_time": null,
+        "player_out": "G. Lapadula",
+        "player_in_id": 2559,
+        "player_out_id": 29496
+      },
+      {
+        "type": "substitution",
+        "minute": 65,
+        "is_home": false,
+        "player_in": "Simy",
+        "added_time": null,
+        "player_out": "S. Weissman",
+        "player_in_id": 116368,
+        "player_out_id": 30354
+      },
+      {
+        "type": "goal",
+        "assist": "A. Candreva",
+        "minute": 58,
+        "player": "G. Maggiore",
+        "is_home": false,
+        "goal_type": "regular",
+        "player_id": 46983,
+        "added_time": null,
+        "away_score": 2,
+        "home_score": 3
+      },
+      {
+        "type": "goal",
+        "assist": "A. Zanoli",
+        "minute": 56,
+        "player": "G. Kastanos",
+        "is_home": false,
+        "goal_type": "regular",
+        "player_id": 4109,
+        "added_time": null,
+        "away_score": 1,
+        "home_score": 3
+      },
+      {
+        "type": "goal",
+        "minute": 51,
+        "player": "E. Shomurodov",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 6643,
+        "added_time": null,
+        "away_score": 0,
+        "home_score": 3
+      },
+      {
+        "type": "substitution",
+        "minute": 46,
+        "is_home": false,
+        "player_in": "L. Pirola",
+        "added_time": null,
+        "player_out": "K. Manolas",
+        "player_in_id": 3479,
+        "player_out_id": 119259
+      },
+      {
+        "type": "substitution",
+        "minute": 46,
+        "is_home": true,
+        "player_in": "E. Shomurodov",
+        "added_time": null,
+        "player_out": "G. Gaetano",
+        "player_in_id": 6643,
+        "player_out_id": 2212
+      },
+      {
+        "text": "HT",
+        "type": "period",
+        "minute": 45,
+        "is_live": false,
+        "away_score": 0,
+        "home_score": 2
+      },
+      {
+        "type": "injuryTime",
+        "length": 1,
+        "minute": 45
+      },
+      {
+        "type": "goal",
+        "assist": "N. Nandez",
+        "minute": 40,
+        "player": "G. Gaetano",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 2212,
+        "added_time": null,
+        "away_score": 0,
+        "home_score": 2
+      },
+      {
+        "type": "varDecision",
+        "minute": 14,
+        "player": "G. Lapadula",
+        "is_home": true,
+        "decision": "goalNotAwarded",
+        "confirmed": false,
+        "player_id": 29496,
+        "added_time": null
+      },
+      {
+        "type": "goal",
+        "assist": "G. Zappa",
+        "minute": 12,
+        "player": "G. Lapadula",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 29496,
+        "added_time": null,
+        "away_score": 0,
+        "home_score": 1
+      }
+    ]
+  },
+  "commentary": {
+    "event_id": 313021,
+    "status": "finished",
+    "has_play_by_play": false,
+    "commentary": [
+      {
+        "id": "275ba4d537711c8f",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Kick-off: Cagliari vs Salernitana.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "c86cd07304283a86",
+        "period": 1,
+        "minute": 3,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 8383,
+          "name": "A. Dossena"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Dossena (Cagliari), header from a set piece. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "6cd27e33b67d9b19",
+        "period": 1,
+        "minute": 12,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 29496,
+          "name": "G. Lapadula"
+        },
+        "related_player": {
+          "id": 2199,
+          "name": "G. Zappa"
+        },
+        "text": "Goal! Cagliari 1-0 Salernitana. G. Lapadula (Cagliari) scores, assisted by G. Zappa.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "5c81ed442dba0ec9",
+        "period": 1,
+        "minute": 12,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 2620,
+          "name": "D. Bradarić"
+        },
+        "related_player": null,
+        "text": "Attempt missed. D. Bradarić (Salernitana), left-footed shot. xG 0.03.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "0a29c1da6459bf10",
+        "period": 1,
+        "minute": 14,
+        "added_time": null,
+        "second": null,
+        "type": "var",
+        "team": "home",
+        "player": {
+          "id": 29496,
+          "name": "G. Lapadula"
+        },
+        "related_player": null,
+        "text": "VAR: goal for Cagliari ruled out.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "619e6e7b991df52f",
+        "period": 1,
+        "minute": 20,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 3921,
+          "name": "Y. Mina"
+        },
+        "related_player": null,
+        "text": "Attempt missed. Y. Mina (Cagliari), header from a corner. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f8ef0eb3490cb412",
+        "period": 1,
+        "minute": 31,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 407,
+          "name": "L. Tchaouna"
+        },
+        "related_player": null,
+        "text": "Attempt saved. L. Tchaouna (Salernitana), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f88f5366ce72ae88",
+        "period": 1,
+        "minute": 37,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 4109,
+          "name": "G. Kastanos"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. G. Kastanos (Salernitana), header. xG 0.04.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "96f7803058111ca1",
+        "period": 1,
+        "minute": 39,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 119116,
+          "name": "A. Candreva"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. A. Candreva (Salernitana), right-footed shot. xG 0.01.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "5896585990baa34d",
+        "period": 1,
+        "minute": 40,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 2212,
+          "name": "G. Gaetano"
+        },
+        "related_player": {
+          "id": 8135,
+          "name": "N. Nandez"
+        },
+        "text": "Goal! Cagliari 2-0 Salernitana. G. Gaetano (Cagliari) scores, assisted by N. Nandez.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "d5fd4ee18bcf457a",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 30354,
+          "name": "S. Weissman"
+        },
+        "related_player": null,
+        "text": "Attempt missed. S. Weissman (Salernitana), header from a corner. xG 0.02.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ffddcfd30f870d8a",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "1 minute of added time.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "4a487afba34b28b6",
+        "period": 1,
+        "minute": 45,
+        "added_time": 1,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 119257,
+          "name": "F. Fazio"
+        },
+        "related_player": null,
+        "text": "Attempt missed. F. Fazio (Salernitana), header from a set piece. xG 0.03.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8f22f83fcdb42d35",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Half-time. Cagliari 2-0 Salernitana.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f4fc89adb0ae903e",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "The second half is under way.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "4649ba9269eef96b",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 119259,
+          "name": "K. Manolas"
+        },
+        "related_player": {
+          "id": 3479,
+          "name": "L. Pirola"
+        },
+        "text": "Substitution, Salernitana: L. Pirola comes on for K. Manolas.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "db3c4206fc98a8d6",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 2212,
+          "name": "G. Gaetano"
+        },
+        "related_player": {
+          "id": 6643,
+          "name": "E. Shomurodov"
+        },
+        "text": "Substitution, Cagliari: E. Shomurodov comes on for G. Gaetano.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "fc75b92f4c29ab34",
+        "period": 2,
+        "minute": 51,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 6643,
+          "name": "E. Shomurodov"
+        },
+        "related_player": null,
+        "text": "Goal! Cagliari 3-0 Salernitana. E. Shomurodov (Cagliari) scores.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "cbf336f93b564aa9",
+        "period": 2,
+        "minute": 51,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": null,
+        "related_player": null,
+        "text": "Attempt saved. A player (Cagliari), left-footed shot. xG 0.12.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "5e0ad8bacc519b50",
+        "period": 2,
+        "minute": 54,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 46983,
+          "name": "G. Maggiore"
+        },
+        "related_player": null,
+        "text": "Attempt saved. G. Maggiore (Salernitana), left-footed shot. xG 0.25.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "443643fc4bf5cbb3",
+        "period": 2,
+        "minute": 55,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 8383,
+          "name": "A. Dossena"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. A. Dossena (Cagliari), header from a corner. xG 0.02.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "68c415919a9cf426",
+        "period": 2,
+        "minute": 56,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "away",
+        "player": {
+          "id": 4109,
+          "name": "G. Kastanos"
+        },
+        "related_player": {
+          "id": 2566,
+          "name": "A. Zanoli"
+        },
+        "text": "Goal! Cagliari 3-1 Salernitana. G. Kastanos (Salernitana) scores, assisted by A. Zanoli.",
+        "score": {
+          "home": 3,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "7c448cc6380b43bb",
+        "period": 2,
+        "minute": 58,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "away",
+        "player": {
+          "id": 46983,
+          "name": "G. Maggiore"
+        },
+        "related_player": {
+          "id": 119116,
+          "name": "A. Candreva"
+        },
+        "text": "Goal! Cagliari 3-2 Salernitana. G. Maggiore (Salernitana) scores, assisted by A. Candreva.",
+        "score": {
+          "home": 3,
+          "away": 2
+        },
+        "important": true
+      },
+      {
+        "id": "b61e93311ab5baeb",
+        "period": 2,
+        "minute": 62,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 119116,
+          "name": "A. Candreva"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Candreva (Salernitana), header. xG 0.04.",
+        "score": {
+          "home": 3,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "411e23a53f5fb2ca",
+        "period": 2,
+        "minute": 65,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 30354,
+          "name": "S. Weissman"
+        },
+        "related_player": {
+          "id": 116368,
+          "name": "Simy"
+        },
+        "text": "Substitution, Salernitana: Simy comes on for S. Weissman.",
+        "score": {
+          "home": 3,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "15b53de52407c6c6",
+        "period": 2,
+        "minute": 66,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 99149,
+          "name": "J. Jankto"
+        },
+        "related_player": {
+          "id": 28566,
+          "name": "P. Azzi"
+        },
+        "text": "Substitution, Cagliari: P. Azzi comes on for J. Jankto.",
+        "score": {
+          "home": 3,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "766e6f51d7007cb7",
+        "period": 2,
+        "minute": 66,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 8135,
+          "name": "N. Nandez"
+        },
+        "related_player": {
+          "id": 64289,
+          "name": "N. Viola"
+        },
+        "text": "Substitution, Cagliari: N. Viola comes on for N. Nandez.",
+        "score": {
+          "home": 3,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "479fb86ce22a095a",
+        "period": 2,
+        "minute": 66,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 29496,
+          "name": "G. Lapadula"
+        },
+        "related_player": {
+          "id": 2559,
+          "name": "G. Oristanio"
+        },
+        "text": "Substitution, Cagliari: G. Oristanio comes on for G. Lapadula.",
+        "score": {
+          "home": 3,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "81a1425824b9c606",
+        "period": 2,
+        "minute": 70,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 28710,
+          "name": "T. Augello"
+        },
+        "related_player": null,
+        "text": "Yellow card for T. Augello (Cagliari) for foul.",
+        "score": {
+          "home": 3,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "92631fd110a8f4d7",
+        "period": 2,
+        "minute": 73,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 4109,
+          "name": "G. Kastanos"
+        },
+        "related_player": null,
+        "text": "Yellow card for G. Kastanos (Salernitana) for foul.",
+        "score": {
+          "home": 3,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "84d2a7f2a79d23c1",
+        "period": 2,
+        "minute": 74,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2566,
+          "name": "A. Zanoli"
+        },
+        "related_player": {
+          "id": 59872,
+          "name": "J. Sambia"
+        },
+        "text": "Substitution, Salernitana: J. Sambia comes on for A. Zanoli.",
+        "score": {
+          "home": 3,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "05eb16932ec2189d",
+        "period": 2,
+        "minute": 74,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1814,
+          "name": "L. Coulibaly"
+        },
+        "related_player": {
+          "id": 79518,
+          "name": "I. Gomis"
+        },
+        "text": "Substitution, Salernitana: I. Gomis comes on for L. Coulibaly.",
+        "score": {
+          "home": 3,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "b0d5c84c56eef02a",
+        "period": 2,
+        "minute": 76,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 6643,
+          "name": "E. Shomurodov"
+        },
+        "related_player": null,
+        "text": "Goal! Cagliari 4-2 Salernitana. E. Shomurodov (Cagliari) scores.",
+        "score": {
+          "home": 4,
+          "away": 2
+        },
+        "important": true
+      },
+      {
+        "id": "665f14f77f0bcac2",
+        "period": 2,
+        "minute": 76,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": null,
+        "related_player": null,
+        "text": "Attempt saved. A player (Cagliari), left-footed shot. xG 0.55.",
+        "score": {
+          "home": 4,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "d8e9693648339ef7",
+        "period": 2,
+        "minute": 77,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 28710,
+          "name": "T. Augello"
+        },
+        "related_player": {
+          "id": 7146,
+          "name": "M. Wieteska"
+        },
+        "text": "Substitution, Cagliari: M. Wieteska comes on for T. Augello.",
+        "score": {
+          "home": 4,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "ba07e147d7baa843",
+        "period": 2,
+        "minute": 81,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 119116,
+          "name": "A. Candreva"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Candreva (Salernitana), right-footed shot. xG 0.03.",
+        "score": {
+          "home": 4,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "266f5ec0ca386790",
+        "period": 2,
+        "minute": 82,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": null,
+        "related_player": null,
+        "text": "Attempt blocked. A player (Cagliari), right-footed shot. xG 0.24.",
+        "score": {
+          "home": 4,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "c113b547db10c59e",
+        "period": 2,
+        "minute": 82,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 28566,
+          "name": "P. Azzi"
+        },
+        "related_player": null,
+        "text": "Attempt saved. P. Azzi (Cagliari), right-footed shot. xG 0.09.",
+        "score": {
+          "home": 4,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "175b6da93817470e",
+        "period": 2,
+        "minute": 83,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 46983,
+          "name": "G. Maggiore"
+        },
+        "related_player": null,
+        "text": "Attempt saved. G. Maggiore (Salernitana), left-footed shot. xG 0.06.",
+        "score": {
+          "home": 4,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "7f736276d93559bf",
+        "period": 2,
+        "minute": 85,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 59872,
+          "name": "J. Sambia"
+        },
+        "related_player": null,
+        "text": "Yellow card for J. Sambia (Salernitana) for foul.",
+        "score": {
+          "home": 4,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "594a7dcabd49c657",
+        "period": 2,
+        "minute": 87,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 4109,
+          "name": "G. Kastanos"
+        },
+        "related_player": {
+          "id": 2013,
+          "name": "T. Bašić"
+        },
+        "text": "Substitution, Salernitana: T. Bašić comes on for G. Kastanos.",
+        "score": {
+          "home": 4,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "d48cecdd027b4953",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "4 minutes of added time.",
+        "score": {
+          "home": 4,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "81cd3d12135bb14a",
+        "period": 2,
+        "minute": 90,
+        "added_time": 1,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 64289,
+          "name": "N. Viola"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. N. Viola (Cagliari), left-footed shot on the counter. xG 0.06.",
+        "score": {
+          "home": 4,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "ca4c3daa465d6603",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Full-time. Cagliari 4-2 Salernitana.",
+        "score": {
+          "home": 4,
+          "away": 2
+        },
+        "important": true
+      }
+    ]
+  },
+  "heatmaps": {
+    "event_id": 313021,
+    "count": 0,
+    "heatmaps": []
+  },
+  "availability": {
+    "event_id": 313021,
+    "status": "finished",
+    "lineup_status": "confirmed",
+    "available": {
+      "stats": true,
+      "lineups": true,
+      "incidents": true,
+      "shotmap": true,
+      "xg": true,
+      "momentum": true,
+      "average_positions": true,
+      "player_stats": true,
+      "prediction": false,
+      "broadcasts": false
+    },
+    "stat_keys": [
+      "accurate_passes",
+      "aerial_duels",
+      "ball_possession",
+      "big_chances",
+      "big_chances_missed",
+      "big_chances_scored",
+      "blocked_shots",
+      "clearances",
+      "corner_kicks",
+      "crosses",
+      "dispossessed",
+      "dribbles",
+      "duels",
+      "expected_goals",
+      "expected_goals_on_target",
+      "final_third_entries",
+      "fouled_in_final_third",
+      "fouls",
+      "free_kicks",
+      "goal_kicks",
+      "goalkeeper_saves",
+      "goals_prevented",
+      "ground_duels",
+      "interceptions",
+      "long_balls",
+      "offsides",
+      "pass_accuracy_pct",
+      "passes",
+      "recoveries",
+      "red_cards",
+      "shots_inside_box",
+      "shots_off_target",
+      "shots_on_target",
+      "shots_outside_box",
+      "tackles",
+      "tackles_won",
+      "through_balls",
+      "throw_ins",
+      "total_saves",
+      "total_shots",
+      "total_tackles",
+      "xg",
+      "yellow_cards"
+    ]
+  },
+  "route_status": {
+    "incidents": "http_ok",
+    "commentary": "http_ok",
+    "heatmaps": "http_ok",
+    "availability": "http_ok"
+  },
+  "event_detail": {
+    "id": 313021,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 67,
+    "home_team": "Cagliari",
+    "away_team_id": 1284,
+    "away_team": "Salernitana",
+    "home_coach_id": 236,
+    "away_coach_id": 4677,
+    "home_coach": {
+      "id": 236,
+      "name": "Fabio Pisacane",
+      "short_name": "F. Pisacane",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-5-2",
+      "pressing_intensity": 0.354,
+      "defensive_line": "mid",
+      "top_styles": [
+        "park_the_bus",
+        "terrorist_fb"
+      ]
+    },
+    "away_coach": {
+      "id": 4677,
+      "name": "Vito di Bari",
+      "short_name": "V. d. Bari",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-4-2-1",
+      "pressing_intensity": 0.465,
+      "defensive_line": "high",
+      "top_styles": [
+        "cross_pray",
+        "wing_play"
+      ]
+    },
+    "referee_id": 2160,
+    "venue_id": 67,
+    "event_date": "2024-03-09T14:00:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 28,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 28",
+    "period": "",
+    "current_minute": 94,
+    "period_started_at": null,
+    "home_score": 4,
+    "away_score": 2,
+    "home_score_ht": 2,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "websocket_plus": false,
+  "live_websocket": false,
+  "data_quality_note": "Incidents/commentary are event timelines. Heatmaps are player touch coordinates only. They must not be interpreted as pass or ball-recovery action coordinates."
+}

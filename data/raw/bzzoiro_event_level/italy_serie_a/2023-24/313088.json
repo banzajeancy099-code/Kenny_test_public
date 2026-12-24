@@ -1,0 +1,1450 @@
+{
+  "collection_status": "experimental_raw_capture",
+  "source": "Bzzoiro Football API v2",
+  "event_id": 313088,
+  "season": "2023-24",
+  "collected_at_utc": "2026-12-24T20:59:21.879660+00:00",
+  "fixture": {
+    "id": 313088,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 68,
+    "home_team": "Fiorentina",
+    "away_team_id": 61,
+    "away_team": "Sassuolo",
+    "home_coach_id": 278,
+    "away_coach_id": 419,
+    "home_coach": {
+      "id": 278,
+      "name": "Paolo Vanoli",
+      "short_name": "P. Vanoli",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "4-3-3",
+      "pressing_intensity": 0.419,
+      "defensive_line": "high",
+      "top_styles": [
+        "ball_dominant",
+        "total_football"
+      ]
+    },
+    "away_coach": {
+      "id": 419,
+      "name": "Roberto D'Aversa",
+      "short_name": "R. D'Aversa",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-5-2",
+      "pressing_intensity": 0.371,
+      "defensive_line": "high",
+      "top_styles": [
+        "chaos_ball",
+        "terrorist_fb"
+      ]
+    },
+    "referee_id": 2378,
+    "venue_id": 68,
+    "event_date": "2024-04-28T18:45:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 34,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 34",
+    "period": "",
+    "current_minute": 90,
+    "period_started_at": null,
+    "home_score": 5,
+    "away_score": 1,
+    "home_score_ht": 1,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "incidents": {
+    "event_id": 313088,
+    "incidents": [
+      {
+        "text": "FT",
+        "type": "period",
+        "minute": 90,
+        "is_live": false,
+        "away_score": 1,
+        "home_score": 5
+      },
+      {
+        "type": "substitution",
+        "minute": 83,
+        "is_home": true,
+        "player_in": "G. Castrovilli",
+        "added_time": null,
+        "player_out": "R. Sottil",
+        "player_in_id": 27055,
+        "player_out_id": 1819
+      },
+      {
+        "type": "substitution",
+        "minute": 80,
+        "is_home": true,
+        "player_in": "M. López",
+        "added_time": null,
+        "player_out": "Arthur",
+        "player_in_id": 4129,
+        "player_out_id": 613
+      },
+      {
+        "type": "card",
+        "minute": 80,
+        "player": "P. Comuzzo",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 1334,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 73,
+        "is_home": false,
+        "player_in": "E. Ceide",
+        "added_time": null,
+        "player_out": "D. Boloca",
+        "player_in_id": 50300,
+        "player_out_id": 4562
+      },
+      {
+        "type": "substitution",
+        "minute": 71,
+        "is_home": true,
+        "player_in": "P. Comuzzo",
+        "added_time": null,
+        "player_out": "L. Martinez Quarta",
+        "player_in_id": 1334,
+        "player_out_id": 16871
+      },
+      {
+        "type": "substitution",
+        "minute": 71,
+        "is_home": true,
+        "player_in": "A. Belotti",
+        "added_time": null,
+        "player_out": "C. Kouamé",
+        "player_in_id": 4630,
+        "player_out_id": 1342
+      },
+      {
+        "type": "card",
+        "minute": 67,
+        "player": "K. Thorstvedt",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 2850,
+        "added_time": null
+      },
+      {
+        "type": "goal",
+        "assist": "A. Barák",
+        "minute": 66,
+        "player": "N. González",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 768,
+        "added_time": null,
+        "away_score": 1,
+        "home_score": 5
+      },
+      {
+        "type": "substitution",
+        "minute": 64,
+        "is_home": false,
+        "player_in": "M. Henrique",
+        "added_time": null,
+        "player_out": "P. Obiang",
+        "player_in_id": 1874,
+        "player_out_id": 15552
+      },
+      {
+        "type": "substitution",
+        "minute": 64,
+        "is_home": false,
+        "player_in": "F. Missori",
+        "added_time": null,
+        "player_out": "Ruan",
+        "player_in_id": 4910,
+        "player_out_id": 2
+      },
+      {
+        "type": "goal",
+        "assist": "R. Sottil",
+        "minute": 62,
+        "player": "A. Barák",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 29265,
+        "added_time": null,
+        "away_score": 1,
+        "home_score": 4
+      },
+      {
+        "type": "goal",
+        "assist": "R. Sottil",
+        "minute": 58,
+        "player": "N. González",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 768,
+        "added_time": null,
+        "away_score": 1,
+        "home_score": 3
+      },
+      {
+        "type": "goal",
+        "assist": "J. Doig",
+        "minute": 57,
+        "player": "K. Thorstvedt",
+        "is_home": false,
+        "goal_type": "regular",
+        "player_id": 2850,
+        "added_time": null,
+        "away_score": 1,
+        "home_score": 2
+      },
+      {
+        "type": "goal",
+        "assist": "Arthur",
+        "minute": 54,
+        "player": "L. Martinez Quarta",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 16871,
+        "added_time": null,
+        "away_score": 0,
+        "home_score": 2
+      },
+      {
+        "type": "substitution",
+        "minute": 46,
+        "is_home": false,
+        "player_in": "N. Bajrami",
+        "added_time": null,
+        "player_out": "C. Volpato",
+        "player_in_id": 6793,
+        "player_out_id": 2854
+      },
+      {
+        "type": "substitution",
+        "minute": 46,
+        "is_home": false,
+        "player_in": "S. Mulattieri",
+        "added_time": null,
+        "player_out": "M. Viti",
+        "player_in_id": 4911,
+        "player_out_id": 1339
+      },
+      {
+        "type": "substitution",
+        "minute": 46,
+        "is_home": true,
+        "player_in": "N. González",
+        "added_time": null,
+        "player_out": "J. Ikoné",
+        "player_in_id": 768,
+        "player_out_id": 2085
+      },
+      {
+        "text": "HT",
+        "type": "period",
+        "minute": 45,
+        "is_live": false,
+        "away_score": 0,
+        "home_score": 1
+      },
+      {
+        "type": "card",
+        "minute": 32,
+        "player": "L. Martinez Quarta",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 16871,
+        "added_time": null
+      },
+      {
+        "type": "goal",
+        "assist": "Arthur",
+        "minute": 17,
+        "player": "R. Sottil",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 1819,
+        "added_time": null,
+        "away_score": 0,
+        "home_score": 1
+      },
+      {
+        "type": "card",
+        "minute": 13,
+        "player": "Ruan",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 2,
+        "added_time": null
+      }
+    ]
+  },
+  "commentary": {
+    "event_id": 313088,
+    "status": "finished",
+    "has_play_by_play": false,
+    "commentary": [
+      {
+        "id": "275ba4d537711c8f",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Kick-off: Fiorentina vs Sassuolo.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8df39899390e0fe6",
+        "period": 1,
+        "minute": 2,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 463,
+          "name": "M. Kayode"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Kayode (Fiorentina), left-footed shot from a corner. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "74af4a5fcf182bc7",
+        "period": 1,
+        "minute": 7,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1819,
+          "name": "R. Sottil"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. R. Sottil (Fiorentina), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "75ae769d8de95f2a",
+        "period": 1,
+        "minute": 13,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 2,
+          "name": "Ruan"
+        },
+        "related_player": null,
+        "text": "Yellow card for Ruan (Sassuolo) for foul.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "b8141946b1794e25",
+        "period": 1,
+        "minute": 17,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 1819,
+          "name": "R. Sottil"
+        },
+        "related_player": {
+          "id": 613,
+          "name": "Arthur"
+        },
+        "text": "Goal! Fiorentina 1-0 Sassuolo. R. Sottil (Fiorentina) scores, assisted by Arthur.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "08bb9edf9b8ac615",
+        "period": 1,
+        "minute": 20,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 2852,
+          "name": "A. Pinamonti"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Pinamonti (Sassuolo), right-footed shot. xG 0.06.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "635b8deae7012bdc",
+        "period": 1,
+        "minute": 24,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 2,
+          "name": "Ruan"
+        },
+        "related_player": null,
+        "text": "Attempt missed. Ruan (Sassuolo), header from a corner. xG 0.01.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "3bb515c89922ce68",
+        "period": 1,
+        "minute": 28,
+        "added_time": null,
+        "second": null,
+        "type": "shot_post",
+        "team": "home",
+        "player": {
+          "id": 1329,
+          "name": "F. Parisi"
+        },
+        "related_player": null,
+        "text": "Off the woodwork! F. Parisi (Fiorentina), left-footed shot. xG 0.04.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "0407fd48b0b1ab39",
+        "period": 1,
+        "minute": 32,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 16871,
+          "name": "L. Martinez Quarta"
+        },
+        "related_player": null,
+        "text": "Yellow card for L. Martinez Quarta (Fiorentina) for foul.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "c4b15350a067ad50",
+        "period": 1,
+        "minute": 33,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 2850,
+          "name": "K. Thorstvedt"
+        },
+        "related_player": null,
+        "text": "Attempt saved. K. Thorstvedt (Sassuolo), left-footed shot from a set piece. xG 0.05.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "fe37d96f2ca7a598",
+        "period": 1,
+        "minute": 35,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 29265,
+          "name": "A. Barák"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Barák (Fiorentina), left-footed shot. xG 0.04.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "0c03184058c61910",
+        "period": 1,
+        "minute": 36,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 2085,
+          "name": "J. Ikoné"
+        },
+        "related_player": null,
+        "text": "Attempt saved. J. Ikoné (Fiorentina), left-footed shot. xG 0.16.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "7997fee2be0f9e09",
+        "period": 1,
+        "minute": 40,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2085,
+          "name": "J. Ikoné"
+        },
+        "related_player": null,
+        "text": "Attempt missed. J. Ikoné (Fiorentina), header. xG 0.21.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "6e842907a5901ca2",
+        "period": 1,
+        "minute": 43,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 29265,
+          "name": "A. Barák"
+        },
+        "related_player": null,
+        "text": "Attempt saved. A. Barák (Fiorentina), right-footed shot on the counter. xG 0.09.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "1dbc53ade876b63a",
+        "period": 1,
+        "minute": 44,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1342,
+          "name": "C. Kouamé"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. C. Kouamé (Fiorentina), right-footed shot. xG 0.03.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8f22f83fcdb42d35",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Half-time. Fiorentina 1-0 Sassuolo.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f4fc89adb0ae903e",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "The second half is under way.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d2d87c9cbbf0f4ab",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2854,
+          "name": "C. Volpato"
+        },
+        "related_player": {
+          "id": 6793,
+          "name": "N. Bajrami"
+        },
+        "text": "Substitution, Sassuolo: N. Bajrami comes on for C. Volpato.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8da52a0be4e60c72",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1339,
+          "name": "M. Viti"
+        },
+        "related_player": {
+          "id": 4911,
+          "name": "S. Mulattieri"
+        },
+        "text": "Substitution, Sassuolo: S. Mulattieri comes on for M. Viti.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8bc8945d23a9df64",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 2085,
+          "name": "J. Ikoné"
+        },
+        "related_player": {
+          "id": 768,
+          "name": "N. González"
+        },
+        "text": "Substitution, Fiorentina: N. González comes on for J. Ikoné.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "cf9b38178d739acb",
+        "period": 2,
+        "minute": 48,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 2852,
+          "name": "A. Pinamonti"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. A. Pinamonti (Sassuolo), right-footed shot. xG 0.03.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ebdf8271ba2f7d39",
+        "period": 2,
+        "minute": 49,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 4562,
+          "name": "D. Boloca"
+        },
+        "related_player": null,
+        "text": "Attempt missed. D. Boloca (Sassuolo), right-footed shot from a corner. xG 0.04.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "9322fd7b25209858",
+        "period": 2,
+        "minute": 49,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 6793,
+          "name": "N. Bajrami"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. N. Bajrami (Sassuolo), right-footed shot from a corner. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "36003170a806b95f",
+        "period": 2,
+        "minute": 51,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 16871,
+          "name": "L. Martinez Quarta"
+        },
+        "related_player": null,
+        "text": "Attempt missed. L. Martinez Quarta (Fiorentina), left-footed shot from a corner. xG 0.05.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "e2e62618cab2d159",
+        "period": 2,
+        "minute": 52,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 1342,
+          "name": "C. Kouamé"
+        },
+        "related_player": null,
+        "text": "Attempt saved. C. Kouamé (Fiorentina), right-footed shot. xG 0.44.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "4694ae4786e0995d",
+        "period": 2,
+        "minute": 54,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 16871,
+          "name": "L. Martinez Quarta"
+        },
+        "related_player": {
+          "id": 613,
+          "name": "Arthur"
+        },
+        "text": "Goal! Fiorentina 2-0 Sassuolo. L. Martinez Quarta (Fiorentina) scores, assisted by Arthur.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "a04681ef82a3f669",
+        "period": 2,
+        "minute": 54,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 768,
+          "name": "N. González"
+        },
+        "related_player": null,
+        "text": "Attempt saved. N. González (Fiorentina), left-footed shot. xG 0.08.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "bb053b269d7a80d2",
+        "period": 2,
+        "minute": 57,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "away",
+        "player": {
+          "id": 2850,
+          "name": "K. Thorstvedt"
+        },
+        "related_player": {
+          "id": 2847,
+          "name": "J. Doig"
+        },
+        "text": "Goal! Fiorentina 2-1 Sassuolo. K. Thorstvedt (Sassuolo) scores, assisted by J. Doig.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "b2027e916ef8313f",
+        "period": 2,
+        "minute": 58,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 768,
+          "name": "N. González"
+        },
+        "related_player": {
+          "id": 1819,
+          "name": "R. Sottil"
+        },
+        "text": "Goal! Fiorentina 3-1 Sassuolo. N. González (Fiorentina) scores, assisted by R. Sottil.",
+        "score": {
+          "home": 3,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "d37273875cb006c9",
+        "period": 2,
+        "minute": 62,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 29265,
+          "name": "A. Barák"
+        },
+        "related_player": {
+          "id": 1819,
+          "name": "R. Sottil"
+        },
+        "text": "Goal! Fiorentina 4-1 Sassuolo. A. Barák (Fiorentina) scores, assisted by R. Sottil.",
+        "score": {
+          "home": 4,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "128f83264012160c",
+        "period": 2,
+        "minute": 64,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 15552,
+          "name": "P. Obiang"
+        },
+        "related_player": {
+          "id": 1874,
+          "name": "M. Henrique"
+        },
+        "text": "Substitution, Sassuolo: M. Henrique comes on for P. Obiang.",
+        "score": {
+          "home": 4,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "901c669ce6c81388",
+        "period": 2,
+        "minute": 64,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2,
+          "name": "Ruan"
+        },
+        "related_player": {
+          "id": 4910,
+          "name": "F. Missori"
+        },
+        "text": "Substitution, Sassuolo: F. Missori comes on for Ruan.",
+        "score": {
+          "home": 4,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "cebc4413bfffcd5b",
+        "period": 2,
+        "minute": 66,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 768,
+          "name": "N. González"
+        },
+        "related_player": {
+          "id": 29265,
+          "name": "A. Barák"
+        },
+        "text": "Goal! Fiorentina 5-1 Sassuolo. N. González (Fiorentina) scores, assisted by A. Barák.",
+        "score": {
+          "home": 5,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "9521476a372205d0",
+        "period": 2,
+        "minute": 67,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 2850,
+          "name": "K. Thorstvedt"
+        },
+        "related_player": null,
+        "text": "Yellow card for K. Thorstvedt (Sassuolo) for foul.",
+        "score": {
+          "home": 5,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "9b02498896a38cd4",
+        "period": 2,
+        "minute": 69,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 29265,
+          "name": "A. Barák"
+        },
+        "related_player": null,
+        "text": "Attempt saved. A. Barák (Fiorentina), right-footed shot. xG 0.09.",
+        "score": {
+          "home": 5,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "91511b80443245cb",
+        "period": 2,
+        "minute": 69,
+        "added_time": null,
+        "second": null,
+        "type": "shot_post",
+        "team": "home",
+        "player": {
+          "id": 29265,
+          "name": "A. Barák"
+        },
+        "related_player": null,
+        "text": "Off the woodwork! A. Barák (Fiorentina), left-footed shot. xG 0.06.",
+        "score": {
+          "home": 5,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "e58e5005259f2f9a",
+        "period": 2,
+        "minute": 70,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1324,
+          "name": "L. Ranieri"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. L. Ranieri (Fiorentina), header from a corner. xG 0.09.",
+        "score": {
+          "home": 5,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "3c16614d857f4a62",
+        "period": 2,
+        "minute": 71,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 16871,
+          "name": "L. Martinez Quarta"
+        },
+        "related_player": {
+          "id": 1334,
+          "name": "P. Comuzzo"
+        },
+        "text": "Substitution, Fiorentina: P. Comuzzo comes on for L. Martinez Quarta.",
+        "score": {
+          "home": 5,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "040dee3cec2870a9",
+        "period": 2,
+        "minute": 71,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1342,
+          "name": "C. Kouamé"
+        },
+        "related_player": {
+          "id": 4630,
+          "name": "A. Belotti"
+        },
+        "text": "Substitution, Fiorentina: A. Belotti comes on for C. Kouamé.",
+        "score": {
+          "home": 5,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "861987508985084e",
+        "period": 2,
+        "minute": 72,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 768,
+          "name": "N. González"
+        },
+        "related_player": null,
+        "text": "Attempt missed. N. González (Fiorentina), left-footed shot. xG 0.23.",
+        "score": {
+          "home": 5,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "62f597475d32a759",
+        "period": 2,
+        "minute": 73,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 4562,
+          "name": "D. Boloca"
+        },
+        "related_player": {
+          "id": 50300,
+          "name": "E. Ceide"
+        },
+        "text": "Substitution, Sassuolo: E. Ceide comes on for D. Boloca.",
+        "score": {
+          "home": 5,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "d9f3d2d22591205b",
+        "period": 2,
+        "minute": 75,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1819,
+          "name": "R. Sottil"
+        },
+        "related_player": null,
+        "text": "Attempt missed. R. Sottil (Fiorentina), left-footed shot on the counter. xG 0.31.",
+        "score": {
+          "home": 5,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "bce87c0019f38d82",
+        "period": 2,
+        "minute": 80,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 613,
+          "name": "Arthur"
+        },
+        "related_player": {
+          "id": 4129,
+          "name": "M. López"
+        },
+        "text": "Substitution, Fiorentina: M. López comes on for Arthur.",
+        "score": {
+          "home": 5,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "5f23e875beb2865c",
+        "period": 2,
+        "minute": 80,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 1334,
+          "name": "P. Comuzzo"
+        },
+        "related_player": null,
+        "text": "Yellow card for P. Comuzzo (Fiorentina) for foul.",
+        "score": {
+          "home": 5,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "370dfd8bd18d4294",
+        "period": 2,
+        "minute": 83,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1819,
+          "name": "R. Sottil"
+        },
+        "related_player": {
+          "id": 27055,
+          "name": "G. Castrovilli"
+        },
+        "text": "Substitution, Fiorentina: G. Castrovilli comes on for R. Sottil.",
+        "score": {
+          "home": 5,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "8da3ef45a2be0997",
+        "period": 2,
+        "minute": 88,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 768,
+          "name": "N. González"
+        },
+        "related_player": null,
+        "text": "Attempt missed. N. González (Fiorentina), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 5,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "ca4c3daa465d6603",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Full-time. Fiorentina 5-1 Sassuolo.",
+        "score": {
+          "home": 5,
+          "away": 1
+        },
+        "important": true
+      }
+    ]
+  },
+  "heatmaps": {
+    "event_id": 313088,
+    "count": 0,
+    "heatmaps": []
+  },
+  "availability": {
+    "event_id": 313088,
+    "status": "finished",
+    "lineup_status": "confirmed",
+    "available": {
+      "stats": true,
+      "lineups": true,
+      "incidents": true,
+      "shotmap": true,
+      "xg": true,
+      "momentum": true,
+      "average_positions": true,
+      "player_stats": true,
+      "prediction": false,
+      "broadcasts": false
+    },
+    "stat_keys": [
+      "accurate_passes",
+      "aerial_duels",
+      "ball_possession",
+      "big_chances",
+      "big_chances_missed",
+      "big_chances_scored",
+      "blocked_shots",
+      "clearances",
+      "corner_kicks",
+      "crosses",
+      "dispossessed",
+      "dribbles",
+      "duels",
+      "expected_goals",
+      "expected_goals_on_target",
+      "final_third_entries",
+      "fouled_in_final_third",
+      "fouls",
+      "free_kicks",
+      "goal_kicks",
+      "goalkeeper_saves",
+      "goals_prevented",
+      "ground_duels",
+      "hit_woodwork",
+      "interceptions",
+      "long_balls",
+      "offsides",
+      "pass_accuracy_pct",
+      "passes",
+      "recoveries",
+      "red_cards",
+      "shots_inside_box",
+      "shots_off_target",
+      "shots_on_target",
+      "shots_outside_box",
+      "tackles",
+      "tackles_won",
+      "through_balls",
+      "throw_ins",
+      "total_saves",
+      "total_shots",
+      "total_tackles",
+      "xg",
+      "yellow_cards"
+    ]
+  },
+  "route_status": {
+    "incidents": "http_ok",
+    "commentary": "http_ok",
+    "heatmaps": "http_ok",
+    "availability": "http_ok"
+  },
+  "event_detail": {
+    "id": 313088,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 68,
+    "home_team": "Fiorentina",
+    "away_team_id": 61,
+    "away_team": "Sassuolo",
+    "home_coach_id": 278,
+    "away_coach_id": 419,
+    "home_coach": {
+      "id": 278,
+      "name": "Paolo Vanoli",
+      "short_name": "P. Vanoli",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "4-3-3",
+      "pressing_intensity": 0.419,
+      "defensive_line": "high",
+      "top_styles": [
+        "ball_dominant",
+        "total_football"
+      ]
+    },
+    "away_coach": {
+      "id": 419,
+      "name": "Roberto D'Aversa",
+      "short_name": "R. D'Aversa",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-5-2",
+      "pressing_intensity": 0.371,
+      "defensive_line": "high",
+      "top_styles": [
+        "chaos_ball",
+        "terrorist_fb"
+      ]
+    },
+    "referee_id": 2378,
+    "venue_id": 68,
+    "event_date": "2024-04-28T18:45:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 34,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 34",
+    "period": "",
+    "current_minute": 90,
+    "period_started_at": null,
+    "home_score": 5,
+    "away_score": 1,
+    "home_score_ht": 1,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "websocket_plus": false,
+  "live_websocket": false,
+  "data_quality_note": "Incidents/commentary are event timelines. Heatmaps are player touch coordinates only. They must not be interpreted as pass or ball-recovery action coordinates."
+}
