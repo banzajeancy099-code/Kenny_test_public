@@ -1,0 +1,64 @@
+name: KPE Serie A external role evidence review
+
+on:
+  push:
+    branches: [kte-training-engines-test]
+    paths:
+      - "scripts/refine_kpe_tactical_role_evidence.py"
+      - ".github/workflows/kpe-serie-a-role-external-review.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: kpe-serie-a-role-external-review
+  cancel-in-progress: false
+
+jobs:
+  refine-role-evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout branch
+        uses: actions/checkout@v4
+        with:
+          ref: kte-training-engines-test
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Restore tactical role observations
+        uses: actions/download-artifact@v4
+        with:
+          name: kte-italy-kpe-tactical-roles
+          github-token: ${{ github.token }}
+          repository: ${{ github.repository }}
+          run-id: 51549141115
+          path: artifacts/kpe_tactical_roles/
+
+      - name: Restore seasonal player aggregates
+        uses: actions/download-artifact@v4
+        with:
+          name: kte-italy-kpe-crosswalk-role-profiles
+          github-token: ${{ github.token }}
+          repository: ${{ github.repository }}
+          run-id: 51546108301
+          path: artifacts/kpe_followup/
+
+      - name: Refine role confidence and build external evidence register
+        run: |
+          set -euo pipefail
+          python -m py_compile scripts/refine_kpe_tactical_role_evidence.py
+          python scripts/refine_kpe_tactical_role_evidence.py
+
+      - name: Upload refined KPE role evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: kte-italy-kpe-tactical-roles-external-review
+          path: artifacts/kpe_tactical_roles_external_review/
+          if-no-files-found: error
+          retention-days: 90
