@@ -46,7 +46,7 @@ jobs:
         run: python -m py_compile scripts/collect_whoscored_serie_a.py
       - name: Collect selected season
         run: |
-          python scripts/collect_whoscored_serie_a.py --season "${{ inputs.season }}" --permission-confirmed
+          python scripts/collect_whoscored_serie_a.py --season "${{ inputs.season }}" --permission-confirmed --limit 3
       - name: Upload season archive
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
