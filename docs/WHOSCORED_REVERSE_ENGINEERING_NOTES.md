@@ -33,16 +33,18 @@ These are inspection targets, not assumptions. The collector counts actual forma
 
 ## CAPTCHA and access-block policy
 
-The reader is instantiated in headless mode. The run must stop on an explicit CAPTCHA/access-block signal. No CAPTCHA solving, proxy rotation, stealth configuration, alternate identity, or rate-limit evasion is allowed. A blocked run is not interpreted as a season with zero matches.
+The reader is instantiated in headless mode through a Kenny subclass that overrides the upstream download loop with a single-attempt implementation. It uses the same Selenium page navigation, page validation, and JavaScript variable extraction, but raises immediately when a CAPTCHA/access-block marker is detected. No CAPTCHA solving, proxy rotation, stealth configuration, alternate identity, or rate-limit evasion is allowed. A blocked run is not interpreted as a season with zero matches.
 
 ## Data integrity controls
 
 - Recursively remove keys matching H2H/head-to-head and odds/cote before writing.
 - No Neon/database writes, training, or deployment.
-- Save per-match JSON and a report with fixture attempts, saved fixtures, event count, formation-entry count, and event-type counts.
+- Save per-match JSON and a report with fixture attempts, saved fixtures, event count, coordinate/time coverage, home/away formation counts, formations with positions, and event-type counts.
+- Force fresh schedule and match-page requests; cached match payloads are not accepted as fresh captures.
+- Workflow is restricted to a three-match pilot (`--limit 3`).
 - A partial capture remains `partial`; it is not certified.
 - Missing fields remain missing; never replace them with zero.
 
 ## Current status
 
-The initial 2023/24 attempt was blocked by a WhoScored CAPTCHA and returned zero fixtures/events. The revised collector has been committed but has **not yet been rerun**. No WhoScored match data has therefore been certified by this change.
+The initial 2023/24 attempt was blocked by a WhoScored CAPTCHA and returned zero fixtures/events. The revised single-attempt collector and three-match workflow limit have been committed but have **not yet been run**. No WhoScored match data has therefore been certified by this change.
