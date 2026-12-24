@@ -45,7 +45,6 @@ def main():
         return 2
 
     season = args.season
-    year = int(season[:4])
     out = Path(args.output) / season
     report = {
         "source": "WhoScored via soccerdata",
@@ -64,7 +63,7 @@ def main():
         "h2h_used": False,
     }
     try:
-        reader = sd.WhoScored(leagues="ITA-Serie A", seasons=year, no_cache=False, no_store=False)
+        reader = sd.WhoScored(leagues="ITA-Serie A", seasons=season, no_cache=False, no_store=False)
         schedule = reader.read_schedule()
         report["schedule_rows"] = len(schedule)
         report["schedule_file"] = "schedule.json"
