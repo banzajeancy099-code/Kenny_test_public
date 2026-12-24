@@ -1,28 +1,62 @@
 #!/usr/bin/env python3
-"""Permission-gated WhoScored Serie A collector.
+"""Permission-gated WhoScored pilot collector.
 
-Captures the full matchCentreData object exposed by soccerdata's documented
-reader.get() path, rather than only the event list returned by read_events().
-No CAPTCHA solving, access-control bypass, proxy rotation, or rate-limit evasion
-is performed. A CAPTCHA/access block stops the run.
+Preserves full matchCentreData using soccerdata's public reader path.
+A single-attempt adapter prevents soccerdata's internal CAPTCHA retries:
+blocked pages stop immediately. No CAPTCHA solving, proxy rotation, stealth,
+or access-control bypass is implemented.
 """
 import argparse
+import io
 import json
 import re
 import sys
+import time
 from collections import Counter
+from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 
 import pandas as pd
 import soccerdata as sd
 
 BLOCKED = re.compile(r"(h2h|head.?to.?head|odds|cote)", re.I)
-BLOCK_MARKERS = ("captcha", "verify you are human", "checking your browser", "cloudflare")
+BLOCK_MARKERS = ("captcha", "verify you are human", "checking your browser",
+                 "cloudflare", "just a moment", "cf-challenge")
+
+
+class SingleAttemptWhoScored(sd.WhoScored):
+    """Use soccerdata's normal page/JS extraction, but never retry a blocked request."""
+
+    def _download_and_save(self, url, filepath=None, var=None):
+        self._driver.get(url)
+        time.sleep(max(0, int(getattr(self, "rate_limit", 5))))
+
+        if self._is_captcha_present():
+            raise ConnectionError("CAPTCHA/access block detected; stopped after one attempt.")
+
+        page_source = self._validate_page(url)
+        if self._is_captcha_present():
+            raise ConnectionError("CAPTCHA/access block detected after page validation.")
+
+        if var is None:
+            payload = page_source.encode("utf-8")
+        else:
+            if not isinstance(var, str):
+                raise NotImplementedError("Only one JavaScript variable is supported.")
+            payload = json.dumps(
+                self._driver.execute_script("return " + var)
+            ).encode("utf-8")
+
+        if not self.no_store and filepath is not None:
+            filepath.parent.mkdir(parents=True, exist_ok=True)
+            filepath.write_bytes(payload)
+        return io.BytesIO(payload)
 
 
 def sanitize(value):
     if isinstance(value, dict):
-        return {str(k): sanitize(v) for k, v in value.items() if not BLOCKED.search(str(k))}
+        return {str(k): sanitize(v) for k, v in value.items()
+                if not BLOCKED.search(str(k))}
     if isinstance(value, list):
         return [sanitize(v) for v in value]
     return value
@@ -30,10 +64,8 @@ def sanitize(value):
 
 def write_json(path, value):
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(
-        json.dumps(sanitize(value), ensure_ascii=False, indent=2, default=str) + "\n",
-        encoding="utf-8",
-    )
+    path.write_text(json.dumps(sanitize(value), ensure_ascii=False,
+                               indent=2, default=str) + "\n", encoding="utf-8")
 
 
 def as_records(value):
@@ -41,108 +73,143 @@ def as_records(value):
         return None
     if isinstance(value, pd.DataFrame):
         return json.loads(value.to_json(orient="records", date_format="iso"))
-    raise TypeError(f"Unexpected schedule type: {type(value).__name__}")
+    raise TypeError("Unexpected schedule type: " + type(value).__name__)
 
 
-def team_formation_count(match_data):
-    count = 0
+def formation_audit(match_data):
+    result = {"home": 0, "away": 0, "with_positions": 0}
     for side in ("home", "away"):
-        team = match_data.get(side) or {}
-        formations = team.get("formations") or []
+        formations = ((match_data.get(side) or {}).get("formations") or [])
         if isinstance(formations, list):
-            count += len(formations)
-    return count
+            result[side] = len(formations)
+            result["with_positions"] += sum(
+                isinstance(item, dict) and bool(item.get("formationPositions"))
+                for item in formations
+            )
+    return result
+
+
+def event_audit(events):
+    coordinate_rows = 0
+    timed_rows = 0
+    types = Counter()
+    for event in events:
+        if not isinstance(event, dict):
+            continue
+        if event.get("x") is not None and event.get("y") is not None:
+            coordinate_rows += 1
+        if event.get("expandedMinute") is not None or event.get("expanded_minute") is not None:
+            timed_rows += 1
+        kind = event.get("type")
+        if isinstance(kind, dict):
+            kind = kind.get("displayName")
+        if kind:
+            types[str(kind)] += 1
+    return coordinate_rows, timed_rows, types
 
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--season", required=True, choices=["2023-24", "2024-25", "2025-26", "2026-27"])
+    parser.add_argument("--season", required=True,
+                        choices=["2023-24", "2024-25", "2025-26", "2026-27"])
     parser.add_argument("--permission-confirmed", action="store_true")
     parser.add_argument("--output", default="whoscored_serie_a")
-    parser.add_argument("--limit", type=int, default=0, help="Optional fixture limit for a small pilot; 0 means all.")
+    parser.add_argument("--limit", type=int, default=3,
+                        help="Pilot fixture limit; 3 by default. Zero means all.")
     args = parser.parse_args()
 
     if not args.permission_confirmed:
-        print("STOP: confirm authorized access and retention before collecting.", file=sys.stderr)
+        print("STOP: confirm authorized access and retention before collecting.",
+              file=sys.stderr)
         return 2
     if args.limit < 0:
         parser.error("--limit must be zero or greater")
 
     out = Path(args.output) / args.season
-    report = {
-        "source": "WhoScored via soccerdata",
-        "league": "ITA-Serie A",
-        "season": args.season,
-        "authorization_confirmed_by_operator": True,
-        "reader_mode": "headless; interactive CAPTCHA solver unavailable",
-        "capture_unit": "full matchCentreData JSON per fixture",
-        "schedule_rows": 0,
-        "fixtures_attempted": 0,
-        "fixtures_saved": 0,
-        "event_count": 0,
-        "formation_entries": 0,
-        "event_type_counts": {},
-        "schedule_file": None,
-        "match_data_dir": None,
-        "match_errors": [],
-        "neon_writes": False,
-        "database_writes": False,
-        "training": False,
-        "deployment": False,
-        "odds_used": False,
-        "h2h_used": False,
-    }
-
     try:
-        reader = sd.WhoScored(
-            leagues="ITA-Serie A",
-            seasons=args.season,
-            no_cache=False,
-            no_store=False,
-            headless=True,
+        try:
+            package_version = version("soccerdata")
+        except PackageNotFoundError:
+            package_version = "unknown"
+
+        report = {
+            "source": "WhoScored via soccerdata public page data",
+            "league": "ITA-Serie A",
+            "season": args.season,
+            "soccerdata_version": package_version,
+            "authorization_confirmed_by_operator": True,
+            "request_policy": "single attempt per page; stop on CAPTCHA/access block",
+            "cache_policy": "fresh requests; no cached match payload accepted",
+            "schedule_rows": 0,
+            "fixtures_attempted": 0,
+            "fixtures_saved": 0,
+            "event_count": 0,
+            "event_rows_with_xy": 0,
+            "event_rows_with_expanded_minute": 0,
+            "formation_entries": 0,
+            "home_formation_entries": 0,
+            "away_formation_entries": 0,
+            "formations_with_positions": 0,
+            "event_type_counts": {},
+            "schedule_file": None,
+            "match_data_dir": "match_centre",
+            "match_errors": [],
+            "database_writes": False,
+            "neon_writes": False,
+            "training": False,
+            "deployment": False,
+            "odds_used": False,
+            "h2h_used": False,
+        }
+
+        reader = SingleAttemptWhoScored(
+            leagues="ITA-Serie A", seasons=args.season,
+            no_cache=True, no_store=False, headless=True,
         )
         schedule = as_records(reader.read_schedule())
-        if schedule is None or len(schedule) == 0:
+        if not schedule:
             raise RuntimeError("BLOCKED_OR_EMPTY: schedule returned no fixtures")
-        if not all(isinstance(row, dict) and row.get("game_id") is not None for row in schedule):
-            raise RuntimeError("INVALID_SCHEDULE: missing game_id in one or more schedule rows")
+        if not all(isinstance(row, dict) and row.get("game_id") is not None
+                   for row in schedule):
+            raise RuntimeError("INVALID_SCHEDULE: game_id missing")
 
         if args.limit:
             schedule = schedule[:args.limit]
         report["schedule_rows"] = len(schedule)
         write_json(out / "schedule.json", schedule)
         report["schedule_file"] = "schedule.json"
-        report["match_data_dir"] = "match_centre"
 
         event_types = Counter()
         for row in schedule:
             match_id = row["game_id"]
             report["fixtures_attempted"] += 1
-            url = f"https://www.whoscored.com/Matches/{match_id}/Live"
-            cache_path = out / "match_centre" / f"{match_id}.json"
+            cache_path = out / "match_centre" / (str(match_id) + ".json")
             try:
-                # Same public matchCentreData variable used internally by
-                # soccerdata.read_events(), but preserve home/away/formations too.
                 stream = reader.get(
-                    url,
+                    "https://www.whoscored.com/Matches/" + str(match_id) + "/Live",
                     cache_path,
                     var="require.config.params['args'].matchCentreData",
+                    no_cache=True,
                 )
                 match_data = json.load(stream)
                 if not isinstance(match_data, dict):
-                    raise RuntimeError("INVALID_MATCH_DATA: matchCentreData was not a JSON object")
-                events = match_data.get("events") or []
-                if not isinstance(events, list):
-                    raise RuntimeError("INVALID_EVENTS: events was not a list")
+                    raise RuntimeError("INVALID_MATCH_DATA: expected JSON object")
+                if not match_data.get("home") or not match_data.get("away"):
+                    raise RuntimeError("INVALID_MATCH_DATA: home/away objects missing")
+                events = match_data.get("events")
+                if not isinstance(events, list) or not events:
+                    raise RuntimeError("INVALID_EVENTS: missing, invalid, or empty events")
+
+                xy, timed, types = event_audit(events)
+                formations = formation_audit(match_data)
                 report["event_count"] += len(events)
-                report["formation_entries"] += team_formation_count(match_data)
-                for event in events:
-                    if isinstance(event, dict):
-                        event_type = event.get("type")
-                        if isinstance(event_type, dict):
-                            event_type = event_type.get("displayName")
-                        if event_type:
-                            event_types[str(event_type)] += 1
+                report["event_rows_with_xy"] += xy
+                report["event_rows_with_expanded_minute"] += timed
+                report["home_formation_entries"] += formations["home"]
+                report["away_formation_entries"] += formations["away"]
+                report["formation_entries"] += formations["home"] + formations["away"]
+                report["formations_with_positions"] += formations["with_positions"]
+                event_types.update(types)
                 write_json(cache_path, match_data)
                 report["fixtures_saved"] += 1
             except Exception as exc:
@@ -153,37 +220,42 @@ def main():
                     "error": message[:500],
                 })
                 report["status"] = "failed_or_blocked"
+                report["captcha_or_access_block_detected"] = any(
+                    marker in message.lower() for marker in BLOCK_MARKERS)
                 report["stop_reason"] = (
-                    "Stopped after the first fixture error to avoid repeated requests. "
-                    "No CAPTCHA solving, proxy rotation, or access-control bypass."
+                    "Stopped on first fixture error; no retry, CAPTCHA solving, "
+                    "proxy rotation, or access-control bypass."
                 )
                 break
 
         report["event_type_counts"] = dict(event_types)
         if report.get("status") != "failed_or_blocked":
-            if report["fixtures_saved"] == len(schedule):
-                report["status"] = "completed"
-            elif report["fixtures_saved"] > 0:
-                report["status"] = "partial"
-            else:
-                report["status"] = "failed_or_blocked"
-                report["stop_reason"] = "No matchCentreData objects were saved."
+            report["status"] = (
+                "completed" if report["fixtures_saved"] == len(schedule)
+                else "partial" if report["fixtures_saved"] else "failed_or_blocked"
+            )
     except Exception as exc:
         message = str(exc)
-        report["status"] = "failed_or_blocked"
-        report["error_type"] = type(exc).__name__
-        report["error"] = message[:1000]
-        report["captcha_or_access_block_detected"] = any(
-            marker in message.lower() for marker in BLOCK_MARKERS
-        )
-        report["stop_reason"] = (
-            "No CAPTCHA solving, access-control bypass, proxy rotation, or rate-limit evasion."
-        )
+        report = {
+            "source": "WhoScored via soccerdata public page data",
+            "season": args.season,
+            "status": "failed_or_blocked",
+            "error_type": type(exc).__name__,
+            "error": message[:1000],
+            "captcha_or_access_block_detected": any(
+                marker in message.lower() for marker in BLOCK_MARKERS),
+            "stop_reason": "Single attempt only; no CAPTCHA solving or access-control bypass.",
+            "database_writes": False,
+            "neon_writes": False,
+            "training": False,
+            "deployment": False,
+            "odds_used": False,
+            "h2h_used": False,
+        }
 
-    out.mkdir(parents=True, exist_ok=True)
     write_json(out / "report.json", report)
     print(json.dumps(report, ensure_ascii=False, indent=2))
-    return 0 if report["status"] == "completed" else 1
+    return 0 if report.get("status") == "completed" else 1
 
 
 if __name__ == "__main__":
