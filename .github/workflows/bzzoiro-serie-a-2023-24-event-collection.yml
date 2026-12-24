@@ -1,0 +1,58 @@
+name: Bzzoiro Serie A 2023-24 Event Collection
+
+on:
+  workflow_dispatch:
+    inputs:
+      max_events:
+        description: "Maximum NEW matches in this batch (0 = all remaining)"
+        required: true
+        default: "50"
+        type: string
+  push:
+    branches:
+      - kte-training-engines-test
+    paths:
+      - ".github/workflows/bzzoiro-serie-a-2023-24-event-collection.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bzzoiro-serie-a-2023-24-event-level
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      BZZOIRO_API_KEY_5: ${{ secrets.BZZOIRO_API_KEY_5 }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          ref: kte-training-engines-test
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: "3.12"
+      - name: Compile collector
+        run: python -m py_compile scripts/collect_bzzoiro_event_level_data.py
+      - name: Collect only Serie A 2023-24 (bounded resumable batch)
+        shell: bash
+        env:
+          MAX_EVENTS_INPUT: ${{ inputs.max_events || '50' }}
+        run: |
+          args=(--output data/raw/bzzoiro_event_level/italy_serie_a --seasons 2023-24)
+          if [[ "$MAX_EVENTS_INPUT" != "0" ]]; then
+            args+=(--max-events "$MAX_EVENTS_INPUT")
+          fi
+          python scripts/collect_bzzoiro_event_level_data.py "${args[@]}"
+      - name: Commit raw files and collection report
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/raw/bzzoiro_event_level/italy_serie_a
+          if ! git diff --cached --quiet; then
+            git commit -m "Collect Serie A 2023-24 event-level timelines"
+            git push
+          fi
