@@ -1,0 +1,43 @@
+name: Bzzoiro Serie A 2024-25 and 2025-26 Stats Lineups Incidents Coverage
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [kte-training-engines-test]
+    paths:
+      - ".github/workflows/bzzoiro-serie-a-2024-25-2025-26-stats-lineups-incidents.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bzzoiro-serie-a-three-route-bulk
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      BZZOIRO_API_KEY_5: ${{ secrets.BZZOIRO_API_KEY_5 }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          ref: kte-training-engines-test
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: "3.12"
+      - name: Validate manifest and script
+        run: |
+          python -m py_compile scripts/probe_bzzoiro_serie_a_2024_25_2025_26.py
+          python -c "import json; d=json.load(open('data/manifests/bzzoiro_serie_a_2024_25_2025_26_event_ids.json')); assert len(d['matches']) == 760 and len({(x['season'],x['event_id']) for x in d['matches']}) == 760"
+      - name: Query 760 matches (stats, lineups, incidents)
+        run: python scripts/probe_bzzoiro_serie_a_2024_25_2025_26.py
+      - name: Upload sanitized endpoint responses and coverage summary
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: bzzoiro-serie-a-2024-25-2025-26-stats-lineups-incidents
+          path: bzzoiro_serie_a_2024_25_2025_26_bulk_probe/
+          if-no-files-found: warn
+          retention-days: 30
