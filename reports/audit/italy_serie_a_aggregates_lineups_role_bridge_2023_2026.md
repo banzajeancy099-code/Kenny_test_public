@@ -128,6 +128,6 @@ Les indices exploratoires DEFENSE, DUELS, PASSES, RECOVERIES et CREATION sont de
 - `artifacts/kpe_followup/player_season_role_profiles.csv` — 2 403 profils.
 - `artifacts/kpe_followup/kpe_followup_report.json` — compteurs de contrôle.
 
-Le générateur `scripts/build_kpe_serie_a_role_profiles.py` et le workflow `.github/workflows/kpe-serie-a-role-profiles-v2.yml` ont été ajoutés pour reproduire ces sorties depuis les trois artefacts historiques. L'exécution GitHub Actions de reproduction est en attente au moment de cette mise à jour.
+Le générateur `scripts/build_kpe_serie_a_role_profiles.py` et le workflow `.github/workflows/kpe-serie-a-role-profiles-v2.yml` ont été ajoutés pour reproduire ces sorties depuis les trois artefacts historiques. Le workflow GitHub Actions de reproduction est terminé avec succès : [run 51546108301](https://github.com/banzajeancy099-code/Kenny_test_public/actions/runs/51546108301). L'artefact `kte-italy-kpe-crosswalk-role-profiles` (`17751376435`, 1 209 504 octets, rétention jusqu'au 24 mars 2027) a été téléchargé et contrôlé : 53 102 lignes de crosswalk, 2 403 profils et une correction officielle.
 
 **Garde-fous maintenus :** aucune modification des données brutes, aucun XI prédit utilisé, aucun entraînement, aucune écriture Neon, aucun déploiement, aucun odds/cote ni H2H.
