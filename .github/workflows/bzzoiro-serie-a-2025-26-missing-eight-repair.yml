@@ -1,0 +1,37 @@
+name: Bzzoiro Serie A 2025-26 Missing Eight Match Repair
+on:
+  workflow_dispatch:
+  push:
+    branches: [kte-training-engines-test]
+    paths:
+      - ".github/workflows/bzzoiro-serie-a-2025-26-missing-eight-repair.yml"
+permissions:
+  contents: read
+concurrency:
+  group: bzzoiro-serie-a-three-route-bulk
+  cancel-in-progress: false
+jobs:
+  repair:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      BZZOIRO_API_KEY_5: ${{ secrets.BZZOIRO_API_KEY_5 }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          ref: kte-training-engines-test
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: "3.12"
+      - run: |
+          python -m py_compile scripts/probe_bzzoiro_serie_a_2025_26_missing_eight.py
+          python -c "import json; assert len(json.load(open('data/manifests/bzzoiro_serie_a_2025_26_missing_event_ids.json'))['event_ids'])==8"
+      - run: python scripts/probe_bzzoiro_serie_a_2025_26_missing_eight.py
+      - name: Upload sanitized repair results
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: bzzoiro-serie-a-2025-26-missing-eight-repair
+          path: bzzoiro_serie_a_2025_26_missing_probe/
+          if-no-files-found: warn
+          retention-days: 30
