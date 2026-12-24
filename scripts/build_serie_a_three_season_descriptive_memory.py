@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Build three-season descriptive KTE memory from the immutable Serie A results reference."""
+# Triggered build: results-only retrospective memory; no predictive model fitting.
 from __future__ import annotations
 import argparse, hashlib, json, re, unicodedata
 from collections import defaultdict
