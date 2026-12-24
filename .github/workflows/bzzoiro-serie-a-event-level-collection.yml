@@ -41,7 +41,7 @@ jobs:
           python-version: "3.12"
       - name: Compile collector
         run: python -m py_compile scripts/collect_bzzoiro_event_level_data.py
-      - name: Run read-only event collection
+      - name: Run read-only event collection (bounded resume batch; H2H/odds scrubbed at write time)
         shell: bash
         env:
           DRY_RUN_INPUT: ${{ inputs.dry_run || 'false' }}
