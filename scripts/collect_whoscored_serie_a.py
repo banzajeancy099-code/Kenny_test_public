@@ -152,13 +152,12 @@ def main():
                     "error_type": type(exc).__name__,
                     "error": message[:500],
                 })
-                if any(marker in message.lower() for marker in BLOCK_MARKERS):
-                    report["status"] = "failed_or_blocked"
-                    report["stop_reason"] = (
-                        "CAPTCHA/access block detected. Stopped immediately; no solving, "
-                        "proxy rotation, or access-control bypass."
-                    )
-                    break
+                report["status"] = "failed_or_blocked"
+                report["stop_reason"] = (
+                    "Stopped after the first fixture error to avoid repeated requests. "
+                    "No CAPTCHA solving, proxy rotation, or access-control bypass."
+                )
+                break
 
         report["event_type_counts"] = dict(event_types)
         if report.get("status") != "failed_or_blocked":
