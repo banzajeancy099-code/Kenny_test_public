@@ -1,0 +1,73 @@
+name: KPE Serie A tactical sub-roles and trajectories
+
+on:
+  push:
+    branches: [kte-training-engines-test]
+    paths:
+      - "scripts/build_kpe_tactical_roles.py"
+      - ".github/workflows/kpe-serie-a-tactical-roles.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: kpe-serie-a-tactical-roles
+  cancel-in-progress: false
+
+jobs:
+  build-tactical-roles:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout KTE branch
+        uses: actions/checkout@v4
+        with:
+          ref: kte-training-engines-test
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Restore historical match envelopes and average positions
+        uses: actions/download-artifact@v4
+        with:
+          name: kte-italy-bzzoiro-historical-collection
+          github-token: ${{ github.token }}
+          repository: ${{ github.repository }}
+          run-id: 49833693697
+          path: .
+
+      - name: Restore confirmed lineups and position bridge
+        uses: actions/download-artifact@v4
+        with:
+          name: kte-italy-2023-26-lineups-role-bridge
+          github-token: ${{ github.token }}
+          repository: ${{ github.repository }}
+          run-id: 51539183646
+          path: .
+
+      - name: Restore player crosswalk and season profiles
+        uses: actions/download-artifact@v4
+        with:
+          name: kte-italy-kpe-crosswalk-role-profiles
+          github-token: ${{ github.token }}
+          repository: ${{ github.repository }}
+          run-id: 51546108301
+          path: .
+
+      - name: Build tactical role observations and trajectories
+        run: |
+          set -euo pipefail
+          python -m py_compile scripts/build_kpe_tactical_roles.py
+          python scripts/build_kpe_tactical_roles.py
+
+      - name: Upload KPE tactical role outputs
+        uses: actions/upload-artifact@v4
+        with:
+          name: kte-italy-kpe-tactical-roles
+          path: artifacts/kpe_tactical_roles/
+          if-no-files-found: error
+          retention-days: 90
