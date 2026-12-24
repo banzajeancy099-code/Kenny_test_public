@@ -35,8 +35,8 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: kte-italy-bzzoiro-historical-collection
-          github-token: \${{ github.token }}
-          repository: \${{ github.repository }}
+          github-token: ${{ github.token }}
+          repository: ${{ github.repository }}
           run-id: 49833693697
           path: .
 
@@ -44,8 +44,8 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: kte-italy-team-player-stats-recovery
-          github-token: \${{ github.token }}
-          repository: \${{ github.repository }}
+          github-token: ${{ github.token }}
+          repository: ${{ github.repository }}
           run-id: 49889088657
           path: .
 
@@ -53,8 +53,8 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: kte-italy-2023-26-lineups-role-bridge
-          github-token: \${{ github.token }}
-          repository: \${{ github.repository }}
+          github-token: ${{ github.token }}
+          repository: ${{ github.repository }}
           run-id: 51539183646
           path: .
 
