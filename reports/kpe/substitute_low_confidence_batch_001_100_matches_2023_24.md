@@ -16,3 +16,19 @@
 ## Prochaine étape
 
 Récupérer pour chacun des 99 matchs restants le rapport officiel Lega Serie A ou, à défaut, une feuille de match officielle du club, puis enregistrer séparément : présence sur le banc, minute d'entrée, joueur remplacé, formation de départ, éventuelle évolution de formation et niveau de preuve du rôle. Les rôles tactiques inférés restent distincts des rôles explicitement documentés.
+
+
+## Mise à jour de la recherche officielle — 24 décembre 2026
+
+La recherche web a permis d'identifier des sources officielles supplémentaires pour le même premier groupe de rencontres de la J1 2023/24 :
+
+| Event ID | Match | Source officielle | Contrôle possible |
+|---|---|---|---|
+| 312750 | Empoli–Hellas Verona | [Rapport Lega Serie A](https://img.legaseriea.it/vimages/64e34981/2023-24_A_UNICO_UNI_1_EMPVER.pdf) | Compositions et chronologie des remplacements |
+| 312751 | Frosinone–Napoli | [Rapport Lega Serie A](https://img.legaseriea.it/vimages/64e330f9/2023-24_A_UNICO_UNI_1_FRONAP_ENG.pdf) | Compositions et chronologie des remplacements |
+| 312753 | Inter–Monza | [Compositions officielles Inter](https://www.inter.it/en/news/team-news-inter-monza-serie-a-23-24) et [compte rendu Inter](https://www.inter.it/en/news/inter-monza-serie-a-23-24) | Onze de départ, banc et remplacements |
+| 312754 | Roma–Salernitana | [Rapport Lega Serie A](https://img.legaseriea.it/vimages/64e0ace6/2023-24_A_UNICO_UNI_1_ROMSAL.pdf) | Rapport officiel de la rencontre ; pages de compositions/chronologie à exploiter |
+
+Bilan de cette première recherche ciblée : **4/100 matchs ont maintenant une source officielle identifiée**, mais cela ne signifie pas que les 261 observations low-confidence du lot sont tactiquement validées. Les sources confirment la rencontre, les compositions et/ou les remplacements ; elles ne documentent pas toujours la position réelle après entrée en jeu. Les 96 autres matchs restent en attente de source officielle identifiée, et le rôle exact de chaque remplaçant reste à contrôler individuellement.
+
+Statut inchangé : `IN_PROGRESS_NOT_CERTIFIED`. Aucun reclassement automatique en haute confiance.
