@@ -34,7 +34,7 @@ def write_csv(path: Path, rows: list[dict], fields: list[str]):
         w.writeheader(); w.writerows(rows)
 
 def build(root: Path, out: Path):
-    bridge=[]; match_counts={}; team_counts={}; role_sets=defaultdict(set)
+    bridge=[]; match_counts={}; team_counts={}; role_sets=defaultdict(set); played_rows=0
     for sk in SEASONS:
         files=sorted((root/sk/"events").glob("*.json"))
         if len(files)!=380:
@@ -56,6 +56,7 @@ def build(root: Path, out: Path):
                 mins=p.get("minutes_played")
                 if not isinstance(mins,(int,float)) or mins<=0:
                     continue
+                played_rows += 1
                 tid=str(p.get("team_id")); pid=str(p.get("player_id"))
                 pos=posmap.get((pid,tid))
                 if not pos:
@@ -110,7 +111,9 @@ def build(root: Path, out: Path):
     report={
         "status":"EXPERIMENTAL_RETROSPECTIVE_POSITION_BRIDGE",
         "seasons":match_counts,"clubs_per_season":team_counts,
+        "player_match_rows_with_minutes":played_rows,
         "player_match_rows_with_observed_position":len(bridge),
+        "position_match_coverage_pct":round(len(bridge)/played_rows*100,2) if played_rows else 0,
         "position_code_counts":{code:sum(r["position_code"]==code for r in bridge) for code in ROLE},
         "player_team_season_multi_role_records":len(changes),
         "role_mapping":{"G":"GOALKEEPER","D":"DEFENDER","M":"MIDFIELDER","F":"FORWARD"},
