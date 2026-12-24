@@ -13,6 +13,11 @@ on:
         required: true
         default: "10"
         type: string
+  push:
+    branches:
+      - kte-training-engines-test
+    paths:
+      - ".github/workflows/bzzoiro-serie-a-event-level-collection.yml"
 
 permissions:
   contents: write
@@ -38,14 +43,15 @@ jobs:
         run: python -m py_compile scripts/collect_bzzoiro_event_level_data.py
       - name: Run read-only event collection
         shell: bash
+        env:
+          DRY_RUN_INPUT: ${{ inputs.dry_run || 'true' }}
+          MAX_EVENTS_INPUT: ${{ inputs.max_events || '10' }}
         run: |
           args=(--output data/raw/bzzoiro_event_level/italy_serie_a)
-          if [[ "${{ inputs.dry_run }}" == "true" ]]; then
+          if [[ "$DRY_RUN_INPUT" == "true" ]]; then
             args+=(--dry-run)
-          else
-            if [[ "${{ inputs.max_events }}" != "0" ]]; then
-              args+=(--max-events "${{ inputs.max_events }}")
-            fi
+          elif [[ "$MAX_EVENTS_INPUT" != "0" ]]; then
+            args+=(--max-events "$MAX_EVENTS_INPUT")
           fi
           python scripts/collect_bzzoiro_event_level_data.py "${args[@]}"
       - name: Commit collected raw files
