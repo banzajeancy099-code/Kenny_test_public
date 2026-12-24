@@ -79,7 +79,7 @@ def main():
                 if returned_status=="confirmed" and payload:
                     (a.output_dir/f"{eid}_confirmed_lineups.json").write_text(
                         json.dumps(strip_forbidden({"event_id":eid,"season":event["season"],
-                          "lineup_status":"confirmed","lineups":payload}),ensure_ascii=False,indent=2)+"\\n",
+                          "lineup_status":"confirmed","lineups":payload}),ensure_ascii=False,indent=2)+"\n",
                         encoding="utf-8")
                     confirmed+=1; row["confirmed_lineup_saved"]=True
                 else:
@@ -98,20 +98,20 @@ def main():
                     "confirmed_lineups_saved":confirmed,"predicted_not_used":predicted,
                     "unavailable":unavailable,"status_conflicts":conflicts,
                     "odds_requested":False,"h2h_requested":False}
-            report_path.write_text(json.dumps(report,indent=2)+"\\n",encoding="utf-8")
+            report_path.write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")
             raise
         if i%50==0:
             print(f"[PROGRESS] {i}/1140 availability checked; {confirmed} confirmed lineups saved; API calls={client.calls}")
         time.sleep(0.25)
     with (a.output_dir/"lineup_availability_by_match.jsonl").open("w",encoding="utf-8") as f:
-        for row in availability: f.write(json.dumps(row,ensure_ascii=False)+"\\n")
+        for row in availability: f.write(json.dumps(row,ensure_ascii=False)+"\n")
     report={"status":"COMPLETED","matches_expected":1140,"matches_checked":len(availability),
             "confirmed_lineups_saved":confirmed,"predicted_lineups_seen_but_not_used":predicted,
             "unavailable_or_not_confirmed":unavailable,"availability_lineup_conflicts":conflicts,
             "api_calls_completed":client.calls,"availability_calls":1140,
             "lineups_calls":client.calls-1140,"odds_requested":False,"h2h_requested":False,
             "predicted_lineups_persisted":False}
-    report_path.write_text(json.dumps(report,indent=2)+"\\n",encoding="utf-8")
+    report_path.write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")
     print(json.dumps(report,indent=2))
 
 if __name__=="__main__": main()
