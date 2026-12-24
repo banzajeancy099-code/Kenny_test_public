@@ -32,12 +32,13 @@ This register indexes documentary sources discovered for the 1,140 archived Seri
 - Match rows audited against Lega Serie A Communicato Ufficiale n. 34, published 2023-09-06: 150.
 - Fixture-specific first detailed date/time now found for all 150 matches: 146 from CU 34 (2023-09-06) and the four CU 34 postponed/TBD fixtures from CU 113 (2023-12-06).
 - CU 113 explicitly partially rectifies CU 34 and supplies the complete round-19 schedule. It changes the date/time of six fixtures already listed in CU 34 and supplies the first detailed date/time for the other four.
-- Match-level file: `serie_a_schedule_validation/2023-24_rounds_05_19_first_official_programming.csv`.
-- Separate official amendment example: Inter-Torino (round 34), CU 220 dated 2024-04-23, changed from 2024-04-27 15:00 to 2024-04-28 12:30. Event file is explicitly partial: `serie_a_schedule_validation/2023-24_official_schedule_change_events_partial.csv`.
+- Match-level first-programming file: `serie_a_schedule_validation/2023-24_rounds_05_19_first_official_programming.csv` (150/150 rows now have fixture-specific first detailed date/time evidence).
+- CU 113 (2023-12-06) partially rectifies CU 34 for round 19. It changes six previously programmed slots and provides first detailed date/time for the four fixtures that CU 34 had left postponed/TBD.
+- The partial event log now contains 10 round-19 CU 113 records plus one separate Inter-Torino round-34 amendment from CU 220 (2024-04-23): `serie_a_schedule_validation/2023-24_official_schedule_change_events_partial.csv`.
 - CU 71 (2023-10-09) is indexed as a competition-window amendment for rounds 19 and 21, not as a match-level date/time record.
 
 ### Certification limits
 - This batch now has primary official first detailed date/time evidence for all 150 fixtures; it does not establish that every subsequent change across rounds 5-19 has been captured.
-- Last official schedule before kickoff has not yet been reconstructed for all 150 fixtures.
+- For round 19, CU 113 is the last schedule version currently evidenced in this batch. Last official schedule before kickoff has not yet been reconstructed for all rounds 5-19.
 - Actual observed kickoff has not been independently proven for this batch.
 - No training, Neon write, or deployment is authorized.
