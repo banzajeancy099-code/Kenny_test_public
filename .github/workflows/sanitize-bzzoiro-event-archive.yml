@@ -1,0 +1,158 @@
+name: Sanitize Bzzoiro Serie A event archive
+
+on:
+  push:
+    branches:
+      - kte-training-engines-test
+    paths:
+      - .github/workflows/sanitize-bzzoiro-event-archive.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sanitize-and-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: kte-training-engines-test
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Remove prohibited H2H and odds fields; audit all pilot files
+        run: |
+          python - <<'PY'
+          import json, re
+          from pathlib import Path
+          from collections import Counter
+
+          root = Path("data/raw/bzzoiro_event_level/italy_serie_a")
+          paths = sorted(
+              p for season in ("2023-24", "2024-25", "2025-26")
+              for p in (root / season).glob("*.json")
+              if p.stem.isdigit()
+          )
+          key_pattern = re.compile(r"(head.?to.?head|odds|cote)", re.I)
+
+          def scrub(value, removed):
+              if isinstance(value, dict):
+                  clean = {}
+                  for key, item in value.items():
+                      if key_pattern.search(str(key)):
+                          removed.append(key)
+                          continue
+                      clean[key] = scrub(item, removed)
+                  return clean
+              if isinstance(value, list):
+                  return [scrub(item, removed) for item in value]
+              return value
+
+          report = {
+              "status": "sanitized_pilot_audit",
+              "scope": "Italy Serie A 2023/24-2025/26",
+              "read_only_source": "Bzzoiro Football API v2",
+              "training_started": False,
+              "neon_writes": False,
+              "odds_used": False,
+              "h2h_used": False,
+              "prohibited_fields_removed": 0,
+              "files": [],
+              "totals": {},
+              "limitations": [
+                  "Heatmaps are player touch maps only; they are not pass or recovery action coordinates.",
+                  "A successful HTTP route does not guarantee non-empty data.",
+                  "has_play_by_play=false is retained as a provider coverage flag, not interpreted as proof that commentary is absent."
+              ]
+          }
+          totals = Counter()
+          per_season = {}
+
+          for path in paths:
+              original = json.loads(path.read_text(encoding="utf-8"))
+              removed = []
+              data = scrub(original, removed)
+              path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+              incidents = (data.get("incidents") or {}).get("incidents") or []
+              commentary_obj = data.get("commentary") or {}
+              commentary = commentary_obj.get("commentary") or []
+              inc_types = Counter(str(x.get("type", "unknown")) for x in incidents)
+              com_types = Counter(str(x.get("type", "unknown")) for x in commentary)
+              season = str(data.get("season", path.parent.name))
+              season_stats = per_season.setdefault(season, Counter())
+              season_stats["files"] += 1
+              season_stats["incidents"] += len(incidents)
+              season_stats["commentary"] += len(commentary)
+              season_stats["heatmap_players"] += int((data.get("heatmaps") or {}).get("count") or 0)
+              season_stats["play_by_play_true"] += int(bool(commentary_obj.get("has_play_by_play")))
+              season_stats["routes_http_ok"] += sum(v == "http_ok" for v in (data.get("route_status") or {}).values())
+              season_stats["routes_total"] += len(data.get("route_status") or {})
+              season_stats["substitutions_incidents"] += inc_types.get("substitution", 0)
+              season_stats["goals_incidents"] += inc_types.get("goal", 0)
+              season_stats["cards_incidents"] += sum(v for k, v in inc_types.items() if "card" in k.lower())
+              season_stats["shots_commentary"] += sum(v for k, v in com_types.items() if "shot" in k.lower())
+              totals["files"] += 1
+              totals["incidents"] += len(incidents)
+              totals["commentary"] += len(commentary)
+              totals["heatmap_players"] += int((data.get("heatmaps") or {}).get("count") or 0)
+              totals["play_by_play_true"] += int(bool(commentary_obj.get("has_play_by_play")))
+              totals["routes_http_ok"] += sum(v == "http_ok" for v in (data.get("route_status") or {}).values())
+              totals["routes_total"] += len(data.get("route_status") or {})
+              totals["substitutions_incidents"] += inc_types.get("substitution", 0)
+              totals["goals_incidents"] += inc_types.get("goal", 0)
+              totals["cards_incidents"] += sum(v for k, v in inc_types.items() if "card" in k.lower())
+              totals["shots_commentary"] += sum(v for k, v in com_types.items() if "shot" in k.lower())
+              report["prohibited_fields_removed"] += len(removed)
+              report["files"].append({
+                  "path": str(path),
+                  "event_id": data.get("event_id"),
+                  "season": season,
+                  "incident_count": len(incidents),
+                  "commentary_count": len(commentary),
+                  "incident_types": dict(inc_types),
+                  "commentary_types": dict(com_types),
+                  "heatmap_players": (data.get("heatmaps") or {}).get("count", 0),
+                  "has_play_by_play": commentary_obj.get("has_play_by_play"),
+                  "route_status": data.get("route_status", {}),
+                  "removed_prohibited_fields": len(removed),
+                  "removed_key_names": sorted(set(map(str, removed)))
+              })
+
+          report["totals"] = dict(totals)
+          report["per_season"] = {k: dict(v) for k, v in sorted(per_season.items())}
+          report["files_found"] = len(paths)
+          report["status"] = "sanitized_and_audited" if len(paths) == 30 else "partial_file_count"
+          out = root / "pilot_sanitization_audit.json"
+          out.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+          # Hard fail if prohibited fields remain in any collected JSON file.
+          remaining = []
+          for path in paths:
+              data = json.loads(path.read_text(encoding="utf-8"))
+              def inspect(value, prefix=""):
+                  if isinstance(value, dict):
+                      for key, item in value.items():
+                          if key_pattern.search(str(key)):
+                              remaining.append(f"{path}:{prefix}{key}")
+                          inspect(item, prefix + str(key) + ".")
+                  elif isinstance(value, list):
+                      for item in value:
+                          inspect(item, prefix)
+              inspect(data)
+          if remaining:
+              raise SystemExit("Prohibited keys remain: " + "; ".join(remaining))
+          if len(paths) != 30:
+              raise SystemExit(f"Expected 30 pilot files, found {len(paths)}")
+          print(json.dumps({"files": len(paths), "removed_fields": report["prohibited_fields_removed"], "totals": report["totals"], "per_season": report["per_season"]}, indent=2))
+          PY
+      - name: Commit sanitized archive and audit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/raw/bzzoiro_event_level/italy_serie_a
+          git diff --cached --quiet && exit 0
+          git commit -m "Remove H2H and odds fields from Serie A event pilot"
+          git push origin kte-training-engines-test
