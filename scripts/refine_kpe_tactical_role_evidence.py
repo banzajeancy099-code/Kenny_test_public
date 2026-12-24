@@ -244,3 +244,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# Trigger external evidence review after workflow file publication.
