@@ -11,7 +11,7 @@ ACTOR = "skammato~whoscored-scraper"
 BASE = "https://api.apify.com/v2"
 BLOCK = re.compile(r"(?:h2h|head.?to.?head|odds|cote)", re.I)
 PILOTS = [
-    {"season":"2023/2024","date":"2023-08-19","expected_home":"Empoli","expected_away":"Hellas Verona"},
+    {"season":"2023/2024","date":"2023-08-19","expected_home":"Empoli","expected_away":"Verona"},
     {"season":"2024/2025","date":"2024-08-17","expected_home":"Genoa","expected_away":"Inter"},
     {"season":"2025/2026","date":"2025-08-23","expected_home":"Genoa","expected_away":"Lecce"},
 ]
