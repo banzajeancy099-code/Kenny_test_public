@@ -273,3 +273,5 @@ report = {
 print(json.dumps({k:v for k,v in report.items() if k!="unresolved_rows"},ensure_ascii=False,indent=2))
 if unresolved:
     raise SystemExit(f"Crosswalk incomplete: {len(unresolved)} unresolved lineup rows")
+
+# Re-run after correcting workflow artifact authentication expressions.
