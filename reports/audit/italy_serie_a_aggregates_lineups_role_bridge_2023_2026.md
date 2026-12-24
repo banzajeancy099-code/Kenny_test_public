@@ -76,3 +76,58 @@ Les sorties du bridge sont `player_match_position_bridge.csv`, `club_season_role
 - Avant KTE : maintenir la séparation chronologique, le cutoff H-3 et les partitions train/évaluation sans fuite.
 
 **Verdict :** les quatre opérations de collecte et de construction prévues par le workflow ont été exécutées avec succès. La collecte des compositions est complète au niveau du statut API, mais les compositions ne sont pas encore certifiées au niveau de chaque XI ni des identifiants joueurs. Les données restent exploratoires, sans entraînement ni certification.
+
+
+## 5. Suite KPE — rapprochement des IDs et profils rôle-premier
+
+**Résultat d'analyse hors ligne :** `EXPLORATORY_CROSSWALK_AND_ROLE_PROFILES_BUILT_NOT_CERTIFIED`.
+
+### Rapprochement des identifiants des compositions
+
+Sur les 1 140 fichiers de compositions confirmées, 53 102 entrées joueurs (titulaires et remplaçants) ont été analysées :
+
+| Méthode | Entrées |
+|---|---:|
+| ID déjà fourni par Bzzoiro | 38 152 |
+| Correspondance exacte avec l'effectif saisonnier du même club | 14 545 |
+| Alias explicite vérifié dans l'effectif saisonnier du même club | 405 |
+| **IDs résolus** | **53 102 / 53 102** |
+| Non résolus | **0** |
+| Correspondances ambiguës | **0** |
+
+Les 405 alias concernent les variantes de noms de la saison 2025/26. Chaque ID candidat a été contrôlé contre l'effectif agrégé du club concerné ; aucun rapprochement flou non vérifié n'a été utilisé. Les compositions brutes ne sont pas réécrites.
+
+### Correction officielle de Monza–Milan
+
+Le fichier Bzzoiro de l'événement `307372` ne contenait que 10 titulaires de Monza malgré la formation `3-4-2-1`. La feuille officielle de la Lega Serie A confirme Georgios Kyriakopoulos (ID 4200, numéro 77) dans le XI de départ. La correction est enregistrée séparément dans `confirmed_lineup_corrections.csv`, sans modifier le JSON source.
+
+Source officielle : https://img.legaseriea.it/vimages/6726a150/2024-25_A_UNICO_UNI_11_MONMIL_ENG.pdf#page=2
+
+### Profils joueur-saison KPE
+
+| Saison | Profils agrégés |
+|---|---:|
+| 2023/24 | 788 |
+| 2024/25 | 812 |
+| 2025/26 | 803 |
+| **Total** | **2 403** |
+
+- 1 859 profils avec minutes jouées ; 544 fiches sans minute sont conservées avec le statut `NO_MINUTES`, sans score ni taux par 90.
+- Groupes de rôle observés : 544 défenseurs, 696 milieux, 460 attaquants et 146 gardiens.
+- 10 profils ont plusieurs groupes de rôle observés : ils sont signalés `MULTI_ROLE` et exclus des scores de comparaison par rôle.
+- 3 profils avec minutes n'ont pas de groupe de rôle rapproché : ils restent `UNOBSERVED`.
+- Les métriques saisonnières et taux par 90 sont produits avec couverture explicite. Les valeurs manquantes ne sont jamais remplacées par zéro.
+
+Les indices exploratoires DEFENSE, DUELS, PASSES, RECOVERIES et CREATION sont des percentiles par saison et groupe de rôle, calculés uniquement à partir de métriques présentes et pour les joueurs ayant au moins 450 minutes. Pour les gardiens, DUELS et CREATION ne sont pas calculés. Ces indices ne sont ni calibrés ni certifiés et ne constituent pas un entraînement.
+
+### Fichiers générés
+
+- `artifacts/kpe_followup/lineup_player_id_crosswalk.csv` — 53 102 entrées.
+- `artifacts/kpe_followup/confirmed_lineup_corrections.csv` — correction officielle Monza.
+- `artifacts/kpe_followup/monza_307372_lineup_anomaly.json` — diagnostic.
+- `artifacts/kpe_followup/player_season_role_profiles.csv` — 2 403 profils.
+- `artifacts/kpe_followup/kpe_followup_report.json` — compteurs de contrôle.
+
+Le générateur `scripts/build_kpe_serie_a_role_profiles.py` et le workflow `.github/workflows/kpe-serie-a-role-profiles-v2.yml` ont été ajoutés pour reproduire ces sorties depuis les trois artefacts historiques. L'exécution GitHub Actions de reproduction est en attente au moment de cette mise à jour.
+
+**Garde-fous maintenus :** aucune modification des données brutes, aucun XI prédit utilisé, aucun entraînement, aucune écriture Neon, aucun déploiement, aucun odds/cote ni H2H.
