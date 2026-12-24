@@ -156,3 +156,5 @@ jobs:
           git diff --cached --quiet && exit 0
           git commit -m "Remove H2H and odds fields from Serie A event pilot"
           git push origin kte-training-engines-test
+
+# Trigger registered workflow on the next branch update.
