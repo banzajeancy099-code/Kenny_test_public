@@ -1,0 +1,46 @@
+name: WhoScored Free Playwright Three-Match Pilot
+
+on:
+  workflow_dispatch:
+    inputs:
+      match_urls:
+        description: "Exactly three WhoScored match URLs, one per line (2023/24, 2024/25, 2025/26)"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: whoscored-free-pilot
+  cancel-in-progress: false
+
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      WHOSCORED_MATCH_URLS: ${{ inputs.match_urls }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          ref: kte-training-engines-test
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: "3.12"
+      - name: Install limited pilot dependencies
+        run: |
+          python -m pip install --disable-pip-version-check playwright json5
+          python -m playwright install --with-deps chromium
+      - name: Validate adapter syntax
+        run: python -m py_compile scripts/whoscored_free_pilot.py
+      - name: Run three-page pilot
+        run: python scripts/whoscored_free_pilot.py
+      - name: Upload sanitized pilot output
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: whoscored-free-three-match-pilot
+          path: whoscored_free_pilot/
+          if-no-files-found: warn
+          retention-days: 14
