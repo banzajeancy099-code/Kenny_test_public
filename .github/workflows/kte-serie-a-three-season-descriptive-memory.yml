@@ -1,0 +1,45 @@
+name: KTE Serie A three-season descriptive memory
+
+on:
+  push:
+    branches: [kte-training-engines-test]
+    paths:
+      - "src/kenny/kte/seasonal_character_engine.py"
+      - "scripts/build_serie_a_three_season_descriptive_memory.py"
+      - "tests/test_serie_a_three_season_descriptive_memory.py"
+      - "data/training/italy_openfootball_results_reference_2023-24_to_2025-26.json"
+      - ".github/workflows/kte-serie-a-three-season-descriptive-memory.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-three-season-memory:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: kte-training-engines-test
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install test runner
+        run: python -m pip install pytest
+      - name: Run descriptive memory tests
+        env:
+          PYTHONPATH: src
+        run: python -m pytest -q tests/test_seasonal_character_engine.py tests/test_serie_a_three_season_descriptive_memory.py
+      - name: Build all three seasons and longitudinal comparisons
+        env:
+          PYTHONPATH: src
+        run: |
+          python scripts/build_serie_a_three_season_descriptive_memory.py \
+            --input data/training/italy_openfootball_results_reference_2023-24_to_2025-26.json \
+            --output-dir artifacts/kte_serie_a_three_season_descriptive_memory
+      - name: Upload KTE three-season descriptive memory
+        uses: actions/upload-artifact@v4
+        with:
+          name: kte-serie-a-three-season-descriptive-memory
+          path: artifacts/kte_serie_a_three_season_descriptive_memory/
+          retention-days: 90
