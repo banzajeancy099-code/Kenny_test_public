@@ -1,0 +1,156 @@
+package com.kenny.webexplorer
+
+import android.app.Activity
+import android.os.Bundle
+import android.webkit.*
+import android.widget.*
+import android.view.ViewGroup
+import org.json.JSONObject
+import org.json.JSONArray
+import java.io.*
+import java.net.HttpURLConnection
+import java.net.URL
+import java.util.concurrent.CopyOnWriteArrayList
+import java.util.concurrent.Future
+import java.util.concurrent.Executors
+import java.util.zip.ZipEntry
+import java.util.zip.ZipOutputStream
+
+class MainActivity : Activity() {
+    private lateinit var web: WebView
+    private lateinit var status: TextView
+    private lateinit var urlInput: EditText
+    private val visited = linkedSetOf<String>()
+    private val queue = ArrayDeque<String>()
+    private val files = java.util.Collections.synchronizedMap(linkedMapOf<String, ByteArray>())
+    private val downloads = CopyOnWriteArrayList<Future<*>>()
+    private val executor = Executors.newFixedThreadPool(3)
+    private var running = false
+    private val pageLimit = 60
+    private var originHost = ""
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        val root = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(16,16,16,16) }
+        urlInput = EditText(this).apply { hint = "https://exemple.com"; setSingleLine(true) }
+        val start = Button(this).apply { text = "Démarrer l'exploration"; setOnClickListener { begin() } }
+        val stop = Button(this).apply { text = "Arrêter et créer le ZIP"; setOnClickListener { running = false; exportZip() } }
+        status = TextView(this).apply { text = "Prêt — archivez uniquement les sites que vous êtes autorisé à explorer." }
+        web = WebView(this).apply {
+            settings.javaScriptEnabled = true
+            settings.domStorageEnabled = true
+            settings.loadsImagesAutomatically = true
+            settings.allowFileAccess = false
+            webViewClient = object : WebViewClient() {
+                override fun onPageFinished(view: WebView?, url: String?) {
+                    if (running && url != null) capture(url)
+                }
+            }
+        }
+        root.addView(urlInput); root.addView(start); root.addView(stop); root.addView(status)
+        root.addView(web, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f))
+        setContentView(root)
+    }
+
+    private fun begin() {
+        val raw = urlInput.text.toString().trim()
+        val parsed = runCatching { URL(if (raw.startsWith("https://")) raw else "https://$raw") }.getOrNull()
+        if (parsed == null || parsed.protocol != "https") { status.text = "Adresse HTTPS invalide."; return }
+        visited.clear(); queue.clear(); files.clear(); downloads.clear()
+        originHost = parsed.host
+        queue.add(parsed.toString()); running = true
+        loadNext()
+    }
+
+    private fun loadNext() {
+        if (!running || queue.isEmpty() || visited.size >= pageLimit) {
+            running = false
+            status.text = "Exploration arrêtée/terminée : ${visited.size} pages. Préparation du ZIP…"
+            exportZip(); return
+        }
+        val next = queue.removeFirst()
+        if (!visited.add(next)) { loadNext(); return }
+        web.loadUrl(next)
+    }
+
+    private fun capture(url: String) {
+        val n = visited.size.toString().padStart(4, '0')
+        val script = """(function(){
+          const links=[...document.querySelectorAll('a[href]')].map(a=>a.href);
+          const images=[...document.images].map(i=>i.currentSrc||i.src).filter(Boolean);
+          return JSON.stringify({title:document.title,text:document.body?document.body.innerText:'',html:'<!doctype html>'+document.documentElement.outerHTML,links,images});
+        })();"""
+        web.evaluateJavascript(script) { encoded ->
+            try {
+                val payload = org.json.JSONTokener(encoded).nextValue() as? String ?: ""
+                val data = JSONObject(payload)
+                val title = data.optString("title")
+                val text = data.optString("text")
+                files["pages/$n.txt"] = text.toByteArray(Charsets.UTF_8)
+                files["pages/$n.html"] = data.optString("html").toByteArray(Charsets.UTF_8)
+                files["pages/$n.json"] = JSONObject().put("url", url).put("title", title).toString(2).toByteArray()
+                val links = data.optJSONArray("links") ?: JSONArray()
+                for (i in 0 until links.length()) {
+                    val candidate = links.optString(i)
+                    val u = runCatching { URL(candidate) }.getOrNull()
+                    if (u != null && u.protocol == "https" && u.host == originHost &&
+                        candidate !in visited && queue.none { it == candidate }) queue.add(candidate)
+                }
+                val images = data.optJSONArray("images") ?: JSONArray()
+                for (i in 0 until minOf(images.length(), 20)) {
+                    val imageUrl = images.optString(i)
+                    if (imageUrl.startsWith("https://")) downloads.add(executor.submit { fetchImage(imageUrl, n, i) })
+                }
+                status.text = "Pages : ${visited.size} • Liens en attente : ${queue.size} • Fichiers : ${files.size}"
+            } catch (e: Exception) {
+                files["pages/$n-error.txt"] = "Extraction partielle : ${e.message}".toByteArray()
+            }
+            loadNext()
+        }
+    }
+
+    private fun fetchImage(address: String, page: String, index: Int) {
+        try {
+            val conn = URL(address).openConnection() as HttpURLConnection
+            conn.connectTimeout = 7000; conn.readTimeout = 9000
+            conn.instanceFollowRedirects = true
+            conn.setRequestProperty("User-Agent", "KennyWebExplorer/0.1")
+            if (conn.responseCode == 200 && (conn.contentLengthLong in 0..8_000_000 || conn.contentLengthLong == -1L)) {
+                val bytes = conn.inputStream.use { it.readNBytes(8_000_001) }
+                if (bytes.size <= 8_000_000) {
+                    val ext = when (conn.contentType?.substringBefore(';')?.lowercase()) {
+                        "image/png" -> "png"; "image/webp" -> "webp"; "image/gif" -> "gif"; "image/jpeg" -> "jpg"; else -> null
+                    }
+                    if (ext != null) files["images/${page}_${index}.$ext"] = bytes
+                }
+            }
+            conn.disconnect()
+        } catch (_: Exception) { }
+    }
+
+    private fun exportZip() {
+        Thread {
+            try {
+                downloads.forEach { runCatching { it.get() } }
+                val out = File(getExternalFilesDir(null), "kenny_archive_${System.currentTimeMillis()}.zip")
+                val snapshot = synchronized(files) { files.toMap() }
+                ZipOutputStream(BufferedOutputStream(FileOutputStream(out))).use { zip ->
+                    val readme = "Kenny Web Explorer\nPages HTML, texte, JSON et images récupérées.\nPérimètre : hôte HTTPS initial uniquement.\n".toByteArray()
+                    zip.putNextEntry(ZipEntry("README.txt")); zip.write(readme); zip.closeEntry()
+                    snapshot.forEach { (name, bytes) ->
+                        zip.putNextEntry(ZipEntry(name)); zip.write(bytes); zip.closeEntry()
+                    }
+                }
+                runOnUiThread { status.text = "ZIP créé : ${out.absolutePath} • ${snapshot.size} fichiers" }
+            } catch (e: Exception) {
+                runOnUiThread { status.text = "Erreur ZIP : ${e.message}" }
+            }
+        }.start()
+    }
+
+    override fun onDestroy() {
+        executor.shutdownNow()
+        web.destroy()
+        super.onDestroy()
+    }
+}
