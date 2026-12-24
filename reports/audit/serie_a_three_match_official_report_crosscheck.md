@@ -15,13 +15,13 @@ No database writes, Neon writes, training, or deployment were performed.
 |---|---|---|---|---|
 | 2023/24 | Empoli 0-1 Hellas Verona, 19 Aug 2023 | [Official PDF](https://img.legaseriea.it/vimages/64e34981/2023-24_A_UNICO_UNI_1_EMPVER.pdf) | Present: page 10, own-possession view; page 11, opponent-possession view | Present: page 12, 1st and 2nd half |
 | 2024/25 | Genoa 2-2 Inter, 17 Aug 2024 | [Official PDF](https://img.legaseriea.it/vimages/66f588b5/2024-25_A_UNICO_UNI_1_GENINT.pdf) | Present: page 9, 1T and 2T | Present: page 10, 1st and 2nd half |
-| 2025/26 | Genoa 0-0 Lecce, 23 Aug 2025 | [Official PDF](https://img.legaseriea.it/vimages/68aa125d/2025-26_A_UNICO_UNI_1_GENLEC_ENG.pdf) and [official match page](https://www.legaseriea.it/serie-a/match/56290f4838d04f378d67df40b24a11db/genoa-vs-lecce) | Not found in the available 4-page English match-report extract | Not found in that extract |
+| 2025/26 | Genoa 0-0 Lecce, 23 Aug 2025 | [Complete official Italian PDF](https://images.legaseriea.it/image/private/fl_attachment/prd/uflvem8sukucztxwbvcz.pdf) and [official match page](https://en.legaseriea.it/serie-a/match/56290f4838d04f378d67df40b24a11db/genoa-vs-lecce) | Present: page 7, one combined match-level diagram; not split into 1T/2T | Not found in the inspected complete report |
 
 ### Confirmed details
 
 - Empoli–Verona: the PDF contains separate 1T and 2T average-position diagrams. It also contains separate first-half and second-half team barycentre, average length and average width.
 - Genoa–Inter: the PDF contains separate 1T and 2T average-position diagrams and separate first-half/second-half team barycentre, average length and average width.
-- Genoa–Lecce: the available English report extract confirms the starting formations (4-2-3-1 for both teams), benches, match events and substitutions, but the inspected extract does not contain average-position or barycentre pages. This is **not proof that no longer or alternate-language report exists**.
+- Genoa–Lecce: the complete Italian report has an average-position diagram on page 7. It is a single match-level view with substitution markers; it does **not** label separate first-half and second-half position maps. No team barycentre/average length/average width page was found in the inspected complete report.
 
 ## Interpretation and Kenny data policy
 
@@ -33,12 +33,12 @@ No database writes, Neon writes, training, or deployment were performed.
 6. Do not certify full player-level coordinate coverage from these visual report pages. Their diagrams may require image/PDF extraction and a separate coordinate calibration/quality audit.
 7. Keep the existing exclusions: no H2H, no odds, no friendlies, no Neon writes, no training.
 
-## Next verification step
+## Updated conclusion
 
-Find the complete official Genoa–Lecce match report (or official report pages in another language) and inspect whether it contains the same average-position and barycentre sections. Until then, mark 2025/26 as `NOT_FOUND_IN_INSPECTED_REPORT`, not `UNAVAILABLE_FROM_LEGA_SERIE_A`.
+The previous statement that no average-position page was found for 2025/26 was incorrect because it was based on a short English extract. The complete Italian PDF resolves this: a match-level average-position diagram exists, but separate 1T/2T diagrams and team barycentre metrics remain unconfirmed/not found in this report. Do not interpret the single diagram as two half-specific observations.
 
 ## Source pages inspected
 
 - 2023/24 PDF: pages 2–3 (lineups/events), 10–12 (average positions and barycentre).
 - 2024/25 PDF: pages 2–3 (lineups/events), 9–10 (average positions and barycentre).
-- 2025/26 English PDF extract: pages 1–4 (lineups/events and team statistics); no average-position section found in this extract.
+- 2025/26 complete Italian PDF: page 7 contains the match-level average-position diagram; pages 2–6 contain formations, chronology, match and player statistics. Search for `BARICENTRO` returned no match.
