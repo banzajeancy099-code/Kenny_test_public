@@ -98,25 +98,30 @@ def read_zip_json(raw,filename):
   return json.loads(z.read(names[0]))
 def load_missing_rows(source_token,token):
  source=artifact_zip(SOURCE_REPO,SOURCE_ARTIFACT,source_token)
- # Do not download or depend on the previous result artifact. The corrected
- # pass intentionally starts from the complete source roster archive.
- done=set()
+ prior=artifact_zip(PRIOR_REPO,PRIOR_ARTIFACT,token or source_token)
+ previous_report=read_zip_json(prior,"bzzoiro_arrival_date_mass_report.json")
+ done={(str(x.get("tm_player_id")),str(x.get("competition")),str(x.get("season")),str(x.get("club")))
+       for x in previous_report.get("results",[])
+       if x.get("competition")=="Italy Serie A" and str(x.get("season"))==SEASON}
  rows=[]
+ seen=set()
  with zipfile.ZipFile(__import__("io").BytesIO(source)) as z:
   for name in z.namelist():
    if not name.endswith("/squad.json"):continue
    parts=name.split("/")
-   if len(parts)<5 or parts[1] not in LEAGUES:continue
+   # This run is deliberately limited to the 2023/24 Italian Serie A.
+   if len(parts)<5 or parts[1]!="lot7_italy_serie_a":continue
    d=json.loads(z.read(name))
    if str(d.get("season_label") or "")!=SEASON:continue
    for p in d.get("items") or []:
     pid=str(p.get("player_id") or "").strip()
     if not pid:continue
-    row={"competition":LEAGUES[parts[1]],"season":SEASON,"tm_player_id":pid,
+    row={"competition":"Italy Serie A","season":SEASON,"tm_player_id":pid,
       "name":p.get("name"),"dob":p.get("date_of_birth"),"nationalities":p.get("nationalities") or [],
       "position":p.get("position"),"club":d.get("club"),"tm_joined":p.get("joined")}
     k=(pid,row["competition"],SEASON,row["club"])
-    if k not in done:rows.append(row)
+    if k in done or k in seen:continue
+    seen.add(k);rows.append(row)
  return rows,done
 class Collector:
  def __init__(self,key):self.key=key;self.calls=0;self.consecutive_429=0;self.types=Counter();self.candidates=Counter()
@@ -216,12 +221,12 @@ def main():
   if c.consecutive_429>=8:break
  counts=Counter(x["status"] for x in out)
  bycomp={}
- for league in LEAGUES.values():
+ for league in ["Italy Serie A"]:
   items=[x for x in out if x["competition"]==league]
   bycomp[league]={"rows":len(items),"date_candidates":sum(bool(x["arrival_date"]) for x in items),
     "null_or_review":sum(not x["arrival_date"] for x in items)}
- report={"scope":{"season":SEASON,"competitions":list(LEAGUES.values()),"missing_roster_rows":len(rows),
-   "unique_players_to_query":len(byid),"previously_processed_rows_excluded":0,"full_recollection":True,"window_classification":"provisional_official_registration_windows; exceptions_manual_review"},
+ report={"scope":{"season":SEASON,"competitions":["Italy Serie A"],"missing_roster_rows":len(rows),
+   "unique_players_to_query":len(byid),"previously_processed_rows_excluded":len(previous),"full_recollection":False,"recollection_mode":"ITALY_ONLY_UNPROCESSED","window_classification":"provisional_official_registration_windows; exceptions_manual_review"},
   "credential_source":"BZZOIRO_API_KEY_5 only","read_only":True,"database_writes":False,"training":False,"odds":False,
   "transfer_type_interpretation":"raw codes only; meanings not assumed","results":out,
   "summary":{"rows_expected":len(rows),"rows_processed":len(out),"complete":len(out)==len(rows) and c.consecutive_429<8,
