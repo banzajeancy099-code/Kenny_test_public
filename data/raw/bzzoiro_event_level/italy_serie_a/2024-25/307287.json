@@ -1,0 +1,1494 @@
+{
+  "collection_status": "experimental_raw_capture",
+  "source": "Bzzoiro Football API v2",
+  "event_id": 307287,
+  "season": "2024-25",
+  "collected_at_utc": "2026-12-24T20:24:27.564401+00:00",
+  "fixture": {
+    "id": 307287,
+    "league_id": 4,
+    "season_id": 357,
+    "home_team_id": 62,
+    "home_team": "SSC Napoli",
+    "away_team_id": 66,
+    "away_team": "Bologna",
+    "home_coach_id": 483,
+    "away_coach_id": 457,
+    "home_coach": {
+      "id": 483,
+      "name": "Massimiliano Allegri",
+      "short_name": "M. Allegri",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "4-3-3",
+      "pressing_intensity": 0.38,
+      "defensive_line": "mid",
+      "top_styles": [
+        "tiki_taka",
+        "false_9"
+      ]
+    },
+    "away_coach": {
+      "id": 457,
+      "name": "Raffaele Palladino",
+      "short_name": "R. Palladino",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-4-3",
+      "pressing_intensity": 0.564,
+      "defensive_line": "mid",
+      "top_styles": [
+        "tiki_taka",
+        "false_9"
+      ]
+    },
+    "referee_id": 2414,
+    "venue_id": 62,
+    "event_date": "2024-08-25T18:45:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 2,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 2",
+    "period": "",
+    "current_minute": 96,
+    "period_started_at": null,
+    "home_score": 3,
+    "away_score": 0,
+    "home_score_ht": 1,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "incidents": {
+    "event_id": 307287,
+    "incidents": [
+      {
+        "text": "FT",
+        "type": "period",
+        "minute": 90,
+        "is_live": false,
+        "away_score": 0,
+        "home_score": 3
+      },
+      {
+        "type": "goal",
+        "assist": "D. Neres",
+        "minute": 90,
+        "player": "G. Simeone",
+        "is_home": true,
+        "sequence": [
+          {
+            "end": {
+              "x": 52.7,
+              "y": 44.3
+            },
+            "pid": 4080,
+            "pos": {
+              "x": 57.2,
+              "y": 52.7
+            },
+            "event": "pass",
+            "player": "G. Simeone"
+          },
+          {
+            "end": {
+              "x": 64.1,
+              "y": 52.5
+            },
+            "pid": 1087,
+            "pos": {
+              "x": 53.2,
+              "y": 44.6
+            },
+            "event": "pass",
+            "player": "S. Lobotka"
+          },
+          {
+            "end": {
+              "x": 72.9,
+              "y": 39.5
+            },
+            "pid": 4080,
+            "pos": {
+              "x": 65.4,
+              "y": 50.4
+            },
+            "event": "pass",
+            "player": "G. Simeone"
+          },
+          {
+            "end": {
+              "x": 89.3,
+              "y": 34.9
+            },
+            "pid": 2252,
+            "pos": {
+              "x": 78,
+              "y": 39.2
+            },
+            "event": "pass",
+            "player": "K. Kvaratskhelia"
+          },
+          {
+            "end": {
+              "x": 93,
+              "y": 49
+            },
+            "pid": 1090,
+            "pos": {
+              "x": 98.3,
+              "y": 34.5
+            },
+            "event": "pass",
+            "assist": true,
+            "player": "D. Neres"
+          },
+          {
+            "gk": {
+              "x": 97.8,
+              "y": 46.9
+            },
+            "gm": {
+              "x": 48.92,
+              "y": 85.17
+            },
+            "pid": 4080,
+            "pos": {
+              "x": 92.9,
+              "y": 48.1
+            },
+            "body": "right-foot",
+            "event": "goal",
+            "player": "G. Simeone"
+          }
+        ],
+        "goal_type": "regular",
+        "player_id": 4080,
+        "added_time": 4,
+        "away_score": 0,
+        "home_score": 3
+      },
+      {
+        "type": "injuryTime",
+        "length": 6,
+        "minute": 90
+      },
+      {
+        "type": "substitution",
+        "minute": 88,
+        "is_home": true,
+        "player_in": "D. Neres",
+        "added_time": null,
+        "player_out": "M. Politano",
+        "player_in_id": 1090,
+        "player_out_id": 1093
+      },
+      {
+        "type": "substitution",
+        "minute": 84,
+        "is_home": true,
+        "player_in": "G. Simeone",
+        "added_time": null,
+        "player_out": "G. Raspadori",
+        "player_in_id": 4080,
+        "player_out_id": 782
+      },
+      {
+        "type": "substitution",
+        "minute": 80,
+        "is_home": false,
+        "player_in": "G. Fabbian",
+        "added_time": null,
+        "player_out": "M. Aebischer",
+        "player_in_id": 968,
+        "player_out_id": 1660
+      },
+      {
+        "type": "substitution",
+        "minute": 77,
+        "is_home": true,
+        "player_in": "L. Spinazzola",
+        "added_time": null,
+        "player_out": "P. Mazzocchi",
+        "player_in_id": 1099,
+        "player_out_id": 1101
+      },
+      {
+        "type": "goal",
+        "assist": "A. Rrahmani",
+        "minute": 75,
+        "player": "K. Kvaratskhelia",
+        "is_home": true,
+        "sequence": [
+          {
+            "end": {
+              "x": 56.1,
+              "y": 55
+            },
+            "pid": 1084,
+            "pos": {
+              "x": 34.9,
+              "y": 56.8
+            },
+            "event": "pass",
+            "assist": true,
+            "player": "A. Rrahmani"
+          },
+          {
+            "pid": 2252,
+            "pos": {
+              "x": 56.1,
+              "y": 55
+            },
+            "body": "left-foot",
+            "event": "ball-movement",
+            "player": "K. Kvaratskhelia"
+          },
+          {
+            "gk": {
+              "x": 95.8,
+              "y": 51.8
+            },
+            "gm": {
+              "x": 32.26,
+              "y": 89.5
+            },
+            "pid": 2252,
+            "pos": {
+              "x": 79.9,
+              "y": 61.1
+            },
+            "body": "left-foot",
+            "event": "goal",
+            "player": "K. Kvaratskhelia"
+          }
+        ],
+        "goal_type": "regular",
+        "player_id": 2252,
+        "added_time": null,
+        "away_score": 0,
+        "home_score": 2
+      },
+      {
+        "type": "substitution",
+        "minute": 63,
+        "is_home": false,
+        "player_in": "J. Miranda",
+        "added_time": null,
+        "player_out": "C. Lykogiannīs",
+        "player_in_id": 950,
+        "player_out_id": 964
+      },
+      {
+        "type": "substitution",
+        "minute": 63,
+        "is_home": false,
+        "player_in": "J. Odgaard",
+        "added_time": null,
+        "player_out": "R. Orsolini",
+        "player_in_id": 954,
+        "player_out_id": 953
+      },
+      {
+        "type": "substitution",
+        "minute": 63,
+        "is_home": false,
+        "player_in": "J. Karlsson",
+        "added_time": null,
+        "player_out": "D. Ndoye",
+        "player_in_id": 4816,
+        "player_out_id": 551
+      },
+      {
+        "type": "card",
+        "minute": 56,
+        "player": "A. Rrahmani",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 1084,
+        "added_time": null
+      },
+      {
+        "type": "card",
+        "minute": 50,
+        "player": "S. Posch",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 2832,
+        "added_time": null
+      },
+      {
+        "type": "card",
+        "minute": 49,
+        "player": "J. Lucumí",
+        "reason": "Handball",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 949,
+        "added_time": null
+      },
+      {
+        "text": "HT",
+        "type": "period",
+        "minute": 45,
+        "is_live": false,
+        "away_score": 0,
+        "home_score": 1
+      },
+      {
+        "type": "goal",
+        "assist": "K. Kvaratskhelia",
+        "minute": 45,
+        "player": "G. Di Lorenzo",
+        "is_home": true,
+        "sequence": [
+          {
+            "end": {
+              "x": 77.9,
+              "y": 3.7
+            },
+            "pid": 1086,
+            "pos": {
+              "x": 58.6,
+              "y": 3.1
+            },
+            "event": "pass",
+            "player": "G. Di Lorenzo"
+          },
+          {
+            "end": {
+              "x": 76.1,
+              "y": 45.1
+            },
+            "pid": 1093,
+            "pos": {
+              "x": 77.9,
+              "y": 3.7
+            },
+            "event": "ball-movement",
+            "player": "M. Politano"
+          },
+          {
+            "end": {
+              "x": 76.1,
+              "y": 45.1
+            },
+            "pid": 1093,
+            "pos": {
+              "x": 79.8,
+              "y": 26.1
+            },
+            "event": "pass",
+            "player": "M. Politano"
+          },
+          {
+            "end": {
+              "x": 92.1,
+              "y": 43.9
+            },
+            "pid": 2252,
+            "pos": {
+              "x": 76.5,
+              "y": 45.4
+            },
+            "event": "pass",
+            "assist": true,
+            "player": "K. Kvaratskhelia"
+          },
+          {
+            "gk": {
+              "x": 95.9,
+              "y": 46.6
+            },
+            "gm": {
+              "x": 26.88,
+              "y": 68.33
+            },
+            "pid": 1086,
+            "pos": {
+              "x": 93.2,
+              "y": 45.7
+            },
+            "body": "left-foot",
+            "event": "goal",
+            "player": "G. Di Lorenzo"
+          }
+        ],
+        "goal_type": "regular",
+        "player_id": 1086,
+        "added_time": 2,
+        "away_score": 0,
+        "home_score": 1
+      },
+      {
+        "type": "injuryTime",
+        "length": 4,
+        "minute": 45
+      },
+      {
+        "type": "card",
+        "minute": 43,
+        "player": "P. Mazzocchi",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 1101,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 19,
+        "is_home": false,
+        "player_in": "J. Lucumí",
+        "added_time": null,
+        "player_out": "M. Erlić",
+        "player_in_id": 949,
+        "player_out_id": 3243
+      }
+    ]
+  },
+  "commentary": {
+    "event_id": 307287,
+    "status": "finished",
+    "has_play_by_play": false,
+    "commentary": [
+      {
+        "id": "275ba4d537711c8f",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Kick-off: SSC Napoli vs Bologna.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "237fd9281b3da064",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 782,
+          "name": "G. Raspadori"
+        },
+        "related_player": null,
+        "text": "Attempt missed. G. Raspadori (SSC Napoli), right-footed shot on the counter. xG 0.10.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "4b2520c2642e6b55",
+        "period": 1,
+        "minute": 5,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 782,
+          "name": "G. Raspadori"
+        },
+        "related_player": null,
+        "text": "Attempt saved. G. Raspadori (SSC Napoli), right-footed shot. xG 0.10.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "417ee5a9b94a0bc9",
+        "period": 1,
+        "minute": 17,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 2252,
+          "name": "K. Kvaratskhelia"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. K. Kvaratskhelia (SSC Napoli), right-footed shot from a corner. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "e2175aecb11e8fb3",
+        "period": 1,
+        "minute": 19,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 3243,
+          "name": "M. Erlić"
+        },
+        "related_player": {
+          "id": 949,
+          "name": "J. Lucumí"
+        },
+        "text": "Substitution, Bologna: J. Lucumí comes on for M. Erlić.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "c8a933aadd16f4ac",
+        "period": 1,
+        "minute": 22,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 1093,
+          "name": "M. Politano"
+        },
+        "related_player": null,
+        "text": "Attempt saved. M. Politano (SSC Napoli), left-footed shot. xG 0.10.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "5fa5449f7aa78b5a",
+        "period": 1,
+        "minute": 28,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 952,
+          "name": "N. Moro"
+        },
+        "related_player": null,
+        "text": "Attempt missed. N. Moro (Bologna), right-footed shot from a corner. xG 0.01.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "179cd5feaa071461",
+        "period": 1,
+        "minute": 30,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 956,
+          "name": "S. Castro"
+        },
+        "related_player": null,
+        "text": "Attempt saved. S. Castro (Bologna), left-footed shot. xG 0.41.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "5c66904d4768f9f5",
+        "period": 1,
+        "minute": 40,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1101,
+          "name": "P. Mazzocchi"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. P. Mazzocchi (SSC Napoli), left-footed shot. xG 0.09.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "e54acc17fb5e8c2e",
+        "period": 1,
+        "minute": 42,
+        "added_time": null,
+        "second": null,
+        "type": "shot_post",
+        "team": "home",
+        "player": {
+          "id": 2252,
+          "name": "K. Kvaratskhelia"
+        },
+        "related_player": null,
+        "text": "Off the woodwork! K. Kvaratskhelia (SSC Napoli), header. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ebd75b03410fae90",
+        "period": 1,
+        "minute": 43,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 1101,
+          "name": "P. Mazzocchi"
+        },
+        "related_player": null,
+        "text": "Yellow card for P. Mazzocchi (SSC Napoli) for foul.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "5591af9b8bbd1ddb",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1093,
+          "name": "M. Politano"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. M. Politano (SSC Napoli), left-footed shot. xG 0.13.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ffddcfd30f870d8a",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "4 minutes of added time.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "611c4e2e23612586",
+        "period": 1,
+        "minute": 45,
+        "added_time": 2,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 1086,
+          "name": "G. Di Lorenzo"
+        },
+        "related_player": {
+          "id": 2252,
+          "name": "K. Kvaratskhelia"
+        },
+        "text": "Goal! SSC Napoli 1-0 Bologna. G. Di Lorenzo (SSC Napoli) scores, assisted by K. Kvaratskhelia.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "8f22f83fcdb42d35",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Half-time. SSC Napoli 1-0 Bologna.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f4fc89adb0ae903e",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "The second half is under way.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "af5cbfea7c2dc528",
+        "period": 2,
+        "minute": 48,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 1660,
+          "name": "M. Aebischer"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Aebischer (Bologna), right-footed shot. xG 0.05.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "73294fdc495617d4",
+        "period": 2,
+        "minute": 49,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 949,
+          "name": "J. Lucumí"
+        },
+        "related_player": null,
+        "text": "Yellow card for J. Lucumí (Bologna) for handball.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "189f0ea045e0df8f",
+        "period": 2,
+        "minute": 50,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 2832,
+          "name": "S. Posch"
+        },
+        "related_player": null,
+        "text": "Yellow card for S. Posch (Bologna) for foul.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "852e98bce383941e",
+        "period": 2,
+        "minute": 52,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 953,
+          "name": "R. Orsolini"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. R. Orsolini (Bologna), left-footed shot from a corner. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "7a97868252e1dce4",
+        "period": 2,
+        "minute": 52,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 551,
+          "name": "D. Ndoye"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. D. Ndoye (Bologna), left-footed shot. xG 0.03.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "443643fc4bf5cbb3",
+        "period": 2,
+        "minute": 55,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1093,
+          "name": "M. Politano"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. M. Politano (SSC Napoli), left-footed shot. xG 0.06.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ed9fae5ab48856df",
+        "period": 2,
+        "minute": 56,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 1084,
+          "name": "A. Rrahmani"
+        },
+        "related_player": null,
+        "text": "Yellow card for A. Rrahmani (SSC Napoli) for foul.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "a8bb5ed055943414",
+        "period": 2,
+        "minute": 58,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 782,
+          "name": "G. Raspadori"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. G. Raspadori (SSC Napoli), right-footed shot. xG 0.06.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8e549c28e987aa2d",
+        "period": 2,
+        "minute": 59,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1093,
+          "name": "M. Politano"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Politano (SSC Napoli), left-footed shot. xG 0.14.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "acd357ab1fc90bef",
+        "period": 2,
+        "minute": 63,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 964,
+          "name": "C. Lykogiannīs"
+        },
+        "related_player": {
+          "id": 950,
+          "name": "J. Miranda"
+        },
+        "text": "Substitution, Bologna: J. Miranda comes on for C. Lykogiannīs.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "2cde09f43139c77b",
+        "period": 2,
+        "minute": 63,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 953,
+          "name": "R. Orsolini"
+        },
+        "related_player": {
+          "id": 954,
+          "name": "J. Odgaard"
+        },
+        "text": "Substitution, Bologna: J. Odgaard comes on for R. Orsolini.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "394f5e47ef54e54d",
+        "period": 2,
+        "minute": 63,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 551,
+          "name": "D. Ndoye"
+        },
+        "related_player": {
+          "id": 4816,
+          "name": "J. Karlsson"
+        },
+        "text": "Substitution, Bologna: J. Karlsson comes on for D. Ndoye.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d110fe52123d1d4c",
+        "period": 2,
+        "minute": 68,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 950,
+          "name": "J. Miranda"
+        },
+        "related_player": null,
+        "text": "Attempt saved. J. Miranda (Bologna), left-footed shot. xG 0.03.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "bf4a6b77eb6ff840",
+        "period": 2,
+        "minute": 75,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 2252,
+          "name": "K. Kvaratskhelia"
+        },
+        "related_player": {
+          "id": 1084,
+          "name": "A. Rrahmani"
+        },
+        "text": "Goal! SSC Napoli 2-0 Bologna. K. Kvaratskhelia (SSC Napoli) scores, assisted by A. Rrahmani.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "23843368a29c7867",
+        "period": 2,
+        "minute": 77,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1101,
+          "name": "P. Mazzocchi"
+        },
+        "related_player": {
+          "id": 1099,
+          "name": "L. Spinazzola"
+        },
+        "text": "Substitution, SSC Napoli: L. Spinazzola comes on for P. Mazzocchi.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "4204377fcddc00d9",
+        "period": 2,
+        "minute": 78,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1093,
+          "name": "M. Politano"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. M. Politano (SSC Napoli), left-footed shot. xG 0.06.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "7e0ee43d8c46152a",
+        "period": 2,
+        "minute": 79,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1084,
+          "name": "A. Rrahmani"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Rrahmani (SSC Napoli), header from a corner. xG 0.10.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "6c748c6ebd15549b",
+        "period": 2,
+        "minute": 80,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1660,
+          "name": "M. Aebischer"
+        },
+        "related_player": {
+          "id": 968,
+          "name": "G. Fabbian"
+        },
+        "text": "Substitution, Bologna: G. Fabbian comes on for M. Aebischer.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "723629de434f0172",
+        "period": 2,
+        "minute": 81,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 968,
+          "name": "G. Fabbian"
+        },
+        "related_player": null,
+        "text": "Attempt missed. G. Fabbian (Bologna), header. xG 0.05.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d2a9d8ef194f19f8",
+        "period": 2,
+        "minute": 84,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 782,
+          "name": "G. Raspadori"
+        },
+        "related_player": {
+          "id": 4080,
+          "name": "G. Simeone"
+        },
+        "text": "Substitution, SSC Napoli: G. Simeone comes on for G. Raspadori.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "5c2e3ab6b3c6eb1b",
+        "period": 2,
+        "minute": 88,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1093,
+          "name": "M. Politano"
+        },
+        "related_player": {
+          "id": 1090,
+          "name": "D. Neres"
+        },
+        "text": "Substitution, SSC Napoli: D. Neres comes on for M. Politano.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d48cecdd027b4953",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "6 minutes of added time.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "9c5bfca61878661b",
+        "period": 2,
+        "minute": 90,
+        "added_time": 2,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1099,
+          "name": "L. Spinazzola"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. L. Spinazzola (SSC Napoli), right-footed shot. xG 0.04.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f440402ebfd83628",
+        "period": 2,
+        "minute": 90,
+        "added_time": 3,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 956,
+          "name": "S. Castro"
+        },
+        "related_player": null,
+        "text": "Attempt missed. S. Castro (Bologna), right-footed shot. xG 0.04.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "5dda26a6414d6fb2",
+        "period": 2,
+        "minute": 90,
+        "added_time": 4,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 4080,
+          "name": "G. Simeone"
+        },
+        "related_player": {
+          "id": null,
+          "name": "D. Neres"
+        },
+        "text": "Goal! SSC Napoli 3-0 Bologna. G. Simeone (SSC Napoli) scores, assisted by D. Neres.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "ca4c3daa465d6603",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Full-time. SSC Napoli 3-0 Bologna.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": true
+      }
+    ]
+  },
+  "heatmaps": {
+    "event_id": 307287,
+    "count": 0,
+    "heatmaps": []
+  },
+  "availability": {
+    "event_id": 307287,
+    "status": "finished",
+    "lineup_status": "confirmed",
+    "available": {
+      "stats": true,
+      "lineups": true,
+      "incidents": true,
+      "shotmap": true,
+      "xg": true,
+      "momentum": true,
+      "average_positions": true,
+      "player_stats": true,
+      "prediction": false,
+      "broadcasts": false
+    },
+    "stat_keys": [
+      "accurate_passes",
+      "aerial_duels",
+      "ball_possession",
+      "big_chances",
+      "big_chances_missed",
+      "big_chances_scored",
+      "blocked_shots",
+      "clearances",
+      "corner_kicks",
+      "crosses",
+      "dispossessed",
+      "distance_covered_by_outfield_players",
+      "dribbles",
+      "duels",
+      "expected_goals",
+      "expected_goals_on_target",
+      "final_third_entries",
+      "final_third_phase",
+      "fouled_in_final_third",
+      "fouls",
+      "free_kicks",
+      "goal_kicks",
+      "goalkeeper_saves",
+      "goals_prevented",
+      "ground_duels",
+      "high_claims",
+      "high_speed_running",
+      "hit_woodwork",
+      "interceptions",
+      "long_balls",
+      "number_of_sprints",
+      "offsides",
+      "pass_accuracy_pct",
+      "passes",
+      "punches",
+      "recoveries",
+      "red_cards",
+      "shots_inside_box",
+      "shots_off_target",
+      "shots_on_target",
+      "shots_outside_box",
+      "sprinting",
+      "tackles",
+      "tackles_won",
+      "through_balls",
+      "throw_ins",
+      "total_saves",
+      "total_shots",
+      "total_tackles",
+      "touches_in_penalty_area",
+      "xg",
+      "yellow_cards"
+    ]
+  },
+  "route_status": {
+    "incidents": "http_ok",
+    "commentary": "http_ok",
+    "heatmaps": "http_ok",
+    "availability": "http_ok"
+  },
+  "event_detail": {
+    "id": 307287,
+    "league_id": 4,
+    "season_id": 357,
+    "home_team_id": 62,
+    "home_team": "SSC Napoli",
+    "away_team_id": 66,
+    "away_team": "Bologna",
+    "home_coach_id": 483,
+    "away_coach_id": 457,
+    "home_coach": {
+      "id": 483,
+      "name": "Massimiliano Allegri",
+      "short_name": "M. Allegri",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "4-3-3",
+      "pressing_intensity": 0.38,
+      "defensive_line": "mid",
+      "top_styles": [
+        "tiki_taka",
+        "false_9"
+      ]
+    },
+    "away_coach": {
+      "id": 457,
+      "name": "Raffaele Palladino",
+      "short_name": "R. Palladino",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-4-3",
+      "pressing_intensity": 0.564,
+      "defensive_line": "mid",
+      "top_styles": [
+        "tiki_taka",
+        "false_9"
+      ]
+    },
+    "referee_id": 2414,
+    "venue_id": 62,
+    "event_date": "2024-08-25T18:45:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 2,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 2",
+    "period": "",
+    "current_minute": 96,
+    "period_started_at": null,
+    "home_score": 3,
+    "away_score": 0,
+    "home_score_ht": 1,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "websocket_plus": false,
+  "live_websocket": false,
+  "data_quality_note": "Incidents/commentary are event timelines. Heatmaps are player touch coordinates only. They must not be interpreted as pass or ball-recovery action coordinates."
+}

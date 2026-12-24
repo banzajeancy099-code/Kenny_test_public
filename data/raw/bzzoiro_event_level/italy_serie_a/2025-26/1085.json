@@ -1,0 +1,1423 @@
+{
+  "collection_status": "experimental_raw_capture",
+  "source": "Bzzoiro Football API v2",
+  "event_id": 1085,
+  "season": "2025-26",
+  "collected_at_utc": "2026-12-24T20:24:55.798294+00:00",
+  "fixture": {
+    "id": 1085,
+    "league_id": 4,
+    "season_id": 358,
+    "home_team_id": 62,
+    "home_team": "SSC Napoli",
+    "away_team_id": 67,
+    "away_team": "Cagliari",
+    "home_coach_id": 482,
+    "away_coach_id": 236,
+    "home_coach": {
+      "id": 482,
+      "name": "Antonio Conte",
+      "short_name": "A. Conte",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-4-2-1",
+      "pressing_intensity": 0.328,
+      "defensive_line": "high",
+      "top_styles": [
+        "ball_dominant",
+        "tiki_taka"
+      ]
+    },
+    "away_coach": {
+      "id": 236,
+      "name": "Fabio Pisacane",
+      "short_name": "F. Pisacane",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-5-2",
+      "pressing_intensity": 0.354,
+      "defensive_line": "mid",
+      "top_styles": [
+        "park_the_bus",
+        "terrorist_fb"
+      ]
+    },
+    "referee_id": 1847,
+    "venue_id": 62,
+    "event_date": "2025-08-30T18:45:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 2,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 2",
+    "period": "",
+    "current_minute": 95,
+    "period_started_at": null,
+    "home_score": 1,
+    "away_score": 0,
+    "home_score_ht": 0,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "incidents": {
+    "event_id": 1085,
+    "incidents": [
+      {
+        "text": "FT",
+        "type": "period",
+        "minute": 90,
+        "is_live": false,
+        "away_score": 0,
+        "home_score": 1
+      },
+      {
+        "type": "goal",
+        "assist": "A. Buongiorno",
+        "minute": 90,
+        "player": "F. Anguissa",
+        "is_home": true,
+        "sequence": [
+          {
+            "end": {
+              "x": 86.9,
+              "y": 80.3
+            },
+            "pid": 1087,
+            "pos": {
+              "x": 74.3,
+              "y": 72
+            },
+            "event": "pass",
+            "player": "S. Lobotka"
+          },
+          {
+            "end": {
+              "x": 86.4,
+              "y": 43
+            },
+            "pid": 1085,
+            "pos": {
+              "x": 87.1,
+              "y": 80.3
+            },
+            "event": "cross",
+            "assist": true,
+            "player": "A. Buongiorno"
+          },
+          {
+            "gk": {
+              "x": 98.8,
+              "y": 50.9
+            },
+            "gm": {
+              "x": 55.38,
+              "y": 95.83
+            },
+            "pid": 4034,
+            "pos": {
+              "x": 89.5,
+              "y": 46.6
+            },
+            "body": "right-foot",
+            "event": "goal",
+            "player": "F. Anguissa"
+          }
+        ],
+        "goal_type": "regular",
+        "player_id": 4034,
+        "added_time": 5,
+        "away_score": 0,
+        "home_score": 1
+      },
+      {
+        "type": "injuryTime",
+        "length": 5,
+        "minute": 90
+      },
+      {
+        "type": "substitution",
+        "minute": 83,
+        "is_home": false,
+        "player_in": "R. Idrissi",
+        "added_time": null,
+        "player_out": "M. Folorunsho",
+        "player_in_id": 2210,
+        "player_out_id": 2205
+      },
+      {
+        "type": "substitution",
+        "minute": 83,
+        "is_home": false,
+        "player_in": "A. D. Pardo",
+        "added_time": null,
+        "player_out": "M. Palestra",
+        "player_in_id": 2219,
+        "player_out_id": 2202
+      },
+      {
+        "type": "substitution",
+        "minute": 81,
+        "is_home": true,
+        "player_in": "N. Lang",
+        "added_time": null,
+        "player_out": "K. De Bruyne",
+        "player_in_id": 1092,
+        "player_out_id": 4374
+      },
+      {
+        "type": "substitution",
+        "minute": 80,
+        "is_home": true,
+        "player_in": "M. Olivera",
+        "added_time": null,
+        "player_out": "L. Spinazzola",
+        "player_in_id": 1089,
+        "player_out_id": 1099
+      },
+      {
+        "type": "substitution",
+        "minute": 75,
+        "is_home": true,
+        "player_in": "G. Ambrosino",
+        "added_time": null,
+        "player_out": "L. Lucca",
+        "player_in_id": 1102,
+        "player_out_id": 1095
+      },
+      {
+        "type": "substitution",
+        "minute": 69,
+        "is_home": true,
+        "player_in": "A. Buongiorno",
+        "added_time": null,
+        "player_out": "J. Jesus",
+        "player_in_id": 1085,
+        "player_out_id": 1100
+      },
+      {
+        "type": "card",
+        "minute": 67,
+        "player": "J. Jesus",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 1100,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 66,
+        "is_home": false,
+        "player_in": "G. Borrelli",
+        "added_time": null,
+        "player_out": "S. Esposito",
+        "player_in_id": 2207,
+        "player_out_id": 2208
+      },
+      {
+        "type": "substitution",
+        "minute": 65,
+        "is_home": false,
+        "player_in": "G. Gaetano",
+        "added_time": null,
+        "player_out": "M. Prati",
+        "player_in_id": 2212,
+        "player_out_id": 2209
+      },
+      {
+        "type": "substitution",
+        "minute": 58,
+        "is_home": false,
+        "player_in": "Z. Luvumbo",
+        "added_time": null,
+        "player_out": "G. Zappa",
+        "player_in_id": 2221,
+        "player_out_id": 2199
+      },
+      {
+        "type": "card",
+        "minute": 52,
+        "player": "K. De Bruyne",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 4374,
+        "added_time": null
+      },
+      {
+        "text": "HT",
+        "type": "period",
+        "minute": 45,
+        "is_live": false,
+        "away_score": 0,
+        "home_score": 0
+      },
+      {
+        "type": "injuryTime",
+        "length": 1,
+        "minute": 45
+      },
+      {
+        "type": "card",
+        "minute": 5,
+        "player": "G. Zappa",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 2199,
+        "added_time": null
+      }
+    ]
+  },
+  "commentary": {
+    "event_id": 1085,
+    "status": "finished",
+    "has_play_by_play": false,
+    "commentary": [
+      {
+        "id": "275ba4d537711c8f",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Kick-off: SSC Napoli vs Cagliari.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "9c3ab754c108ab64",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 2209,
+          "name": "M. Prati"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Prati (Cagliari), left-footed shot. xG 0.01.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "cb92ec70113719dd",
+        "period": 1,
+        "minute": 5,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 2199,
+          "name": "G. Zappa"
+        },
+        "related_player": null,
+        "text": "Yellow card for G. Zappa (Cagliari).",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "2e59629c671c6489",
+        "period": 1,
+        "minute": 29,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 4034,
+          "name": "F. Anguissa"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. F. Anguissa (SSC Napoli), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "6a07e109d9b51029",
+        "period": 1,
+        "minute": 30,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1088,
+          "name": "S. McTominay"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. S. McTominay (SSC Napoli), left-footed shot. xG 0.06.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "e00e960d78567be9",
+        "period": 1,
+        "minute": 37,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 2206,
+          "name": "A. Obert"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Obert (Cagliari), left-footed shot on the counter. xG 0.05.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "14ac4f55bdd83531",
+        "period": 1,
+        "minute": 38,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 2208,
+          "name": "S. Esposito"
+        },
+        "related_player": null,
+        "text": "Attempt missed. S. Esposito (Cagliari), right-footed shot on the counter. xG 0.01.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "a4b7aa4c188753e3",
+        "period": 1,
+        "minute": 39,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 4374,
+          "name": "K. De Bruyne"
+        },
+        "related_player": null,
+        "text": "Attempt missed. K. De Bruyne (SSC Napoli), right-footed shot. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "7c94bc2e207ee055",
+        "period": 1,
+        "minute": 40,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1095,
+          "name": "L. Lucca"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. L. Lucca (SSC Napoli), right-footed shot. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "38607cef50fc54ed",
+        "period": 1,
+        "minute": 41,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 2209,
+          "name": "M. Prati"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Prati (Cagliari), header. xG 0.13.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "01e5e0fe13824a72",
+        "period": 1,
+        "minute": 42,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 2205,
+          "name": "M. Folorunsho"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Folorunsho (Cagliari), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "9da61625af1853d2",
+        "period": 1,
+        "minute": 43,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 1095,
+          "name": "L. Lucca"
+        },
+        "related_player": null,
+        "text": "Attempt saved. L. Lucca (SSC Napoli), right-footed shot. xG 0.07.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "2dcf3d02673f8131",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 1088,
+          "name": "S. McTominay"
+        },
+        "related_player": null,
+        "text": "Attempt saved. S. McTominay (SSC Napoli), right-footed shot. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ffddcfd30f870d8a",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "1 minute of added time.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8f22f83fcdb42d35",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Half-time. SSC Napoli 0-0 Cagliari.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f4fc89adb0ae903e",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "The second half is under way.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "87ac66e7d20573e4",
+        "period": 2,
+        "minute": 48,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1088,
+          "name": "S. McTominay"
+        },
+        "related_player": null,
+        "text": "Attempt missed. S. McTominay (SSC Napoli), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "557fc9aa85a27841",
+        "period": 2,
+        "minute": 51,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 4034,
+          "name": "F. Anguissa"
+        },
+        "related_player": null,
+        "text": "Attempt saved. F. Anguissa (SSC Napoli), right-footed shot. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "bf8b9c2feed11081",
+        "period": 2,
+        "minute": 52,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 4374,
+          "name": "K. De Bruyne"
+        },
+        "related_player": null,
+        "text": "Yellow card for K. De Bruyne (SSC Napoli).",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "3ab3f7d2bee6fa80",
+        "period": 2,
+        "minute": 57,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1084,
+          "name": "A. Rrahmani"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. A. Rrahmani (SSC Napoli), right-footed shot from a corner. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "62e7129256d9054a",
+        "period": 2,
+        "minute": 57,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1100,
+          "name": "J. Jesus"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. J. Jesus (SSC Napoli), header from a corner. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "efb801ef4fe2390a",
+        "period": 2,
+        "minute": 58,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2199,
+          "name": "G. Zappa"
+        },
+        "related_player": {
+          "id": 2221,
+          "name": "Z. Luvumbo"
+        },
+        "text": "Substitution, Cagliari: Z. Luvumbo comes on for G. Zappa.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "1ab1665c53db535e",
+        "period": 2,
+        "minute": 60,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1093,
+          "name": "M. Politano"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Politano (SSC Napoli), right-footed shot from a corner. xG 0.01.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "2f3be0b786bb1126",
+        "period": 2,
+        "minute": 60,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1093,
+          "name": "M. Politano"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Politano (SSC Napoli), left-footed shot from a corner. xG 0.01.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "054e2a70463b34b4",
+        "period": 2,
+        "minute": 60,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 1099,
+          "name": "L. Spinazzola"
+        },
+        "related_player": null,
+        "text": "Attempt saved. L. Spinazzola (SSC Napoli), right-footed shot. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "76070d25c50a944c",
+        "period": 2,
+        "minute": 61,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 2221,
+          "name": "Z. Luvumbo"
+        },
+        "related_player": null,
+        "text": "Attempt missed. Z. Luvumbo (Cagliari), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "4b7e6b2021f9a377",
+        "period": 2,
+        "minute": 65,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2209,
+          "name": "M. Prati"
+        },
+        "related_player": {
+          "id": 2212,
+          "name": "G. Gaetano"
+        },
+        "text": "Substitution, Cagliari: G. Gaetano comes on for M. Prati.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "803394818dee9fd7",
+        "period": 2,
+        "minute": 66,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2208,
+          "name": "S. Esposito"
+        },
+        "related_player": {
+          "id": 2207,
+          "name": "G. Borrelli"
+        },
+        "text": "Substitution, Cagliari: G. Borrelli comes on for S. Esposito.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d6b44ca6d2a5d9a9",
+        "period": 2,
+        "minute": 67,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 1100,
+          "name": "J. Jesus"
+        },
+        "related_player": null,
+        "text": "Yellow card for J. Jesus (SSC Napoli).",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "024630356e3ade0a",
+        "period": 2,
+        "minute": 69,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1100,
+          "name": "J. Jesus"
+        },
+        "related_player": {
+          "id": 1085,
+          "name": "A. Buongiorno"
+        },
+        "text": "Substitution, SSC Napoli: A. Buongiorno comes on for J. Jesus.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "9aa0c814b29db939",
+        "period": 2,
+        "minute": 69,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1093,
+          "name": "M. Politano"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Politano (SSC Napoli), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "6ec35ba07cfc28b1",
+        "period": 2,
+        "minute": 74,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 2205,
+          "name": "M. Folorunsho"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Folorunsho (Cagliari), left-footed shot. xG 0.23.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "c58a65db6cda0212",
+        "period": 2,
+        "minute": 75,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1095,
+          "name": "L. Lucca"
+        },
+        "related_player": {
+          "id": 1102,
+          "name": "G. Ambrosino"
+        },
+        "text": "Substitution, SSC Napoli: G. Ambrosino comes on for L. Lucca.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ec3ecd7c9c6e22ee",
+        "period": 2,
+        "minute": 80,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1099,
+          "name": "L. Spinazzola"
+        },
+        "related_player": {
+          "id": 1089,
+          "name": "M. Olivera"
+        },
+        "text": "Substitution, SSC Napoli: M. Olivera comes on for L. Spinazzola.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "61277426b5b93c90",
+        "period": 2,
+        "minute": 80,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1085,
+          "name": "A. Buongiorno"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Buongiorno (SSC Napoli), header from a corner. xG 0.49.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "0a40f542931e86a8",
+        "period": 2,
+        "minute": 81,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 4374,
+          "name": "K. De Bruyne"
+        },
+        "related_player": {
+          "id": 1092,
+          "name": "N. Lang"
+        },
+        "text": "Substitution, SSC Napoli: N. Lang comes on for K. De Bruyne.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8d9c0a0f7a51e4d0",
+        "period": 2,
+        "minute": 81,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1092,
+          "name": "N. Lang"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. N. Lang (SSC Napoli), right-footed shot. xG 0.09.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "3a4c9d61e2ae4d01",
+        "period": 2,
+        "minute": 83,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2205,
+          "name": "M. Folorunsho"
+        },
+        "related_player": {
+          "id": 2210,
+          "name": "R. Idrissi"
+        },
+        "text": "Substitution, Cagliari: R. Idrissi comes on for M. Folorunsho.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "1a1e8e7cb025e34c",
+        "period": 2,
+        "minute": 83,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2202,
+          "name": "M. Palestra"
+        },
+        "related_player": {
+          "id": 2219,
+          "name": "A. D. Pardo"
+        },
+        "text": "Substitution, Cagliari: A. D. Pardo comes on for M. Palestra.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d7cb278d11f2fa8c",
+        "period": 2,
+        "minute": 83,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 2212,
+          "name": "G. Gaetano"
+        },
+        "related_player": null,
+        "text": "Attempt missed. G. Gaetano (Cagliari), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "29755fcf5755cb16",
+        "period": 2,
+        "minute": 88,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 2221,
+          "name": "Z. Luvumbo"
+        },
+        "related_player": null,
+        "text": "Attempt saved. Z. Luvumbo (Cagliari), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "a805a4126f1e80a0",
+        "period": 2,
+        "minute": 88,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 2212,
+          "name": "G. Gaetano"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. G. Gaetano (Cagliari), right-footed shot from a free kick. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "79a75261591671fc",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 4034,
+          "name": "F. Anguissa"
+        },
+        "related_player": null,
+        "text": "Attempt missed. F. Anguissa (SSC Napoli), header from a set piece. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d48cecdd027b4953",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "5 minutes of added time.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "663a9ae7d7c4f4d0",
+        "period": 2,
+        "minute": 90,
+        "added_time": 3,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 1088,
+          "name": "S. McTominay"
+        },
+        "related_player": null,
+        "text": "Attempt saved. S. McTominay (SSC Napoli), right-footed shot. xG 0.10.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "3e05d48b1de0f621",
+        "period": 2,
+        "minute": 90,
+        "added_time": 4,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1088,
+          "name": "S. McTominay"
+        },
+        "related_player": null,
+        "text": "Attempt missed. S. McTominay (SSC Napoli), right-footed shot. xG 0.33.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "70488d371e9c344c",
+        "period": 2,
+        "minute": 90,
+        "added_time": 5,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 4034,
+          "name": "F. Anguissa"
+        },
+        "related_player": {
+          "id": null,
+          "name": "A. Buongiorno"
+        },
+        "text": "Goal! SSC Napoli 1-0 Cagliari. F. Anguissa (SSC Napoli) scores, assisted by A. Buongiorno.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "ca4c3daa465d6603",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Full-time. SSC Napoli 1-0 Cagliari.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": true
+      }
+    ]
+  },
+  "heatmaps": {
+    "event_id": 1085,
+    "count": 0,
+    "heatmaps": []
+  },
+  "availability": {
+    "event_id": 1085,
+    "status": "finished",
+    "lineup_status": "confirmed",
+    "available": {
+      "stats": true,
+      "lineups": true,
+      "incidents": true,
+      "shotmap": true,
+      "xg": true,
+      "momentum": true,
+      "average_positions": true,
+      "player_stats": true,
+      "prediction": false,
+      "broadcasts": false
+    },
+    "stat_keys": [
+      "accurate_passes",
+      "aerial_duels",
+      "ball_possession",
+      "big_chances",
+      "big_chances_missed",
+      "big_saves",
+      "blocked_shots",
+      "clearances",
+      "corner_kicks",
+      "crosses",
+      "dispossessed",
+      "dribbles",
+      "duels",
+      "errors_lead_to_a_shot",
+      "expected_goals",
+      "final_third_entries",
+      "final_third_phase",
+      "fouled_in_final_third",
+      "fouls",
+      "free_kicks",
+      "goal_kicks",
+      "goalkeeper_saves",
+      "goals_prevented",
+      "ground_duels",
+      "high_claims",
+      "hit_woodwork",
+      "interceptions",
+      "long_balls",
+      "offsides",
+      "pass_accuracy_pct",
+      "passes",
+      "recoveries",
+      "red_cards",
+      "shots_inside_box",
+      "shots_off_target",
+      "shots_on_target",
+      "shots_outside_box",
+      "tackles",
+      "tackles_won",
+      "through_balls",
+      "throw_ins",
+      "total_saves",
+      "total_shots",
+      "total_tackles",
+      "touches_in_penalty_area",
+      "xg",
+      "yellow_cards"
+    ]
+  },
+  "route_status": {
+    "incidents": "http_ok",
+    "commentary": "http_ok",
+    "heatmaps": "http_ok",
+    "availability": "http_ok"
+  },
+  "event_detail": {
+    "id": 1085,
+    "league_id": 4,
+    "season_id": 358,
+    "home_team_id": 62,
+    "home_team": "SSC Napoli",
+    "away_team_id": 67,
+    "away_team": "Cagliari",
+    "home_coach_id": 482,
+    "away_coach_id": 236,
+    "home_coach": {
+      "id": 482,
+      "name": "Antonio Conte",
+      "short_name": "A. Conte",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-4-2-1",
+      "pressing_intensity": 0.328,
+      "defensive_line": "high",
+      "top_styles": [
+        "ball_dominant",
+        "tiki_taka"
+      ]
+    },
+    "away_coach": {
+      "id": 236,
+      "name": "Fabio Pisacane",
+      "short_name": "F. Pisacane",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-5-2",
+      "pressing_intensity": 0.354,
+      "defensive_line": "mid",
+      "top_styles": [
+        "park_the_bus",
+        "terrorist_fb"
+      ]
+    },
+    "referee_id": 1847,
+    "venue_id": 62,
+    "event_date": "2025-08-30T18:45:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 2,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 2",
+    "period": "",
+    "current_minute": 95,
+    "period_started_at": null,
+    "home_score": 1,
+    "away_score": 0,
+    "home_score_ht": 0,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "websocket_plus": false,
+  "live_websocket": false,
+  "data_quality_note": "Incidents/commentary are event timelines. Heatmaps are player touch coordinates only. They must not be interpreted as pass or ball-recovery action coordinates."
+}

@@ -1,0 +1,1489 @@
+{
+  "collection_status": "experimental_raw_capture",
+  "source": "Bzzoiro Football API v2",
+  "event_id": 312763,
+  "season": "2023-24",
+  "collected_at_utc": "2026-12-24T20:23:17.425449+00:00",
+  "fixture": {
+    "id": 312763,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 76,
+    "home_team": "Hellas Verona",
+    "away_team_id": 65,
+    "away_team": "AS Roma",
+    "home_coach_id": null,
+    "away_coach_id": null,
+    "home_coach": null,
+    "away_coach": null,
+    "referee_id": null,
+    "venue_id": 75,
+    "event_date": "2023-08-26T18:45:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 2,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 2",
+    "period": "",
+    "current_minute": 100,
+    "period_started_at": null,
+    "home_score": 2,
+    "away_score": 1,
+    "home_score_ht": 2,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "incidents": {
+    "event_id": 312763,
+    "incidents": [
+      {
+        "text": "FT",
+        "type": "period",
+        "minute": 90,
+        "is_live": false,
+        "away_score": 1,
+        "home_score": 2
+      },
+      {
+        "type": "injuryTime",
+        "length": 10,
+        "minute": 90
+      },
+      {
+        "type": "substitution",
+        "minute": 88,
+        "is_home": true,
+        "player_in": "R. Saponara",
+        "added_time": null,
+        "player_out": "M. Folorunsho",
+        "player_in_id": 119048,
+        "player_out_id": 2205
+      },
+      {
+        "type": "substitution",
+        "minute": 88,
+        "is_home": true,
+        "player_in": "J. Mboula",
+        "added_time": null,
+        "player_out": "M. Đurić",
+        "player_in_id": 31818,
+        "player_out_id": 2561
+      },
+      {
+        "type": "card",
+        "minute": 84,
+        "player": "I. Hien",
+        "reason": "Professional foul last man",
+        "is_home": true,
+        "card_type": "red",
+        "player_id": 1299,
+        "added_time": null
+      },
+      {
+        "type": "varDecision",
+        "minute": 84,
+        "player": "I. Hien",
+        "is_home": true,
+        "decision": "cardUpgrade",
+        "confirmed": false,
+        "player_id": 1299,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 71,
+        "is_home": true,
+        "player_in": "F. Bonazzoli",
+        "added_time": null,
+        "player_out": "O. Duda",
+        "player_in_id": 979,
+        "player_out_id": 8042
+      },
+      {
+        "type": "substitution",
+        "minute": 68,
+        "is_home": false,
+        "player_in": "O. Solbakken",
+        "added_time": null,
+        "player_out": "P. Dybala",
+        "player_in_id": 27514,
+        "player_out_id": 1071
+      },
+      {
+        "type": "card",
+        "minute": 68,
+        "player": "L. Pellegrini",
+        "reason": "Argument",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 1067,
+        "added_time": null
+      },
+      {
+        "type": "card",
+        "minute": 64,
+        "player": "P. Dawidowicz",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 14002,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 63,
+        "is_home": true,
+        "player_in": "S. Serdar",
+        "added_time": null,
+        "player_out": "C. Ngonge",
+        "player_in_id": 4326,
+        "player_out_id": 1846
+      },
+      {
+        "type": "substitution",
+        "minute": 63,
+        "is_home": true,
+        "player_in": "D. Faraoni",
+        "added_time": null,
+        "player_out": "F. Terracciano",
+        "player_in_id": 28842,
+        "player_out_id": 971
+      },
+      {
+        "type": "card",
+        "minute": 62,
+        "player": "H. Aouar",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 8230,
+        "added_time": null
+      },
+      {
+        "type": "goal",
+        "minute": 56,
+        "player": "H. Aouar",
+        "is_home": false,
+        "goal_type": "regular",
+        "player_id": 8230,
+        "added_time": null,
+        "away_score": 1,
+        "home_score": 2
+      },
+      {
+        "type": "substitution",
+        "minute": 51,
+        "is_home": false,
+        "player_in": "R. Karsdorp",
+        "added_time": null,
+        "player_out": "N. Zalewski",
+        "player_in_id": 109974,
+        "player_out_id": 1308
+      },
+      {
+        "type": "substitution",
+        "minute": 46,
+        "is_home": false,
+        "player_in": "H. Aouar",
+        "added_time": null,
+        "player_out": "L. Paredes",
+        "player_in_id": 8230,
+        "player_out_id": 16872
+      },
+      {
+        "type": "substitution",
+        "minute": 46,
+        "is_home": false,
+        "player_in": "S. El Shaarawy",
+        "added_time": null,
+        "player_out": "D. Llorente",
+        "player_in_id": 1073,
+        "player_out_id": 1587
+      },
+      {
+        "type": "substitution",
+        "minute": 46,
+        "is_home": false,
+        "player_in": "L. Spinazzola",
+        "added_time": null,
+        "player_out": "R. Kristensen",
+        "player_in_id": 1099,
+        "player_out_id": 1347
+      },
+      {
+        "text": "HT",
+        "type": "period",
+        "minute": 45,
+        "is_live": false,
+        "away_score": 0,
+        "home_score": 2
+      },
+      {
+        "type": "goal",
+        "assist": "O. Duda",
+        "minute": 45,
+        "player": "C. Ngonge",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 1846,
+        "added_time": 3,
+        "away_score": 0,
+        "home_score": 2
+      },
+      {
+        "type": "injuryTime",
+        "length": 4,
+        "minute": 45
+      },
+      {
+        "type": "varDecision",
+        "minute": 43,
+        "player": "L. Pellegrini",
+        "is_home": false,
+        "decision": "penaltyAwarded",
+        "confirmed": false,
+        "player_id": 1067,
+        "added_time": null
+      },
+      {
+        "type": "card",
+        "minute": 13,
+        "player": "P. Dybala",
+        "reason": "Simulation",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 1071,
+        "added_time": null
+      },
+      {
+        "type": "goal",
+        "minute": 4,
+        "player": "O. Duda",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 8042,
+        "added_time": null,
+        "away_score": 0,
+        "home_score": 1
+      },
+      {
+        "type": "card",
+        "minute": 0,
+        "player": "M. Baroni",
+        "reason": "Argument",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": null,
+        "added_time": null,
+        "is_manager": true
+      }
+    ]
+  },
+  "commentary": {
+    "event_id": 312763,
+    "status": "finished",
+    "has_play_by_play": false,
+    "commentary": [
+      {
+        "id": "275ba4d537711c8f",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Kick-off: Hellas Verona vs AS Roma.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "cd8c39c042a7687d",
+        "period": 1,
+        "minute": 0,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": null,
+          "name": "M. Baroni"
+        },
+        "related_player": null,
+        "text": "Yellow card for M. Baroni (Hellas Verona) for argument.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f9ee8869fa696d60",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 1308,
+          "name": "N. Zalewski"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. N. Zalewski (AS Roma), right-footed shot. xG 0.01.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d09c5abe8d711a9f",
+        "period": 1,
+        "minute": 4,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 8042,
+          "name": "O. Duda"
+        },
+        "related_player": null,
+        "text": "Goal! Hellas Verona 1-0 AS Roma. O. Duda (Hellas Verona) scores.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "0eda4de0b507f97c",
+        "period": 1,
+        "minute": 4,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 971,
+          "name": "F. Terracciano"
+        },
+        "related_player": null,
+        "text": "Attempt saved. F. Terracciano (Hellas Verona), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "3cda47a0dc4f4780",
+        "period": 1,
+        "minute": 10,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 4630,
+          "name": "A. Belotti"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Belotti (AS Roma), header from a corner. xG 0.04.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "0488b4253d346539",
+        "period": 1,
+        "minute": 10,
+        "added_time": null,
+        "second": null,
+        "type": "shot_post",
+        "team": "away",
+        "player": {
+          "id": 1063,
+          "name": "B. Cristante"
+        },
+        "related_player": null,
+        "text": "Off the woodwork! B. Cristante (AS Roma), header from a corner. xG 0.04.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "70b1c51ff561b510",
+        "period": 1,
+        "minute": 13,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 1071,
+          "name": "P. Dybala"
+        },
+        "related_player": null,
+        "text": "Yellow card for P. Dybala (AS Roma) for simulation.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "76ce9655f95fcd2f",
+        "period": 1,
+        "minute": 16,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 1067,
+          "name": "L. Pellegrini"
+        },
+        "related_player": null,
+        "text": "Attempt missed. L. Pellegrini (AS Roma), right-footed shot. xG 0.11.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "a85ec23c72c0f4c6",
+        "period": 1,
+        "minute": 19,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 16872,
+          "name": "L. Paredes"
+        },
+        "related_player": null,
+        "text": "Attempt missed. L. Paredes (AS Roma), right-footed shot. xG 0.09.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "623a1d77b6c9bfe7",
+        "period": 1,
+        "minute": 22,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 16872,
+          "name": "L. Paredes"
+        },
+        "related_player": null,
+        "text": "Attempt missed. L. Paredes (AS Roma), right-footed shot from a free kick. xG 0.06.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "646b12cde1c770ab",
+        "period": 1,
+        "minute": 23,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2847,
+          "name": "J. Doig"
+        },
+        "related_player": null,
+        "text": "Attempt missed. J. Doig (Hellas Verona), left-footed shot. xG 0.03.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "3bafcfc1a99b8537",
+        "period": 1,
+        "minute": 28,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 1071,
+          "name": "P. Dybala"
+        },
+        "related_player": null,
+        "text": "Attempt saved. P. Dybala (AS Roma), right-footed shot from a corner. xG 0.06.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "a1abda790cb19dc4",
+        "period": 1,
+        "minute": 31,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 1308,
+          "name": "N. Zalewski"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. N. Zalewski (AS Roma), right-footed shot. xG 0.10.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "af765587ce87ba7b",
+        "period": 1,
+        "minute": 32,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 1071,
+          "name": "P. Dybala"
+        },
+        "related_player": null,
+        "text": "Attempt saved. P. Dybala (AS Roma), left-footed shot. xG 0.03.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "c053f01577dc961d",
+        "period": 1,
+        "minute": 32,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 1067,
+          "name": "L. Pellegrini"
+        },
+        "related_player": null,
+        "text": "Attempt missed. L. Pellegrini (AS Roma), right-footed shot. xG 0.06.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "09fb9871eab2b453",
+        "period": 1,
+        "minute": 43,
+        "added_time": null,
+        "second": null,
+        "type": "var",
+        "team": "away",
+        "player": {
+          "id": 1067,
+          "name": "L. Pellegrini"
+        },
+        "related_player": null,
+        "text": "VAR: penalty awarded to AS Roma.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "ffddcfd30f870d8a",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "4 minutes of added time.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "4a487afba34b28b6",
+        "period": 1,
+        "minute": 45,
+        "added_time": 1,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 1063,
+          "name": "B. Cristante"
+        },
+        "related_player": null,
+        "text": "Attempt missed. B. Cristante (AS Roma), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d8919f7fb4eb3981",
+        "period": 1,
+        "minute": 45,
+        "added_time": 3,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 1846,
+          "name": "C. Ngonge"
+        },
+        "related_player": {
+          "id": 8042,
+          "name": "O. Duda"
+        },
+        "text": "Goal! Hellas Verona 2-0 AS Roma. C. Ngonge (Hellas Verona) scores, assisted by O. Duda.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "8f22f83fcdb42d35",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Half-time. Hellas Verona 2-0 AS Roma.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f4fc89adb0ae903e",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "The second half is under way.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f049d17714258f12",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 16872,
+          "name": "L. Paredes"
+        },
+        "related_player": {
+          "id": 8230,
+          "name": "H. Aouar"
+        },
+        "text": "Substitution, AS Roma: H. Aouar comes on for L. Paredes.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "146d4c7ac5ac2a15",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1587,
+          "name": "D. Llorente"
+        },
+        "related_player": {
+          "id": 1073,
+          "name": "S. El Shaarawy"
+        },
+        "text": "Substitution, AS Roma: S. El Shaarawy comes on for D. Llorente.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "58e565db79f70a53",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1347,
+          "name": "R. Kristensen"
+        },
+        "related_player": {
+          "id": 1099,
+          "name": "L. Spinazzola"
+        },
+        "text": "Substitution, AS Roma: L. Spinazzola comes on for R. Kristensen.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "93d70074aab65a90",
+        "period": 2,
+        "minute": 51,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1308,
+          "name": "N. Zalewski"
+        },
+        "related_player": {
+          "id": 109974,
+          "name": "R. Karsdorp"
+        },
+        "text": "Substitution, AS Roma: R. Karsdorp comes on for N. Zalewski.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "5e0ad8bacc519b50",
+        "period": 2,
+        "minute": 54,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 1059,
+          "name": "G. Mancini"
+        },
+        "related_player": null,
+        "text": "Attempt saved. G. Mancini (AS Roma), header from a corner. xG 0.04.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "7c2fdeeb560a660b",
+        "period": 2,
+        "minute": 54,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 1073,
+          "name": "S. El Shaarawy"
+        },
+        "related_player": null,
+        "text": "Attempt saved. S. El Shaarawy (AS Roma), right-footed shot from a set piece. xG 0.08.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "685765ba5ad5106c",
+        "period": 2,
+        "minute": 56,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "away",
+        "player": {
+          "id": 8230,
+          "name": "H. Aouar"
+        },
+        "related_player": null,
+        "text": "Goal! Hellas Verona 2-1 AS Roma. H. Aouar (AS Roma) scores.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "93f63471d1ec0cef",
+        "period": 2,
+        "minute": 56,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 4630,
+          "name": "A. Belotti"
+        },
+        "related_player": null,
+        "text": "Attempt saved. A. Belotti (AS Roma), header. xG 0.14.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "28475c266fcdfef2",
+        "period": 2,
+        "minute": 56,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 1067,
+          "name": "L. Pellegrini"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. L. Pellegrini (AS Roma), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "0a052b6e67582eed",
+        "period": 2,
+        "minute": 59,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 1067,
+          "name": "L. Pellegrini"
+        },
+        "related_player": null,
+        "text": "Attempt missed. L. Pellegrini (AS Roma), left-footed shot. xG 0.05.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "6a07e9c96c9f899d",
+        "period": 2,
+        "minute": 62,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 8230,
+          "name": "H. Aouar"
+        },
+        "related_player": null,
+        "text": "Yellow card for H. Aouar (AS Roma) for foul.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "ae58bde45e5593b5",
+        "period": 2,
+        "minute": 63,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1846,
+          "name": "C. Ngonge"
+        },
+        "related_player": {
+          "id": 4326,
+          "name": "S. Serdar"
+        },
+        "text": "Substitution, Hellas Verona: S. Serdar comes on for C. Ngonge.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "ec8de24ca76e54dc",
+        "period": 2,
+        "minute": 63,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 971,
+          "name": "F. Terracciano"
+        },
+        "related_player": {
+          "id": 28842,
+          "name": "D. Faraoni"
+        },
+        "text": "Substitution, Hellas Verona: D. Faraoni comes on for F. Terracciano.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "ef3f951eebed0a26",
+        "period": 2,
+        "minute": 64,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 14002,
+          "name": "P. Dawidowicz"
+        },
+        "related_player": null,
+        "text": "Yellow card for P. Dawidowicz (Hellas Verona) for foul.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "300ba33d7804f1f2",
+        "period": 2,
+        "minute": 68,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1071,
+          "name": "P. Dybala"
+        },
+        "related_player": {
+          "id": 27514,
+          "name": "O. Solbakken"
+        },
+        "text": "Substitution, AS Roma: O. Solbakken comes on for P. Dybala.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "bd633b188fcb3fcc",
+        "period": 2,
+        "minute": 68,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 1067,
+          "name": "L. Pellegrini"
+        },
+        "related_player": null,
+        "text": "Yellow card for L. Pellegrini (AS Roma) for argument.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "10c1f2a1bb0e85ec",
+        "period": 2,
+        "minute": 69,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 28722,
+          "name": "G. Magnani"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. G. Magnani (Hellas Verona), header from a set piece. xG 0.02.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "c8e4a8bfa4b0d81b",
+        "period": 2,
+        "minute": 71,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 8042,
+          "name": "O. Duda"
+        },
+        "related_player": {
+          "id": 979,
+          "name": "F. Bonazzoli"
+        },
+        "text": "Substitution, Hellas Verona: F. Bonazzoli comes on for O. Duda.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "eaae5d53e84480e9",
+        "period": 2,
+        "minute": 84,
+        "added_time": null,
+        "second": null,
+        "type": "red_card",
+        "team": "home",
+        "player": {
+          "id": 1299,
+          "name": "I. Hien"
+        },
+        "related_player": null,
+        "text": "Red card! I. Hien (Hellas Verona) is sent off for professional foul last man.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "12e5a9586b98f8bc",
+        "period": 2,
+        "minute": 84,
+        "added_time": null,
+        "second": null,
+        "type": "var",
+        "team": "home",
+        "player": {
+          "id": 1299,
+          "name": "I. Hien"
+        },
+        "related_player": null,
+        "text": "VAR: card upgraded for I. Hien (Hellas Verona).",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "66214fae3cfb2ccd",
+        "period": 2,
+        "minute": 85,
+        "added_time": null,
+        "second": null,
+        "type": "shot_post",
+        "team": "away",
+        "player": {
+          "id": 1067,
+          "name": "L. Pellegrini"
+        },
+        "related_player": null,
+        "text": "Off the woodwork! L. Pellegrini (AS Roma), right-footed shot from a free kick. xG 0.06.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "41833723c0316792",
+        "period": 2,
+        "minute": 88,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 2205,
+          "name": "M. Folorunsho"
+        },
+        "related_player": {
+          "id": 119048,
+          "name": "R. Saponara"
+        },
+        "text": "Substitution, Hellas Verona: R. Saponara comes on for M. Folorunsho.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "5da883eff063922a",
+        "period": 2,
+        "minute": 88,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 2561,
+          "name": "M. Đurić"
+        },
+        "related_player": {
+          "id": 31818,
+          "name": "J. Mboula"
+        },
+        "text": "Substitution, Hellas Verona: J. Mboula comes on for M. Đurić.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "19ba74d1ea266cc3",
+        "period": 2,
+        "minute": 89,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 1063,
+          "name": "B. Cristante"
+        },
+        "related_player": null,
+        "text": "Attempt missed. B. Cristante (AS Roma), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "d48cecdd027b4953",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "10 minutes of added time.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "5f726a0904442757",
+        "period": 2,
+        "minute": 90,
+        "added_time": 2,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 1067,
+          "name": "L. Pellegrini"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. L. Pellegrini (AS Roma), right-footed shot. xG 0.05.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "9baee8ca2361b7c1",
+        "period": 2,
+        "minute": 90,
+        "added_time": 5,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 1059,
+          "name": "G. Mancini"
+        },
+        "related_player": null,
+        "text": "Attempt saved. G. Mancini (AS Roma), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "d6561c380776798c",
+        "period": 2,
+        "minute": 90,
+        "added_time": 6,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 1063,
+          "name": "B. Cristante"
+        },
+        "related_player": null,
+        "text": "Attempt missed. B. Cristante (AS Roma), header from a corner. xG 0.02.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "d69ba3ce669fc8c8",
+        "period": 2,
+        "minute": 90,
+        "added_time": 8,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 8230,
+          "name": "H. Aouar"
+        },
+        "related_player": null,
+        "text": "Attempt missed. H. Aouar (AS Roma), header. xG 0.04.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "ca4c3daa465d6603",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Full-time. Hellas Verona 2-1 AS Roma.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": true
+      }
+    ]
+  },
+  "heatmaps": {
+    "event_id": 312763,
+    "count": 0,
+    "heatmaps": []
+  },
+  "availability": {
+    "event_id": 312763,
+    "status": "finished",
+    "lineup_status": "confirmed",
+    "available": {
+      "stats": true,
+      "lineups": true,
+      "incidents": true,
+      "shotmap": true,
+      "xg": true,
+      "momentum": true,
+      "average_positions": true,
+      "player_stats": true,
+      "prediction": false,
+      "broadcasts": false
+    },
+    "stat_keys": [
+      "accurate_passes",
+      "aerial_duels",
+      "ball_possession",
+      "big_chances",
+      "big_chances_missed",
+      "big_chances_scored",
+      "blocked_shots",
+      "clearances",
+      "corner_kicks",
+      "crosses",
+      "dispossessed",
+      "dribbles",
+      "duels",
+      "expected_goals",
+      "expected_goals_on_target",
+      "final_third_entries",
+      "fouled_in_final_third",
+      "fouls",
+      "free_kicks",
+      "goal_kicks",
+      "goalkeeper_saves",
+      "goals_prevented",
+      "ground_duels",
+      "hit_woodwork",
+      "interceptions",
+      "long_balls",
+      "offsides",
+      "pass_accuracy_pct",
+      "passes",
+      "recoveries",
+      "red_cards",
+      "shots_inside_box",
+      "shots_off_target",
+      "shots_on_target",
+      "shots_outside_box",
+      "tackles",
+      "tackles_won",
+      "throw_ins",
+      "total_saves",
+      "total_shots",
+      "total_tackles",
+      "xg",
+      "yellow_cards"
+    ]
+  },
+  "route_status": {
+    "incidents": "http_ok",
+    "commentary": "http_ok",
+    "heatmaps": "http_ok",
+    "availability": "http_ok"
+  },
+  "event_detail": {
+    "id": 312763,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 76,
+    "home_team": "Hellas Verona",
+    "away_team_id": 65,
+    "away_team": "AS Roma",
+    "home_coach_id": null,
+    "away_coach_id": null,
+    "home_coach": null,
+    "away_coach": null,
+    "referee_id": null,
+    "venue_id": 75,
+    "event_date": "2023-08-26T18:45:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 2,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 2",
+    "period": "",
+    "current_minute": 100,
+    "period_started_at": null,
+    "home_score": 2,
+    "away_score": 1,
+    "home_score_ht": 2,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "websocket_plus": false,
+  "live_websocket": false,
+  "data_quality_note": "Incidents/commentary are event timelines. Heatmaps are player touch coordinates only. They must not be interpreted as pass or ball-recovery action coordinates."
+}

@@ -1,0 +1,1531 @@
+{
+  "collection_status": "experimental_raw_capture",
+  "source": "Bzzoiro Football API v2",
+  "event_id": 307280,
+  "season": "2024-25",
+  "collected_at_utc": "2026-12-24T20:23:56.075147+00:00",
+  "fixture": {
+    "id": 307280,
+    "league_id": 4,
+    "season_id": 357,
+    "home_team_id": 74,
+    "home_team": "Parma",
+    "away_team_id": 63,
+    "away_team": "AC Milan",
+    "home_coach_id": 4109,
+    "away_coach_id": 1813,
+    "home_coach": {
+      "id": 4109,
+      "name": "Alberto Gilardino",
+      "short_name": "A. Gilardino",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-5-2",
+      "pressing_intensity": 0.33,
+      "defensive_line": "low",
+      "top_styles": [
+        "park_the_bus",
+        "low_block"
+      ]
+    },
+    "away_coach": {
+      "id": 1813,
+      "name": "Rúben Amorim",
+      "short_name": "R. Amorim",
+      "country": "Portugal",
+      "tactical_profile": "attacking",
+      "preferred_formation": "3-4-2-1",
+      "pressing_intensity": 0.443,
+      "defensive_line": "mid",
+      "top_styles": [
+        "tiki_taka",
+        "false_9"
+      ]
+    },
+    "referee_id": 2341,
+    "venue_id": 73,
+    "event_date": "2024-08-24T16:30:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 2,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 2",
+    "period": "",
+    "current_minute": 95,
+    "period_started_at": null,
+    "home_score": 2,
+    "away_score": 1,
+    "home_score_ht": 1,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "incidents": {
+    "event_id": 307280,
+    "incidents": [
+      {
+        "text": "FT",
+        "type": "period",
+        "minute": 90,
+        "is_live": false,
+        "away_score": 1,
+        "home_score": 2
+      },
+      {
+        "type": "card",
+        "minute": 90,
+        "player": "R. Loftus-Cheek",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 1998,
+        "added_time": 2
+      },
+      {
+        "type": "injuryTime",
+        "length": 5,
+        "minute": 90
+      },
+      {
+        "type": "card",
+        "minute": 88,
+        "player": "E. Royal",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 64,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 86,
+        "is_home": false,
+        "player_in": "S. Chukwueze",
+        "added_time": null,
+        "player_out": "C. Pulišić",
+        "player_in_id": 835,
+        "player_out_id": 3820
+      },
+      {
+        "type": "substitution",
+        "minute": 86,
+        "is_home": false,
+        "player_in": "L. Jović",
+        "added_time": null,
+        "player_out": "N. Okafor",
+        "player_in_id": 11376,
+        "player_out_id": 374
+      },
+      {
+        "type": "goal",
+        "assist": "P. Almqvist",
+        "minute": 77,
+        "player": "M. Cancellieri",
+        "is_home": true,
+        "sequence": [
+          {
+            "end": {
+              "x": 51.4,
+              "y": 84.4
+            },
+            "pid": 2544,
+            "pos": {
+              "x": 30.9,
+              "y": 71.4
+            },
+            "event": "pass",
+            "player": "E. Valeri"
+          },
+          {
+            "end": {
+              "x": 93,
+              "y": 46.1
+            },
+            "pid": 2558,
+            "pos": {
+              "x": 51.4,
+              "y": 84.4
+            },
+            "event": "ball-movement",
+            "player": "P. Almqvist"
+          },
+          {
+            "end": {
+              "x": 93,
+              "y": 46.1
+            },
+            "pid": 2558,
+            "pos": {
+              "x": 81,
+              "y": 72.4
+            },
+            "event": "pass",
+            "assist": true,
+            "player": "P. Almqvist"
+          },
+          {
+            "gk": {
+              "x": 97.8,
+              "y": 48.2
+            },
+            "gm": {
+              "x": 37.63,
+              "y": 96.83
+            },
+            "pid": 4452,
+            "pos": {
+              "x": 93,
+              "y": 46.1
+            },
+            "body": "right-foot",
+            "event": "goal",
+            "player": "M. Cancellieri"
+          }
+        ],
+        "goal_type": "regular",
+        "player_id": 4452,
+        "added_time": null,
+        "away_score": 1,
+        "home_score": 2
+      },
+      {
+        "type": "substitution",
+        "minute": 74,
+        "is_home": true,
+        "player_in": "P. Almqvist",
+        "added_time": null,
+        "player_out": "D. Man",
+        "player_in_id": 2558,
+        "player_out_id": 3507
+      },
+      {
+        "type": "substitution",
+        "minute": 74,
+        "is_home": true,
+        "player_in": "W. Cyprien",
+        "added_time": null,
+        "player_out": "N. Estévez",
+        "player_in_id": 47562,
+        "player_out_id": 2548
+      },
+      {
+        "type": "substitution",
+        "minute": 70,
+        "is_home": true,
+        "player_in": "E. Delprato",
+        "added_time": null,
+        "player_out": "V. Mihăilă",
+        "player_in_id": 2537,
+        "player_out_id": 6740
+      },
+      {
+        "type": "substitution",
+        "minute": 67,
+        "is_home": false,
+        "player_in": "Y. Fofana",
+        "added_time": null,
+        "player_out": "Y. Musah",
+        "player_in_id": 1992,
+        "player_out_id": 1316
+      },
+      {
+        "type": "substitution",
+        "minute": 67,
+        "is_home": false,
+        "player_in": "E. Royal",
+        "added_time": null,
+        "player_out": "D. Calabria",
+        "player_in_id": 64,
+        "player_out_id": 2945
+      },
+      {
+        "type": "goal",
+        "assist": "R. Leão",
+        "minute": 66,
+        "player": "C. Pulišić",
+        "is_home": false,
+        "sequence": [
+          {
+            "end": {
+              "x": 45.9,
+              "y": 27.9
+            },
+            "pid": 1988,
+            "pos": {
+              "x": 55.7,
+              "y": 49.3
+            },
+            "event": "pass",
+            "player": "F. Tomori"
+          },
+          {
+            "end": {
+              "x": 30.1,
+              "y": 4.3
+            },
+            "pid": 1990,
+            "pos": {
+              "x": 40.4,
+              "y": 26.2
+            },
+            "event": "pass",
+            "player": "S. Pavlović"
+          },
+          {
+            "end": {
+              "x": 5.1,
+              "y": 22.7
+            },
+            "pid": 1997,
+            "pos": {
+              "x": 26.3,
+              "y": 17.6
+            },
+            "event": "pass",
+            "player": "R. Leão"
+          },
+          {
+            "end": {
+              "x": 8.4,
+              "y": 40.1
+            },
+            "pid": 7994,
+            "pos": {
+              "x": 4.1,
+              "y": 23.3
+            },
+            "event": "pass",
+            "player": "T. Hernández"
+          },
+          {
+            "end": {
+              "x": 3.9,
+              "y": 49.7
+            },
+            "pid": 1997,
+            "pos": {
+              "x": 4.3,
+              "y": 39.4
+            },
+            "event": "pass",
+            "assist": true,
+            "player": "R. Leão"
+          },
+          {
+            "gk": {
+              "x": 1.2,
+              "y": 46.6
+            },
+            "gm": {
+              "x": 44.09,
+              "y": 92.67
+            },
+            "pid": 3820,
+            "pos": {
+              "x": 3.8,
+              "y": 49.9
+            },
+            "body": "right-foot",
+            "event": "goal",
+            "player": "C. Pulišić"
+          }
+        ],
+        "goal_type": "regular",
+        "player_id": 3820,
+        "added_time": null,
+        "away_score": 1,
+        "home_score": 1
+      },
+      {
+        "type": "substitution",
+        "minute": 59,
+        "is_home": true,
+        "player_in": "M. Cancellieri",
+        "added_time": null,
+        "player_out": "S. Sohm",
+        "player_in_id": 4452,
+        "player_out_id": 1328
+      },
+      {
+        "text": "HT",
+        "type": "period",
+        "minute": 45,
+        "is_live": false,
+        "away_score": 0,
+        "home_score": 1
+      },
+      {
+        "type": "injuryTime",
+        "length": 3,
+        "minute": 45
+      },
+      {
+        "type": "card",
+        "minute": 34,
+        "player": "S. Pavlović",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 1990,
+        "added_time": null
+      },
+      {
+        "type": "goal",
+        "assist": "E. Valeri",
+        "minute": 2,
+        "player": "D. Man",
+        "is_home": true,
+        "sequence": [
+          {
+            "end": {
+              "x": 46.9,
+              "y": 11.7
+            },
+            "pid": 3507,
+            "pos": {
+              "x": 44.4,
+              "y": 5.5
+            },
+            "event": "pass",
+            "player": "D. Man"
+          },
+          {
+            "end": {
+              "x": 40.6,
+              "y": 31
+            },
+            "pid": 3468,
+            "pos": {
+              "x": 46,
+              "y": 14.1
+            },
+            "event": "pass",
+            "player": "A. Bonny"
+          },
+          {
+            "end": {
+              "x": 62.5,
+              "y": 82.4
+            },
+            "pid": 2548,
+            "pos": {
+              "x": 40.6,
+              "y": 31
+            },
+            "event": "pass",
+            "player": "N. Estévez"
+          },
+          {
+            "end": {
+              "x": 84.6,
+              "y": 76
+            },
+            "pid": 6740,
+            "pos": {
+              "x": 67.6,
+              "y": 74.8
+            },
+            "event": "pass",
+            "player": "V. Mihăilă"
+          },
+          {
+            "end": {
+              "x": 89.6,
+              "y": 45.8
+            },
+            "pid": 2544,
+            "pos": {
+              "x": 83.6,
+              "y": 74.8
+            },
+            "event": "pass",
+            "assist": true,
+            "player": "E. Valeri"
+          },
+          {
+            "gk": {
+              "x": 98.2,
+              "y": 50.4
+            },
+            "gm": {
+              "x": 53.23,
+              "y": 65.17
+            },
+            "pid": 3507,
+            "pos": {
+              "x": 91.7,
+              "y": 45.2
+            },
+            "body": "left-foot",
+            "event": "goal",
+            "player": "D. Man"
+          }
+        ],
+        "goal_type": "regular",
+        "player_id": 3507,
+        "added_time": null,
+        "away_score": 0,
+        "home_score": 1
+      }
+    ]
+  },
+  "commentary": {
+    "event_id": 307280,
+    "status": "finished",
+    "has_play_by_play": false,
+    "commentary": [
+      {
+        "id": "275ba4d537711c8f",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Kick-off: Parma vs AC Milan.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d4b2581d6c51ce26",
+        "period": 1,
+        "minute": 2,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 3507,
+          "name": "D. Man"
+        },
+        "related_player": {
+          "id": 2544,
+          "name": "E. Valeri"
+        },
+        "text": "Goal! Parma 1-0 AC Milan. D. Man (Parma) scores, assisted by E. Valeri.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "fccd4c75ff084e82",
+        "period": 1,
+        "minute": 11,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 3468,
+          "name": "A. Bonny"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Bonny (Parma), right-footed shot from a corner. xG 0.14.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "82f5cc90e27fbcf0",
+        "period": 1,
+        "minute": 21,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 7994,
+          "name": "T. Hernández"
+        },
+        "related_player": null,
+        "text": "Attempt missed. T. Hernández (AC Milan), left-footed shot from a corner. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "4bea58c5f5daa6fa",
+        "period": 1,
+        "minute": 22,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 1316,
+          "name": "Y. Musah"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. Y. Musah (AC Milan), left-footed shot. xG 0.04.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "6701c1eefd546f0b",
+        "period": 1,
+        "minute": 30,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 374,
+          "name": "N. Okafor"
+        },
+        "related_player": null,
+        "text": "Attempt saved. N. Okafor (AC Milan), right-footed shot from a corner. xG 0.14.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "aa971165e20ee56f",
+        "period": 1,
+        "minute": 31,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 1990,
+          "name": "S. Pavlović"
+        },
+        "related_player": null,
+        "text": "Attempt saved. S. Pavlović (AC Milan), header from a throw-in. xG 0.09.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "5570ba27ff1c2336",
+        "period": 1,
+        "minute": 32,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 850,
+          "name": "T. Reijnders"
+        },
+        "related_player": null,
+        "text": "Attempt saved. T. Reijnders (AC Milan), right-footed shot from a corner. xG 0.03.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "e843f49adaf4a283",
+        "period": 1,
+        "minute": 34,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 1990,
+          "name": "S. Pavlović"
+        },
+        "related_player": null,
+        "text": "Yellow card for S. Pavlović (AC Milan) for foul.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "05b7f4b05da068b4",
+        "period": 1,
+        "minute": 37,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 1990,
+          "name": "S. Pavlović"
+        },
+        "related_player": null,
+        "text": "Attempt missed. S. Pavlović (AC Milan), header from a corner. xG 0.11.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "36b2e5b42a895657",
+        "period": 1,
+        "minute": 38,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 2548,
+          "name": "N. Estévez"
+        },
+        "related_player": null,
+        "text": "Attempt saved. N. Estévez (Parma), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "5c0c516400647a43",
+        "period": 1,
+        "minute": 42,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 7994,
+          "name": "T. Hernández"
+        },
+        "related_player": null,
+        "text": "Attempt missed. T. Hernández (AC Milan), left-footed shot. xG 0.01.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "3f1948c061b4d79f",
+        "period": 1,
+        "minute": 42,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1328,
+          "name": "S. Sohm"
+        },
+        "related_player": null,
+        "text": "Attempt missed. S. Sohm (Parma), right-footed shot on the counter. xG 0.18.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "e5d1e925173bd8b3",
+        "period": 1,
+        "minute": 44,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 3507,
+          "name": "D. Man"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. D. Man (Parma), left-footed shot. xG 0.08.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ffddcfd30f870d8a",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "3 minutes of added time.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "2c0f63411d233f85",
+        "period": 1,
+        "minute": 45,
+        "added_time": 3,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 6740,
+          "name": "V. Mihăilă"
+        },
+        "related_player": null,
+        "text": "Attempt saved. V. Mihăilă (Parma), right-footed shot on the counter. xG 0.09.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8f22f83fcdb42d35",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Half-time. Parma 1-0 AC Milan.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f4fc89adb0ae903e",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "The second half is under way.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "fc15b2cd1abaad5c",
+        "period": 2,
+        "minute": 47,
+        "added_time": null,
+        "second": null,
+        "type": "shot_post",
+        "team": "away",
+        "player": {
+          "id": 850,
+          "name": "T. Reijnders"
+        },
+        "related_player": null,
+        "text": "Off the woodwork! T. Reijnders (AC Milan), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "940c037567fdd8ce",
+        "period": 2,
+        "minute": 48,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 374,
+          "name": "N. Okafor"
+        },
+        "related_player": null,
+        "text": "Attempt missed. N. Okafor (AC Milan), right-footed shot. xG 0.18.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "a7d9c925ade7e86a",
+        "period": 2,
+        "minute": 48,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 1997,
+          "name": "R. Leão"
+        },
+        "related_player": null,
+        "text": "Attempt missed. R. Leão (AC Milan), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "b28594d5e66dc63d",
+        "period": 2,
+        "minute": 49,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 1997,
+          "name": "R. Leão"
+        },
+        "related_player": null,
+        "text": "Attempt missed. R. Leão (AC Milan), right-footed shot. xG 0.08.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "b86b543eddd0ecfd",
+        "period": 2,
+        "minute": 49,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 3820,
+          "name": "C. Pulišić"
+        },
+        "related_player": null,
+        "text": "Attempt saved. C. Pulišić (AC Milan), right-footed shot. xG 0.07.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "b03eb24ffcbff004",
+        "period": 2,
+        "minute": 56,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 7994,
+          "name": "T. Hernández"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. T. Hernández (AC Milan), left-footed shot. xG 0.05.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8f31f171ff3f89f4",
+        "period": 2,
+        "minute": 57,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 374,
+          "name": "N. Okafor"
+        },
+        "related_player": null,
+        "text": "Attempt missed. N. Okafor (AC Milan), right-footed shot. xG 0.07.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "72f5e5792d7bccbb",
+        "period": 2,
+        "minute": 59,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1328,
+          "name": "S. Sohm"
+        },
+        "related_player": {
+          "id": 4452,
+          "name": "M. Cancellieri"
+        },
+        "text": "Substitution, Parma: M. Cancellieri comes on for S. Sohm.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "9cecb0e232e8186d",
+        "period": 2,
+        "minute": 62,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 3507,
+          "name": "D. Man"
+        },
+        "related_player": null,
+        "text": "Attempt missed. D. Man (Parma), right-footed shot on the counter. xG 0.09.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d75b986504830d98",
+        "period": 2,
+        "minute": 66,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "away",
+        "player": {
+          "id": 3820,
+          "name": "C. Pulišić"
+        },
+        "related_player": {
+          "id": 1997,
+          "name": "R. Leão"
+        },
+        "text": "Goal! Parma 1-1 AC Milan. C. Pulišić (AC Milan) scores, assisted by R. Leão.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "b8f8bbf564786d2e",
+        "period": 2,
+        "minute": 67,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1316,
+          "name": "Y. Musah"
+        },
+        "related_player": {
+          "id": 1992,
+          "name": "Y. Fofana"
+        },
+        "text": "Substitution, AC Milan: Y. Fofana comes on for Y. Musah.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "3575d7292349f689",
+        "period": 2,
+        "minute": 67,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2945,
+          "name": "D. Calabria"
+        },
+        "related_player": {
+          "id": 64,
+          "name": "E. Royal"
+        },
+        "text": "Substitution, AC Milan: E. Royal comes on for D. Calabria.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "9dd269c4db7ad498",
+        "period": 2,
+        "minute": 68,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 1997,
+          "name": "R. Leão"
+        },
+        "related_player": null,
+        "text": "Attempt missed. R. Leão (AC Milan), right-footed shot on the counter. xG 0.06.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "ca7bfcb08ad0a78b",
+        "period": 2,
+        "minute": 70,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 6740,
+          "name": "V. Mihăilă"
+        },
+        "related_player": {
+          "id": 2537,
+          "name": "E. Delprato"
+        },
+        "text": "Substitution, Parma: E. Delprato comes on for V. Mihăilă.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "d5a5b213d193f199",
+        "period": 2,
+        "minute": 74,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 3507,
+          "name": "D. Man"
+        },
+        "related_player": {
+          "id": 2558,
+          "name": "P. Almqvist"
+        },
+        "text": "Substitution, Parma: P. Almqvist comes on for D. Man.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "b2156a1d1c27697b",
+        "period": 2,
+        "minute": 74,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 2548,
+          "name": "N. Estévez"
+        },
+        "related_player": {
+          "id": 47562,
+          "name": "W. Cyprien"
+        },
+        "text": "Substitution, Parma: W. Cyprien comes on for N. Estévez.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "f25c55a573781b50",
+        "period": 2,
+        "minute": 77,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 4452,
+          "name": "M. Cancellieri"
+        },
+        "related_player": {
+          "id": null,
+          "name": "P. Almqvist"
+        },
+        "text": "Goal! Parma 2-1 AC Milan. M. Cancellieri (Parma) scores, assisted by P. Almqvist.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "ec467a19d32344db",
+        "period": 2,
+        "minute": 86,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 3820,
+          "name": "C. Pulišić"
+        },
+        "related_player": {
+          "id": 835,
+          "name": "S. Chukwueze"
+        },
+        "text": "Substitution, AC Milan: S. Chukwueze comes on for C. Pulišić.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "fddc0301368eb3ea",
+        "period": 2,
+        "minute": 86,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 374,
+          "name": "N. Okafor"
+        },
+        "related_player": {
+          "id": 11376,
+          "name": "L. Jović"
+        },
+        "text": "Substitution, AC Milan: L. Jović comes on for N. Okafor.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "3a5f14103c076a05",
+        "period": 2,
+        "minute": 86,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 2558,
+          "name": "P. Almqvist"
+        },
+        "related_player": null,
+        "text": "Attempt saved. P. Almqvist (Parma), right-footed shot. xG 0.04.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "39a7303677e81c7e",
+        "period": 2,
+        "minute": 88,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 64,
+          "name": "E. Royal"
+        },
+        "related_player": null,
+        "text": "Yellow card for E. Royal (AC Milan) for foul.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "d3c13dcbb74ca58c",
+        "period": 2,
+        "minute": 89,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 1997,
+          "name": "R. Leão"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. R. Leão (AC Milan), right-footed shot. xG 0.05.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "d48cecdd027b4953",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "5 minutes of added time.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "d59516fc727c5e6c",
+        "period": 2,
+        "minute": 90,
+        "added_time": 2,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 1998,
+          "name": "R. Loftus-Cheek"
+        },
+        "related_player": null,
+        "text": "Yellow card for R. Loftus-Cheek (AC Milan) for foul.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "ca4c3daa465d6603",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Full-time. Parma 2-1 AC Milan.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": true
+      }
+    ]
+  },
+  "heatmaps": {
+    "event_id": 307280,
+    "count": 0,
+    "heatmaps": []
+  },
+  "availability": {
+    "event_id": 307280,
+    "status": "finished",
+    "lineup_status": "confirmed",
+    "available": {
+      "stats": true,
+      "lineups": true,
+      "incidents": true,
+      "shotmap": true,
+      "xg": true,
+      "momentum": true,
+      "average_positions": true,
+      "player_stats": true,
+      "prediction": false,
+      "broadcasts": false
+    },
+    "stat_keys": [
+      "accurate_passes",
+      "aerial_duels",
+      "ball_possession",
+      "big_chances",
+      "big_chances_missed",
+      "big_chances_scored",
+      "big_saves",
+      "blocked_shots",
+      "clearances",
+      "corner_kicks",
+      "crosses",
+      "dispossessed",
+      "distance_covered_by_outfield_players",
+      "dribbles",
+      "duels",
+      "expected_goals",
+      "expected_goals_on_target",
+      "final_third_entries",
+      "final_third_phase",
+      "fouled_in_final_third",
+      "fouls",
+      "free_kicks",
+      "goal_kicks",
+      "goalkeeper_saves",
+      "goals_prevented",
+      "ground_duels",
+      "high_claims",
+      "hit_woodwork",
+      "interceptions",
+      "long_balls",
+      "number_of_sprints",
+      "offsides",
+      "pass_accuracy_pct",
+      "passes",
+      "recoveries",
+      "red_cards",
+      "shots_inside_box",
+      "shots_off_target",
+      "shots_on_target",
+      "shots_outside_box",
+      "tackles",
+      "tackles_won",
+      "through_balls",
+      "throw_ins",
+      "total_saves",
+      "total_shots",
+      "total_tackles",
+      "touches_in_penalty_area",
+      "xg",
+      "yellow_cards"
+    ]
+  },
+  "route_status": {
+    "incidents": "http_ok",
+    "commentary": "http_ok",
+    "heatmaps": "http_ok",
+    "availability": "http_ok"
+  },
+  "event_detail": {
+    "id": 307280,
+    "league_id": 4,
+    "season_id": 357,
+    "home_team_id": 74,
+    "home_team": "Parma",
+    "away_team_id": 63,
+    "away_team": "AC Milan",
+    "home_coach_id": 4109,
+    "away_coach_id": 1813,
+    "home_coach": {
+      "id": 4109,
+      "name": "Alberto Gilardino",
+      "short_name": "A. Gilardino",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-5-2",
+      "pressing_intensity": 0.33,
+      "defensive_line": "low",
+      "top_styles": [
+        "park_the_bus",
+        "low_block"
+      ]
+    },
+    "away_coach": {
+      "id": 1813,
+      "name": "Rúben Amorim",
+      "short_name": "R. Amorim",
+      "country": "Portugal",
+      "tactical_profile": "attacking",
+      "preferred_formation": "3-4-2-1",
+      "pressing_intensity": 0.443,
+      "defensive_line": "mid",
+      "top_styles": [
+        "tiki_taka",
+        "false_9"
+      ]
+    },
+    "referee_id": 2341,
+    "venue_id": 73,
+    "event_date": "2024-08-24T16:30:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 2,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 2",
+    "period": "",
+    "current_minute": 95,
+    "period_started_at": null,
+    "home_score": 2,
+    "away_score": 1,
+    "home_score_ht": 1,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "websocket_plus": false,
+  "live_websocket": false,
+  "data_quality_note": "Incidents/commentary are event timelines. Heatmaps are player touch coordinates only. They must not be interpreted as pass or ball-recovery action coordinates."
+}

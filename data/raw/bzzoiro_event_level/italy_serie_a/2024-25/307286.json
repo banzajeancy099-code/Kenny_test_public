@@ -1,0 +1,1830 @@
+{
+  "collection_status": "experimental_raw_capture",
+  "source": "Bzzoiro Football API v2",
+  "event_id": 307286,
+  "season": "2024-25",
+  "collected_at_utc": "2026-12-24T20:24:24.157216+00:00",
+  "fixture": {
+    "id": 307286,
+    "league_id": 4,
+    "season_id": 357,
+    "home_team_id": 65,
+    "home_team": "AS Roma",
+    "away_team_id": 1276,
+    "away_team": "Empoli",
+    "home_coach_id": 440,
+    "away_coach_id": 4129,
+    "home_coach": {
+      "id": 440,
+      "name": "Gian Piero Gasperini",
+      "short_name": "G. P. Gasperini",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-4-2-1",
+      "pressing_intensity": 0.531,
+      "defensive_line": "low",
+      "top_styles": [
+        "tiki_taka",
+        "false_9"
+      ]
+    },
+    "away_coach": {
+      "id": 4129,
+      "name": "Matteo Andreoletti",
+      "short_name": "M. Andreoletti",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-5-2",
+      "pressing_intensity": 0.454,
+      "defensive_line": "low",
+      "top_styles": [
+        "park_the_bus",
+        "terrorist_fb"
+      ]
+    },
+    "referee_id": 1765,
+    "venue_id": 65,
+    "event_date": "2024-08-25T18:45:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 2,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 2",
+    "period": "",
+    "current_minute": 96,
+    "period_started_at": null,
+    "home_score": 1,
+    "away_score": 2,
+    "home_score_ht": 0,
+    "away_score_ht": 1,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "incidents": {
+    "event_id": 307286,
+    "incidents": [
+      {
+        "text": "FT",
+        "type": "period",
+        "minute": 90,
+        "is_live": false,
+        "away_score": 2,
+        "home_score": 1
+      },
+      {
+        "type": "injuryTime",
+        "length": 6,
+        "minute": 90
+      },
+      {
+        "type": "substitution",
+        "minute": 88,
+        "is_home": false,
+        "player_in": "P. Stojanović",
+        "added_time": null,
+        "player_out": "J. Fazzini",
+        "player_in_id": 12605,
+        "player_out_id": 3893
+      },
+      {
+        "type": "substitution",
+        "minute": 87,
+        "is_home": false,
+        "player_in": "E. Ekong",
+        "added_time": null,
+        "player_out": "L. Colombo",
+        "player_in_id": 2929,
+        "player_out_id": 2597
+      },
+      {
+        "type": "card",
+        "minute": 84,
+        "player": "L. Cacace",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 6946,
+        "added_time": null
+      },
+      {
+        "type": "goal",
+        "assist": "T. Baldanzi",
+        "minute": 80,
+        "player": "E. Shomurodov",
+        "is_home": true,
+        "sequence": [
+          {
+            "end": {
+              "x": 60.9,
+              "y": 65.5
+            },
+            "pid": 1308,
+            "pos": {
+              "x": 67.7,
+              "y": 83.2
+            },
+            "event": "pass",
+            "player": "N. Zalewski"
+          },
+          {
+            "end": {
+              "x": 72.9,
+              "y": 42.5
+            },
+            "pid": 351,
+            "pos": {
+              "x": 65.6,
+              "y": 53.3
+            },
+            "event": "pass",
+            "player": "E. Le Fée"
+          },
+          {
+            "end": {
+              "x": 67.6,
+              "y": 49.6
+            },
+            "pid": 1067,
+            "pos": {
+              "x": 72.6,
+              "y": 42.4
+            },
+            "event": "pass",
+            "player": "L. Pellegrini"
+          },
+          {
+            "end": {
+              "x": 78.5,
+              "y": 12.6
+            },
+            "pid": 351,
+            "pos": {
+              "x": 68.4,
+              "y": 46.9
+            },
+            "event": "pass",
+            "player": "E. Le Fée"
+          },
+          {
+            "end": {
+              "x": 90,
+              "y": 53.4
+            },
+            "pid": 1069,
+            "pos": {
+              "x": 78.5,
+              "y": 12.6
+            },
+            "event": "ball-movement",
+            "player": "T. Baldanzi"
+          },
+          {
+            "end": {
+              "x": 90,
+              "y": 53.4
+            },
+            "pid": 1069,
+            "pos": {
+              "x": 94,
+              "y": 21.9
+            },
+            "event": "pass",
+            "assist": true,
+            "player": "T. Baldanzi"
+          },
+          {
+            "gk": {
+              "x": 98.9,
+              "y": 51.4
+            },
+            "gm": {
+              "x": 72.04,
+              "y": 81
+            },
+            "pid": null,
+            "pos": {
+              "x": 90.6,
+              "y": 54.2
+            },
+            "body": "head",
+            "event": "goal",
+            "player": "E. Shomurodov"
+          }
+        ],
+        "goal_type": "regular",
+        "player_id": 6643,
+        "added_time": null,
+        "away_score": 2,
+        "home_score": 1
+      },
+      {
+        "type": "substitution",
+        "minute": 77,
+        "is_home": true,
+        "player_in": "E. Shomurodov",
+        "added_time": null,
+        "player_out": "M. Soulé",
+        "player_in_id": 6643,
+        "player_out_id": 1066
+      },
+      {
+        "type": "substitution",
+        "minute": 63,
+        "is_home": false,
+        "player_in": "L. Cacace",
+        "added_time": null,
+        "player_out": "G. Pezzella",
+        "player_in_id": 6946,
+        "player_out_id": 978
+      },
+      {
+        "type": "substitution",
+        "minute": 63,
+        "is_home": false,
+        "player_in": "N. Haas",
+        "added_time": null,
+        "player_out": "Y. Maleh",
+        "player_in_id": 27370,
+        "player_out_id": 1829
+      },
+      {
+        "type": "substitution",
+        "minute": 63,
+        "is_home": true,
+        "player_in": "T. Baldanzi",
+        "added_time": null,
+        "player_out": "L. Paredes",
+        "player_in_id": 1069,
+        "player_out_id": 16872
+      },
+      {
+        "type": "substitution",
+        "minute": 62,
+        "is_home": true,
+        "player_in": "E. Le Fée",
+        "added_time": null,
+        "player_out": "B. Cristante",
+        "player_in_id": 351,
+        "player_out_id": 1063
+      },
+      {
+        "type": "goal",
+        "minute": 61,
+        "player": "L. Colombo",
+        "is_home": false,
+        "sequence": [
+          {
+            "gk": {
+              "x": 0.5,
+              "y": 50
+            },
+            "gm": {
+              "x": 56.99,
+              "y": 58.83
+            },
+            "pid": 2597,
+            "pos": {
+              "x": 11.5,
+              "y": 50
+            },
+            "body": "left-foot",
+            "event": "goal",
+            "player": "L. Colombo"
+          }
+        ],
+        "goal_type": "penalty",
+        "player_id": 2597,
+        "added_time": null,
+        "away_score": 2,
+        "home_score": 0
+      },
+      {
+        "type": "substitution",
+        "minute": 58,
+        "is_home": false,
+        "player_in": "S. Esposito",
+        "added_time": null,
+        "player_out": "O. Solbakken",
+        "player_in_id": 2208,
+        "player_out_id": 27514
+      },
+      {
+        "type": "card",
+        "minute": 58,
+        "player": "O. Solbakken",
+        "reason": "Time wasting",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 27514,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 46,
+        "is_home": true,
+        "player_in": "N. Zalewski",
+        "added_time": null,
+        "player_out": "Z. Çelik",
+        "player_in_id": 1308,
+        "player_out_id": 1062
+      },
+      {
+        "text": "HT",
+        "type": "period",
+        "minute": 45,
+        "is_live": false,
+        "away_score": 1,
+        "home_score": 0
+      },
+      {
+        "type": "goal",
+        "assist": "L. Colombo",
+        "minute": 45,
+        "player": "E. Gyasi",
+        "is_home": false,
+        "sequence": [
+          {
+            "end": {
+              "x": 40.4,
+              "y": 53.4
+            },
+            "pid": 29266,
+            "pos": {
+              "x": 44,
+              "y": 71.7
+            },
+            "event": "pass",
+            "player": "L. Henderson"
+          },
+          {
+            "end": {
+              "x": 25.5,
+              "y": 45.2
+            },
+            "pid": 1829,
+            "pos": {
+              "x": 38.2,
+              "y": 44.9
+            },
+            "event": "pass",
+            "player": "Y. Maleh"
+          },
+          {
+            "end": {
+              "x": 17.2,
+              "y": 14.4
+            },
+            "pid": 3893,
+            "pos": {
+              "x": 24.3,
+              "y": 43
+            },
+            "event": "pass",
+            "player": "J. Fazzini"
+          },
+          {
+            "end": {
+              "x": 7.5,
+              "y": 46.3
+            },
+            "pid": 978,
+            "pos": {
+              "x": 12.9,
+              "y": 15.3
+            },
+            "event": "pass",
+            "player": "G. Pezzella"
+          },
+          {
+            "gk": {
+              "x": 0.9,
+              "y": 49.3
+            },
+            "gm": {
+              "x": 59.3,
+              "y": 63
+            },
+            "pid": 2597,
+            "pos": {
+              "x": 9,
+              "y": 44.5
+            },
+            "event": "miss",
+            "assist": true,
+            "player": "L. Colombo"
+          },
+          {
+            "gk": {
+              "x": 0.5,
+              "y": 52.9
+            },
+            "gm": {
+              "x": 50,
+              "y": 46.17
+            },
+            "pid": 28708,
+            "pos": {
+              "x": 4.5,
+              "y": 56.1
+            },
+            "body": "right-foot",
+            "event": "goal",
+            "player": "E. Gyasi"
+          }
+        ],
+        "goal_type": "regular",
+        "player_id": 28708,
+        "added_time": null,
+        "away_score": 1,
+        "home_score": 0
+      },
+      {
+        "type": "injuryTime",
+        "length": 1,
+        "minute": 45
+      },
+      {
+        "type": "card",
+        "minute": 26,
+        "player": "Y. Maleh",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 1829,
+        "added_time": null
+      }
+    ]
+  },
+  "commentary": {
+    "event_id": 307286,
+    "status": "finished",
+    "has_play_by_play": false,
+    "commentary": [
+      {
+        "id": "275ba4d537711c8f",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Kick-off: AS Roma vs Empoli.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "b3810953b23c9681",
+        "period": 1,
+        "minute": 3,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1067,
+          "name": "L. Pellegrini"
+        },
+        "related_player": null,
+        "text": "Attempt missed. L. Pellegrini (AS Roma), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "60b748d4c077041a",
+        "period": 1,
+        "minute": 4,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 4000,
+          "name": "A. Dovbyk"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. A. Dovbyk (AS Roma), left-footed shot. xG 0.08.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "5d0b0569677ac8aa",
+        "period": 1,
+        "minute": 7,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 16872,
+          "name": "L. Paredes"
+        },
+        "related_player": null,
+        "text": "Attempt missed. L. Paredes (AS Roma), right-footed shot from a corner. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "a0dc5ac925ecddfe",
+        "period": 1,
+        "minute": 9,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 3893,
+          "name": "J. Fazzini"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. J. Fazzini (Empoli), right-footed shot. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "9f83b9fc688fdd59",
+        "period": 1,
+        "minute": 10,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 28708,
+          "name": "E. Gyasi"
+        },
+        "related_player": null,
+        "text": "Attempt missed. E. Gyasi (Empoli), header from a corner. xG 0.41.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "490e09d47d359df2",
+        "period": 1,
+        "minute": 19,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1071,
+          "name": "P. Dybala"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. P. Dybala (AS Roma), left-footed shot. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "2d182e9522224223",
+        "period": 1,
+        "minute": 20,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 1339,
+          "name": "M. Viti"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. M. Viti (Empoli), header from a corner. xG 0.20.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "148b49bbfa4a79dd",
+        "period": 1,
+        "minute": 20,
+        "added_time": null,
+        "second": null,
+        "type": "shot_post",
+        "team": "away",
+        "player": {
+          "id": 2597,
+          "name": "L. Colombo"
+        },
+        "related_player": null,
+        "text": "Off the woodwork! L. Colombo (Empoli), header on the counter. xG 0.68.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "bd41275ca5c467c1",
+        "period": 1,
+        "minute": 20,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 3893,
+          "name": "J. Fazzini"
+        },
+        "related_player": null,
+        "text": "Attempt saved. J. Fazzini (Empoli), right-footed shot on the counter. xG 0.10.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "b04e0e194aa36dd0",
+        "period": 1,
+        "minute": 22,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 978,
+          "name": "G. Pezzella"
+        },
+        "related_player": null,
+        "text": "Attempt missed. G. Pezzella (Empoli), left-footed shot on the counter. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8e06a6bc65beaa5f",
+        "period": 1,
+        "minute": 24,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1067,
+          "name": "L. Pellegrini"
+        },
+        "related_player": null,
+        "text": "Attempt missed. L. Pellegrini (AS Roma), right-footed shot. xG 0.01.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "5b2538259c94ea60",
+        "period": 1,
+        "minute": 26,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 1829,
+          "name": "Y. Maleh"
+        },
+        "related_player": null,
+        "text": "Yellow card for Y. Maleh (Empoli) for foul.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f69e0a1d7da124b3",
+        "period": 1,
+        "minute": 29,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 29266,
+          "name": "L. Henderson"
+        },
+        "related_player": null,
+        "text": "Attempt missed. L. Henderson (Empoli), right-footed shot. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "1fcdc452968fe943",
+        "period": 1,
+        "minute": 42,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 1067,
+          "name": "L. Pellegrini"
+        },
+        "related_player": null,
+        "text": "Attempt saved. L. Pellegrini (AS Roma), header. xG 0.14.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ed7754a611092893",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "away",
+        "player": {
+          "id": 28708,
+          "name": "E. Gyasi"
+        },
+        "related_player": {
+          "id": 2597,
+          "name": "L. Colombo"
+        },
+        "text": "Goal! AS Roma 0-1 Empoli. E. Gyasi (Empoli) scores, assisted by L. Colombo.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "c25fc14743800146",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 2597,
+          "name": "L. Colombo"
+        },
+        "related_player": null,
+        "text": "Attempt missed. L. Colombo (Empoli), header. xG 0.07.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "ffddcfd30f870d8a",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "1 minute of added time.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "8f22f83fcdb42d35",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Half-time. AS Roma 0-1 Empoli.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "f4fc89adb0ae903e",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "The second half is under way.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "24b68ce5c7da596d",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1062,
+          "name": "Z. Çelik"
+        },
+        "related_player": {
+          "id": 1308,
+          "name": "N. Zalewski"
+        },
+        "text": "Substitution, AS Roma: N. Zalewski comes on for Z. Çelik.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "e6cf4aeb8610f99e",
+        "period": 2,
+        "minute": 51,
+        "added_time": null,
+        "second": null,
+        "type": "shot_post",
+        "team": "home",
+        "player": {
+          "id": 1059,
+          "name": "G. Mancini"
+        },
+        "related_player": null,
+        "text": "Off the woodwork! G. Mancini (AS Roma), header from a corner. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "1b0aeaa44e1c383a",
+        "period": 2,
+        "minute": 51,
+        "added_time": null,
+        "second": null,
+        "type": "shot_post",
+        "team": "home",
+        "player": {
+          "id": 1067,
+          "name": "L. Pellegrini"
+        },
+        "related_player": null,
+        "text": "Off the woodwork! L. Pellegrini (AS Roma), left-footed shot from a corner. xG 0.06.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "df173ebcee644060",
+        "period": 2,
+        "minute": 56,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1071,
+          "name": "P. Dybala"
+        },
+        "related_player": null,
+        "text": "Attempt missed. P. Dybala (AS Roma), left-footed shot. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "52c6d80ae71ddb96",
+        "period": 2,
+        "minute": 58,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 27514,
+          "name": "O. Solbakken"
+        },
+        "related_player": {
+          "id": 2208,
+          "name": "S. Esposito"
+        },
+        "text": "Substitution, Empoli: S. Esposito comes on for O. Solbakken.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "6e9e26c0affb9a84",
+        "period": 2,
+        "minute": 58,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 27514,
+          "name": "O. Solbakken"
+        },
+        "related_player": null,
+        "text": "Yellow card for O. Solbakken (Empoli) for time wasting.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "960a2f27f9c4e694",
+        "period": 2,
+        "minute": 61,
+        "added_time": null,
+        "second": null,
+        "type": "penalty_goal",
+        "team": "away",
+        "player": {
+          "id": 2597,
+          "name": "L. Colombo"
+        },
+        "related_player": null,
+        "text": "Goal! AS Roma 0-2 Empoli. L. Colombo (Empoli) converts the penalty.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": true
+      },
+      {
+        "id": "3fe561d04dcdde7b",
+        "period": 2,
+        "minute": 62,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1063,
+          "name": "B. Cristante"
+        },
+        "related_player": {
+          "id": 351,
+          "name": "E. Le Fée"
+        },
+        "text": "Substitution, AS Roma: E. Le Fée comes on for B. Cristante.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "4242fd476dc4b53d",
+        "period": 2,
+        "minute": 63,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 978,
+          "name": "G. Pezzella"
+        },
+        "related_player": {
+          "id": 6946,
+          "name": "L. Cacace"
+        },
+        "text": "Substitution, Empoli: L. Cacace comes on for G. Pezzella.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "2e141053a533c3a2",
+        "period": 2,
+        "minute": 63,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1829,
+          "name": "Y. Maleh"
+        },
+        "related_player": {
+          "id": 27370,
+          "name": "N. Haas"
+        },
+        "text": "Substitution, Empoli: N. Haas comes on for Y. Maleh.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "a95bf140c4698a06",
+        "period": 2,
+        "minute": 63,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 16872,
+          "name": "L. Paredes"
+        },
+        "related_player": {
+          "id": 1069,
+          "name": "T. Baldanzi"
+        },
+        "text": "Substitution, AS Roma: T. Baldanzi comes on for L. Paredes.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "e5acb9226b0a0f2f",
+        "period": 2,
+        "minute": 66,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1071,
+          "name": "P. Dybala"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. P. Dybala (AS Roma), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "1718733cbfa07af4",
+        "period": 2,
+        "minute": 67,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1069,
+          "name": "T. Baldanzi"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. T. Baldanzi (AS Roma), left-footed shot. xG 0.10.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "296ca4ff78251ea0",
+        "period": 2,
+        "minute": 67,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1066,
+          "name": "M. Soulé"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. M. Soulé (AS Roma), header. xG 0.05.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "5503e6abb1347e9e",
+        "period": 2,
+        "minute": 67,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 1059,
+          "name": "G. Mancini"
+        },
+        "related_player": null,
+        "text": "Attempt saved. G. Mancini (AS Roma), header from a corner. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "d2cd7bac88f2a977",
+        "period": 2,
+        "minute": 68,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1069,
+          "name": "T. Baldanzi"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. T. Baldanzi (AS Roma), left-footed shot. xG 0.06.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "3fe325e722568ee0",
+        "period": 2,
+        "minute": 69,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1071,
+          "name": "P. Dybala"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. P. Dybala (AS Roma), left-footed shot. xG 0.07.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "2b68f0bacc2c1ec1",
+        "period": 2,
+        "minute": 71,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 351,
+          "name": "E. Le Fée"
+        },
+        "related_player": null,
+        "text": "Attempt missed. E. Le Fée (AS Roma), right-footed shot. xG 0.14.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "0ebbd295eeca1347",
+        "period": 2,
+        "minute": 72,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 351,
+          "name": "E. Le Fée"
+        },
+        "related_player": null,
+        "text": "Attempt saved. E. Le Fée (AS Roma), right-footed shot on the counter. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "ccb3081fd17e6b2e",
+        "period": 2,
+        "minute": 76,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 6946,
+          "name": "L. Cacace"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. L. Cacace (Empoli), left-footed shot on the counter. xG 0.05.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "7e7c6fd63b51e06a",
+        "period": 2,
+        "minute": 77,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1066,
+          "name": "M. Soulé"
+        },
+        "related_player": {
+          "id": 6643,
+          "name": "E. Shomurodov"
+        },
+        "text": "Substitution, AS Roma: E. Shomurodov comes on for M. Soulé.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "87676d649d442961",
+        "period": 2,
+        "minute": 79,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 3893,
+          "name": "J. Fazzini"
+        },
+        "related_player": null,
+        "text": "Attempt missed. J. Fazzini (Empoli), header. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "ff71fcea556f4c33",
+        "period": 2,
+        "minute": 80,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 6643,
+          "name": "E. Shomurodov"
+        },
+        "related_player": {
+          "id": null,
+          "name": "T. Baldanzi"
+        },
+        "text": "Goal! AS Roma 1-2 Empoli. E. Shomurodov (AS Roma) scores, assisted by T. Baldanzi.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": true
+      },
+      {
+        "id": "c6254c3b2b751a00",
+        "period": 2,
+        "minute": 82,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 4000,
+          "name": "A. Dovbyk"
+        },
+        "related_player": null,
+        "text": "Attempt saved. A. Dovbyk (AS Roma), header from a corner. xG 0.09.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "b9e7653f3b7a55b0",
+        "period": 2,
+        "minute": 82,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": null,
+        "related_player": null,
+        "text": "Attempt saved. A player (AS Roma), header. xG 0.30.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "695c7ea67f95bcd0",
+        "period": 2,
+        "minute": 84,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 6946,
+          "name": "L. Cacace"
+        },
+        "related_player": null,
+        "text": "Yellow card for L. Cacace (Empoli) for foul.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "0010b5c9ff21cae6",
+        "period": 2,
+        "minute": 85,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1069,
+          "name": "T. Baldanzi"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. T. Baldanzi (AS Roma), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "2ae2c0f23dbbfa14",
+        "period": 2,
+        "minute": 85,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 4000,
+          "name": "A. Dovbyk"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Dovbyk (AS Roma), left-footed shot. xG 0.46.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "9b10b56d843db000",
+        "period": 2,
+        "minute": 85,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 351,
+          "name": "E. Le Fée"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. E. Le Fée (AS Roma), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "864d4636538476b1",
+        "period": 2,
+        "minute": 87,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2597,
+          "name": "L. Colombo"
+        },
+        "related_player": {
+          "id": 2929,
+          "name": "E. Ekong"
+        },
+        "text": "Substitution, Empoli: E. Ekong comes on for L. Colombo.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "d1fb6b6534ad79fe",
+        "period": 2,
+        "minute": 88,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 3893,
+          "name": "J. Fazzini"
+        },
+        "related_player": {
+          "id": 12605,
+          "name": "P. Stojanović"
+        },
+        "text": "Substitution, Empoli: P. Stojanović comes on for J. Fazzini.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "d48cecdd027b4953",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "6 minutes of added time.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "2eeaa239827c57d9",
+        "period": 2,
+        "minute": 90,
+        "added_time": 2,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1308,
+          "name": "N. Zalewski"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. N. Zalewski (AS Roma), right-footed shot. xG 0.04.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "350b4509536a50ef",
+        "period": 2,
+        "minute": 90,
+        "added_time": 4,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 2929,
+          "name": "E. Ekong"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. E. Ekong (Empoli), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "947a923d7aa2d67d",
+        "period": 2,
+        "minute": 90,
+        "added_time": 4,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": null,
+        "related_player": null,
+        "text": "Attempt saved. A player (AS Roma), right-footed shot. xG 0.19.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "7255a89996458996",
+        "period": 2,
+        "minute": 90,
+        "added_time": 4,
+        "second": null,
+        "type": "shot_post",
+        "team": "home",
+        "player": {
+          "id": 1071,
+          "name": "P. Dybala"
+        },
+        "related_player": null,
+        "text": "Off the woodwork! P. Dybala (AS Roma), left-footed shot. xG 0.03.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "f225c1c2ea605e5f",
+        "period": 2,
+        "minute": 90,
+        "added_time": 6,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 2208,
+          "name": "S. Esposito"
+        },
+        "related_player": null,
+        "text": "Attempt saved. S. Esposito (Empoli), left-footed shot. xG 0.08.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "222de9f07b2f2201",
+        "period": 2,
+        "minute": 90,
+        "added_time": 7,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1058,
+          "name": "M. Svilar"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Svilar (AS Roma), header from a corner. xG 0.05.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "ca4c3daa465d6603",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Full-time. AS Roma 1-2 Empoli.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": true
+      }
+    ]
+  },
+  "heatmaps": {
+    "event_id": 307286,
+    "count": 0,
+    "heatmaps": []
+  },
+  "availability": {
+    "event_id": 307286,
+    "status": "finished",
+    "lineup_status": "confirmed",
+    "available": {
+      "stats": true,
+      "lineups": true,
+      "incidents": true,
+      "shotmap": true,
+      "xg": true,
+      "momentum": true,
+      "average_positions": true,
+      "player_stats": true,
+      "prediction": false,
+      "broadcasts": false
+    },
+    "stat_keys": [
+      "accurate_passes",
+      "aerial_duels",
+      "ball_possession",
+      "big_chances",
+      "big_chances_missed",
+      "big_chances_scored",
+      "big_saves",
+      "blocked_shots",
+      "clearances",
+      "corner_kicks",
+      "crosses",
+      "dispossessed",
+      "distance_covered_by_outfield_players",
+      "dribbles",
+      "duels",
+      "errors_lead_to_a_goal",
+      "expected_goals",
+      "expected_goals_on_target",
+      "final_third_entries",
+      "final_third_phase",
+      "fouled_in_final_third",
+      "fouls",
+      "free_kicks",
+      "goal_kicks",
+      "goalkeeper_saves",
+      "goals_prevented",
+      "ground_duels",
+      "high_claims",
+      "hit_woodwork",
+      "interceptions",
+      "long_balls",
+      "number_of_sprints",
+      "pass_accuracy_pct",
+      "passes",
+      "recoveries",
+      "red_cards",
+      "shots_inside_box",
+      "shots_off_target",
+      "shots_on_target",
+      "shots_outside_box",
+      "tackles",
+      "tackles_won",
+      "throw_ins",
+      "total_saves",
+      "total_shots",
+      "total_tackles",
+      "touches_in_penalty_area",
+      "xg",
+      "yellow_cards"
+    ]
+  },
+  "route_status": {
+    "incidents": "http_ok",
+    "commentary": "http_ok",
+    "heatmaps": "http_ok",
+    "availability": "http_ok"
+  },
+  "event_detail": {
+    "id": 307286,
+    "league_id": 4,
+    "season_id": 357,
+    "home_team_id": 65,
+    "home_team": "AS Roma",
+    "away_team_id": 1276,
+    "away_team": "Empoli",
+    "home_coach_id": 440,
+    "away_coach_id": 4129,
+    "home_coach": {
+      "id": 440,
+      "name": "Gian Piero Gasperini",
+      "short_name": "G. P. Gasperini",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-4-2-1",
+      "pressing_intensity": 0.531,
+      "defensive_line": "low",
+      "top_styles": [
+        "tiki_taka",
+        "false_9"
+      ]
+    },
+    "away_coach": {
+      "id": 4129,
+      "name": "Matteo Andreoletti",
+      "short_name": "M. Andreoletti",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-5-2",
+      "pressing_intensity": 0.454,
+      "defensive_line": "low",
+      "top_styles": [
+        "park_the_bus",
+        "terrorist_fb"
+      ]
+    },
+    "referee_id": 1765,
+    "venue_id": 65,
+    "event_date": "2024-08-25T18:45:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 2,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 2",
+    "period": "",
+    "current_minute": 96,
+    "period_started_at": null,
+    "home_score": 1,
+    "away_score": 2,
+    "home_score_ht": 0,
+    "away_score_ht": 1,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "websocket_plus": false,
+  "live_websocket": false,
+  "data_quality_note": "Incidents/commentary are event timelines. Heatmaps are player touch coordinates only. They must not be interpreted as pass or ball-recovery action coordinates."
+}

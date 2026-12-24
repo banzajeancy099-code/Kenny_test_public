@@ -1,0 +1,1715 @@
+{
+  "collection_status": "experimental_raw_capture",
+  "source": "Bzzoiro Football API v2",
+  "event_id": 1090,
+  "season": "2025-26",
+  "collected_at_utc": "2026-12-24T20:25:22.336364+00:00",
+  "fixture": {
+    "id": 1090,
+    "league_id": 4,
+    "season_id": 358,
+    "home_team_id": 70,
+    "home_team": "Lazio",
+    "away_team_id": 76,
+    "away_team": "Hellas Verona",
+    "home_coach_id": 313,
+    "away_coach_id": 277,
+    "home_coach": {
+      "id": 313,
+      "name": "Maurizio Sarri",
+      "short_name": "M. Sarri",
+      "country": "Italy",
+      "tactical_profile": "attacking",
+      "preferred_formation": "4-2-3-1",
+      "pressing_intensity": 0.372,
+      "defensive_line": "high",
+      "top_styles": [
+        "ball_dominant",
+        "tiki_taka"
+      ]
+    },
+    "away_coach": {
+      "id": 277,
+      "name": "Paolo Sammarco",
+      "short_name": "P. Sammarco",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-5-2",
+      "pressing_intensity": 0.382,
+      "defensive_line": "mid",
+      "top_styles": [
+        "terrorist_fb",
+        "anti_football"
+      ]
+    },
+    "referee_id": 2074,
+    "venue_id": 65,
+    "event_date": "2025-08-31T18:45:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 2,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 2",
+    "period": "",
+    "current_minute": 92,
+    "period_started_at": null,
+    "home_score": 4,
+    "away_score": 0,
+    "home_score_ht": 3,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "incidents": {
+    "event_id": 1090,
+    "incidents": [
+      {
+        "text": "FT",
+        "type": "period",
+        "minute": 90,
+        "is_live": false,
+        "away_score": 0,
+        "home_score": 4
+      },
+      {
+        "type": "injuryTime",
+        "length": 2,
+        "minute": 90
+      },
+      {
+        "type": "substitution",
+        "minute": 86,
+        "is_home": true,
+        "player_in": "E. Hysaj",
+        "added_time": null,
+        "player_out": "A. Marušić",
+        "player_in_id": 3835,
+        "player_out_id": 2007
+      },
+      {
+        "type": "goal",
+        "assist": "R. Belahyane",
+        "minute": 82,
+        "player": "B. Dia",
+        "is_home": true,
+        "sequence": [
+          {
+            "end": {
+              "x": 49.3,
+              "y": 44.8
+            },
+            "pid": 2015,
+            "pos": {
+              "x": 55.1,
+              "y": 57.1
+            },
+            "event": "pass",
+            "player": "B. Dia"
+          },
+          {
+            "end": {
+              "x": 63.6,
+              "y": 75.9
+            },
+            "pid": 2011,
+            "pos": {
+              "x": 56.5,
+              "y": 60.9
+            },
+            "event": "pass",
+            "player": "M. Guendouzi"
+          },
+          {
+            "end": {
+              "x": 73.5,
+              "y": 93
+            },
+            "pid": 2026,
+            "pos": {
+              "x": 62.6,
+              "y": 77.2
+            },
+            "event": "pass",
+            "player": "R. Belahyane"
+          },
+          {
+            "end": {
+              "x": 97.3,
+              "y": 69.9
+            },
+            "pid": 2010,
+            "pos": {
+              "x": 82.9,
+              "y": 92.8
+            },
+            "event": "pass",
+            "player": "L. Pellegrini"
+          },
+          {
+            "end": {
+              "x": 96.3,
+              "y": 53.5
+            },
+            "pid": 2026,
+            "pos": {
+              "x": 97.3,
+              "y": 69.9
+            },
+            "event": "pass",
+            "assist": true,
+            "player": "R. Belahyane"
+          },
+          {
+            "gk": {
+              "x": 98.4,
+              "y": 54.3
+            },
+            "gm": {
+              "x": 37.63,
+              "y": 94.67
+            },
+            "pid": 2015,
+            "pos": {
+              "x": 96.1,
+              "y": 51.8
+            },
+            "body": "right-foot",
+            "event": "goal",
+            "player": "B. Dia"
+          }
+        ],
+        "goal_type": "regular",
+        "player_id": 2015,
+        "added_time": null,
+        "away_score": 0,
+        "home_score": 4
+      },
+      {
+        "type": "substitution",
+        "minute": 78,
+        "is_home": false,
+        "player_in": "D. Mosquera",
+        "added_time": null,
+        "player_out": "A. Sarr",
+        "player_in_id": 2622,
+        "player_out_id": 2624
+      },
+      {
+        "type": "substitution",
+        "minute": 78,
+        "is_home": true,
+        "player_in": "B. Dia",
+        "added_time": null,
+        "player_out": "T. Castellanos",
+        "player_in_id": 2015,
+        "player_out_id": 2018
+      },
+      {
+        "type": "substitution",
+        "minute": 78,
+        "is_home": true,
+        "player_in": "R. Belahyane",
+        "added_time": null,
+        "player_out": "F. Dele-Bashiru",
+        "player_in_id": 2026,
+        "player_out_id": 2017
+      },
+      {
+        "type": "substitution",
+        "minute": 70,
+        "is_home": false,
+        "player_in": "R. Belghali",
+        "added_time": null,
+        "player_out": "A. Bernede",
+        "player_in_id": 2616,
+        "player_out_id": 2619
+      },
+      {
+        "type": "substitution",
+        "minute": 66,
+        "is_home": true,
+        "player_in": "L. Pellegrini",
+        "added_time": null,
+        "player_out": "N. Tavares",
+        "player_in_id": 2010,
+        "player_out_id": 2020
+      },
+      {
+        "type": "substitution",
+        "minute": 66,
+        "is_home": true,
+        "player_in": "Pedro",
+        "added_time": null,
+        "player_out": "M. Zaccagni",
+        "player_in_id": 2019,
+        "player_out_id": 2016
+      },
+      {
+        "type": "substitution",
+        "minute": 46,
+        "is_home": false,
+        "player_in": "A. Bella-Kotchap",
+        "added_time": null,
+        "player_out": "F. Cham",
+        "player_in_id": 2633,
+        "player_out_id": 2631
+      },
+      {
+        "type": "substitution",
+        "minute": 46,
+        "is_home": false,
+        "player_in": "M. Al-Musrati",
+        "added_time": null,
+        "player_out": "A. Harroui",
+        "player_in_id": 2627,
+        "player_out_id": 2634
+      },
+      {
+        "type": "substitution",
+        "minute": 46,
+        "is_home": false,
+        "player_in": "M. Frese",
+        "added_time": null,
+        "player_out": "E. Ebosse",
+        "player_in_id": 2623,
+        "player_out_id": 2632
+      },
+      {
+        "text": "HT",
+        "type": "period",
+        "minute": 45,
+        "is_live": false,
+        "away_score": 0,
+        "home_score": 3
+      },
+      {
+        "type": "injuryTime",
+        "length": 1,
+        "minute": 45
+      },
+      {
+        "type": "goal",
+        "assist": "N. Rovella",
+        "minute": 41,
+        "player": "T. Castellanos",
+        "is_home": true,
+        "sequence": [
+          {
+            "end": {
+              "x": 95.9,
+              "y": 51.6
+            },
+            "pid": 4685,
+            "pos": {
+              "x": 92.6,
+              "y": 7.6
+            },
+            "event": "cross",
+            "assist": true,
+            "player": "N. Rovella"
+          },
+          {
+            "gk": {
+              "x": 95,
+              "y": 49.1
+            },
+            "gm": {
+              "x": 58.6,
+              "y": 90.5
+            },
+            "pid": 2018,
+            "pos": {
+              "x": 93.9,
+              "y": 52.6
+            },
+            "body": "head",
+            "event": "goal",
+            "player": "T. Castellanos"
+          }
+        ],
+        "goal_type": "regular",
+        "player_id": 2018,
+        "added_time": null,
+        "away_score": 0,
+        "home_score": 3
+      },
+      {
+        "type": "goal",
+        "assist": "T. Castellanos",
+        "minute": 10,
+        "player": "M. Zaccagni",
+        "is_home": true,
+        "sequence": [
+          {
+            "end": {
+              "x": 72.6,
+              "y": 87.3
+            },
+            "pid": 2017,
+            "pos": {
+              "x": 62.5,
+              "y": 67.6
+            },
+            "event": "pass",
+            "player": "F. Dele-Bashiru"
+          },
+          {
+            "end": {
+              "x": 86.1,
+              "y": 59.2
+            },
+            "pid": 2016,
+            "pos": {
+              "x": 80.8,
+              "y": 75.4
+            },
+            "event": "pass",
+            "player": "M. Zaccagni"
+          },
+          {
+            "end": {
+              "x": 92.9,
+              "y": 58.5
+            },
+            "pid": 2018,
+            "pos": {
+              "x": 86.6,
+              "y": 59.2
+            },
+            "event": "pass",
+            "assist": true,
+            "player": "T. Castellanos"
+          },
+          {
+            "gk": {
+              "x": 97.2,
+              "y": 54.5
+            },
+            "gm": {
+              "x": 55.38,
+              "y": 91.5
+            },
+            "pid": 2016,
+            "pos": {
+              "x": 93,
+              "y": 57.7
+            },
+            "body": "right-foot",
+            "event": "goal",
+            "player": "M. Zaccagni"
+          }
+        ],
+        "goal_type": "regular",
+        "player_id": 2016,
+        "added_time": null,
+        "away_score": 0,
+        "home_score": 2
+      },
+      {
+        "type": "goal",
+        "assist": "T. Castellanos",
+        "minute": 3,
+        "player": "M. Guendouzi",
+        "is_home": true,
+        "sequence": [
+          {
+            "end": {
+              "x": 66.5,
+              "y": 73.9
+            },
+            "pid": 2020,
+            "pos": {
+              "x": 59.7,
+              "y": 83.2
+            },
+            "event": "pass",
+            "player": "N. Tavares"
+          },
+          {
+            "end": {
+              "x": 60.1,
+              "y": 83.4
+            },
+            "pid": 2017,
+            "pos": {
+              "x": 66.5,
+              "y": 73.9
+            },
+            "event": "pass",
+            "player": "F. Dele-Bashiru"
+          },
+          {
+            "end": {
+              "x": 57.6,
+              "y": 66.9
+            },
+            "pid": 2020,
+            "pos": {
+              "x": 58,
+              "y": 85.8
+            },
+            "event": "pass",
+            "player": "N. Tavares"
+          },
+          {
+            "end": {
+              "x": 86.7,
+              "y": 58.3
+            },
+            "pid": 4685,
+            "pos": {
+              "x": 57.7,
+              "y": 66.9
+            },
+            "event": "pass",
+            "player": "N. Rovella"
+          },
+          {
+            "end": {
+              "x": 85.1,
+              "y": 48.6
+            },
+            "pid": 2018,
+            "pos": {
+              "x": 85.8,
+              "y": 61.5
+            },
+            "event": "pass",
+            "assist": true,
+            "player": "T. Castellanos"
+          },
+          {
+            "gk": {
+              "x": 98.4,
+              "y": 48.9
+            },
+            "gm": {
+              "x": 27.96,
+              "y": 97.83
+            },
+            "pid": 2011,
+            "pos": {
+              "x": 83.8,
+              "y": 48
+            },
+            "body": "right-foot",
+            "event": "goal",
+            "player": "M. Guendouzi"
+          }
+        ],
+        "goal_type": "regular",
+        "player_id": 2011,
+        "added_time": null,
+        "away_score": 0,
+        "home_score": 1
+      }
+    ]
+  },
+  "commentary": {
+    "event_id": 1090,
+    "status": "finished",
+    "has_play_by_play": false,
+    "commentary": [
+      {
+        "id": "275ba4d537711c8f",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Kick-off: Lazio vs Hellas Verona.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "54852d6dfce5efad",
+        "period": 1,
+        "minute": 3,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 2011,
+          "name": "M. Guendouzi"
+        },
+        "related_player": {
+          "id": null,
+          "name": "V. Castellanos"
+        },
+        "text": "Goal! Lazio 1-0 Hellas Verona. M. Guendouzi (Lazio) scores, assisted by T. Castellanos.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "ce8d27b5c01eb5df",
+        "period": 1,
+        "minute": 10,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 2016,
+          "name": "M. Zaccagni"
+        },
+        "related_player": {
+          "id": null,
+          "name": "V. Castellanos"
+        },
+        "text": "Goal! Lazio 2-0 Hellas Verona. M. Zaccagni (Lazio) scores, assisted by T. Castellanos.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "174e406ad2a5584d",
+        "period": 1,
+        "minute": 10,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 4452,
+          "name": "M. Cancellieri"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. M. Cancellieri (Lazio), left-footed shot. xG 0.09.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "5b824e7a4f54921f",
+        "period": 1,
+        "minute": 15,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 4685,
+          "name": "N. Rovella"
+        },
+        "related_player": null,
+        "text": "Attempt missed. N. Rovella (Lazio), right-footed shot. xG 0.03.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "443e552aca0d1767",
+        "period": 1,
+        "minute": 21,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 2018,
+          "name": "T. Castellanos"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. T. Castellanos (Lazio), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "bb0c9c628c9db233",
+        "period": 1,
+        "minute": 24,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2018,
+          "name": "T. Castellanos"
+        },
+        "related_player": null,
+        "text": "Attempt missed. T. Castellanos (Lazio), left-footed shot. xG 0.13.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "78a47603d4fddf9d",
+        "period": 1,
+        "minute": 25,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 2634,
+          "name": "A. Harroui"
+        },
+        "related_player": null,
+        "text": "Attempt saved. A. Harroui (Hellas Verona), right-footed shot. xG 0.11.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "005a5803a7645420",
+        "period": 1,
+        "minute": 29,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 2619,
+          "name": "A. Bernede"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. A. Bernede (Hellas Verona), right-footed shot. xG 0.04.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "95ce27a07448f69f",
+        "period": 1,
+        "minute": 29,
+        "added_time": null,
+        "second": null,
+        "type": "shot_post",
+        "team": "away",
+        "player": {
+          "id": 2619,
+          "name": "A. Bernede"
+        },
+        "related_player": null,
+        "text": "Off the woodwork! A. Bernede (Hellas Verona), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "87aef5514cd5a2dc",
+        "period": 1,
+        "minute": 29,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 2631,
+          "name": "F. Cham"
+        },
+        "related_player": null,
+        "text": "Attempt saved. F. Cham (Hellas Verona), right-footed shot. xG 0.04.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "a51dc5e1110f0cca",
+        "period": 1,
+        "minute": 30,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 2621,
+          "name": "Giovane"
+        },
+        "related_player": null,
+        "text": "Attempt saved. Giovane (Hellas Verona), left-footed shot. xG 0.12.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "3f3a6ff10552267e",
+        "period": 1,
+        "minute": 30,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 4326,
+          "name": "S. Serdar"
+        },
+        "related_player": null,
+        "text": "Attempt missed. S. Serdar (Hellas Verona), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "716f5a2c0da92dfc",
+        "period": 1,
+        "minute": 37,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2008,
+          "name": "M. Gila"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Gila (Lazio), left-footed shot from a set piece. xG 0.10.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "70cb7d574dc11255",
+        "period": 1,
+        "minute": 41,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 2018,
+          "name": "T. Castellanos"
+        },
+        "related_player": {
+          "id": null,
+          "name": "N. Rovella"
+        },
+        "text": "Goal! Lazio 3-0 Hellas Verona. T. Castellanos (Lazio) scores, assisted by N. Rovella.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "007ec53b79d531ca",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 2020,
+          "name": "N. Tavares"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. N. Tavares (Lazio), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ffddcfd30f870d8a",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "1 minute of added time.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8f22f83fcdb42d35",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Half-time. Lazio 3-0 Hellas Verona.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f4fc89adb0ae903e",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "The second half is under way.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "5a712d0d119244b2",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2631,
+          "name": "F. Cham"
+        },
+        "related_player": {
+          "id": 2633,
+          "name": "A. Bella-Kotchap"
+        },
+        "text": "Substitution, Hellas Verona: A. Bella-Kotchap comes on for F. Cham.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "817310dc71b90afc",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2634,
+          "name": "A. Harroui"
+        },
+        "related_player": {
+          "id": 2627,
+          "name": "M. Al-Musrati"
+        },
+        "text": "Substitution, Hellas Verona: M. Al-Musrati comes on for A. Harroui.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d2b20f6cff76a195",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2632,
+          "name": "E. Ebosse"
+        },
+        "related_player": {
+          "id": 2623,
+          "name": "M. Frese"
+        },
+        "text": "Substitution, Hellas Verona: M. Frese comes on for E. Ebosse.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "2eb4b6c894c366d5",
+        "period": 2,
+        "minute": 47,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 4452,
+          "name": "M. Cancellieri"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. M. Cancellieri (Lazio), header from a corner. xG 0.18.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ab243f6b5840a09b",
+        "period": 2,
+        "minute": 48,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2016,
+          "name": "M. Zaccagni"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Zaccagni (Lazio), header from a corner. xG 0.06.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "42f11c733f8f15fc",
+        "period": 2,
+        "minute": 53,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 4326,
+          "name": "S. Serdar"
+        },
+        "related_player": null,
+        "text": "Attempt missed. S. Serdar (Hellas Verona), right-footed shot from a corner. xG 0.06.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "bd21789bccbcde7d",
+        "period": 2,
+        "minute": 56,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 4452,
+          "name": "M. Cancellieri"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Cancellieri (Lazio), left-footed shot. xG 0.63.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "094e64a07bde1d6d",
+        "period": 2,
+        "minute": 57,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 2016,
+          "name": "M. Zaccagni"
+        },
+        "related_player": null,
+        "text": "Attempt saved. M. Zaccagni (Lazio), right-footed shot on the counter. xG 0.20.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "a68c3dd3b5759e45",
+        "period": 2,
+        "minute": 58,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 2621,
+          "name": "Giovane"
+        },
+        "related_player": null,
+        "text": "Attempt saved. Giovane (Hellas Verona), left-footed shot. xG 0.03.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "eac5400d8b4e739d",
+        "period": 2,
+        "minute": 59,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2018,
+          "name": "T. Castellanos"
+        },
+        "related_player": null,
+        "text": "Attempt missed. T. Castellanos (Lazio), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "67aad7471555fff6",
+        "period": 2,
+        "minute": 64,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 2633,
+          "name": "A. Bella-Kotchap"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Bella-Kotchap (Hellas Verona), header from a set piece. xG 0.02.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "4fee95c24208f2bc",
+        "period": 2,
+        "minute": 66,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 2020,
+          "name": "N. Tavares"
+        },
+        "related_player": {
+          "id": 2010,
+          "name": "L. Pellegrini"
+        },
+        "text": "Substitution, Lazio: L. Pellegrini comes on for N. Tavares.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "a2c08dcaf4b8dc39",
+        "period": 2,
+        "minute": 66,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 2016,
+          "name": "M. Zaccagni"
+        },
+        "related_player": {
+          "id": 2019,
+          "name": "Pedro"
+        },
+        "text": "Substitution, Lazio: Pedro comes on for M. Zaccagni.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "a967bec4e1814ea9",
+        "period": 2,
+        "minute": 67,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 2619,
+          "name": "A. Bernede"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Bernede (Hellas Verona), left-footed shot. xG 0.17.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "414e13b0215a6291",
+        "period": 2,
+        "minute": 67,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 2613,
+          "name": "U. Núñez"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. U. Núñez (Hellas Verona), right-footed shot. xG 0.20.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "6205e99f7cc9b1c0",
+        "period": 2,
+        "minute": 67,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 4326,
+          "name": "S. Serdar"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. S. Serdar (Hellas Verona), right-footed shot. xG 0.10.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "a1c03b21691a68fb",
+        "period": 2,
+        "minute": 68,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2010,
+          "name": "L. Pellegrini"
+        },
+        "related_player": null,
+        "text": "Attempt missed. L. Pellegrini (Lazio), left-footed shot. xG 0.11.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "35d531fa0f99e0fb",
+        "period": 2,
+        "minute": 70,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2619,
+          "name": "A. Bernede"
+        },
+        "related_player": {
+          "id": 2616,
+          "name": "R. Belghali"
+        },
+        "text": "Substitution, Hellas Verona: R. Belghali comes on for A. Bernede.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "31604b2987639355",
+        "period": 2,
+        "minute": 75,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 2018,
+          "name": "T. Castellanos"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. T. Castellanos (Lazio), right-footed shot from a corner. xG 0.10.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "820b4080b7fb15d9",
+        "period": 2,
+        "minute": 75,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 2018,
+          "name": "T. Castellanos"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. T. Castellanos (Lazio), right-footed shot. xG 0.04.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "4465b7371be77067",
+        "period": 2,
+        "minute": 78,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2624,
+          "name": "A. Sarr"
+        },
+        "related_player": {
+          "id": 2622,
+          "name": "D. Mosquera"
+        },
+        "text": "Substitution, Hellas Verona: D. Mosquera comes on for A. Sarr.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "608ffb183fd761b7",
+        "period": 2,
+        "minute": 78,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 2018,
+          "name": "T. Castellanos"
+        },
+        "related_player": {
+          "id": 2015,
+          "name": "B. Dia"
+        },
+        "text": "Substitution, Lazio: B. Dia comes on for T. Castellanos.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "31f718867cb20e03",
+        "period": 2,
+        "minute": 78,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 2017,
+          "name": "F. Dele-Bashiru"
+        },
+        "related_player": {
+          "id": 2026,
+          "name": "R. Belahyane"
+        },
+        "text": "Substitution, Lazio: R. Belahyane comes on for F. Dele-Bashiru.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "7a8d6ed13d329be8",
+        "period": 2,
+        "minute": 80,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 2019,
+          "name": "Pedro"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. Pedro (Lazio), right-footed shot. xG 0.03.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "7377f1cfbe3baaf8",
+        "period": 2,
+        "minute": 81,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 2010,
+          "name": "L. Pellegrini"
+        },
+        "related_player": null,
+        "text": "Attempt saved. L. Pellegrini (Lazio), left-footed shot from a free kick. xG 0.04.",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "43ca1497ba71d5e7",
+        "period": 2,
+        "minute": 82,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 2015,
+          "name": "B. Dia"
+        },
+        "related_player": {
+          "id": null,
+          "name": "R. Belahyane"
+        },
+        "text": "Goal! Lazio 4-0 Hellas Verona. B. Dia (Lazio) scores, assisted by R. Belahyane.",
+        "score": {
+          "home": 4,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "0cbc0500be7b7f00",
+        "period": 2,
+        "minute": 86,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 2007,
+          "name": "A. Marušić"
+        },
+        "related_player": {
+          "id": 3835,
+          "name": "E. Hysaj"
+        },
+        "text": "Substitution, Lazio: E. Hysaj comes on for A. Marušić.",
+        "score": {
+          "home": 4,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "42eb3e72fbac3ef1",
+        "period": 2,
+        "minute": 86,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2011,
+          "name": "M. Guendouzi"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Guendouzi (Lazio), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 4,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d48cecdd027b4953",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "2 minutes of added time.",
+        "score": {
+          "home": 4,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "81cd3d12135bb14a",
+        "period": 2,
+        "minute": 90,
+        "added_time": 1,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 2011,
+          "name": "M. Guendouzi"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. M. Guendouzi (Lazio), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 4,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ca4c3daa465d6603",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Full-time. Lazio 4-0 Hellas Verona.",
+        "score": {
+          "home": 4,
+          "away": 0
+        },
+        "important": true
+      }
+    ]
+  },
+  "heatmaps": {
+    "event_id": 1090,
+    "count": 0,
+    "heatmaps": []
+  },
+  "availability": {
+    "event_id": 1090,
+    "status": "finished",
+    "lineup_status": "confirmed",
+    "available": {
+      "stats": true,
+      "lineups": true,
+      "incidents": true,
+      "shotmap": true,
+      "xg": true,
+      "momentum": true,
+      "average_positions": true,
+      "player_stats": true,
+      "prediction": false,
+      "broadcasts": false
+    },
+    "stat_keys": [
+      "accurate_passes",
+      "aerial_duels",
+      "ball_possession",
+      "big_chances",
+      "big_chances_missed",
+      "big_chances_scored",
+      "big_saves",
+      "blocked_shots",
+      "clearances",
+      "corner_kicks",
+      "crosses",
+      "dispossessed",
+      "dribbles",
+      "duels",
+      "errors_lead_to_a_goal",
+      "errors_lead_to_a_shot",
+      "expected_goals",
+      "final_third_entries",
+      "final_third_phase",
+      "fouled_in_final_third",
+      "fouls",
+      "free_kicks",
+      "goal_kicks",
+      "goalkeeper_saves",
+      "goals_prevented",
+      "ground_duels",
+      "high_claims",
+      "hit_woodwork",
+      "interceptions",
+      "long_balls",
+      "offsides",
+      "pass_accuracy_pct",
+      "passes",
+      "recoveries",
+      "red_cards",
+      "shots_inside_box",
+      "shots_off_target",
+      "shots_on_target",
+      "shots_outside_box",
+      "tackles",
+      "tackles_won",
+      "through_balls",
+      "throw_ins",
+      "total_saves",
+      "total_shots",
+      "total_tackles",
+      "touches_in_penalty_area",
+      "xg",
+      "yellow_cards"
+    ]
+  },
+  "route_status": {
+    "incidents": "http_ok",
+    "commentary": "http_ok",
+    "heatmaps": "http_ok",
+    "availability": "http_ok"
+  },
+  "event_detail": {
+    "id": 1090,
+    "league_id": 4,
+    "season_id": 358,
+    "home_team_id": 70,
+    "home_team": "Lazio",
+    "away_team_id": 76,
+    "away_team": "Hellas Verona",
+    "home_coach_id": 313,
+    "away_coach_id": 277,
+    "home_coach": {
+      "id": 313,
+      "name": "Maurizio Sarri",
+      "short_name": "M. Sarri",
+      "country": "Italy",
+      "tactical_profile": "attacking",
+      "preferred_formation": "4-2-3-1",
+      "pressing_intensity": 0.372,
+      "defensive_line": "high",
+      "top_styles": [
+        "ball_dominant",
+        "tiki_taka"
+      ]
+    },
+    "away_coach": {
+      "id": 277,
+      "name": "Paolo Sammarco",
+      "short_name": "P. Sammarco",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-5-2",
+      "pressing_intensity": 0.382,
+      "defensive_line": "mid",
+      "top_styles": [
+        "terrorist_fb",
+        "anti_football"
+      ]
+    },
+    "referee_id": 2074,
+    "venue_id": 65,
+    "event_date": "2025-08-31T18:45:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 2,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 2",
+    "period": "",
+    "current_minute": 92,
+    "period_started_at": null,
+    "home_score": 4,
+    "away_score": 0,
+    "home_score_ht": 3,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "websocket_plus": false,
+  "live_websocket": false,
+  "data_quality_note": "Incidents/commentary are event timelines. Heatmaps are player touch coordinates only. They must not be interpreted as pass or ball-recovery action coordinates."
+}

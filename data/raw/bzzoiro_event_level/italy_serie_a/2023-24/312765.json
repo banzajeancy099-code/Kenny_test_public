@@ -1,0 +1,1311 @@
+{
+  "collection_status": "experimental_raw_capture",
+  "source": "Bzzoiro Football API v2",
+  "event_id": 312765,
+  "season": "2023-24",
+  "collected_at_utc": "2026-12-24T20:23:26.807629+00:00",
+  "fixture": {
+    "id": 312765,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 73,
+    "home_team": "Juventus",
+    "away_team_id": 66,
+    "away_team": "Bologna",
+    "home_coach_id": null,
+    "away_coach_id": null,
+    "home_coach": null,
+    "away_coach": null,
+    "referee_id": null,
+    "venue_id": 72,
+    "event_date": "2023-08-27T16:30:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 2,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 2",
+    "period": "",
+    "current_minute": 97,
+    "period_started_at": null,
+    "home_score": 1,
+    "away_score": 1,
+    "home_score_ht": 0,
+    "away_score_ht": 1,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "incidents": {
+    "event_id": 312765,
+    "incidents": [
+      {
+        "text": "FT",
+        "type": "period",
+        "minute": 90,
+        "is_live": false,
+        "away_score": 1,
+        "home_score": 1
+      },
+      {
+        "type": "substitution",
+        "minute": 90,
+        "is_home": false,
+        "player_in": "G. Fabbian",
+        "added_time": 2,
+        "player_out": "D. Ndoye",
+        "player_in_id": 968,
+        "player_out_id": 551
+      },
+      {
+        "type": "injuryTime",
+        "length": 7,
+        "minute": 90
+      },
+      {
+        "type": "card",
+        "minute": 87,
+        "player": "K. Yıldız",
+        "reason": "Argument",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 2184,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 85,
+        "is_home": false,
+        "player_in": "O. El Azzouzi",
+        "added_time": null,
+        "player_out": "M. Aebischer",
+        "player_in_id": 2097,
+        "player_out_id": 1660
+      },
+      {
+        "type": "substitution",
+        "minute": 82,
+        "is_home": true,
+        "player_in": "W. McKennie",
+        "added_time": null,
+        "player_out": "T. Weah",
+        "player_in_id": 2179,
+        "player_out_id": 1923
+      },
+      {
+        "type": "substitution",
+        "minute": 81,
+        "is_home": true,
+        "player_in": "K. Yıldız",
+        "added_time": null,
+        "player_out": "M. Locatelli",
+        "player_in_id": 2184,
+        "player_out_id": 2180
+      },
+      {
+        "type": "goal",
+        "assist": "S. I. Junior",
+        "minute": 80,
+        "player": "D. Vlahović",
+        "is_home": true,
+        "goal_type": "regular",
+        "player_id": 2185,
+        "added_time": null,
+        "away_score": 1,
+        "home_score": 1
+      },
+      {
+        "type": "substitution",
+        "minute": 74,
+        "is_home": true,
+        "player_in": "A. Milik",
+        "added_time": null,
+        "player_out": "F. Chiesa",
+        "player_in_id": 5662,
+        "player_out_id": 337
+      },
+      {
+        "type": "substitution",
+        "minute": 66,
+        "is_home": true,
+        "player_in": "S. I. Junior",
+        "added_time": null,
+        "player_out": "A. Cambiaso",
+        "player_in_id": 4970,
+        "player_out_id": 2187
+      },
+      {
+        "type": "substitution",
+        "minute": 66,
+        "is_home": true,
+        "player_in": "P. Pogba",
+        "added_time": null,
+        "player_out": "N. Fagioli",
+        "player_in_id": 2236,
+        "player_out_id": 1325
+      },
+      {
+        "type": "substitution",
+        "minute": 61,
+        "is_home": false,
+        "player_in": "T. Corazza",
+        "added_time": null,
+        "player_out": "C. Lykogiannīs",
+        "player_in_id": 4815,
+        "player_out_id": 964
+      },
+      {
+        "type": "substitution",
+        "minute": 61,
+        "is_home": false,
+        "player_in": "N. Domínguez",
+        "added_time": null,
+        "player_out": "N. Moro",
+        "player_in_id": 555,
+        "player_out_id": 952
+      },
+      {
+        "type": "substitution",
+        "minute": 61,
+        "is_home": false,
+        "player_in": "J. Karlsson",
+        "added_time": null,
+        "player_out": "R. Orsolini",
+        "player_in_id": 4816,
+        "player_out_id": 953
+      },
+      {
+        "type": "varDecision",
+        "minute": 54,
+        "player": "D. Vlahović",
+        "is_home": true,
+        "decision": "goalAwarded",
+        "confirmed": false,
+        "player_id": 2185,
+        "added_time": null
+      },
+      {
+        "text": "HT",
+        "type": "period",
+        "minute": 45,
+        "is_live": false,
+        "away_score": 1,
+        "home_score": 0
+      },
+      {
+        "type": "injuryTime",
+        "length": 2,
+        "minute": 45
+      },
+      {
+        "type": "goal",
+        "assist": "J. Zirkzee",
+        "minute": 24,
+        "player": "L. Ferguson",
+        "is_home": false,
+        "goal_type": "regular",
+        "player_id": 966,
+        "added_time": null,
+        "away_score": 1,
+        "home_score": 0
+      },
+      {
+        "type": "card",
+        "minute": 17,
+        "player": "S. Posch",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 2832,
+        "added_time": null
+      },
+      {
+        "type": "card",
+        "minute": 12,
+        "player": "A. Rabiot",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 1994,
+        "added_time": null
+      },
+      {
+        "type": "card",
+        "minute": 0,
+        "player": "T. Motta",
+        "reason": "Argument",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": null,
+        "added_time": null,
+        "is_manager": true
+      }
+    ]
+  },
+  "commentary": {
+    "event_id": 312765,
+    "status": "finished",
+    "has_play_by_play": false,
+    "commentary": [
+      {
+        "id": "275ba4d537711c8f",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Kick-off: Juventus vs Bologna.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "40a2fe0c5a139984",
+        "period": 1,
+        "minute": 0,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": null,
+          "name": "T. Motta"
+        },
+        "related_player": null,
+        "text": "Yellow card for T. Motta (Bologna) for argument.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "317e2b7cdfa93f5b",
+        "period": 1,
+        "minute": 9,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 952,
+          "name": "N. Moro"
+        },
+        "related_player": null,
+        "text": "Attempt missed. N. Moro (Bologna), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "bde20611b4fb62b5",
+        "period": 1,
+        "minute": 12,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 1994,
+          "name": "A. Rabiot"
+        },
+        "related_player": null,
+        "text": "Yellow card for A. Rabiot (Juventus) for foul.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "bd3d076386181948",
+        "period": 1,
+        "minute": 12,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 966,
+          "name": "L. Ferguson"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. L. Ferguson (Bologna), header from a set piece. xG 0.05.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "e90939e893de3f74",
+        "period": 1,
+        "minute": 17,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 2832,
+          "name": "S. Posch"
+        },
+        "related_player": null,
+        "text": "Yellow card for S. Posch (Bologna) for foul.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "c4dfb8acf836dc12",
+        "period": 1,
+        "minute": 23,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 551,
+          "name": "D. Ndoye"
+        },
+        "related_player": null,
+        "text": "Attempt saved. D. Ndoye (Bologna), right-footed shot. xG 0.06.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "85787651282d3882",
+        "period": 1,
+        "minute": 24,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "away",
+        "player": {
+          "id": 966,
+          "name": "L. Ferguson"
+        },
+        "related_player": {
+          "id": 1798,
+          "name": "J. Zirkzee"
+        },
+        "text": "Goal! Juventus 0-1 Bologna. L. Ferguson (Bologna) scores, assisted by J. Zirkzee.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "88c9a7575f6a37da",
+        "period": 1,
+        "minute": 29,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 966,
+          "name": "L. Ferguson"
+        },
+        "related_player": null,
+        "text": "Attempt missed. L. Ferguson (Bologna), left-footed shot. xG 0.06.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "1fb4829c1f03567d",
+        "period": 1,
+        "minute": 30,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 952,
+          "name": "N. Moro"
+        },
+        "related_player": null,
+        "text": "Attempt missed. N. Moro (Bologna), right-footed shot. xG 0.01.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "d2dfb0ea6a112181",
+        "period": 1,
+        "minute": 31,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1325,
+          "name": "N. Fagioli"
+        },
+        "related_player": null,
+        "text": "Attempt missed. N. Fagioli (Juventus), left-footed shot. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "fd52ebb8a167a062",
+        "period": 1,
+        "minute": 31,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1325,
+          "name": "N. Fagioli"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. N. Fagioli (Juventus), right-footed shot. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "d0ab20b4e68d9f92",
+        "period": 1,
+        "minute": 39,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 952,
+          "name": "N. Moro"
+        },
+        "related_player": null,
+        "text": "Attempt missed. N. Moro (Bologna), right-footed shot. xG 0.05.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "8569c758c4a15a56",
+        "period": 1,
+        "minute": 42,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 1325,
+          "name": "N. Fagioli"
+        },
+        "related_player": null,
+        "text": "Attempt saved. N. Fagioli (Juventus), right-footed shot from a free kick. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "42298be5b57579d7",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1923,
+          "name": "T. Weah"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. T. Weah (Juventus), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "ffddcfd30f870d8a",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "2 minutes of added time.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "8f22f83fcdb42d35",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Half-time. Juventus 0-1 Bologna.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "f4fc89adb0ae903e",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "The second half is under way.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "dd41707e2ea94512",
+        "period": 2,
+        "minute": 54,
+        "added_time": null,
+        "second": null,
+        "type": "var",
+        "team": "home",
+        "player": {
+          "id": 2185,
+          "name": "D. Vlahović"
+        },
+        "related_player": null,
+        "text": "VAR check complete: the goal for Juventus stands.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "ba76bee60d2c754d",
+        "period": 2,
+        "minute": 55,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 337,
+          "name": "F. Chiesa"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. F. Chiesa (Juventus), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "73d5bb173db11d06",
+        "period": 2,
+        "minute": 57,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 4634,
+          "name": "Bremer"
+        },
+        "related_player": null,
+        "text": "Attempt missed. Bremer (Juventus), left-footed shot from a corner. xG 0.20.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "5a09b366f66636b1",
+        "period": 2,
+        "minute": 57,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 1923,
+          "name": "T. Weah"
+        },
+        "related_player": null,
+        "text": "Attempt saved. T. Weah (Juventus), right-footed shot from a corner. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "b5681503df0f8e79",
+        "period": 2,
+        "minute": 59,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1325,
+          "name": "N. Fagioli"
+        },
+        "related_player": null,
+        "text": "Attempt missed. N. Fagioli (Juventus), left-footed shot. xG 0.13.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "8fb24f3d37a947c1",
+        "period": 2,
+        "minute": 61,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 964,
+          "name": "C. Lykogiannīs"
+        },
+        "related_player": {
+          "id": 4815,
+          "name": "T. Corazza"
+        },
+        "text": "Substitution, Bologna: T. Corazza comes on for C. Lykogiannīs.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "b27098c87a84f53b",
+        "period": 2,
+        "minute": 61,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 952,
+          "name": "N. Moro"
+        },
+        "related_player": {
+          "id": 555,
+          "name": "N. Domínguez"
+        },
+        "text": "Substitution, Bologna: N. Domínguez comes on for N. Moro.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "db10879fb4cd8fd5",
+        "period": 2,
+        "minute": 61,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 953,
+          "name": "R. Orsolini"
+        },
+        "related_player": {
+          "id": 4816,
+          "name": "J. Karlsson"
+        },
+        "text": "Substitution, Bologna: J. Karlsson comes on for R. Orsolini.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "a00d15c6fa0c58de",
+        "period": 2,
+        "minute": 65,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 49,
+          "name": "Danilo"
+        },
+        "related_player": null,
+        "text": "Attempt missed. Danilo (Juventus), right-footed shot. xG 0.11.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "ba57339b729873fc",
+        "period": 2,
+        "minute": 66,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 2187,
+          "name": "A. Cambiaso"
+        },
+        "related_player": {
+          "id": 4970,
+          "name": "S. I. Junior"
+        },
+        "text": "Substitution, Juventus: S. I. Junior comes on for A. Cambiaso.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "8bd8a62d87535b30",
+        "period": 2,
+        "minute": 66,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1325,
+          "name": "N. Fagioli"
+        },
+        "related_player": {
+          "id": 2236,
+          "name": "P. Pogba"
+        },
+        "text": "Substitution, Juventus: P. Pogba comes on for N. Fagioli.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "ca8612332476256b",
+        "period": 2,
+        "minute": 69,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 4816,
+          "name": "J. Karlsson"
+        },
+        "related_player": null,
+        "text": "Attempt saved. J. Karlsson (Bologna), right-footed shot from a free kick. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "f68619ac097270c5",
+        "period": 2,
+        "minute": 70,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 2185,
+          "name": "D. Vlahović"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. D. Vlahović (Juventus), left-footed shot. xG 0.05.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "8936da1ad322aaf5",
+        "period": 2,
+        "minute": 71,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 1798,
+          "name": "J. Zirkzee"
+        },
+        "related_player": null,
+        "text": "Attempt saved. J. Zirkzee (Bologna), left-footed shot. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "7a532f181cb7269b",
+        "period": 2,
+        "minute": 74,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 337,
+          "name": "F. Chiesa"
+        },
+        "related_player": {
+          "id": 5662,
+          "name": "A. Milik"
+        },
+        "text": "Substitution, Juventus: A. Milik comes on for F. Chiesa.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "eb91d2e85a5540eb",
+        "period": 2,
+        "minute": 76,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1994,
+          "name": "A. Rabiot"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Rabiot (Juventus), left-footed shot. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "bf22afe0040d4e18",
+        "period": 2,
+        "minute": 78,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 5662,
+          "name": "A. Milik"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Milik (Juventus), header. xG 0.05.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "f88df6d0bb0f13c1",
+        "period": 2,
+        "minute": 78,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 5662,
+          "name": "A. Milik"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Milik (Juventus), header. xG 0.05.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "4ad58c994b1497e6",
+        "period": 2,
+        "minute": 80,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 2185,
+          "name": "D. Vlahović"
+        },
+        "related_player": {
+          "id": null,
+          "name": "S. I. Junior"
+        },
+        "text": "Goal! Juventus 1-1 Bologna. D. Vlahović (Juventus) scores, assisted by S. I. Junior.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "f968a4b8e6de0c62",
+        "period": 2,
+        "minute": 81,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 2180,
+          "name": "M. Locatelli"
+        },
+        "related_player": {
+          "id": 2184,
+          "name": "K. Yıldız"
+        },
+        "text": "Substitution, Juventus: K. Yıldız comes on for M. Locatelli.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "b2be42ca65770f83",
+        "period": 2,
+        "minute": 82,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1923,
+          "name": "T. Weah"
+        },
+        "related_player": {
+          "id": 2179,
+          "name": "W. McKennie"
+        },
+        "text": "Substitution, Juventus: W. McKennie comes on for T. Weah.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "779bab9cf104db7c",
+        "period": 2,
+        "minute": 85,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1660,
+          "name": "M. Aebischer"
+        },
+        "related_player": {
+          "id": 2097,
+          "name": "O. El Azzouzi"
+        },
+        "text": "Substitution, Bologna: O. El Azzouzi comes on for M. Aebischer.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "8411a04b42e913bb",
+        "period": 2,
+        "minute": 87,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 2184,
+          "name": "K. Yıldız"
+        },
+        "related_player": null,
+        "text": "Yellow card for K. Yıldız (Juventus) for argument.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "d48cecdd027b4953",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "7 minutes of added time.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "56aaf533ac3824da",
+        "period": 2,
+        "minute": 90,
+        "added_time": 1,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 551,
+          "name": "D. Ndoye"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. D. Ndoye (Bologna), left-footed shot. xG 0.01.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "85a517e0f480529a",
+        "period": 2,
+        "minute": 90,
+        "added_time": 2,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 551,
+          "name": "D. Ndoye"
+        },
+        "related_player": {
+          "id": 968,
+          "name": "G. Fabbian"
+        },
+        "text": "Substitution, Bologna: G. Fabbian comes on for D. Ndoye.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "ca4c3daa465d6603",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Full-time. Juventus 1-1 Bologna.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": true
+      }
+    ]
+  },
+  "heatmaps": {
+    "event_id": 312765,
+    "count": 0,
+    "heatmaps": []
+  },
+  "availability": {
+    "event_id": 312765,
+    "status": "finished",
+    "lineup_status": "confirmed",
+    "available": {
+      "stats": true,
+      "lineups": true,
+      "incidents": true,
+      "shotmap": true,
+      "xg": true,
+      "momentum": true,
+      "average_positions": true,
+      "player_stats": true,
+      "prediction": false,
+      "broadcasts": false
+    },
+    "stat_keys": [
+      "accurate_passes",
+      "aerial_duels",
+      "ball_possession",
+      "big_chances",
+      "big_chances_missed",
+      "big_chances_scored",
+      "blocked_shots",
+      "clearances",
+      "corner_kicks",
+      "crosses",
+      "dispossessed",
+      "dribbles",
+      "duels",
+      "expected_goals",
+      "expected_goals_on_target",
+      "final_third_entries",
+      "fouled_in_final_third",
+      "fouls",
+      "free_kicks",
+      "goal_kicks",
+      "goalkeeper_saves",
+      "goals_prevented",
+      "ground_duels",
+      "interceptions",
+      "long_balls",
+      "offsides",
+      "pass_accuracy_pct",
+      "passes",
+      "recoveries",
+      "red_cards",
+      "shots_inside_box",
+      "shots_off_target",
+      "shots_on_target",
+      "shots_outside_box",
+      "tackles",
+      "tackles_won",
+      "throw_ins",
+      "total_saves",
+      "total_shots",
+      "total_tackles",
+      "xg",
+      "yellow_cards"
+    ]
+  },
+  "route_status": {
+    "incidents": "http_ok",
+    "commentary": "http_ok",
+    "heatmaps": "http_ok",
+    "availability": "http_ok"
+  },
+  "event_detail": {
+    "id": 312765,
+    "league_id": 4,
+    "season_id": 356,
+    "home_team_id": 73,
+    "home_team": "Juventus",
+    "away_team_id": 66,
+    "away_team": "Bologna",
+    "home_coach_id": null,
+    "away_coach_id": null,
+    "home_coach": null,
+    "away_coach": null,
+    "referee_id": null,
+    "venue_id": 72,
+    "event_date": "2023-08-27T16:30:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 2,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 2",
+    "period": "",
+    "current_minute": 97,
+    "period_started_at": null,
+    "home_score": 1,
+    "away_score": 1,
+    "home_score_ht": 0,
+    "away_score_ht": 1,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "websocket_plus": false,
+  "live_websocket": false,
+  "data_quality_note": "Incidents/commentary are event timelines. Heatmaps are player touch coordinates only. They must not be interpreted as pass or ball-recovery action coordinates."
+}

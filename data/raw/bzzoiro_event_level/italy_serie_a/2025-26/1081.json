@@ -1,0 +1,1509 @@
+{
+  "collection_status": "experimental_raw_capture",
+  "source": "Bzzoiro Football API v2",
+  "event_id": 1081,
+  "season": "2025-26",
+  "collected_at_utc": "2026-12-24T20:24:44.591869+00:00",
+  "fixture": {
+    "id": 1081,
+    "league_id": 4,
+    "season_id": 358,
+    "home_team_id": 64,
+    "home_team": "Cremonese",
+    "away_team_id": 61,
+    "away_team": "Sassuolo",
+    "home_coach_id": 381,
+    "away_coach_id": 235,
+    "home_coach": {
+      "id": 381,
+      "name": "Marco Giampaolo",
+      "short_name": "M. Giampaolo",
+      "country": "Italy",
+      "tactical_profile": "defensive",
+      "preferred_formation": "4-4-2",
+      "pressing_intensity": 0.348,
+      "defensive_line": "mid",
+      "top_styles": [
+        "terrorist_fb",
+        "park_the_bus"
+      ]
+    },
+    "away_coach": {
+      "id": 235,
+      "name": "Fabio Grosso",
+      "short_name": "F. Grosso",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "4-3-3",
+      "pressing_intensity": 0.35,
+      "defensive_line": "high",
+      "top_styles": [
+        "terrorist_fb",
+        "anti_football"
+      ]
+    },
+    "referee_id": 1761,
+    "venue_id": 64,
+    "event_date": "2025-08-29T16:30:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 2,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 2",
+    "period": "",
+    "current_minute": 95,
+    "period_started_at": null,
+    "home_score": 3,
+    "away_score": 2,
+    "home_score_ht": 2,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "incidents": {
+    "event_id": 1081,
+    "incidents": [
+      {
+        "text": "FT",
+        "type": "period",
+        "minute": 90,
+        "is_live": false,
+        "away_score": 2,
+        "home_score": 3
+      },
+      {
+        "type": "card",
+        "minute": 90,
+        "player": "E. Iannoni",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 2858,
+        "added_time": 5
+      },
+      {
+        "type": "goal",
+        "minute": 90,
+        "player": "M. D. Luca",
+        "is_home": true,
+        "sequence": [
+          {
+            "gk": {
+              "x": 99.7,
+              "y": 50.4
+            },
+            "gm": {
+              "x": 61.29,
+              "y": 70.5
+            },
+            "pid": 4853,
+            "pos": {
+              "x": 88.5,
+              "y": 50
+            },
+            "body": "right-foot",
+            "event": "goal",
+            "player": "M. D. Luca"
+          }
+        ],
+        "goal_type": "penalty",
+        "player_id": 4853,
+        "added_time": 3,
+        "away_score": 2,
+        "home_score": 3
+      },
+      {
+        "type": "injuryTime",
+        "length": 5,
+        "minute": 90
+      },
+      {
+        "type": "substitution",
+        "minute": 82,
+        "is_home": true,
+        "player_in": "M. D. Luca",
+        "added_time": null,
+        "player_out": "A. Sanabria",
+        "player_in_id": 4853,
+        "player_out_id": 983
+      },
+      {
+        "type": "substitution",
+        "minute": 82,
+        "is_home": true,
+        "player_in": "R. F. Mussolini",
+        "added_time": null,
+        "player_out": "A. Zerbin",
+        "player_in_id": 991,
+        "player_out_id": 982
+      },
+      {
+        "type": "substitution",
+        "minute": 82,
+        "is_home": false,
+        "player_in": "E. Iannoni",
+        "added_time": null,
+        "player_out": "N. Matić",
+        "player_in_id": 2858,
+        "player_out_id": 2849
+      },
+      {
+        "type": "substitution",
+        "minute": 74,
+        "is_home": true,
+        "player_in": "D. Okereke",
+        "added_time": null,
+        "player_out": "F. Vázquez",
+        "player_in_id": 4852,
+        "player_out_id": 994
+      },
+      {
+        "type": "substitution",
+        "minute": 74,
+        "is_home": true,
+        "player_in": "M. Payero",
+        "added_time": null,
+        "player_out": "J. Vandeputte",
+        "player_in_id": 976,
+        "player_out_id": 977
+      },
+      {
+        "type": "goal",
+        "minute": 73,
+        "player": "D. Berardi",
+        "is_home": false,
+        "sequence": [
+          {
+            "gk": {
+              "x": 0.3,
+              "y": 49.8
+            },
+            "gm": {
+              "x": 67.2,
+              "y": 95.83
+            },
+            "pid": 2851,
+            "pos": {
+              "x": 11.5,
+              "y": 50
+            },
+            "body": "left-foot",
+            "event": "goal",
+            "player": "D. Berardi"
+          }
+        ],
+        "goal_type": "penalty",
+        "player_id": 2851,
+        "added_time": null,
+        "away_score": 2,
+        "home_score": 2
+      },
+      {
+        "type": "card",
+        "minute": 72,
+        "player": "A. Grassi",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 981,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 69,
+        "is_home": false,
+        "player_in": "L. Lipani",
+        "added_time": null,
+        "player_out": "A. Vranckx",
+        "player_in_id": 3805,
+        "player_out_id": 4040
+      },
+      {
+        "type": "substitution",
+        "minute": 69,
+        "is_home": false,
+        "player_in": "A. Fadera",
+        "added_time": null,
+        "player_out": "A. Laurienté",
+        "player_in_id": 2855,
+        "player_out_id": 2853
+      },
+      {
+        "type": "substitution",
+        "minute": 67,
+        "is_home": true,
+        "player_in": "A. Grassi",
+        "added_time": null,
+        "player_out": "W. Bondo",
+        "player_in_id": 981,
+        "player_out_id": 974
+      },
+      {
+        "type": "goal",
+        "assist": "C. Volpato",
+        "minute": 63,
+        "player": "A. Pinamonti",
+        "is_home": false,
+        "sequence": [
+          {
+            "end": {
+              "x": 34.5,
+              "y": 95.6
+            },
+            "pid": 2845,
+            "pos": {
+              "x": 47.9,
+              "y": 78.5
+            },
+            "event": "pass",
+            "player": "J. Idzes"
+          },
+          {
+            "end": {
+              "x": 38.5,
+              "y": 69.4
+            },
+            "pid": 2844,
+            "pos": {
+              "x": 34.9,
+              "y": 95.6
+            },
+            "event": "pass",
+            "player": "S. Walukiewicz"
+          },
+          {
+            "end": {
+              "x": 43.9,
+              "y": 65.5
+            },
+            "pid": 4040,
+            "pos": {
+              "x": 38.5,
+              "y": 67
+            },
+            "event": "pass",
+            "player": "A. Vranckx"
+          },
+          {
+            "end": {
+              "x": 25.3,
+              "y": 69.4
+            },
+            "pid": 2849,
+            "pos": {
+              "x": 42.5,
+              "y": 66.1
+            },
+            "event": "pass",
+            "player": "N. Matić"
+          },
+          {
+            "end": {
+              "x": 13.9,
+              "y": 54.2
+            },
+            "pid": 2854,
+            "pos": {
+              "x": 30.2,
+              "y": 67.5
+            },
+            "event": "pass",
+            "assist": true,
+            "player": "C. Volpato"
+          },
+          {
+            "gk": {
+              "x": 0.9,
+              "y": 51.3
+            },
+            "gm": {
+              "x": 32.8,
+              "y": 96.83
+            },
+            "pid": 2852,
+            "pos": {
+              "x": 14.3,
+              "y": 54.7
+            },
+            "body": "right-foot",
+            "event": "goal",
+            "player": "A. Pinamonti"
+          }
+        ],
+        "goal_type": "regular",
+        "player_id": 2852,
+        "added_time": null,
+        "away_score": 1,
+        "home_score": 2
+      },
+      {
+        "type": "substitution",
+        "minute": 46,
+        "is_home": false,
+        "player_in": "F. Candé",
+        "added_time": null,
+        "player_out": "J. Doig",
+        "player_in_id": 2857,
+        "player_out_id": 2847
+      },
+      {
+        "type": "substitution",
+        "minute": 46,
+        "is_home": false,
+        "player_in": "C. Volpato",
+        "added_time": null,
+        "player_out": "D. Boloca",
+        "player_in_id": 2854,
+        "player_out_id": 4562
+      },
+      {
+        "text": "HT",
+        "type": "period",
+        "minute": 45,
+        "is_live": false,
+        "away_score": 0,
+        "home_score": 2
+      },
+      {
+        "type": "injuryTime",
+        "length": 1,
+        "minute": 45
+      },
+      {
+        "type": "card",
+        "minute": 43,
+        "player": "J. Doig",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 2847,
+        "added_time": null
+      },
+      {
+        "type": "goal",
+        "assist": "A. Sanabria",
+        "minute": 39,
+        "player": "F. Vázquez",
+        "is_home": true,
+        "sequence": [
+          {
+            "pid": 982,
+            "pos": {
+              "x": 61.6,
+              "y": 7.2
+            },
+            "event": "tackle",
+            "player": "A. Zerbin"
+          },
+          {
+            "end": {
+              "x": 85,
+              "y": 54.4
+            },
+            "pid": 982,
+            "pos": {
+              "x": 80.3,
+              "y": 24.8
+            },
+            "event": "pass",
+            "player": "A. Zerbin"
+          },
+          {
+            "gk": {
+              "x": 97.1,
+              "y": 57.2
+            },
+            "gm": {
+              "x": 59.3,
+              "y": 90.67
+            },
+            "pid": 983,
+            "pos": {
+              "x": 98.3,
+              "y": 57.3
+            },
+            "event": "miss",
+            "assist": true,
+            "player": "A. Sanabria"
+          },
+          {
+            "gk": {
+              "x": 97.8,
+              "y": 54.5
+            },
+            "gm": {
+              "x": 48.39,
+              "y": 85.17
+            },
+            "pid": 994,
+            "pos": {
+              "x": 98.8,
+              "y": 49.8
+            },
+            "body": "right-foot",
+            "event": "goal",
+            "player": "F. Vázquez"
+          }
+        ],
+        "goal_type": "regular",
+        "player_id": 994,
+        "added_time": null,
+        "away_score": 0,
+        "home_score": 2
+      },
+      {
+        "type": "goal",
+        "assist": "J. Vandeputte",
+        "minute": 37,
+        "player": "F. Terracciano",
+        "is_home": true,
+        "sequence": [
+          {
+            "end": {
+              "x": 91.5,
+              "y": 45.6
+            },
+            "pid": 977,
+            "pos": {
+              "x": 99.5,
+              "y": 0.5
+            },
+            "event": "cross",
+            "assist": true,
+            "player": "J. Vandeputte"
+          },
+          {
+            "gk": {
+              "x": 99,
+              "y": 48
+            },
+            "gm": {
+              "x": 32.26,
+              "y": 93.67
+            },
+            "pid": 971,
+            "pos": {
+              "x": 92.6,
+              "y": 45.3
+            },
+            "body": "head",
+            "event": "goal",
+            "player": "F. Terracciano"
+          }
+        ],
+        "goal_type": "regular",
+        "player_id": 971,
+        "added_time": null,
+        "away_score": 0,
+        "home_score": 1
+      },
+      {
+        "type": "card",
+        "minute": 6,
+        "player": "A. Sanabria",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 983,
+        "added_time": null
+      }
+    ]
+  },
+  "commentary": {
+    "event_id": 1081,
+    "status": "finished",
+    "has_play_by_play": false,
+    "commentary": [
+      {
+        "id": "275ba4d537711c8f",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Kick-off: Cremonese vs Sassuolo.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "aeadfda983da32a6",
+        "period": 1,
+        "minute": 6,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 983,
+          "name": "A. Sanabria"
+        },
+        "related_player": null,
+        "text": "Yellow card for A. Sanabria (Cremonese).",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d2e85e7e928e2ae3",
+        "period": 1,
+        "minute": 9,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 2852,
+          "name": "A. Pinamonti"
+        },
+        "related_player": null,
+        "text": "Attempt saved. A. Pinamonti (Sassuolo), header. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "0803642a23dfa2b9",
+        "period": 1,
+        "minute": 10,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 2852,
+          "name": "A. Pinamonti"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. A. Pinamonti (Sassuolo), right-footed shot. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "856a9b03495c43fd",
+        "period": 1,
+        "minute": 11,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 977,
+          "name": "J. Vandeputte"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. J. Vandeputte (Cremonese), right-footed shot from a free kick. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "91dbb5892b9a75da",
+        "period": 1,
+        "minute": 19,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 982,
+          "name": "A. Zerbin"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. A. Zerbin (Cremonese), right-footed shot. xG 0.05.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "2b2d1d7b57a86dce",
+        "period": 1,
+        "minute": 31,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 2852,
+          "name": "A. Pinamonti"
+        },
+        "related_player": null,
+        "text": "Attempt saved. A. Pinamonti (Sassuolo), right-footed shot from a throw-in. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "b43209e7e108ab96",
+        "period": 1,
+        "minute": 37,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 971,
+          "name": "F. Terracciano"
+        },
+        "related_player": {
+          "id": null,
+          "name": "J. Vandeputte"
+        },
+        "text": "Goal! Cremonese 1-0 Sassuolo. F. Terracciano (Cremonese) scores, assisted by J. Vandeputte.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "58acbad877ba1af8",
+        "period": 1,
+        "minute": 39,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 994,
+          "name": "F. Vázquez"
+        },
+        "related_player": {
+          "id": null,
+          "name": "A. Sanabria"
+        },
+        "text": "Goal! Cremonese 2-0 Sassuolo. F. Vázquez (Cremonese) scores, assisted by A. Sanabria.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "e18cb178fc319b89",
+        "period": 1,
+        "minute": 39,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 983,
+          "name": "A. Sanabria"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Sanabria (Cremonese), left-footed shot. xG 0.58.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "e623666f2089bc50",
+        "period": 1,
+        "minute": 43,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 2847,
+          "name": "J. Doig"
+        },
+        "related_player": null,
+        "text": "Yellow card for J. Doig (Sassuolo).",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "af797139fec5b73d",
+        "period": 1,
+        "minute": 43,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 2852,
+          "name": "A. Pinamonti"
+        },
+        "related_player": null,
+        "text": "Attempt saved. A. Pinamonti (Sassuolo), right-footed shot from a corner. xG 0.07.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "b73a963aee37b847",
+        "period": 1,
+        "minute": 43,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 2851,
+          "name": "D. Berardi"
+        },
+        "related_player": null,
+        "text": "Attempt saved. D. Berardi (Sassuolo), left-footed shot from a free kick. xG 0.04.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ffddcfd30f870d8a",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "1 minute of added time.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8f22f83fcdb42d35",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Half-time. Cremonese 2-0 Sassuolo.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f4fc89adb0ae903e",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "The second half is under way.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "7b312a5ca168b0a1",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2847,
+          "name": "J. Doig"
+        },
+        "related_player": {
+          "id": 2857,
+          "name": "F. Candé"
+        },
+        "text": "Substitution, Sassuolo: F. Candé comes on for J. Doig.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "807a5f38911981c6",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 4562,
+          "name": "D. Boloca"
+        },
+        "related_player": {
+          "id": 2854,
+          "name": "C. Volpato"
+        },
+        "text": "Substitution, Sassuolo: C. Volpato comes on for D. Boloca.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "4b1f5517987c1c86",
+        "period": 2,
+        "minute": 49,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 994,
+          "name": "F. Vázquez"
+        },
+        "related_player": null,
+        "text": "Attempt saved. F. Vázquez (Cremonese), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "1bc8c40a0cd2dac7",
+        "period": 2,
+        "minute": 49,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 983,
+          "name": "A. Sanabria"
+        },
+        "related_player": null,
+        "text": "Attempt saved. A. Sanabria (Cremonese), header. xG 0.36.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "c201af13b8790c6b",
+        "period": 2,
+        "minute": 51,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 982,
+          "name": "A. Zerbin"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. A. Zerbin (Cremonese), left-footed shot. xG 0.03.",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "5e41202168e05e5f",
+        "period": 2,
+        "minute": 63,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "away",
+        "player": {
+          "id": 2852,
+          "name": "A. Pinamonti"
+        },
+        "related_player": {
+          "id": null,
+          "name": "C. Volpato"
+        },
+        "text": "Goal! Cremonese 2-1 Sassuolo. A. Pinamonti (Sassuolo) scores, assisted by C. Volpato.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "2b613f46ef5ddcdf",
+        "period": 2,
+        "minute": 66,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 2853,
+          "name": "A. Laurienté"
+        },
+        "related_player": null,
+        "text": "Attempt missed. A. Laurienté (Sassuolo), right-footed shot. xG 0.05.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "9407e9b5b8d4264a",
+        "period": 2,
+        "minute": 67,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 974,
+          "name": "W. Bondo"
+        },
+        "related_player": {
+          "id": 981,
+          "name": "A. Grassi"
+        },
+        "text": "Substitution, Cremonese: A. Grassi comes on for W. Bondo.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "d4dd064acdaaa2e8",
+        "period": 2,
+        "minute": 69,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 4040,
+          "name": "A. Vranckx"
+        },
+        "related_player": {
+          "id": 3805,
+          "name": "L. Lipani"
+        },
+        "text": "Substitution, Sassuolo: L. Lipani comes on for A. Vranckx.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "af5c16763ef42207",
+        "period": 2,
+        "minute": 69,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2853,
+          "name": "A. Laurienté"
+        },
+        "related_player": {
+          "id": 2855,
+          "name": "A. Fadera"
+        },
+        "text": "Substitution, Sassuolo: A. Fadera comes on for A. Laurienté.",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "0d2705dac07d04fd",
+        "period": 2,
+        "minute": 72,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 981,
+          "name": "A. Grassi"
+        },
+        "related_player": null,
+        "text": "Yellow card for A. Grassi (Cremonese).",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "201ac86e623d4e81",
+        "period": 2,
+        "minute": 73,
+        "added_time": null,
+        "second": null,
+        "type": "penalty_goal",
+        "team": "away",
+        "player": {
+          "id": 2851,
+          "name": "D. Berardi"
+        },
+        "related_player": null,
+        "text": "Goal! Cremonese 2-2 Sassuolo. D. Berardi (Sassuolo) converts the penalty.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": true
+      },
+      {
+        "id": "ef07b98e36d3461f",
+        "period": 2,
+        "minute": 74,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 994,
+          "name": "F. Vázquez"
+        },
+        "related_player": {
+          "id": 4852,
+          "name": "D. Okereke"
+        },
+        "text": "Substitution, Cremonese: D. Okereke comes on for F. Vázquez.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "5c00e8f10be0c8fa",
+        "period": 2,
+        "minute": 74,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 977,
+          "name": "J. Vandeputte"
+        },
+        "related_player": {
+          "id": 976,
+          "name": "M. Payero"
+        },
+        "text": "Substitution, Cremonese: M. Payero comes on for J. Vandeputte.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "9f8cafc5e20549fd",
+        "period": 2,
+        "minute": 82,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 983,
+          "name": "A. Sanabria"
+        },
+        "related_player": {
+          "id": 4853,
+          "name": "M. D. Luca"
+        },
+        "text": "Substitution, Cremonese: M. D. Luca comes on for A. Sanabria.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "747c2d28ffdc12ec",
+        "period": 2,
+        "minute": 82,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 982,
+          "name": "A. Zerbin"
+        },
+        "related_player": {
+          "id": 991,
+          "name": "R. F. Mussolini"
+        },
+        "text": "Substitution, Cremonese: R. F. Mussolini comes on for A. Zerbin.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "eff7ef41e49b54b9",
+        "period": 2,
+        "minute": 82,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2849,
+          "name": "N. Matić"
+        },
+        "related_player": {
+          "id": 2858,
+          "name": "E. Iannoni"
+        },
+        "text": "Substitution, Sassuolo: E. Iannoni comes on for N. Matić.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "b81efbec1c5d4433",
+        "period": 2,
+        "minute": 86,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 2858,
+          "name": "E. Iannoni"
+        },
+        "related_player": null,
+        "text": "Attempt missed. E. Iannoni (Sassuolo), right-footed shot. xG 0.07.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "fe9f6cd4ef2c3054",
+        "period": 2,
+        "minute": 89,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 4853,
+          "name": "M. De Luca"
+        },
+        "related_player": null,
+        "text": "Attempt saved. M. De Luca (Cremonese), right-footed shot on the counter. xG 0.26.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "6470290a1d97ee72",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 976,
+          "name": "M. Payero"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Payero (Cremonese), right-footed shot. xG 0.01.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "d48cecdd027b4953",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "5 minutes of added time.",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "c6598c5238def764",
+        "period": 2,
+        "minute": 90,
+        "added_time": 3,
+        "second": null,
+        "type": "penalty_goal",
+        "team": "home",
+        "player": {
+          "id": 4853,
+          "name": "M. D. Luca"
+        },
+        "related_player": null,
+        "text": "Goal! Cremonese 3-2 Sassuolo. M. D. Luca (Cremonese) converts the penalty.",
+        "score": {
+          "home": 3,
+          "away": 2
+        },
+        "important": true
+      },
+      {
+        "id": "fbb59fc3bd94703c",
+        "period": 2,
+        "minute": 90,
+        "added_time": 5,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 2858,
+          "name": "E. Iannoni"
+        },
+        "related_player": null,
+        "text": "Yellow card for E. Iannoni (Sassuolo).",
+        "score": {
+          "home": 3,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "ca4c3daa465d6603",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Full-time. Cremonese 3-2 Sassuolo.",
+        "score": {
+          "home": 3,
+          "away": 2
+        },
+        "important": true
+      }
+    ]
+  },
+  "heatmaps": {
+    "event_id": 1081,
+    "count": 0,
+    "heatmaps": []
+  },
+  "availability": {
+    "event_id": 1081,
+    "status": "finished",
+    "lineup_status": "confirmed",
+    "available": {
+      "stats": true,
+      "lineups": true,
+      "incidents": true,
+      "shotmap": true,
+      "xg": true,
+      "momentum": true,
+      "average_positions": true,
+      "player_stats": true,
+      "prediction": false,
+      "broadcasts": false
+    },
+    "stat_keys": [
+      "accurate_passes",
+      "aerial_duels",
+      "ball_possession",
+      "big_chances",
+      "big_chances_missed",
+      "big_chances_scored",
+      "big_saves",
+      "blocked_shots",
+      "clearances",
+      "corner_kicks",
+      "crosses",
+      "dispossessed",
+      "dribbles",
+      "duels",
+      "errors_lead_to_a_goal",
+      "expected_goals",
+      "final_third_entries",
+      "final_third_phase",
+      "fouled_in_final_third",
+      "fouls",
+      "free_kicks",
+      "goal_kicks",
+      "goalkeeper_saves",
+      "goals_prevented",
+      "ground_duels",
+      "hit_woodwork",
+      "interceptions",
+      "long_balls",
+      "offsides",
+      "pass_accuracy_pct",
+      "passes",
+      "recoveries",
+      "red_cards",
+      "shots_inside_box",
+      "shots_off_target",
+      "shots_on_target",
+      "shots_outside_box",
+      "tackles",
+      "tackles_won",
+      "throw_ins",
+      "total_saves",
+      "total_shots",
+      "total_tackles",
+      "touches_in_penalty_area",
+      "xg",
+      "yellow_cards"
+    ]
+  },
+  "route_status": {
+    "incidents": "http_ok",
+    "commentary": "http_ok",
+    "heatmaps": "http_ok",
+    "availability": "http_ok"
+  },
+  "event_detail": {
+    "id": 1081,
+    "league_id": 4,
+    "season_id": 358,
+    "home_team_id": 64,
+    "home_team": "Cremonese",
+    "away_team_id": 61,
+    "away_team": "Sassuolo",
+    "home_coach_id": 381,
+    "away_coach_id": 235,
+    "home_coach": {
+      "id": 381,
+      "name": "Marco Giampaolo",
+      "short_name": "M. Giampaolo",
+      "country": "Italy",
+      "tactical_profile": "defensive",
+      "preferred_formation": "4-4-2",
+      "pressing_intensity": 0.348,
+      "defensive_line": "mid",
+      "top_styles": [
+        "terrorist_fb",
+        "park_the_bus"
+      ]
+    },
+    "away_coach": {
+      "id": 235,
+      "name": "Fabio Grosso",
+      "short_name": "F. Grosso",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "4-3-3",
+      "pressing_intensity": 0.35,
+      "defensive_line": "high",
+      "top_styles": [
+        "terrorist_fb",
+        "anti_football"
+      ]
+    },
+    "referee_id": 1761,
+    "venue_id": 64,
+    "event_date": "2025-08-29T16:30:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 2,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 2",
+    "period": "",
+    "current_minute": 95,
+    "period_started_at": null,
+    "home_score": 3,
+    "away_score": 2,
+    "home_score_ht": 2,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "websocket_plus": false,
+  "live_websocket": false,
+  "data_quality_note": "Incidents/commentary are event timelines. Heatmaps are player touch coordinates only. They must not be interpreted as pass or ball-recovery action coordinates."
+}

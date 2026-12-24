@@ -1,0 +1,1229 @@
+{
+  "collection_status": "experimental_raw_capture",
+  "source": "Bzzoiro Football API v2",
+  "event_id": 1082,
+  "season": "2025-26",
+  "collected_at_utc": "2026-12-24T20:24:47.570689+00:00",
+  "fixture": {
+    "id": 1082,
+    "league_id": 4,
+    "season_id": 358,
+    "home_team_id": 60,
+    "home_team": "Lecce",
+    "away_team_id": 63,
+    "away_team": "AC Milan",
+    "home_coach_id": 456,
+    "away_coach_id": 483,
+    "home_coach": {
+      "id": 456,
+      "name": "Eusebio Di Francesco",
+      "short_name": "E. D. Francesco",
+      "country": "Italy",
+      "tactical_profile": "defensive",
+      "preferred_formation": "4-3-3",
+      "pressing_intensity": 0.413,
+      "defensive_line": "mid",
+      "top_styles": [
+        "terrorist_fb",
+        "park_the_bus"
+      ]
+    },
+    "away_coach": {
+      "id": 483,
+      "name": "Massimiliano Allegri",
+      "short_name": "M. Allegri",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "4-3-3",
+      "pressing_intensity": 0.38,
+      "defensive_line": "mid",
+      "top_styles": [
+        "tiki_taka",
+        "false_9"
+      ]
+    },
+    "referee_id": 2352,
+    "venue_id": 60,
+    "event_date": "2025-08-29T18:45:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 2,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 2",
+    "period": "",
+    "current_minute": 95,
+    "period_started_at": null,
+    "home_score": 0,
+    "away_score": 2,
+    "home_score_ht": 0,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "incidents": {
+    "event_id": 1082,
+    "incidents": [
+      {
+        "text": "FT",
+        "type": "period",
+        "minute": 90,
+        "is_live": false,
+        "away_score": 2,
+        "home_score": 0
+      },
+      {
+        "type": "injuryTime",
+        "length": 5,
+        "minute": 90
+      },
+      {
+        "type": "substitution",
+        "minute": 87,
+        "is_home": false,
+        "player_in": "C. Mul",
+        "added_time": null,
+        "player_out": "S. Giménez",
+        "player_in_id": 4451,
+        "player_out_id": 4328
+      },
+      {
+        "type": "goal",
+        "minute": 86,
+        "player": "C. Pulišić",
+        "is_home": false,
+        "sequence": [
+          {
+            "gk": {
+              "x": 7.2,
+              "y": 41.9
+            },
+            "gm": {
+              "x": 38.71,
+              "y": 93.67
+            },
+            "pid": 3820,
+            "pos": {
+              "x": 12.9,
+              "y": 36.4
+            },
+            "body": "left-foot",
+            "event": "goal",
+            "player": "C. Pulišić"
+          }
+        ],
+        "goal_type": "regular",
+        "player_id": 3820,
+        "added_time": null,
+        "away_score": 2,
+        "home_score": 0
+      },
+      {
+        "type": "substitution",
+        "minute": 81,
+        "is_home": true,
+        "player_in": "N. Konan",
+        "added_time": null,
+        "player_out": "T. Morente",
+        "player_in_id": 1832,
+        "player_out_id": 1820
+      },
+      {
+        "type": "substitution",
+        "minute": 81,
+        "is_home": true,
+        "player_in": "T. Helgason",
+        "added_time": null,
+        "player_out": "Y. Ramadani",
+        "player_in_id": 1830,
+        "player_out_id": 1813
+      },
+      {
+        "type": "substitution",
+        "minute": 77,
+        "is_home": false,
+        "player_in": "C. Pulišić",
+        "added_time": null,
+        "player_out": "A. Saelemaekers",
+        "player_in_id": 3820,
+        "player_out_id": 1991
+      },
+      {
+        "type": "substitution",
+        "minute": 76,
+        "is_home": false,
+        "player_in": "S. Ricci",
+        "added_time": null,
+        "player_out": "R. Loftus-Cheek",
+        "player_in_id": 1999,
+        "player_out_id": 1998
+      },
+      {
+        "type": "goal",
+        "assist": "L. Modrić",
+        "minute": 66,
+        "player": "R. Loftus-Cheek",
+        "is_home": false,
+        "sequence": [
+          {
+            "end": {
+              "x": 6.5,
+              "y": 48
+            },
+            "pid": 1993,
+            "pos": {
+              "x": 27.2,
+              "y": 19.6
+            },
+            "event": "cross",
+            "assist": true,
+            "player": "L. Modrić"
+          },
+          {
+            "gk": {
+              "x": 0.8,
+              "y": 49
+            },
+            "gm": {
+              "x": 69.35,
+              "y": 58.83
+            },
+            "pid": 1998,
+            "pos": {
+              "x": 7.6,
+              "y": 47.7
+            },
+            "body": "head",
+            "event": "goal",
+            "player": "R. Loftus-Cheek"
+          }
+        ],
+        "goal_type": "regular",
+        "player_id": 1998,
+        "added_time": null,
+        "away_score": 1,
+        "home_score": 0
+      },
+      {
+        "type": "card",
+        "minute": 64,
+        "player": "K. Gaspar",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 1810,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 63,
+        "is_home": true,
+        "player_in": "M. Berisha",
+        "added_time": null,
+        "player_out": "M. Kaba",
+        "player_in_id": 1816,
+        "player_out_id": 1821
+      },
+      {
+        "type": "substitution",
+        "minute": 63,
+        "is_home": true,
+        "player_in": "R. Sottil",
+        "added_time": null,
+        "player_out": "S. Pierotti",
+        "player_in_id": 1819,
+        "player_out_id": 1815
+      },
+      {
+        "type": "varDecision",
+        "minute": 61,
+        "player": "S. Giménez",
+        "is_home": false,
+        "decision": "goalAwarded",
+        "confirmed": false,
+        "player_id": 4328
+      },
+      {
+        "type": "substitution",
+        "minute": 46,
+        "is_home": true,
+        "player_in": "N. Štulić",
+        "added_time": null,
+        "player_out": "F. Camarda",
+        "player_in_id": 1818,
+        "player_out_id": 1833
+      },
+      {
+        "text": "HT",
+        "type": "period",
+        "minute": 45,
+        "is_live": false,
+        "away_score": 0,
+        "home_score": 0
+      },
+      {
+        "type": "injuryTime",
+        "length": 4,
+        "minute": 45
+      },
+      {
+        "type": "varDecision",
+        "minute": 5,
+        "player": "M. Gabbia",
+        "is_home": false,
+        "decision": "goalAwarded",
+        "confirmed": false,
+        "player_id": 1989
+      }
+    ]
+  },
+  "commentary": {
+    "event_id": 1082,
+    "status": "finished",
+    "has_play_by_play": false,
+    "commentary": [
+      {
+        "id": "275ba4d537711c8f",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Kick-off: Lecce vs AC Milan.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "9cf2c7c84e8e7149",
+        "period": 1,
+        "minute": 5,
+        "added_time": null,
+        "second": null,
+        "type": "var",
+        "team": "away",
+        "player": {
+          "id": 1989,
+          "name": "M. Gabbia"
+        },
+        "related_player": null,
+        "text": "VAR check complete: the goal for AC Milan stands.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "138f42a31ac0da63",
+        "period": 1,
+        "minute": 13,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1813,
+          "name": "Y. Ramadani"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. Y. Ramadani (Lecce), right-footed shot from a corner. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "cfd287b68e3042d2",
+        "period": 1,
+        "minute": 21,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1820,
+          "name": "T. Morente"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. T. Morente (Lecce), right-footed shot. xG 0.05.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "21f2d8f57999d66d",
+        "period": 1,
+        "minute": 32,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 1998,
+          "name": "R. Loftus-Cheek"
+        },
+        "related_player": null,
+        "text": "Attempt missed. R. Loftus-Cheek (AC Milan), header from a set piece. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "096317009394c349",
+        "period": 1,
+        "minute": 36,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 1998,
+          "name": "R. Loftus-Cheek"
+        },
+        "related_player": null,
+        "text": "Attempt saved. R. Loftus-Cheek (AC Milan), header. xG 0.33.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "3f1948c061b4d79f",
+        "period": 1,
+        "minute": 42,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1821,
+          "name": "M. Kaba"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Kaba (Lecce), left-footed shot. xG 0.06.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ffddcfd30f870d8a",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "4 minutes of added time.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f8773f718f3f7534",
+        "period": 1,
+        "minute": 45,
+        "added_time": 3,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 4328,
+          "name": "S. Giménez"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. S. Giménez (AC Milan), left-footed shot. xG 0.10.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "0b5961abf0ef4008",
+        "period": 1,
+        "minute": 45,
+        "added_time": 3,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 1991,
+          "name": "A. Saelemaekers"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. A. Saelemaekers (AC Milan), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "965ff87ff79cac59",
+        "period": 1,
+        "minute": 45,
+        "added_time": 4,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 4328,
+          "name": "S. Giménez"
+        },
+        "related_player": null,
+        "text": "Attempt missed. S. Giménez (AC Milan), left-footed shot. xG 0.43.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8f22f83fcdb42d35",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Half-time. Lecce 0-0 AC Milan.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f4fc89adb0ae903e",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "The second half is under way.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "c306f596e6b1b106",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1833,
+          "name": "F. Camarda"
+        },
+        "related_player": {
+          "id": 1818,
+          "name": "N. Štulić"
+        },
+        "text": "Substitution, Lecce: N. Štulić comes on for F. Camarda.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "7ee14680849a655a",
+        "period": 2,
+        "minute": 49,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 1821,
+          "name": "M. Kaba"
+        },
+        "related_player": null,
+        "text": "Attempt saved. M. Kaba (Lecce), left-footed shot from a set piece. xG 0.05.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "7d703a2841b74f92",
+        "period": 2,
+        "minute": 55,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 2003,
+          "name": "P. Estupiñán"
+        },
+        "related_player": null,
+        "text": "Attempt missed. P. Estupiñán (AC Milan), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d18137ad72fb64d4",
+        "period": 2,
+        "minute": 59,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 4328,
+          "name": "S. Giménez"
+        },
+        "related_player": null,
+        "text": "Attempt saved. S. Giménez (AC Milan), header from a corner. xG 0.28.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "fe7b86c7d8939fc5",
+        "period": 2,
+        "minute": 59,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 1998,
+          "name": "R. Loftus-Cheek"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. R. Loftus-Cheek (AC Milan), header from a corner. xG 0.01.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "2d85bd91713cfe35",
+        "period": 2,
+        "minute": 61,
+        "added_time": null,
+        "second": null,
+        "type": "var",
+        "team": "away",
+        "player": {
+          "id": 4328,
+          "name": "S. Giménez"
+        },
+        "related_player": null,
+        "text": "VAR check complete: the goal for AC Milan stands.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "e704d7ceca450374",
+        "period": 2,
+        "minute": 63,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1821,
+          "name": "M. Kaba"
+        },
+        "related_player": {
+          "id": 1816,
+          "name": "M. Berisha"
+        },
+        "text": "Substitution, Lecce: M. Berisha comes on for M. Kaba.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "2f76794b752c03c9",
+        "period": 2,
+        "minute": 63,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1815,
+          "name": "S. Pierotti"
+        },
+        "related_player": {
+          "id": 1819,
+          "name": "R. Sottil"
+        },
+        "text": "Substitution, Lecce: R. Sottil comes on for S. Pierotti.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d96cf61fcf774047",
+        "period": 2,
+        "minute": 64,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 1810,
+          "name": "K. Gaspar"
+        },
+        "related_player": null,
+        "text": "Yellow card for K. Gaspar (Lecce).",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "6427993f901c4e7d",
+        "period": 2,
+        "minute": 66,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "away",
+        "player": {
+          "id": 1998,
+          "name": "R. Loftus-Cheek"
+        },
+        "related_player": {
+          "id": null,
+          "name": "L. Modrić"
+        },
+        "text": "Goal! Lecce 0-1 AC Milan. R. Loftus-Cheek (AC Milan) scores, assisted by L. Modrić.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "6cab6151d3c35dd2",
+        "period": 2,
+        "minute": 70,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 1992,
+          "name": "Y. Fofana"
+        },
+        "related_player": null,
+        "text": "Attempt saved. Y. Fofana (AC Milan), right-footed shot. xG 0.05.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "0acc9084149cd251",
+        "period": 2,
+        "minute": 76,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1998,
+          "name": "R. Loftus-Cheek"
+        },
+        "related_player": {
+          "id": 1999,
+          "name": "S. Ricci"
+        },
+        "text": "Substitution, AC Milan: S. Ricci comes on for R. Loftus-Cheek.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "273e3c841acb49da",
+        "period": 2,
+        "minute": 77,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1991,
+          "name": "A. Saelemaekers"
+        },
+        "related_player": {
+          "id": 3820,
+          "name": "C. Pulišić"
+        },
+        "text": "Substitution, AC Milan: C. Pulišić comes on for A. Saelemaekers.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "9363c3d725bad395",
+        "period": 2,
+        "minute": 77,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 1818,
+          "name": "N. Štulić"
+        },
+        "related_player": null,
+        "text": "Attempt saved. N. Štulić (Lecce), right-footed shot. xG 0.06.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "ce978b805e219745",
+        "period": 2,
+        "minute": 79,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 1999,
+          "name": "S. Ricci"
+        },
+        "related_player": null,
+        "text": "Attempt saved. S. Ricci (AC Milan), right-footed shot. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "0db0d9deadff46f5",
+        "period": 2,
+        "minute": 80,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 1992,
+          "name": "Y. Fofana"
+        },
+        "related_player": null,
+        "text": "Attempt missed. Y. Fofana (AC Milan), header from a corner. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "2e4c7f227c889713",
+        "period": 2,
+        "minute": 81,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1820,
+          "name": "T. Morente"
+        },
+        "related_player": {
+          "id": 1832,
+          "name": "N. Konan"
+        },
+        "text": "Substitution, Lecce: N. Konan comes on for T. Morente.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "6496b7959b79a2a3",
+        "period": 2,
+        "minute": 81,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1813,
+          "name": "Y. Ramadani"
+        },
+        "related_player": {
+          "id": 1830,
+          "name": "T. Helgason"
+        },
+        "text": "Substitution, Lecce: T. Helgason comes on for Y. Ramadani.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "285c195712207dfa",
+        "period": 2,
+        "minute": 85,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1832,
+          "name": "K. N’Dri"
+        },
+        "related_player": null,
+        "text": "Attempt missed. K. N’Dri (Lecce), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "329f450c2fdc7bc3",
+        "period": 2,
+        "minute": 86,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "away",
+        "player": {
+          "id": 3820,
+          "name": "C. Pulišić"
+        },
+        "related_player": null,
+        "text": "Goal! Lecce 0-2 AC Milan. C. Pulišić (AC Milan) scores.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": true
+      },
+      {
+        "id": "a2249529151313b7",
+        "period": 2,
+        "minute": 87,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 4328,
+          "name": "S. Giménez"
+        },
+        "related_player": {
+          "id": 4451,
+          "name": "C. Mul"
+        },
+        "text": "Substitution, AC Milan: C. Mul comes on for S. Giménez.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "99a949a7f5a52d05",
+        "period": 2,
+        "minute": 88,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1810,
+          "name": "K. Gaspar"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. K. Gaspar (Lecce), right-footed shot from a corner. xG 0.05.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "397b45e620dce334",
+        "period": 2,
+        "minute": 89,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 4451,
+          "name": "C. Mul"
+        },
+        "related_player": null,
+        "text": "Attempt missed. C. Mul (AC Milan), left-footed shot on the counter. xG 0.07.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "d48cecdd027b4953",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "5 minutes of added time.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "ca4c3daa465d6603",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Full-time. Lecce 0-2 AC Milan.",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "important": true
+      }
+    ]
+  },
+  "heatmaps": {
+    "event_id": 1082,
+    "count": 0,
+    "heatmaps": []
+  },
+  "availability": {
+    "event_id": 1082,
+    "status": "finished",
+    "lineup_status": "confirmed",
+    "available": {
+      "stats": true,
+      "lineups": true,
+      "incidents": true,
+      "shotmap": true,
+      "xg": true,
+      "momentum": true,
+      "average_positions": true,
+      "player_stats": true,
+      "prediction": false,
+      "broadcasts": false
+    },
+    "stat_keys": [
+      "accurate_passes",
+      "aerial_duels",
+      "ball_possession",
+      "big_chances",
+      "big_chances_missed",
+      "big_chances_scored",
+      "big_saves",
+      "blocked_shots",
+      "clearances",
+      "corner_kicks",
+      "crosses",
+      "dispossessed",
+      "dribbles",
+      "duels",
+      "errors_lead_to_a_goal",
+      "expected_goals",
+      "final_third_entries",
+      "final_third_phase",
+      "fouled_in_final_third",
+      "fouls",
+      "free_kicks",
+      "goal_kicks",
+      "goalkeeper_saves",
+      "goals_prevented",
+      "ground_duels",
+      "high_claims",
+      "hit_woodwork",
+      "interceptions",
+      "long_balls",
+      "offsides",
+      "pass_accuracy_pct",
+      "passes",
+      "recoveries",
+      "red_cards",
+      "shots_inside_box",
+      "shots_off_target",
+      "shots_on_target",
+      "shots_outside_box",
+      "tackles",
+      "tackles_won",
+      "through_balls",
+      "throw_ins",
+      "total_saves",
+      "total_shots",
+      "total_tackles",
+      "touches_in_penalty_area",
+      "xg",
+      "yellow_cards"
+    ]
+  },
+  "route_status": {
+    "incidents": "http_ok",
+    "commentary": "http_ok",
+    "heatmaps": "http_ok",
+    "availability": "http_ok"
+  },
+  "event_detail": {
+    "id": 1082,
+    "league_id": 4,
+    "season_id": 358,
+    "home_team_id": 60,
+    "home_team": "Lecce",
+    "away_team_id": 63,
+    "away_team": "AC Milan",
+    "home_coach_id": 456,
+    "away_coach_id": 483,
+    "home_coach": {
+      "id": 456,
+      "name": "Eusebio Di Francesco",
+      "short_name": "E. D. Francesco",
+      "country": "Italy",
+      "tactical_profile": "defensive",
+      "preferred_formation": "4-3-3",
+      "pressing_intensity": 0.413,
+      "defensive_line": "mid",
+      "top_styles": [
+        "terrorist_fb",
+        "park_the_bus"
+      ]
+    },
+    "away_coach": {
+      "id": 483,
+      "name": "Massimiliano Allegri",
+      "short_name": "M. Allegri",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "4-3-3",
+      "pressing_intensity": 0.38,
+      "defensive_line": "mid",
+      "top_styles": [
+        "tiki_taka",
+        "false_9"
+      ]
+    },
+    "referee_id": 2352,
+    "venue_id": 60,
+    "event_date": "2025-08-29T18:45:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 2,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 2",
+    "period": "",
+    "current_minute": 95,
+    "period_started_at": null,
+    "home_score": 0,
+    "away_score": 2,
+    "home_score_ht": 0,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "websocket_plus": false,
+  "live_websocket": false,
+  "data_quality_note": "Incidents/commentary are event timelines. Heatmaps are player touch coordinates only. They must not be interpreted as pass or ball-recovery action coordinates."
+}

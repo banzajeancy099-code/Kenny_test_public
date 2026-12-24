@@ -1,0 +1,1610 @@
+{
+  "collection_status": "experimental_raw_capture",
+  "source": "Bzzoiro Football API v2",
+  "event_id": 1083,
+  "season": "2025-26",
+  "collected_at_utc": "2026-12-24T20:24:50.884627+00:00",
+  "fixture": {
+    "id": 1083,
+    "league_id": 4,
+    "season_id": 358,
+    "home_team_id": 66,
+    "home_team": "Bologna",
+    "away_team_id": 69,
+    "away_team": "Como",
+    "home_coach_id": 382,
+    "away_coach_id": 449,
+    "home_coach": {
+      "id": 382,
+      "name": "Vincenzo Italiano",
+      "short_name": "V. Italiano",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "4-1-4-1",
+      "pressing_intensity": 0.614,
+      "defensive_line": "mid",
+      "top_styles": [
+        "tiki_taka",
+        "positional"
+      ]
+    },
+    "away_coach": {
+      "id": 449,
+      "name": "Cesc Fàbregas",
+      "short_name": "C. Fàbregas",
+      "country": "Spain",
+      "tactical_profile": "balanced",
+      "preferred_formation": "4-2-3-1",
+      "pressing_intensity": 0.626,
+      "defensive_line": "mid",
+      "top_styles": [
+        "tiki_taka",
+        "false_9"
+      ]
+    },
+    "referee_id": 1764,
+    "venue_id": 66,
+    "event_date": "2025-08-30T16:30:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 2,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 2",
+    "period": "",
+    "current_minute": 95,
+    "period_started_at": null,
+    "home_score": 1,
+    "away_score": 0,
+    "home_score_ht": 0,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "incidents": {
+    "event_id": 1083,
+    "incidents": [
+      {
+        "text": "FT",
+        "type": "period",
+        "minute": 90,
+        "is_live": false,
+        "away_score": 0,
+        "home_score": 1
+      },
+      {
+        "type": "injuryTime",
+        "length": 5,
+        "minute": 90
+      },
+      {
+        "type": "substitution",
+        "minute": 82,
+        "is_home": true,
+        "player_in": "J. Miranda",
+        "added_time": null,
+        "player_out": "C. Lykogiannīs",
+        "player_in_id": 950,
+        "player_out_id": 964
+      },
+      {
+        "type": "substitution",
+        "minute": 81,
+        "is_home": false,
+        "player_in": "M. Baturina",
+        "added_time": null,
+        "player_out": "L. Da Cunha",
+        "player_in_id": 2833,
+        "player_out_id": 2834
+      },
+      {
+        "type": "card",
+        "minute": 78,
+        "player": "T. Pobega",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 951,
+        "added_time": null
+      },
+      {
+        "type": "card",
+        "minute": 75,
+        "player": "J. Ramón",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 2823,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 73,
+        "is_home": true,
+        "player_in": "T. Dallinga",
+        "added_time": null,
+        "player_out": "S. Castro",
+        "player_in_id": 959,
+        "player_out_id": 956
+      },
+      {
+        "type": "card",
+        "minute": 67,
+        "player": "J. Lucumí",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 949,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 65,
+        "is_home": true,
+        "player_in": "J. Odgaard",
+        "added_time": null,
+        "player_out": "G. Fabbian",
+        "player_in_id": 954,
+        "player_out_id": 968
+      },
+      {
+        "type": "substitution",
+        "minute": 65,
+        "is_home": true,
+        "player_in": "T. Pobega",
+        "added_time": null,
+        "player_out": "N. Moro",
+        "player_in_id": 951,
+        "player_out_id": 952
+      },
+      {
+        "type": "goal",
+        "assist": "S. Castro",
+        "minute": 59,
+        "player": "R. Orsolini",
+        "is_home": true,
+        "sequence": [
+          {
+            "end": {
+              "x": 11,
+              "y": 81.2
+            },
+            "pid": 4033,
+            "pos": {
+              "x": 4.7,
+              "y": 58.7
+            },
+            "event": "pass",
+            "player": "Ł. Skorupski"
+          },
+          {
+            "end": {
+              "x": 74.7,
+              "y": 69.3
+            },
+            "pid": 949,
+            "pos": {
+              "x": 13.2,
+              "y": 84.4
+            },
+            "event": "pass",
+            "player": "J. Lucumí"
+          },
+          {
+            "end": {
+              "x": 82.6,
+              "y": 49.6
+            },
+            "pid": 956,
+            "pos": {
+              "x": 86.4,
+              "y": 69
+            },
+            "event": "pass",
+            "assist": true,
+            "player": "S. Castro"
+          },
+          {
+            "gk": {
+              "x": 97.6,
+              "y": 50.2
+            },
+            "gm": {
+              "x": 70.43,
+              "y": 92.67
+            },
+            "pid": 953,
+            "pos": {
+              "x": 82.5,
+              "y": 49.9
+            },
+            "body": "left-foot",
+            "event": "goal",
+            "player": "R. Orsolini"
+          }
+        ],
+        "goal_type": "regular",
+        "player_id": 953,
+        "added_time": null,
+        "away_score": 0,
+        "home_score": 1
+      },
+      {
+        "type": "substitution",
+        "minute": 57,
+        "is_home": false,
+        "player_in": "Á. Morata",
+        "added_time": null,
+        "player_out": "A. Douvikas",
+        "player_in_id": 2841,
+        "player_out_id": 2831
+      },
+      {
+        "type": "substitution",
+        "minute": 57,
+        "is_home": false,
+        "player_in": "N. Kühn",
+        "added_time": null,
+        "player_out": "M. Vojvoda",
+        "player_in_id": 2835,
+        "player_out_id": 2822
+      },
+      {
+        "type": "substitution",
+        "minute": 46,
+        "is_home": false,
+        "player_in": "S. Roberto",
+        "added_time": null,
+        "player_out": "M. Perrone",
+        "player_in_id": 4645,
+        "player_out_id": 2826
+      },
+      {
+        "type": "substitution",
+        "minute": 46,
+        "is_home": true,
+        "player_in": "J. Lucumí",
+        "added_time": null,
+        "player_out": "M. Vitík",
+        "player_in_id": 949,
+        "player_out_id": 3033
+      },
+      {
+        "text": "HT",
+        "type": "period",
+        "minute": 45,
+        "is_live": false,
+        "away_score": 0,
+        "home_score": 0
+      },
+      {
+        "type": "injuryTime",
+        "length": 1,
+        "minute": 45
+      },
+      {
+        "type": "card",
+        "minute": 37,
+        "player": "M. Vitík",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 3033,
+        "added_time": null
+      },
+      {
+        "type": "card",
+        "minute": 35,
+        "player": "I. Smolčić",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 3811,
+        "added_time": null
+      },
+      {
+        "type": "card",
+        "minute": 28,
+        "player": "M. Perrone",
+        "reason": "Foul",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 2826,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 27,
+        "is_home": false,
+        "player_in": "I. Smolčić",
+        "added_time": null,
+        "player_out": "I. V. d. Brempt",
+        "player_in_id": 3811,
+        "player_out_id": 2840
+      },
+      {
+        "type": "card",
+        "minute": 2,
+        "player": "N. Cambiaghi",
+        "reason": "Foul",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 958,
+        "added_time": null
+      },
+      {
+        "type": "card",
+        "minute": 0,
+        "player": "M. Vojvoda",
+        "reason": "Argument",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 2822,
+        "added_time": null
+      },
+      {
+        "type": "card",
+        "minute": 0,
+        "player": "C. Fàbregas",
+        "reason": "Argument",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": null,
+        "added_time": null,
+        "is_manager": true
+      }
+    ]
+  },
+  "commentary": {
+    "event_id": 1083,
+    "status": "finished",
+    "has_play_by_play": false,
+    "commentary": [
+      {
+        "id": "275ba4d537711c8f",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Kick-off: Bologna vs Como.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "e282d0ce104ecd95",
+        "period": 1,
+        "minute": 0,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 2822,
+          "name": "M. Vojvoda"
+        },
+        "related_player": null,
+        "text": "Yellow card for M. Vojvoda (Como) for argument.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "4630129aa902742a",
+        "period": 1,
+        "minute": 0,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": null,
+          "name": "C. Fàbregas"
+        },
+        "related_player": null,
+        "text": "Yellow card for C. Fàbregas (Como) for argument.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8cf91c442ce6edc4",
+        "period": 1,
+        "minute": 2,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 958,
+          "name": "N. Cambiaghi"
+        },
+        "related_player": null,
+        "text": "Yellow card for N. Cambiaghi (Bologna) for foul.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "7dd20931176c8987",
+        "period": 1,
+        "minute": 5,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 968,
+          "name": "G. Fabbian"
+        },
+        "related_player": null,
+        "text": "Attempt missed. G. Fabbian (Bologna), header from a corner. xG 0.07.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "0f260573b457aa8d",
+        "period": 1,
+        "minute": 14,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 958,
+          "name": "N. Cambiaghi"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. N. Cambiaghi (Bologna), right-footed shot from a set piece. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "fbb092630d0580b6",
+        "period": 1,
+        "minute": 22,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 2829,
+          "name": "N. Paz"
+        },
+        "related_player": null,
+        "text": "Attempt missed. N. Paz (Como), left-footed shot. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "0a49c617d1cc6630",
+        "period": 1,
+        "minute": 23,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 2830,
+          "name": "J. Rodriguez"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. J. Rodriguez (Como), left-footed shot. xG 0.08.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "3e5d97be31d209d5",
+        "period": 1,
+        "minute": 27,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2840,
+          "name": "I. V. d. Brempt"
+        },
+        "related_player": {
+          "id": 3811,
+          "name": "I. Smolčić"
+        },
+        "text": "Substitution, Como: I. Smolčić comes on for I. V. d. Brempt.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ff4fca29bf82c6f9",
+        "period": 1,
+        "minute": 28,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 2826,
+          "name": "M. Perrone"
+        },
+        "related_player": null,
+        "text": "Yellow card for M. Perrone (Como) for foul.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ee3098067a934771",
+        "period": 1,
+        "minute": 29,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 957,
+          "name": "T. Heggem"
+        },
+        "related_player": null,
+        "text": "Attempt missed. T. Heggem (Bologna), header from a set piece. xG 0.43.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "b226608d7e32e4ff",
+        "period": 1,
+        "minute": 31,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 958,
+          "name": "N. Cambiaghi"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. N. Cambiaghi (Bologna), right-footed shot from a corner. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "43e178bad624958a",
+        "period": 1,
+        "minute": 31,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 953,
+          "name": "R. Orsolini"
+        },
+        "related_player": null,
+        "text": "Attempt saved. R. Orsolini (Bologna), left-footed shot on the counter. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "bc38f3e8666e6bfc",
+        "period": 1,
+        "minute": 35,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 3811,
+          "name": "I. Smolčić"
+        },
+        "related_player": null,
+        "text": "Yellow card for I. Smolčić (Como) for foul.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "2ee198a33f8eef9c",
+        "period": 1,
+        "minute": 37,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 3033,
+          "name": "M. Vitík"
+        },
+        "related_player": null,
+        "text": "Yellow card for M. Vitík (Bologna) for foul.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "2505d70503d86552",
+        "period": 1,
+        "minute": 39,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 2829,
+          "name": "N. Paz"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. N. Paz (Como), left-footed shot from a corner. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "b3dd328cc8e0820c",
+        "period": 1,
+        "minute": 40,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 2830,
+          "name": "J. Rodriguez"
+        },
+        "related_player": null,
+        "text": "Attempt missed. J. Rodriguez (Como), left-footed shot. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ffddcfd30f870d8a",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "1 minute of added time.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "efe0e8040cc71739",
+        "period": 1,
+        "minute": 45,
+        "added_time": 1,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 2822,
+          "name": "M. Vojvoda"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Vojvoda (Como), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8f22f83fcdb42d35",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Half-time. Bologna 0-0 Como.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f4fc89adb0ae903e",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "The second half is under way.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d314c2381d5677d7",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2826,
+          "name": "M. Perrone"
+        },
+        "related_player": {
+          "id": 4645,
+          "name": "S. Roberto"
+        },
+        "text": "Substitution, Como: S. Roberto comes on for M. Perrone.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "bdd97128d8bf1713",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 3033,
+          "name": "M. Vitík"
+        },
+        "related_player": {
+          "id": 949,
+          "name": "J. Lucumí"
+        },
+        "text": "Substitution, Bologna: J. Lucumí comes on for M. Vitík.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "6c7eadc8813af0e6",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 958,
+          "name": "N. Cambiaghi"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. N. Cambiaghi (Bologna), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "a740c681004d01f3",
+        "period": 2,
+        "minute": 47,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 968,
+          "name": "G. Fabbian"
+        },
+        "related_player": null,
+        "text": "Attempt missed. G. Fabbian (Bologna), header from a corner. xG 0.01.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "4509e33f05057653",
+        "period": 2,
+        "minute": 50,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 958,
+          "name": "N. Cambiaghi"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. N. Cambiaghi (Bologna), left-footed shot on the counter. xG 0.06.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "35abb361fc9cbec6",
+        "period": 2,
+        "minute": 50,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 2829,
+          "name": "N. Paz"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. N. Paz (Como), left-footed shot on the counter. xG 0.22.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "87186a1d2bf6a0ed",
+        "period": 2,
+        "minute": 56,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 956,
+          "name": "S. Castro"
+        },
+        "related_player": null,
+        "text": "Attempt missed. S. Castro (Bologna), right-footed shot. xG 0.01.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d8deedadca482cde",
+        "period": 2,
+        "minute": 56,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 2836,
+          "name": "M. Kempf"
+        },
+        "related_player": null,
+        "text": "Attempt saved. M. Kempf (Como), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8f07e69a19d51969",
+        "period": 2,
+        "minute": 57,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2831,
+          "name": "A. Douvikas"
+        },
+        "related_player": {
+          "id": 2841,
+          "name": "Á. Morata"
+        },
+        "text": "Substitution, Como: Á. Morata comes on for A. Douvikas.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "add5573bc0a326d3",
+        "period": 2,
+        "minute": 57,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2822,
+          "name": "M. Vojvoda"
+        },
+        "related_player": {
+          "id": 2835,
+          "name": "N. Kühn"
+        },
+        "text": "Substitution, Como: N. Kühn comes on for M. Vojvoda.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "c8f11ce8f35633d9",
+        "period": 2,
+        "minute": 58,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 2830,
+          "name": "J. Rodriguez"
+        },
+        "related_player": null,
+        "text": "Attempt missed. J. Rodriguez (Como), right-footed shot. xG 0.06.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "c4c101a5da55aada",
+        "period": 2,
+        "minute": 58,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 968,
+          "name": "G. Fabbian"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. G. Fabbian (Bologna), left-footed shot. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "4fee6bf0da0f277a",
+        "period": 2,
+        "minute": 59,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 953,
+          "name": "R. Orsolini"
+        },
+        "related_player": {
+          "id": null,
+          "name": "S. Castro"
+        },
+        "text": "Goal! Bologna 1-0 Como. R. Orsolini (Bologna) scores, assisted by S. Castro.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "cc0b60012ab0888c",
+        "period": 2,
+        "minute": 65,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 968,
+          "name": "G. Fabbian"
+        },
+        "related_player": {
+          "id": 954,
+          "name": "J. Odgaard"
+        },
+        "text": "Substitution, Bologna: J. Odgaard comes on for G. Fabbian.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "0d0f3a869ee229da",
+        "period": 2,
+        "minute": 65,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 952,
+          "name": "N. Moro"
+        },
+        "related_player": {
+          "id": 951,
+          "name": "T. Pobega"
+        },
+        "text": "Substitution, Bologna: T. Pobega comes on for N. Moro.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "c8e9be706218f12c",
+        "period": 2,
+        "minute": 66,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 953,
+          "name": "R. Orsolini"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. R. Orsolini (Bologna), right-footed shot. xG 0.08.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "eeff0b4c58e74334",
+        "period": 2,
+        "minute": 67,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 949,
+          "name": "J. Lucumí"
+        },
+        "related_player": null,
+        "text": "Yellow card for J. Lucumí (Bologna) for foul.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "7311000771dac11a",
+        "period": 2,
+        "minute": 73,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 956,
+          "name": "S. Castro"
+        },
+        "related_player": {
+          "id": 959,
+          "name": "T. Dallinga"
+        },
+        "text": "Substitution, Bologna: T. Dallinga comes on for S. Castro.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "a0a1f6c682cbd494",
+        "period": 2,
+        "minute": 75,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 2823,
+          "name": "J. Ramón"
+        },
+        "related_player": null,
+        "text": "Yellow card for J. Ramón (Como) for foul.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "84131b682e084f11",
+        "period": 2,
+        "minute": 78,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 951,
+          "name": "T. Pobega"
+        },
+        "related_player": null,
+        "text": "Yellow card for T. Pobega (Bologna) for foul.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "21a39d21598600a6",
+        "period": 2,
+        "minute": 78,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 959,
+          "name": "T. Dallinga"
+        },
+        "related_player": null,
+        "text": "Attempt missed. T. Dallinga (Bologna), header. xG 0.13.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "6087682247124bf6",
+        "period": 2,
+        "minute": 81,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2834,
+          "name": "L. Da Cunha"
+        },
+        "related_player": {
+          "id": 2833,
+          "name": "M. Baturina"
+        },
+        "text": "Substitution, Como: M. Baturina comes on for L. Da Cunha.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "2ae828cc0acecac6",
+        "period": 2,
+        "minute": 82,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 964,
+          "name": "C. Lykogiannīs"
+        },
+        "related_player": {
+          "id": 950,
+          "name": "J. Miranda"
+        },
+        "text": "Substitution, Bologna: J. Miranda comes on for C. Lykogiannīs.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "532de8b02e8fa0c7",
+        "period": 2,
+        "minute": 82,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 957,
+          "name": "T. Heggem"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. T. Heggem (Bologna), header from a corner. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "b940b1731434fdfd",
+        "period": 2,
+        "minute": 84,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 959,
+          "name": "T. Dallinga"
+        },
+        "related_player": null,
+        "text": "Attempt missed. T. Dallinga (Bologna), left-footed shot from a throw-in. xG 0.01.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "b3b7edf04b6d7e0e",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 4645,
+          "name": "S. Roberto"
+        },
+        "related_player": null,
+        "text": "Attempt missed. S. Roberto (Como), header from a corner. xG 0.01.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "5b910eeb990cbfe9",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 2829,
+          "name": "N. Paz"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. N. Paz (Como), left-footed shot. xG 0.06.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "d48cecdd027b4953",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "5 minutes of added time.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "7e8da44814605a1f",
+        "period": 2,
+        "minute": 90,
+        "added_time": 1,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 2839,
+          "name": "Á. Valle"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. Á. Valle (Como), right-footed shot from a throw-in. xG 0.03.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "dd13d7d0c03948f9",
+        "period": 2,
+        "minute": 90,
+        "added_time": 2,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 2823,
+          "name": "J. Ramón"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. J. Ramón (Como), right-footed shot. xG 0.07.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "01f1a886d598d19e",
+        "period": 2,
+        "minute": 90,
+        "added_time": 5,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 2823,
+          "name": "J. Ramón"
+        },
+        "related_player": null,
+        "text": "Attempt saved. J. Ramón (Como), header from a set piece. xG 0.01.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ca4c3daa465d6603",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Full-time. Bologna 1-0 Como.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": true
+      }
+    ]
+  },
+  "heatmaps": {
+    "event_id": 1083,
+    "count": 0,
+    "heatmaps": []
+  },
+  "availability": {
+    "event_id": 1083,
+    "status": "finished",
+    "lineup_status": "confirmed",
+    "available": {
+      "stats": true,
+      "lineups": true,
+      "incidents": true,
+      "shotmap": true,
+      "xg": true,
+      "momentum": true,
+      "average_positions": true,
+      "player_stats": true,
+      "prediction": false,
+      "broadcasts": false
+    },
+    "stat_keys": [
+      "accurate_passes",
+      "aerial_duels",
+      "ball_possession",
+      "big_chances",
+      "big_chances_missed",
+      "blocked_shots",
+      "clearances",
+      "corner_kicks",
+      "crosses",
+      "dispossessed",
+      "dribbles",
+      "duels",
+      "expected_goals",
+      "final_third_entries",
+      "final_third_phase",
+      "fouled_in_final_third",
+      "fouls",
+      "free_kicks",
+      "goal_kicks",
+      "goalkeeper_saves",
+      "goals_prevented",
+      "ground_duels",
+      "high_claims",
+      "hit_woodwork",
+      "interceptions",
+      "long_balls",
+      "offsides",
+      "pass_accuracy_pct",
+      "passes",
+      "recoveries",
+      "red_cards",
+      "shots_inside_box",
+      "shots_off_target",
+      "shots_on_target",
+      "shots_outside_box",
+      "tackles",
+      "tackles_won",
+      "throw_ins",
+      "total_saves",
+      "total_shots",
+      "total_tackles",
+      "touches_in_penalty_area",
+      "xg",
+      "yellow_cards"
+    ]
+  },
+  "route_status": {
+    "incidents": "http_ok",
+    "commentary": "http_ok",
+    "heatmaps": "http_ok",
+    "availability": "http_ok"
+  },
+  "event_detail": {
+    "id": 1083,
+    "league_id": 4,
+    "season_id": 358,
+    "home_team_id": 66,
+    "home_team": "Bologna",
+    "away_team_id": 69,
+    "away_team": "Como",
+    "home_coach_id": 382,
+    "away_coach_id": 449,
+    "home_coach": {
+      "id": 382,
+      "name": "Vincenzo Italiano",
+      "short_name": "V. Italiano",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "4-1-4-1",
+      "pressing_intensity": 0.614,
+      "defensive_line": "mid",
+      "top_styles": [
+        "tiki_taka",
+        "positional"
+      ]
+    },
+    "away_coach": {
+      "id": 449,
+      "name": "Cesc Fàbregas",
+      "short_name": "C. Fàbregas",
+      "country": "Spain",
+      "tactical_profile": "balanced",
+      "preferred_formation": "4-2-3-1",
+      "pressing_intensity": 0.626,
+      "defensive_line": "mid",
+      "top_styles": [
+        "tiki_taka",
+        "false_9"
+      ]
+    },
+    "referee_id": 1764,
+    "venue_id": 66,
+    "event_date": "2025-08-30T16:30:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 2,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 2",
+    "period": "",
+    "current_minute": 95,
+    "period_started_at": null,
+    "home_score": 1,
+    "away_score": 0,
+    "home_score_ht": 0,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "websocket_plus": false,
+  "live_websocket": false,
+  "data_quality_note": "Incidents/commentary are event timelines. Heatmaps are player touch coordinates only. They must not be interpreted as pass or ball-recovery action coordinates."
+}

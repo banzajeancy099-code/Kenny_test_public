@@ -1,0 +1,1222 @@
+{
+  "collection_status": "experimental_raw_capture",
+  "source": "Bzzoiro Football API v2",
+  "event_id": 1084,
+  "season": "2025-26",
+  "collected_at_utc": "2026-12-24T20:24:53.720969+00:00",
+  "fixture": {
+    "id": 1084,
+    "league_id": 4,
+    "season_id": 358,
+    "home_team_id": 74,
+    "home_team": "Parma",
+    "away_team_id": 71,
+    "away_team": "Atalanta",
+    "home_coach_id": 314,
+    "away_coach_id": 457,
+    "home_coach": {
+      "id": 314,
+      "name": "Carlos Cuesta",
+      "short_name": "C. Cuesta",
+      "country": "Spain",
+      "tactical_profile": "defensive",
+      "preferred_formation": "3-5-2",
+      "pressing_intensity": 0.29,
+      "defensive_line": "low",
+      "top_styles": [
+        "park_the_bus",
+        "low_block"
+      ]
+    },
+    "away_coach": {
+      "id": 457,
+      "name": "Raffaele Palladino",
+      "short_name": "R. Palladino",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-4-3",
+      "pressing_intensity": 0.564,
+      "defensive_line": "mid",
+      "top_styles": [
+        "tiki_taka",
+        "false_9"
+      ]
+    },
+    "referee_id": 2345,
+    "venue_id": 73,
+    "event_date": "2025-08-30T16:30:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 2,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 2",
+    "period": "",
+    "current_minute": 94,
+    "period_started_at": null,
+    "home_score": 1,
+    "away_score": 1,
+    "home_score_ht": 0,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "incidents": {
+    "event_id": 1084,
+    "incidents": [
+      {
+        "text": "FT",
+        "type": "period",
+        "minute": 90,
+        "is_live": false,
+        "away_score": 1,
+        "home_score": 1
+      },
+      {
+        "type": "card",
+        "minute": 90,
+        "player": "M. de Roon",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 1303,
+        "added_time": 4
+      },
+      {
+        "type": "card",
+        "minute": 90,
+        "player": "G. Oristanio",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 2559,
+        "added_time": 4
+      },
+      {
+        "type": "substitution",
+        "minute": 90,
+        "is_home": true,
+        "player_in": "N. Estévez",
+        "added_time": 2,
+        "player_out": "A. Bernabé",
+        "player_in_id": 2548,
+        "player_out_id": 2541
+      },
+      {
+        "type": "injuryTime",
+        "length": 4,
+        "minute": 90
+      },
+      {
+        "type": "substitution",
+        "minute": 88,
+        "is_home": false,
+        "player_in": "M. Brescianini",
+        "added_time": null,
+        "player_out": "G. Scalvini",
+        "player_in_id": 1318,
+        "player_out_id": 4038
+      },
+      {
+        "type": "goal",
+        "minute": 85,
+        "player": "P. Cutrone",
+        "is_home": true,
+        "sequence": [
+          {
+            "end": {
+              "x": 87.2,
+              "y": 45.8
+            },
+            "pid": 2544,
+            "pos": {
+              "x": 60.8,
+              "y": 83.4
+            },
+            "event": "cross",
+            "player": "E. Valeri"
+          },
+          {
+            "gm": {
+              "x": 34.41,
+              "y": 89.5
+            },
+            "pid": 2537,
+            "pos": {
+              "x": 87.2,
+              "y": 47
+            },
+            "event": "save",
+            "player": "E. Delprato"
+          },
+          {
+            "gk": {
+              "x": 99.3,
+              "y": 52.2
+            },
+            "gm": {
+              "x": 29.03,
+              "y": 67.33
+            },
+            "pid": 2545,
+            "pos": {
+              "x": 97.4,
+              "y": 56.2
+            },
+            "body": "right-foot",
+            "event": "goal",
+            "player": "P. Cutrone"
+          }
+        ],
+        "goal_type": "regular",
+        "player_id": 2545,
+        "added_time": null,
+        "away_score": 1,
+        "home_score": 1
+      },
+      {
+        "type": "substitution",
+        "minute": 81,
+        "is_home": true,
+        "player_in": "C. Ordoñez",
+        "added_time": null,
+        "player_out": "M. Keita",
+        "player_in_id": 2556,
+        "player_out_id": 2542
+      },
+      {
+        "type": "substitution",
+        "minute": 81,
+        "is_home": true,
+        "player_in": "P. Cutrone",
+        "added_time": null,
+        "player_out": "O. Sørensen",
+        "player_in_id": 2545,
+        "player_out_id": 2543
+      },
+      {
+        "type": "goal",
+        "assist": "N. Krstović",
+        "minute": 79,
+        "player": "M. Pašalić",
+        "is_home": false,
+        "sequence": [
+          {
+            "end": {
+              "x": 18.5,
+              "y": 49.5
+            },
+            "pid": 1311,
+            "pos": {
+              "x": 11.2,
+              "y": 44.8
+            },
+            "event": "pass",
+            "assist": true,
+            "player": "N. Krstović"
+          },
+          {
+            "gk": {
+              "x": 0.6,
+              "y": 49.5
+            },
+            "gm": {
+              "x": 31.72,
+              "y": 95.83
+            },
+            "pid": 1309,
+            "pos": {
+              "x": 18.9,
+              "y": 50.1
+            },
+            "body": "right-foot",
+            "event": "goal",
+            "player": "M. Pašalić"
+          }
+        ],
+        "goal_type": "regular",
+        "player_id": 1309,
+        "added_time": null,
+        "away_score": 1,
+        "home_score": 0
+      },
+      {
+        "type": "card",
+        "minute": 77,
+        "player": "L. Valenti",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 2539,
+        "added_time": null
+      },
+      {
+        "type": "card",
+        "minute": 75,
+        "player": "I. Hien",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 1299,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 65,
+        "is_home": false,
+        "player_in": "D. Zappacosta",
+        "added_time": null,
+        "player_out": "N. Zalewski",
+        "player_in_id": 1304,
+        "player_out_id": 1308
+      },
+      {
+        "type": "substitution",
+        "minute": 65,
+        "is_home": false,
+        "player_in": "K. Sulemana",
+        "added_time": null,
+        "player_out": "D. Maldini",
+        "player_in_id": 1310,
+        "player_out_id": 1320
+      },
+      {
+        "type": "substitution",
+        "minute": 64,
+        "is_home": false,
+        "player_in": "N. Krstović",
+        "added_time": null,
+        "player_out": "G. Scamacca",
+        "player_in_id": 1311,
+        "player_out_id": 1307
+      },
+      {
+        "type": "substitution",
+        "minute": 56,
+        "is_home": true,
+        "player_in": "G. Oristanio",
+        "added_time": null,
+        "player_out": "P. Almqvist",
+        "player_in_id": 2559,
+        "player_out_id": 2558
+      },
+      {
+        "text": "HT",
+        "type": "period",
+        "minute": 45,
+        "is_live": false,
+        "away_score": 0,
+        "home_score": 0
+      },
+      {
+        "type": "injuryTime",
+        "length": 1,
+        "minute": 45
+      }
+    ]
+  },
+  "commentary": {
+    "event_id": 1084,
+    "status": "finished",
+    "has_play_by_play": false,
+    "commentary": [
+      {
+        "id": "275ba4d537711c8f",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Kick-off: Parma vs Atalanta.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "b63f98e514b121b7",
+        "period": 1,
+        "minute": 10,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2544,
+          "name": "E. Valeri"
+        },
+        "related_player": null,
+        "text": "Attempt missed. E. Valeri (Parma), left-footed shot from a set piece. xG 0.01.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "b4d4c3037b97aa45",
+        "period": 1,
+        "minute": 13,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 1307,
+          "name": "G. Scamacca"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. G. Scamacca (Atalanta), right-footed shot. xG 0.07.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "b34b468d5b34b7f5",
+        "period": 1,
+        "minute": 17,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 1303,
+          "name": "M. de Roon"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. de Roon (Atalanta), right-footed shot. xG 0.06.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "34b573852e1397c8",
+        "period": 1,
+        "minute": 19,
+        "added_time": null,
+        "second": null,
+        "type": "shot_post",
+        "team": "away",
+        "player": {
+          "id": 1307,
+          "name": "G. Scamacca"
+        },
+        "related_player": null,
+        "text": "Off the woodwork! G. Scamacca (Atalanta), right-footed shot. xG 0.05.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "6466aa57efa20a3f",
+        "period": 1,
+        "minute": 31,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 1320,
+          "name": "D. Maldini"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. D. Maldini (Atalanta), right-footed shot from a corner. xG 0.06.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "9d30210ec8f8fe9d",
+        "period": 1,
+        "minute": 37,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2539,
+          "name": "L. Valenti"
+        },
+        "related_player": null,
+        "text": "Attempt missed. L. Valenti (Parma), left-footed shot from a throw-in. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "c3ff763334b91106",
+        "period": 1,
+        "minute": 38,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 1309,
+          "name": "M. Pašalić"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Pašalić (Atalanta), right-footed shot. xG 0.05.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "3062404de92dfdae",
+        "period": 1,
+        "minute": 44,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 2541,
+          "name": "A. Bernabé"
+        },
+        "related_player": null,
+        "text": "Attempt saved. A. Bernabé (Parma), left-footed shot. xG 0.05.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ffddcfd30f870d8a",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "1 minute of added time.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "61d642c7f5146ea7",
+        "period": 1,
+        "minute": 45,
+        "added_time": 2,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 2541,
+          "name": "A. Bernabé"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. A. Bernabé (Parma), left-footed shot from a throw-in. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "8f22f83fcdb42d35",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Half-time. Parma 0-0 Atalanta.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f4fc89adb0ae903e",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "The second half is under way.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "c79bd387454c4448",
+        "period": 2,
+        "minute": 56,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 2558,
+          "name": "P. Almqvist"
+        },
+        "related_player": {
+          "id": 2559,
+          "name": "G. Oristanio"
+        },
+        "text": "Substitution, Parma: G. Oristanio comes on for P. Almqvist.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "e0cad08cba658752",
+        "period": 2,
+        "minute": 64,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1307,
+          "name": "G. Scamacca"
+        },
+        "related_player": {
+          "id": 1311,
+          "name": "N. Krstović"
+        },
+        "text": "Substitution, Atalanta: N. Krstović comes on for G. Scamacca.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "5972f60bc8a8cd06",
+        "period": 2,
+        "minute": 65,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1308,
+          "name": "N. Zalewski"
+        },
+        "related_player": {
+          "id": 1304,
+          "name": "D. Zappacosta"
+        },
+        "text": "Substitution, Atalanta: D. Zappacosta comes on for N. Zalewski.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "fc9dd13af8863821",
+        "period": 2,
+        "minute": 65,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 1320,
+          "name": "D. Maldini"
+        },
+        "related_player": {
+          "id": 1310,
+          "name": "K. Sulemana"
+        },
+        "text": "Substitution, Atalanta: K. Sulemana comes on for D. Maldini.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ed7bda82e28d629e",
+        "period": 2,
+        "minute": 66,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 2546,
+          "name": "M. Pellegrino"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Pellegrino (Parma), header. xG 0.03.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "86df188a7cd59d52",
+        "period": 2,
+        "minute": 67,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 1311,
+          "name": "N. Krstović"
+        },
+        "related_player": null,
+        "text": "Attempt missed. N. Krstović (Atalanta), right-footed shot. xG 0.10.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "081dd8f9c42bbef9",
+        "period": 2,
+        "minute": 70,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 1301,
+          "name": "R. Bellanova"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. R. Bellanova (Atalanta), left-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "687a811de49fb48c",
+        "period": 2,
+        "minute": 70,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 1305,
+          "name": "C. De Ketelaere"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. C. De Ketelaere (Atalanta), left-footed shot. xG 0.06.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "3f6c1ddb674a4c71",
+        "period": 2,
+        "minute": 74,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 1311,
+          "name": "N. Krstović"
+        },
+        "related_player": null,
+        "text": "Attempt saved. N. Krstović (Atalanta), right-footed shot on the counter. xG 0.12.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "5fba441ee84e8e31",
+        "period": 2,
+        "minute": 75,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 1299,
+          "name": "I. Hien"
+        },
+        "related_player": null,
+        "text": "Yellow card for I. Hien (Atalanta).",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "5104edb609e544f2",
+        "period": 2,
+        "minute": 77,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 2539,
+          "name": "L. Valenti"
+        },
+        "related_player": null,
+        "text": "Yellow card for L. Valenti (Parma).",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ddeceb2429e821f5",
+        "period": 2,
+        "minute": 79,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "away",
+        "player": {
+          "id": 1309,
+          "name": "M. Pašalić"
+        },
+        "related_player": {
+          "id": null,
+          "name": "N. Krstović"
+        },
+        "text": "Goal! Parma 0-1 Atalanta. M. Pašalić (Atalanta) scores, assisted by N. Krstović.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "274408a0bc03fab4",
+        "period": 2,
+        "minute": 81,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 2542,
+          "name": "M. Keita"
+        },
+        "related_player": {
+          "id": 2556,
+          "name": "C. Ordoñez"
+        },
+        "text": "Substitution, Parma: C. Ordoñez comes on for M. Keita.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "12add10da104b44b",
+        "period": 2,
+        "minute": 81,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 2543,
+          "name": "O. Sørensen"
+        },
+        "related_player": {
+          "id": 2545,
+          "name": "P. Cutrone"
+        },
+        "text": "Substitution, Parma: P. Cutrone comes on for O. Sørensen.",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "2a3763fbf1e17fb8",
+        "period": 2,
+        "minute": 85,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 2545,
+          "name": "P. Cutrone"
+        },
+        "related_player": null,
+        "text": "Goal! Parma 1-1 Atalanta. P. Cutrone (Parma) scores.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "bfaa446d7af8857f",
+        "period": 2,
+        "minute": 85,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 2537,
+          "name": "E. Delprato"
+        },
+        "related_player": null,
+        "text": "Attempt saved. E. Delprato (Parma), header from a set piece. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "6ca17b20c08333d9",
+        "period": 2,
+        "minute": 87,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 1309,
+          "name": "M. Pašalić"
+        },
+        "related_player": null,
+        "text": "Attempt saved. M. Pašalić (Atalanta), left-footed shot on the counter. xG 0.15.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "5e0dd08e2cfb8e73",
+        "period": 2,
+        "minute": 88,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 4038,
+          "name": "G. Scalvini"
+        },
+        "related_player": {
+          "id": 1318,
+          "name": "M. Brescianini"
+        },
+        "text": "Substitution, Atalanta: M. Brescianini comes on for G. Scalvini.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "d48cecdd027b4953",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "4 minutes of added time.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "2855c0966c74d8aa",
+        "period": 2,
+        "minute": 90,
+        "added_time": 2,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 2541,
+          "name": "A. Bernabé"
+        },
+        "related_player": {
+          "id": 2548,
+          "name": "N. Estévez"
+        },
+        "text": "Substitution, Parma: N. Estévez comes on for A. Bernabé.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "38005ecbbcb10a7a",
+        "period": 2,
+        "minute": 90,
+        "added_time": 4,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 1303,
+          "name": "M. de Roon"
+        },
+        "related_player": null,
+        "text": "Yellow card for M. de Roon (Atalanta).",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "acc30594ab7922f0",
+        "period": 2,
+        "minute": 90,
+        "added_time": 4,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 2559,
+          "name": "G. Oristanio"
+        },
+        "related_player": null,
+        "text": "Yellow card for G. Oristanio (Parma).",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "ca4c3daa465d6603",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Full-time. Parma 1-1 Atalanta.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": true
+      }
+    ]
+  },
+  "heatmaps": {
+    "event_id": 1084,
+    "count": 0,
+    "heatmaps": []
+  },
+  "availability": {
+    "event_id": 1084,
+    "status": "finished",
+    "lineup_status": "confirmed",
+    "available": {
+      "stats": true,
+      "lineups": true,
+      "incidents": true,
+      "shotmap": true,
+      "xg": true,
+      "momentum": true,
+      "average_positions": true,
+      "player_stats": true,
+      "prediction": false,
+      "broadcasts": false
+    },
+    "stat_keys": [
+      "accurate_passes",
+      "aerial_duels",
+      "ball_possession",
+      "big_chances",
+      "big_chances_missed",
+      "big_chances_scored",
+      "big_saves",
+      "blocked_shots",
+      "clearances",
+      "corner_kicks",
+      "crosses",
+      "dispossessed",
+      "dribbles",
+      "duels",
+      "errors_lead_to_a_shot",
+      "expected_goals",
+      "final_third_entries",
+      "final_third_phase",
+      "fouled_in_final_third",
+      "fouls",
+      "free_kicks",
+      "goal_kicks",
+      "goalkeeper_saves",
+      "goals_prevented",
+      "ground_duels",
+      "hit_woodwork",
+      "interceptions",
+      "long_balls",
+      "offsides",
+      "pass_accuracy_pct",
+      "passes",
+      "recoveries",
+      "red_cards",
+      "shots_inside_box",
+      "shots_off_target",
+      "shots_on_target",
+      "shots_outside_box",
+      "tackles",
+      "tackles_won",
+      "throw_ins",
+      "total_saves",
+      "total_shots",
+      "total_tackles",
+      "touches_in_penalty_area",
+      "xg",
+      "yellow_cards"
+    ]
+  },
+  "route_status": {
+    "incidents": "http_ok",
+    "commentary": "http_ok",
+    "heatmaps": "http_ok",
+    "availability": "http_ok"
+  },
+  "event_detail": {
+    "id": 1084,
+    "league_id": 4,
+    "season_id": 358,
+    "home_team_id": 74,
+    "home_team": "Parma",
+    "away_team_id": 71,
+    "away_team": "Atalanta",
+    "home_coach_id": 314,
+    "away_coach_id": 457,
+    "home_coach": {
+      "id": 314,
+      "name": "Carlos Cuesta",
+      "short_name": "C. Cuesta",
+      "country": "Spain",
+      "tactical_profile": "defensive",
+      "preferred_formation": "3-5-2",
+      "pressing_intensity": 0.29,
+      "defensive_line": "low",
+      "top_styles": [
+        "park_the_bus",
+        "low_block"
+      ]
+    },
+    "away_coach": {
+      "id": 457,
+      "name": "Raffaele Palladino",
+      "short_name": "R. Palladino",
+      "country": "Italy",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-4-3",
+      "pressing_intensity": 0.564,
+      "defensive_line": "mid",
+      "top_styles": [
+        "tiki_taka",
+        "false_9"
+      ]
+    },
+    "referee_id": 2345,
+    "venue_id": 73,
+    "event_date": "2025-08-30T16:30:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 2,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 2",
+    "period": "",
+    "current_minute": 94,
+    "period_started_at": null,
+    "home_score": 1,
+    "away_score": 1,
+    "home_score_ht": 0,
+    "away_score_ht": 0,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "websocket_plus": false,
+  "live_websocket": false,
+  "data_quality_note": "Incidents/commentary are event timelines. Heatmaps are player touch coordinates only. They must not be interpreted as pass or ball-recovery action coordinates."
+}

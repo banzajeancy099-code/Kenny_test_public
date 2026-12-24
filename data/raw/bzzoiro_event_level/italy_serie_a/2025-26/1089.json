@@ -1,0 +1,1610 @@
+{
+  "collection_status": "experimental_raw_capture",
+  "source": "Bzzoiro Football API v2",
+  "event_id": 1089,
+  "season": "2025-26",
+  "collected_at_utc": "2026-12-24T20:25:18.195331+00:00",
+  "fixture": {
+    "id": 1089,
+    "league_id": 4,
+    "season_id": 358,
+    "home_team_id": 77,
+    "home_team": "Inter",
+    "away_team_id": 75,
+    "away_team": "Udinese",
+    "home_coach_id": 439,
+    "away_coach_id": 448,
+    "home_coach": {
+      "id": 439,
+      "name": "Cristian Chivu",
+      "short_name": "C. Chivu",
+      "country": "Romania",
+      "tactical_profile": "attacking",
+      "preferred_formation": "3-5-2",
+      "pressing_intensity": 0.454,
+      "defensive_line": "high",
+      "top_styles": [
+        "tiki_taka",
+        "ball_dominant"
+      ]
+    },
+    "away_coach": {
+      "id": 448,
+      "name": "Kosta Runjaic",
+      "short_name": "K. Runjaic",
+      "country": "Germany",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-4-2-1",
+      "pressing_intensity": 0.389,
+      "defensive_line": "mid",
+      "top_styles": [
+        "park_the_bus",
+        "low_block"
+      ]
+    },
+    "referee_id": 2384,
+    "venue_id": 63,
+    "event_date": "2025-08-31T18:45:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 2,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 2",
+    "period": "",
+    "current_minute": 96,
+    "period_started_at": null,
+    "home_score": 1,
+    "away_score": 2,
+    "home_score_ht": 1,
+    "away_score_ht": 2,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "incidents": {
+    "event_id": 1089,
+    "incidents": [
+      {
+        "text": "FT",
+        "type": "period",
+        "minute": 90,
+        "is_live": false,
+        "away_score": 2,
+        "home_score": 1
+      },
+      {
+        "type": "card",
+        "minute": 90,
+        "player": "O. Zarraga",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 2577,
+        "added_time": 3
+      },
+      {
+        "type": "injuryTime",
+        "length": 6,
+        "minute": 90
+      },
+      {
+        "type": "card",
+        "minute": 88,
+        "player": "L. Martínez",
+        "is_home": true,
+        "card_type": "yellow",
+        "player_id": 1687,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 83,
+        "is_home": true,
+        "player_in": "A. Bonny",
+        "added_time": null,
+        "player_out": "F. Acerbi",
+        "player_in_id": 3468,
+        "player_out_id": 1680
+      },
+      {
+        "type": "substitution",
+        "minute": 83,
+        "is_home": true,
+        "player_in": "C. Augusto",
+        "added_time": null,
+        "player_out": "F. Dimarco",
+        "player_in_id": 1693,
+        "player_out_id": 1686
+      },
+      {
+        "type": "substitution",
+        "minute": 83,
+        "is_home": true,
+        "player_in": "P. Zieliński",
+        "added_time": null,
+        "player_out": "N. Barella",
+        "player_in_id": 1689,
+        "player_out_id": 1683
+      },
+      {
+        "type": "substitution",
+        "minute": 80,
+        "is_home": false,
+        "player_in": "R. Modesto",
+        "added_time": null,
+        "player_out": "K. Ehizibue",
+        "player_in_id": 2585,
+        "player_out_id": 2575
+      },
+      {
+        "type": "card",
+        "minute": 77,
+        "player": "R. Sava",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 2579,
+        "added_time": null
+      },
+      {
+        "type": "substitution",
+        "minute": 70,
+        "is_home": false,
+        "player_in": "J. Ekkelenkamp",
+        "added_time": null,
+        "player_out": "K. Davis",
+        "player_in_id": 2573,
+        "player_out_id": 2572
+      },
+      {
+        "type": "substitution",
+        "minute": 70,
+        "is_home": false,
+        "player_in": "O. Zarraga",
+        "added_time": null,
+        "player_out": "J. Piotrowski",
+        "player_in_id": 2577,
+        "player_out_id": 2567
+      },
+      {
+        "type": "substitution",
+        "minute": 68,
+        "is_home": true,
+        "player_in": "F. P. Esposito",
+        "added_time": null,
+        "player_out": "H. Çalhanoğlu",
+        "player_in_id": 1691,
+        "player_out_id": 1684
+      },
+      {
+        "type": "substitution",
+        "minute": 63,
+        "is_home": false,
+        "player_in": "A. Buksa",
+        "added_time": null,
+        "player_out": "V. Bayo",
+        "player_in_id": 2574,
+        "player_out_id": 2587
+      },
+      {
+        "type": "substitution",
+        "minute": 63,
+        "is_home": true,
+        "player_in": "H. Mkhitaryan",
+        "added_time": null,
+        "player_out": "P. Sučić",
+        "player_in_id": 1700,
+        "player_out_id": 1685
+      },
+      {
+        "type": "varDecision",
+        "minute": 57,
+        "player": "F. Dimarco",
+        "is_home": true,
+        "decision": "goalAwarded",
+        "confirmed": false,
+        "player_id": 1686
+      },
+      {
+        "type": "substitution",
+        "minute": 46,
+        "is_home": false,
+        "player_in": "S. Goglichidze",
+        "added_time": null,
+        "player_out": "N. Bertola",
+        "player_in_id": 2581,
+        "player_out_id": 2563
+      },
+      {
+        "text": "HT",
+        "type": "period",
+        "minute": 45,
+        "is_live": false,
+        "away_score": 2,
+        "home_score": 1
+      },
+      {
+        "type": "injuryTime",
+        "length": 2,
+        "minute": 45
+      },
+      {
+        "type": "goal",
+        "assist": "K. Davis",
+        "minute": 40,
+        "player": "A. Atta",
+        "is_home": false,
+        "sequence": [
+          {
+            "end": {
+              "x": 42.9,
+              "y": 86.2
+            },
+            "pid": 4621,
+            "pos": {
+              "x": 58.5,
+              "y": 76.6
+            },
+            "event": "pass",
+            "player": "T. Kristensen"
+          },
+          {
+            "end": {
+              "x": 34,
+              "y": 65
+            },
+            "pid": 2575,
+            "pos": {
+              "x": 43,
+              "y": 85.9
+            },
+            "event": "pass",
+            "player": "K. Ehizibue"
+          },
+          {
+            "end": {
+              "x": 29.1,
+              "y": 37
+            },
+            "pid": 2572,
+            "pos": {
+              "x": 32.3,
+              "y": 55.6
+            },
+            "event": "pass",
+            "assist": true,
+            "player": "K. Davis"
+          },
+          {
+            "gk": {
+              "x": 1.5,
+              "y": 48.4
+            },
+            "gm": {
+              "x": 71.51,
+              "y": 78.83
+            },
+            "pid": 2569,
+            "pos": {
+              "x": 19,
+              "y": 37.5
+            },
+            "body": "right-foot",
+            "event": "goal",
+            "player": "A. Atta"
+          }
+        ],
+        "goal_type": "regular",
+        "player_id": 2569,
+        "added_time": null,
+        "away_score": 2,
+        "home_score": 1
+      },
+      {
+        "type": "card",
+        "minute": 38,
+        "player": "N. Bertola",
+        "is_home": false,
+        "card_type": "yellow",
+        "player_id": 2563,
+        "added_time": null
+      },
+      {
+        "type": "goal",
+        "minute": 29,
+        "player": "K. Davis",
+        "is_home": false,
+        "sequence": [
+          {
+            "gk": {
+              "x": 1,
+              "y": 49.8
+            },
+            "gm": {
+              "x": 62.37,
+              "y": 94.67
+            },
+            "pid": 2572,
+            "pos": {
+              "x": 11.5,
+              "y": 50
+            },
+            "body": "left-foot",
+            "event": "goal",
+            "player": "K. Davis"
+          }
+        ],
+        "goal_type": "penalty",
+        "player_id": 2572,
+        "added_time": null,
+        "away_score": 1,
+        "home_score": 1
+      },
+      {
+        "type": "varDecision",
+        "minute": 27,
+        "player": "N. Bertola",
+        "is_home": false,
+        "decision": "penaltyNotAwarded",
+        "confirmed": false,
+        "player_id": 2563
+      },
+      {
+        "type": "goal",
+        "assist": "M. Thuram",
+        "minute": 17,
+        "player": "D. Dumfries",
+        "is_home": true,
+        "sequence": [
+          {
+            "end": {
+              "x": 60.2,
+              "y": 56.1
+            },
+            "pid": 1687,
+            "pos": {
+              "x": 45,
+              "y": 38.5
+            },
+            "event": "pass",
+            "player": "L. Martínez"
+          },
+          {
+            "end": {
+              "x": 87.3,
+              "y": 77.6
+            },
+            "pid": 1688,
+            "pos": {
+              "x": 60.2,
+              "y": 56.1
+            },
+            "event": "ball-movement",
+            "player": "M. Thuram"
+          },
+          {
+            "end": {
+              "x": 87.3,
+              "y": 77.6
+            },
+            "pid": 1688,
+            "pos": {
+              "x": 84.2,
+              "y": 59.4
+            },
+            "event": "pass",
+            "player": "M. Thuram"
+          },
+          {
+            "end": {
+              "x": 88.4,
+              "y": 56.4
+            },
+            "pid": 1686,
+            "pos": {
+              "x": 87.3,
+              "y": 77.6
+            },
+            "event": "cross",
+            "player": "F. Dimarco"
+          },
+          {
+            "gk": {
+              "x": 98.6,
+              "y": 52.5
+            },
+            "gm": {
+              "x": 90.86,
+              "y": 88.5
+            },
+            "pid": 1688,
+            "pos": {
+              "x": 91.7,
+              "y": 55
+            },
+            "event": "miss",
+            "assist": true,
+            "player": "M. Thuram"
+          },
+          {
+            "gk": {
+              "x": 99.4,
+              "y": 50.7
+            },
+            "gm": {
+              "x": 69.35,
+              "y": 91.5
+            },
+            "pid": 3981,
+            "pos": {
+              "x": 98.2,
+              "y": 47.6
+            },
+            "body": "right-foot",
+            "event": "goal",
+            "player": "D. Dumfries"
+          }
+        ],
+        "goal_type": "regular",
+        "player_id": 3981,
+        "added_time": null,
+        "away_score": 0,
+        "home_score": 1
+      }
+    ]
+  },
+  "commentary": {
+    "event_id": 1089,
+    "status": "finished",
+    "has_play_by_play": false,
+    "commentary": [
+      {
+        "id": "275ba4d537711c8f",
+        "period": 1,
+        "minute": 1,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Kick-off: Inter vs Udinese.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "2c1cdd2be64aa871",
+        "period": 1,
+        "minute": 4,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 2567,
+          "name": "J. Piotrowski"
+        },
+        "related_player": null,
+        "text": "Attempt saved. J. Piotrowski (Udinese), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "f0505083cc5e6a45",
+        "period": 1,
+        "minute": 5,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1686,
+          "name": "F. Dimarco"
+        },
+        "related_player": null,
+        "text": "Attempt missed. F. Dimarco (Inter), left-footed shot from a throw-in. xG 0.05.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "317e2b7cdfa93f5b",
+        "period": 1,
+        "minute": 9,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 2587,
+          "name": "V. Bayo"
+        },
+        "related_player": null,
+        "text": "Attempt missed. V. Bayo (Udinese), right-footed shot. xG 0.04.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "e91357012304c866",
+        "period": 1,
+        "minute": 13,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 1681,
+          "name": "A. Bastoni"
+        },
+        "related_player": null,
+        "text": "Attempt saved. A. Bastoni (Inter), right-footed shot from a corner. xG 0.05.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "a33aa6c0b5daf81b",
+        "period": 1,
+        "minute": 13,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1687,
+          "name": "L. Martínez"
+        },
+        "related_player": null,
+        "text": "Attempt missed. L. Martínez (Inter), header from a corner. xG 0.09.",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "0c2d17846e86eca6",
+        "period": 1,
+        "minute": 17,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "home",
+        "player": {
+          "id": 3981,
+          "name": "D. Dumfries"
+        },
+        "related_player": {
+          "id": null,
+          "name": "M. Thuram"
+        },
+        "text": "Goal! Inter 1-0 Udinese. D. Dumfries (Inter) scores, assisted by M. Thuram.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": true
+      },
+      {
+        "id": "33a585b4acdcc372",
+        "period": 1,
+        "minute": 17,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1688,
+          "name": "M. Thuram"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Thuram (Inter), right-footed shot. xG 0.13.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "53e1352b0002d7b0",
+        "period": 1,
+        "minute": 23,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 2569,
+          "name": "A. Atta"
+        },
+        "related_player": null,
+        "text": "Attempt saved. A. Atta (Udinese), left-footed shot. xG 0.09.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "c5d7147cb99f6fc4",
+        "period": 1,
+        "minute": 27,
+        "added_time": null,
+        "second": null,
+        "type": "var",
+        "team": "away",
+        "player": {
+          "id": 2563,
+          "name": "N. Bertola"
+        },
+        "related_player": null,
+        "text": "VAR: no penalty for Udinese.",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "important": false
+      },
+      {
+        "id": "ed65458077618818",
+        "period": 1,
+        "minute": 29,
+        "added_time": null,
+        "second": null,
+        "type": "penalty_goal",
+        "team": "away",
+        "player": {
+          "id": 2572,
+          "name": "K. Davis"
+        },
+        "related_player": null,
+        "text": "Goal! Inter 1-1 Udinese. K. Davis (Udinese) converts the penalty.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": true
+      },
+      {
+        "id": "cb476441b4f3675c",
+        "period": 1,
+        "minute": 33,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 2570,
+          "name": "J. Zemura"
+        },
+        "related_player": null,
+        "text": "Attempt missed. J. Zemura (Udinese), left-footed shot from a free kick. xG 0.03.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "5d394c4dfe46ede8",
+        "period": 1,
+        "minute": 36,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1686,
+          "name": "F. Dimarco"
+        },
+        "related_player": null,
+        "text": "Attempt missed. F. Dimarco (Inter), right-footed shot from a throw-in. xG 0.03.",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "bcad861337808411",
+        "period": 1,
+        "minute": 38,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 2563,
+          "name": "N. Bertola"
+        },
+        "related_player": null,
+        "text": "Yellow card for N. Bertola (Udinese).",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "important": false
+      },
+      {
+        "id": "bd2f2421064d2d44",
+        "period": 1,
+        "minute": 40,
+        "added_time": null,
+        "second": null,
+        "type": "goal",
+        "team": "away",
+        "player": {
+          "id": 2569,
+          "name": "A. Atta"
+        },
+        "related_player": {
+          "id": null,
+          "name": "K. Davis"
+        },
+        "text": "Goal! Inter 1-2 Udinese. A. Atta (Udinese) scores, assisted by K. Davis.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": true
+      },
+      {
+        "id": "ffddcfd30f870d8a",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "2 minutes of added time.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "8f22f83fcdb42d35",
+        "period": 1,
+        "minute": 45,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Half-time. Inter 1-2 Udinese.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "f4fc89adb0ae903e",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "period_start",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "The second half is under way.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "75ff1773d8023d28",
+        "period": 2,
+        "minute": 46,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2563,
+          "name": "N. Bertola"
+        },
+        "related_player": {
+          "id": 2581,
+          "name": "S. Goglichidze"
+        },
+        "text": "Substitution, Udinese: S. Goglichidze comes on for N. Bertola.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "d82d8649887e3b96",
+        "period": 2,
+        "minute": 49,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1688,
+          "name": "M. Thuram"
+        },
+        "related_player": null,
+        "text": "Attempt missed. M. Thuram (Inter), header. xG 0.14.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "e3582f8b88e6e128",
+        "period": 2,
+        "minute": 52,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "away",
+        "player": {
+          "id": 2572,
+          "name": "K. Davis"
+        },
+        "related_player": null,
+        "text": "Attempt saved. K. Davis (Udinese), right-footed shot. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "187ff8830145b314",
+        "period": 2,
+        "minute": 55,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1684,
+          "name": "H. Çalhanoğlu"
+        },
+        "related_player": null,
+        "text": "Attempt missed. H. Çalhanoğlu (Inter), right-footed shot. xG 0.04.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "05c3e80b654dd826",
+        "period": 2,
+        "minute": 57,
+        "added_time": null,
+        "second": null,
+        "type": "var",
+        "team": "home",
+        "player": {
+          "id": 1686,
+          "name": "F. Dimarco"
+        },
+        "related_player": null,
+        "text": "VAR check complete: the goal for Inter stands.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "72f70ab4a0cca535",
+        "period": 2,
+        "minute": 61,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 2572,
+          "name": "K. Davis"
+        },
+        "related_player": null,
+        "text": "Attempt missed. K. Davis (Udinese), right-footed shot on the counter. xG 0.13.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "d15f9e226351a816",
+        "period": 2,
+        "minute": 63,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2587,
+          "name": "V. Bayo"
+        },
+        "related_player": {
+          "id": 2574,
+          "name": "A. Buksa"
+        },
+        "text": "Substitution, Udinese: A. Buksa comes on for V. Bayo.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "a94e799429500d58",
+        "period": 2,
+        "minute": 63,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1685,
+          "name": "P. Sučić"
+        },
+        "related_player": {
+          "id": 1700,
+          "name": "H. Mkhitaryan"
+        },
+        "text": "Substitution, Inter: H. Mkhitaryan comes on for P. Sučić.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "414e13b0215a6291",
+        "period": 2,
+        "minute": 67,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "away",
+        "player": {
+          "id": 2565,
+          "name": "O. Solet"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. O. Solet (Udinese), right-footed shot from a set piece. xG 0.02.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "5ffc2e21445644ac",
+        "period": 2,
+        "minute": 68,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1684,
+          "name": "H. Çalhanoğlu"
+        },
+        "related_player": {
+          "id": 1691,
+          "name": "F. P. Esposito"
+        },
+        "text": "Substitution, Inter: F. P. Esposito comes on for H. Çalhanoğlu.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "5bed6736e24678ae",
+        "period": 2,
+        "minute": 69,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 1692,
+          "name": "Y. Bisseck"
+        },
+        "related_player": null,
+        "text": "Attempt saved. Y. Bisseck (Inter), left-footed shot from a throw-in. xG 0.10.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "8695a7407fd45aba",
+        "period": 2,
+        "minute": 69,
+        "added_time": null,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1686,
+          "name": "F. Dimarco"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. F. Dimarco (Inter), left-footed shot from a throw-in. xG 0.03.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "75dcbefd13d43b99",
+        "period": 2,
+        "minute": 70,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2572,
+          "name": "K. Davis"
+        },
+        "related_player": {
+          "id": 2573,
+          "name": "J. Ekkelenkamp"
+        },
+        "text": "Substitution, Udinese: J. Ekkelenkamp comes on for K. Davis.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "05cfa0e23b2a0fbb",
+        "period": 2,
+        "minute": 70,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2567,
+          "name": "J. Piotrowski"
+        },
+        "related_player": {
+          "id": 2577,
+          "name": "O. Zarraga"
+        },
+        "text": "Substitution, Udinese: O. Zarraga comes on for J. Piotrowski.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "c3c509f3cee70d1e",
+        "period": 2,
+        "minute": 72,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "away",
+        "player": {
+          "id": 2573,
+          "name": "J. Ekkelenkamp"
+        },
+        "related_player": null,
+        "text": "Attempt missed. J. Ekkelenkamp (Udinese), right-footed shot. xG 0.01.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "618613e0b6179363",
+        "period": 2,
+        "minute": 77,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 2579,
+          "name": "R. Sava"
+        },
+        "related_player": null,
+        "text": "Yellow card for R. Sava (Udinese).",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "b9f2b3e0cb33ace1",
+        "period": 2,
+        "minute": 78,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1686,
+          "name": "F. Dimarco"
+        },
+        "related_player": null,
+        "text": "Attempt missed. F. Dimarco (Inter), header. xG 0.04.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "bbe11ff41ffb46ae",
+        "period": 2,
+        "minute": 80,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "away",
+        "player": {
+          "id": 2575,
+          "name": "K. Ehizibue"
+        },
+        "related_player": {
+          "id": 2585,
+          "name": "R. Modesto"
+        },
+        "text": "Substitution, Udinese: R. Modesto comes on for K. Ehizibue.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "8dd668a99d56468f",
+        "period": 2,
+        "minute": 83,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1680,
+          "name": "F. Acerbi"
+        },
+        "related_player": {
+          "id": 3468,
+          "name": "A. Bonny"
+        },
+        "text": "Substitution, Inter: A. Bonny comes on for F. Acerbi.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "b296ad6e8cc64584",
+        "period": 2,
+        "minute": 83,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1686,
+          "name": "F. Dimarco"
+        },
+        "related_player": {
+          "id": 1693,
+          "name": "C. Augusto"
+        },
+        "text": "Substitution, Inter: C. Augusto comes on for F. Dimarco.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "a8d7ee42d93cde51",
+        "period": 2,
+        "minute": 83,
+        "added_time": null,
+        "second": null,
+        "type": "substitution",
+        "team": "home",
+        "player": {
+          "id": 1683,
+          "name": "N. Barella"
+        },
+        "related_player": {
+          "id": 1689,
+          "name": "P. Zieliński"
+        },
+        "text": "Substitution, Inter: P. Zieliński comes on for N. Barella.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "f514abc81fabc971",
+        "period": 2,
+        "minute": 88,
+        "added_time": null,
+        "second": null,
+        "type": "yellow_card",
+        "team": "home",
+        "player": {
+          "id": 1687,
+          "name": "L. Martínez"
+        },
+        "related_player": null,
+        "text": "Yellow card for L. Martínez (Inter).",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "2f91813f45d74250",
+        "period": 2,
+        "minute": 89,
+        "added_time": null,
+        "second": null,
+        "type": "shot_saved",
+        "team": "home",
+        "player": {
+          "id": 1688,
+          "name": "M. Thuram"
+        },
+        "related_player": null,
+        "text": "Attempt saved. M. Thuram (Inter), header from a corner. xG 0.12.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "b4a7b7c5ed0d8285",
+        "period": 2,
+        "minute": 89,
+        "added_time": null,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1693,
+          "name": "C. Augusto"
+        },
+        "related_player": null,
+        "text": "Attempt missed. C. Augusto (Inter), header from a corner. xG 0.06.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "d48cecdd027b4953",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "added_time",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "6 minutes of added time.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "9332a2aa4cef2161",
+        "period": 2,
+        "minute": 90,
+        "added_time": 3,
+        "second": null,
+        "type": "yellow_card",
+        "team": "away",
+        "player": {
+          "id": 2577,
+          "name": "O. Zarraga"
+        },
+        "related_player": null,
+        "text": "Yellow card for O. Zarraga (Udinese).",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "d6e16dba18c9b079",
+        "period": 2,
+        "minute": 90,
+        "added_time": 5,
+        "second": null,
+        "type": "shot_blocked",
+        "team": "home",
+        "player": {
+          "id": 1689,
+          "name": "P. Zieliński"
+        },
+        "related_player": null,
+        "text": "Attempt blocked. P. Zieliński (Inter), right-footed shot. xG 0.08.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "579738b6c5a2121b",
+        "period": 2,
+        "minute": 90,
+        "added_time": 5,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1689,
+          "name": "P. Zieliński"
+        },
+        "related_player": null,
+        "text": "Attempt missed. P. Zieliński (Inter), left-footed shot. xG 0.03.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "5525b7bcc4df61dd",
+        "period": 2,
+        "minute": 90,
+        "added_time": 6,
+        "second": null,
+        "type": "shot_missed",
+        "team": "home",
+        "player": {
+          "id": 1692,
+          "name": "Y. Bisseck"
+        },
+        "related_player": null,
+        "text": "Attempt missed. Y. Bisseck (Inter), header from a corner. xG 0.10.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": false
+      },
+      {
+        "id": "ca4c3daa465d6603",
+        "period": 2,
+        "minute": 90,
+        "added_time": null,
+        "second": null,
+        "type": "period_end",
+        "team": null,
+        "player": null,
+        "related_player": null,
+        "text": "Full-time. Inter 1-2 Udinese.",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "important": true
+      }
+    ]
+  },
+  "heatmaps": {
+    "event_id": 1089,
+    "count": 0,
+    "heatmaps": []
+  },
+  "availability": {
+    "event_id": 1089,
+    "status": "finished",
+    "lineup_status": "confirmed",
+    "available": {
+      "stats": true,
+      "lineups": true,
+      "incidents": true,
+      "shotmap": true,
+      "xg": true,
+      "momentum": true,
+      "average_positions": true,
+      "player_stats": true,
+      "prediction": false,
+      "broadcasts": false
+    },
+    "stat_keys": [
+      "accurate_passes",
+      "aerial_duels",
+      "ball_possession",
+      "big_chances",
+      "big_chances_missed",
+      "big_chances_scored",
+      "blocked_shots",
+      "clearances",
+      "corner_kicks",
+      "crosses",
+      "dispossessed",
+      "dribbles",
+      "duels",
+      "errors_lead_to_a_shot",
+      "expected_goals",
+      "final_third_entries",
+      "final_third_phase",
+      "fouled_in_final_third",
+      "fouls",
+      "free_kicks",
+      "goal_kicks",
+      "goalkeeper_saves",
+      "goals_prevented",
+      "ground_duels",
+      "hit_woodwork",
+      "interceptions",
+      "long_balls",
+      "offsides",
+      "pass_accuracy_pct",
+      "passes",
+      "recoveries",
+      "red_cards",
+      "shots_inside_box",
+      "shots_off_target",
+      "shots_on_target",
+      "shots_outside_box",
+      "tackles",
+      "tackles_won",
+      "throw_ins",
+      "total_saves",
+      "total_shots",
+      "total_tackles",
+      "touches_in_penalty_area",
+      "xg",
+      "yellow_cards"
+    ]
+  },
+  "route_status": {
+    "incidents": "http_ok",
+    "commentary": "http_ok",
+    "heatmaps": "http_ok",
+    "availability": "http_ok"
+  },
+  "event_detail": {
+    "id": 1089,
+    "league_id": 4,
+    "season_id": 358,
+    "home_team_id": 77,
+    "home_team": "Inter",
+    "away_team_id": 75,
+    "away_team": "Udinese",
+    "home_coach_id": 439,
+    "away_coach_id": 448,
+    "home_coach": {
+      "id": 439,
+      "name": "Cristian Chivu",
+      "short_name": "C. Chivu",
+      "country": "Romania",
+      "tactical_profile": "attacking",
+      "preferred_formation": "3-5-2",
+      "pressing_intensity": 0.454,
+      "defensive_line": "high",
+      "top_styles": [
+        "tiki_taka",
+        "ball_dominant"
+      ]
+    },
+    "away_coach": {
+      "id": 448,
+      "name": "Kosta Runjaic",
+      "short_name": "K. Runjaic",
+      "country": "Germany",
+      "tactical_profile": "balanced",
+      "preferred_formation": "3-4-2-1",
+      "pressing_intensity": 0.389,
+      "defensive_line": "mid",
+      "top_styles": [
+        "park_the_bus",
+        "low_block"
+      ]
+    },
+    "referee_id": 2384,
+    "venue_id": 63,
+    "event_date": "2025-08-31T18:45:00+00:00",
+    "status": "finished",
+    "replaced_by": null,
+    "round_number": 2,
+    "round_name": "",
+    "group_name": null,
+    "stage": "regular-season",
+    "stage_name": "Regular season",
+    "round_label": "Regular season · Matchday 2",
+    "period": "",
+    "current_minute": 96,
+    "period_started_at": null,
+    "home_score": 1,
+    "away_score": 2,
+    "home_score_ht": 1,
+    "away_score_ht": 2,
+    "penalty_shootout": null,
+    "extra_time_score": null,
+    "is_local_derby": false,
+    "is_neutral_ground": false,
+    "travel_distance_km": null,
+    "weather": {
+      "code": null,
+      "description": null,
+      "wind_speed": null,
+      "temperature_c": null
+    },
+    "pitch_condition": null,
+    "attendance": null,
+    "live_websocket": false,
+    "websocket_plus": false,
+    "highlights": [],
+    "has_xg": true,
+    "previous_leg_event_id": null
+  },
+  "websocket_plus": false,
+  "live_websocket": false,
+  "data_quality_note": "Incidents/commentary are event timelines. Heatmaps are player touch coordinates only. They must not be interpreted as pass or ball-recovery action coordinates."
+}
