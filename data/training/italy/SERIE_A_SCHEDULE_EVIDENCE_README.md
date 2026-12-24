@@ -30,15 +30,14 @@ This register indexes documentary sources discovered for the 1,140 archived Seri
 
 ### Batch 1 — 2023-24 rounds 5-19
 - Match rows audited against Lega Serie A Communicato Ufficiale n. 34, published 2023-09-06: 150.
-- Fixture-specific first detailed date/time found in CU 34: 146.
-- Four round-19 fixtures were explicitly left without date/time in CU 34 because of the Supercoppa Italiana; the bulletin says their dates/times would be communicated later. These four remain unresolved for first-programming date/time pending the later official publication.
+- Fixture-specific first detailed date/time now found for all 150 matches: 146 from CU 34 (2023-09-06) and the four CU 34 postponed/TBD fixtures from CU 113 (2023-12-06).
+- CU 113 explicitly partially rectifies CU 34 and supplies the complete round-19 schedule. It changes the date/time of six fixtures already listed in CU 34 and supplies the first detailed date/time for the other four.
 - Match-level file: `serie_a_schedule_validation/2023-24_rounds_05_19_first_official_programming.csv`.
 - Separate official amendment example: Inter-Torino (round 34), CU 220 dated 2024-04-23, changed from 2024-04-27 15:00 to 2024-04-28 12:30. Event file is explicitly partial: `serie_a_schedule_validation/2023-24_official_schedule_change_events_partial.csv`.
 - CU 71 (2023-10-09) is indexed as a competition-window amendment for rounds 19 and 21, not as a match-level date/time record.
 
 ### Certification limits
-- This batch certifies only the presence of the cited first detailed official schedule evidence for 146 fixtures; it does not establish that every subsequent change has been captured.
-- The four postponed round-19 fixtures still require their first fixture-specific official date/time publication to be traced.
+- This batch now has primary official first detailed date/time evidence for all 150 fixtures; it does not establish that every subsequent change across rounds 5-19 has been captured.
 - Last official schedule before kickoff has not yet been reconstructed for all 150 fixtures.
 - Actual observed kickoff has not been independently proven for this batch.
 - No training, Neon write, or deployment is authorized.
