@@ -29,7 +29,7 @@ def convert_season(rows: list[dict], season: str) -> list[dict]:
     for index, row in enumerate(rows, 1):
         if row.get("result_status") not in ("SOURCE_FT","RECOVERED_FROM_UPSTREAM_OPENFOOTBALL_TXT"):
             raise ValueError("unaccepted_result_status")
-        round_match=re.search(r"(\\d+)", str(row.get("round","")))
+        round_match=re.search(r"(\d+)", str(row.get("round","")))
         if not round_match: raise ValueError("round_number_missing")
         rnd=int(round_match.group(1))
         home, away = row["home_team"].strip(), row["away_team"].strip()
@@ -78,7 +78,7 @@ def main():
         if len(converted)!=380: raise ValueError(f"{season}:expected_380_matches_got_{len(converted)}")
         if len({r["event_id"] for r in converted})!=380: raise ValueError(f"{season}:duplicate_match")
         clubs={r["home_team_id"] for r in converted}|{r["away_team_id"] for r in converted}
-        rounds={int(re.search(r"(\\d+)",r["round"]).group(1)) for r in selected}
+        rounds={int(re.search(r"(\d+)",r["round"]).group(1)) for r in selected}
         if len(clubs)!=20 or rounds!=set(range(1,39)): raise ValueError(f"{season}:coverage_invalid")
         memory=build_season_character_memory(converted)
         memory["source"]={"dataset_path":str(args.input),"dataset_sha256":hashlib.sha256(raw).hexdigest(),
