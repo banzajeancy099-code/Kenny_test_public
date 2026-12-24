@@ -99,3 +99,12 @@ Le générateur reproductible est `scripts/build_kpe_tactical_roles.py` et le wo
 - Aucun odds/cote ni H2H.
 
 **Verdict :** la première couche de sous-rôles et de trajectoires tactiques est construite sur les trois saisons. Elle est exploitable pour l'exploration et le contrôle manuel, mais reste non certifiée et ne doit pas encore alimenter un entraînement prédictif.
+
+
+## Addendum — correction après recoupement externe
+
+La première version attribuait à tort une confiance haute à certains rôles de remplaçants. La revue a plafonné la confiance des rôles inférés des remplaçants à moyenne et séparé leur usage du rôle principal de saison. Les profils principaux et multi-rôles sont maintenant calculés à partir des titulaires confirmés uniquement : 890 rôles principaux, 392 profils multi-rôles, 321 échantillons faibles, 253 profils utilisés uniquement comme remplaçants, 544 sans minute et 3 non observés.
+
+Les 2 894 rôles de remplaçants à confiance faible restent non résolus au niveau du sous-rôle. Dix références officielles ont été enregistrées. Le rapport de référence est [la revue externe KPE](https://github.com/banzajeancy099-code/Kenny_test_public/blob/kte-training-engines-test/reports/kpe/serie_a_tactical_external_validation_2023_2026.md). Artefact de vérification : `kte-italy-kpe-tactical-roles-external-review` (run 51549925014).
+
+**Ce rapport initial est conservé comme historique ; pour les rôles saisonniers actuels, utiliser exclusivement les fichiers `starter_only` de la revue externe.**
