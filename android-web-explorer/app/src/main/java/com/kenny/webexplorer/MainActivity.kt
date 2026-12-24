@@ -20,6 +20,8 @@ class MainActivity : Activity() {
     private lateinit var web: WebView
     private lateinit var status: TextView
     private lateinit var urlInput: EditText
+    private lateinit var resumeButton: Button
+    private var currentUrl = ""
     private val visited = linkedSetOf<String>()
     private val queue = ArrayDeque<String>()
     private val files = java.util.Collections.synchronizedMap(linkedMapOf<String, ByteArray>())
@@ -35,6 +37,7 @@ class MainActivity : Activity() {
         urlInput = EditText(this).apply { hint = "https://exemple.com"; setSingleLine(true) }
         val start = Button(this).apply { text = "Démarrer l'exploration"; setOnClickListener { begin() } }
         val stop = Button(this).apply { text = "Arrêter et créer le ZIP"; setOnClickListener { running = false; exportZip() } }
+        resumeButton = Button(this).apply { text = "Reprendre après vérification humaine"; isEnabled = false; setOnClickListener { if (currentUrl.isNotBlank()) { running = true; isEnabled = false; capture(currentUrl) } } }
         status = TextView(this).apply { text = "Prêt — archivez uniquement les sites que vous êtes autorisé à explorer." }
         web = WebView(this).apply {
             settings.javaScriptEnabled = true
@@ -47,7 +50,7 @@ class MainActivity : Activity() {
                 }
             }
         }
-        root.addView(urlInput); root.addView(start); root.addView(stop); root.addView(status)
+        root.addView(urlInput); root.addView(start); root.addView(stop); root.addView(resumeButton); root.addView(status)
         root.addView(web, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f))
         setContentView(root)
     }
@@ -70,6 +73,7 @@ class MainActivity : Activity() {
         }
         val next = queue.removeFirst()
         if (!visited.add(next)) { loadNext(); return }
+        currentUrl = next
         web.loadUrl(next)
     }
 
@@ -78,7 +82,11 @@ class MainActivity : Activity() {
         val script = """(function(){
           const links=[...document.querySelectorAll('a[href]')].map(a=>a.href);
           const images=[...document.images].map(i=>i.currentSrc||i.src).filter(Boolean);
-          return JSON.stringify({title:document.title,text:document.body?document.body.innerText:'',html:'<!doctype html>'+document.documentElement.outerHTML,links,images});
+          const text=document.body?document.body.innerText:'';
+          const clues=['captcha','verify you are human','are you a robot','unusual traffic','security check'];
+          const title=(document.title||'').toLowerCase(), body=text.toLowerCase();
+          const captcha=clues.some(x=>title.includes(x)||body.includes(x));
+          return JSON.stringify({title:document.title,text,html:'<!doctype html>'+document.documentElement.outerHTML,links,images,captcha});
         })();"""
         web.evaluateJavascript(script) { encoded ->
             try {
@@ -86,6 +94,12 @@ class MainActivity : Activity() {
                 val data = JSONObject(payload)
                 val title = data.optString("title")
                 val text = data.optString("text")
+                if (data.optBoolean("captcha")) {
+                    running = false
+                    runOnUiThread { resumeButton.isEnabled = true; status.text = "Vérification humaine détectée. Résolvez-la dans cette page, puis appuyez sur Reprendre. Aucun contournement automatique." }
+                    return@evaluateJavascript
+                }
+                runOnUiThread { resumeButton.isEnabled = false }
                 files["pages/$n.txt"] = text.toByteArray(Charsets.UTF_8)
                 files["pages/$n.html"] = data.optString("html").toByteArray(Charsets.UTF_8)
                 files["pages/$n.json"] = JSONObject().put("url", url).put("title", title).toString(2).toByteArray()
@@ -116,7 +130,17 @@ class MainActivity : Activity() {
             conn.instanceFollowRedirects = true
             conn.setRequestProperty("User-Agent", "KennyWebExplorer/0.1")
             if (conn.responseCode == 200 && (conn.contentLengthLong in 0..8_000_000 || conn.contentLengthLong == -1L)) {
-                val bytes = conn.inputStream.use { it.readNBytes(8_000_001) }
+                val bytes = conn.inputStream.use { input ->
+                    val buffer = ByteArrayOutputStream()
+                    val chunk = ByteArray(8192)
+                    var total = 0
+                    while (total <= 8_000_000) {
+                        val count = input.read(chunk, 0, minOf(chunk.size, 8_000_001 - total))
+                        if (count < 0) break
+                        buffer.write(chunk, 0, count); total += count
+                    }
+                    buffer.toByteArray()
+                }
                 if (bytes.size <= 8_000_000) {
                     val ext = when (conn.contentType?.substringBefore(';')?.lowercase()) {
                         "image/png" -> "png"; "image/webp" -> "webp"; "image/gif" -> "gif"; "image/jpeg" -> "jpg"; else -> null
