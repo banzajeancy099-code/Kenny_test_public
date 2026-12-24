@@ -155,7 +155,8 @@ def unwrap_list(payload: Any, keys: tuple[str, ...]) -> list:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--output", default="data/raw/bzzoiro_event_level/italy_serie_a")
-    ap.add_argument("--max-events", type=int, default=None, help="Maximum NEW matches per season.")
+    ap.add_argument("--max-events", type=int, default=None, help="Maximum NEW matches in each selected season.")
+    ap.add_argument("--seasons", nargs="+", choices=[label for _, label in SEASONS], default=[label for _, label in SEASONS], help="Season(s) to collect; defaults to all configured seasons.")
     ap.add_argument("--dry-run", action="store_true", help="Resolve fixtures only; no event subresource calls.")
     ap.add_argument("--force", action="store_true", help="Re-fetch already saved match payloads.")
     args = ap.parse_args()
@@ -169,7 +170,7 @@ def main() -> int:
     root = Path(args.output)
     summary = {
         "status": "running", "provider": "Bzzoiro Football API v2",
-        "scope": "Italy Serie A 2023/24-2025/26",
+        "scope": "Italy Serie A " + ",".join(args.seasons),
         "read_only": True, "neon_writes": False, "training": False,
         "odds_requested": False, "h2h_requested": False,
         "coordinate_semantics": {
@@ -184,6 +185,8 @@ def main() -> int:
         summary["league_name"] = league_name
 
         for year, label in SEASONS:
+            if label not in args.seasons:
+                continue
             season = seasons.get(year)
             if not season:
                 summary["seasons"].append({"season": label, "status": "season_not_found"})
