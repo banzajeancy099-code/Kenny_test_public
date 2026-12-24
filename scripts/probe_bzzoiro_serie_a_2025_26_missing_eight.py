@@ -23,7 +23,10 @@ def main():
      with urllib.request.urlopen(req,timeout=60) as res: status=res.status; payload=json.loads(res.read().decode()); break
     except urllib.error.HTTPError as e:
      status=e.code; error=e.read().decode("utf-8","replace")[:200]
-     if status==429 or 500<=status<600: time.sleep(max(1,int(e.headers.get("Retry-After",min(60,2**(attempt+1))))); continue
+     if status==429 or 500<=status<600:
+      retry=e.headers.get("Retry-After")
+      time.sleep(max(1,int(retry)) if retry else min(60,2**(attempt+1)))
+      continue
      break
     except Exception as e:
      error=type(e).__name__; time.sleep(min(30,2**(attempt+1)))
