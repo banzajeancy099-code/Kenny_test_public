@@ -124,7 +124,7 @@ def main():
                   "retrospective_trajectories":True}
     }
     args.output_dir.mkdir(parents=True,exist_ok=True)
-    (args.output_dir/"kte_serie_a_three_season_descriptive_memory.json").write_text(json.dumps(output,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+    (args.output_dir/"kte_serie_a_three_season_descriptive_memory.json").write_text(json.dumps(output,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     report={"status":output["status"],"matches":output["coverage"]["total_matches"],
             "seasons":{k:{"matches":v["matches_processed"],"clubs":v["clubs_processed"],
                           "goals":v["championship_memory"]["season_profile"]["goals"]}
@@ -133,7 +133,7 @@ def main():
             "longitudinal_club_count":len(longitudinal),
             "cross_season_transitions":sum(len(x["transitions"]) for x in longitudinal),
             "safety":output["safety"]}
-    (args.output_dir/"kte_serie_a_three_season_report.json").write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+    (args.output_dir/"kte_serie_a_three_season_report.json").write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print(json.dumps(report,ensure_ascii=False,indent=2))
 
 if __name__=="__main__": main()
