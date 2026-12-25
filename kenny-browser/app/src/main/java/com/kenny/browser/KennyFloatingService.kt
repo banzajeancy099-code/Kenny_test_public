@@ -2,6 +2,8 @@ package com.kenny.browser
 
 import android.accessibilityservice.AccessibilityService
 import android.graphics.PixelFormat
+import android.content.res.ColorStateList
+import android.graphics.Color
 import android.os.Build
 import android.view.Gravity
 import android.view.WindowManager
@@ -20,7 +22,7 @@ class KennyFloatingService : AccessibilityService() {
             val service = active ?: return
             service.runOnMain {
                 service.progressActive = total > 0
-                service.floating?.text = "K"
+                service.floating?.text = if (total > 0) "K\\n$done/$total" else "K"
                 service.floating?.contentDescription = if (total > 0) "Collecte : $done/$total. Appuyer pour les commandes." else "Appuyer pour démarrer Kenny."
             }
         }
@@ -41,7 +43,9 @@ class KennyFloatingService : AccessibilityService() {
         manager = getSystemService(WINDOW_SERVICE) as WindowManager
         floating = Button(this).apply {
             text = "K"
-            textSize = 20f
+            textSize = 12f
+            setTextColor(Color.WHITE)
+            backgroundTintList = ColorStateList.valueOf(Color.rgb(25, 118, 210))
             contentDescription = "Kenny : démarrer l'archivage de la page"
             setOnClickListener {
                 if (progressActive) {
