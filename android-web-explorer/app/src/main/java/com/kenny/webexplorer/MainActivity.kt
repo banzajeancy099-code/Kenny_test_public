@@ -30,6 +30,9 @@ class MainActivity : Activity() {
     private var currentUrl = ""
     private val mainHandler = Handler(Looper.getMainLooper())
     private var waitingForHuman = false
+    private var challengeDetected = false
+    private var clearVerificationChecks = 0
+    private var pageCheckToken = 0
     private val visited = linkedSetOf<String>()
     private val queue = ArrayDeque<String>()
     private val files = java.util.Collections.synchronizedMap(linkedMapOf<String, ByteArray>())
@@ -45,7 +48,7 @@ class MainActivity : Activity() {
         urlInput = EditText(this).apply { hint = "https://exemple.com"; setSingleLine(true) }
         val start = Button(this).apply { text = "Démarrer l'exploration"; setOnClickListener { begin() } }
         val stop = Button(this).apply { text = "Arrêter et créer le ZIP"; setOnClickListener { running = false; waitingForHuman = false; exportZip() } }
-        resumeButton = Button(this).apply { text = "Reprendre après vérification humaine"; isEnabled = false; setOnClickListener { if (currentUrl.isNotBlank()) { waitingForHuman = false; running = true; isEnabled = false; capture(currentUrl) } } }
+        resumeButton = Button(this).apply { text = "Revérifier après intervention"; isEnabled = false; setOnClickListener { if (waitingForHuman) { clearVerificationChecks = 0; status.text = "Nouvelle vérification en cours…"; pollHumanVerification() } } }
         status = TextView(this).apply { text = "Prêt — archivez uniquement les sites que vous êtes autorisé à explorer." }
         web = WebView(this).apply {
             settings.javaScriptEnabled = true
@@ -54,7 +57,16 @@ class MainActivity : Activity() {
             settings.allowFileAccess = false
             webViewClient = object : WebViewClient() {
                 override fun onPageFinished(view: WebView?, url: String?) {
-                    if (running && url != null) capture(url)
+                    if (running && url != null) {
+                        currentUrl = url
+                        val token = ++pageCheckToken
+                        // Laisser les scripts de sécurité et les widgets CAPTCHA s'initialiser.
+                        mainHandler.postDelayed({
+                            if (running && token == pageCheckToken && currentUrl == url) {
+                                checkPageBeforeCapture(url, token)
+                            }
+                        }, 3500)
+                    }
                 }
             }
         }
@@ -135,32 +147,88 @@ class MainActivity : Activity() {
     }
 
 
-    // The user completes the challenge in the visible WebView. Resume only after
-    // the challenge disappears; this does not solve or bypass the access control.
+    // Detecte un vrai écran de défi sans considérer le simple mot "captcha"
+    // dans le contenu d'un site comme une preuve de blocage.
+    private fun checkPageBeforeCapture(url: String, token: Int) {
+        if (!running || isFinishing || token != pageCheckToken) return
+        val check = """(function(){
+          const title=(document.title||'').toLowerCase();
+          const body=(document.body?document.body.innerText:'').toLowerCase();
+          const selectors='#challenge-form,#cf-challenge-running,.cf-browser-verification,#challenge-stage,#cf-wrapper,iframe[src*="challenges.cloudflare.com"],input[name="cf-turnstile-response"],.cf-turnstile,form[action*="challenge"],script[src*="/cdn-cgi/challenge-platform/"]';
+          const node=!!document.querySelector(selectors);
+          const phrases=['verify you are human','are you a robot','unusual traffic','security check','checking your browser','just a moment','attention required'];
+          const blocked=node||phrases.some(x=>title.includes(x)||body.includes(x))||location.pathname.includes('/cdn-cgi/challenge-platform/');
+          return JSON.stringify({blocked,ready:document.readyState==='complete',length:body.length});
+        })();"""
+        web.evaluateJavascript(check) { value ->
+            if (!running || token != pageCheckToken) return@evaluateJavascript
+            val json = parseCheckResult(value)
+            if (json.optBoolean("blocked", true)) {
+                challengeDetected = true
+                waitingForHuman = true
+                running = false
+                clearVerificationChecks = 0
+                runOnUiThread {
+                    resumeButton.isEnabled = true
+                    status.text = "Vérification Cloudflare/CAPTCHA détectée. Résolvez-la dans la page ; l'application attendra une confirmation stable avant de reprendre."
+                }
+                pollHumanVerification()
+            } else if (json.optBoolean("ready", false) && json.optInt("length") > 30) {
+                clearVerificationChecks++
+                if (clearVerificationChecks >= 2) {
+                    clearVerificationChecks = 0
+                    capture(url)
+                } else {
+                    mainHandler.postDelayed({ checkPageBeforeCapture(url, token) }, 1800)
+                }
+            } else {
+                clearVerificationChecks = 0
+                mainHandler.postDelayed({ checkPageBeforeCapture(url, token) }, 1800)
+            }
+        }
+    }
+
+    private fun parseCheckResult(value: String?): JSONObject {
+        return runCatching {
+            val decoded = org.json.JSONTokener(value ?: "null").nextValue() as? String ?: "{}"
+            JSONObject(decoded)
+        }.getOrDefault(JSONObject())
+    }
+
+    // Après un défi, exiger quatre contrôles consécutifs sans challenge.
+    // Un simple texte de plus de 30 caractères ne suffit jamais à annoncer le succès.
     private fun pollHumanVerification() {
         if (!waitingForHuman || isFinishing) return
         mainHandler.postDelayed({
             if (!waitingForHuman || isFinishing) return@postDelayed
             val check = """(function(){
-              const t=((document.title||'')+' '+(document.body?document.body.innerText:'')).toLowerCase();
-              const selectors='#challenge-form,#cf-challenge-running,.cf-browser-verification,iframe[src*="challenges.cloudflare.com"],input[name="cf-turnstile-response"]';
+              const title=(document.title||'').toLowerCase();
+              const body=(document.body?document.body.innerText:'').toLowerCase();
+              const selectors='#challenge-form,#cf-challenge-running,.cf-browser-verification,#challenge-stage,#cf-wrapper,iframe[src*="challenges.cloudflare.com"],input[name="cf-turnstile-response"],.cf-turnstile,form[action*="challenge"],script[src*="/cdn-cgi/challenge-platform/"]';
               const node=!!document.querySelector(selectors);
-              const words=['captcha','verify you are human','are you a robot','unusual traffic','security check','checking your browser','just a moment','attention required'];
-              return JSON.stringify({blocked:node||words.some(x=>t.includes(x)),length:document.body?document.body.innerText.length:0});
+              const phrases=['verify you are human','are you a robot','unusual traffic','security check','checking your browser','just a moment','attention required'];
+              const blocked=node||phrases.some(x=>title.includes(x)||body.includes(x))||location.pathname.includes('/cdn-cgi/challenge-platform/');
+              return JSON.stringify({blocked,ready:document.readyState==='complete',length:body.length});
             })();"""
             web.evaluateJavascript(check) { value ->
-                val json = runCatching {
-                    val decoded = org.json.JSONTokener(value).nextValue() as? String ?: "{}"
-                    JSONObject(decoded)
-                }.getOrDefault(JSONObject())
-                if (!json.optBoolean("blocked", true) && json.optInt("length") > 30) {
-                    waitingForHuman = false
-                    running = true
-                    resumeButton.isEnabled = false
-                    status.text = "Vérification terminée. Reprise automatique de l'exploration…"
-                    capture(currentUrl)
-                } else {
+                if (!waitingForHuman || isFinishing) return@evaluateJavascript
+                val json = parseCheckResult(value)
+                if (json.optBoolean("blocked", true) || !json.optBoolean("ready", false) || json.optInt("length") <= 30) {
+                    clearVerificationChecks = 0
                     pollHumanVerification()
+                } else {
+                    clearVerificationChecks++
+                    if (clearVerificationChecks >= 4) {
+                        waitingForHuman = false
+                        challengeDetected = false
+                        clearVerificationChecks = 0
+                        running = true
+                        resumeButton.isEnabled = false
+                        status.text = "Accès confirmé après plusieurs contrôles. Reprise de l'exploration…"
+                        capture(currentUrl)
+                    } else {
+                        pollHumanVerification()
+                    }
                 }
             }
         }, 2500)
