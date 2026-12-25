@@ -66,7 +66,7 @@ class MainActivity : Activity() {
         urlInput = EditText(this).apply { hint = "https://exemple.com"; setSingleLine(true) }
         val start = Button(this).apply { text = "Démarrer l'exploration"; setOnClickListener { begin() } }
         val stop = Button(this).apply { text = "Arrêter et créer le ZIP"; setOnClickListener { running = false; waitingForHuman = false; exportZip() } }
-        resumeButton = Button(this).apply { text = "Revérifier après intervention"; isEnabled = false; setOnClickListener { if (waitingForHuman) { clearVerificationChecks = 0; status.text = "Nouvelle vérification en cours…"; pollHumanVerification() } } }
+        resumeButton = Button(this).apply { text = "J'ai résolu le contrôle — vérifier"; isEnabled = false; setOnClickListener { if (waitingForHuman) { clearVerificationChecks = 0; status.text = "Nouvelle vérification en cours…"; pollHumanVerification() } } }
         status = TextView(this).apply { text = "Prêt — archivez uniquement les sites que vous êtes autorisé à explorer." }
         web = WebView(this).apply {
             settings.javaScriptEnabled = true
@@ -347,12 +347,12 @@ class MainActivity : Activity() {
         }
         runOnUiThread {
             resumeButton.isEnabled = true
-            status.text = "Vérification nécessaire ou accès non confirmé. Résolvez le contrôle dans cette fenêtre Kenny. $cookieDiagnostic Aucune page n'est enregistrée pendant le doute."
+            status.text = "Vérification nécessaire ou accès non confirmé. Résous le contrôle manuellement dans cette fenêtre Kenny, puis appuie sur « J'ai résolu le contrôle — vérifier ». Kenny ne clique pas sur le CAPTCHA et ne reprend pas tout seul. $cookieDiagnostic Aucune page n'est enregistrée pendant le doute."
             showStatusNotification("Vérification requise", "Collecte en pause. $cookieDiagnostic", false)
         }
-        // Pas de reload automatique : Cloudflare poursuit normalement la navigation
-        // après validation. Le WebView conserve son propre magasin de cookies.
-        pollHumanVerification()
+        // Aucun clic, reload ni contrôle automatique après la mise en pause.
+        // L’utilisateur doit résoudre le contrôle dans ce WebView puis appuyer
+        // explicitement sur le bouton pour lancer la vérification d’accès.
     }
 
     private fun checkPageBeforeCapture(url: String, token: Int) {
