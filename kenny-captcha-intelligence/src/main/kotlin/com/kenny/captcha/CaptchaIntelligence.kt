@@ -52,7 +52,7 @@ private interface ProviderDetector {
 private object Patterns {
     val challengePhrases = listOf(
         Regex("just a moment|attention required|checking your browser|checking if the site connection is secure", RegexOption.IGNORE_CASE),
-        Regex("verify(ing)? (that )?you are human|human verification|security verification|security check", RegexOption.IGNORE_CASE),
+        Regex("verify(ing)? (that )?you are human|human verification|security verification required|complete (the )?security verification|security check", RegexOption.IGNORE_CASE),
         Regex("complete (the )?(security )?check|one more step|additional verification|browser verification", RegexOption.IGNORE_CASE),
         Regex("vérification (de sécurité|humaine)|contrôle de sécurité|prouvez que vous êtes humain", RegexOption.IGNORE_CASE),
         Regex("verificación de seguridad|comprueba que eres humano|sicherheitsüberprüfung", RegexOption.IGNORE_CASE)
@@ -195,8 +195,8 @@ class CaptchaDecisionEngine(
         // Ambiguity always blocks archiving. Passive widget markup is not labelled an active challenge.
         val state = when {
             active -> PageState.CAPTCHA_ACTIVE
-            suspected -> PageState.VERIFICATION_SUSPECTED
             login -> PageState.LOGIN_REQUIRED
+            suspected -> PageState.VERIFICATION_SUSPECTED
             dashboardProof -> PageState.AUTHENTICATED_DASHBOARD
             signals.any { it.provider == Provider.CLOUDFLARE &&
                 it.evidence.contains("cf_clearance_cookie_name_present") } ->
