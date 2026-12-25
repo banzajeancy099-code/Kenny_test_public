@@ -29,5 +29,7 @@ jobs:
         run: gradle -p kenny-captcha-intelligence run
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
       - name: Build Kenny Browser with integrated CAPTCHA engine
         run: gradle -p kenny-browser :app:assembleDebug
