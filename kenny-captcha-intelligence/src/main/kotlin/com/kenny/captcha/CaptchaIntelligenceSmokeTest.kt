@@ -1,41 +1,99 @@
 package com.kenny.captcha
 
-fun main() {
-    val engine = CaptchaDecisionEngine()
+private fun expectState(name: String, expected: PageState, page: PageSnapshot) {
+    val result = CaptchaDecisionEngine().analyze(page)
+    check(result.state == expected) {
+        "$name: expected $expected but got ${result.state}; reasons=${result.reasons}"
+    }
+    if (expected != PageState.AUTHENTICATED_DASHBOARD) {
+        check(!result.archiveAuthorized) { "$name must never authorize archiving" }
+    }
+}
 
-    val cloudflareChallenge = engine.analyze(PageSnapshot(
+fun main() {
+    // Real challenge indicators: visible challenge is active.
+    expectState("Cloudflare challenge URL", PageState.CAPTCHA_ACTIVE, PageSnapshot(
         url = "https://example.com/cdn-cgi/challenge-platform/",
         visibleText = "Just a moment, checking your browser",
         html = "<form id='challenge-form'></form>"
     ))
-    check(cloudflareChallenge.state == PageState.CAPTCHA_ACTIVE)
-    check(!cloudflareChallenge.archiveAuthorized)
+    expectState("Visible Turnstile", PageState.CAPTCHA_ACTIVE, PageSnapshot(
+        url = "https://example.com/login",
+        html = "<div class='cf-turnstile'></div>",
+        visibleMarkers = setOf("turnstile")
+    ))
+    expectState("Visible reCAPTCHA", PageState.CAPTCHA_ACTIVE, PageSnapshot(
+        url = "https://example.com/login",
+        html = "<div class='g-recaptcha'></div>",
+        visibleMarkers = setOf("recaptcha")
+    ))
+    expectState("Visible hCaptcha", PageState.CAPTCHA_ACTIVE, PageSnapshot(
+        url = "https://example.com/login",
+        html = "<div class='h-captcha'></div>",
+        visibleMarkers = setOf("hcaptcha")
+    ))
+    expectState("OCR challenge", PageState.CAPTCHA_ACTIVE, PageSnapshot(
+        url = "https://example.com/",
+        ocrText = "Please verify that you are human"
+    ))
 
-    val clearanceOnly = engine.analyze(PageSnapshot(
+    // Hidden/embedded widgets are only suspicion, not proof of an active challenge.
+    expectState("Invisible Turnstile markup", PageState.VERIFICATION_SUSPECTED, PageSnapshot(
+        url = "https://example.com/",
+        visibleText = "Welcome",
+        html = "<div class='cf-turnstile' style='display:none'></div>"
+    ))
+    expectState("Invisible reCAPTCHA markup", PageState.VERIFICATION_SUSPECTED, PageSnapshot(
+        url = "https://example.com/",
+        visibleText = "Welcome",
+        html = "<div class='g-recaptcha' style='display:none'></div>"
+    ))
+    expectState("Invisible hCaptcha markup", PageState.VERIFICATION_SUSPECTED, PageSnapshot(
+        url = "https://example.com/",
+        visibleText = "Welcome",
+        html = "<div class='h-captcha' style='display:none'></div>"
+    ))
+
+    // Cookie names are diagnostics only, never proof of authentication.
+    expectState("cf_clearance only", PageState.VERIFICATION_PASSED_PAGE_NOT_AUTHENTICATED, PageSnapshot(
         url = "https://dashboard.api-football.com/",
         visibleText = "Welcome",
         cookieNames = setOf("cf_clearance"),
         stableForRequiredWindow = true
     ))
-    check(clearanceOnly.state == PageState.VERIFICATION_PASSED_PAGE_NOT_AUTHENTICATED)
-    check(!clearanceOnly.archiveAuthorized)
 
-    val recaptcha = engine.analyze(PageSnapshot(
-        url = "https://example.com/login",
-        html = "<div class='g-recaptcha'></div>"
+    // Common false positives and authentication edge cases.
+    expectState("Ordinary security-policy text", PageState.NORMAL_PAGE, PageSnapshot(
+        url = "https://example.com/security",
+        title = "Security and privacy",
+        visibleText = "Read our security verification policy and account settings."
     ))
-    check(recaptcha.state == PageState.CAPTCHA_ACTIVE)
-    check(!recaptcha.archiveAuthorized)
-
-    val login = engine.analyze(PageSnapshot(
+    expectState("Login form with hidden captcha widget", PageState.VERIFICATION_SUSPECTED, PageSnapshot(
+        url = "https://example.com/login",
+        visibleText = "Sign in",
+        html = "<div class='g-recaptcha' style='display:none'></div>",
+        hasLoginForm = true
+    ))
+    expectState("Login required", PageState.LOGIN_REQUIRED, PageSnapshot(
         url = "https://dashboard.api-football.com/",
+        visibleText = "Sign in",
         hasLoginForm = true,
         stableForRequiredWindow = true
     ))
-    check(login.state == PageState.LOGIN_REQUIRED)
-    check(!login.archiveAuthorized)
+    expectState("Unstable dashboard", PageState.VERIFICATION_PASSED_PAGE_NOT_AUTHENTICATED, PageSnapshot(
+        url = "https://dashboard.api-football.com/",
+        visibleText = "Account overview",
+        hasAuthenticatedAccountMarker = true,
+        stableForRequiredWindow = false
+    ))
+    expectState("Authenticated marker on wrong host", PageState.NORMAL_PAGE, PageSnapshot(
+        url = "https://example.com/",
+        visibleText = "Account overview",
+        hasAuthenticatedAccountMarker = true,
+        stableForRequiredWindow = true
+    ))
 
-    val authenticated = engine.analyze(PageSnapshot(
+    val authenticated = CaptchaDecisionEngine().analyze(PageSnapshot(
         url = "https://dashboard.api-football.com/",
         visibleText = "Account overview",
         stableForRequiredWindow = true,
@@ -44,5 +102,6 @@ fun main() {
     check(authenticated.state == PageState.AUTHENTICATED_DASHBOARD)
     check(authenticated.archiveAuthorized)
 
-    println("Kenny CAPTCHA Intelligence smoke tests: PASS")
+    expectState("Empty snapshot", PageState.INDETERMINATE, PageSnapshot(url = ""))
+    println("Kenny CAPTCHA Intelligence expanded regression tests: PASS (15 scenarios)")
 }
