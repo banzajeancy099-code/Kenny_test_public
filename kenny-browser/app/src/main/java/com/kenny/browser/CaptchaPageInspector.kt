@@ -63,8 +63,8 @@ internal class CaptchaPageInspector {
           const loginForm=[...document.forms].some(f=>visible(f)&&(/login|signin|auth/i.test((f.action||'')+' '+(f.id||'')+' '+(f.className||''))||!!f.querySelector('input[type="password"]')));
           const loginControl=[...document.querySelectorAll('a,button,[role="button"]')].some(e=>visible(e)&&/^(sign in|log in|login|se connecter|connexion)$/i.test((e.innerText||e.getAttribute('aria-label')||'').trim()));
           const login=passwordField||loginForm||(loginControl&&!/\b(log out|logout|sign out|déconnexion)\b/i.test(text));
-          const logout=[...document.querySelectorAll('a,button,[role="button"]')].some(e=>/log out|logout|sign out|déconnexion/i.test((e.innerText||e.getAttribute('aria-label')||'')));
-          const accountMarker=logout||!!document.querySelector('[data-user-id],[data-account-id],[aria-label*="account menu" i]');
+          const logout=[...document.querySelectorAll('a,button,[role="button"]')].some(e=>visible(e)&&/log out|logout|sign out|déconnexion/i.test((e.innerText||e.getAttribute('aria-label')||'')));
+          const accountMarker=logout||[...document.querySelectorAll('[data-user-id],[data-account-id],[aria-label*="account menu" i]')].some(visible);
           const links=[...document.querySelectorAll('a[href]')].map(a=>a.href).filter(Boolean);
           return JSON.stringify({url:location.href,title:title,text:text,html:'<!doctype html>'+document.documentElement.outerHTML,
             links:links,visibleMarkers:markers,login:login,accountMarker:accountMarker,
@@ -81,7 +81,7 @@ internal class CaptchaPageInspector {
             val markers = (0 until markersJson.length()).map { markersJson.optString(it) }.toSet()
             val cookieNames = CookieManager.getInstance().getCookie(url).orEmpty()
                 .split(';').mapNotNull { it.trim().substringBefore('=').takeIf(String::isNotBlank) }.toSet()
-            val fingerprint = url + "|" + title + "|" + text.hashCode() + "|" + html.hashCode()
+            val fingerprint = listOf(url, title, text.length, markers.sorted().joinToString(","), data.optBoolean("login"), data.optBoolean("accountMarker")).joinToString("|")
             val now = System.currentTimeMillis()
             if (fingerprint != lastFingerprint) {
                 lastFingerprint = fingerprint
