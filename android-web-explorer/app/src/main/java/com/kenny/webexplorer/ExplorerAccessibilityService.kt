@@ -23,12 +23,14 @@ class ExplorerAccessibilityService : AccessibilityService() {
         fun updateFloatingProgress(done: Int, total: Int) {
             val service = activeService ?: return
             Handler(Looper.getMainLooper()).post {
-                service.floating?.text = if (total > 0) "KENNY\\n$done/$total" else "KENNY\\nPRÊT"
+                service.showingProgress = total > 0
+                service.floating?.text = if (total > 0) "KENNY\n$done/$total" else "KENNY\nPRÊT"
             }
         }
     }
     private var manager: WindowManager? = null
     private var floating: Button? = null
+    @Volatile private var showingProgress = false
     @Volatile private var currentChromeUrl: String = ""
 
     override fun onServiceConnected() {
@@ -52,7 +54,7 @@ class ExplorerAccessibilityService : AccessibilityService() {
         val found = findChromeAddress(root)
         if (found.isNotBlank()) {
             currentChromeUrl = found
-            floating?.text = "KENNY\nPAGE OK"
+            if (!showingProgress) floating?.text = "KENNY\nPAGE OK"
         }
     }
 
