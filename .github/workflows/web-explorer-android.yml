@@ -2,7 +2,7 @@ name: Build Android APK
 on:
   push:
     branches: [web-explorer-android]
-    paths: ['android-web-explorer/**', '.github/workflows/web-explorer-android.yml']
+    paths: ['android-web-explorer/**', 'kenny-browser/**', '.github/workflows/web-explorer-android.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -25,4 +25,12 @@ jobs:
         with:
           name: kenny-web-explorer-debug-apk
           path: android-web-explorer/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+      - name: Build standalone Kenny Browser
+        working-directory: kenny-browser
+        run: gradle :app:assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kenny-browser-debug-apk
+          path: kenny-browser/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
