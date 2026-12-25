@@ -420,6 +420,8 @@ class BrowserActivity : Activity() {
         capturePages.clear()
         captureAssets.clear()
         captureQueue.add(normalizeCaptureUrl(startUrl))
+        // Ferme explicitement toute autorisation JS héritée avant le premier contrôle.
+        web.evaluateJavascript("window.__kennyArchiveStartAssets=false;window.__kennyArchiveSessionVerified=false;window.__kennyArchiveAssetsReady=false;window.__kennyArchiveAssetsLoading=false;window.__kennyArchiveAssets=[];", null)
         KennyFloatingService.updateProgress(0, capturePageLimit)
         Toast.makeText(this, "Kenny attend la validation du site. Aucun téléchargement ne commence avant confirmation de l'accès réel.", Toast.LENGTH_LONG).show()
         inspectCapturePage(startUrl)
@@ -445,8 +447,10 @@ class BrowserActivity : Activity() {
       const title=(document.title||'').trim();
       const lower=body.toLowerCase();
       const visible=e=>{if(!e)return false;const s=getComputedStyle(e),r=e.getBoundingClientRect();return s.display!=='none'&&s.visibility!=='hidden'&&Number(s.opacity||1)>0&&r.width>0&&r.height>0};
-      const selectors=['#challenge-form','#cf-challenge-running','.cf-browser-verification','#challenge-stage','#cf-wrapper','form[action*="challenge"]','[id*="captcha" i]','[class*="captcha" i]','.cf-turnstile','iframe[src*="challenges.cloudflare.com"]','iframe[title*="challenge" i]'];
-      const isBlocked=()=>selectors.some(q=>[...document.querySelectorAll(q)].some(visible))||/^(just a moment|attention required|security verification|checking your browser)/i.test(title)||/^(verify you are human|checking your browser|complete the security check)/i.test(lower.trim())||/\/cdn-cgi\/challenge-platform\//i.test(location.pathname);
+      const selectors=['#challenge-form','#cf-challenge-running','.cf-browser-verification','#challenge-stage','#cf-wrapper','form[action*="challenge"]','[id*="captcha" i]','[class*="captcha" i]','.cf-turnstile','iframe[src*="challenges.cloudflare.com"]','iframe[title*="challenge" i]','[data-sitekey]'];
+      const challengeText=/just a moment|attention required|security verification|checking your browser|checking if the site connection is secure|verify you are human|complete the security check|performing security verification|un instant|vérification de sécurité|confirmez que vous êtes humain|vérifiez que vous êtes humain/i;
+      const challengeMarkup=/\/cdn-cgi\/challenge-platform\/|challenges\.cloudflare\.com\/turnstile|cf-chl-|turnstile\.api\.js/i.test(document.documentElement.outerHTML);
+      const isBlocked=()=>selectors.some(q=>[...document.querySelectorAll(q)].some(visible))||challengeText.test(title+' '+body)||challengeMarkup||/\/cdn-cgi\/challenge-platform\//i.test(location.pathname);
       const blocked=isBlocked();
       if(blocked){window.__kennyArchiveStartAssets=false;window.__kennyArchiveSessionVerified=false;}
       const pathDashboard=/(^|\/)(dashboard|dash|panel|console)(\/|$)/i.test(location.pathname);
@@ -509,10 +513,12 @@ class BrowserActivity : Activity() {
                 return@evaluateJavascript
             }
             if (!captureDashboardReady) {
-                // Le site peut revenir sur la page demandée sans utiliser une URL nommée Dashboard.
-                // On confirme donc l'accès réel par une page chargée, du contenu visible et deux
-                // contrôles successifs sur la même URL du site d'origine, sans challenge détecté.
-                val accessiblePage = ready &&
+                // L'utilisateur a demandé un retour explicite au Dashboard après le CAPTCHA.
+                // Aucune page générique du site ne peut lever cette barrière initiale.
+                // Initial gate is intentionally strict: only the site's authenticated Dashboard
+                // after the human challenge redirect can unlock any HTML/assets capture.
+                val accessiblePage = data.optBoolean("dashboard", false) &&
+                    ready &&
                     data.optInt("bodyLength", 0) >= 20 &&
                     data.optString("html").length > 30 &&
                     sameSite(observedUrl, "https://$captureOriginHost")
