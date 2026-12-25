@@ -30,6 +30,7 @@ data class PageSnapshot(
     val mainFrameLoadError: Boolean = false,
     val httpStatusCode: Int? = null,
     val redirectCount: Int = 0,
+    val navigationChangeCount: Int = 0,
     val resourceLoadErrorCount: Int = 0,
     val resourceHttpErrorCount: Int = 0
 )
@@ -240,6 +241,7 @@ class CaptchaDecisionEngine(
             if (login) add("login_form_present")
             if (page.mainFrameLoadError) add("main_frame_load_error")
             page.httpStatusCode?.takeIf { it >= 400 }?.let { add("main_frame_http_error_" + it) }
+            if (page.navigationChangeCount > 0) add("navigation_changes_" + page.navigationChangeCount)
             if (page.redirectCount > 0) add("navigation_redirects_" + page.redirectCount)
             if (page.resourceLoadErrorCount > 0) add("resource_load_errors_" + page.resourceLoadErrorCount)
             if (page.resourceHttpErrorCount > 0) add("resource_http_errors_" + page.resourceHttpErrorCount)
