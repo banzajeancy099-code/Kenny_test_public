@@ -63,6 +63,7 @@ class BrowserActivity : Activity() {
     private var captureMainFrameLoadError = false
     private var captureHttpStatusCode: Int? = null
     private var captureRedirectCount = 0
+    private var captureNavigationChangeCount = 0
     private var captureResourceLoadErrorCount = 0
     private var captureResourceHttpErrorCount = 0
     private var lastObservedNavigationUrl = ""
@@ -238,6 +239,7 @@ class BrowserActivity : Activity() {
         }
         newWeb.webViewClient = object : WebViewClient() {
             override fun shouldOverrideUrlLoading(view: WebView?, request: WebResourceRequest?): Boolean {
+                if (view === web && request?.isRedirect == true && captureActive) captureRedirectCount++
                 val uri=request?.url ?: return false
                 if (uri.scheme=="http" || uri.scheme=="https") return false
                 return try { startActivity(Intent(Intent.ACTION_VIEW,uri)); true } catch (_: Exception) { true }
@@ -247,7 +249,7 @@ class BrowserActivity : Activity() {
                     if (!url.isNullOrBlank()) {
                         address.setText(url)
                         if (captureActive) {
-                            if (lastObservedNavigationUrl.isNotBlank() && lastObservedNavigationUrl != url) captureRedirectCount++
+                            if (lastObservedNavigationUrl.isNotBlank() && lastObservedNavigationUrl != url) captureNavigationChangeCount++
                             lastObservedNavigationUrl = url
                             captureMainFrameLoadError = false
                             captureHttpStatusCode = null
@@ -464,6 +466,7 @@ class BrowserActivity : Activity() {
         captureMainFrameLoadError = false
         captureHttpStatusCode = null
         captureRedirectCount = 0
+        captureNavigationChangeCount = 0
         captureResourceLoadErrorCount = 0
         captureResourceHttpErrorCount = 0
         lastObservedNavigationUrl = startUrl
@@ -517,6 +520,7 @@ class BrowserActivity : Activity() {
             captureMainFrameLoadError,
             captureHttpStatusCode,
             captureRedirectCount,
+            captureNavigationChangeCount,
             captureResourceLoadErrorCount,
             captureResourceHttpErrorCount
         ) { inspection ->
@@ -714,7 +718,7 @@ class BrowserActivity : Activity() {
     private fun monitorCaptureDuringDownload(token: Int) {
         captureHandler.postDelayed({
             if (!captureActive || token != captureToken || captureDownloadThread?.isAlive != true) return@postDelayed
-            captchaInspector.inspect(web, captureMainFrameLoadError, captureHttpStatusCode, captureRedirectCount, captureResourceLoadErrorCount, captureResourceHttpErrorCount) { inspection ->
+            captchaInspector.inspect(web, captureMainFrameLoadError, captureHttpStatusCode, captureRedirectCount, captureNavigationChangeCount, captureResourceLoadErrorCount, captureResourceHttpErrorCount) { inspection ->
                 if (!captureActive || token != captureToken) return@inspect
                 val state = inspection.result.state
                 val blocked = state == com.kenny.captcha.PageState.CAPTCHA_ACTIVE ||
