@@ -22,7 +22,7 @@ class KennyFloatingService : AccessibilityService() {
             val service = active ?: return
             service.runOnMain {
                 service.progressActive = total > 0
-                service.floating?.text = if (total > 0) "K\\n$done/$total" else "K"
+                service.floating?.text = if (total > 0) "K\n$done/$total" else "K"
                 service.floating?.contentDescription = if (total > 0) "Collecte : $done/$total. Appuyer pour les commandes." else "Appuyer pour démarrer Kenny."
             }
         }
