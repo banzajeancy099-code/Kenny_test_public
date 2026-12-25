@@ -61,6 +61,11 @@ class BrowserActivity : Activity() {
     private var captureToken = 0
     private var capturePageLimit = 500
     private var captureOriginHost = ""
+    private val captchaInspector = CaptchaPageInspector()
+    private var captureMainFrameLoadError = false
+    private var captureHttpStatusCode: Int? = null
+    private var captureRedirectCount = 0
+    private var lastObservedNavigationUrl = ""
     private val captureQueue = ArrayDeque<String>()
     private val captureVisited = linkedSetOf<String>()
     private val capturePages = linkedMapOf<String, Pair<String, String>>()
@@ -236,7 +241,17 @@ class BrowserActivity : Activity() {
             }
             override fun onPageStarted(view: WebView?, url: String?, favicon: Bitmap?) {
                 if (view === web) {
-                    if (!url.isNullOrBlank()) address.setText(url)
+                    if (!url.isNullOrBlank()) {
+                        address.setText(url)
+                        if (captureActive) {
+                            if (lastObservedNavigationUrl.isNotBlank() && lastObservedNavigationUrl != url) captureRedirectCount++
+                            lastObservedNavigationUrl = url
+                            captureMainFrameLoadError = false
+                            captureHttpStatusCode = null
+                            captchaInspector.resetStability()
+                            web.evaluateJavascript("window.__kennyArchiveStartAssets=false;window.__kennyArchiveSessionVerified=false;", null)
+                        }
+                    }
                     progress.visibility=View.VISIBLE
                 }
             }
@@ -254,10 +269,18 @@ class BrowserActivity : Activity() {
                 if (view === web && captureActive && !url.isNullOrBlank()) inspectCapturePage(url)
             }
             override fun onReceivedError(view: WebView?, request: WebResourceRequest?, error: WebResourceError?) {
-                if(view === web && request?.isForMainFrame==true) Toast.makeText(this@BrowserActivity,"Erreur réseau : ${error?.description}",Toast.LENGTH_LONG).show()
+                if (view === web && request?.isForMainFrame == true) {
+                    captureMainFrameLoadError = true
+                    if (captureActive) captureHandler.post { inspectCapturePage(view.url ?: request.url.toString()) }
+                    Toast.makeText(this@BrowserActivity, "Erreur réseau : ${error?.description}", Toast.LENGTH_LONG).show()
+                }
             }
             override fun onReceivedHttpError(view: WebView?, request: WebResourceRequest?, response: WebResourceResponse?) {
-                if(view === web && request?.isForMainFrame==true && (response?.statusCode ?: 200)>=400) title.text="HTTP ${response?.statusCode} • ${response?.reasonPhrase}"
+                if (view === web && request?.isForMainFrame == true && (response?.statusCode ?: 200) >= 400) {
+                    captureHttpStatusCode = response?.statusCode
+                    title.text = "HTTP ${response?.statusCode} • ${response?.reasonPhrase}"
+                    if (captureActive) captureHandler.post { inspectCapturePage(view.url ?: request.url.toString()) }
+                }
             }
         }
         webViews.add(newWeb)
@@ -418,6 +441,11 @@ class BrowserActivity : Activity() {
         captureWaitStartedAt = System.currentTimeMillis()
         captureToken++
         captureOriginHost = parsed.host.lowercase().removePrefix("www.")
+        captureMainFrameLoadError = false
+        captureHttpStatusCode = null
+        captureRedirectCount = 0
+        lastObservedNavigationUrl = startUrl
+        captchaInspector.resetStability()
         captureQueue.clear()
         captureVisited.clear()
         capturePages.clear()
@@ -502,71 +530,83 @@ class BrowserActivity : Activity() {
     }
 
     private fun inspectCapturePage(url: String) {
-        if (!captureActive || isFinishing) return
+        if (!captureActive || isFinishing || !::web.isInitialized) return
         val token = captureToken
-        web.evaluateJavascript(captureInspectionScript()) { value ->
-            if (!captureActive || token != captureToken) return@evaluateJavascript
-            val raw = runCatching { JSONTokener(value ?: "null").nextValue() as? String ?: "{}" }.getOrDefault("{}")
-            val data = runCatching { JSONObject(raw) }.getOrDefault(JSONObject())
-            val observedUrl = data.optString("url", url)
-            val blocked = data.optBoolean("blocked", true)
-            val ready = data.optBoolean("ready", false)
+        captchaInspector.inspect(
+            web,
+            captureMainFrameLoadError,
+            captureHttpStatusCode,
+            captureRedirectCount
+        ) { inspection ->
+            if (!captureActive || token != captureToken) return@inspect
+            val observedUrl = inspection.url.ifBlank { url }
+            val state = inspection.result.state
+            val blocked = state == com.kenny.captcha.PageState.CAPTCHA_ACTIVE ||
+                state == com.kenny.captcha.PageState.VERIFICATION_SUSPECTED ||
+                state == com.kenny.captcha.PageState.LOGIN_REQUIRED ||
+                state == com.kenny.captcha.PageState.INDETERMINATE ||
+                captureMainFrameLoadError || (captureHttpStatusCode ?: 0) >= 400
+
             if (blocked) {
-                if (expireCaptureWaitIfNeeded(token)) return@evaluateJavascript
+                web.evaluateJavascript("window.__kennyArchiveStartAssets=false;window.__kennyArchiveSessionVerified=false;", null)
                 captureDashboardReady = false
                 captureStableChecks = 0
                 captureLastStableUrl = ""
-                if (!captureWaitingForHuman) Toast.makeText(this, "Vérification du site détectée. Résous-la manuellement ; Kenny attendra le retour au Dashboard.", Toast.LENGTH_LONG).show()
-                captureWaitingForHuman = true
-                captureHandler.postDelayed({ if (captureActive && token == captureToken) inspectCapturePage(web.url ?: observedUrl) }, 2500)
-                return@evaluateJavascript
-            }
-            if (!captureDashboardReady) {
-                // L'utilisateur a demandé un retour explicite au Dashboard après le CAPTCHA.
-                // Aucune page générique du site ne peut lever cette barrière initiale.
-                // Initial gate is intentionally strict: only the site's authenticated Dashboard
-                // after the human challenge redirect can unlock any HTML/assets capture.
-                val accessiblePage = data.optBoolean("dashboard", false) &&
-                    ready &&
-                    data.optInt("bodyLength", 0) >= 20 &&
-                    data.optString("html").length > 30 &&
-                    sameSite(observedUrl, "https://$captureOriginHost")
-                if (accessiblePage) {
-                    if (captureLastStableUrl == observedUrl) {
-                        captureStableChecks++
-                    } else {
-                        captureLastStableUrl = observedUrl
-                        captureStableChecks = 1
-                    }
-                    if (captureStableChecks < 2) {
-                        captureHandler.postDelayed({ if (captureActive && token == captureToken) inspectCapturePage(web.url ?: observedUrl) }, 1800)
-                        return@evaluateJavascript
-                    }
-                    captureDashboardReady = true
-                    captureWaitingForHuman = false
-                    captureStableChecks = 0
-                    captureLastStableUrl = ""
-                    Toast.makeText(this, "Accès au site confirmé. Kenny reprend l'archivage.", Toast.LENGTH_SHORT).show()
-                } else {
-                    if (expireCaptureWaitIfNeeded(token)) return@evaluateJavascript
-                    captureStableChecks = 0
-                    captureLastStableUrl = ""
-                    captureHandler.postDelayed({ if (captureActive && token == captureToken) inspectCapturePage(web.url ?: observedUrl) }, 2500)
-                    return@evaluateJavascript
+                if (expireCaptureWaitIfNeeded(token)) return@inspect
+                val message = when (state) {
+                    com.kenny.captcha.PageState.CAPTCHA_ACTIVE -> "CAPTCHA détecté par Kenny. Résous-le manuellement ; aucun téléchargement ne continue."
+                    com.kenny.captcha.PageState.VERIFICATION_SUSPECTED -> "Widget de vérification suspect. Kenny suspend l'archivage par précaution."
+                    com.kenny.captcha.PageState.LOGIN_REQUIRED -> "Connexion requise. Kenny attend une session authentifiée."
+                    else -> "Page instable ou erreur de chargement. Kenny suspend l'archivage."
                 }
+                if (!captureWaitingForHuman || state != com.kenny.captcha.PageState.CAPTCHA_ACTIVE) {
+                    Toast.makeText(this, message, Toast.LENGTH_LONG).show()
+                }
+                captureWaitingForHuman = true
+                captureHandler.postDelayed({ if (captureActive && token == captureToken) inspectCapturePage(web.url ?: observedUrl) }, 2200)
+                return@inspect
             }
-            // Le JavaScript n'a le droit de télécharger les ressources qu'après les contrôles Kotlin.
-            // Pour les pages suivantes, la session déjà vérifiée reste autorisée tant qu'aucun blocage n'est détecté.
-            web.evaluateJavascript("window.__kennyArchiveSessionVerified=true;window.__kennyArchiveStartAssets=true;", null)
-            if (!ready || data.optString("html").length < 30) {
-                if (expireCaptureWaitIfNeeded(token)) return@evaluateJavascript
-                captureHandler.postDelayed({ if (captureActive && token == captureToken) inspectCapturePage(web.url ?: observedUrl) }, 1800)
-                return@evaluateJavascript
+
+            if (!inspection.ready || inspection.html.length < 30) {
+                if (expireCaptureWaitIfNeeded(token)) return@inspect
+                captureHandler.postDelayed({ if (captureActive && token == captureToken) inspectCapturePage(web.url ?: observedUrl) }, 1500)
+                return@inspect
             }
+
+            if (!captureDashboardReady) {
+                val authenticatedDashboard = inspection.result.archiveAuthorized &&
+                    state == com.kenny.captcha.PageState.AUTHENTICATED_DASHBOARD &&
+                    sameSite(observedUrl, "https://$captureOriginHost")
+                if (!authenticatedDashboard) {
+                    if (expireCaptureWaitIfNeeded(token)) return@inspect
+                    captureHandler.postDelayed({ if (captureActive && token == captureToken) inspectCapturePage(web.url ?: observedUrl) }, 2200)
+                    return@inspect
+                }
+                captureDashboardReady = true
+                captureWaitingForHuman = false
+                Toast.makeText(this, "Dashboard authentifié confirmé par le moteur Kenny. Archivage autorisé.", Toast.LENGTH_LONG).show()
+            }
+
+            // For every page, require a stable rendered snapshot and no active/suspected challenge.
+            // A previously authenticated session may browse ordinary same-site pages, but a new
+            // login, challenge, error, or ambiguity revokes the session authorization above.
+            if (!inspection.result.archiveAuthorized && state != com.kenny.captcha.PageState.NORMAL_PAGE &&
+                state != com.kenny.captcha.PageState.VERIFICATION_PASSED_PAGE_NOT_AUTHENTICATED) {
+                captureHandler.postDelayed({ if (captureActive && token == captureToken) inspectCapturePage(web.url ?: observedUrl) }, 1500)
+                return@inspect
+            }
+            if (!sameSite(observedUrl, "https://$captureOriginHost")) {
+                web.evaluateJavascript("window.__kennyArchiveStartAssets=false;window.__kennyArchiveSessionVerified=false;", null)
+                captureDashboardReady = false
+                captureHandler.postDelayed({ if (captureActive && token == captureToken) inspectCapturePage(web.url ?: observedUrl) }, 2200)
+                return@inspect
+            }
+
             captureWaitingForHuman = false
+            web.evaluateJavascript("window.__kennyArchiveSessionVerified=true;window.__kennyArchiveStartAssets=true;", null)
             captureAndSaveResources(
-                observedUrl, data.optString("title", observedUrl),
-                data.optString("html"), data.optJSONArray("links") ?: JSONArray(), token
+                observedUrl, inspection.title.ifBlank { observedUrl },
+                inspection.html, inspection.links, token
             )
         }
     }
@@ -890,6 +930,7 @@ class BrowserActivity : Activity() {
     override fun onDestroy() {
         captureActive = false
         captureHandler.removeCallbacksAndMessages(null)
+        captchaInspector.close()
         runCatching { unregisterReceiver(captureReceiver) }
         webViews.toList().forEach { it.stopLoading(); it.destroy() }
         webViews.clear()
