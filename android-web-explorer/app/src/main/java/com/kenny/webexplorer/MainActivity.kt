@@ -140,8 +140,8 @@ class MainActivity : Activity() {
                     }
                 }
             }
-            web.settings.javaScriptCanOpenWindowsAutomatically = true
-            web.settings.setSupportMultipleWindows(true)
+            settings.javaScriptCanOpenWindowsAutomatically = true
+            settings.setSupportMultipleWindows(true)
         }
         web.webViewClient = explorerWebViewClient
         explorerWebChromeClient = object : WebChromeClient() {
