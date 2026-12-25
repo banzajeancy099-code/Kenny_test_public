@@ -73,6 +73,10 @@ class MainActivity : Activity() {
             settings.domStorageEnabled = true
             settings.loadsImagesAutomatically = true
             settings.allowFileAccess = false
+            // Garder les cookies de première et de troisième partie dans le même WebView.
+            // Certains contrôles Cloudflare/Turnstile s'appuient sur des ressources intégrées.
+            CookieManager.getInstance().setAcceptCookie(true)
+            CookieManager.getInstance().setAcceptThirdPartyCookies(this, true)
             webViewClient = object : WebViewClient() {
                 override fun onPageStarted(view: WebView?, url: String?, favicon: android.graphics.Bitmap?) {
                     if (url != null) {
@@ -85,6 +89,8 @@ class MainActivity : Activity() {
                 override fun onPageFinished(view: WebView?, url: String?) {
                     if (!running || view == null || url == null) return
                     currentUrl = url
+                    // Persister les cookies du WebView après chaque navigation terminée.
+                    CookieManager.getInstance().flush()
                     val token = pageCheckToken
                     // onPageFinished ne garantit pas que le DOM visible est à jour.
                     view.postVisualStateCallback(token.toLong(), object : WebView.VisualStateCallback() {
@@ -330,10 +336,19 @@ class MainActivity : Activity() {
         waitingForHuman = true
         challengeDetected = true
         clearVerificationChecks = 0
+        val clearancePresent = runCatching {
+            CookieManager.getInstance().getCookie(url).orEmpty()
+                .split(";").any { it.trim().substringBefore("=") == "cf_clearance" }
+        }.getOrDefault(false)
+        val cookieDiagnostic = if (clearancePresent) {
+            "Cookie cf_clearance détecté pour ce site."
+        } else {
+            "Cookie cf_clearance absent pour ce site (ou non utilisé par ce site)."
+        }
         runOnUiThread {
             resumeButton.isEnabled = true
-            status.text = "Vérification nécessaire ou accès non confirmé. Résolvez le contrôle dans cette fenêtre Kenny, puis attendez la reprise. Aucune page n'est enregistrée pendant le doute."
-            showStatusNotification("Vérification requise", "Collecte en pause. Terminez le contrôle dans Kenny.", false)
+            status.text = "Vérification nécessaire ou accès non confirmé. Résolvez le contrôle dans cette fenêtre Kenny. $cookieDiagnostic Aucune page n'est enregistrée pendant le doute."
+            showStatusNotification("Vérification requise", "Collecte en pause. $cookieDiagnostic", false)
         }
         // Pas de reload automatique : Cloudflare poursuit normalement la navigation
         // après validation. Le WebView conserve son propre magasin de cookies.
