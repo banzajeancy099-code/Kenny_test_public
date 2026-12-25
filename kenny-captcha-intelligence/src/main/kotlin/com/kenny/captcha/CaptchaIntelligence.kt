@@ -51,7 +51,7 @@ private interface ProviderDetector {
 
 private object Patterns {
     val challengePhrases = listOf(
-        Regex("just a moment|attention required|checking your browser|checking if the site connection is secure", RegexOption.IGNORE_CASE),
+        Regex("attention required|checking your browser|checking if the site connection is secure", RegexOption.IGNORE_CASE),
         Regex("verify(ing)? (that )?you are human|human verification|security verification required|complete (the )?security verification|security check", RegexOption.IGNORE_CASE),
         Regex("complete (the )?(security )?check|one more step|additional verification|browser verification", RegexOption.IGNORE_CASE),
         Regex("vérification (de sécurité|humaine)|contrôle de sécurité|prouvez que vous êtes humain", RegexOption.IGNORE_CASE),
@@ -72,7 +72,14 @@ private object CloudflareDetector : ProviderDetector {
         val evidence = mutableListOf<String>()
         val strongUrl = url.contains("/cdn-cgi/challenge-platform") || url.contains("/challenge/")
         val markup = listOf("cf-chl-", "challenges.cloudflare.com", "cf-browser-verification", "challenge-form").any(html::contains)
-        val visible = Patterns.hasChallengeText(text) && (html.contains("cloudflare") || url.contains("cloudflare"))
+        // "Just a moment" is common ordinary UI copy; accept it only with Cloudflare context.
+        val justAMomentWithCloudflareContext =
+            Regex("just a moment", RegexOption.IGNORE_CASE).containsMatchIn(text) &&
+                (html.contains("cloudflare") || url.contains("cloudflare") ||
+                    html.contains("cf-chl-") || url.contains("/cdn-cgi/challenge-platform"))
+        val visible = (Patterns.hasChallengeText(text) || justAMomentWithCloudflareContext) &&
+            (html.contains("cloudflare") || url.contains("cloudflare") ||
+                html.contains("cf-chl-") || url.contains("/cdn-cgi/challenge-platform"))
         if (strongUrl) evidence += "cloudflare_challenge_url"
         if (markup) evidence += "cloudflare_challenge_markup"
         if (visible) evidence += "cloudflare_challenge_language"
