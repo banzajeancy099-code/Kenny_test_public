@@ -223,6 +223,21 @@ fun main() {
         visibleText = "Select all the squares containing bicycles to continue."
     ))
 
+    expectState("Main-frame network error blocks authorization", PageState.INDETERMINATE, PageSnapshot(
+        url = "https://dashboard.api-football.com/",
+        visibleText = "Account overview",
+        stableForRequiredWindow = true,
+        hasAuthenticatedAccountMarker = true,
+        mainFrameLoadError = true
+    ))
+    expectState("HTTP error blocks authorization", PageState.INDETERMINATE, PageSnapshot(
+        url = "https://dashboard.api-football.com/",
+        visibleText = "Account overview",
+        stableForRequiredWindow = true,
+        hasAuthenticatedAccountMarker = true,
+        httpStatusCode = 503,
+        redirectCount = 2
+    ))
     expectState("Empty snapshot", PageState.INDETERMINATE, PageSnapshot(url = ""))
     println("Kenny CAPTCHA Intelligence provider and false-positive regression suite: PASS")
 }
