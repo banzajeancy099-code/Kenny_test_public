@@ -69,7 +69,7 @@ class MainActivity : Activity() {
         urlInput = EditText(this).apply { hint = "https://exemple.com"; setSingleLine(true) }
         val start = Button(this).apply { text = "Démarrer l'exploration"; setOnClickListener { begin() } }
         val stop = Button(this).apply { text = "Arrêter et créer le ZIP"; setOnClickListener { running = false; waitingForHuman = false; exportZip() } }
-        resumeButton = Button(this).apply { text = "J'ai résolu le contrôle — vérifier"; isEnabled = false; setOnClickListener { if (waitingForHuman) { clearVerificationChecks = 0; status.text = "Nouvelle vérification en cours…"; pollHumanVerification() } } }
+        resumeButton = Button(this).apply { text = "J'ai résolu le contrôle — vérifier"; isEnabled = false; setOnClickListener { if (waitingForHuman) { clearVerificationChecks = 0; verificationAttempts = 0; status.text = "Vérification manuelle de l’accès en cours…"; pollHumanVerification() } } }
         status = TextView(this).apply { text = "Prêt — archivez uniquement les sites que vous êtes autorisé à explorer." }
         web = WebView(this).apply {
             settings.javaScriptEnabled = true
