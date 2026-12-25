@@ -55,6 +55,7 @@ class BrowserActivity : Activity() {
     private var captureDashboardReady = false
     private var captureWaitingForHuman = false
     private var captureStableChecks = 0
+    private var captureLastStableUrl = ""
     private var captureToken = 0
     private var capturePageLimit = 500
     private var captureOriginHost = ""
@@ -308,9 +309,9 @@ class BrowserActivity : Activity() {
             return
         }
         val status = if (!captureDashboardReady) {
-            "Kenny attend encore que tu termines la vérification et arrives sur le Dashboard."
+            "Kenny attend la fin de la vérification et le retour à une page du site réellement accessible."
         } else {
-            "Pages enregistrées : ${capturePages.size}. Kenny peut continuer à explorer le site."
+            "Accès vérifié. Pages enregistrées : ${capturePages.size}. Kenny peut continuer l'archivage."
         }
         AlertDialog.Builder(this)
             .setTitle("Collecte Kenny")
@@ -385,6 +386,7 @@ class BrowserActivity : Activity() {
         captureDashboardReady = false
         captureWaitingForHuman = false
         captureStableChecks = 0
+        captureLastStableUrl = ""
         captureToken++
         captureOriginHost = parsed.host.lowercase().removePrefix("www.")
         captureQueue.clear()
@@ -393,7 +395,7 @@ class BrowserActivity : Activity() {
         captureAssets.clear()
         captureQueue.add(normalizeCaptureUrl(startUrl))
         KennyFloatingService.updateProgress(0, capturePageLimit)
-        Toast.makeText(this, "Kenny attend la validation du site et l'arrivée sur son Dashboard. Aucune page n'est archivée avant cela.", Toast.LENGTH_LONG).show()
+        Toast.makeText(this, "Kenny attend la validation du site. Aucun téléchargement ne commence avant confirmation de l'accès réel.", Toast.LENGTH_LONG).show()
         inspectCapturePage(startUrl)
     }
 
@@ -458,7 +460,7 @@ class BrowserActivity : Activity() {
           window.__kennyArchiveAssets=out;window.__kennyArchiveAssetsReady=true;window.__kennyArchiveAssetsLoading=false;
         })();
       }
-      return JSON.stringify({blocked:blocked,dashboard:dashboard,ready:document.readyState==='complete',assetsReady:!!window.__kennyArchiveAssetsReady,assets:window.__kennyArchiveAssets||[],url:location.href,title:title,html:'<!doctype html>'+document.documentElement.outerHTML,links:links});
+      return JSON.stringify({blocked:blocked,dashboard:dashboard,ready:document.readyState==='complete',bodyLength:(document.body?document.body.innerText.trim().length:0),assetsReady:!!window.__kennyArchiveAssetsReady,assets:window.__kennyArchiveAssets||[],url:location.href,title:title,html:'<!doctype html>'+document.documentElement.outerHTML,links:links});
     })()"""
 
     private fun inspectCapturePage(url: String) {
@@ -471,18 +473,30 @@ class BrowserActivity : Activity() {
             val observedUrl = data.optString("url", url)
             val blocked = data.optBoolean("blocked", true)
             val ready = data.optBoolean("ready", false)
-            val dashboard = data.optBoolean("dashboard", false)
             if (blocked) {
                 captureDashboardReady = false
                 captureStableChecks = 0
+                captureLastStableUrl = ""
                 if (!captureWaitingForHuman) Toast.makeText(this, "Vérification du site détectée. Résous-la manuellement ; Kenny attendra le retour au Dashboard.", Toast.LENGTH_LONG).show()
                 captureWaitingForHuman = true
                 captureHandler.postDelayed({ if (captureActive && token == captureToken) inspectCapturePage(web.url ?: observedUrl) }, 2500)
                 return@evaluateJavascript
             }
             if (!captureDashboardReady) {
-                if (ready && dashboard && data.optString("html").length > 30) {
-                    captureStableChecks++
+                // Le site peut revenir sur la page demandée sans utiliser une URL nommée Dashboard.
+                // On confirme donc l'accès réel par une page chargée, du contenu visible et deux
+                // contrôles successifs sur la même URL du site d'origine, sans challenge détecté.
+                val accessiblePage = ready &&
+                    data.optInt("bodyLength", 0) >= 20 &&
+                    data.optString("html").length > 30 &&
+                    sameSite(observedUrl, "https://$captureOriginHost")
+                if (accessiblePage) {
+                    if (captureLastStableUrl == observedUrl) {
+                        captureStableChecks++
+                    } else {
+                        captureLastStableUrl = observedUrl
+                        captureStableChecks = 1
+                    }
                     if (captureStableChecks < 2) {
                         captureHandler.postDelayed({ if (captureActive && token == captureToken) inspectCapturePage(web.url ?: observedUrl) }, 1800)
                         return@evaluateJavascript
@@ -490,9 +504,11 @@ class BrowserActivity : Activity() {
                     captureDashboardReady = true
                     captureWaitingForHuman = false
                     captureStableChecks = 0
-                    Toast.makeText(this, "Dashboard confirmé. Autorisation de l'archivage.", Toast.LENGTH_SHORT).show()
+                    captureLastStableUrl = ""
+                    Toast.makeText(this, "Accès au site confirmé. Kenny reprend l'archivage.", Toast.LENGTH_SHORT).show()
                 } else {
                     captureStableChecks = 0
+                    captureLastStableUrl = ""
                     captureHandler.postDelayed({ if (captureActive && token == captureToken) inspectCapturePage(web.url ?: observedUrl) }, 2500)
                     return@evaluateJavascript
                 }
