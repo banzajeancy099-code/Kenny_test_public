@@ -14,6 +14,7 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.os.Build
+import android.util.Log
 import android.os.Environment
 import android.content.ContentValues
 import android.provider.MediaStore
@@ -47,6 +48,8 @@ class MainActivity : Activity() {
     private var waitingForHuman = false
     private var challengeDetected = false
     private var clearVerificationChecks = 0
+    private var verificationAttempts = 0
+    private val maxVerificationAttempts = 12
     private var pageCheckToken = 0
     private var mainFrameHttpStatus: Int? = null
     private var capturedCount = 0
@@ -83,6 +86,7 @@ class MainActivity : Activity() {
                         currentUrl = url
                         mainFrameHttpStatus = null
                         pageCheckToken++
+                        Log.i("KennyNav", "PAGE_START url=$url token=$pageCheckToken running=$running waiting=$waitingForHuman")
                     }
                 }
 
@@ -215,7 +219,11 @@ class MainActivity : Activity() {
     }
 
     private fun loadNext() {
-        if (!running || queue.isEmpty() || capturedCount >= pageLimit) {
+        if (!running || waitingForHuman || challengeDetected) {
+            Log.w("KennyNav", "NAVIGATION_BLOCKED running=$running waiting=$waitingForHuman challenge=$challengeDetected url=$currentUrl")
+            return
+        }
+        if (queue.isEmpty() || capturedCount >= pageLimit) {
             running = false
             status.text = "Exploration arrêtée/terminée : ${capturedCount} pages enregistrées. Préparation du ZIP…"
             showStatusNotification("Collecte terminée", "${capturedCount} pages enregistrées • préparation du ZIP", false)
@@ -225,6 +233,7 @@ class MainActivity : Activity() {
         if (next in attempted || next in visited) { loadNext(); return }
         attempted.add(next)
         currentUrl = next
+        Log.i("KennyNav", "OPEN_LINK url=$next queueRemaining=${queue.size}")
         mainFrameHttpStatus = null
         web.loadUrl(next)
     }
@@ -245,7 +254,10 @@ class MainActivity : Activity() {
         '#challenge-form','#cf-challenge-running','.cf-browser-verification',
         '#challenge-stage','#cf-wrapper','#challenge-spinner',
         'form[action*="challenge"]',
-        '[id*="captcha" i]','[class*="captcha" i]'
+        '[id*="captcha" i]','[class*="captcha" i]',
+        '.cf-turnstile','[data-sitekey]',
+        'iframe[src*="challenges.cloudflare.com"]',
+        'iframe[title*="challenge" i]','iframe[title*="captcha" i]'
       ];
       const visibleBlocker=blockingSelectors.some(sel=>
         [...document.querySelectorAll(sel)].some(visible));
@@ -273,12 +285,21 @@ class MainActivity : Activity() {
     }
 
     private fun capture(url: String) {
+        if (!running || waitingForHuman || challengeDetected) {
+            Log.w("KennyNav", "CAPTURE_BLOCKED url=$url running=$running waiting=$waitingForHuman challenge=$challengeDetected")
+            return
+        }
         web.evaluateJavascript(pageInspectionScript()) { encoded ->
             try {
+                if (!running || waitingForHuman || challengeDetected) {
+                    Log.w("KennyNav", "CAPTURE_CALLBACK_IGNORED url=$url running=$running waiting=$waitingForHuman challenge=$challengeDetected")
+                    return@evaluateJavascript
+                }
                 val payload = org.json.JSONTokener(encoded).nextValue() as? String ?: ""
                 val data = JSONObject(payload)
                 val actualUrl = data.optString("url", url).ifBlank { url }
                 val mainStatus = mainFrameHttpStatus
+                Log.i("KennyNav", "PAGE_INSPECTION url=$actualUrl blocked=${data.optBoolean("blocked", true)} ready=${data.optBoolean("ready", false)} length=${data.optInt("length")} http=$mainStatus")
                 if (!isAllowedPageUrl(actualUrl) ||
                     data.optBoolean("blocked", true) ||
                     !data.optBoolean("ready", false) ||
@@ -336,6 +357,8 @@ class MainActivity : Activity() {
         waitingForHuman = true
         challengeDetected = true
         clearVerificationChecks = 0
+        verificationAttempts = 0
+        Log.w("KennyNav", "HUMAN_CHECK_REQUIRED url=$url")
         val clearancePresent = runCatching {
             CookieManager.getInstance().getCookie(url).orEmpty()
                 .split(";").any { it.trim().substringBefore("=") == "cf_clearance" }
@@ -392,6 +415,15 @@ class MainActivity : Activity() {
     // Après résolution humaine, attendre plusieurs états propres et un rendu stable.
     private fun pollHumanVerification() {
         if (!waitingForHuman || isFinishing) return
+        if (verificationAttempts >= maxVerificationAttempts) {
+            runOnUiThread {
+                resumeButton.isEnabled = true
+                status.text = "Vérification non concluante après plusieurs essais. Vérifie que la page cible est bien affichée, puis appuie à nouveau sur le bouton. Aucun succès automatique n'est déclaré."
+                showStatusNotification("Vérification non concluante", "La collecte reste en pause.", false)
+            }
+            Log.w("KennyNav", "VERIFY_LIMIT_REACHED url=$currentUrl")
+            return
+        }
         mainHandler.postDelayed({
             if (!waitingForHuman || isFinishing) return@postDelayed
             web.evaluateJavascript(pageInspectionScript()) { value ->
@@ -399,6 +431,8 @@ class MainActivity : Activity() {
                 val json = parseCheckResult(value)
                 val observedUrl = json.optString("url")
                 val statusCode = mainFrameHttpStatus
+                verificationAttempts++
+                Log.i("KennyNav", "MANUAL_RECHECK attempt=$verificationAttempts url=$observedUrl blocked=${json.optBoolean("blocked", true)} ready=${json.optBoolean("ready", false)} length=${json.optInt("length")} http=$statusCode")
                 val clean = isAllowedPageUrl(observedUrl) &&
                     !json.optBoolean("blocked", true) &&
                     json.optBoolean("ready", false) &&
@@ -416,7 +450,8 @@ class MainActivity : Activity() {
                         clearVerificationChecks = 0
                         running = true
                         resumeButton.isEnabled = false
-                        status.text = "Accès à la page confirmé dans Kenny. Contrôle final avant archivage…"
+                        status.text = "Page accessible et stable dans Kenny. Reprise de la collecte…"
+                        Log.i("KennyNav", "ACCESS_CONFIRMED_AFTER_USER_ACTION url=$observedUrl")
                         clearStatusNotification()
                         showStatusNotification("Accès confirmé", "La page cible est accessible ; archivage en cours.", true)
                         capture(observedUrl)
