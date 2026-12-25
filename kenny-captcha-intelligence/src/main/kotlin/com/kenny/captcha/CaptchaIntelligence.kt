@@ -162,8 +162,12 @@ private object UniversalSignalDetector : ProviderDetector {
         val html = page.html.lowercase()
         val evidence = mutableListOf<String>()
         val visiblePhrase = Patterns.hasChallengeText(text)
-        val visibleMarker = listOf("captcha", "verification", "challenge")
-            .any { Patterns.hasVisibleMarker(page, it) }
+        // Avoid treating generic account/email verification UI as a CAPTCHA.
+        // Only explicit challenge-family markers can activate the universal detector.
+        val visibleMarker = listOf(
+            "captcha", "challenge", "turnstile", "recaptcha", "hcaptcha",
+            "human verification", "human check"
+        ).any { Patterns.hasVisibleMarker(page, it) }
         val markupOnly = html.contains("captcha") && (html.contains("sitekey") || html.contains("challenge"))
         if (visiblePhrase) evidence += "generic_challenge_phrase"
         if (visibleMarker) evidence += "generic_visible_dom_marker"
