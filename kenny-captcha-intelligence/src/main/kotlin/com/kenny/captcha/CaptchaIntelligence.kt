@@ -52,7 +52,7 @@ private interface ProviderDetector {
 private object Patterns {
     val challengePhrases = listOf(
         Regex("attention required|checking if the site connection is secure", RegexOption.IGNORE_CASE),
-        Regex("verify(ing)? (that )?you are human|human verification|security verification required|complete (the )?security verification|security check", RegexOption.IGNORE_CASE),
+        Regex("verify(ing)? (that )?you are human|human verification|security verification required|complete (the )?security verification", RegexOption.IGNORE_CASE),
         Regex("complete (the )?security check|complete (the )?verification step|verify your identity to continue|human check required", RegexOption.IGNORE_CASE),
         Regex("vérification (de sécurité|humaine)|contrôle de sécurité|prouvez que vous êtes humain", RegexOption.IGNORE_CASE),
         Regex("verificación de seguridad|comprueba que eres humano|sicherheitsüberprüfung", RegexOption.IGNORE_CASE)
