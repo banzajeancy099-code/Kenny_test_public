@@ -418,11 +418,13 @@ class BrowserActivity : Activity() {
       const lower=body.toLowerCase();
       const visible=e=>{if(!e)return false;const s=getComputedStyle(e),r=e.getBoundingClientRect();return s.display!=='none'&&s.visibility!=='hidden'&&Number(s.opacity||1)>0&&r.width>0&&r.height>0};
       const selectors=['#challenge-form','#cf-challenge-running','.cf-browser-verification','#challenge-stage','#cf-wrapper','form[action*="challenge"]','[id*="captcha" i]','[class*="captcha" i]','.cf-turnstile','iframe[src*="challenges.cloudflare.com"]','iframe[title*="challenge" i]'];
-      const blocked=selectors.some(q=>[...document.querySelectorAll(q)].some(visible))||/^(just a moment|attention required|security verification|checking your browser)/i.test(title)||/^(verify you are human|checking your browser|complete the security check)/i.test(lower.trim())||/\/cdn-cgi\/challenge-platform\//i.test(location.pathname);
+      const isBlocked=()=>selectors.some(q=>[...document.querySelectorAll(q)].some(visible))||/^(just a moment|attention required|security verification|checking your browser)/i.test(title)||/^(verify you are human|checking your browser|complete the security check)/i.test(lower.trim())||/\/cdn-cgi\/challenge-platform\//i.test(location.pathname);
+      const blocked=isBlocked();
+      if(blocked)window.__kennyArchiveStartAssets=false;
       const pathDashboard=/(^|\/)(dashboard|dash|panel|console)(\/|$)/i.test(location.pathname);
       const dashboard=pathDashboard||(/\b(dashboard|tableau de bord|account overview|mon compte|my account)\b/i.test(title+' '+body)&&[...document.querySelectorAll('a,button,[role="button"]')].some(e=>/log out|logout|sign out|déconnexion/i.test((e.innerText||e.getAttribute('aria-label')||''))));
       const links=[...document.querySelectorAll('a[href]')].map(a=>a.href).filter(Boolean);
-      if(!blocked&&dashboard&&!window.__kennyArchiveAssetsLoading&&!window.__kennyArchiveAssetsReady){
+      if(!blocked&&dashboard&&window.__kennyArchiveStartAssets===true&&!window.__kennyArchiveAssetsLoading&&!window.__kennyArchiveAssetsReady){
         window.__kennyArchiveAssetsLoading=true;
         (async()=>{
           const seen=new Set(), queue=[];
@@ -431,6 +433,12 @@ class BrowserActivity : Activity() {
           document.querySelectorAll('[srcset]').forEach(e=>e.getAttribute('srcset').split(',').forEach(v=>add(v.trim().split(/\\s+/)[0])));
           const out=[];let total=0;
           for(let i=0;i<queue.length&&out.length<30;i++){
+            if(window.__kennyArchiveStartAssets!==true||isBlocked()){
+              window.__kennyArchiveStartAssets=false;
+              window.__kennyArchiveAssetsReady=false;
+              window.__kennyArchiveAssetsLoading=false;
+              return;
+            }
             const u=queue[i];
             try{
               const response=await fetch(u,{credentials:'include',mode:'cors'});
@@ -482,13 +490,16 @@ class BrowserActivity : Activity() {
                     captureDashboardReady = true
                     captureWaitingForHuman = false
                     captureStableChecks = 0
-                    Toast.makeText(this, "Dashboard confirmé. Début de l'archivage.", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this, "Dashboard confirmé. Autorisation de l'archivage.", Toast.LENGTH_SHORT).show()
                 } else {
                     captureStableChecks = 0
                     captureHandler.postDelayed({ if (captureActive && token == captureToken) inspectCapturePage(web.url ?: observedUrl) }, 2500)
                     return@evaluateJavascript
                 }
             }
+            // Le JavaScript n'a le droit de télécharger les ressources qu'après les contrôles Kotlin.
+            // Pour les pages suivantes, la session déjà vérifiée reste autorisée tant qu'aucun blocage n'est détecté.
+            web.evaluateJavascript("window.__kennyArchiveStartAssets=true;", null)
             if (!data.optBoolean("assetsReady", false)) {
                 captureHandler.postDelayed({ if (captureActive && token == captureToken) inspectCapturePage(web.url ?: observedUrl) }, 1200)
                 return@evaluateJavascript
@@ -555,6 +566,9 @@ class BrowserActivity : Activity() {
             return
         }
         captureToken++
+        // Chaque page repart avec un état de ressources vierge ; l'autorisation est réémise
+        // après inspection de la page et vérification qu'aucun CAPTCHA n'est actif.
+        web.evaluateJavascript("window.__kennyArchiveStartAssets=false;window.__kennyArchiveAssetsReady=false;window.__kennyArchiveAssetsLoading=false;window.__kennyArchiveAssets=[];", null)
         web.loadUrl(next)
     }
 
