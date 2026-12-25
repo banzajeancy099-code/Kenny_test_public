@@ -62,6 +62,30 @@ fun main() {
         stableForRequiredWindow = true
     ))
 
+    // Ordinary UI/status wording must not be mistaken for a CAPTCHA.
+    expectState("Several ordinary status phrases", PageState.NORMAL_PAGE, PageSnapshot(
+        url = "https://example.com/status",
+        title = "Just a moment - account overview",
+        visibleText = "Please wait while we load your account. Checking your status is in progress. " +
+            "Read the security verification policy and your verification history. No action is required."
+    ))
+    expectState("Just a moment alone", PageState.NORMAL_PAGE, PageSnapshot(
+        url = "https://example.com/",
+        visibleText = "Just a moment"
+    ))
+    expectState("Checking browser wording without challenge evidence", PageState.NORMAL_PAGE, PageSnapshot(
+        url = "https://example.com/help",
+        visibleText = "Checking your browser settings is part of our troubleshooting guide."
+    ))
+
+    // The same ambiguous wording becomes a challenge only with Cloudflare-specific evidence.
+    expectState("Cloudflare phrase with challenge markup", PageState.CAPTCHA_ACTIVE, PageSnapshot(
+        url = "https://example.com/",
+        title = "Just a moment...",
+        visibleText = "Just a moment, checking your browser",
+        html = "<html><body>cloudflare <div id='cf-chl-widget'></div></body></html>"
+    ))
+
     // Common false positives and authentication edge cases.
     expectState("Ordinary security-policy text", PageState.NORMAL_PAGE, PageSnapshot(
         url = "https://example.com/security",
@@ -102,6 +126,19 @@ fun main() {
     check(authenticated.state == PageState.AUTHENTICATED_DASHBOARD)
     check(authenticated.archiveAuthorized)
 
+    val dashboardWithOrdinaryPhrases = CaptchaDecisionEngine().analyze(PageSnapshot(
+        url = "https://dashboard.api-football.com/",
+        title = "Just a moment - Dashboard",
+        visibleText = "Please wait for the next refresh. Checking your account status. " +
+            "Security verification policy. Verification history. Account overview.",
+        stableForRequiredWindow = true,
+        hasAuthenticatedAccountMarker = true
+    ))
+    check(dashboardWithOrdinaryPhrases.state == PageState.AUTHENTICATED_DASHBOARD) {
+        "Ordinary dashboard wording caused a false positive: ${dashboardWithOrdinaryPhrases.reasons}"
+    }
+    check(dashboardWithOrdinaryPhrases.archiveAuthorized)
+
     expectState("Empty snapshot", PageState.INDETERMINATE, PageSnapshot(url = ""))
-    println("Kenny CAPTCHA Intelligence expanded regression tests: PASS (16 scenarios)")
+    println("Kenny CAPTCHA Intelligence expanded regression tests: PASS (20 scenarios)")
 }
