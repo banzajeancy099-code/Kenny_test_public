@@ -170,6 +170,7 @@ class CaptchaDecisionEngine(
 
         val confidence = when (state) {
             PageState.CAPTCHA_ACTIVE -> active.maxOf { it.confidence }
+            PageState.VERIFICATION_SUSPECTED -> 0.60
             PageState.AUTHENTICATED_DASHBOARD -> 0.90
             PageState.LOGIN_REQUIRED -> 0.90
             PageState.VERIFICATION_PASSED_PAGE_NOT_AUTHENTICATED -> 0.70
