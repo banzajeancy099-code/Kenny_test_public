@@ -40,6 +40,7 @@ internal class CaptchaPageInspector {
         mainFrameLoadError: Boolean,
         httpStatusCode: Int?,
         redirectCount: Int,
+        navigationChangeCount: Int,
         resourceLoadErrorCount: Int,
         resourceHttpErrorCount: Int,
         callback: (Inspection) -> Unit
@@ -105,6 +106,7 @@ internal class CaptchaPageInspector {
                     mainFrameLoadError = mainFrameLoadError,
                     httpStatusCode = httpStatusCode,
                     redirectCount = redirectCount,
+                    navigationChangeCount = navigationChangeCount,
                     resourceLoadErrorCount = resourceLoadErrorCount,
                     resourceHttpErrorCount = resourceHttpErrorCount
                 )
