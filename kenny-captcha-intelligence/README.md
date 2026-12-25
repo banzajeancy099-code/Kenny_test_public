@@ -1,42 +1,30 @@
 # Kenny CAPTCHA Intelligence — laboratoire indépendant
 
-Ce dossier est volontairement **isolé** : aucun fichier de l'application Kenny Browser ou Kenny Web Explorer n'est modifié et aucun composant n'est encore branché à WebView.
+Ce module reste **isolé** : aucun fichier de Kenny Browser ni de Kenny Web Explorer n'est modifié. Aucun branchement Android/WebView n'est effectué à ce stade.
 
-## Objectif
+## Moteurs indépendants
+- Cloudflare : route de challenge, signaux DOM et texte visible.
+- Turnstile, Google reCAPTCHA et hCaptcha : distinction entre simple présence de widget dans le HTML et marqueur confirmé visible par l'adaptateur hôte.
+- OCR : interprétation de texte fourni par un adaptateur externe (le noyau n'embarque pas encore ML Kit).
+- Signaux universels : formulations génériques et marqueurs DOM.
+- Décision : fusion des signaux, état prudent et autorisation d'archivage.
 
-Fournir un moteur de détection en lecture seule qui distingue :
-- challenge Cloudflare actif ;
-- widget Turnstile, reCAPTCHA ou hCaptcha ;
-- CAPTCHA personnalisé ou signal visuel suspect ;
-- page normale / challenge probablement terminé ;
-- page de connexion ;
-- Dashboard authentifié lorsque des preuves suffisantes sont présentes ;
-- état indéterminé.
-
-Le moteur ne résout, ne clique, ne contourne et ne soumet aucun CAPTCHA. Il sert uniquement à reconnaître l'état et à demander une intervention humaine lorsque nécessaire.
-
-## Architecture
-
-- `CloudflareDetector` : routes de challenge, marqueurs DOM, textes et présence éventuelle du nom du cookie `cf_clearance`.
-- `GoogleCaptchaDetector` : marqueurs reCAPTCHA.
-- `HCaptchaDetector` : marqueurs hCaptcha.
-- `TurnstileDetector` : marqueurs Cloudflare Turnstile.
-- `VisualTextDetector` : signaux issus d'un OCR fourni par l'application hôte (aucune dépendance Android/ML Kit dans ce noyau).
-- `UniversalSignalDetector` : formulations et indices génériques.
-- `CaptchaDecisionEngine` : fusion des preuves, confiance et état final.
+## États
+- `CAPTCHA_ACTIVE` : preuve visible/forte d'un challenge actif.
+- `VERIFICATION_SUSPECTED` : widget ou balisage présent, mais activité non confirmée. L'archivage reste bloqué.
+- `VERIFICATION_PASSED_PAGE_NOT_AUTHENTICATED` : page accessible ou indice de clearance, sans preuve de compte connecté.
+- `LOGIN_REQUIRED`, `AUTHENTICATED_DASHBOARD`, `NORMAL_PAGE`, `INDETERMINATE`.
 
 ## Règles de sécurité
+1. Le nom `cf_clearance` n'est ni une preuve universelle de résolution, ni une preuve de connexion.
+2. Un widget caché/embarqué n'est pas automatiquement déclaré CAPTCHA actif.
+3. Un widget présent uniquement dans le HTML déclenche une suspicion prudente et bloque l'archivage.
+4. Un CAPTCHA visible détecté ou un état ambigu bloque toujours l'archivage.
+5. L'archivage n'est autorisé que sur l'hôte Dashboard autorisé, avec marqueur de compte connecté, page stable et absence de formulaire de connexion.
+6. Le moteur est en lecture seule : il ne clique pas, ne résout pas, ne contourne pas et ne soumet aucun CAPTCHA.
 
-1. `cf_clearance` seul n'est jamais une preuve que tous les CAPTCHA sont résolus, ni une preuve d'authentification.
-2. Un jeton Turnstile ou reCAPTCHA n'est pas assimilé à une session utilisateur authentifiée.
-3. Une page publique accessible n'autorise pas l'archivage du Dashboard.
-4. L'autorisation de capture n'est vraie que pour un Dashboard explicitement reconnu, stable, sans formulaire de connexion, sur un hôte autorisé et avec des marqueurs d'authentification.
-5. Toute ambiguïté reste bloquante : l'application hôte doit attendre ou demander une vérification manuelle.
+## Limites actuelles
+Le noyau ne réalise pas lui-même l'analyse visuelle d'une capture d'écran : il consomme le texte OCR et les marqueurs de visibilité fournis par l'application hôte. Les sélecteurs doivent être validés sur des pages réelles et les adaptateurs doivent calculer correctement la visibilité DOM. Les tests sont des scénarios synthétiques, pas une certification de compatibilité universelle.
 
-## Entrée
-
-L'application hôte devra fournir un instantané de page : URL, titre, texte visible, HTML, noms des cookies (jamais leurs valeurs), texte OCR facultatif, marqueurs visibles, stabilité et indices de connexion.
-
-## État
-
-Prototype autonome de détection. Il doit être testé sur des pages de challenge réelles et des pages normales avant toute intégration. Il ne modifie aucune application existante.
+## Exécution
+Depuis ce dossier : `gradle run`.
