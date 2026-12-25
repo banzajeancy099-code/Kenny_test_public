@@ -212,9 +212,9 @@ class CaptchaDecisionEngine(
             active -> PageState.CAPTCHA_ACTIVE
             login -> PageState.LOGIN_REQUIRED
             suspected -> PageState.VERIFICATION_SUSPECTED
-            dashboardProof -> PageState.AUTHENTICATED_DASHBOARD
             page.mainFrameLoadError -> PageState.INDETERMINATE
             (page.httpStatusCode != null && page.httpStatusCode >= 400) -> PageState.INDETERMINATE
+            dashboardProof -> PageState.AUTHENTICATED_DASHBOARD
             signals.any { it.provider == Provider.CLOUDFLARE && it.evidence.contains("cf_clearance_cookie_name_present") } ->
                 PageState.VERIFICATION_PASSED_PAGE_NOT_AUTHENTICATED
             allowedHost && (page.stableForRequiredWindow || page.hasAuthenticatedAccountMarker) ->
