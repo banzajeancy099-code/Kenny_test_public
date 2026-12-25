@@ -21,12 +21,14 @@ import java.util.regex.Pattern
 
 class ExplorerAccessibilityService : AccessibilityService() {
     companion object {
+        const val ACTION_CAPTURE_CONTROLS = "com.kenny.webexplorer.CAPTURE_CONTROLS"
         @Volatile private var activeService: ExplorerAccessibilityService? = null
         fun updateFloatingProgress(done: Int, total: Int) {
             val service = activeService ?: return
             Handler(Looper.getMainLooper()).post {
                 service.showingProgress = total > 0
-                service.floating?.text = if (total > 0) "KENNY\n$done/$total" else "KENNY\nPRÊT"
+                service.floating?.text = if (total > 0) "K\n$done/$total" else "K"
+                service.floating?.contentDescription = if (total > 0) "Collecte Kenny : $done sur $total. Appuyer pour les commandes." else "Kenny : appuyer pour archiver cette page ou ce site."
             }
         }
     }
@@ -40,15 +42,16 @@ class ExplorerAccessibilityService : AccessibilityService() {
         activeService = this
         manager = getSystemService(WINDOW_SERVICE) as WindowManager
         floating = Button(this).apply {
-            text = "KENNY\nPRÊT"
-            contentDescription = "Kenny Web Explorer : appuyer pour proposer la collecte de la page Chrome"
+            text = "K"
+            textSize = 20f
+            contentDescription = "Kenny : appuyer pour archiver cette page ou ce site"
             setOnClickListener {
-                if (showingProgress) Toast.makeText(this@ExplorerAccessibilityService, "Téléchargement Kenny en cours.", Toast.LENGTH_SHORT).show()
+                if (showingProgress) sendBroadcast(Intent(ACTION_CAPTURE_CONTROLS).setPackage(packageName))
                 else showCaptureConfirmation()
             }
         }
         val type = if (Build.VERSION.SDK_INT >= 26) WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY else WindowManager.LayoutParams.TYPE_PHONE
-        val params = WindowManager.LayoutParams(154, 112, type, WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE, PixelFormat.TRANSLUCENT)
+        val params = WindowManager.LayoutParams(58, 58, type, WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE, PixelFormat.TRANSLUCENT)
         params.gravity = Gravity.END or Gravity.CENTER_VERTICAL
         runCatching { manager?.addView(floating, params) }
     }
@@ -59,7 +62,7 @@ class ExplorerAccessibilityService : AccessibilityService() {
         val found = findChromeAddress(root)
         if (found.isNotBlank()) {
             currentChromeUrl = found
-            if (!showingProgress) floating?.text = "KENNY\nPAGE OK"
+            if (!showingProgress) { floating?.text = "K"; floating?.contentDescription = "Page détectée. Appuyer pour archiver." }
         }
     }
 
