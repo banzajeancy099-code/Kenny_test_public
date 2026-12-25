@@ -271,7 +271,7 @@ class BrowserActivity : Activity() {
             override fun onReceivedError(view: WebView?, request: WebResourceRequest?, error: WebResourceError?) {
                 if (view === web && request?.isForMainFrame == true) {
                     captureMainFrameLoadError = true
-                    if (captureActive) captureHandler.post { inspectCapturePage(view.url ?: request.url.toString()) }
+                    if (captureActive) captureHandler.post { inspectCapturePage(web.url ?: request?.url?.toString().orEmpty()) }
                     Toast.makeText(this@BrowserActivity, "Erreur réseau : ${error?.description}", Toast.LENGTH_LONG).show()
                 }
             }
@@ -279,7 +279,7 @@ class BrowserActivity : Activity() {
                 if (view === web && request?.isForMainFrame == true && (response?.statusCode ?: 200) >= 400) {
                     captureHttpStatusCode = response?.statusCode
                     title.text = "HTTP ${response?.statusCode} • ${response?.reasonPhrase}"
-                    if (captureActive) captureHandler.post { inspectCapturePage(view.url ?: request.url.toString()) }
+                    if (captureActive) captureHandler.post { inspectCapturePage(web.url ?: request?.url?.toString().orEmpty()) }
                 }
             }
         }
