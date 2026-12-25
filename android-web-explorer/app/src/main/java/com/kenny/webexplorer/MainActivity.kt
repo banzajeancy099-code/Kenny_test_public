@@ -79,7 +79,7 @@ class MainActivity : Activity() {
         val root = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(16,16,16,16) }
         urlInput = EditText(this).apply { hint = "https://exemple.com"; setSingleLine(true) }
         val start = Button(this).apply { text = "Démarrer l'exploration"; setOnClickListener { begin() } }
-        val stop = Button(this).apply { text = "Arrêter et créer le ZIP"; setOnClickListener { running = false; waitingForHuman = false; exportZip() } }
+        val stop = Button(this).apply { text = "Arrêter et créer le ZIP"; setOnClickListener { running = false; waitingForHuman = false; ExplorerAccessibilityService.updateFloatingProgress(0, 0); exportZip() } }
         resumeButton = Button(this).apply { text = "Vérifier à nouveau"; isEnabled = false; visibility = View.GONE; setOnClickListener { if (waitingForHuman) { clearVerificationChecks = 0; verificationAttempts = 0; status.text = "Nouvelle vérification de l’accès…"; pollHumanVerification() } } }
         status = TextView(this).apply { text = "Prêt — archivez uniquement les sites que vous êtes autorisé à explorer." }
         web = WebView(this).apply {
@@ -444,7 +444,7 @@ class MainActivity : Activity() {
                 waitingForHuman = false
                 challengeDetected = false
                 runOnUiThread { resumeButton.isEnabled = false }
-                status.text = "Archivage en cours • Liens en attente : ${queue.size} • Fichiers : ${files.size}"
+                status.text = "Archivage en cours. Le compteur détaillé reste dans le bouton flottant."
                 loadNext()
             } catch (e: Exception) {
                 pauseForHumanVerification(web.url ?: currentUrl)
@@ -635,14 +635,14 @@ class MainActivity : Activity() {
                     } ?: throw IOException("Impossible d'écrire le ZIP")
                     val published = ContentValues().apply { put(MediaStore.MediaColumns.IS_PENDING, 0) }
                     contentResolver.update(downloadUri!!, published, null, null)
-                    runOnUiThread { status.text = "ZIP enregistré dans Téléchargements/$fileName • ${snapshot.size} fichiers" }
+                    runOnUiThread { status.text = "ZIP enregistré dans Téléchargements/$fileName • ${snapshot.size} fichiers"; ExplorerAccessibilityService.updateFloatingProgress(0, 0) }
                 } else {
                     val out = File(getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS), fileName)
                     out.parentFile?.mkdirs()
                     FileOutputStream(out).use { raw ->
                         ZipOutputStream(BufferedOutputStream(raw)).use { zip -> writeZipContents(zip, snapshot, assetsSnapshot) }
                     }
-                    runOnUiThread { status.text = "ZIP créé : ${out.absolutePath} • ${snapshot.size} fichiers" }
+                    runOnUiThread { status.text = "ZIP créé : ${out.absolutePath} • ${snapshot.size} fichiers"; ExplorerAccessibilityService.updateFloatingProgress(0, 0) }
                 }
             } catch (e: Exception) {
                 if (downloadUri != null) runCatching { contentResolver.delete(downloadUri!!, null, null) }
