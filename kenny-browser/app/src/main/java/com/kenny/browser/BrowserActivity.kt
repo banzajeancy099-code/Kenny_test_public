@@ -56,6 +56,8 @@ class BrowserActivity : Activity() {
     private var captureWaitingForHuman = false
     private var captureStableChecks = 0
     private var captureLastStableUrl = ""
+    private var captureWaitStartedAt = 0L
+    private val captureWaitTimeoutMs = 10 * 60 * 1000L
     private var captureToken = 0
     private var capturePageLimit = 500
     private var captureOriginHost = ""
@@ -413,6 +415,7 @@ class BrowserActivity : Activity() {
         captureWaitingForHuman = false
         captureStableChecks = 0
         captureLastStableUrl = ""
+        captureWaitStartedAt = System.currentTimeMillis()
         captureToken++
         captureOriginHost = parsed.host.lowercase().removePrefix("www.")
         captureQueue.clear()
@@ -445,16 +448,55 @@ class BrowserActivity : Activity() {
     private fun captureInspectionScript(): String = """(function(){
       const body=document.body?document.body.innerText:'';
       const title=(document.title||'').trim();
-      const visible=e=>{if(!e)return false;const s=getComputedStyle(e),r=e.getBoundingClientRect();return s.display!=='none'&&s.visibility!=='hidden'&&Number(s.opacity||1)>0&&r.width>0&&r.height>0};
-      const selectors=['#challenge-form','#cf-challenge-running','.cf-browser-verification','#challenge-stage','#cf-wrapper','form[action*="challenge"]','[id*="captcha" i]','[class*="captcha" i]','.cf-turnstile','iframe[src*="challenges.cloudflare.com"]','iframe[title*="challenge" i]','[data-sitekey]'];
-      const challengeText=/just a moment|attention required|security verification|checking your browser|checking if the site connection is secure|verify you are human|complete the security check|performing security verification|un instant|vérification de sécurité|confirmez que vous êtes humain|vérifiez que vous êtes humain/i;
-      const challengeMarkup=/\/cdn-cgi\/challenge-platform\/|challenges\.cloudflare\.com\/turnstile|cf-chl-|turnstile\.api\.js/i.test(document.documentElement.outerHTML);
-      const blocked=selectors.some(q=>[...document.querySelectorAll(q)].some(visible))||challengeText.test(title+' '+body)||challengeMarkup||/\/cdn-cgi\/challenge-platform\//i.test(location.pathname);
-      const pathDashboard=/(^|\/)(dashboard|dash|panel|console)(\/|$)/i.test(location.pathname);
-      const dashboard=pathDashboard||(/\b(dashboard|tableau de bord|account overview|mon compte|my account)\b/i.test(title+' '+body)&&[...document.querySelectorAll('a,button,[role="button"]')].some(e=>/log out|logout|sign out|déconnexion/i.test((e.innerText||e.getAttribute('aria-label')||''))));
+      const text=(title+' '+body).replace(/\\s+/g,' ').trim();
+      const visible=e=>{if(!e)return false;const s=getComputedStyle(e),r=e.getBoundingClientRect();return s.display!=='none'&&s.visibility!=='hidden'&&Number(s.opacity||1)>0&&r.width>2&&r.height>2};
+      const selectors=[
+        '#challenge-form','#cf-challenge-running','.cf-browser-verification','#challenge-stage','#cf-wrapper',
+        'form[action*="challenge"]','[id*="captcha" i]','[class*="captcha" i]',
+        '.g-recaptcha','.h-captcha','.cf-turnstile','[name="g-recaptcha-response"]',
+        '[name="h-captcha-response"]','iframe[src*="recaptcha"]','iframe[src*="hcaptcha"]',
+        'iframe[src*="challenges.cloudflare.com"]','iframe[title*="challenge" i]',
+        'iframe[title*="captcha" i]','[data-sitekey]'
+      ];
+      const phrases=[
+        /just a moment|attention required|checking your browser|checking if the site connection is secure/i,
+        /verify(ing)? (that )?you are human|are you human|human verification|security verification|security check/i,
+        /complete (the )?(security )?check|performing security verification|one more step|additional verification/i,
+        /enable javascript and cookies to continue|please wait while we verify|browser verification/i,
+        /captcha|recaptcha|hcaptcha|turnstile/i,
+        /vérification (de sécurité|humaine|en cours)|vérifiez que vous êtes humain|confirmez que vous êtes humain/i,
+        /contrôle de sécurité|prouvez que vous êtes humain|veuillez patienter pendant la vérification/i,
+        /verificación de seguridad|comprueba que eres humano|verifica que eres humano/i,
+        /sicherheitsüberprüfung|bestätigen sie, dass sie ein mensch sind/i,
+        /人間であることを確認|セキュリティ確認|安全性を確認/i,
+        /验证您是真人|安全验证|请完成验证/i
+      ];
+      const visibleChallenge=selectors.some(q=>[...document.querySelectorAll(q)].some(visible));
+      const textChallenge=phrases.some(rx=>rx.test(text));
+      const pathChallenge=/\\/(cdn-cgi\\/challenge-platform|challenge|captcha|verify|verification)(\\/|$)/i.test(location.pathname);
+      const markup=document.documentElement?document.documentElement.outerHTML:'';
+      const providerMarkup=/\\/cdn-cgi\\/challenge-platform\\/|challenges\\.cloudflare\\.com\\/turnstile|cf-chl-|g-recaptcha-response|h-captcha-response/i.test(markup);
+      const shortInterstitial=(body.trim().length<1800)&&/cloudflare|captcha|security|verification|vérification/i.test(text);
+      const blocked=visibleChallenge||textChallenge||pathChallenge||(providerMarkup&&shortInterstitial);
+      const pathDashboard=/(^|\\/)(dashboard|dash|panel|console)(\\/|$)/i.test(location.pathname);
+      const dashboard=pathDashboard||(/\\b(dashboard|tableau de bord|account overview|mon compte|my account)\\b/i.test(text)&&[...document.querySelectorAll('a,button,[role="button"]')].some(e=>/log out|logout|sign out|déconnexion/i.test((e.innerText||e.getAttribute('aria-label')||''))));
       const links=[...document.querySelectorAll('a[href]')].map(a=>a.href).filter(Boolean);
-      return JSON.stringify({blocked:blocked,dashboard:dashboard,ready:document.readyState==='complete',bodyLength:(document.body?document.body.innerText.trim().length:0),url:location.href,title:title,html:'<!doctype html>'+document.documentElement.outerHTML,links:links});
+      return JSON.stringify({blocked:blocked,blockedBy:{visibleChallenge:visibleChallenge,textChallenge:textChallenge,pathChallenge:pathChallenge,providerMarkup:providerMarkup},dashboard:dashboard,ready:document.readyState==='complete',bodyLength:(document.body?document.body.innerText.trim().length:0),url:location.href,title:title,html:'<!doctype html>'+document.documentElement.outerHTML,links:links});
     })()"""
+
+    private fun expireCaptureWaitIfNeeded(token: Int): Boolean {
+        if (!captureActive || token != captureToken) return true
+        if (captureWaitStartedAt <= 0L || System.currentTimeMillis() - captureWaitStartedAt < captureWaitTimeoutMs) return false
+        captureActive = false
+        captureToken++
+        captureHandler.removeCallbacksAndMessages(null)
+        captureQueue.clear()
+        captureDashboardReady = false
+        captureWaitingForHuman = false
+        KennyFloatingService.updateProgress(0, 0)
+        Toast.makeText(this, "Délai de vérification dépassé (10 min). Aucun téléchargement ni ZIP n'a été lancé. Relance la collecte après avoir confirmé l'accès au site.", Toast.LENGTH_LONG).show()
+        return true
+    }
 
     private fun inspectCapturePage(url: String) {
         if (!captureActive || isFinishing) return
@@ -467,6 +509,7 @@ class BrowserActivity : Activity() {
             val blocked = data.optBoolean("blocked", true)
             val ready = data.optBoolean("ready", false)
             if (blocked) {
+                if (expireCaptureWaitIfNeeded(token)) return@evaluateJavascript
                 captureDashboardReady = false
                 captureStableChecks = 0
                 captureLastStableUrl = ""
@@ -502,6 +545,7 @@ class BrowserActivity : Activity() {
                     captureLastStableUrl = ""
                     Toast.makeText(this, "Accès au site confirmé. Kenny reprend l'archivage.", Toast.LENGTH_SHORT).show()
                 } else {
+                    if (expireCaptureWaitIfNeeded(token)) return@evaluateJavascript
                     captureStableChecks = 0
                     captureLastStableUrl = ""
                     captureHandler.postDelayed({ if (captureActive && token == captureToken) inspectCapturePage(web.url ?: observedUrl) }, 2500)
