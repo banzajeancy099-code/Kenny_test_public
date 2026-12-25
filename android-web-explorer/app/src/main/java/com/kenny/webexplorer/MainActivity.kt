@@ -145,6 +145,7 @@ class MainActivity : Activity() {
         visited.clear(); queue.clear(); files.clear(); downloads.clear()
         originHost = parsed.host
         queue.add(parsed.toString()); running = true
+        showStatusNotification("Collecte démarrée", "0 page téléchargée • objectif maximum : $pageLimit", true)
         loadNext()
     }
 
@@ -152,6 +153,7 @@ class MainActivity : Activity() {
         if (!running || queue.isEmpty() || visited.size >= pageLimit) {
             running = false
             status.text = "Exploration arrêtée/terminée : ${visited.size} pages. Préparation du ZIP…"
+            showStatusNotification("Collecte terminée", "${visited.size} pages visitées • préparation du ZIP", false)
             exportZip(); return
         }
         val next = queue.removeFirst()
@@ -202,6 +204,7 @@ class MainActivity : Activity() {
                     if (imageUrl.startsWith("https://")) downloads.add(executor.submit { fetchImage(imageUrl, n, i) })
                 }
                 status.text = "Pages : ${visited.size} • Liens en attente : ${queue.size} • Fichiers : ${files.size}"
+                showStatusNotification("Kenny collecte", "${visited.size} pages visitées • ${queue.size} liens en attente", true)
             } catch (e: Exception) {
                 files["pages/$n-error.txt"] = "Extraction partielle : ${e.message}".toByteArray()
             }
@@ -233,7 +236,8 @@ class MainActivity : Activity() {
                 clearVerificationChecks = 0
                 runOnUiThread {
                     resumeButton.isEnabled = true
-                    status.text = "Vérification Cloudflare/CAPTCHA détectée. Résolvez-la dans la page ; l'application attendra une confirmation stable avant de reprendre."
+                    status.text = "Vérification Cloudflare/CAPTCHA détectée dans Kenny. Résolvez-la dans cette page ; l'application attendra une confirmation stable avant de reprendre."
+                    showStatusNotification("CAPTCHA requis", "Collecte suspendue. Ouvrez Kenny Web Explorer et résolvez le contrôle dans sa page.", false)
                 }
                 pollHumanVerification()
             } else if (json.optBoolean("ready", false) && json.optInt("length") > 30) {
@@ -288,6 +292,8 @@ class MainActivity : Activity() {
                         running = true
                         resumeButton.isEnabled = false
                         status.text = "Accès confirmé après plusieurs contrôles. Reprise de l'exploration…"
+                        clearStatusNotification()
+                        showStatusNotification("Collecte reprise", "Le contrôle a disparu. Reprise de la collecte.", true)
                         capture(currentUrl)
                     } else {
                         pollHumanVerification()
