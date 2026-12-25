@@ -54,9 +54,9 @@ internal class CaptchaPageInspector {
           selectors.forEach(([name,selector])=>{if([...document.querySelectorAll(selector)].some(visible))markers.push(name)});
           const body=document.body?document.body.innerText:'';
           const title=(document.title||'').trim();
-          const text=(title+' '+body).replace(/\\s+/g,' ').trim();
+          const text=(title+' '+body).replace(/\s+/g,' ').trim();
           const login=!!document.querySelector('input[type="password"]') ||
-            (/\\b(sign in|log in|login|se connecter|connexion)\\b/i.test(text)&&!(/\\b(log out|logout|sign out|déconnexion)\\b/i.test(text)));
+            (/\b(sign in|log in|login|se connecter|connexion)\b/i.test(text)&&!(/\b(log out|logout|sign out|déconnexion)\b/i.test(text)));
           const logout=[...document.querySelectorAll('a,button,[role="button"]')].some(e=>/log out|logout|sign out|déconnexion/i.test((e.innerText||e.getAttribute('aria-label')||'')));
           const accountMarker=logout||!!document.querySelector('[data-user-id],[data-account-id],[aria-label*="account menu" i]');
           const links=[...document.querySelectorAll('a[href]')].map(a=>a.href).filter(Boolean);
