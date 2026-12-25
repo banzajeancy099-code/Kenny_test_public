@@ -371,6 +371,8 @@ class MainActivity : Activity() {
     private fun pauseForHumanVerification(url: String) {
         currentUrl = url
         running = false
+        dashboardReady = false
+        dashboardStableChecks = 0
         waitingForHuman = true
         challengeDetected = true
         clearVerificationChecks = 0
@@ -408,7 +410,7 @@ class MainActivity : Activity() {
                 pauseForHumanVerification(observed)
             } else if (mainFrameHttpStatus != null && mainFrameHttpStatus!! >= 400) {
                 pauseForHumanVerification(observed)
-            } else if (json.optBoolean("ready", false) && json.optInt("length") > 30 && json.optBoolean("dashboard", false)) {
+            } else if (json.optBoolean("ready", false) && json.optInt("length") > 30 && (dashboardReady || json.optBoolean("dashboard", false))) {
                 dashboardStableChecks++
                 if (dashboardStableChecks >= 2) {
                     dashboardStableChecks = 0
