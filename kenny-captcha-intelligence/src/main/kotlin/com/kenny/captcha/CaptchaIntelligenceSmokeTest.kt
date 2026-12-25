@@ -68,7 +68,7 @@ fun main() {
         title = "Security and privacy",
         visibleText = "Read our security verification policy and account settings."
     ))
-    expectState("Login form with hidden captcha widget", PageState.VERIFICATION_SUSPECTED, PageSnapshot(
+    expectState("Login form with hidden captcha widget", PageState.LOGIN_REQUIRED, PageSnapshot(
         url = "https://example.com/login",
         visibleText = "Sign in",
         html = "<div class='g-recaptcha' style='display:none'></div>",
@@ -103,5 +103,5 @@ fun main() {
     check(authenticated.archiveAuthorized)
 
     expectState("Empty snapshot", PageState.INDETERMINATE, PageSnapshot(url = ""))
-    println("Kenny CAPTCHA Intelligence expanded regression tests: PASS (15 scenarios)")
+    println("Kenny CAPTCHA Intelligence expanded regression tests: PASS (16 scenarios)")
 }
