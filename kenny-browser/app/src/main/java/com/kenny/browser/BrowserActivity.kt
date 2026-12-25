@@ -15,7 +15,23 @@ import android.net.Uri
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
+import android.content.BroadcastReceiver
+import android.content.IntentFilter
 import android.graphics.Color
+import android.os.Handler
+import android.os.Looper
+import android.os.Environment
+import android.content.ContentValues
+import android.provider.MediaStore
+import java.io.BufferedOutputStream
+import java.io.File
+import java.io.FileOutputStream
+import java.net.URL
+import java.util.zip.ZipEntry
+import java.util.zip.ZipOutputStream
+import org.json.JSONObject
+import org.json.JSONArray
+import org.json.JSONTokener
 import android.view.Gravity
 import android.widget.FrameLayout
 
@@ -31,12 +47,33 @@ class BrowserActivity : Activity() {
     private val webViews = mutableListOf<WebView>()
     private val tabTitles = mutableMapOf<WebView, String>()
     private val history = mutableListOf<String>()
+    private val captureHandler = Handler(Looper.getMainLooper())
+    private var captureActive = false
+    private var capturePageOnly = false
+    private var captureDashboardReady = false
+    private var captureWaitingForHuman = false
+    private var captureStableChecks = 0
+    private var captureToken = 0
+    private var capturePageLimit = 500
+    private var captureOriginHost = ""
+    private val captureQueue = ArrayDeque<String>()
+    private val captureVisited = linkedSetOf<String>()
+    private val capturePages = linkedMapOf<String, Pair<String, String>>()
+    private val captureReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context?, intent: Intent?) {
+            val requestedUrl = intent?.getStringExtra("url").orEmpty()
+            if (requestedUrl.isNotBlank()) showCaptureChoice(requestedUrl)
+        }
+    }
     private var homeUrl = "https://www.google.com"
     private var desktop = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         buildBrowser()
+        val filter = IntentFilter(KennyFloatingService.ACTION_CAPTURE_REQUEST)
+        if (android.os.Build.VERSION.SDK_INT >= 33) registerReceiver(captureReceiver, filter, Context.RECEIVER_NOT_EXPORTED)
+        else @Suppress("DEPRECATION") run { registerReceiver(captureReceiver, filter) }
         val initialUrl = savedInstanceState?.getString("url") ?: homeUrl
         createTab(initialUrl)
     }
@@ -139,6 +176,7 @@ class BrowserActivity : Activity() {
                     back.isEnabled=web.canGoBack(); forward.isEnabled=web.canGoForward()
                 }
                 updateTabButton()
+                if (view === web && captureActive && !url.isNullOrBlank()) inspectCapturePage(url)
             }
             override fun onReceivedError(view: WebView?, request: WebResourceRequest?, error: WebResourceError?) {
                 if(view === web && request?.isForMainFrame==true) Toast.makeText(this@BrowserActivity,"Erreur réseau : ${error?.description}",Toast.LENGTH_LONG).show()
@@ -198,6 +236,211 @@ class BrowserActivity : Activity() {
             .setNegativeButton("Fermer", null).show()
     }
 
+    private fun showCaptureChoice(requestedUrl: String) {
+        if (captureActive) {
+            Toast.makeText(this, "Une collecte est déjà en cours.", Toast.LENGTH_SHORT).show()
+            return
+        }
+        val current = web.url.orEmpty()
+        if (current.isBlank() || !sameSite(requestedUrl, current)) {
+            Toast.makeText(this, "La page active a changé. Réessaie depuis l'onglet voulu.", Toast.LENGTH_LONG).show()
+            return
+        }
+        AlertDialog.Builder(this)
+            .setTitle("Que souhaitez-vous archiver ?")
+            .setItems(arrayOf("Cette page uniquement", "Toutes les pages du site")) { _, which ->
+                startCapture(which == 0)
+            }
+            .setNegativeButton("Annuler", null)
+            .show()
+    }
+
+    private fun startCapture(onlyPage: Boolean) {
+        val startUrl = web.url ?: return
+        val parsed = runCatching { URL(startUrl) }.getOrNull() ?: return
+        captureActive = true
+        capturePageOnly = onlyPage
+        capturePageLimit = if (onlyPage) 1 else 500
+        captureDashboardReady = false
+        captureWaitingForHuman = false
+        captureStableChecks = 0
+        captureToken++
+        captureOriginHost = parsed.host.lowercase().removePrefix("www.")
+        captureQueue.clear()
+        captureVisited.clear()
+        capturePages.clear()
+        captureQueue.add(normalizeCaptureUrl(startUrl))
+        KennyFloatingService.updateProgress(0, capturePageLimit)
+        Toast.makeText(this, "Kenny attend la validation du site et l'arrivée sur son Dashboard. Aucune page n'est archivée avant cela.", Toast.LENGTH_LONG).show()
+        inspectCapturePage(startUrl)
+    }
+
+    private fun normalizeCaptureUrl(raw: String): String {
+        return runCatching {
+            val uri = java.net.URI(raw)
+            java.net.URI(uri.scheme, uri.userInfo, uri.host?.lowercase(), uri.port, uri.path?.ifBlank { "/" }, uri.query, null).toASCIIString()
+        }.getOrDefault(raw.substringBefore("#"))
+    }
+
+    private fun sameSite(candidate: String, base: String): Boolean {
+        return runCatching {
+            val host = URL(candidate).host.lowercase().removePrefix("www.")
+            val root = URL(base).host.lowercase().removePrefix("www.")
+            host == root || host.endsWith(".$root")
+        }.getOrDefault(false)
+    }
+
+    private fun captureInspectionScript(): String = """(function(){
+      const body=document.body?document.body.innerText:'';
+      const title=(document.title||'').trim();
+      const lower=body.toLowerCase();
+      const visible=e=>{if(!e)return false;const s=getComputedStyle(e),r=e.getBoundingClientRect();return s.display!=='none'&&s.visibility!=='hidden'&&Number(s.opacity||1)>0&&r.width>0&&r.height>0};
+      const selectors=['#challenge-form','#cf-challenge-running','.cf-browser-verification','#challenge-stage','#cf-wrapper','form[action*="challenge"]','[id*="captcha" i]','[class*="captcha" i]','.cf-turnstile','iframe[src*="challenges.cloudflare.com"]','iframe[title*="challenge" i]'];
+      const blocked=selectors.some(q=>[...document.querySelectorAll(q)].some(visible))||/^(just a moment|attention required|security verification|checking your browser)/i.test(title)||/^(verify you are human|checking your browser|complete the security check)/i.test(lower.trim())||/\/cdn-cgi\/challenge-platform\//i.test(location.pathname);
+      const pathDashboard=/(^|\/)(dashboard|dash|panel|console)(\/|$)/i.test(location.pathname);
+      const dashboard=pathDashboard||(/\b(dashboard|tableau de bord|account overview|mon compte|my account)\b/i.test(title+' '+body)&&[...document.querySelectorAll('a,button,[role="button"]')].some(e=>/log out|logout|sign out|déconnexion/i.test((e.innerText||e.getAttribute('aria-label')||''))));
+      const links=[...document.querySelectorAll('a[href]')].map(a=>a.href).filter(Boolean);
+      return JSON.stringify({blocked:blocked,dashboard:dashboard,ready:document.readyState==='complete',url:location.href,title:title,html:'<!doctype html>'+document.documentElement.outerHTML,links:links});
+    })()"""
+
+    private fun inspectCapturePage(url: String) {
+        if (!captureActive || isFinishing) return
+        val token = captureToken
+        web.evaluateJavascript(captureInspectionScript()) { value ->
+            if (!captureActive || token != captureToken) return@evaluateJavascript
+            val raw = runCatching { JSONTokener(value ?: "null").nextValue() as? String ?: "{}" }.getOrDefault("{}")
+            val data = runCatching { JSONObject(raw) }.getOrDefault(JSONObject())
+            val observedUrl = data.optString("url", url)
+            val blocked = data.optBoolean("blocked", true)
+            val ready = data.optBoolean("ready", false)
+            val dashboard = data.optBoolean("dashboard", false)
+            if (blocked) {
+                captureDashboardReady = false
+                captureStableChecks = 0
+                if (!captureWaitingForHuman) Toast.makeText(this, "Vérification du site détectée. Résous-la manuellement ; Kenny attendra le retour au Dashboard.", Toast.LENGTH_LONG).show()
+                captureWaitingForHuman = true
+                captureHandler.postDelayed({ if (captureActive && token == captureToken) inspectCapturePage(web.url ?: observedUrl) }, 2500)
+                return@evaluateJavascript
+            }
+            if (!captureDashboardReady) {
+                if (ready && dashboard && data.optString("html").length > 30) {
+                    captureStableChecks++
+                    if (captureStableChecks < 2) {
+                        captureHandler.postDelayed({ if (captureActive && token == captureToken) inspectCapturePage(web.url ?: observedUrl) }, 1800)
+                        return@evaluateJavascript
+                    }
+                    captureDashboardReady = true
+                    captureWaitingForHuman = false
+                    captureStableChecks = 0
+                    Toast.makeText(this, "Dashboard confirmé. Début de l'archivage.", Toast.LENGTH_SHORT).show()
+                } else {
+                    captureStableChecks = 0
+                    captureHandler.postDelayed({ if (captureActive && token == captureToken) inspectCapturePage(web.url ?: observedUrl) }, 2500)
+                    return@evaluateJavascript
+                }
+            }
+            if (!ready || data.optString("html").length < 30) {
+                captureHandler.postDelayed({ if (captureActive && token == captureToken) inspectCapturePage(web.url ?: observedUrl) }, 1800)
+                return@evaluateJavascript
+            }
+            captureWaitingForHuman = false
+            saveCapturedPage(observedUrl, data.optString("title", observedUrl), data.optString("html"), data.optJSONArray("links") ?: JSONArray())
+        }
+    }
+
+    private fun saveCapturedPage(url: String, pageTitle: String, html: String, links: JSONArray) {
+        val normalized = normalizeCaptureUrl(url)
+        if (!captureVisited.add(normalized)) {
+            continueCapture()
+            return
+        }
+        capturePages[normalized] = pageTitle to html
+        KennyFloatingService.updateProgress(capturePages.size, capturePageLimit)
+        if (!capturePageOnly) {
+            for (i in 0 until links.length()) {
+                val candidate = links.optString(i)
+                if (candidate.startsWith("https://", true) && sameSite(candidate, normalized)) {
+                    val clean = normalizeCaptureUrl(candidate)
+                    val path = runCatching { URL(clean).path.lowercase() }.getOrDefault("")
+                    if (!Regex("(logout|log-out|signout|sign-out|delete|remove|unsubscribe|checkout|payment|purchase|cancel)").containsMatchIn(path) &&
+                        clean !in captureVisited && clean !in captureQueue && captureVisited.size + captureQueue.size < capturePageLimit) {
+                        captureQueue.add(clean)
+                    }
+                }
+            }
+        }
+        continueCapture()
+    }
+
+    private fun continueCapture() {
+        if (!captureActive) return
+        if (capturePages.size >= capturePageLimit || captureQueue.isEmpty()) {
+            captureActive = false
+            captureHandler.removeCallbacksAndMessages(null)
+            exportCaptureZip()
+            return
+        }
+        val next = captureQueue.removeFirst()
+        if (next in captureVisited) {
+            continueCapture()
+            return
+        }
+        captureToken++
+        web.loadUrl(next)
+    }
+
+    private fun exportCaptureZip() {
+        Thread {
+            try {
+                val snapshot = capturePages.toMap()
+                val paths = snapshot.keys.withIndex().associate { it.value to "pages/page_%04d.html".format(it.index + 1) }
+                val fileName = "kenny_site_${System.currentTimeMillis()}.zip"
+                val writeZip: (ZipOutputStream) -> Unit = { zip ->
+                    val index = StringBuilder("<!doctype html><html lang=\"fr\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Archive Kenny</title><body><h1>Archive Kenny</h1><ul>")
+                    snapshot.forEach { (pageUrl, pair) ->
+                        val local = paths[pageUrl] ?: return@forEach
+                        val safeTitle = pair.first.replace("&","&amp;").replace("<","&lt;").replace(">","&gt;").replace("\"","&quot;")
+                        index.append("<li><a href=\"").append(local).append("\">").append(safeTitle).append("</a></li>")
+                        var html = pair.second
+                        paths.forEach { (remote, target) ->
+                            val relative = target.substringAfterLast("/")
+                            html = html.replace(remote, relative)
+                        }
+                        zip.putNextEntry(ZipEntry(local)); zip.write(html.toByteArray(Charsets.UTF_8)); zip.closeEntry()
+                    }
+                    index.append("</ul></body></html>")
+                    zip.putNextEntry(ZipEntry("index.html")); zip.write(index.toString().toByteArray(Charsets.UTF_8)); zip.closeEntry()
+                    val readme = "Archive Kenny\nPages HTML capturées après validation manuelle du site.\nOuvre index.html pour naviguer entre les pages enregistrées.\nLes scripts/styles/images distants peuvent nécessiter une connexion.\n"
+                    zip.putNextEntry(ZipEntry("README.txt")); zip.write(readme.toByteArray()); zip.closeEntry()
+                }
+                if (android.os.Build.VERSION.SDK_INT >= 29) {
+                    val values = ContentValues().apply {
+                        put(MediaStore.MediaColumns.DISPLAY_NAME, fileName)
+                        put(MediaStore.MediaColumns.MIME_TYPE, "application/zip")
+                        put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS)
+                        put(MediaStore.MediaColumns.IS_PENDING, 1)
+                    }
+                    val uri = contentResolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values) ?: throw IllegalStateException("Création du ZIP impossible")
+                    contentResolver.openOutputStream(uri)?.use { raw -> ZipOutputStream(BufferedOutputStream(raw)).use(writeZip) } ?: throw IllegalStateException("Écriture du ZIP impossible")
+                    contentResolver.update(uri, ContentValues().apply { put(MediaStore.MediaColumns.IS_PENDING, 0) }, null, null)
+                } else {
+                    val out = File(getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS), fileName)
+                    out.parentFile?.mkdirs()
+                    FileOutputStream(out).use { raw -> ZipOutputStream(BufferedOutputStream(raw)).use(writeZip) }
+                }
+                runOnUiThread {
+                    KennyFloatingService.updateProgress(0, 0)
+                    Toast.makeText(this, "Archive créée : $fileName • ${snapshot.size} pages", Toast.LENGTH_LONG).show()
+                }
+            } catch (e: Exception) {
+                runOnUiThread {
+                    KennyFloatingService.updateProgress(0, 0)
+                    Toast.makeText(this, "Erreur d'archive : ${e.message}", Toast.LENGTH_LONG).show()
+                }
+            }
+        }.start()
+    }
+
     private fun iconButton(label:String, action:()->Unit)=Button(this).apply {
         text=label; textSize=20f; minWidth=42; minimumHeight=44
         setPadding(4,0,4,0)
@@ -214,7 +457,7 @@ class BrowserActivity : Activity() {
 
     private fun showMenu(anchor:View) {
         val popup=PopupMenu(this,anchor)
-        listOf("Nouvel onglet","Onglets ouverts","Partager la page","Copier l'adresse","Téléchargements","Favoris","Historique","Version ordinateur","Paramètres","À propos").forEach { popup.menu.add(it) }
+        listOf("Nouvel onglet","Onglets ouverts","Partager la page","Copier l'adresse","Téléchargements","Favoris","Historique","Version ordinateur","Bouton flottant Kenny","Paramètres","À propos").forEach { popup.menu.add(it) }
         popup.setOnMenuItemClickListener {
             when(it.title.toString()) {
                 "Nouvel onglet" -> createTab(homeUrl)
@@ -225,6 +468,7 @@ class BrowserActivity : Activity() {
                 "Favoris" -> showBookmarks()
                 "Version ordinateur" -> { desktop=!desktop; web.settings.userAgentString=if(desktop) web.settings.userAgentString.replace("Mobile","") else WebSettings.getDefaultUserAgent(this); web.settings.useWideViewPort=desktop; web.settings.loadWithOverviewMode=desktop; web.reload() }
                 "Téléchargements" -> startActivity(Intent(android.app.DownloadManager.ACTION_VIEW_DOWNLOADS))
+                "Bouton flottant Kenny" -> startActivity(Intent(android.provider.Settings.ACTION_ACCESSIBILITY_SETTINGS))
                 "Paramètres" -> showSettings()
                 "À propos" -> AlertDialog.Builder(this).setMessage("Kenny Browser 1.1\nNavigation multi-onglets et fenêtres secondaires. Les CAPTCHA sont résolus manuellement dans la page.").setPositiveButton("OK",null).show()
             }; true
@@ -251,5 +495,12 @@ class BrowserActivity : Activity() {
         else super.onBackPressed()
     }
     override fun onSaveInstanceState(outState:Bundle) { super.onSaveInstanceState(outState); if (::web.isInitialized) outState.putString("url",web.url) }
-    override fun onDestroy() { webViews.toList().forEach { it.stopLoading(); it.destroy() }; webViews.clear(); super.onDestroy() }
+    override fun onDestroy() {
+        captureActive = false
+        captureHandler.removeCallbacksAndMessages(null)
+        runCatching { unregisterReceiver(captureReceiver) }
+        webViews.toList().forEach { it.stopLoading(); it.destroy() }
+        webViews.clear()
+        super.onDestroy()
+    }
 }
