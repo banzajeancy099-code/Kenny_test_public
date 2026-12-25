@@ -3,6 +3,8 @@ package com.kenny.webexplorer
 import android.accessibilityservice.AccessibilityService
 import android.app.AlertDialog
 import android.content.Intent
+import android.content.ClipData
+import android.content.ClipboardManager
 import android.graphics.PixelFormat
 import android.os.Build
 import android.os.Handler
@@ -40,7 +42,10 @@ class ExplorerAccessibilityService : AccessibilityService() {
         floating = Button(this).apply {
             text = "KENNY\nPRÊT"
             contentDescription = "Kenny Web Explorer : appuyer pour proposer la collecte de la page Chrome"
-            setOnClickListener { showCaptureConfirmation() }
+            setOnClickListener {
+                if (showingProgress) Toast.makeText(this@ExplorerAccessibilityService, "Téléchargement en cours : ${floating?.text?.toString()?.substringAfter('\\n') ?: ""}", Toast.LENGTH_SHORT).show()
+                else showCaptureConfirmation()
+            }
         }
         val type = if (Build.VERSION.SDK_INT >= 26) WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY else WindowManager.LayoutParams.TYPE_PHONE
         val params = WindowManager.LayoutParams(154, 112, type, WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE, PixelFormat.TRANSLUCENT)
@@ -83,7 +88,8 @@ class ExplorerAccessibilityService : AccessibilityService() {
     }
 
     private fun showCaptureConfirmation() {
-        val url = currentChromeUrl
+        val freshUrl = rootInActiveWindow?.let { findChromeAddress(it) }.orEmpty()
+        val url = freshUrl.ifBlank { currentChromeUrl }
         if (url.isBlank()) {
             Toast.makeText(this, "URL non détectée. Affiche la barre d'adresse puis réessaie.", Toast.LENGTH_LONG).show()
             return
@@ -92,6 +98,7 @@ class ExplorerAccessibilityService : AccessibilityService() {
             .setTitle("Que souhaitez-vous télécharger ?")
             .setItems(arrayOf("Cette page uniquement", "Toutes les pages du site")) { _, which ->
                 val mode = if (which == 0) "page" else "site"
+                (getSystemService(CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText("URL Kenny", url))
                 val intent = Intent(this, MainActivity::class.java).apply {
                     addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
                     putExtra(MainActivity.EXTRA_START_URL, url)
