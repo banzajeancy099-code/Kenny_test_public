@@ -75,6 +75,37 @@ class BrowserActivity : Activity() {
     }
     private var homeUrl = "https://www.google.com"
     private var desktop = false
+    private var accessibilityPrompt: AlertDialog? = null
+
+    override fun onResume() {
+        super.onResume()
+        checkFloatingServiceEnabled()
+    }
+
+    private fun checkFloatingServiceEnabled() {
+        val expected = android.content.ComponentName(this, KennyFloatingService::class.java)
+        val enabled = android.provider.Settings.Secure.getString(
+            contentResolver, android.provider.Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES
+        ).orEmpty().split(':').any { entry ->
+            android.content.ComponentName.unflattenFromString(entry) == expected
+        }
+        if (enabled) {
+            accessibilityPrompt?.dismiss()
+            accessibilityPrompt = null
+            return
+        }
+        if (isFinishing || accessibilityPrompt?.isShowing == true) return
+        accessibilityPrompt = AlertDialog.Builder(this)
+            .setTitle("Activer le bouton flottant Kenny")
+            .setMessage("Pour afficher le bouton bleu Kenny et ses commandes d’archivage, appuie sur « Activer », sélectionne Kenny Browser dans les services d’accessibilité Android et autorise-le. Reviens ensuite ici : Kenny vérifiera automatiquement l’activation.")
+            .setPositiveButton("Activer") { _, _ ->
+                runCatching { startActivity(Intent(android.provider.Settings.ACTION_ACCESSIBILITY_SETTINGS)) }
+                    .onFailure { Toast.makeText(this, "Impossible d’ouvrir les paramètres d’accessibilité Android.", Toast.LENGTH_LONG).show() }
+            }
+            .setNegativeButton("Plus tard", null)
+            .create()
+        accessibilityPrompt?.show()
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
