@@ -66,6 +66,7 @@ class BrowserActivity : Activity() {
     private var lastObservedNavigationUrl = ""
     @Volatile private var captureDownloadsSuspended = true
     @Volatile private var captureDownloadThread: Thread? = null
+    @Volatile private var captureAssetConnection: java.net.HttpURLConnection? = null
     private val captureQueue = ArrayDeque<String>()
     private val captureVisited = linkedSetOf<String>()
     private val capturePages = linkedMapOf<String, Pair<String, String>>()
@@ -512,6 +513,7 @@ class BrowserActivity : Activity() {
             if (blocked) {
                 captureDownloadsSuspended = true
                 captureDownloadThread?.interrupt()
+                captureAssetConnection?.disconnect()
                 web.evaluateJavascript("window.__kennyArchiveStartAssets=false;window.__kennyArchiveSessionVerified=false;", null)
                 captureDashboardReady = false
                 if (expireCaptureWaitIfNeeded(token)) return@inspect
@@ -630,6 +632,7 @@ class BrowserActivity : Activity() {
                 try {
                     val conn = URL(assetUrl).openConnection() as java.net.HttpURLConnection
                     connection = conn
+                    captureAssetConnection = conn
                     conn.instanceFollowRedirects = true
                     conn.connectTimeout = 15000
                     conn.readTimeout = 20000
@@ -675,6 +678,7 @@ class BrowserActivity : Activity() {
                     // A denied or unreachable asset does not discard the HTML page.
                 } finally {
                     connection?.disconnect()
+                    if (captureAssetConnection === connection) captureAssetConnection = null
                 }
             }
             runOnUiThread {
@@ -702,6 +706,7 @@ class BrowserActivity : Activity() {
                 if (blocked) {
                     captureDownloadsSuspended = true
                     captureDownloadThread?.interrupt()
+                    captureAssetConnection?.disconnect()
                     captureDashboardReady = false
                     web.evaluateJavascript("window.__kennyArchiveStartAssets=false;window.__kennyArchiveSessionVerified=false;", null)
                     Toast.makeText(this, "Un changement de page ou une vérification a été détecté pendant le téléchargement. Kenny suspend immédiatement les ressources.", Toast.LENGTH_LONG).show()
