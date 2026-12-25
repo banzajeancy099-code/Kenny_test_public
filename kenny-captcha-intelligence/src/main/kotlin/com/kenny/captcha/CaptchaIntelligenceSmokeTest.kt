@@ -10,6 +10,17 @@ private fun expectState(name: String, expected: PageState, page: PageSnapshot) {
     }
 }
 
+private fun expectActiveProvider(name: String, provider: Provider, page: PageSnapshot) {
+    val result = CaptchaDecisionEngine().analyze(page)
+    check(result.state == PageState.CAPTCHA_ACTIVE) {
+        "$name: expected CAPTCHA_ACTIVE but got ${result.state}; reasons=${result.reasons}"
+    }
+    check(result.signals.any { it.provider == provider && it.activeChallenge }) {
+        "$name: missing active signal for $provider; signals=${result.signals}"
+    }
+    check(!result.archiveAuthorized) { "$name must never authorize archiving" }
+}
+
 fun main() {
     // Real challenge indicators: visible challenge is active.
     expectState("Cloudflare challenge URL", PageState.CAPTCHA_ACTIVE, PageSnapshot(
@@ -166,6 +177,52 @@ fun main() {
     }
     check(dashboardWithOrdinaryPhrases.archiveAuthorized)
 
+
+    // Explicit provider attribution: a positive state alone is not enough.
+    expectActiveProvider("Cloudflare provider attribution", Provider.CLOUDFLARE, PageSnapshot(
+        url = "https://example.com/cdn-cgi/challenge-platform/",
+        visibleText = "Just a moment",
+        html = "<div id='cf-chl-widget'>Checking your browser</div>"
+    ))
+    expectActiveProvider("Turnstile provider attribution", Provider.TURNSTILE, PageSnapshot(
+        url = "https://example.com/",
+        html = "<div class='cf-turnstile'></div>",
+        visibleMarkers = setOf("turnstile")
+    ))
+    expectActiveProvider("reCAPTCHA provider attribution", Provider.RECAPTCHA, PageSnapshot(
+        url = "https://example.com/",
+        html = "<div class='g-recaptcha'></div>",
+        visibleMarkers = setOf("recaptcha")
+    ))
+    expectActiveProvider("hCaptcha provider attribution", Provider.HCAPTCHA, PageSnapshot(
+        url = "https://example.com/",
+        html = "<div class='h-captcha'></div>",
+        visibleMarkers = setOf("hcaptcha")
+    ))
+
+    // False-positive guards: account verification and Cloudflare-branded help copy
+    // are not active challenges without challenge-specific evidence.
+    expectState("Email verification marker is not CAPTCHA", PageState.NORMAL_PAGE, PageSnapshot(
+        url = "https://example.com/account",
+        title = "Email verification",
+        visibleText = "Your email verification is complete. Manage your account security settings.",
+        visibleMarkers = setOf("email verification")
+    ))
+    expectState("OCR email verification instructions", PageState.NORMAL_PAGE, PageSnapshot(
+        url = "https://example.com/help",
+        ocrText = "Enter the six digit email verification code sent to your inbox."
+    ))
+    expectState("Cloudflare help copy without challenge markers", PageState.NORMAL_PAGE, PageSnapshot(
+        url = "https://example.com/help",
+        title = "Checking your browser settings",
+        visibleText = "Cloudflare helps protect this site. Read our browser verification guide.",
+        html = "<footer>Cloudflare security services</footer>"
+    ))
+    expectState("Generic human challenge remains detectable", PageState.CAPTCHA_ACTIVE, PageSnapshot(
+        url = "https://example.com/",
+        visibleText = "Select all the bicycles to continue."
+    ))
+
     expectState("Empty snapshot", PageState.INDETERMINATE, PageSnapshot(url = ""))
-    println("Kenny CAPTCHA Intelligence expanded regression tests: PASS (25 scenarios)")
+    println("Kenny CAPTCHA Intelligence provider and false-positive regression suite: PASS")
 }
