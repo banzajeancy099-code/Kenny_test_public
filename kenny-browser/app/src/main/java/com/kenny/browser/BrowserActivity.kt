@@ -63,6 +63,8 @@ class BrowserActivity : Activity() {
     private var captureMainFrameLoadError = false
     private var captureHttpStatusCode: Int? = null
     private var captureRedirectCount = 0
+    private var captureResourceLoadErrorCount = 0
+    private var captureResourceHttpErrorCount = 0
     private var lastObservedNavigationUrl = ""
     @Volatile private var captureDownloadsSuspended = true
     @Volatile private var captureDownloadThread: Thread? = null
@@ -249,6 +251,8 @@ class BrowserActivity : Activity() {
                             lastObservedNavigationUrl = url
                             captureMainFrameLoadError = false
                             captureHttpStatusCode = null
+                            captureResourceLoadErrorCount = 0
+                            captureResourceHttpErrorCount = 0
                             captureDownloadsSuspended = true
                             captureDownloadThread?.interrupt()
                             captchaInspector.resetStability()
@@ -272,17 +276,25 @@ class BrowserActivity : Activity() {
                 if (view === web && captureActive && !url.isNullOrBlank()) inspectCapturePage(url)
             }
             override fun onReceivedError(view: WebView?, request: WebResourceRequest?, error: WebResourceError?) {
-                if (view === web && request?.isForMainFrame == true) {
-                    captureMainFrameLoadError = true
-                    if (captureActive) captureHandler.post { inspectCapturePage(web.url ?: request?.url?.toString().orEmpty()) }
-                    Toast.makeText(this@BrowserActivity, "Erreur réseau : ${error?.description}", Toast.LENGTH_LONG).show()
+                if (view === web) {
+                    if (request?.isForMainFrame == true) {
+                        captureMainFrameLoadError = true
+                        if (captureActive) captureHandler.post { inspectCapturePage(web.url ?: request.url.toString()) }
+                        Toast.makeText(this@BrowserActivity, "Erreur réseau : ${error?.description}", Toast.LENGTH_LONG).show()
+                    } else if (captureActive) {
+                        captureResourceLoadErrorCount++
+                    }
                 }
             }
             override fun onReceivedHttpError(view: WebView?, request: WebResourceRequest?, response: WebResourceResponse?) {
-                if (view === web && request?.isForMainFrame == true && (response?.statusCode ?: 200) >= 400) {
-                    captureHttpStatusCode = response?.statusCode
-                    title.text = "HTTP ${response?.statusCode} • ${response?.reasonPhrase}"
-                    if (captureActive) captureHandler.post { inspectCapturePage(web.url ?: request?.url?.toString().orEmpty()) }
+                if (view === web && (response?.statusCode ?: 200) >= 400) {
+                    if (request?.isForMainFrame == true) {
+                        captureHttpStatusCode = response?.statusCode
+                        title.text = "HTTP ${response?.statusCode} • ${response?.reasonPhrase}"
+                        if (captureActive) captureHandler.post { inspectCapturePage(web.url ?: request.url.toString()) }
+                    } else if (captureActive) {
+                        captureResourceHttpErrorCount++
+                    }
                 }
             }
         }
@@ -449,6 +461,8 @@ class BrowserActivity : Activity() {
         captureMainFrameLoadError = false
         captureHttpStatusCode = null
         captureRedirectCount = 0
+        captureResourceLoadErrorCount = 0
+        captureResourceHttpErrorCount = 0
         lastObservedNavigationUrl = startUrl
         captchaInspector.resetStability()
         captureQueue.clear()
@@ -499,7 +513,9 @@ class BrowserActivity : Activity() {
             web,
             captureMainFrameLoadError,
             captureHttpStatusCode,
-            captureRedirectCount
+            captureRedirectCount,
+            captureResourceLoadErrorCount,
+            captureResourceHttpErrorCount
         ) { inspection ->
             if (!captureActive || token != captureToken) return@inspect
             val observedUrl = inspection.url.ifBlank { url }
@@ -695,7 +711,7 @@ class BrowserActivity : Activity() {
     private fun monitorCaptureDuringDownload(token: Int) {
         captureHandler.postDelayed({
             if (!captureActive || token != captureToken || captureDownloadThread?.isAlive != true) return@postDelayed
-            captchaInspector.inspect(web, captureMainFrameLoadError, captureHttpStatusCode, captureRedirectCount) { inspection ->
+            captchaInspector.inspect(web, captureMainFrameLoadError, captureHttpStatusCode, captureRedirectCount, captureResourceLoadErrorCount, captureResourceHttpErrorCount) { inspection ->
                 if (!captureActive || token != captureToken) return@inspect
                 val state = inspection.result.state
                 val blocked = state == com.kenny.captcha.PageState.CAPTCHA_ACTIVE ||
