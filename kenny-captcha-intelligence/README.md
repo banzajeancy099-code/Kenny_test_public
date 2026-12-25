@@ -1,30 +1,26 @@
-# Kenny CAPTCHA Intelligence — laboratoire indépendant
+# Kenny CAPTCHA Intelligence — integrated in Kenny Browser
 
-Ce module reste **isolé** : aucun fichier de Kenny Browser ni de Kenny Web Explorer n'est modifié. Aucun branchement Android/WebView n'est effectué à ce stade.
+The read-only decision core is shared with the Android app through the `:captcha-intelligence` Gradle project.
 
-## Moteurs indépendants
-- Cloudflare : route de challenge, signaux DOM et texte visible.
-- Turnstile, Google reCAPTCHA et hCaptcha : distinction entre simple présence de widget dans le HTML et marqueur confirmé visible par l'adaptateur hôte.
-- OCR : interprétation de texte fourni par un adaptateur externe (le noyau n'embarque pas encore ML Kit).
-- Signaux universels : formulations génériques et marqueurs DOM.
-- Décision : fusion des signaux, état prudent et autorisation d'archivage.
+## Runtime inspection
+- Cloudflare, Turnstile, Google reCAPTCHA and hCaptcha DOM/visibility signals.
+- DOM text, page title, URL, HTML, cookie names only, and account/login markers.
+- Screenshot capture of the visible WebView and on-device ML Kit OCR.
+- Page stability tracking and navigation diagnostics (URL transitions, main-frame network failures, HTTP errors and redirect count).
+- A single `CaptchaDecisionEngine` makes the final classification.
 
-## États
-- `CAPTCHA_ACTIVE` : preuve visible/forte d'un challenge actif.
-- `VERIFICATION_SUSPECTED` : widget ou balisage présent, mais activité non confirmée. L'archivage reste bloqué.
-- `VERIFICATION_PASSED_PAGE_NOT_AUTHENTICATED` : page accessible ou indice de clearance, sans preuve de compte connecté.
-- `LOGIN_REQUIRED`, `AUTHENTICATED_DASHBOARD`, `NORMAL_PAGE`, `INDETERMINATE`.
+## Archive safety
+- `cf_clearance` is diagnostic only; it never proves account authentication.
+- A visible CAPTCHA, suspected challenge, login form, main-frame error, HTTP error or indeterminate page blocks archiving.
+- Initial authorization requires a stable authenticated API-Football dashboard on the allowlisted host, an authenticated-account marker and no login form.
+- Every page is inspected before its HTML/resources are collected.
+- While assets are downloading, Kenny rechecks the visible page. A new challenge, login, error or ambiguous state suspends the worker and disconnects the active resource request.
+- JavaScript archive flags are reset on navigation and before any blocked state. Kotlin is the authority that re-enables them.
+- CAPTCHA handling remains manual. The engine does not click, solve, bypass or submit challenges.
 
-## Règles de sécurité
-1. Le nom `cf_clearance` n'est ni une preuve universelle de résolution, ni une preuve de connexion.
-2. Un widget caché/embarqué n'est pas automatiquement déclaré CAPTCHA actif.
-3. Un widget présent uniquement dans le HTML déclenche une suspicion prudente et bloque l'archivage.
-4. Un CAPTCHA visible détecté ou un état ambigu bloque toujours l'archivage.
-5. L'archivage n'est autorisé que sur l'hôte Dashboard autorisé, avec marqueur de compte connecté, page stable et absence de formulaire de connexion.
-6. Le moteur est en lecture seule : il ne clique pas, ne résout pas, ne contourne pas et ne soumet aucun CAPTCHA.
+## Build and validation
+- Standalone engine: `gradle -p kenny-captcha-intelligence run`.
+- Android app: `gradle -p kenny-browser :app:assembleDebug`.
+- GitHub Actions runs both checks for changes in either project.
 
-## Limites actuelles
-Le noyau ne réalise pas lui-même l'analyse visuelle d'une capture d'écran : il consomme le texte OCR et les marqueurs de visibilité fournis par l'application hôte. Les sélecteurs doivent être validés sur des pages réelles et les adaptateurs doivent calculer correctement la visibilité DOM. Les tests sont des scénarios synthétiques, pas une certification de compatibilité universelle.
-
-## Exécution
-Depuis ce dossier : `gradle run`.
+Synthetic regression tests verify provider attribution, false positives, clearance-only behavior, login precedence, and navigation/HTTP error blocking. A green CI build does not replace real-device validation on the supported Android device and real protected sites.
