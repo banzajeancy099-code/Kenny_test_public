@@ -86,6 +86,56 @@ class MainActivity : Activity() {
         root.addView(urlInput); root.addView(start); root.addView(stop); root.addView(resumeButton); root.addView(status)
         root.addView(web, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f))
         setContentView(root)
+        createNotificationChannel()
+        if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+            requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 7302)
+        }
+        handleIncomingIntent(intent)
+    }
+
+    override fun onNewIntent(incoming: Intent) {
+        super.onNewIntent(incoming)
+        handleIncomingIntent(incoming)
+    }
+
+    private fun handleIncomingIntent(incoming: Intent) {
+        val approved = incoming.getBooleanExtra(EXTRA_USER_APPROVED, false)
+        val sharedUrl = incoming.getStringExtra(EXTRA_START_URL)
+        if (approved && !sharedUrl.isNullOrBlank()) {
+            urlInput.setText(sharedUrl)
+            status.text = "URL reçue depuis Chrome. Autorisation de collecte confirmée."
+            mainHandler.postDelayed({ if (!isFinishing) begin() }, 350)
+        }
+    }
+
+    private fun createNotificationChannel() {
+        if (Build.VERSION.SDK_INT >= 26) {
+            val channel = NotificationChannel(NOTIFICATION_CHANNEL, "Kenny Web Explorer", NotificationManager.IMPORTANCE_DEFAULT)
+            channel.description = "Progression de collecte et alertes CAPTCHA"
+            getSystemService(NotificationManager::class.java).createNotificationChannel(channel)
+        }
+    }
+
+    private fun showStatusNotification(title: String, message: String, ongoing: Boolean = false) {
+        if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) return
+        val builder = if (Build.VERSION.SDK_INT >= 26) {
+            Notification.Builder(this, NOTIFICATION_CHANNEL)
+        } else {
+            @Suppress("DEPRECATION")
+            Notification.Builder(this)
+        }
+        val notification = builder.setSmallIcon(android.R.drawable.stat_sys_download)
+            .setContentTitle(title)
+            .setContentText(message)
+            .setStyle(Notification.BigTextStyle().bigText(message))
+            .setOngoing(ongoing)
+            .setAutoCancel(!ongoing)
+            .build()
+        (getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager).notify(NOTIFICATION_ID, notification)
+    }
+
+    private fun clearStatusNotification() {
+        (getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager).cancel(NOTIFICATION_ID)
     }
 
     private fun begin() {
