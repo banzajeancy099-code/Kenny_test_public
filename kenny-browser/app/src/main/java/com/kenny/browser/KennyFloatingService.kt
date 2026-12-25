@@ -17,6 +17,7 @@ class KennyFloatingService : AccessibilityService() {
     companion object {
         const val ACTION_CAPTURE_REQUEST = "com.kenny.browser.ACTION_CAPTURE_REQUEST"
         const val ACTION_CAPTURE_CONTROLS = "com.kenny.browser.ACTION_CAPTURE_CONTROLS"
+        const val EXTRA_FLOATING_TAP = "com.kenny.browser.EXTRA_FLOATING_TAP"
         @Volatile private var active: KennyFloatingService? = null
         fun updateProgress(done: Int, total: Int) {
             val service = active ?: return
@@ -32,6 +33,7 @@ class KennyFloatingService : AccessibilityService() {
     private var floating: Button? = null
     @Volatile private var progressActive = false
     @Volatile private var currentUrl = ""
+    @Volatile private var foregroundPackage = ""
 
     private fun runOnMain(block: () -> Unit) {
         android.os.Handler(mainLooper).post(block)
@@ -48,6 +50,22 @@ class KennyFloatingService : AccessibilityService() {
             backgroundTintList = ColorStateList.valueOf(Color.rgb(25, 118, 210))
             contentDescription = "Kenny : démarrer l'archivage de la page"
             setOnClickListener {
+                // Hors de Kenny Browser, ramener d'abord le navigateur au premier plan :
+                // les boîtes de dialogue ne peuvent pas être utilisées derrière une autre app.
+                if (foregroundPackage != packageName) {
+                    val launch = packageManager.getLaunchIntentForPackage(packageName)
+                    if (launch == null) {
+                        Toast.makeText(this@KennyFloatingService, "Impossible d'ouvrir Kenny Browser.", Toast.LENGTH_LONG).show()
+                    } else {
+                        launch.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK or
+                            android.content.Intent.FLAG_ACTIVITY_CLEAR_TOP or
+                            android.content.Intent.FLAG_ACTIVITY_SINGLE_TOP)
+                        launch.putExtra(EXTRA_FLOATING_TAP, true)
+                        runCatching { startActivity(launch) }
+                            .onFailure { Toast.makeText(this@KennyFloatingService, "Impossible de revenir dans Kenny Browser.", Toast.LENGTH_LONG).show() }
+                    }
+                    return@setOnClickListener
+                }
                 if (progressActive) {
                     sendBroadcast(android.content.Intent(ACTION_CAPTURE_CONTROLS).setPackage(packageName))
                 } else {
@@ -67,7 +85,10 @@ class KennyFloatingService : AccessibilityService() {
     }
 
     override fun onAccessibilityEvent(event: AccessibilityEvent?) {
-        if (event?.packageName?.toString() != packageName) return
+        val eventPackage = event?.packageName?.toString().orEmpty()
+        if (eventPackage.isBlank()) return
+        foregroundPackage = eventPackage
+        if (eventPackage != packageName) return
         val root = rootInActiveWindow ?: return
         val found = findAddress(root)
         if (found.isNotBlank()) {
