@@ -422,7 +422,7 @@ class BrowserActivity : Activity() {
       const pathDashboard=/(^|\/)(dashboard|dash|panel|console)(\/|$)/i.test(location.pathname);
       const dashboard=pathDashboard||(/\b(dashboard|tableau de bord|account overview|mon compte|my account)\b/i.test(title+' '+body)&&[...document.querySelectorAll('a,button,[role="button"]')].some(e=>/log out|logout|sign out|déconnexion/i.test((e.innerText||e.getAttribute('aria-label')||''))));
       const links=[...document.querySelectorAll('a[href]')].map(a=>a.href).filter(Boolean);
-      if(!window.__kennyArchiveAssetsLoading&&!window.__kennyArchiveAssetsReady){
+      if(!blocked&&dashboard&&!window.__kennyArchiveAssetsLoading&&!window.__kennyArchiveAssetsReady){
         window.__kennyArchiveAssetsLoading=true;
         (async()=>{
           const seen=new Set(), queue=[];
