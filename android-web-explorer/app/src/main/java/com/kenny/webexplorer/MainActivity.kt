@@ -48,6 +48,9 @@ class MainActivity : Activity() {
     private var challengeDetected = false
     private var clearVerificationChecks = 0
     private var pageCheckToken = 0
+    private var mainFrameHttpStatus: Int? = null
+    private var capturedCount = 0
+    private val attempted = linkedSetOf<String>()
     private val visited = linkedSetOf<String>()
     private val queue = ArrayDeque<String>()
     private val files = java.util.Collections.synchronizedMap(linkedMapOf<String, ByteArray>())
@@ -71,16 +74,48 @@ class MainActivity : Activity() {
             settings.loadsImagesAutomatically = true
             settings.allowFileAccess = false
             webViewClient = object : WebViewClient() {
-                override fun onPageFinished(view: WebView?, url: String?) {
-                    if (running && url != null) {
+                override fun onPageStarted(view: WebView?, url: String?, favicon: android.graphics.Bitmap?) {
+                    if (url != null) {
                         currentUrl = url
-                        val token = ++pageCheckToken
-                        // Laisser les scripts de sécurité et les widgets CAPTCHA s'initialiser.
-                        mainHandler.postDelayed({
-                            if (running && token == pageCheckToken && currentUrl == url) {
-                                checkPageBeforeCapture(url, token)
-                            }
-                        }, 3500)
+                        mainFrameHttpStatus = null
+                        pageCheckToken++
+                    }
+                }
+
+                override fun onPageFinished(view: WebView?, url: String?) {
+                    if (!running || view == null || url == null) return
+                    currentUrl = url
+                    val token = pageCheckToken
+                    // onPageFinished ne garantit pas que le DOM visible est à jour.
+                    view.postVisualStateCallback(token.toLong(), object : WebView.VisualStateCallback() {
+                        override fun onComplete(requestId: Long) {
+                            mainHandler.postDelayed({
+                                if (running && token == pageCheckToken && currentUrl == url) {
+                                    checkPageBeforeCapture(url, token)
+                                }
+                            }, 900)
+                        }
+                    })
+                }
+
+                override fun onReceivedHttpError(
+                    view: WebView?,
+                    request: WebResourceRequest?,
+                    errorResponse: WebResourceResponse?
+                ) {
+                    // Les erreurs d'images/iframes ne doivent pas bloquer la page.
+                    if (request?.isForMainFrame == true && errorResponse != null) {
+                        mainFrameHttpStatus = errorResponse.statusCode
+                    }
+                }
+
+                override fun onReceivedError(
+                    view: WebView?,
+                    request: WebResourceRequest?,
+                    error: WebResourceError?
+                ) {
+                    if (request?.isForMainFrame == true && error != null) {
+                        mainFrameHttpStatus = -error.errorCode
                     }
                 }
             }
@@ -161,78 +196,104 @@ class MainActivity : Activity() {
         val raw = urlInput.text.toString().trim()
         val parsed = runCatching { URL(if (raw.startsWith("https://")) raw else "https://$raw") }.getOrNull()
         if (parsed == null || parsed.protocol != "https") { status.text = "Adresse HTTPS invalide."; return }
-        visited.clear(); queue.clear(); files.clear(); downloads.clear()
-        originHost = parsed.host
+        attempted.clear(); visited.clear(); queue.clear(); files.clear(); downloads.clear()
+        capturedCount = 0
+        mainFrameHttpStatus = null
+        waitingForHuman = false
+        challengeDetected = false
+        clearVerificationChecks = 0
+        originHost = parsed.host.lowercase()
         queue.add(parsed.toString()); running = true
         showStatusNotification("Collecte démarrée", "0 page téléchargée • objectif maximum : $pageLimit", true)
         loadNext()
     }
 
     private fun loadNext() {
-        if (!running || queue.isEmpty() || visited.size >= pageLimit) {
+        if (!running || queue.isEmpty() || capturedCount >= pageLimit) {
             running = false
-            status.text = "Exploration arrêtée/terminée : ${visited.size} pages. Préparation du ZIP…"
-            showStatusNotification("Collecte terminée", "${visited.size} pages visitées • préparation du ZIP", false)
+            status.text = "Exploration arrêtée/terminée : ${capturedCount} pages enregistrées. Préparation du ZIP…"
+            showStatusNotification("Collecte terminée", "${capturedCount} pages enregistrées • préparation du ZIP", false)
             exportZip(); return
         }
         val next = queue.removeFirst()
-        if (!visited.add(next)) { loadNext(); return }
+        if (next in attempted || next in visited) { loadNext(); return }
+        attempted.add(next)
         currentUrl = next
+        mainFrameHttpStatus = null
         web.loadUrl(next)
     }
 
-    // Une seule source de vérité pour la détection : utilisée avant capture,
-    // pendant l'attente CAPTCHA et au moment exact de sauvegarder la page.
+    // Détection prudente : un widget Turnstile, son iframe, son champ caché
+    // ou le script JS Detections ne prouvent PAS qu'un challenge bloque encore.
     private fun pageInspectionScript(): String = """(function(){
-      const title=(document.title||'').toLowerCase();
-      const body=(document.body?document.body.innerText:'').toLowerCase();
-      const selectors=[
+      const title=(document.title||'').trim().toLowerCase();
+      const body=(document.body?document.body.innerText:'').trim();
+      const lower=body.toLowerCase();
+      const visible=(el)=>{
+        if(!el) return false;
+        const st=getComputedStyle(el), r=el.getBoundingClientRect();
+        return st.display!=='none' && st.visibility!=='hidden' &&
+          Number(st.opacity||1)>0 && r.width>0 && r.height>0;
+      };
+      const blockingSelectors=[
         '#challenge-form','#cf-challenge-running','.cf-browser-verification',
         '#challenge-stage','#cf-wrapper','#challenge-spinner',
-        'iframe[src*="challenges.cloudflare.com"]',
-        'input[name="cf-turnstile-response"]','.cf-turnstile',
-        'form[action*="challenge"]','script[src*="/cdn-cgi/challenge-platform/"]',
+        'form[action*="challenge"]',
         '[id*="captcha" i]','[class*="captcha" i]'
-      ].join(',');
-      const node=!!document.querySelector(selectors);
-      const phrases=[
-        'verify you are human','are you a robot','unusual traffic',
-        'security check','checking your browser','just a moment',
-        'attention required','complete the security check','performing security verification'
       ];
-      const challengePath=location.pathname.includes('/cdn-cgi/challenge-platform/');
-      const challengeTitle=/just a moment|attention required|security verification/i.test(title);
-      const challengeText=phrases.some(x=>title.includes(x)||body.includes(x));
-      const blocked=node||challengePath||challengeTitle||challengeText;
-      const text=document.body?document.body.innerText:'';
+      const visibleBlocker=blockingSelectors.some(sel=>
+        [...document.querySelectorAll(sel)].some(visible));
+      const challengeTitle=/^(just a moment|attention required|security verification|checking your browser)(\s|$)/i.test(title);
+      const challengeLead=/^(checking your browser|verify you are human|performing security verification|complete the security check|one more step)/i.test(lower);
+      const challengePath=/\/cdn-cgi\/challenge-platform\//i.test(location.pathname);
+      const blocked=visibleBlocker || challengeTitle || challengeLead || challengePath;
+      const text=body;
       return JSON.stringify({
-        blocked,
+        blocked, visibleBlocker, challengeTitle, challengeLead, challengePath,
         ready:document.readyState==='complete',
         length:text.trim().length,
-        url:location.href,
-        title:document.title,
-        text,
+        url:location.href, title:document.title, text,
         html:'<!doctype html>'+document.documentElement.outerHTML,
         links:[...document.querySelectorAll('a[href]')].map(a=>a.href),
         images:[...document.images].map(i=>i.currentSrc||i.src).filter(Boolean)
       });
     })();"""
 
+    private fun isAllowedPageUrl(value: String): Boolean {
+        return runCatching {
+            val u = URL(value)
+            u.protocol.equals("https", true) && u.host.equals(originHost, true)
+        }.getOrDefault(false)
+    }
+
     private fun capture(url: String) {
-        // Refaire le contrôle juste avant d'écrire : une disparition temporaire
-        // du widget ne doit jamais suffire à archiver une page de défi.
         web.evaluateJavascript(pageInspectionScript()) { encoded ->
             try {
                 val payload = org.json.JSONTokener(encoded).nextValue() as? String ?: ""
                 val data = JSONObject(payload)
                 val actualUrl = data.optString("url", url).ifBlank { url }
-                if (data.optBoolean("blocked", true) ||
+                val mainStatus = mainFrameHttpStatus
+                if (!isAllowedPageUrl(actualUrl) ||
+                    data.optBoolean("blocked", true) ||
                     !data.optBoolean("ready", false) ||
-                    data.optInt("length") <= 30) {
+                    data.optInt("length") <= 30 ||
+                    (mainStatus != null && mainStatus < 0)) {
                     pauseForHumanVerification(actualUrl)
                     return@evaluateJavascript
                 }
-                val n = visited.size.toString().padStart(4, '0')
+                if (mainStatus != null && mainStatus >= 400) {
+                    pauseForHumanVerification(actualUrl)
+                    return@evaluateJavascript
+                }
+                if (actualUrl in visited) {
+                    waitingForHuman = false
+                    runOnUiThread { resumeButton.isEnabled = false }
+                    loadNext()
+                    return@evaluateJavascript
+                }
+                visited.add(actualUrl)
+                capturedCount++
+                val n = capturedCount.toString().padStart(4, '0')
                 val title = data.optString("title")
                 val text = data.optString("text")
                 files["pages/$n.txt"] = text.toByteArray(Charsets.UTF_8)
@@ -241,9 +302,9 @@ class MainActivity : Activity() {
                 val links = data.optJSONArray("links") ?: JSONArray()
                 for (i in 0 until links.length()) {
                     val candidate = links.optString(i)
-                    val u = runCatching { URL(candidate) }.getOrNull()
-                    if (u != null && u.protocol == "https" && u.host == originHost &&
-                        candidate !in visited && queue.none { it == candidate }) queue.add(candidate)
+                    if (isAllowedPageUrl(candidate) &&
+                        candidate !in attempted && candidate !in visited &&
+                        queue.none { it == candidate }) queue.add(candidate)
                 }
                 val images = data.optJSONArray("images") ?: JSONArray()
                 for (i in 0 until minOf(images.length(), 20)) {
@@ -251,12 +312,13 @@ class MainActivity : Activity() {
                     if (imageUrl.startsWith("https://")) downloads.add(executor.submit { fetchImage(imageUrl, n, i) })
                 }
                 currentUrl = actualUrl
+                waitingForHuman = false
+                challengeDetected = false
                 runOnUiThread { resumeButton.isEnabled = false }
-                status.text = "Pages : ${visited.size} • Liens en attente : ${queue.size} • Fichiers : ${files.size}"
-                showStatusNotification("Kenny collecte", "${visited.size} pages visitées • ${queue.size} liens en attente", true)
+                status.text = "Pages enregistrées : $capturedCount • Liens en attente : ${queue.size} • Fichiers : ${files.size}"
+                showStatusNotification("Kenny collecte", "$capturedCount pages enregistrées • ${queue.size} liens en attente", true)
                 loadNext()
             } catch (e: Exception) {
-                files["pages/capture-error.txt"] = "Capture refusée ou incomplète : ${e.message}".toByteArray()
                 pauseForHumanVerification(web.url ?: currentUrl)
             }
         }
@@ -270,9 +332,11 @@ class MainActivity : Activity() {
         clearVerificationChecks = 0
         runOnUiThread {
             resumeButton.isEnabled = true
-            status.text = "Contrôle de sécurité toujours présent ou état incertain. Résolvez-le dans Kenny ; aucune page ne sera enregistrée avant vérification."
-            showStatusNotification("Vérification requise", "Collecte en pause. Résolvez le contrôle dans Kenny.", false)
+            status.text = "Vérification nécessaire ou accès non confirmé. Résolvez le contrôle dans cette fenêtre Kenny, puis attendez la reprise. Aucune page n'est enregistrée pendant le doute."
+            showStatusNotification("Vérification requise", "Collecte en pause. Terminez le contrôle dans Kenny.", false)
         }
+        // Pas de reload automatique : Cloudflare poursuit normalement la navigation
+        // après validation. Le WebView conserve son propre magasin de cookies.
         pollHumanVerification()
     }
 
@@ -281,13 +345,18 @@ class MainActivity : Activity() {
         web.evaluateJavascript(pageInspectionScript()) { value ->
             if (!running || token != pageCheckToken) return@evaluateJavascript
             val json = parseCheckResult(value)
-            if (json.optBoolean("blocked", true)) {
-                pauseForHumanVerification(json.optString("url", url))
+            val observed = json.optString("url", url)
+            if (!isAllowedPageUrl(observed) ||
+                json.optBoolean("blocked", true) ||
+                (mainFrameHttpStatus != null && mainFrameHttpStatus!! < 0)) {
+                pauseForHumanVerification(observed)
+            } else if (mainFrameHttpStatus != null && mainFrameHttpStatus!! >= 400) {
+                pauseForHumanVerification(observed)
             } else if (json.optBoolean("ready", false) && json.optInt("length") > 30) {
                 clearVerificationChecks++
                 if (clearVerificationChecks >= 2) {
                     clearVerificationChecks = 0
-                    capture(json.optString("url", url))
+                    capture(observed)
                 } else {
                     mainHandler.postDelayed({ checkPageBeforeCapture(url, token) }, 1800)
                 }
@@ -305,8 +374,7 @@ class MainActivity : Activity() {
         }.getOrDefault(JSONObject())
     }
 
-    // Après intervention, on exige quatre états propres consécutifs.
-    // Le contrôle final est répété dans capture() avant tout archivage.
+    // Après résolution humaine, attendre plusieurs états propres et un rendu stable.
     private fun pollHumanVerification() {
         if (!waitingForHuman || isFinishing) return
         mainHandler.postDelayed({
@@ -315,11 +383,12 @@ class MainActivity : Activity() {
                 if (!waitingForHuman || isFinishing) return@evaluateJavascript
                 val json = parseCheckResult(value)
                 val observedUrl = json.optString("url")
-                val clean = !json.optBoolean("blocked", true) &&
+                val statusCode = mainFrameHttpStatus
+                val clean = isAllowedPageUrl(observedUrl) &&
+                    !json.optBoolean("blocked", true) &&
                     json.optBoolean("ready", false) &&
                     json.optInt("length") > 30 &&
-                    observedUrl.startsWith("https://") &&
-                    !observedUrl.contains("/cdn-cgi/challenge-platform/")
+                    (statusCode == null || statusCode in 200..399)
                 if (!clean) {
                     clearVerificationChecks = 0
                     pollHumanVerification()
@@ -332,10 +401,10 @@ class MainActivity : Activity() {
                         clearVerificationChecks = 0
                         running = true
                         resumeButton.isEnabled = false
-                        status.text = "Contrôle non détecté de façon stable. Vérification finale de la page avant archivage…"
+                        status.text = "Accès à la page confirmé dans Kenny. Contrôle final avant archivage…"
                         clearStatusNotification()
-                        showStatusNotification("Vérification en cours", "Contrôle visuellement absent ; contrôle final avant collecte.", true)
-                        capture(web.url ?: observedUrl)
+                        showStatusNotification("Accès confirmé", "La page cible est accessible ; archivage en cours.", true)
+                        capture(observedUrl)
                     } else {
                         pollHumanVerification()
                     }
@@ -349,6 +418,8 @@ class MainActivity : Activity() {
             val conn = URL(address).openConnection() as HttpURLConnection
             conn.connectTimeout = 7000; conn.readTimeout = 9000
             conn.instanceFollowRedirects = true
+            // Les images sont une récupération facultative hors WebView :
+            // elles ne participent jamais à la décision CAPTCHA/accès.
             conn.setRequestProperty("User-Agent", "KennyWebExplorer/0.1")
             if (conn.responseCode == 200 && (conn.contentLengthLong in 0..8_000_000 || conn.contentLengthLong == -1L)) {
                 val bytes = conn.inputStream.use { input ->
