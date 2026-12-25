@@ -529,6 +529,7 @@ class BrowserActivity : Activity() {
      */
     private fun captureAndSaveResources(pageUrl: String, pageTitle: String, html: String, links: JSONArray, token: Int) {
         val userAgent = web.settings.userAgentString
+        val alreadyCaptured = captureAssets.keys.toSet()
         Thread {
             val found = linkedMapOf<String, Triple<String, String, ByteArray>>()
             val queue = ArrayDeque<String>()
@@ -549,7 +550,7 @@ class BrowserActivity : Activity() {
             }
             fun enqueue(raw: String, base: String) {
                 val u = resolve(raw, base) ?: return
-                if (queued.add(u) && u !in captureAssets) queue.add(u)
+                if (queued.add(u) && u !in alreadyCaptured) queue.add(u)
             }
             fun cssRefs(css: String, base: String) {
                 Regex("""(?is)url\(\s*(['"]?)(.*?)\1\s*\)""").findAll(css).forEach { enqueue(it.groupValues[2], base) }
@@ -571,7 +572,7 @@ class BrowserActivity : Activity() {
 
             while (queue.isNotEmpty() && found.size < maxCount && total < maxTotal) {
                 val assetUrl = queue.removeFirst()
-                if (assetUrl in captureAssets || assetUrl in found) continue
+                if (assetUrl in alreadyCaptured || assetUrl in found) continue
                 var connection: java.net.HttpURLConnection? = null
                 try {
                     val conn = URL(assetUrl).openConnection() as java.net.HttpURLConnection
