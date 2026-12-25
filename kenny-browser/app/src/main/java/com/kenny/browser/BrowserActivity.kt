@@ -420,11 +420,11 @@ class BrowserActivity : Activity() {
       const selectors=['#challenge-form','#cf-challenge-running','.cf-browser-verification','#challenge-stage','#cf-wrapper','form[action*="challenge"]','[id*="captcha" i]','[class*="captcha" i]','.cf-turnstile','iframe[src*="challenges.cloudflare.com"]','iframe[title*="challenge" i]'];
       const isBlocked=()=>selectors.some(q=>[...document.querySelectorAll(q)].some(visible))||/^(just a moment|attention required|security verification|checking your browser)/i.test(title)||/^(verify you are human|checking your browser|complete the security check)/i.test(lower.trim())||/\/cdn-cgi\/challenge-platform\//i.test(location.pathname);
       const blocked=isBlocked();
-      if(blocked)window.__kennyArchiveStartAssets=false;
+      if(blocked){window.__kennyArchiveStartAssets=false;window.__kennyArchiveSessionVerified=false;}
       const pathDashboard=/(^|\/)(dashboard|dash|panel|console)(\/|$)/i.test(location.pathname);
       const dashboard=pathDashboard||(/\b(dashboard|tableau de bord|account overview|mon compte|my account)\b/i.test(title+' '+body)&&[...document.querySelectorAll('a,button,[role="button"]')].some(e=>/log out|logout|sign out|déconnexion/i.test((e.innerText||e.getAttribute('aria-label')||''))));
       const links=[...document.querySelectorAll('a[href]')].map(a=>a.href).filter(Boolean);
-      if(!blocked&&dashboard&&window.__kennyArchiveStartAssets===true&&!window.__kennyArchiveAssetsLoading&&!window.__kennyArchiveAssetsReady){
+      if(!blocked&&(dashboard||window.__kennyArchiveSessionVerified===true)&&window.__kennyArchiveStartAssets===true&&!window.__kennyArchiveAssetsLoading&&!window.__kennyArchiveAssetsReady){
         window.__kennyArchiveAssetsLoading=true;
         (async()=>{
           const seen=new Set(), queue=[];
@@ -499,7 +499,7 @@ class BrowserActivity : Activity() {
             }
             // Le JavaScript n'a le droit de télécharger les ressources qu'après les contrôles Kotlin.
             // Pour les pages suivantes, la session déjà vérifiée reste autorisée tant qu'aucun blocage n'est détecté.
-            web.evaluateJavascript("window.__kennyArchiveStartAssets=true;", null)
+            web.evaluateJavascript("window.__kennyArchiveSessionVerified=true;window.__kennyArchiveStartAssets=true;", null)
             if (!data.optBoolean("assetsReady", false)) {
                 captureHandler.postDelayed({ if (captureActive && token == captureToken) inspectCapturePage(web.url ?: observedUrl) }, 1200)
                 return@evaluateJavascript
