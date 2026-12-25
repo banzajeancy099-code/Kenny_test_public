@@ -550,7 +550,7 @@ class BrowserActivity : Activity() {
                 return@inspect
             }
 
-            if (!inspection.ready || inspection.html.length < 30) {
+            if (!inspection.ready || inspection.html.length < 30 || !inspection.stableForRequiredWindow) {
                 if (expireCaptureWaitIfNeeded(token)) return@inspect
                 captureHandler.postDelayed({ if (captureActive && token == captureToken) inspectCapturePage(web.url ?: observedUrl) }, 1500)
                 return@inspect
@@ -721,7 +721,7 @@ class BrowserActivity : Activity() {
                     state == com.kenny.captcha.PageState.VERIFICATION_SUSPECTED ||
                     state == com.kenny.captcha.PageState.LOGIN_REQUIRED ||
                     state == com.kenny.captcha.PageState.INDETERMINATE ||
-                    captureMainFrameLoadError || (captureHttpStatusCode ?: 0) >= 400
+                    captureMainFrameLoadError || (captureHttpStatusCode ?: 0) >= 400 || !inspection.stableForRequiredWindow
                 if (blocked) {
                     captureDownloadsSuspended = true
                     captureDownloadThread?.interrupt()
