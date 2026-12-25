@@ -77,10 +77,10 @@ private object CloudflareDetector : ProviderDetector {
         val text = page.visibleText + " " + page.title + " " + page.ocrText
         val evidence = mutableListOf<String>()
         val strongUrl = url.contains("/cdn-cgi/challenge-platform") || url.contains("/challenge/")
-        val markup = listOf("cf-chl-", "challenges.cloudflare.com", "cf-browser-verification", "challenge-form").any(html::contains)
+        val markup = listOf("cf-chl-", "challenges.cloudflare.com/cdn-cgi/challenge-platform", "cf-browser-verification", "challenge-form").any(html::contains)
         // "Just a moment" is common ordinary UI copy; accept it only with Cloudflare context.
         val cloudflareContext = listOf(
-            "cf-chl-", "challenges.cloudflare.com", "cf-browser-verification"
+            "cf-chl-", "challenges.cloudflare.com/cdn-cgi/challenge-platform", "cf-browser-verification"
         ).any(html::contains) || url.contains("/cdn-cgi/challenge-platform") ||
             url.contains("/challenge/")
         val contextualCloudflarePhrase =
