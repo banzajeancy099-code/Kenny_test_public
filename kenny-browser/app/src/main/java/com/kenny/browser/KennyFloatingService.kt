@@ -14,12 +14,14 @@ import java.util.regex.Pattern
 class KennyFloatingService : AccessibilityService() {
     companion object {
         const val ACTION_CAPTURE_REQUEST = "com.kenny.browser.ACTION_CAPTURE_REQUEST"
+        const val ACTION_CAPTURE_CONTROLS = "com.kenny.browser.ACTION_CAPTURE_CONTROLS"
         @Volatile private var active: KennyFloatingService? = null
         fun updateProgress(done: Int, total: Int) {
             val service = active ?: return
             service.runOnMain {
                 service.progressActive = total > 0
-                service.floating?.text = if (total > 0) "KENNY\n$done/$total" else "KENNY\nPRÊT"
+                service.floating?.text = "K"
+                service.floating?.contentDescription = if (total > 0) "Collecte : $done/$total. Appuyer pour les commandes." else "Appuyer pour démarrer Kenny."
             }
         }
     }
@@ -38,11 +40,12 @@ class KennyFloatingService : AccessibilityService() {
         active = this
         manager = getSystemService(WINDOW_SERVICE) as WindowManager
         floating = Button(this).apply {
-            text = "KENNY\nPRÊT"
+            text = "K"
+            textSize = 20f
             contentDescription = "Kenny : démarrer l'archivage de la page"
             setOnClickListener {
                 if (progressActive) {
-                    Toast.makeText(this@KennyFloatingService, "Archivage en cours : ${text.toString().substringAfter('\n')}", Toast.LENGTH_SHORT).show()
+                    sendBroadcast(android.content.Intent(ACTION_CAPTURE_CONTROLS).setPackage(packageName))
                 } else {
                     val url = currentUrl
                     if (url.isBlank()) {
@@ -54,7 +57,7 @@ class KennyFloatingService : AccessibilityService() {
             }
         }
         val type = if (Build.VERSION.SDK_INT >= 26) WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY else WindowManager.LayoutParams.TYPE_PHONE
-        val params = WindowManager.LayoutParams(154, 112, type, WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE, PixelFormat.TRANSLUCENT)
+        val params = WindowManager.LayoutParams(58, 58, type, WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE, PixelFormat.TRANSLUCENT)
         params.gravity = Gravity.END or Gravity.CENTER_VERTICAL
         runCatching { manager?.addView(floating, params) }
     }
@@ -65,7 +68,10 @@ class KennyFloatingService : AccessibilityService() {
         val found = findAddress(root)
         if (found.isNotBlank()) {
             currentUrl = found
-            if (!progressActive) floating?.text = "KENNY\nPAGE OK"
+            if (!progressActive) {
+                floating?.text = "K"
+                floating?.contentDescription = "Page détectée. Appuyer pour archiver."
+            }
         }
     }
 
