@@ -72,8 +72,12 @@ class BrowserActivity : Activity() {
         super.onCreate(savedInstanceState)
         buildBrowser()
         val filter = IntentFilter(KennyFloatingService.ACTION_CAPTURE_REQUEST)
-        if (android.os.Build.VERSION.SDK_INT >= 33) registerReceiver(captureReceiver, filter, Context.RECEIVER_NOT_EXPORTED)
-        else @Suppress("DEPRECATION") run { registerReceiver(captureReceiver, filter) }
+        if (android.os.Build.VERSION.SDK_INT >= 33) {
+            registerReceiver(captureReceiver, filter, Context.RECEIVER_NOT_EXPORTED)
+        } else {
+            @Suppress("DEPRECATION")
+            registerReceiver(captureReceiver, filter)
+        }
         val initialUrl = savedInstanceState?.getString("url") ?: homeUrl
         createTab(initialUrl)
     }
