@@ -15,4 +15,5 @@ dependencyResolutionManagement {
     }
 }
 rootProject.name = "KennyBrowser"
-include(":app")
+include(":app", ":captcha-intelligence")
+project(":captcha-intelligence").projectDir = file("../kenny-captcha-intelligence")
