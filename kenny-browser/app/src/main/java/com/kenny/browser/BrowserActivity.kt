@@ -70,6 +70,7 @@ class BrowserActivity : Activity() {
     }
     private var homeUrl = "https://www.google.com"
     private var desktop = false
+    private var activationPromptShown = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -83,6 +84,38 @@ class BrowserActivity : Activity() {
         }
         val initialUrl = savedInstanceState?.getString("url") ?: homeUrl
         createTab(initialUrl)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (!isFloatingServiceEnabled() && !activationPromptShown) {
+            activationPromptShown = true
+            showFloatingActivationPrompt()
+        }
+    }
+
+    private fun isFloatingServiceEnabled(): Boolean {
+        val expected = android.content.ComponentName(this, KennyFloatingService::class.java)
+        val enabled = android.provider.Settings.Secure.getString(
+            contentResolver,
+            android.provider.Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES
+        ).orEmpty()
+        return enabled.split(':').any { entry ->
+            android.content.ComponentName.unflattenFromString(entry) == expected
+        }
+    }
+
+    private fun showFloatingActivationPrompt() {
+        if (isFinishing || isFloatingServiceEnabled()) return
+        AlertDialog.Builder(this)
+            .setTitle("Activer le bouton flottant Kenny ?")
+            .setMessage("Pour afficher le bouton Kenny au-dessus des pages et lancer l’archivage, autorise le service d’accessibilité Kenny. Android ouvrira ses paramètres ; active Kenny Browser dans la liste, puis reviens ici. Aucune action ne sera faite à ta place.")
+            .setPositiveButton("Activer") { _, _ ->
+                runCatching { startActivity(Intent(android.provider.Settings.ACTION_ACCESSIBILITY_SETTINGS)) }
+                    .onFailure { Toast.makeText(this, "Impossible d’ouvrir les paramètres d’accessibilité.", Toast.LENGTH_LONG).show() }
+            }
+            .setNegativeButton("Plus tard", null)
+            .show()
     }
 
     private fun buildBrowser() {
@@ -529,7 +562,7 @@ class BrowserActivity : Activity() {
                 "Favoris" -> showBookmarks()
                 "Version ordinateur" -> { desktop=!desktop; web.settings.userAgentString=if(desktop) web.settings.userAgentString.replace("Mobile","") else WebSettings.getDefaultUserAgent(this); web.settings.useWideViewPort=desktop; web.settings.loadWithOverviewMode=desktop; web.reload() }
                 "Téléchargements" -> startActivity(Intent(android.app.DownloadManager.ACTION_VIEW_DOWNLOADS))
-                "Bouton flottant Kenny" -> startActivity(Intent(android.provider.Settings.ACTION_ACCESSIBILITY_SETTINGS))
+                "Bouton flottant Kenny" -> { activationPromptShown = false; showFloatingActivationPrompt(); if (isFloatingServiceEnabled()) startActivity(Intent(android.provider.Settings.ACTION_ACCESSIBILITY_SETTINGS)) }
                 "Paramètres" -> showSettings()
                 "À propos" -> AlertDialog.Builder(this).setMessage("Kenny Browser 1.1\nNavigation multi-onglets et fenêtres secondaires. Les CAPTCHA sont résolus manuellement dans la page.").setPositiveButton("OK",null).show()
             }; true
