@@ -5,6 +5,8 @@ import android.app.AlertDialog
 import android.content.Intent
 import android.graphics.PixelFormat
 import android.os.Build
+import android.os.Handler
+import android.os.Looper
 import android.view.Gravity
 import android.view.WindowManager
 import android.view.accessibility.AccessibilityEvent
@@ -16,12 +18,22 @@ import android.widget.Toast
 import java.util.regex.Pattern
 
 class ExplorerAccessibilityService : AccessibilityService() {
+    companion object {
+        @Volatile private var activeService: ExplorerAccessibilityService? = null
+        fun updateFloatingProgress(done: Int, total: Int) {
+            val service = activeService ?: return
+            Handler(Looper.getMainLooper()).post {
+                service.floating?.text = if (total > 0) "KENNY\\n$done/$total" else "KENNY\\nPRÊT"
+            }
+        }
+    }
     private var manager: WindowManager? = null
     private var floating: Button? = null
     @Volatile private var currentChromeUrl: String = ""
 
     override fun onServiceConnected() {
         super.onServiceConnected()
+        activeService = this
         manager = getSystemService(WINDOW_SERVICE) as WindowManager
         floating = Button(this).apply {
             text = "KENNY\nPRÊT"
@@ -35,7 +47,7 @@ class ExplorerAccessibilityService : AccessibilityService() {
     }
 
     override fun onAccessibilityEvent(event: AccessibilityEvent?) {
-        if (event?.packageName?.toString() != "com.android.chrome") return
+        if (event?.packageName?.toString() !in setOf("com.android.chrome", "com.kenny.browser")) return
         val root = rootInActiveWindow ?: return
         val found = findChromeAddress(root)
         if (found.isNotBlank()) {
@@ -71,41 +83,34 @@ class ExplorerAccessibilityService : AccessibilityService() {
     private fun showCaptureConfirmation() {
         val url = currentChromeUrl
         if (url.isBlank()) {
-            Toast.makeText(this, "URL Chrome non détectée. Affiche la barre d'adresse puis réessaie.", Toast.LENGTH_LONG).show()
+            Toast.makeText(this, "URL non détectée. Affiche la barre d'adresse puis réessaie.", Toast.LENGTH_LONG).show()
             return
         }
-        val panel = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            setPadding(28, 20, 28, 20)
-        }
-        panel.addView(TextView(this).apply {
-            text = "Autoriser Kenny à collecter les pages de ce site ?\n\n$url\n\nLa collecte sera limitée à cet hôte HTTPS."
-            textSize = 16f
-        })
-        val accept = Button(this).apply { text = "Autoriser et continuer" }
-        val cancel = Button(this).apply { text = "Annuler" }
-        panel.addView(accept)
-        panel.addView(cancel)
-        val dialog = AlertDialog.Builder(this).setTitle("Confirmation de collecte").setView(panel).create()
-        accept.setOnClickListener {
-            dialog.dismiss()
-            val intent = Intent(this, MainActivity::class.java).apply {
-                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
-                putExtra(MainActivity.EXTRA_START_URL, url)
-                putExtra(MainActivity.EXTRA_USER_APPROVED, true)
+        AlertDialog.Builder(this)
+            .setTitle("Que souhaitez-vous télécharger ?")
+            .setItems(arrayOf("Cette page uniquement", "Toutes les pages du site")) { _, which ->
+                val mode = if (which == 0) "page" else "site"
+                val intent = Intent(this, MainActivity::class.java).apply {
+                    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+                    putExtra(MainActivity.EXTRA_START_URL, url)
+                    putExtra(MainActivity.EXTRA_USER_APPROVED, true)
+                    putExtra(MainActivity.EXTRA_CAPTURE_MODE, mode)
+                }
+                startActivity(intent)
             }
-            startActivity(intent)
-        }
-        cancel.setOnClickListener { dialog.dismiss() }
-        dialog.setOnShowListener {
-            dialog.window?.setType(if (Build.VERSION.SDK_INT >= 26) WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY else WindowManager.LayoutParams.TYPE_PHONE)
-        }
-        dialog.show()
+            .setNegativeButton("Annuler", null)
+            .create().also { dialog ->
+                dialog.setOnShowListener {
+                    dialog.window?.setType(if (Build.VERSION.SDK_INT >= 26) WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY else WindowManager.LayoutParams.TYPE_PHONE)
+                }
+                dialog.show()
+            }
     }
 
     override fun onInterrupt() { }
 
     override fun onDestroy() {
+        if (activeService === this) activeService = null
         runCatching { floating?.let { manager?.removeView(it) } }
         floating = null
         super.onDestroy()
