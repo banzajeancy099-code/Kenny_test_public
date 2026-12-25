@@ -29,7 +29,9 @@ data class PageSnapshot(
     val hasAuthenticatedAccountMarker: Boolean = false,
     val mainFrameLoadError: Boolean = false,
     val httpStatusCode: Int? = null,
-    val redirectCount: Int = 0
+    val redirectCount: Int = 0,
+    val resourceLoadErrorCount: Int = 0,
+    val resourceHttpErrorCount: Int = 0
 )
 
 data class DetectionSignal(
@@ -239,6 +241,8 @@ class CaptchaDecisionEngine(
             if (page.mainFrameLoadError) add("main_frame_load_error")
             page.httpStatusCode?.takeIf { it >= 400 }?.let { add("main_frame_http_error_" + it) }
             if (page.redirectCount > 0) add("navigation_redirects_" + page.redirectCount)
+            if (page.resourceLoadErrorCount > 0) add("resource_load_errors_" + page.resourceLoadErrorCount)
+            if (page.resourceHttpErrorCount > 0) add("resource_http_errors_" + page.resourceHttpErrorCount)
             if (dashboardProof) add("stable_authenticated_dashboard_proof")
             if (!allowedHost) add("host_not_in_dashboard_allowlist")
             if (signals.isEmpty()) add("no_captcha_signal_found")
