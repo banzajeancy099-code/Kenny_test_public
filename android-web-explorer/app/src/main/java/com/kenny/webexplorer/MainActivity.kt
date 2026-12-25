@@ -294,7 +294,7 @@ class MainActivity : Activity() {
         challengeDetected = false
         clearVerificationChecks = 0
         originHost = parsed.host.lowercase()
-        queue.add(parsed.toString()); running = true
+        queue.add(normalizePageUrl(parsed.toString())); running = true
         status.text = "Site ouvert. Kenny attend la validation éventuelle du CAPTCHA et la redirection du site vers son Dashboard."
         loadNext()
     }
@@ -311,8 +311,9 @@ class MainActivity : Activity() {
             exportZip(); return
         }
         val next = queue.removeFirst()
-        if (next in attempted || next in visited) { loadNext(); return }
-        attempted.add(next)
+        val normalizedNext = normalizePageUrl(next)
+        if (normalizedNext in attempted || normalizedNext in visited) { loadNext(); return }
+        attempted.add(normalizedNext)
         currentUrl = next
         Log.i("KennyNav", "OPEN_LINK url=$next queueRemaining=${queue.size}")
         mainFrameHttpStatus = null
@@ -346,7 +347,8 @@ class MainActivity : Activity() {
       const challengeLead=/^(checking your browser|verify you are human|performing security verification|complete the security check|one more step)/i.test(lower);
       const challengePath=/\/cdn-cgi\/challenge-platform\//i.test(location.pathname);
       const blocked=visibleBlocker || challengeTitle || challengeLead || challengePath;
-      const dashboardUrl=/(^|\/)(dashboard|dash|panel|console)(\/|$)/i.test(location.pathname) || (/(^|\/)account(\/|$)/i.test(location.pathname) && !/(login|signin|sign-in|auth|register)/i.test(location.pathname));
+      const dashboardHost=/(^|[.-])(dashboard|dash)([.-]|$)/i.test(location.hostname) && !/(login|signin|sign-in|auth|register)/i.test(location.pathname);
+      const dashboardUrl=dashboardHost || /(^|\/)(dashboard|dash|panel|console)(\/|$)/i.test(location.pathname) || (/(^|\/)account(\/|$)/i.test(location.pathname) && !/(login|signin|sign-in|auth|register)/i.test(location.pathname));
       const dashboardText=/\b(dashboard|tableau de bord|account overview|mon compte|my account)\b/i.test(title+' '+body);
       const signedInControl=[...document.querySelectorAll('a,button,[role="button"]')].some(el=>/log out|logout|sign out|déconnexion/i.test((el.innerText||el.getAttribute('aria-label')||'').trim()));
       const dashboard=dashboardUrl || (dashboardText && signedInControl);
@@ -365,8 +367,20 @@ class MainActivity : Activity() {
     private fun isAllowedPageUrl(value: String): Boolean {
         return runCatching {
             val u = URL(value)
-            u.protocol.equals("https", true) && u.host.equals(originHost, true)
+            val host = u.host.lowercase()
+            val rootHost = originHost.removePrefix("www.")
+            u.protocol.equals("https", true) &&
+                (host == rootHost || host.endsWith(".$rootHost"))
         }.getOrDefault(false)
+    }
+
+    private fun normalizePageUrl(value: String): String {
+        return runCatching {
+            val uri = java.net.URI(value)
+            val rawPath = uri.path.orEmpty()
+            val path = if (rawPath.length > 1) rawPath.trimEnd('/') else rawPath
+            java.net.URI(uri.scheme, uri.userInfo, uri.host, uri.port, path, uri.query, null).toASCIIString()
+        }.getOrDefault(value)
     }
 
     private fun capture(url: String) {
@@ -397,13 +411,14 @@ class MainActivity : Activity() {
                     pauseForHumanVerification(actualUrl)
                     return@evaluateJavascript
                 }
-                if (actualUrl in visited) {
+                val normalizedActualUrl = normalizePageUrl(actualUrl)
+                if (normalizedActualUrl in visited) {
                     waitingForHuman = false
                     runOnUiThread { resumeButton.isEnabled = false }
                     loadNext()
                     return@evaluateJavascript
                 }
-                visited.add(actualUrl)
+                visited.add(normalizedActualUrl)
                 capturedCount++
                 ExplorerAccessibilityService.updateFloatingProgress(capturedCount, pageLimit)
                 val n = capturedCount.toString().padStart(4, '0')
@@ -415,9 +430,10 @@ class MainActivity : Activity() {
                 val links = data.optJSONArray("links") ?: JSONArray()
                 for (i in 0 until links.length()) {
                     val candidate = links.optString(i)
+                    val normalizedCandidate = normalizePageUrl(candidate)
                     if (isAllowedPageUrl(candidate) &&
-                        candidate !in attempted && candidate !in visited &&
-                        queue.none { it == candidate }) queue.add(candidate)
+                        normalizedCandidate !in attempted && normalizedCandidate !in visited &&
+                        queue.none { normalizePageUrl(it) == normalizedCandidate }) queue.add(normalizedCandidate)
                 }
                 val images = data.optJSONArray("images") ?: JSONArray()
                 for (i in 0 until minOf(images.length(), 20)) {
@@ -428,7 +444,7 @@ class MainActivity : Activity() {
                 waitingForHuman = false
                 challengeDetected = false
                 runOnUiThread { resumeButton.isEnabled = false }
-                status.text = "Pages enregistrées : $capturedCount/$pageLimit • Liens en attente : ${queue.size} • Fichiers : ${files.size}"
+                status.text = "Archivage en cours • Liens en attente : ${queue.size} • Fichiers : ${files.size}"
                 loadNext()
             } catch (e: Exception) {
                 pauseForHumanVerification(web.url ?: currentUrl)
