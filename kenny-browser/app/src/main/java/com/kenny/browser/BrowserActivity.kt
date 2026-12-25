@@ -574,20 +574,21 @@ class BrowserActivity : Activity() {
                 if (assetUrl in captureAssets || assetUrl in found) continue
                 var connection: java.net.HttpURLConnection? = null
                 try {
-                    connection = URL(assetUrl).openConnection() as java.net.HttpURLConnection
-                    connection.instanceFollowRedirects = true
-                    connection.connectTimeout = 15000
-                    connection.readTimeout = 20000
-                    connection.setRequestProperty("User-Agent", userAgent)
-                    connection.setRequestProperty("Accept", "*/*")
-                    connection.setRequestProperty("Referer", pageUrl)
+                    val conn = URL(assetUrl).openConnection() as java.net.HttpURLConnection
+                    connection = conn
+                    conn.instanceFollowRedirects = true
+                    conn.connectTimeout = 15000
+                    conn.readTimeout = 20000
+                    conn.setRequestProperty("User-Agent", userAgent)
+                    conn.setRequestProperty("Accept", "*/*")
+                    conn.setRequestProperty("Referer", pageUrl)
                     CookieManager.getInstance().getCookie(assetUrl)?.takeIf { it.isNotBlank() }?.let {
-                        connection.setRequestProperty("Cookie", it)
+                        conn.setRequestProperty("Cookie", it)
                     }
-                    if (connection.responseCode !in 200..299) continue
-                    val mime = connection.contentType.orEmpty().substringBefore(";").trim().ifBlank { "application/octet-stream" }
+                    if (conn.responseCode !in 200..299) continue
+                    val mime = conn.contentType.orEmpty().substringBefore(";").trim().ifBlank { "application/octet-stream" }
                     val output = java.io.ByteArrayOutputStream()
-                    connection.inputStream.use { input ->
+                    conn.inputStream.use { input ->
                         val buffer = ByteArray(16384)
                         while (true) {
                             val n = input.read(buffer)
@@ -614,7 +615,7 @@ class BrowserActivity : Activity() {
                     }
                     found[assetUrl] = Triple("assets/$digest.$ext", mime, bytes)
                     total += bytes.size
-                    if (ext == "css" || mime.equals("text/css", true)) cssRefs(String(bytes, Charsets.UTF_8), connection.url.toString())
+                    if (ext == "css" || mime.equals("text/css", true)) cssRefs(String(bytes, Charsets.UTF_8), conn.url.toString())
                 } catch (_: Exception) {
                     // A denied or unreachable asset does not discard the HTML page.
                 } finally {
