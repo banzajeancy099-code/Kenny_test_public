@@ -54,8 +54,6 @@ class BrowserActivity : Activity() {
     private var capturePageOnly = false
     private var captureDashboardReady = false
     private var captureWaitingForHuman = false
-    private var captureStableChecks = 0
-    private var captureLastStableUrl = ""
     private var captureWaitStartedAt = 0L
     private val captureWaitTimeoutMs = 10 * 60 * 1000L
     private var captureToken = 0
@@ -436,8 +434,6 @@ class BrowserActivity : Activity() {
         capturePageLimit = if (onlyPage) 1 else 500
         captureDashboardReady = false
         captureWaitingForHuman = false
-        captureStableChecks = 0
-        captureLastStableUrl = ""
         captureWaitStartedAt = System.currentTimeMillis()
         captureToken++
         captureOriginHost = parsed.host.lowercase().removePrefix("www.")
@@ -472,48 +468,6 @@ class BrowserActivity : Activity() {
             host == root || host.endsWith(".$root")
         }.getOrDefault(false)
     }
-
-    private fun captureInspectionScript(): String = """(function(){
-      const body=document.body?document.body.innerText:'';
-      const title=(document.title||'').trim();
-      const text=(title+' '+body).replace(/\s+/g,' ').trim();
-      const visible=e=>{if(!e)return false;const s=getComputedStyle(e),r=e.getBoundingClientRect();return s.display!=='none'&&s.visibility!=='hidden'&&Number(s.opacity||1)>0&&r.width>2&&r.height>2};
-      const selectors=[
-        '#challenge-form','#cf-challenge-running','.cf-browser-verification','#challenge-stage','#cf-wrapper',
-        'form[action*="challenge"]','[id*="captcha" i]','[class*="captcha" i]',
-        '.g-recaptcha','.h-captcha','.cf-turnstile','[name="g-recaptcha-response"]',
-        '[name="h-captcha-response"]','iframe[src*="recaptcha"]','iframe[src*="hcaptcha"]',
-        'iframe[src*="challenges.cloudflare.com"]','iframe[title*="challenge" i]',
-        'iframe[title*="captcha" i]','[data-sitekey]'
-      ];
-      const phrases=[
-        /just a moment|attention required|checking your browser|checking if the site connection is secure/i,
-        /verify(ing)? (that )?you are human|are you human|human verification|security verification|security check/i,
-        /complete (the )?(security )?check|performing security verification|one more step|additional verification/i,
-        /enable javascript and cookies to continue|please wait while we verify|browser verification/i,
-        /complete captcha|solve captcha|verify captcha|captcha challenge|recaptcha challenge|hcaptcha challenge|turnstile challenge/i,
-        /vérification (de sécurité|humaine|en cours)|vérifiez que vous êtes humain|confirmez que vous êtes humain/i,
-        /contrôle de sécurité|prouvez que vous êtes humain|veuillez patienter pendant la vérification/i,
-        /verificación de seguridad|comprueba que eres humano|verifica que eres humano/i,
-        /sicherheitsüberprüfung|bestätigen sie, dass sie ein mensch sind/i,
-        /人間であることを確認|セキュリティ確認|安全性を確認/i,
-        /验证您是真人|安全验证|请完成验证/i
-      ];
-      const visibleChallenge=selectors.some(q=>[...document.querySelectorAll(q)].some(visible));
-      const textChallenge=phrases.some(rx=>rx.test(text));
-      const pathChallenge=/\/(cdn-cgi\/challenge-platform|challenge|captcha|verify|verification)(\/|$)/i.test(location.pathname);
-      const markup=document.documentElement?document.documentElement.outerHTML:'';
-      const providerMarkup=/\/cdn-cgi\/challenge-platform\/|challenges\.cloudflare\.com\/turnstile|cf-chl-|g-recaptcha-response|h-captcha-response/i.test(markup);
-      const shortInterstitial=(body.trim().length<1800)&&/cloudflare|captcha|security|verification|vérification/i.test(text);
-      const blocked=visibleChallenge||textChallenge||pathChallenge||(providerMarkup&&shortInterstitial);
-      const pathDashboard=/(^|\/)(dashboard|dash|panel|console)(\/|$)/i.test(location.pathname);
-      const hostDashboard=/(^|\.)dashboard\.api-football\.com$/i.test(location.hostname);
-      const loginRequired=!!document.querySelector('input[type="password"]')||(/\b(sign in|log in|login|se connecter|connexion)\b/i.test(text)&&!/\b(log out|logout|sign out|déconnexion)\b/i.test(text));
-      const dashboard=pathDashboard||(/\b(dashboard|tableau de bord|account overview|mon compte|my account)\b/i.test(text)&&[...document.querySelectorAll('a,button,[role="button"]')].some(e=>/log out|logout|sign out|déconnexion/i.test((e.innerText||e.getAttribute('aria-label')||''))))||(hostDashboard&&!loginRequired&&body.trim().length>=20);
-      const challengeTrace=/[?&]__cf_chl_rt_tk=/i.test(location.search);
-      const links=[...document.querySelectorAll('a[href]')].map(a=>a.href).filter(Boolean);
-      return JSON.stringify({blocked:blocked,blockedBy:{visibleChallenge:visibleChallenge,textChallenge:textChallenge,pathChallenge:pathChallenge,providerMarkup:providerMarkup},challengeTrace:challengeTrace,loginRequired:loginRequired,dashboard:dashboard,ready:document.readyState==='complete',bodyLength:(document.body?document.body.innerText.trim().length:0),url:location.href,title:title,html:'<!doctype html>'+document.documentElement.outerHTML,links:links});
-    })()"""
 
     private fun expireCaptureWaitIfNeeded(token: Int): Boolean {
         if (!captureActive || token != captureToken) return true
@@ -550,8 +504,6 @@ class BrowserActivity : Activity() {
             if (blocked) {
                 web.evaluateJavascript("window.__kennyArchiveStartAssets=false;window.__kennyArchiveSessionVerified=false;", null)
                 captureDashboardReady = false
-                captureStableChecks = 0
-                captureLastStableUrl = ""
                 if (expireCaptureWaitIfNeeded(token)) return@inspect
                 val message = when (state) {
                     com.kenny.captcha.PageState.CAPTCHA_ACTIVE -> "CAPTCHA détecté par Kenny. Résous-le manuellement ; aucun téléchargement ne continue."
