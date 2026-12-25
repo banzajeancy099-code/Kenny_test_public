@@ -1,1 +1,2 @@
-rootProject.name = "kenny-captcha-intelligence"\ndependencyResolutionManagement { repositories { mavenCentral() } }\n
+rootProject.name = "kenny-captcha-intelligence"
+dependencyResolutionManagement { repositories { mavenCentral() } }
