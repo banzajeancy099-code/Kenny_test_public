@@ -64,8 +64,13 @@ class BrowserActivity : Activity() {
     private val captureAssets = linkedMapOf<String, Triple<String, String, ByteArray>>()
     private val captureReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context?, intent: Intent?) {
-            val requestedUrl = intent?.getStringExtra("url").orEmpty()
-            if (requestedUrl.isNotBlank()) showCaptureChoice(requestedUrl)
+            when (intent?.action) {
+                KennyFloatingService.ACTION_CAPTURE_CONTROLS -> showCaptureControls()
+                KennyFloatingService.ACTION_CAPTURE_REQUEST -> {
+                    val requestedUrl = intent.getStringExtra("url").orEmpty()
+                    if (requestedUrl.isNotBlank()) showCaptureChoice(requestedUrl)
+                }
+            }
         }
     }
     private var homeUrl = "https://www.google.com"
@@ -75,7 +80,10 @@ class BrowserActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         buildBrowser()
-        val filter = IntentFilter(KennyFloatingService.ACTION_CAPTURE_REQUEST)
+        val filter = IntentFilter().apply {
+            addAction(KennyFloatingService.ACTION_CAPTURE_REQUEST)
+            addAction(KennyFloatingService.ACTION_CAPTURE_CONTROLS)
+        }
         if (android.os.Build.VERSION.SDK_INT >= 33) {
             registerReceiver(captureReceiver, filter, Context.RECEIVER_NOT_EXPORTED)
         } else {
@@ -295,6 +303,81 @@ class BrowserActivity : Activity() {
             .show()
     }
 
+    private fun showCaptureControls() {
+        if (!captureActive) {
+            Toast.makeText(this, "Aucune collecte active.", Toast.LENGTH_SHORT).show()
+            KennyFloatingService.updateProgress(0, 0)
+            return
+        }
+        val status = if (!captureDashboardReady) {
+            "Kenny attend encore que tu termines la vérification et arrives sur le Dashboard."
+        } else {
+            "Pages enregistrées : ${capturePages.size}. Kenny peut continuer à explorer le site."
+        }
+        AlertDialog.Builder(this)
+            .setTitle("Collecte Kenny")
+            .setMessage(status)
+            .setPositiveButton("Arrêter et enregistrer le ZIP") { _, _ -> stopCaptureAndSave() }
+            .setNegativeButton("Continuer", null)
+            .setNeutralButton("Annuler la collecte") { _, _ -> cancelCapture() }
+            .show()
+    }
+
+    private fun cancelCapture() {
+        captureActive = false
+        captureToken++
+        captureHandler.removeCallbacksAndMessages(null)
+        if (::web.isInitialized) web.stopLoading()
+        captureQueue.clear()
+        capturePages.clear()
+        captureAssets.clear()
+        KennyFloatingService.updateProgress(0, 0)
+        Toast.makeText(this, "Collecte annulée. Aucun ZIP créé.", Toast.LENGTH_LONG).show()
+    }
+
+    private fun stopCaptureAndSave() {
+        if (!captureActive) return
+        captureActive = false
+        captureToken++
+        captureHandler.removeCallbacksAndMessages(null)
+        if (::web.isInitialized) web.stopLoading()
+        KennyFloatingService.updateProgress(0, 0)
+        if (capturePages.isEmpty()) {
+            Toast.makeText(this, "Aucune page archivée. Termine d'abord la vérification et attends la première page.", Toast.LENGTH_LONG).show()
+            return
+        }
+        askArchiveName()
+    }
+
+    private fun askArchiveName() {
+        if (capturePages.isEmpty()) {
+            Toast.makeText(this, "Aucune page à enregistrer.", Toast.LENGTH_SHORT).show()
+            return
+        }
+        val nameInput = EditText(this).apply {
+            setText("kenny_archive_${System.currentTimeMillis()}")
+            setSingleLine(true)
+            selectAll()
+            hint = "Nom du fichier"
+        }
+        AlertDialog.Builder(this)
+            .setTitle("Nommer l'archive ZIP")
+            .setMessage("${capturePages.size} page(s) seront enregistrées dans Téléchargements.")
+            .setView(nameInput)
+            .setPositiveButton("Enregistrer") { _, _ ->
+                val safe = nameInput.text.toString().trim()
+                    .replace(Regex("[^A-Za-z0-9._-]"), "_")
+                    .trim('.', '_', '-')
+                    .ifBlank { "kenny_archive" }
+                val fileName = (if (safe.lowercase().endsWith(".zip")) safe else "$safe.zip")
+                exportCaptureZip(fileName)
+            }
+            .setNegativeButton("Annuler") { _, _ ->
+                Toast.makeText(this, "Archive non enregistrée. Tu peux relancer une collecte.", Toast.LENGTH_LONG).show()
+            }
+            .show()
+    }
+
     private fun startCapture(onlyPage: Boolean) {
         val startUrl = web.url ?: return
         val parsed = runCatching { URL(startUrl) }.getOrNull() ?: return
@@ -464,7 +547,8 @@ class BrowserActivity : Activity() {
         if (capturePages.size >= capturePageLimit || captureQueue.isEmpty()) {
             captureActive = false
             captureHandler.removeCallbacksAndMessages(null)
-            exportCaptureZip()
+            KennyFloatingService.updateProgress(0, 0)
+            askArchiveName()
             return
         }
         val next = captureQueue.removeFirst()
@@ -476,13 +560,12 @@ class BrowserActivity : Activity() {
         web.loadUrl(next)
     }
 
-    private fun exportCaptureZip() {
+    private fun exportCaptureZip(fileName: String) {
         Thread {
             try {
                 val snapshot = capturePages.toMap()
                 val assetSnapshot = captureAssets.toMap()
                 val paths = snapshot.keys.withIndex().associate { it.value to "pages/page_%04d.html".format(it.index + 1) }
-                val fileName = "kenny_site_${System.currentTimeMillis()}.zip"
                 val writeZip: (ZipOutputStream) -> Unit = { zip ->
                     val index = StringBuilder("<!doctype html><html lang=\"fr\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Archive Kenny</title><body><h1>Archive Kenny</h1><ul>")
                     snapshot.forEach { (pageUrl, pair) ->
