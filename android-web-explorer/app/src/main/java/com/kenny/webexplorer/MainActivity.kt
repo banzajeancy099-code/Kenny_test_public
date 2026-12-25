@@ -6,6 +6,8 @@ import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.Manifest
 import android.content.Context
+import android.content.ComponentName
+import android.provider.Settings
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Bundle
@@ -87,6 +89,7 @@ class MainActivity : Activity() {
         root.addView(web, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f))
         setContentView(root)
         createNotificationChannel()
+        checkAccessibilityActivation()
         if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
             requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 7302)
         }
@@ -105,6 +108,22 @@ class MainActivity : Activity() {
             urlInput.setText(sharedUrl)
             status.text = "URL reçue depuis Chrome. Autorisation de collecte confirmée."
             mainHandler.postDelayed({ if (!isFinishing) begin() }, 350)
+        }
+    }
+
+    private fun checkAccessibilityActivation() {
+        val component = ComponentName(this, ExplorerAccessibilityService::class.java).flattenToString()
+        val enabled = Settings.Secure.getString(contentResolver, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES)
+            ?.split(':')?.any { it.equals(component, ignoreCase = true) } == true
+        if (!enabled) {
+            android.app.AlertDialog.Builder(this)
+                .setTitle("Activer le bouton flottant")
+                .setMessage("Pour utiliser Kenny depuis Chrome, active son service d'accessibilité dans les paramètres Android. Kenny ne doit lire que l'adresse de la page Chrome lorsque tu demandes une collecte.")
+                .setPositiveButton("Activer") { _, _ ->
+                    startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
+                }
+                .setNegativeButton("Plus tard", null)
+                .show()
         }
     }
 
