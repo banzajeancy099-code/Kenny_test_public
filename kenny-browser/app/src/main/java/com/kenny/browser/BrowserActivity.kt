@@ -1,6 +1,7 @@
 package com.kenny.browser
 
 import android.app.Activity
+import android.app.AlertDialog
 import android.os.Bundle
 import android.graphics.Bitmap
 import android.view.KeyEvent
