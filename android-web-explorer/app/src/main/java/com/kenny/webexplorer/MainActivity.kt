@@ -73,13 +73,17 @@ class MainActivity : Activity() {
     private var running = false
     private var pageLimit = 500
     private var originHost = ""
+    private var archivePromptShown = false
+    private val captureControlsReceiver = object : android.content.BroadcastReceiver() {
+        override fun onReceive(context: Context?, intent: Intent?) { showCaptureControls() }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val root = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(16,16,16,16) }
         urlInput = EditText(this).apply { hint = "https://exemple.com"; setSingleLine(true) }
         val start = Button(this).apply { text = "Démarrer l'exploration"; setOnClickListener { begin() } }
-        val stop = Button(this).apply { text = "Arrêter et créer le ZIP"; setOnClickListener { running = false; waitingForHuman = false; ExplorerAccessibilityService.updateFloatingProgress(0, 0); exportZip() } }
+        val stop = Button(this).apply { text = "Arrêter et enregistrer le ZIP"; setOnClickListener { stopAndAskArchiveName() } }
         resumeButton = Button(this).apply { text = "Vérifier à nouveau"; isEnabled = false; visibility = View.GONE; setOnClickListener { if (waitingForHuman) { clearVerificationChecks = 0; verificationAttempts = 0; status.text = "Nouvelle vérification de l’accès…"; pollHumanVerification() } } }
         status = TextView(this).apply { text = "Prêt — archivez uniquement les sites que vous êtes autorisé à explorer." }
         web = WebView(this).apply {
@@ -180,6 +184,12 @@ class MainActivity : Activity() {
         root.addView(urlInput); root.addView(start); root.addView(stop); root.addView(resumeButton); root.addView(status)
         root.addView(webContainer, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f))
         setContentView(root)
+        val controlsFilter = android.content.IntentFilter(ExplorerAccessibilityService.ACTION_CAPTURE_CONTROLS)
+        if (Build.VERSION.SDK_INT >= 33) registerReceiver(captureControlsReceiver, controlsFilter, Context.RECEIVER_NOT_EXPORTED)
+        else {
+            @Suppress("DEPRECATION")
+            registerReceiver(captureControlsReceiver, controlsFilter)
+        }
         createNotificationChannel()
         checkAccessibilityActivation()
         if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
@@ -279,7 +289,80 @@ class MainActivity : Activity() {
         (getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager).cancel(NOTIFICATION_ID)
     }
 
+
+    private fun showCaptureControls() {
+        if (!running && !waitingForHuman && !dashboardReady) {
+            Toast.makeText(this, "Aucune collecte active.", Toast.LENGTH_SHORT).show()
+            ExplorerAccessibilityService.updateFloatingProgress(0, 0)
+            return
+        }
+        val message = if (waitingForHuman) {
+            "Kenny attend la validation manuelle du site et sa redirection vers le Dashboard. Pages enregistrées : $capturedCount."
+        } else "Pages enregistrées : $capturedCount. Kenny explore le site."
+        val choices = if (waitingForHuman) arrayOf("Laisser Kenny attendre", "Arrêter et enregistrer le ZIP", "Annuler la collecte")
+            else arrayOf("Voir la progression", "Arrêter et enregistrer le ZIP", "Annuler la collecte")
+        android.app.AlertDialog.Builder(this).setTitle("Commandes Kenny").setMessage(message)
+            .setItems(choices) { _, which ->
+                when (which) {
+                    0 -> Toast.makeText(this, if (waitingForHuman) "Kenny continue d’attendre le Dashboard." else "Collecte toujours active.", Toast.LENGTH_SHORT).show()
+                    1 -> stopAndAskArchiveName()
+                    2 -> cancelCapture()
+                }
+            }.setNegativeButton("Fermer", null).show()
+    }
+
+    private fun cancelCapture() {
+        running = false
+        waitingForHuman = false
+        challengeDetected = false
+        dashboardReady = false
+        archivePromptShown = false
+        queue.clear()
+        mainHandler.removeCallbacksAndMessages(null)
+        ExplorerAccessibilityService.updateFloatingProgress(0, 0)
+        clearStatusNotification()
+        status.text = "Collecte annulée. Aucun ZIP créé."
+    }
+
+    private fun stopAndAskArchiveName() {
+        running = false
+        waitingForHuman = false
+        challengeDetected = false
+        mainHandler.removeCallbacksAndMessages(null)
+        askArchiveName()
+    }
+
+    private fun askArchiveName() {
+        if (archivePromptShown || isFinishing) return
+        archivePromptShown = true
+        val count = synchronized(files) { files.size }
+        if (count == 0) {
+            archivePromptShown = false
+            ExplorerAccessibilityService.updateFloatingProgress(0, 0)
+            status.text = "Aucune page n’a été enregistrée : aucun ZIP à créer."
+            return
+        }
+        val nameInput = EditText(this).apply { setSingleLine(true); setText("kenny_archive"); selectAll(); hint = "Nom du fichier" }
+        android.app.AlertDialog.Builder(this).setTitle("Nommer l’archive ZIP")
+            .setMessage("$capturedCount page(s) enregistrée(s). Choisis le nom du fichier.")
+            .setView(nameInput)
+            .setPositiveButton("Enregistrer") { _, _ ->
+                val safe = nameInput.text.toString().trim().replace(Regex("[^A-Za-z0-9._-]"), "_").trim('.', '_').take(70)
+                if (safe.isBlank()) {
+                    archivePromptShown = false
+                    Toast.makeText(this, "Nom de fichier invalide.", Toast.LENGTH_SHORT).show()
+                    askArchiveName()
+                } else exportZip(if (safe.endsWith(".zip", true)) safe else "$safe.zip")
+            }
+            .setNegativeButton("Annuler") { _, _ ->
+                archivePromptShown = false
+                ExplorerAccessibilityService.updateFloatingProgress(0, 0)
+                status.text = "Archive non enregistrée. Les données capturées restent en mémoire tant que Kenny reste ouvert."
+            }.show()
+    }
+
     private fun begin() {
+        archivePromptShown = false
         val raw = urlInput.text.toString().trim()
         val parsed = runCatching { URL(if (raw.startsWith("https://")) raw else "https://$raw") }.getOrNull()
         if (parsed == null || parsed.protocol != "https") { status.text = "Adresse HTTPS invalide."; return }
@@ -307,8 +390,8 @@ class MainActivity : Activity() {
         if (queue.isEmpty() || capturedCount >= pageLimit) {
             running = false
             ExplorerAccessibilityService.updateFloatingProgress(capturedCount, pageLimit)
-            status.text = "Exploration arrêtée/terminée : ${capturedCount} pages enregistrées. Préparation du ZIP…"
-            exportZip(); return
+            status.text = "Exploration terminée : ${capturedCount} pages enregistrées."
+            askArchiveName(); return
         }
         val next = queue.removeFirst()
         val normalizedNext = normalizePageUrl(next)
@@ -613,12 +696,11 @@ class MainActivity : Activity() {
         } catch (_: Exception) { }
     }
 
-    private fun exportZip() {
+    private fun exportZip(fileName: String) {
         Thread {
             var downloadUri: android.net.Uri? = null
             try {
                 downloads.forEach { runCatching { it.get() } }
-                val fileName = "kenny_archive_${System.currentTimeMillis()}.zip"
                 val snapshot = synchronized(files) { files.toMap() }
                 val assetsSnapshot = synchronized(assetPaths) { assetPaths.toMap() }
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
@@ -635,7 +717,7 @@ class MainActivity : Activity() {
                     } ?: throw IOException("Impossible d'écrire le ZIP")
                     val published = ContentValues().apply { put(MediaStore.MediaColumns.IS_PENDING, 0) }
                     contentResolver.update(downloadUri!!, published, null, null)
-                    runOnUiThread { status.text = "ZIP enregistré dans Téléchargements/$fileName • ${snapshot.size} fichiers"; ExplorerAccessibilityService.updateFloatingProgress(0, 0) }
+                    runOnUiThread { status.text = "ZIP enregistré dans Téléchargements/$fileName • ${snapshot.size} fichiers"; ExplorerAccessibilityService.updateFloatingProgress(0, 0); archivePromptShown = false; clearStatusNotification() }
                 } else {
                     val out = File(getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS), fileName)
                     out.parentFile?.mkdirs()
@@ -689,6 +771,7 @@ class MainActivity : Activity() {
     override fun onDestroy() {
         waitingForHuman = false
         mainHandler.removeCallbacksAndMessages(null)
+        runCatching { unregisterReceiver(captureControlsReceiver) }
         executor.shutdownNow()
         web.stopLoading()
         web.destroy()
