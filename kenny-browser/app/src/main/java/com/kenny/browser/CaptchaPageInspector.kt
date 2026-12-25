@@ -26,7 +26,8 @@ internal class CaptchaPageInspector {
         val title: String,
         val html: String,
         val links: JSONArray,
-        val ready: Boolean
+        val ready: Boolean,
+        val stableForRequiredWindow: Boolean
     )
 
     private val engine = CaptchaDecisionEngine()
@@ -109,7 +110,7 @@ internal class CaptchaPageInspector {
                 )
                 callback(Inspection(
                     engine.analyze(snapshot), url, title, html,
-                    data.optJSONArray("links") ?: JSONArray(), data.optBoolean("ready", false)
+                    data.optJSONArray("links") ?: JSONArray(), data.optBoolean("ready", false), stable
                 ))
             }
             if (bitmap == null) {
