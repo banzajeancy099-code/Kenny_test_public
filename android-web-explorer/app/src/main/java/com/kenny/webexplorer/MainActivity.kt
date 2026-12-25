@@ -1,6 +1,13 @@
 package com.kenny.webexplorer
 
 import android.app.Activity
+import android.app.Notification
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.Manifest
+import android.content.Context
+import android.content.Intent
+import android.content.pm.PackageManager
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -23,6 +30,12 @@ import java.util.zip.ZipEntry
 import java.util.zip.ZipOutputStream
 
 class MainActivity : Activity() {
+    companion object {
+        const val EXTRA_START_URL = "com.kenny.webexplorer.START_URL"
+        const val EXTRA_USER_APPROVED = "com.kenny.webexplorer.USER_APPROVED"
+        private const val NOTIFICATION_CHANNEL = "kenny_explorer_status"
+        private const val NOTIFICATION_ID = 7301
+    }
     private lateinit var web: WebView
     private lateinit var status: TextView
     private lateinit var urlInput: EditText
