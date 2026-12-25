@@ -74,6 +74,7 @@ class MainActivity : Activity() {
     private var pageLimit = 500
     private var originHost = ""
     private var archivePromptShown = false
+    private var activationDialog: android.app.AlertDialog? = null
     private val captureControlsReceiver = object : android.content.BroadcastReceiver() {
         override fun onReceive(context: Context?, intent: Intent?) { showCaptureControls() }
     }
@@ -243,20 +244,35 @@ class MainActivity : Activity() {
         }
     }
 
+    override fun onResume() {
+        super.onResume()
+        checkAccessibilityActivation()
+    }
+
     private fun checkAccessibilityActivation() {
-        val component = ComponentName(this, ExplorerAccessibilityService::class.java).flattenToString()
-        val enabled = Settings.Secure.getString(contentResolver, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES)
-            ?.split(':')?.any { it.equals(component, ignoreCase = true) } == true
-        if (!enabled) {
-            android.app.AlertDialog.Builder(this)
-                .setTitle("Activer le bouton flottant")
-                .setMessage("Pour utiliser Kenny depuis Chrome, active son service d'accessibilité dans les paramètres Android. Kenny ne doit lire que l'adresse de la page Chrome lorsque tu demandes une collecte.")
-                .setPositiveButton("Activer") { _, _ ->
-                    startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
-                }
-                .setNegativeButton("Plus tard", null)
-                .show()
+        val enabledServices = Settings.Secure.getString(
+            contentResolver, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES
+        ).orEmpty()
+        val expected = ComponentName(this, ExplorerAccessibilityService::class.java)
+        val enabled = enabledServices.split(':').any { entry ->
+            ComponentName.unflattenFromString(entry) == expected
         }
+        if (enabled) {
+            activationDialog?.dismiss()
+            activationDialog = null
+            return
+        }
+        if (isFinishing || activationDialog?.isShowing == true) return
+        activationDialog = android.app.AlertDialog.Builder(this)
+            .setTitle("Activer le bouton flottant Kenny")
+            .setMessage("Le bouton bleu Kenny est désactivé. Appuie sur « Activer », puis sélectionne Kenny Web Explorer dans les services d'accessibilité Android et autorise-le. Reviens ensuite dans Kenny : le bouton apparaîtra.")
+            .setPositiveButton("Activer") { _, _ ->
+                runCatching { startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)) }
+                    .onFailure { Toast.makeText(this, "Impossible d’ouvrir les paramètres Android.", Toast.LENGTH_LONG).show() }
+            }
+            .setNegativeButton("Plus tard", null)
+            .create()
+        activationDialog?.show()
     }
 
     private fun createNotificationChannel() {
