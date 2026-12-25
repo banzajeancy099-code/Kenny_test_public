@@ -4,7 +4,7 @@ on:
   push:
     branches: [kenny-captcha-intelligence-lab]
     paths:
-      - 'kenny-captcha-intelligence/**'
+      - 'kenny-captcha-intelligence/**'\n      - 'kenny-browser/**'
       - '.github/workflows/kenny-captcha-intelligence.yml'
   pull_request:
     paths:
