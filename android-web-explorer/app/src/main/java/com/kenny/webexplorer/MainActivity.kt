@@ -181,35 +181,63 @@ class MainActivity : Activity() {
         web.loadUrl(next)
     }
 
+    // Une seule source de vérité pour la détection : utilisée avant capture,
+    // pendant l'attente CAPTCHA et au moment exact de sauvegarder la page.
+    private fun pageInspectionScript(): String = """(function(){
+      const title=(document.title||'').toLowerCase();
+      const body=(document.body?document.body.innerText:'').toLowerCase();
+      const selectors=[
+        '#challenge-form','#cf-challenge-running','.cf-browser-verification',
+        '#challenge-stage','#cf-wrapper','#challenge-spinner',
+        'iframe[src*="challenges.cloudflare.com"]',
+        'input[name="cf-turnstile-response"]','.cf-turnstile',
+        'form[action*="challenge"]','script[src*="/cdn-cgi/challenge-platform/"]',
+        '[id*="captcha" i]','[class*="captcha" i]'
+      ].join(',');
+      const node=!!document.querySelector(selectors);
+      const phrases=[
+        'verify you are human','are you a robot','unusual traffic',
+        'security check','checking your browser','just a moment',
+        'attention required','complete the security check','performing security verification'
+      ];
+      const challengePath=location.pathname.includes('/cdn-cgi/challenge-platform/');
+      const challengeTitle=/just a moment|attention required|security verification/i.test(title);
+      const challengeText=phrases.some(x=>title.includes(x)||body.includes(x));
+      const blocked=node||challengePath||challengeTitle||challengeText;
+      const text=document.body?document.body.innerText:'';
+      return JSON.stringify({
+        blocked,
+        ready:document.readyState==='complete',
+        length:text.trim().length,
+        url:location.href,
+        title:document.title,
+        text,
+        html:'<!doctype html>'+document.documentElement.outerHTML,
+        links:[...document.querySelectorAll('a[href]')].map(a=>a.href),
+        images:[...document.images].map(i=>i.currentSrc||i.src).filter(Boolean)
+      });
+    })();"""
+
     private fun capture(url: String) {
-        val n = visited.size.toString().padStart(4, '0')
-        val script = """(function(){
-          const links=[...document.querySelectorAll('a[href]')].map(a=>a.href);
-          const images=[...document.images].map(i=>i.currentSrc||i.src).filter(Boolean);
-          const text=document.body?document.body.innerText:'';
-          const clues=['captcha','verify you are human','are you a robot','unusual traffic','security check','checking your browser','just a moment','attention required'];
-          const title=(document.title||'').toLowerCase(), body=text.toLowerCase();
-          const challengeNode=!!document.querySelector('#challenge-form,#cf-challenge-running,.cf-browser-verification,iframe[src*="challenges.cloudflare.com"],input[name="cf-turnstile-response"]');
-          const captcha=challengeNode||clues.some(x=>title.includes(x)||body.includes(x));
-          return JSON.stringify({title:document.title,text,html:'<!doctype html>'+document.documentElement.outerHTML,links,images,captcha});
-        })();"""
-        web.evaluateJavascript(script) { encoded ->
+        // Refaire le contrôle juste avant d'écrire : une disparition temporaire
+        // du widget ne doit jamais suffire à archiver une page de défi.
+        web.evaluateJavascript(pageInspectionScript()) { encoded ->
             try {
                 val payload = org.json.JSONTokener(encoded).nextValue() as? String ?: ""
                 val data = JSONObject(payload)
-                val title = data.optString("title")
-                val text = data.optString("text")
-                if (data.optBoolean("captcha")) {
-                    running = false
-                    waitingForHuman = true
-                    runOnUiThread { resumeButton.isEnabled = true; status.text = "Blocage / vérification détecté. La page reste ouverte : résolvez le CAPTCHA ou Cloudflare ici. Reprise automatique dès que le contrôle disparaît." }
-                    pollHumanVerification()
+                val actualUrl = data.optString("url", url).ifBlank { url }
+                if (data.optBoolean("blocked", true) ||
+                    !data.optBoolean("ready", false) ||
+                    data.optInt("length") <= 30) {
+                    pauseForHumanVerification(actualUrl)
                     return@evaluateJavascript
                 }
-                runOnUiThread { resumeButton.isEnabled = false }
+                val n = visited.size.toString().padStart(4, '0')
+                val title = data.optString("title")
+                val text = data.optString("text")
                 files["pages/$n.txt"] = text.toByteArray(Charsets.UTF_8)
                 files["pages/$n.html"] = data.optString("html").toByteArray(Charsets.UTF_8)
-                files["pages/$n.json"] = JSONObject().put("url", url).put("title", title).toString(2).toByteArray()
+                files["pages/$n.json"] = JSONObject().put("url", actualUrl).put("title", title).toString(2).toByteArray()
                 val links = data.optJSONArray("links") ?: JSONArray()
                 for (i in 0 until links.length()) {
                     val candidate = links.optString(i)
@@ -222,48 +250,44 @@ class MainActivity : Activity() {
                     val imageUrl = images.optString(i)
                     if (imageUrl.startsWith("https://")) downloads.add(executor.submit { fetchImage(imageUrl, n, i) })
                 }
+                currentUrl = actualUrl
+                runOnUiThread { resumeButton.isEnabled = false }
                 status.text = "Pages : ${visited.size} • Liens en attente : ${queue.size} • Fichiers : ${files.size}"
                 showStatusNotification("Kenny collecte", "${visited.size} pages visitées • ${queue.size} liens en attente", true)
+                loadNext()
             } catch (e: Exception) {
-                files["pages/$n-error.txt"] = "Extraction partielle : ${e.message}".toByteArray()
+                files["pages/capture-error.txt"] = "Capture refusée ou incomplète : ${e.message}".toByteArray()
+                pauseForHumanVerification(web.url ?: currentUrl)
             }
-            loadNext()
         }
     }
 
+    private fun pauseForHumanVerification(url: String) {
+        currentUrl = url
+        running = false
+        waitingForHuman = true
+        challengeDetected = true
+        clearVerificationChecks = 0
+        runOnUiThread {
+            resumeButton.isEnabled = true
+            status.text = "Contrôle de sécurité toujours présent ou état incertain. Résolvez-le dans Kenny ; aucune page ne sera enregistrée avant vérification."
+            showStatusNotification("Vérification requise", "Collecte en pause. Résolvez le contrôle dans Kenny.", false)
+        }
+        pollHumanVerification()
+    }
 
-    // Detecte un vrai écran de défi sans considérer le simple mot "captcha"
-    // dans le contenu d'un site comme une preuve de blocage.
     private fun checkPageBeforeCapture(url: String, token: Int) {
         if (!running || isFinishing || token != pageCheckToken) return
-        val check = """(function(){
-          const title=(document.title||'').toLowerCase();
-          const body=(document.body?document.body.innerText:'').toLowerCase();
-          const selectors='#challenge-form,#cf-challenge-running,.cf-browser-verification,#challenge-stage,#cf-wrapper,iframe[src*="challenges.cloudflare.com"],input[name="cf-turnstile-response"],.cf-turnstile,form[action*="challenge"],script[src*="/cdn-cgi/challenge-platform/"]';
-          const node=!!document.querySelector(selectors);
-          const phrases=['verify you are human','are you a robot','unusual traffic','security check','checking your browser','just a moment','attention required'];
-          const blocked=node||phrases.some(x=>title.includes(x)||body.includes(x))||location.pathname.includes('/cdn-cgi/challenge-platform/');
-          return JSON.stringify({blocked,ready:document.readyState==='complete',length:body.length});
-        })();"""
-        web.evaluateJavascript(check) { value ->
+        web.evaluateJavascript(pageInspectionScript()) { value ->
             if (!running || token != pageCheckToken) return@evaluateJavascript
             val json = parseCheckResult(value)
             if (json.optBoolean("blocked", true)) {
-                challengeDetected = true
-                waitingForHuman = true
-                running = false
-                clearVerificationChecks = 0
-                runOnUiThread {
-                    resumeButton.isEnabled = true
-                    status.text = "Vérification Cloudflare/CAPTCHA détectée dans Kenny. Résolvez-la dans cette page ; l'application attendra une confirmation stable avant de reprendre."
-                    showStatusNotification("CAPTCHA requis", "Collecte suspendue. Ouvrez Kenny Web Explorer et résolvez le contrôle dans sa page.", false)
-                }
-                pollHumanVerification()
+                pauseForHumanVerification(json.optString("url", url))
             } else if (json.optBoolean("ready", false) && json.optInt("length") > 30) {
                 clearVerificationChecks++
                 if (clearVerificationChecks >= 2) {
                     clearVerificationChecks = 0
-                    capture(url)
+                    capture(json.optString("url", url))
                 } else {
                     mainHandler.postDelayed({ checkPageBeforeCapture(url, token) }, 1800)
                 }
@@ -281,28 +305,26 @@ class MainActivity : Activity() {
         }.getOrDefault(JSONObject())
     }
 
-    // Après un défi, exiger quatre contrôles consécutifs sans challenge.
-    // Un simple texte de plus de 30 caractères ne suffit jamais à annoncer le succès.
+    // Après intervention, on exige quatre états propres consécutifs.
+    // Le contrôle final est répété dans capture() avant tout archivage.
     private fun pollHumanVerification() {
         if (!waitingForHuman || isFinishing) return
         mainHandler.postDelayed({
             if (!waitingForHuman || isFinishing) return@postDelayed
-            val check = """(function(){
-              const title=(document.title||'').toLowerCase();
-              const body=(document.body?document.body.innerText:'').toLowerCase();
-              const selectors='#challenge-form,#cf-challenge-running,.cf-browser-verification,#challenge-stage,#cf-wrapper,iframe[src*="challenges.cloudflare.com"],input[name="cf-turnstile-response"],.cf-turnstile,form[action*="challenge"],script[src*="/cdn-cgi/challenge-platform/"]';
-              const node=!!document.querySelector(selectors);
-              const phrases=['verify you are human','are you a robot','unusual traffic','security check','checking your browser','just a moment','attention required'];
-              const blocked=node||phrases.some(x=>title.includes(x)||body.includes(x))||location.pathname.includes('/cdn-cgi/challenge-platform/');
-              return JSON.stringify({blocked,ready:document.readyState==='complete',length:body.length});
-            })();"""
-            web.evaluateJavascript(check) { value ->
+            web.evaluateJavascript(pageInspectionScript()) { value ->
                 if (!waitingForHuman || isFinishing) return@evaluateJavascript
                 val json = parseCheckResult(value)
-                if (json.optBoolean("blocked", true) || !json.optBoolean("ready", false) || json.optInt("length") <= 30) {
+                val observedUrl = json.optString("url")
+                val clean = !json.optBoolean("blocked", true) &&
+                    json.optBoolean("ready", false) &&
+                    json.optInt("length") > 30 &&
+                    observedUrl.startsWith("https://") &&
+                    !observedUrl.contains("/cdn-cgi/challenge-platform/")
+                if (!clean) {
                     clearVerificationChecks = 0
                     pollHumanVerification()
                 } else {
+                    currentUrl = observedUrl
                     clearVerificationChecks++
                     if (clearVerificationChecks >= 4) {
                         waitingForHuman = false
@@ -310,10 +332,10 @@ class MainActivity : Activity() {
                         clearVerificationChecks = 0
                         running = true
                         resumeButton.isEnabled = false
-                        status.text = "Accès confirmé après plusieurs contrôles. Reprise de l'exploration…"
+                        status.text = "Contrôle non détecté de façon stable. Vérification finale de la page avant archivage…"
                         clearStatusNotification()
-                        showStatusNotification("Collecte reprise", "Le contrôle a disparu. Reprise de la collecte.", true)
-                        capture(currentUrl)
+                        showStatusNotification("Vérification en cours", "Contrôle visuellement absent ; contrôle final avant collecte.", true)
+                        capture(web.url ?: observedUrl)
                     } else {
                         pollHumanVerification()
                     }
