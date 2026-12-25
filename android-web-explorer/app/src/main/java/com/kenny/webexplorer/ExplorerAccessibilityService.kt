@@ -43,7 +43,7 @@ class ExplorerAccessibilityService : AccessibilityService() {
             text = "KENNY\nPRÊT"
             contentDescription = "Kenny Web Explorer : appuyer pour proposer la collecte de la page Chrome"
             setOnClickListener {
-                if (showingProgress) Toast.makeText(this@ExplorerAccessibilityService, "Téléchargement en cours : ${floating?.text?.toString()?.substringAfter('\\n') ?: ""}", Toast.LENGTH_SHORT).show()
+                if (showingProgress) Toast.makeText(this@ExplorerAccessibilityService, "Téléchargement Kenny en cours.", Toast.LENGTH_SHORT).show()
                 else showCaptureConfirmation()
             }
         }
