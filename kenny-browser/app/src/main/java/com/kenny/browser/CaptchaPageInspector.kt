@@ -39,6 +39,8 @@ internal class CaptchaPageInspector {
         mainFrameLoadError: Boolean,
         httpStatusCode: Int?,
         redirectCount: Int,
+        resourceLoadErrorCount: Int,
+        resourceHttpErrorCount: Int,
         callback: (Inspection) -> Unit
     ) {
         val script = """(function(){
@@ -99,7 +101,9 @@ internal class CaptchaPageInspector {
                     hasAuthenticatedAccountMarker = data.optBoolean("accountMarker", false),
                     mainFrameLoadError = mainFrameLoadError,
                     httpStatusCode = httpStatusCode,
-                    redirectCount = redirectCount
+                    redirectCount = redirectCount,
+                    resourceLoadErrorCount = resourceLoadErrorCount,
+                    resourceHttpErrorCount = resourceHttpErrorCount
                 )
                 callback(Inspection(
                     engine.analyze(snapshot), url, title, html,
