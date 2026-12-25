@@ -4,6 +4,10 @@ import android.app.Activity
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.os.Build
+import android.os.Environment
+import android.content.ContentValues
+import android.provider.MediaStore
 import android.webkit.*
 import android.widget.*
 import android.view.ViewGroup
@@ -193,22 +197,47 @@ class MainActivity : Activity() {
 
     private fun exportZip() {
         Thread {
+            var downloadUri: android.net.Uri? = null
             try {
                 downloads.forEach { runCatching { it.get() } }
-                val out = File(getExternalFilesDir(null), "kenny_archive_${System.currentTimeMillis()}.zip")
+                val fileName = "kenny_archive_${System.currentTimeMillis()}.zip"
                 val snapshot = synchronized(files) { files.toMap() }
-                ZipOutputStream(BufferedOutputStream(FileOutputStream(out))).use { zip ->
-                    val readme = "Kenny Web Explorer\nPages HTML, texte, JSON et images récupérées.\nPérimètre : hôte HTTPS initial uniquement.\n".toByteArray()
-                    zip.putNextEntry(ZipEntry("README.txt")); zip.write(readme); zip.closeEntry()
-                    snapshot.forEach { (name, bytes) ->
-                        zip.putNextEntry(ZipEntry(name)); zip.write(bytes); zip.closeEntry()
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                    val values = ContentValues().apply {
+                        put(MediaStore.MediaColumns.DISPLAY_NAME, fileName)
+                        put(MediaStore.MediaColumns.MIME_TYPE, "application/zip")
+                        put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS)
+                        put(MediaStore.MediaColumns.IS_PENDING, 1)
                     }
+                    downloadUri = contentResolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values)
+                        ?: throw IOException("Impossible de créer le fichier dans Téléchargements")
+                    contentResolver.openOutputStream(downloadUri!!)?.use { raw ->
+                        ZipOutputStream(BufferedOutputStream(raw)).use { zip -> writeZipContents(zip, snapshot) }
+                    } ?: throw IOException("Impossible d'écrire le ZIP")
+                    val published = ContentValues().apply { put(MediaStore.MediaColumns.IS_PENDING, 0) }
+                    contentResolver.update(downloadUri!!, published, null, null)
+                    runOnUiThread { status.text = "ZIP enregistré dans Téléchargements/$fileName • ${snapshot.size} fichiers" }
+                } else {
+                    val out = File(getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS), fileName)
+                    out.parentFile?.mkdirs()
+                    FileOutputStream(out).use { raw ->
+                        ZipOutputStream(BufferedOutputStream(raw)).use { zip -> writeZipContents(zip, snapshot) }
+                    }
+                    runOnUiThread { status.text = "ZIP créé : ${out.absolutePath} • ${snapshot.size} fichiers" }
                 }
-                runOnUiThread { status.text = "ZIP créé : ${out.absolutePath} • ${snapshot.size} fichiers" }
             } catch (e: Exception) {
+                if (downloadUri != null) runCatching { contentResolver.delete(downloadUri!!, null, null) }
                 runOnUiThread { status.text = "Erreur ZIP : ${e.message}" }
             }
         }.start()
+    }
+
+    private fun writeZipContents(zip: ZipOutputStream, snapshot: Map<String, ByteArray>) {
+        val readme = "Kenny Web Explorer\\nPages HTML, texte, JSON et images récupérées.\\nPérimètre : hôte HTTPS initial uniquement.\\n".toByteArray()
+        zip.putNextEntry(ZipEntry("README.txt")); zip.write(readme); zip.closeEntry()
+        snapshot.forEach { (name, bytes) ->
+            zip.putNextEntry(ZipEntry(name)); zip.write(bytes); zip.closeEntry()
+        }
     }
 
     override fun onDestroy() {
