@@ -43,7 +43,7 @@ class BrowserActivity : Activity() {
         val root = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setBackgroundColor(Color.WHITE) }
         val top = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL; setPadding(6,6,6,4) }
         address = EditText(this).apply {
-            hint = "Rechercher ou saisir une adresse"; singleLine = true
+            hint = "Rechercher ou saisir une adresse"; setSingleLine(true)
             textSize = 15f; setSelectAllOnFocus(true)
             imeOptions = EditorInfo.IME_ACTION_GO
             setBackgroundColor(Color.rgb(245,246,248))
