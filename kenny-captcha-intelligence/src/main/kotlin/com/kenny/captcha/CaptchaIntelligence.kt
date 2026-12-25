@@ -26,7 +26,10 @@ data class PageSnapshot(
     val visibleMarkers: Set<String> = emptySet(),
     val stableForRequiredWindow: Boolean = false,
     val hasLoginForm: Boolean = false,
-    val hasAuthenticatedAccountMarker: Boolean = false
+    val hasAuthenticatedAccountMarker: Boolean = false,
+    val mainFrameLoadError: Boolean = false,
+    val httpStatusCode: Int? = null,
+    val redirectCount: Int = 0
 )
 
 data class DetectionSignal(
@@ -215,6 +218,8 @@ class CaptchaDecisionEngine(
                 PageState.VERIFICATION_PASSED_PAGE_NOT_AUTHENTICATED
             allowedHost && (page.stableForRequiredWindow || page.hasAuthenticatedAccountMarker) ->
                 PageState.VERIFICATION_PASSED_PAGE_NOT_AUTHENTICATED
+            page.mainFrameLoadError -> PageState.INDETERMINATE
+            (page.httpStatusCode != null && page.httpStatusCode >= 400) -> PageState.INDETERMINATE
             page.url.isBlank() -> PageState.INDETERMINATE
             (page.visibleText.isNotBlank() || page.ocrText.isNotBlank()) -> PageState.NORMAL_PAGE
             else -> PageState.INDETERMINATE
@@ -232,6 +237,9 @@ class CaptchaDecisionEngine(
         val reasons = buildList {
             signals.forEach { addAll(it.evidence) }
             if (login) add("login_form_present")
+            if (page.mainFrameLoadError) add("main_frame_load_error")
+            page.httpStatusCode?.takeIf { it >= 400 }?.let { add("main_frame_http_error_" + it) }
+            if (page.redirectCount > 0) add("navigation_redirects_" + page.redirectCount)
             if (dashboardProof) add("stable_authenticated_dashboard_proof")
             if (!allowedHost) add("host_not_in_dashboard_allowlist")
             if (signals.isEmpty()) add("no_captcha_signal_found")
