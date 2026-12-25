@@ -1,14 +1,16 @@
-name: Kenny CAPTCHA Intelligence (isolated)
+name: Kenny CAPTCHA Intelligence and Kenny Browser
 
 on:
   push:
     branches: [kenny-captcha-intelligence-lab]
     paths:
-      - 'kenny-captcha-intelligence/**'\n      - 'kenny-browser/**'
+      - 'kenny-captcha-intelligence/**'
+      - 'kenny-browser/**'
       - '.github/workflows/kenny-captcha-intelligence.yml'
   pull_request:
     paths:
       - 'kenny-captcha-intelligence/**'
+      - 'kenny-browser/**'
       - '.github/workflows/kenny-captcha-intelligence.yml'
 
 jobs:
@@ -25,3 +27,7 @@ jobs:
           gradle-version: '8.10.2'
       - name: Compile and run standalone smoke tests
         run: gradle -p kenny-captcha-intelligence run
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+      - name: Build Kenny Browser with integrated CAPTCHA engine
+        run: gradle -p kenny-browser :app:assembleDebug
