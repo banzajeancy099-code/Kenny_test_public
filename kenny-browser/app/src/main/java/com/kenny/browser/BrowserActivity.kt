@@ -448,7 +448,7 @@ class BrowserActivity : Activity() {
     private fun captureInspectionScript(): String = """(function(){
       const body=document.body?document.body.innerText:'';
       const title=(document.title||'').trim();
-      const text=(title+' '+body).replace(/\\s+/g,' ').trim();
+      const text=(title+' '+body).replace(/\s+/g,' ').trim();
       const visible=e=>{if(!e)return false;const s=getComputedStyle(e),r=e.getBoundingClientRect();return s.display!=='none'&&s.visibility!=='hidden'&&Number(s.opacity||1)>0&&r.width>2&&r.height>2};
       const selectors=[
         '#challenge-form','#cf-challenge-running','.cf-browser-verification','#challenge-stage','#cf-wrapper',
@@ -463,7 +463,7 @@ class BrowserActivity : Activity() {
         /verify(ing)? (that )?you are human|are you human|human verification|security verification|security check/i,
         /complete (the )?(security )?check|performing security verification|one more step|additional verification/i,
         /enable javascript and cookies to continue|please wait while we verify|browser verification/i,
-        /captcha|recaptcha|hcaptcha|turnstile/i,
+        /complete captcha|solve captcha|verify captcha|captcha challenge|recaptcha challenge|hcaptcha challenge|turnstile challenge/i,
         /vérification (de sécurité|humaine|en cours)|vérifiez que vous êtes humain|confirmez que vous êtes humain/i,
         /contrôle de sécurité|prouvez que vous êtes humain|veuillez patienter pendant la vérification/i,
         /verificación de seguridad|comprueba que eres humano|verifica que eres humano/i,
@@ -473,13 +473,13 @@ class BrowserActivity : Activity() {
       ];
       const visibleChallenge=selectors.some(q=>[...document.querySelectorAll(q)].some(visible));
       const textChallenge=phrases.some(rx=>rx.test(text));
-      const pathChallenge=/\\/(cdn-cgi\\/challenge-platform|challenge|captcha|verify|verification)(\\/|$)/i.test(location.pathname);
+      const pathChallenge=/\/(cdn-cgi\/challenge-platform|challenge|captcha|verify|verification)(\/|$)/i.test(location.pathname);
       const markup=document.documentElement?document.documentElement.outerHTML:'';
-      const providerMarkup=/\\/cdn-cgi\\/challenge-platform\\/|challenges\\.cloudflare\\.com\\/turnstile|cf-chl-|g-recaptcha-response|h-captcha-response/i.test(markup);
+      const providerMarkup=/\/cdn-cgi\/challenge-platform\/|challenges\.cloudflare\.com\/turnstile|cf-chl-|g-recaptcha-response|h-captcha-response/i.test(markup);
       const shortInterstitial=(body.trim().length<1800)&&/cloudflare|captcha|security|verification|vérification/i.test(text);
       const blocked=visibleChallenge||textChallenge||pathChallenge||(providerMarkup&&shortInterstitial);
-      const pathDashboard=/(^|\\/)(dashboard|dash|panel|console)(\\/|$)/i.test(location.pathname);
-      const dashboard=pathDashboard||(/\\b(dashboard|tableau de bord|account overview|mon compte|my account)\\b/i.test(text)&&[...document.querySelectorAll('a,button,[role="button"]')].some(e=>/log out|logout|sign out|déconnexion/i.test((e.innerText||e.getAttribute('aria-label')||''))));
+      const pathDashboard=/(^|\/)(dashboard|dash|panel|console)(\/|$)/i.test(location.pathname);
+      const dashboard=pathDashboard||(/\b(dashboard|tableau de bord|account overview|mon compte|my account)\b/i.test(text)&&[...document.querySelectorAll('a,button,[role="button"]')].some(e=>/log out|logout|sign out|déconnexion/i.test((e.innerText||e.getAttribute('aria-label')||''))));
       const links=[...document.querySelectorAll('a[href]')].map(a=>a.href).filter(Boolean);
       return JSON.stringify({blocked:blocked,blockedBy:{visibleChallenge:visibleChallenge,textChallenge:textChallenge,pathChallenge:pathChallenge,providerMarkup:providerMarkup},dashboard:dashboard,ready:document.readyState==='complete',bodyLength:(document.body?document.body.innerText.trim().length:0),url:location.href,title:title,html:'<!doctype html>'+document.documentElement.outerHTML,links:links});
     })()"""
@@ -556,6 +556,7 @@ class BrowserActivity : Activity() {
             // Pour les pages suivantes, la session déjà vérifiée reste autorisée tant qu'aucun blocage n'est détecté.
             web.evaluateJavascript("window.__kennyArchiveSessionVerified=true;window.__kennyArchiveStartAssets=true;", null)
             if (!ready || data.optString("html").length < 30) {
+                if (expireCaptureWaitIfNeeded(token)) return@evaluateJavascript
                 captureHandler.postDelayed({ if (captureActive && token == captureToken) inspectCapturePage(web.url ?: observedUrl) }, 1800)
                 return@evaluateJavascript
             }
