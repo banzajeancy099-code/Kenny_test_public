@@ -26,6 +26,8 @@ import android.provider.MediaStore
 import java.io.BufferedOutputStream
 import java.io.File
 import java.io.FileOutputStream
+import android.util.Base64
+import java.security.MessageDigest
 import java.net.URL
 import java.util.zip.ZipEntry
 import java.util.zip.ZipOutputStream
@@ -59,6 +61,7 @@ class BrowserActivity : Activity() {
     private val captureQueue = ArrayDeque<String>()
     private val captureVisited = linkedSetOf<String>()
     private val capturePages = linkedMapOf<String, Pair<String, String>>()
+    private val captureAssets = linkedMapOf<String, Triple<String, String, ByteArray>>()
     private val captureReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context?, intent: Intent?) {
             val requestedUrl = intent?.getStringExtra("url").orEmpty()
@@ -273,6 +276,7 @@ class BrowserActivity : Activity() {
         captureQueue.clear()
         captureVisited.clear()
         capturePages.clear()
+        captureAssets.clear()
         captureQueue.add(normalizeCaptureUrl(startUrl))
         KennyFloatingService.updateProgress(0, capturePageLimit)
         Toast.makeText(this, "Kenny attend la validation du site et l'arrivée sur son Dashboard. Aucune page n'est archivée avant cela.", Toast.LENGTH_LONG).show()
@@ -304,7 +308,35 @@ class BrowserActivity : Activity() {
       const pathDashboard=/(^|\/)(dashboard|dash|panel|console)(\/|$)/i.test(location.pathname);
       const dashboard=pathDashboard||(/\b(dashboard|tableau de bord|account overview|mon compte|my account)\b/i.test(title+' '+body)&&[...document.querySelectorAll('a,button,[role="button"]')].some(e=>/log out|logout|sign out|déconnexion/i.test((e.innerText||e.getAttribute('aria-label')||''))));
       const links=[...document.querySelectorAll('a[href]')].map(a=>a.href).filter(Boolean);
-      return JSON.stringify({blocked:blocked,dashboard:dashboard,ready:document.readyState==='complete',url:location.href,title:title,html:'<!doctype html>'+document.documentElement.outerHTML,links:links});
+      if(!window.__kennyArchiveAssetsLoading&&!window.__kennyArchiveAssetsReady){
+        window.__kennyArchiveAssetsLoading=true;
+        (async()=>{
+          const seen=new Set(), queue=[];
+          const add=u=>{try{const x=new URL(u,location.href);if((x.protocol==='https:'||x.protocol==='http:')&&!seen.has(x.href)&&seen.size<30){seen.add(x.href);queue.push(x.href)}}catch(e){}};
+          document.querySelectorAll('img[src],script[src],link[rel~="stylesheet"][href],link[rel~="icon"][href],source[src],video[poster]').forEach(e=>add(e.src||e.href||e.poster));
+          document.querySelectorAll('[srcset]').forEach(e=>e.getAttribute('srcset').split(',').forEach(v=>add(v.trim().split(/\\s+/)[0])));
+          const out=[];let total=0;
+          for(let i=0;i<queue.length&&out.length<30;i++){
+            const u=queue[i];
+            try{
+              const response=await fetch(u,{credentials:'include',mode:'cors'});
+              if(!response.ok)continue;
+              const blob=await response.blob();
+              if(blob.size>180000||total+blob.size>1400000)continue;
+              const buf=await blob.arrayBuffer(), bytes=new Uint8Array(buf);
+              let binary='';for(let j=0;j<bytes.length;j++)binary+=String.fromCharCode(bytes[j]);
+              out.push({url:u,mime:blob.type||response.headers.get('content-type')||'application/octet-stream',data:btoa(binary)});
+              total+=blob.size;
+              if((blob.type||'').includes('text/css')){
+                const css=await blob.text();const re=/url\\((?:['"]?)([^)'"]+)(?:['"]?)\\)/g;let m;
+                while((m=re.exec(css))!==null)add(new URL(m[1],u).href);
+              }
+            }catch(e){}
+          }
+          window.__kennyArchiveAssets=out;window.__kennyArchiveAssetsReady=true;window.__kennyArchiveAssetsLoading=false;
+        })();
+      }
+      return JSON.stringify({blocked:blocked,dashboard:dashboard,ready:document.readyState==='complete',assetsReady:!!window.__kennyArchiveAssetsReady,assets:window.__kennyArchiveAssets||[],url:location.href,title:title,html:'<!doctype html>'+document.documentElement.outerHTML,links:links});
     })()"""
 
     private fun inspectCapturePage(url: String) {
@@ -343,11 +375,29 @@ class BrowserActivity : Activity() {
                     return@evaluateJavascript
                 }
             }
+            if (!data.optBoolean("assetsReady", false)) {
+                captureHandler.postDelayed({ if (captureActive && token == captureToken) inspectCapturePage(web.url ?: observedUrl) }, 1200)
+                return@evaluateJavascript
+            }
             if (!ready || data.optString("html").length < 30) {
                 captureHandler.postDelayed({ if (captureActive && token == captureToken) inspectCapturePage(web.url ?: observedUrl) }, 1800)
                 return@evaluateJavascript
             }
             captureWaitingForHuman = false
+            val assetArray = data.optJSONArray("assets") ?: JSONArray()
+            for (i in 0 until assetArray.length()) {
+                val asset = assetArray.optJSONObject(i) ?: continue
+                val assetUrl = asset.optString("url")
+                val encoded = asset.optString("data")
+                if (assetUrl.isBlank() || encoded.isBlank() || captureAssets.containsKey(assetUrl)) continue
+                val bytes = runCatching { Base64.decode(encoded, Base64.DEFAULT) }.getOrNull() ?: continue
+                if (bytes.isNotEmpty() && bytes.size <= 180000) {
+                    val digest = MessageDigest.getInstance("SHA-256").digest(assetUrl.toByteArray()).take(8).joinToString("") { "%02x".format(it) }
+                    val mime = asset.optString("mime", "application/octet-stream").substringBefore(";")
+                    val ext = when (mime) { "text/css" -> "css"; "application/javascript", "text/javascript" -> "js"; "image/png" -> "png"; "image/jpeg" -> "jpg"; "image/svg+xml" -> "svg"; "image/webp" -> "webp"; "image/gif" -> "gif"; "image/x-icon", "image/vnd.microsoft.icon" -> "ico"; "font/woff2" -> "woff2"; "font/woff" -> "woff"; "font/ttf" -> "ttf"; else -> "bin" }
+                    captureAssets[assetUrl] = Triple("assets/$digest.$ext", mime, bytes)
+                }
+            }
             saveCapturedPage(observedUrl, data.optString("title", observedUrl), data.optString("html"), data.optJSONArray("links") ?: JSONArray())
         }
     }
@@ -397,6 +447,7 @@ class BrowserActivity : Activity() {
         Thread {
             try {
                 val snapshot = capturePages.toMap()
+                val assetSnapshot = captureAssets.toMap()
                 val paths = snapshot.keys.withIndex().associate { it.value to "pages/page_%04d.html".format(it.index + 1) }
                 val fileName = "kenny_site_${System.currentTimeMillis()}.zip"
                 val writeZip: (ZipOutputStream) -> Unit = { zip ->
@@ -410,7 +461,13 @@ class BrowserActivity : Activity() {
                             val relative = target.substringAfterLast("/")
                             html = html.replace(remote, relative)
                         }
+                        assetSnapshot.forEach { (remote, asset) ->
+                            html = html.replace(remote, "../" + asset.first)
+                        }
                         zip.putNextEntry(ZipEntry(local)); zip.write(html.toByteArray(Charsets.UTF_8)); zip.closeEntry()
+                    }
+                    assetSnapshot.values.forEach { asset ->
+                        zip.putNextEntry(ZipEntry(asset.first)); zip.write(asset.third); zip.closeEntry()
                     }
                     index.append("</ul></body></html>")
                     zip.putNextEntry(ZipEntry("index.html")); zip.write(index.toString().toByteArray(Charsets.UTF_8)); zip.closeEntry()
