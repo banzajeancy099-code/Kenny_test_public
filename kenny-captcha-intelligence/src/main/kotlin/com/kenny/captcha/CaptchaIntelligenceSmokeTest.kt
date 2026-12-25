@@ -92,6 +92,33 @@ fun main() {
         title = "Security and privacy",
         visibleText = "Read our security verification policy and account settings."
     ))
+
+    // Multi-phrase dashboard copy: common product/help wording is not a challenge by itself.
+    expectState("Combined setup and help phrases", PageState.NORMAL_PAGE, PageSnapshot(
+        url = "https://example.com/help",
+        title = "One more step in your setup",
+        visibleText = "Additional verification options are available in settings. " +
+            "Our browser verification guide explains the security check performed by your device."
+    ))
+    expectState("Combined account status phrases", PageState.NORMAL_PAGE, PageSnapshot(
+        url = "https://example.com/account",
+        title = "Account verification history",
+        visibleText = "One more step is to review your profile. Additional verification is optional. " +
+            "The browser verification help page describes security checks."
+    ))
+    expectState("Dashboard with multiple ordinary phrases", PageState.AUTHENTICATED_DASHBOARD, PageSnapshot(
+        url = "https://dashboard.api-football.com/",
+        title = "One more step - Dashboard",
+        visibleText = "Additional verification settings. Browser verification documentation. " +
+            "Security check history. Account overview and API usage.",
+        stableForRequiredWindow = true,
+        hasAuthenticatedAccountMarker = true
+    ))
+    expectState("Ordinary multi-phrase notice without account proof", PageState.NORMAL_PAGE, PageSnapshot(
+        url = "https://example.com/notice",
+        visibleText = "One more step: read our browser verification guide. " +
+            "Additional verification settings and security check history are informational."
+    ))
     expectState("Login form with hidden captcha widget", PageState.LOGIN_REQUIRED, PageSnapshot(
         url = "https://example.com/login",
         visibleText = "Sign in",
@@ -140,5 +167,5 @@ fun main() {
     check(dashboardWithOrdinaryPhrases.archiveAuthorized)
 
     expectState("Empty snapshot", PageState.INDETERMINATE, PageSnapshot(url = ""))
-    println("Kenny CAPTCHA Intelligence expanded regression tests: PASS (20 scenarios)")
+    println("Kenny CAPTCHA Intelligence expanded regression tests: PASS (25 scenarios)")
 }
