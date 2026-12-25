@@ -445,52 +445,15 @@ class BrowserActivity : Activity() {
     private fun captureInspectionScript(): String = """(function(){
       const body=document.body?document.body.innerText:'';
       const title=(document.title||'').trim();
-      const lower=body.toLowerCase();
       const visible=e=>{if(!e)return false;const s=getComputedStyle(e),r=e.getBoundingClientRect();return s.display!=='none'&&s.visibility!=='hidden'&&Number(s.opacity||1)>0&&r.width>0&&r.height>0};
       const selectors=['#challenge-form','#cf-challenge-running','.cf-browser-verification','#challenge-stage','#cf-wrapper','form[action*="challenge"]','[id*="captcha" i]','[class*="captcha" i]','.cf-turnstile','iframe[src*="challenges.cloudflare.com"]','iframe[title*="challenge" i]','[data-sitekey]'];
       const challengeText=/just a moment|attention required|security verification|checking your browser|checking if the site connection is secure|verify you are human|complete the security check|performing security verification|un instant|vérification de sécurité|confirmez que vous êtes humain|vérifiez que vous êtes humain/i;
       const challengeMarkup=/\/cdn-cgi\/challenge-platform\/|challenges\.cloudflare\.com\/turnstile|cf-chl-|turnstile\.api\.js/i.test(document.documentElement.outerHTML);
-      const isBlocked=()=>selectors.some(q=>[...document.querySelectorAll(q)].some(visible))||challengeText.test(title+' '+body)||challengeMarkup||/\/cdn-cgi\/challenge-platform\//i.test(location.pathname);
-      const blocked=isBlocked();
-      if(blocked){window.__kennyArchiveStartAssets=false;window.__kennyArchiveSessionVerified=false;}
+      const blocked=selectors.some(q=>[...document.querySelectorAll(q)].some(visible))||challengeText.test(title+' '+body)||challengeMarkup||/\/cdn-cgi\/challenge-platform\//i.test(location.pathname);
       const pathDashboard=/(^|\/)(dashboard|dash|panel|console)(\/|$)/i.test(location.pathname);
       const dashboard=pathDashboard||(/\b(dashboard|tableau de bord|account overview|mon compte|my account)\b/i.test(title+' '+body)&&[...document.querySelectorAll('a,button,[role="button"]')].some(e=>/log out|logout|sign out|déconnexion/i.test((e.innerText||e.getAttribute('aria-label')||''))));
       const links=[...document.querySelectorAll('a[href]')].map(a=>a.href).filter(Boolean);
-      if(!blocked&&(dashboard||window.__kennyArchiveSessionVerified===true)&&window.__kennyArchiveStartAssets===true&&!window.__kennyArchiveAssetsLoading&&!window.__kennyArchiveAssetsReady){
-        window.__kennyArchiveAssetsLoading=true;
-        (async()=>{
-          const seen=new Set(), queue=[];
-          const add=u=>{try{const x=new URL(u,location.href);if((x.protocol==='https:'||x.protocol==='http:')&&!seen.has(x.href)&&seen.size<30){seen.add(x.href);queue.push(x.href)}}catch(e){}};
-          document.querySelectorAll('img[src],script[src],link[rel~="stylesheet"][href],link[rel~="icon"][href],source[src],video[poster]').forEach(e=>add(e.src||e.href||e.poster));
-          document.querySelectorAll('[srcset]').forEach(e=>e.getAttribute('srcset').split(',').forEach(v=>add(v.trim().split(/\\s+/)[0])));
-          const out=[];let total=0;
-          for(let i=0;i<queue.length&&out.length<30;i++){
-            if(window.__kennyArchiveStartAssets!==true||isBlocked()){
-              window.__kennyArchiveStartAssets=false;
-              window.__kennyArchiveAssetsReady=false;
-              window.__kennyArchiveAssetsLoading=false;
-              return;
-            }
-            const u=queue[i];
-            try{
-              const response=await fetch(u,{credentials:'include',mode:'cors'});
-              if(!response.ok)continue;
-              const blob=await response.blob();
-              if(blob.size>180000||total+blob.size>1400000)continue;
-              const buf=await blob.arrayBuffer(), bytes=new Uint8Array(buf);
-              let binary='';for(let j=0;j<bytes.length;j++)binary+=String.fromCharCode(bytes[j]);
-              out.push({url:u,mime:blob.type||response.headers.get('content-type')||'application/octet-stream',data:btoa(binary)});
-              total+=blob.size;
-              if((blob.type||'').includes('text/css')){
-                const css=await blob.text();const re=/url\\((?:['"]?)([^)'"]+)(?:['"]?)\\)/g;let m;
-                while((m=re.exec(css))!==null)add(new URL(m[1],u).href);
-              }
-            }catch(e){}
-          }
-          window.__kennyArchiveAssets=out;window.__kennyArchiveAssetsReady=true;window.__kennyArchiveAssetsLoading=false;
-        })();
-      }
-      return JSON.stringify({blocked:blocked,dashboard:dashboard,ready:document.readyState==='complete',bodyLength:(document.body?document.body.innerText.trim().length:0),assetsReady:!!window.__kennyArchiveAssetsReady,assets:window.__kennyArchiveAssets||[],url:location.href,title:title,html:'<!doctype html>'+document.documentElement.outerHTML,links:links});
+      return JSON.stringify({blocked:blocked,dashboard:dashboard,ready:document.readyState==='complete',bodyLength:(document.body?document.body.innerText.trim().length:0),url:location.href,title:title,html:'<!doctype html>'+document.documentElement.outerHTML,links:links});
     })()"""
 
     private fun inspectCapturePage(url: String) {
@@ -548,31 +511,170 @@ class BrowserActivity : Activity() {
             // Le JavaScript n'a le droit de télécharger les ressources qu'après les contrôles Kotlin.
             // Pour les pages suivantes, la session déjà vérifiée reste autorisée tant qu'aucun blocage n'est détecté.
             web.evaluateJavascript("window.__kennyArchiveSessionVerified=true;window.__kennyArchiveStartAssets=true;", null)
-            if (!data.optBoolean("assetsReady", false)) {
-                captureHandler.postDelayed({ if (captureActive && token == captureToken) inspectCapturePage(web.url ?: observedUrl) }, 1200)
-                return@evaluateJavascript
-            }
             if (!ready || data.optString("html").length < 30) {
                 captureHandler.postDelayed({ if (captureActive && token == captureToken) inspectCapturePage(web.url ?: observedUrl) }, 1800)
                 return@evaluateJavascript
             }
             captureWaitingForHuman = false
-            val assetArray = data.optJSONArray("assets") ?: JSONArray()
-            for (i in 0 until assetArray.length()) {
-                val asset = assetArray.optJSONObject(i) ?: continue
-                val assetUrl = asset.optString("url")
-                val encoded = asset.optString("data")
-                if (assetUrl.isBlank() || encoded.isBlank() || captureAssets.containsKey(assetUrl)) continue
-                val bytes = runCatching { Base64.decode(encoded, Base64.DEFAULT) }.getOrNull() ?: continue
-                if (bytes.isNotEmpty() && bytes.size <= 180000) {
-                    val digest = MessageDigest.getInstance("SHA-256").digest(assetUrl.toByteArray()).take(8).joinToString("") { "%02x".format(it) }
-                    val mime = asset.optString("mime", "application/octet-stream").substringBefore(";")
-                    val ext = when (mime) { "text/css" -> "css"; "application/javascript", "text/javascript" -> "js"; "image/png" -> "png"; "image/jpeg" -> "jpg"; "image/svg+xml" -> "svg"; "image/webp" -> "webp"; "image/gif" -> "gif"; "image/x-icon", "image/vnd.microsoft.icon" -> "ico"; "font/woff2" -> "woff2"; "font/woff" -> "woff"; "font/ttf" -> "ttf"; else -> "bin" }
-                    captureAssets[assetUrl] = Triple("assets/$digest.$ext", mime, bytes)
+            captureAndSaveResources(
+                observedUrl, data.optString("title", observedUrl),
+                data.optString("html"), data.optJSONArray("links") ?: JSONArray(), token
+            )
+        }
+    }
+
+    /**
+     * Download assets through Android HTTP APIs. This avoids browser CORS restrictions
+     * and forwards cookies from the WebView session when the resource host accepts them.
+     */
+    private fun captureAndSaveResources(pageUrl: String, pageTitle: String, html: String, links: JSONArray, token: Int) {
+        val userAgent = web.settings.userAgentString
+        Thread {
+            val found = linkedMapOf<String, Triple<String, String, ByteArray>>()
+            val queue = ArrayDeque<String>()
+            val queued = linkedSetOf<String>()
+            var total = 0L
+            val maxCount = 250
+            val maxOne = 8L * 1024 * 1024
+            val maxTotal = 60L * 1024 * 1024
+
+            fun resolve(raw: String, base: String): String? {
+                val value = raw.trim().trim('\'', '"').replace("&amp;", "&")
+                if (value.isBlank() || value.startsWith("data:", true) || value.startsWith("blob:", true) ||
+                    value.startsWith("javascript:", true) || value.startsWith("mailto:", true) || value.startsWith("#")) return null
+                return runCatching {
+                    val u = URL(URL(base), value)
+                    if (u.protocol == "http" || u.protocol == "https") normalizeCaptureUrl(u.toExternalForm()) else null
+                }.getOrNull()
+            }
+            fun enqueue(raw: String, base: String) {
+                val u = resolve(raw, base) ?: return
+                if (queued.add(u) && u !in captureAssets) queue.add(u)
+            }
+            fun cssRefs(css: String, base: String) {
+                Regex("""(?is)url\(\s*(['"]?)(.*?)\1\s*\)""").findAll(css).forEach { enqueue(it.groupValues[2], base) }
+                Regex("""(?is)@import\s+(['"])(.*?)\1""").findAll(css).forEach { enqueue(it.groupValues[2], base) }
+            }
+
+            Regex("""(?is)(src|poster|data-src|data-lazy-src)\s*=\s*(['"])(.*?)\2""").findAll(html)
+                .forEach { enqueue(it.groupValues[3], pageUrl) }
+            Regex("""(?is)<link\b([^>]*?)href\s*=\s*(['"])(.*?)\2([^>]*)>""").findAll(html).forEach {
+                if (Regex("""(?i)rel\s*=\s*['"][^'"]*(stylesheet|icon|preload|modulepreload|manifest)[^'"]*['"]""").containsMatchIn(it.value)) {
+                    enqueue(it.groupValues[3], pageUrl)
                 }
             }
-            saveCapturedPage(observedUrl, data.optString("title", observedUrl), data.optString("html"), data.optJSONArray("links") ?: JSONArray())
+            Regex("""(?is)(?:srcset|imagesrcset)\s*=\s*(['"])(.*?)\1""").findAll(html).forEach { match ->
+                match.groupValues[2].split(',').forEach { enqueue(it.trim().split(Regex("""\s+""")).firstOrNull().orEmpty(), pageUrl) }
+            }
+            Regex("""(?is)<style\b[^>]*>(.*?)</style>""").findAll(html).forEach { cssRefs(it.groupValues[1], pageUrl) }
+            Regex("""(?is)style\s*=\s*(['"])(.*?)\1""").findAll(html).forEach { cssRefs(it.groupValues[2], pageUrl) }
+
+            while (queue.isNotEmpty() && found.size < maxCount && total < maxTotal) {
+                val assetUrl = queue.removeFirst()
+                if (assetUrl in captureAssets || assetUrl in found) continue
+                var connection: java.net.HttpURLConnection? = null
+                try {
+                    connection = URL(assetUrl).openConnection() as java.net.HttpURLConnection
+                    connection.instanceFollowRedirects = true
+                    connection.connectTimeout = 15000
+                    connection.readTimeout = 20000
+                    connection.setRequestProperty("User-Agent", userAgent)
+                    connection.setRequestProperty("Accept", "*/*")
+                    connection.setRequestProperty("Referer", pageUrl)
+                    CookieManager.getInstance().getCookie(assetUrl)?.takeIf { it.isNotBlank() }?.let {
+                        connection.setRequestProperty("Cookie", it)
+                    }
+                    if (connection.responseCode !in 200..299) continue
+                    val mime = connection.contentType.orEmpty().substringBefore(";").trim().ifBlank { "application/octet-stream" }
+                    val output = java.io.ByteArrayOutputStream()
+                    connection.inputStream.use { input ->
+                        val buffer = ByteArray(16384)
+                        while (true) {
+                            val n = input.read(buffer)
+                            if (n < 0) break
+                            if (output.size().toLong() + n > maxOne || total + output.size().toLong() + n > maxTotal) break
+                            output.write(buffer, 0, n)
+                        }
+                    }
+                    val bytes = output.toByteArray()
+                    if (bytes.isEmpty() || bytes.size.toLong() > maxOne) continue
+                    val digest = MessageDigest.getInstance("SHA-256").digest(assetUrl.toByteArray())
+                        .take(10).joinToString("") { "%02x".format(it) }
+                    val ext = when (mime.lowercase()) {
+                        "text/css" -> "css"
+                        "application/javascript", "text/javascript", "application/x-javascript" -> "js"
+                        "image/png" -> "png"; "image/jpeg" -> "jpg"; "image/svg+xml" -> "svg"
+                        "image/webp" -> "webp"; "image/gif" -> "gif"
+                        "image/x-icon", "image/vnd.microsoft.icon" -> "ico"
+                        "font/woff2", "application/font-woff2" -> "woff2"
+                        "font/woff", "application/font-woff" -> "woff"
+                        "font/ttf" -> "ttf"; "font/otf" -> "otf"
+                        else -> URL(assetUrl).path.substringAfterLast('.', "")
+                            .takeIf { it.matches(Regex("[A-Za-z0-9]{1,8}")) } ?: "bin"
+                    }
+                    found[assetUrl] = Triple("assets/$digest.$ext", mime, bytes)
+                    total += bytes.size
+                    if (ext == "css" || mime.equals("text/css", true)) cssRefs(String(bytes, Charsets.UTF_8), connection.url.toString())
+                } catch (_: Exception) {
+                    // A denied or unreachable asset does not discard the HTML page.
+                } finally {
+                    connection?.disconnect()
+                }
+            }
+            runOnUiThread {
+                if (!captureActive || token != captureToken) return@runOnUiThread
+                captureAssets.putAll(found)
+                saveCapturedPage(pageUrl, pageTitle, rewriteHtmlResourceReferences(html, pageUrl, captureAssets), links)
+            }
+        }.start()
+    }
+
+    private fun resolveArchiveResource(raw: String, base: String): String? {
+        val value = raw.trim().trim('\'', '"').replace("&amp;", "&")
+        if (value.isBlank() || value.startsWith("data:", true) || value.startsWith("blob:", true) ||
+            value.startsWith("javascript:", true) || value.startsWith("mailto:", true) || value.startsWith("#")) return null
+        return runCatching {
+            val u = URL(URL(base), value)
+            if (u.protocol == "http" || u.protocol == "https") normalizeCaptureUrl(u.toExternalForm()) else null
+        }.getOrNull()
+    }
+
+    private fun rewriteCssResourceReferences(css: String, base: String, assets: Map<String, Triple<String, String, ByteArray>>): String {
+        var out = Regex("""(?is)url\(\s*(['"]?)(.*?)\1\s*\)""").replace(css) { match ->
+            val key = resolveArchiveResource(match.groupValues[2], base)
+            val local = key?.let { assets[it]?.first?.substringAfterLast('/') }
+            if (local != null) "url(\"$local\")" else match.value
         }
+        out = Regex("""(?is)(@import\s+)(['"])(.*?)\2""").replace(out) { match ->
+            val key = resolveArchiveResource(match.groupValues[3], base)
+            val local = key?.let { assets[it]?.first?.substringAfterLast('/') }
+            if (local != null) match.groupValues[1] + "\"$local\"" else match.value
+        }
+        return out
+    }
+
+    private fun rewriteHtmlResourceReferences(html: String, base: String, assets: Map<String, Triple<String, String, ByteArray>>): String {
+        var out = Regex("""(?is)(src|href|poster|data-src|data-lazy-src)\s*=\s*(['"])(.*?)\2""").replace(html) { match ->
+            val key = resolveArchiveResource(match.groupValues[3], base)
+            val local = key?.let { assets[it]?.first }
+            if (local != null) match.groupValues[1] + "=" + match.groupValues[2] + "../" + local + match.groupValues[2] else match.value
+        }
+        out = Regex("""(?is)((?:srcset|imagesrcset)\s*=\s*['"])(.*?)['"]""").replace(out) { match ->
+            val list = match.groupValues[2].split(',').map { item ->
+                val parts = item.trim().split(Regex("""\s+"""), limit = 2)
+                val key = resolveArchiveResource(parts.firstOrNull().orEmpty(), base)
+                val local = key?.let { assets[it]?.first }
+                if (local != null) "../$local" + if (parts.size > 1) " " + parts[1] else "" else item.trim()
+            }
+            match.groupValues[1] + list.joinToString(", ") + match.value.last()
+        }
+        out = Regex("""(?is)(style\s*=\s*['"])(.*?)['"]""").replace(out) { match ->
+            match.groupValues[1] + rewriteCssResourceReferences(match.groupValues[2], base, assets) + match.value.last()
+        }
+        out = Regex("""(?is)(<style\b[^>]*>)(.*?)(</style>)""").replace(out) { match ->
+            match.groupValues[1] + rewriteCssResourceReferences(match.groupValues[2], base, assets) + match.groupValues[3]
+        }
+        return out
     }
 
     private fun saveCapturedPage(url: String, pageTitle: String, html: String, links: JSONArray) {
@@ -642,8 +744,11 @@ class BrowserActivity : Activity() {
                         }
                         zip.putNextEntry(ZipEntry(local)); zip.write(html.toByteArray(Charsets.UTF_8)); zip.closeEntry()
                     }
-                    assetSnapshot.values.forEach { asset ->
-                        zip.putNextEntry(ZipEntry(asset.first)); zip.write(asset.third); zip.closeEntry()
+                    assetSnapshot.forEach { (remoteUrl, asset) ->
+                        val bytes = if (asset.second.equals("text/css", true) || asset.first.endsWith(".css")) {
+                            rewriteCssResourceReferences(String(asset.third, Charsets.UTF_8), remoteUrl, assetSnapshot).toByteArray(Charsets.UTF_8)
+                        } else asset.third
+                        zip.putNextEntry(ZipEntry(asset.first)); zip.write(bytes); zip.closeEntry()
                     }
                     index.append("</ul></body></html>")
                     zip.putNextEntry(ZipEntry("index.html")); zip.write(index.toString().toByteArray(Charsets.UTF_8)); zip.closeEntry()
