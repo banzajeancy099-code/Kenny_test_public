@@ -53,7 +53,7 @@ class MainActivity : Activity() {
     private var challengeDetected = false
     private var clearVerificationChecks = 0
     private var verificationAttempts = 0
-    private val maxVerificationAttempts = 12
+    private val maxVerificationAttempts = 1200
     private var pageCheckToken = 0
     private var mainFrameHttpStatus: Int? = null
     private var capturedCount = 0
@@ -89,6 +89,7 @@ class MainActivity : Activity() {
                     if (url != null) {
                         currentUrl = url
                         mainFrameHttpStatus = null
+                        dashboardStableChecks = 0
                         pageCheckToken++
                         Log.i("KennyNav", "PAGE_START url=$url token=$pageCheckToken running=$running waiting=$waitingForHuman")
                     }
@@ -388,14 +389,13 @@ class MainActivity : Activity() {
             "Cookie cf_clearance absent pour ce site (ou non utilisé par ce site)."
         }
         runOnUiThread {
-            resumeButton.isEnabled = true
-            status.text = "Vérification nécessaire ou accès non confirmé. Résous le contrôle manuellement dans cette fenêtre Kenny, puis appuie sur « J'ai résolu le contrôle — vérifier ». Kenny ne clique pas sur le CAPTCHA et ne reprend pas tout seul. $cookieDiagnostic Aucune page n'est enregistrée pendant le doute."
+            resumeButton.isEnabled = false
+            status.text = "Vérification nécessaire. Résous le CAPTCHA toi-même dans cette page. Kenny attend la confirmation réelle du site puis sa redirection vers le Dashboard. L'exploration reprendra automatiquement après détection du Dashboard. $cookieDiagnostic Aucune page n'est enregistrée pendant cette attente."
             showStatusNotification("Vérification requise", "Collecte en pause. $cookieDiagnostic", false)
             mainHandler.postDelayed({ if (waitingForHuman && !isFinishing) pollHumanVerification() }, 2500)
         }
-        // Aucun clic, reload ni contrôle automatique après la mise en pause.
-        // L’utilisateur doit résoudre le contrôle dans ce WebView puis appuyer
-        // explicitement sur le bouton pour lancer la vérification d’accès.
+        // Aucun clic, reload ou contournement du défi. Le contrôle est résolu par l’utilisateur.
+        // Kenny vérifie ensuite passivement l’état de la page et attend le Dashboard.
     }
 
     private fun checkPageBeforeCapture(url: String, token: Int) {
@@ -449,7 +449,7 @@ class MainActivity : Activity() {
         if (verificationAttempts >= maxVerificationAttempts) {
             runOnUiThread {
                 resumeButton.isEnabled = true
-                status.text = "Vérification non concluante après plusieurs essais. Vérifie que la page cible est bien affichée, puis appuie à nouveau sur le bouton. Aucun succès automatique n'est déclaré."
+                status.text = "Toujours en attente du Dashboard. Résous le contrôle si nécessaire ; Kenny ne démarrera pas avant la redirection confirmée."
                 showStatusNotification("Vérification non concluante", "La collecte reste en pause.", false)
             }
             Log.w("KennyNav", "VERIFY_LIMIT_REACHED url=$currentUrl")
@@ -482,10 +482,10 @@ class MainActivity : Activity() {
                         clearVerificationChecks = 0
                         running = true
                         resumeButton.isEnabled = false
-                        status.text = "Page accessible et stable dans Kenny. Reprise de la collecte…"
+                        status.text = "Dashboard confirmé après vérification. Reprise automatique de l'exploration…"
                         Log.i("KennyNav", "ACCESS_CONFIRMED_AFTER_USER_ACTION url=$observedUrl")
                         clearStatusNotification()
-                        showStatusNotification("Accès confirmé", "La page cible est accessible ; archivage en cours.", true)
+                        showStatusNotification("Dashboard confirmé", "Reprise de l'archivage • $capturedCount/$pageLimit", true)
                         capture(observedUrl)
                     } else {
                         pollHumanVerification()
