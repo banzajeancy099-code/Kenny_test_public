@@ -21,6 +21,8 @@ import android.provider.MediaStore
 import android.webkit.*
 import android.widget.*
 import android.view.ViewGroup
+import android.view.View
+import android.widget.FrameLayout
 import org.json.JSONObject
 import org.json.JSONArray
 import java.io.*
@@ -41,6 +43,10 @@ class MainActivity : Activity() {
         private const val NOTIFICATION_ID = 7301
     }
     private lateinit var web: WebView
+    private lateinit var webContainer: FrameLayout
+    private lateinit var explorerWebViewClient: WebViewClient
+    private lateinit var explorerWebChromeClient: WebChromeClient
+    private val previousTabs = ArrayDeque<WebView>()
     private lateinit var status: TextView
     private lateinit var urlInput: EditText
     private lateinit var resumeButton: Button
@@ -84,7 +90,7 @@ class MainActivity : Activity() {
             // Certains contrôles Cloudflare/Turnstile s'appuient sur des ressources intégrées.
             CookieManager.getInstance().setAcceptCookie(true)
             CookieManager.getInstance().setAcceptThirdPartyCookies(this, true)
-            webViewClient = object : WebViewClient() {
+            explorerWebViewClient = object : WebViewClient() {
                 override fun onPageStarted(view: WebView?, url: String?, favicon: android.graphics.Bitmap?) {
                     if (url != null) {
                         currentUrl = url
@@ -134,9 +140,44 @@ class MainActivity : Activity() {
                     }
                 }
             }
+            web.settings.javaScriptCanOpenWindowsAutomatically = true
+            web.settings.setSupportMultipleWindows(true)
         }
+        web.webViewClient = explorerWebViewClient
+        explorerWebChromeClient = object : WebChromeClient() {
+            override fun onCreateWindow(view: WebView?, isDialog: Boolean, isUserGesture: Boolean, resultMsg: android.os.Message?): Boolean {
+                if (resultMsg == null || !isUserGesture) return false
+                val popup = WebView(this@MainActivity)
+                popup.settings.javaScriptEnabled = true
+                popup.settings.domStorageEnabled = true
+                popup.settings.loadsImagesAutomatically = true
+                popup.settings.javaScriptCanOpenWindowsAutomatically = true
+                popup.settings.setSupportMultipleWindows(true)
+                popup.settings.allowFileAccess = false
+                CookieManager.getInstance().setAcceptCookie(true)
+                CookieManager.getInstance().setAcceptThirdPartyCookies(popup, true)
+                popup.webViewClient = explorerWebViewClient
+                popup.webChromeClient = explorerWebChromeClient
+                web.visibility = View.GONE
+                previousTabs.addLast(web)
+                webContainer.addView(popup, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
+                web = popup
+                val transport = resultMsg.obj as WebView.WebViewTransport
+                transport.webView = popup
+                resultMsg.sendToTarget()
+                status.text = "Nouvel onglet demandé par le site."
+                return true
+            }
+
+            override fun onCloseWindow(window: WebView?) {
+                if (window != null) closePopupTab(window)
+            }
+        }
+        web.webChromeClient = explorerWebChromeClient
+        webContainer = FrameLayout(this)
+        webContainer.addView(web, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
         root.addView(urlInput); root.addView(start); root.addView(stop); root.addView(resumeButton); root.addView(status)
-        root.addView(web, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f))
+        root.addView(webContainer, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f))
         setContentView(root)
         createNotificationChannel()
         checkAccessibilityActivation()
@@ -144,6 +185,34 @@ class MainActivity : Activity() {
             requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 7302)
         }
         handleIncomingIntent(intent)
+    }
+
+    private fun closePopupTab(target: WebView) {
+        if (target === web) {
+            webContainer.removeView(target)
+            target.stopLoading()
+            target.destroy()
+            if (previousTabs.isNotEmpty()) {
+                web = previousTabs.removeLast()
+                web.visibility = View.VISIBLE
+                status.text = "Retour à l'onglet précédent."
+            }
+        } else {
+            webContainer.removeView(target)
+            target.stopLoading()
+            target.destroy()
+            previousTabs.remove(target)
+        }
+    }
+
+    override fun onBackPressed() {
+        if (::web.isInitialized && web.canGoBack()) {
+            web.goBack()
+        } else if (previousTabs.isNotEmpty()) {
+            closePopupTab(web)
+        } else {
+            super.onBackPressed()
+        }
     }
 
     override fun onNewIntent(incoming: Intent) {
@@ -575,7 +644,10 @@ class MainActivity : Activity() {
         waitingForHuman = false
         mainHandler.removeCallbacksAndMessages(null)
         executor.shutdownNow()
+        web.stopLoading()
         web.destroy()
+        previousTabs.toList().forEach { runCatching { it.stopLoading(); it.destroy() } }
+        previousTabs.clear()
         super.onDestroy()
     }
 }
