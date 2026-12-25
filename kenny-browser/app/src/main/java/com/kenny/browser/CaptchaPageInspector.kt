@@ -48,7 +48,7 @@ internal class CaptchaPageInspector {
         val script = """(function(){
           const visible=e=>{if(!e)return false;const s=getComputedStyle(e),r=e.getBoundingClientRect();return s.display!=='none'&&s.visibility!=='hidden'&&Number(s.opacity||1)>0&&r.width>2&&r.height>2};
           const selectors=[
-            ['cloudflare challenge','#challenge-form,#cf-challenge-running,.cf-browser-verification,#challenge-stage,#cf-wrapper,iframe[src*="challenges.cloudflare.com"]'],
+            ['cloudflare challenge','#challenge-form,#cf-challenge-running,.cf-browser-verification,#challenge-stage,#cf-wrapper,iframe[src*="challenges.cloudflare.com/cdn-cgi/challenge-platform"]'],
             ['turnstile','.cf-turnstile,iframe[src*="challenges.cloudflare.com/turnstile"]'],
             ['recaptcha','.g-recaptcha,iframe[src*="recaptcha"],[name="g-recaptcha-response"]'],
             ['hcaptcha','.h-captcha,iframe[src*="hcaptcha"],[name="h-captcha-response"]'],
