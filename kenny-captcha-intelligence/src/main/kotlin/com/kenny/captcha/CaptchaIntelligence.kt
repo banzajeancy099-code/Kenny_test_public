@@ -216,7 +216,7 @@ class CaptchaDecisionEngine(
             allowedHost && (page.stableForRequiredWindow || page.hasAuthenticatedAccountMarker) ->
                 PageState.VERIFICATION_PASSED_PAGE_NOT_AUTHENTICATED
             page.url.isBlank() -> PageState.INDETERMINATE
-            page.visibleText.isNotBlank() -> PageState.NORMAL_PAGE
+            (page.visibleText.isNotBlank() || page.ocrText.isNotBlank()) -> PageState.NORMAL_PAGE
             else -> PageState.INDETERMINATE
         }
 
