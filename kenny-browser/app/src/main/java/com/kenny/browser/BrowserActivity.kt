@@ -123,6 +123,32 @@ class BrowserActivity : Activity() {
         }
         val initialUrl = savedInstanceState?.getString("url") ?: homeUrl
         createTab(initialUrl)
+        handleFloatingLaunchIntent(intent)
+    }
+
+    override fun onNewIntent(intent: Intent?) {
+        super.onNewIntent(intent)
+        if (intent == null) return
+        setIntent(intent)
+        handleFloatingLaunchIntent(intent)
+    }
+
+    private fun handleFloatingLaunchIntent(intent: Intent?) {
+        if (intent?.getBooleanExtra(KennyFloatingService.EXTRA_FLOATING_TAP, false) != true) return
+        intent.removeExtra(KennyFloatingService.EXTRA_FLOATING_TAP)
+        window.decorView.postDelayed({
+            if (isFinishing || !::web.isInitialized) return@postDelayed
+            if (captureActive) {
+                showCaptureControls()
+            } else {
+                val current = web.url.orEmpty()
+                if (current.isBlank()) {
+                    Toast.makeText(this, "Ouvre d'abord une page dans Kenny Browser pour l'archiver.", Toast.LENGTH_LONG).show()
+                } else {
+                    showCaptureChoice(current)
+                }
+            }
+        }, 350)
     }
 
     private fun buildBrowser() {
