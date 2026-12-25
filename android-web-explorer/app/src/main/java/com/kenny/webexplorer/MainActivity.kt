@@ -624,7 +624,7 @@ class MainActivity : Activity() {
                     val out = File(getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS), fileName)
                     out.parentFile?.mkdirs()
                     FileOutputStream(out).use { raw ->
-                        ZipOutputStream(BufferedOutputStream(raw)).use { zip -> writeZipContents(zip, snapshot) }
+                        ZipOutputStream(BufferedOutputStream(raw)).use { zip -> writeZipContents(zip, snapshot, assetsSnapshot) }
                     }
                     runOnUiThread { status.text = "ZIP créé : ${out.absolutePath} • ${snapshot.size} fichiers" }
                 }
