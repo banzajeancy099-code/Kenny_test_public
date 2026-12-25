@@ -81,7 +81,25 @@ class KennyFloatingService : AccessibilityService() {
         val type = if (Build.VERSION.SDK_INT >= 26) WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY else WindowManager.LayoutParams.TYPE_PHONE
         val params = WindowManager.LayoutParams(58, 58, type, WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE, PixelFormat.TRANSLUCENT)
         params.gravity = Gravity.END or Gravity.CENTER_VERTICAL
-        runCatching { manager?.addView(floating, params) }
+        // Certains appareils Android terminent l'initialisation de la fenêtre d'accessibilité
+        // juste après onServiceConnected. Réessayer au lieu d'ignorer silencieusement l'échec.
+        attachFloatingOverlay(params, 0)
+    }
+
+    private fun attachFloatingOverlay(params: WindowManager.LayoutParams, attempt: Int) {
+        val view = floating ?: return
+        val wm = manager ?: return
+        if (view.isAttachedToWindow) return
+        val attached = runCatching {
+            wm.addView(view, params)
+            true
+        }.getOrElse {
+            android.util.Log.e("KennyFloating", "Impossible d'afficher le bouton flottant (tentative $attempt)", it)
+            false
+        }
+        if (!attached && attempt < 5) {
+            runOnMain { android.os.Handler(mainLooper).postDelayed({ attachFloatingOverlay(params, attempt + 1) }, 700L) }
+        }
     }
 
     override fun onAccessibilityEvent(event: AccessibilityEvent?) {
