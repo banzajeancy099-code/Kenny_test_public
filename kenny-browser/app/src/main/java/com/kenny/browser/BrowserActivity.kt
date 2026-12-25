@@ -22,10 +22,10 @@ class BrowserActivity : Activity() {
     private lateinit var address: EditText
     private lateinit var progress: ProgressBar
     private lateinit var title: TextView
-    private lateinit var back: ImageButton
-    private lateinit var forward: ImageButton
-    private lateinit var refresh: ImageButton
-    private lateinit var home: ImageButton
+    private lateinit var back: Button
+    private lateinit var forward: Button
+    private lateinit var refresh: Button
+    private lateinit var home: Button
     private lateinit var tabs: Button
     private val history = mutableListOf<String>()
     private var homeUrl = "https://www.google.com"
@@ -117,13 +117,11 @@ class BrowserActivity : Activity() {
         setContentView(root)
     }
 
-    private fun iconButton(label:String, action:()->Unit)=ImageButton(this).apply {
-        contentDescription=label; setImageDrawable(null); background=null; minimumWidth=42; minimumHeight=44
+    private fun iconButton(label:String, action:()->Unit)=Button(this).apply {
+        text=label; textSize=20f; minWidth=42; minimumHeight=44
+        setPadding(4,0,4,0)
         setOnClickListener { action() }
-        val text=TextView(this@BrowserActivity).apply { this.text=label; textSize=26f; gravity=Gravity.CENTER; setTextColor(Color.DKGRAY) }
-        addView(text,FrameLayoutParamsCompat())
     }
-    private fun FrameLayoutParamsCompat()=android.widget.FrameLayout.LayoutParams(-1,-1)
 
     private fun navigate(raw:String) {
         val value=raw.trim(); if(value.isEmpty()) return
