@@ -71,7 +71,7 @@ private object CloudflareDetector : ProviderDetector {
     override fun detect(page: PageSnapshot): DetectionSignal? {
         val html = page.html.lowercase()
         val url = page.url.lowercase()
-        val text = page.visibleText + " " + page.title
+        val text = page.visibleText + " " + page.title + " " + page.ocrText
         val evidence = mutableListOf<String>()
         val strongUrl = url.contains("/cdn-cgi/challenge-platform") || url.contains("/challenge/")
         val markup = listOf("cf-chl-", "challenges.cloudflare.com", "cf-browser-verification", "challenge-form").any(html::contains)
