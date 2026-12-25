@@ -57,8 +57,10 @@ internal class CaptchaPageInspector {
           const body=document.body?document.body.innerText:'';
           const title=(document.title||'').trim();
           const text=(title+' '+body).replace(/\s+/g,' ').trim();
-          const login=!!document.querySelector('input[type="password"]') ||
-            (/\b(sign in|log in|login|se connecter|connexion)\b/i.test(text)&&!(/\b(log out|logout|sign out|déconnexion)\b/i.test(text)));
+          const passwordField=[...document.querySelectorAll('input[type="password"]')].some(visible);
+          const loginForm=[...document.forms].some(f=>visible(f)&&(/login|signin|auth/i.test((f.action||'')+' '+(f.id||'')+' '+(f.className||''))||!!f.querySelector('input[type="password"]')));
+          const loginControl=[...document.querySelectorAll('a,button,[role="button"]')].some(e=>visible(e)&&/^(sign in|log in|login|se connecter|connexion)$/i.test((e.innerText||e.getAttribute('aria-label')||'').trim()));
+          const login=passwordField||loginForm||(loginControl&&!/\b(log out|logout|sign out|déconnexion)\b/i.test(text));
           const logout=[...document.querySelectorAll('a,button,[role="button"]')].some(e=>/log out|logout|sign out|déconnexion/i.test((e.innerText||e.getAttribute('aria-label')||'')));
           const accountMarker=logout||!!document.querySelector('[data-user-id],[data-account-id],[aria-label*="account menu" i]');
           const links=[...document.querySelectorAll('a[href]')].map(a=>a.href).filter(Boolean);
