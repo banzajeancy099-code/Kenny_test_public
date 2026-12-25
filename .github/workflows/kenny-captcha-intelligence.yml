@@ -1,0 +1,27 @@
+name: Kenny CAPTCHA Intelligence (isolated)
+
+on:
+  push:
+    branches: [kenny-captcha-intelligence-lab]
+    paths:
+      - 'kenny-captcha-intelligence/**'
+      - '.github/workflows/kenny-captcha-intelligence.yml'
+  pull_request:
+    paths:
+      - 'kenny-captcha-intelligence/**'
+      - '.github/workflows/kenny-captcha-intelligence.yml'
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.10.2'
+      - name: Compile and run standalone smoke tests
+        run: gradle -p kenny-captcha-intelligence run
