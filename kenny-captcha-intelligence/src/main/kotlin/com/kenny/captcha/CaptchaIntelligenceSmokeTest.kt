@@ -220,7 +220,7 @@ fun main() {
     ))
     expectState("Generic human challenge remains detectable", PageState.CAPTCHA_ACTIVE, PageSnapshot(
         url = "https://example.com/",
-        visibleText = "Select all the bicycles to continue."
+        visibleText = "Select all the squares containing bicycles to continue."
     ))
 
     expectState("Empty snapshot", PageState.INDETERMINATE, PageSnapshot(url = ""))
