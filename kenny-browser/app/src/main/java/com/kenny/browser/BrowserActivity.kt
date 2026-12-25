@@ -479,9 +479,12 @@ class BrowserActivity : Activity() {
       const shortInterstitial=(body.trim().length<1800)&&/cloudflare|captcha|security|verification|vérification/i.test(text);
       const blocked=visibleChallenge||textChallenge||pathChallenge||(providerMarkup&&shortInterstitial);
       const pathDashboard=/(^|\/)(dashboard|dash|panel|console)(\/|$)/i.test(location.pathname);
-      const dashboard=pathDashboard||(/\b(dashboard|tableau de bord|account overview|mon compte|my account)\b/i.test(text)&&[...document.querySelectorAll('a,button,[role="button"]')].some(e=>/log out|logout|sign out|déconnexion/i.test((e.innerText||e.getAttribute('aria-label')||''))));
+      const hostDashboard=/(^|\.)dashboard\.api-football\.com$/i.test(location.hostname);
+      const loginRequired=!!document.querySelector('input[type="password"]')||(/\b(sign in|log in|login|se connecter|connexion)\b/i.test(text)&&!/\b(log out|logout|sign out|déconnexion)\b/i.test(text));
+      const dashboard=pathDashboard||(/\b(dashboard|tableau de bord|account overview|mon compte|my account)\b/i.test(text)&&[...document.querySelectorAll('a,button,[role="button"]')].some(e=>/log out|logout|sign out|déconnexion/i.test((e.innerText||e.getAttribute('aria-label')||''))))||(hostDashboard&&!loginRequired&&body.trim().length>=20);
+      const challengeTrace=/[?&]__cf_chl_rt_tk=/i.test(location.search);
       const links=[...document.querySelectorAll('a[href]')].map(a=>a.href).filter(Boolean);
-      return JSON.stringify({blocked:blocked,blockedBy:{visibleChallenge:visibleChallenge,textChallenge:textChallenge,pathChallenge:pathChallenge,providerMarkup:providerMarkup},dashboard:dashboard,ready:document.readyState==='complete',bodyLength:(document.body?document.body.innerText.trim().length:0),url:location.href,title:title,html:'<!doctype html>'+document.documentElement.outerHTML,links:links});
+      return JSON.stringify({blocked:blocked,blockedBy:{visibleChallenge:visibleChallenge,textChallenge:textChallenge,pathChallenge:pathChallenge,providerMarkup:providerMarkup},challengeTrace:challengeTrace,loginRequired:loginRequired,dashboard:dashboard,ready:document.readyState==='complete',bodyLength:(document.body?document.body.innerText.trim().length:0),url:location.href,title:title,html:'<!doctype html>'+document.documentElement.outerHTML,links:links});
     })()"""
 
     private fun expireCaptureWaitIfNeeded(token: Int): Boolean {
