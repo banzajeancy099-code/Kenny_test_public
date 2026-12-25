@@ -513,6 +513,7 @@ class MainActivity : Activity() {
         if (verificationAttempts >= maxVerificationAttempts) {
             runOnUiThread {
                 resumeButton.isEnabled = true
+                resumeButton.visibility = View.VISIBLE
                 status.text = "Toujours en attente du Dashboard. Résous le contrôle si nécessaire ; Kenny ne démarrera pas avant la redirection confirmée."
                 showStatusNotification("Vérification non concluante", "La collecte reste en pause.", false)
             }
@@ -546,6 +547,8 @@ class MainActivity : Activity() {
                         clearVerificationChecks = 0
                         running = true
                         resumeButton.isEnabled = false
+                        resumeButton.visibility = View.GONE
+                        dashboardReady = true
                         status.text = "Dashboard confirmé après vérification. Reprise automatique de l'exploration…"
                         Log.i("KennyNav", "ACCESS_CONFIRMED_AFTER_USER_ACTION url=$observedUrl")
                         clearStatusNotification()
