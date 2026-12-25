@@ -255,6 +255,7 @@ class BrowserActivity : Activity() {
                             captureResourceHttpErrorCount = 0
                             captureDownloadsSuspended = true
                             captureDownloadThread?.interrupt()
+                            captureAssetConnection?.disconnect()
                             captchaInspector.resetStability()
                             web.evaluateJavascript("window.__kennyArchiveStartAssets=false;window.__kennyArchiveSessionVerified=false;", null)
                         }
@@ -392,6 +393,7 @@ class BrowserActivity : Activity() {
         captureActive = false
         captureDownloadsSuspended = true
         captureDownloadThread?.interrupt()
+        captureAssetConnection?.disconnect()
         captureToken++
         captureHandler.removeCallbacksAndMessages(null)
         if (::web.isInitialized) web.stopLoading()
@@ -451,6 +453,7 @@ class BrowserActivity : Activity() {
         captureActive = true
         captureDownloadsSuspended = true
         captureDownloadThread?.interrupt()
+        captureAssetConnection?.disconnect()
         capturePageOnly = onlyPage
         capturePageLimit = if (onlyPage) 1 else 500
         captureDashboardReady = false
@@ -946,6 +949,7 @@ class BrowserActivity : Activity() {
         captureActive = false
         captureDownloadsSuspended = true
         captureDownloadThread?.interrupt()
+        captureAssetConnection?.disconnect()
         captureHandler.removeCallbacksAndMessages(null)
         captchaInspector.close()
         runCatching { unregisterReceiver(captureReceiver) }
