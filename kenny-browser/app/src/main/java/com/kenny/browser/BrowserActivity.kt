@@ -64,6 +64,8 @@ class BrowserActivity : Activity() {
     private var captureHttpStatusCode: Int? = null
     private var captureRedirectCount = 0
     private var lastObservedNavigationUrl = ""
+    @Volatile private var captureDownloadsSuspended = true
+    @Volatile private var captureDownloadThread: Thread? = null
     private val captureQueue = ArrayDeque<String>()
     private val captureVisited = linkedSetOf<String>()
     private val capturePages = linkedMapOf<String, Pair<String, String>>()
@@ -246,6 +248,8 @@ class BrowserActivity : Activity() {
                             lastObservedNavigationUrl = url
                             captureMainFrameLoadError = false
                             captureHttpStatusCode = null
+                            captureDownloadsSuspended = true
+                            captureDownloadThread?.interrupt()
                             captchaInspector.resetStability()
                             web.evaluateJavascript("window.__kennyArchiveStartAssets=false;window.__kennyArchiveSessionVerified=false;", null)
                         }
@@ -373,6 +377,8 @@ class BrowserActivity : Activity() {
 
     private fun cancelCapture() {
         captureActive = false
+        captureDownloadsSuspended = true
+        captureDownloadThread?.interrupt()
         captureToken++
         captureHandler.removeCallbacksAndMessages(null)
         if (::web.isInitialized) web.stopLoading()
@@ -430,6 +436,8 @@ class BrowserActivity : Activity() {
         val startUrl = web.url ?: return
         val parsed = runCatching { URL(startUrl) }.getOrNull() ?: return
         captureActive = true
+        captureDownloadsSuspended = true
+        captureDownloadThread?.interrupt()
         capturePageOnly = onlyPage
         capturePageLimit = if (onlyPage) 1 else 500
         captureDashboardReady = false
@@ -502,6 +510,8 @@ class BrowserActivity : Activity() {
                 captureMainFrameLoadError || (captureHttpStatusCode ?: 0) >= 400
 
             if (blocked) {
+                captureDownloadsSuspended = true
+                captureDownloadThread?.interrupt()
                 web.evaluateJavascript("window.__kennyArchiveStartAssets=false;window.__kennyArchiveSessionVerified=false;", null)
                 captureDashboardReady = false
                 if (expireCaptureWaitIfNeeded(token)) return@inspect
@@ -555,6 +565,7 @@ class BrowserActivity : Activity() {
             }
 
             captureWaitingForHuman = false
+            captureDownloadsSuspended = false
             web.evaluateJavascript("window.__kennyArchiveSessionVerified=true;window.__kennyArchiveStartAssets=true;", null)
             captureAndSaveResources(
                 observedUrl, inspection.title.ifBlank { observedUrl },
@@ -570,7 +581,8 @@ class BrowserActivity : Activity() {
     private fun captureAndSaveResources(pageUrl: String, pageTitle: String, html: String, links: JSONArray, token: Int) {
         val userAgent = web.settings.userAgentString
         val alreadyCaptured = captureAssets.keys.toSet()
-        Thread {
+        captureDownloadsSuspended = false
+        captureDownloadThread = Thread {
             val found = linkedMapOf<String, Triple<String, String, ByteArray>>()
             val queue = ArrayDeque<String>()
             val queued = linkedSetOf<String>()
@@ -611,6 +623,7 @@ class BrowserActivity : Activity() {
             Regex("""(?is)style\s*=\s*(['"])(.*?)\1""").findAll(html).forEach { cssRefs(it.groupValues[2], pageUrl) }
 
             while (queue.isNotEmpty() && found.size < maxCount && total < maxTotal) {
+                if (captureDownloadsSuspended || !captureActive || token != captureToken || Thread.currentThread().isInterrupted) return@Thread
                 val assetUrl = queue.removeFirst()
                 if (assetUrl in alreadyCaptured || assetUrl in found) continue
                 var connection: java.net.HttpURLConnection? = null
@@ -632,6 +645,7 @@ class BrowserActivity : Activity() {
                     conn.inputStream.use { input ->
                         val buffer = ByteArray(16384)
                         while (true) {
+                            if (captureDownloadsSuspended || !captureActive || token != captureToken || Thread.currentThread().isInterrupted) break
                             val n = input.read(buffer)
                             if (n < 0) break
                             if (output.size().toLong() + n > maxOne || total + output.size().toLong() + n > maxTotal) break
@@ -664,11 +678,39 @@ class BrowserActivity : Activity() {
                 }
             }
             runOnUiThread {
-                if (!captureActive || token != captureToken) return@runOnUiThread
+                if (!captureActive || token != captureToken || captureDownloadsSuspended) return@runOnUiThread
                 captureAssets.putAll(found)
                 saveCapturedPage(pageUrl, pageTitle, rewriteHtmlResourceReferences(html, pageUrl, captureAssets), links)
             }
-        }.start()
+        }.also {
+            it.start()
+            monitorCaptureDuringDownload(token)
+        }
+    }
+
+    private fun monitorCaptureDuringDownload(token: Int) {
+        captureHandler.postDelayed({
+            if (!captureActive || token != captureToken || captureDownloadThread?.isAlive != true) return@postDelayed
+            captchaInspector.inspect(web, captureMainFrameLoadError, captureHttpStatusCode, captureRedirectCount) { inspection ->
+                if (!captureActive || token != captureToken) return@inspect
+                val state = inspection.result.state
+                val blocked = state == com.kenny.captcha.PageState.CAPTCHA_ACTIVE ||
+                    state == com.kenny.captcha.PageState.VERIFICATION_SUSPECTED ||
+                    state == com.kenny.captcha.PageState.LOGIN_REQUIRED ||
+                    state == com.kenny.captcha.PageState.INDETERMINATE ||
+                    captureMainFrameLoadError || (captureHttpStatusCode ?: 0) >= 400
+                if (blocked) {
+                    captureDownloadsSuspended = true
+                    captureDownloadThread?.interrupt()
+                    captureDashboardReady = false
+                    web.evaluateJavascript("window.__kennyArchiveStartAssets=false;window.__kennyArchiveSessionVerified=false;", null)
+                    Toast.makeText(this, "Un changement de page ou une vérification a été détecté pendant le téléchargement. Kenny suspend immédiatement les ressources.", Toast.LENGTH_LONG).show()
+                    inspectCapturePage(web.url ?: inspection.url)
+                } else {
+                    monitorCaptureDuringDownload(token)
+                }
+            }
+        }, 2000)
     }
 
     private fun resolveArchiveResource(raw: String, base: String): String? {
@@ -881,6 +923,8 @@ class BrowserActivity : Activity() {
     override fun onSaveInstanceState(outState:Bundle) { super.onSaveInstanceState(outState); if (::web.isInitialized) outState.putString("url",web.url) }
     override fun onDestroy() {
         captureActive = false
+        captureDownloadsSuspended = true
+        captureDownloadThread?.interrupt()
         captureHandler.removeCallbacksAndMessages(null)
         captchaInspector.close()
         runCatching { unregisterReceiver(captureReceiver) }
