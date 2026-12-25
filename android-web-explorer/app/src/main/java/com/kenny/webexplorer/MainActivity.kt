@@ -36,6 +36,7 @@ class MainActivity : Activity() {
     companion object {
         const val EXTRA_START_URL = "com.kenny.webexplorer.START_URL"
         const val EXTRA_USER_APPROVED = "com.kenny.webexplorer.USER_APPROVED"
+        const val EXTRA_CAPTURE_MODE = "com.kenny.webexplorer.CAPTURE_MODE"
         private const val NOTIFICATION_CHANNEL = "kenny_explorer_status"
         private const val NOTIFICATION_ID = 7301
     }
@@ -46,6 +47,9 @@ class MainActivity : Activity() {
     private var currentUrl = ""
     private val mainHandler = Handler(Looper.getMainLooper())
     private var waitingForHuman = false
+    private var dashboardReady = false
+    private var dashboardStableChecks = 0
+    private var captureOnlyCurrentPage = false
     private var challengeDetected = false
     private var clearVerificationChecks = 0
     private var verificationAttempts = 0
@@ -60,7 +64,7 @@ class MainActivity : Activity() {
     private val downloads = CopyOnWriteArrayList<Future<*>>()
     private val executor = Executors.newFixedThreadPool(3)
     private var running = false
-    private val pageLimit = 60
+    private var pageLimit = 500
     private var originHost = ""
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -150,8 +154,10 @@ class MainActivity : Activity() {
         val approved = incoming.getBooleanExtra(EXTRA_USER_APPROVED, false)
         val sharedUrl = incoming.getStringExtra(EXTRA_START_URL)
         if (approved && !sharedUrl.isNullOrBlank()) {
+            captureOnlyCurrentPage = incoming.getStringExtra(EXTRA_CAPTURE_MODE) == "page"
+            pageLimit = if (captureOnlyCurrentPage) 1 else 500
             urlInput.setText(sharedUrl)
-            status.text = "URL reçue depuis Chrome. Autorisation de collecte confirmée."
+            status.text = "URL reçue. Kenny attendra la validation du site et son Dashboard avant toute exploration."
             mainHandler.postDelayed({ if (!isFinishing) begin() }, 350)
         }
     }
@@ -208,23 +214,29 @@ class MainActivity : Activity() {
         if (parsed == null || parsed.protocol != "https") { status.text = "Adresse HTTPS invalide."; return }
         attempted.clear(); visited.clear(); queue.clear(); files.clear(); downloads.clear()
         capturedCount = 0
+        dashboardReady = false
+        dashboardStableChecks = 0
+        pageLimit = if (captureOnlyCurrentPage) 1 else 500
+        ExplorerAccessibilityService.updateFloatingProgress(0, pageLimit)
         mainFrameHttpStatus = null
         waitingForHuman = false
         challengeDetected = false
         clearVerificationChecks = 0
         originHost = parsed.host.lowercase()
         queue.add(parsed.toString()); running = true
-        showStatusNotification("Collecte démarrée", "0 page téléchargée • objectif maximum : $pageLimit", true)
+        showStatusNotification("En attente du Dashboard", "0/$pageLimit • aucune page ne sera explorée avant la redirection effective vers le Dashboard.", true)
+        status.text = "Site ouvert. Kenny attend la validation éventuelle du CAPTCHA et la redirection du site vers son Dashboard."
         loadNext()
     }
 
     private fun loadNext() {
-        if (!running || waitingForHuman || challengeDetected) {
-            Log.w("KennyNav", "NAVIGATION_BLOCKED running=$running waiting=$waitingForHuman challenge=$challengeDetected url=$currentUrl")
+        if (!running || waitingForHuman || challengeDetected || (!dashboardReady && attempted.isNotEmpty())) {
+            Log.w("KennyNav", "NAVIGATION_BLOCKED running=$running dashboardReady=$dashboardReady waiting=$waitingForHuman challenge=$challengeDetected url=$currentUrl")
             return
         }
         if (queue.isEmpty() || capturedCount >= pageLimit) {
             running = false
+            ExplorerAccessibilityService.updateFloatingProgress(capturedCount, pageLimit)
             status.text = "Exploration arrêtée/terminée : ${capturedCount} pages enregistrées. Préparation du ZIP…"
             showStatusNotification("Collecte terminée", "${capturedCount} pages enregistrées • préparation du ZIP", false)
             exportZip(); return
@@ -265,9 +277,13 @@ class MainActivity : Activity() {
       const challengeLead=/^(checking your browser|verify you are human|performing security verification|complete the security check|one more step)/i.test(lower);
       const challengePath=/\/cdn-cgi\/challenge-platform\//i.test(location.pathname);
       const blocked=visibleBlocker || challengeTitle || challengeLead || challengePath;
+      const dashboardUrl=/(^|\/)(dashboard|dash|panel|console|account)(\/|$)/i.test(location.pathname);
+      const dashboardText=/\b(dashboard|tableau de bord|account overview|mon compte|my account)\b/i.test(title+' '+body);
+      const signedInControl=[...document.querySelectorAll('a,button,[role="button"]')].some(el=>/log out|logout|sign out|déconnexion/i.test((el.innerText||el.getAttribute('aria-label')||'').trim()));
+      const dashboard=dashboardUrl || (dashboardText && signedInControl);
       const text=body;
       return JSON.stringify({
-        blocked, visibleBlocker, challengeTitle, challengeLead, challengePath,
+        blocked, visibleBlocker, challengeTitle, challengeLead, challengePath, dashboard,
         ready:document.readyState==='complete',
         length:text.trim().length,
         url:location.href, title:document.title, text,
@@ -320,6 +336,7 @@ class MainActivity : Activity() {
                 }
                 visited.add(actualUrl)
                 capturedCount++
+                ExplorerAccessibilityService.updateFloatingProgress(capturedCount, pageLimit)
                 val n = capturedCount.toString().padStart(4, '0')
                 val title = data.optString("title")
                 val text = data.optString("text")
@@ -342,8 +359,8 @@ class MainActivity : Activity() {
                 waitingForHuman = false
                 challengeDetected = false
                 runOnUiThread { resumeButton.isEnabled = false }
-                status.text = "Pages enregistrées : $capturedCount • Liens en attente : ${queue.size} • Fichiers : ${files.size}"
-                showStatusNotification("Kenny collecte", "$capturedCount pages enregistrées • ${queue.size} liens en attente", true)
+                status.text = "Pages enregistrées : $capturedCount/$pageLimit • Liens en attente : ${queue.size} • Fichiers : ${files.size}"
+                showStatusNotification("Kenny collecte", "$capturedCount/$pageLimit pages enregistrées • ${queue.size} liens en attente", true)
                 loadNext()
             } catch (e: Exception) {
                 pauseForHumanVerification(web.url ?: currentUrl)
@@ -372,6 +389,7 @@ class MainActivity : Activity() {
             resumeButton.isEnabled = true
             status.text = "Vérification nécessaire ou accès non confirmé. Résous le contrôle manuellement dans cette fenêtre Kenny, puis appuie sur « J'ai résolu le contrôle — vérifier ». Kenny ne clique pas sur le CAPTCHA et ne reprend pas tout seul. $cookieDiagnostic Aucune page n'est enregistrée pendant le doute."
             showStatusNotification("Vérification requise", "Collecte en pause. $cookieDiagnostic", false)
+            mainHandler.postDelayed({ if (waitingForHuman && !isFinishing) pollHumanVerification() }, 2500)
         }
         // Aucun clic, reload ni contrôle automatique après la mise en pause.
         // L’utilisateur doit résoudre le contrôle dans ce WebView puis appuyer
@@ -390,14 +408,25 @@ class MainActivity : Activity() {
                 pauseForHumanVerification(observed)
             } else if (mainFrameHttpStatus != null && mainFrameHttpStatus!! >= 400) {
                 pauseForHumanVerification(observed)
-            } else if (json.optBoolean("ready", false) && json.optInt("length") > 30) {
-                clearVerificationChecks++
-                if (clearVerificationChecks >= 2) {
+            } else if (json.optBoolean("ready", false) && json.optInt("length") > 30 && json.optBoolean("dashboard", false)) {
+                dashboardStableChecks++
+                if (dashboardStableChecks >= 2) {
+                    dashboardStableChecks = 0
+                    if (!dashboardReady) {
+                        dashboardReady = true
+                        status.text = "Dashboard détecté et stable. Kenny peut maintenant commencer l'exploration."
+                        showStatusNotification("Dashboard détecté", "Démarrage de l'archivage • 0/$pageLimit", true)
+                    }
                     clearVerificationChecks = 0
                     capture(observed)
                 } else {
                     mainHandler.postDelayed({ checkPageBeforeCapture(url, token) }, 1800)
                 }
+            } else if (json.optBoolean("ready", false) && json.optInt("length") > 30) {
+                dashboardStableChecks = 0
+                status.text = "Page accessible. En attente de la redirection réelle vers le Dashboard…"
+                showStatusNotification("En attente du Dashboard", "Kenny ne télécharge encore aucune page.", true)
+                mainHandler.postDelayed({ checkPageBeforeCapture(url, token) }, 2500)
             } else {
                 clearVerificationChecks = 0
                 mainHandler.postDelayed({ checkPageBeforeCapture(url, token) }, 1800)
@@ -437,6 +466,7 @@ class MainActivity : Activity() {
                     !json.optBoolean("blocked", true) &&
                     json.optBoolean("ready", false) &&
                     json.optInt("length") > 30 &&
+                    json.optBoolean("dashboard", false) &&
                     (statusCode == null || statusCode in 200..399)
                 if (!clean) {
                     clearVerificationChecks = 0
