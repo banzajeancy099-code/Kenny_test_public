@@ -67,6 +67,7 @@ class MainActivity : Activity() {
     private val visited = linkedSetOf<String>()
     private val queue = ArrayDeque<String>()
     private val files = java.util.Collections.synchronizedMap(linkedMapOf<String, ByteArray>())
+    private val assetPaths = java.util.Collections.synchronizedMap(linkedMapOf<String, String>())
     private val downloads = CopyOnWriteArrayList<Future<*>>()
     private val executor = Executors.newFixedThreadPool(3)
     private var running = false
@@ -282,7 +283,7 @@ class MainActivity : Activity() {
         val raw = urlInput.text.toString().trim()
         val parsed = runCatching { URL(if (raw.startsWith("https://")) raw else "https://$raw") }.getOrNull()
         if (parsed == null || parsed.protocol != "https") { status.text = "Adresse HTTPS invalide."; return }
-        attempted.clear(); visited.clear(); queue.clear(); files.clear(); downloads.clear()
+        attempted.clear(); visited.clear(); queue.clear(); files.clear(); assetPaths.clear(); downloads.clear()
         capturedCount = 0
         dashboardReady = false
         dashboardStableChecks = 0
@@ -585,7 +586,11 @@ class MainActivity : Activity() {
                     val ext = when (conn.contentType?.substringBefore(';')?.lowercase()) {
                         "image/png" -> "png"; "image/webp" -> "webp"; "image/gif" -> "gif"; "image/jpeg" -> "jpg"; else -> null
                     }
-                    if (ext != null) files["images/${page}_${index}.$ext"] = bytes
+                    if (ext != null) {
+                        val localPath = "images/${page}_${index}.$ext"
+                        files[localPath] = bytes
+                        assetPaths[address] = localPath
+                    }
                 }
             }
             conn.disconnect()
@@ -599,6 +604,7 @@ class MainActivity : Activity() {
                 downloads.forEach { runCatching { it.get() } }
                 val fileName = "kenny_archive_${System.currentTimeMillis()}.zip"
                 val snapshot = synchronized(files) { files.toMap() }
+                val assetsSnapshot = synchronized(assetPaths) { assetPaths.toMap() }
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                     val values = ContentValues().apply {
                         put(MediaStore.MediaColumns.DISPLAY_NAME, fileName)
@@ -609,7 +615,7 @@ class MainActivity : Activity() {
                     downloadUri = contentResolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values)
                         ?: throw IOException("Impossible de créer le fichier dans Téléchargements")
                     contentResolver.openOutputStream(downloadUri!!)?.use { raw ->
-                        ZipOutputStream(BufferedOutputStream(raw)).use { zip -> writeZipContents(zip, snapshot) }
+                        ZipOutputStream(BufferedOutputStream(raw)).use { zip -> writeZipContents(zip, snapshot, assetsSnapshot) }
                     } ?: throw IOException("Impossible d'écrire le ZIP")
                     val published = ContentValues().apply { put(MediaStore.MediaColumns.IS_PENDING, 0) }
                     contentResolver.update(downloadUri!!, published, null, null)
@@ -629,10 +635,37 @@ class MainActivity : Activity() {
         }.start()
     }
 
-    private fun writeZipContents(zip: ZipOutputStream, snapshot: Map<String, ByteArray>) {
-        val readme = "Kenny Web Explorer\\nPages HTML, texte, JSON et images récupérées.\\nPérimètre : hôte HTTPS initial uniquement.\\n".toByteArray()
-        zip.putNextEntry(ZipEntry("README.txt")); zip.write(readme); zip.closeEntry()
+    private fun writeZipContents(zip: ZipOutputStream, snapshot: Map<String, ByteArray>, assets: Map<String, String>) {
+        val prepared = snapshot.toMutableMap()
+        val pageTargets = linkedMapOf<String, Pair<String, String>>()
         snapshot.forEach { (name, bytes) ->
+            if (name.endsWith(".json")) {
+                runCatching {
+                    val metadata = JSONObject(String(bytes, Charsets.UTF_8))
+                    val url = metadata.optString("url")
+                    val htmlPath = name.removeSuffix(".json") + ".html"
+                    if (url.isNotBlank() && snapshot.containsKey(htmlPath)) {
+                        pageTargets[url] = htmlPath.substringAfterLast("/") to metadata.optString("title", url)
+                    }
+                }
+            }
+        }
+        snapshot.filterKeys { it.endsWith(".html") }.forEach { (name, bytes) ->
+            var html = String(bytes, Charsets.UTF_8)
+            pageTargets.forEach { (url, target) -> html = html.replace(url, target.first) }
+            assets.forEach { (url, localPath) -> html = html.replace(url, "../" + localPath) }
+            prepared[name] = html.toByteArray(Charsets.UTF_8)
+        }
+        val index = StringBuilder("<!doctype html><html lang=\"fr\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Archive Kenny</title><body><h1>Archive Kenny</h1><ul>")
+        pageTargets.values.forEach { target ->
+            val safeTitle = target.second.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;")
+            index.append("<li><a href=\"pages/").append(target.first).append("\">").append(safeTitle).append("</a></li>")
+        }
+        index.append("</ul></body></html>")
+        prepared["index.html"] = index.toString().toByteArray(Charsets.UTF_8)
+        val readme = "Kenny Web Explorer\\nPages HTML, texte, JSON et images récupérées.\\nLes liens entre pages archivées sont convertis en liens locaux.\\nPérimètre : hôte HTTPS initial uniquement.\\n".toByteArray()
+        prepared["README.txt"] = readme
+        prepared.forEach { (name, bytes) ->
             zip.putNextEntry(ZipEntry(name)); zip.write(bytes); zip.closeEntry()
         }
     }
