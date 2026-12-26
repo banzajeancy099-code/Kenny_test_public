@@ -561,17 +561,33 @@ class BrowserActivity : Activity() {
             }
 
             if (!captureDashboardReady) {
-                val authenticatedDashboard = inspection.result.archiveAuthorized &&
-                    state == com.kenny.captcha.PageState.AUTHENTICATED_DASHBOARD &&
-                    sameSite(observedUrl, "https://$captureOriginHost")
-                if (!authenticatedDashboard) {
+                // Only the API-Football dashboard is account-protected by this product policy.
+                // Public websites must not be forced to prove an account session merely to archive.
+                // CAPTCHA clearance and account authentication are separate decisions.
+                val requiresAccountProof = captureOriginHost == "dashboard.api-football.com" ||
+                    captureOriginHost.endsWith(".dashboard.api-football.com")
+                val safePageState = state == com.kenny.captcha.PageState.NORMAL_PAGE ||
+                    state == com.kenny.captcha.PageState.VERIFICATION_PASSED_PAGE_NOT_AUTHENTICATED ||
+                    state == com.kenny.captcha.PageState.AUTHENTICATED_DASHBOARD
+                val accessConfirmed = if (requiresAccountProof) {
+                    inspection.result.archiveAuthorized &&
+                        state == com.kenny.captcha.PageState.AUTHENTICATED_DASHBOARD
+                } else {
+                    safePageState
+                }
+                if (!accessConfirmed || !sameSite(observedUrl, "https://$captureOriginHost")) {
                     if (expireCaptureWaitIfNeeded(token)) return@inspect
                     captureHandler.postDelayed({ if (captureActive && token == captureToken) inspectCapturePage(web.url ?: observedUrl) }, 2200)
                     return@inspect
                 }
                 captureDashboardReady = true
                 captureWaitingForHuman = false
-                Toast.makeText(this, "Dashboard authentifié confirmé par le moteur Kenny. Archivage autorisé.", Toast.LENGTH_LONG).show()
+                val message = if (requiresAccountProof) {
+                    "Compte API-Football authentifié confirmé. Archivage autorisé."
+                } else {
+                    "Page accessible et stable confirmée. Archivage autorisé sans exiger de connexion."
+                }
+                Toast.makeText(this, message, Toast.LENGTH_LONG).show()
             }
 
             // For every page, require a stable rendered snapshot and no active/suspected challenge.
