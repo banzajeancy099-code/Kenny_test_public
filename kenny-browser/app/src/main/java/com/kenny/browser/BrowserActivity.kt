@@ -39,6 +39,8 @@ import android.widget.FrameLayout
 
 class BrowserActivity : Activity() {
     private lateinit var web: WebView
+    // Isolated off-screen renderer: collection never navigates the visible tab.
+    private var captureWebView: WebView? = null
     private lateinit var address: EditText
     private lateinit var progress: ProgressBar
     private lateinit var title: TextView
@@ -248,19 +250,6 @@ class BrowserActivity : Activity() {
                 if (view === web) {
                     if (!url.isNullOrBlank()) {
                         address.setText(url)
-                        if (captureActive) {
-                            if (lastObservedNavigationUrl.isNotBlank() && lastObservedNavigationUrl != url) captureNavigationChangeCount++
-                            lastObservedNavigationUrl = url
-                            captureMainFrameLoadError = false
-                            captureHttpStatusCode = null
-                            captureResourceLoadErrorCount = 0
-                            captureResourceHttpErrorCount = 0
-                            captureDownloadsSuspended = true
-                            captureDownloadThread?.interrupt()
-                            captureAssetConnection?.disconnect()
-                            captchaInspector.resetStability()
-                            web.evaluateJavascript("window.__kennyArchiveStartAssets=false;window.__kennyArchiveSessionVerified=false;", null)
-                        }
                     }
                     progress.visibility=View.VISIBLE
                 }
@@ -279,25 +268,13 @@ class BrowserActivity : Activity() {
                 if (view === web && captureActive && !url.isNullOrBlank()) inspectCapturePage(url)
             }
             override fun onReceivedError(view: WebView?, request: WebResourceRequest?, error: WebResourceError?) {
-                if (view === web) {
-                    if (request?.isForMainFrame == true) {
-                        captureMainFrameLoadError = true
-                        if (captureActive) captureHandler.post { inspectCapturePage(web.url ?: request.url.toString()) }
-                        Toast.makeText(this@BrowserActivity, "Erreur réseau : ${error?.description}", Toast.LENGTH_LONG).show()
-                    } else if (captureActive) {
-                        captureResourceLoadErrorCount++
-                    }
+                if (view === web && request?.isForMainFrame == true) {
+                    Toast.makeText(this@BrowserActivity, "Erreur réseau : ${error?.description}", Toast.LENGTH_LONG).show()
                 }
             }
             override fun onReceivedHttpError(view: WebView?, request: WebResourceRequest?, response: WebResourceResponse?) {
-                if (view === web && (response?.statusCode ?: 200) >= 400) {
-                    if (request?.isForMainFrame == true) {
-                        captureHttpStatusCode = response?.statusCode
-                        title.text = "HTTP ${response?.statusCode} • ${response?.reasonPhrase}"
-                        if (captureActive) captureHandler.post { inspectCapturePage(web.url ?: request.url.toString()) }
-                    } else if (captureActive) {
-                        captureResourceHttpErrorCount++
-                    }
+                if (view === web && request?.isForMainFrame == true && (response?.statusCode ?: 200) >= 400) {
+                    title.text = "HTTP ${response?.statusCode} • ${response?.reasonPhrase}"
                 }
             }
         }
@@ -308,6 +285,82 @@ class BrowserActivity : Activity() {
         updateTabButton()
         if (url != null) newWeb.loadUrl(url)
         return newWeb
+    }
+
+    private fun createCaptureWebView(): WebView {
+        CookieManager.getInstance().setAcceptCookie(true)
+        CookieManager.getInstance().flush()
+        val crawler = WebView(this)
+        crawler.settings.apply {
+            javaScriptEnabled = true
+            domStorageEnabled = true
+            databaseEnabled = true
+            loadsImagesAutomatically = true
+            javaScriptCanOpenWindowsAutomatically = false
+            setSupportMultipleWindows(false)
+            allowFileAccess = false
+            allowContentAccess = true
+            mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
+            userAgentString = web.settings.userAgentString
+        }
+        CookieManager.getInstance().setAcceptThirdPartyCookies(crawler, true)
+        crawler.alpha = 0f
+        crawler.translationX = -100000f
+        crawler.importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS
+        webContainer.addView(crawler, FrameLayout.LayoutParams(-1, -1))
+        crawler.webChromeClient = WebChromeClient()
+        crawler.webViewClient = object : WebViewClient() {
+            override fun shouldOverrideUrlLoading(view: WebView?, request: WebResourceRequest?): Boolean {
+                val uri = request?.url ?: return false
+                return uri.scheme != "http" && uri.scheme != "https"
+            }
+            override fun onPageStarted(view: WebView?, url: String?, favicon: Bitmap?) {
+                if (view !== captureWebView || !captureActive) return
+                if (!url.isNullOrBlank()) {
+                    if (lastObservedNavigationUrl.isNotBlank() && lastObservedNavigationUrl != url) captureNavigationChangeCount++
+                    lastObservedNavigationUrl = url
+                }
+                captureMainFrameLoadError = false
+                captureHttpStatusCode = null
+                captureResourceLoadErrorCount = 0
+                captureResourceHttpErrorCount = 0
+                captureDownloadsSuspended = true
+                captureDownloadThread?.interrupt()
+                captureAssetConnection?.disconnect()
+                captchaInspector.resetStability()
+                view.evaluateJavascript("window.__kennyArchiveStartAssets=false;window.__kennyArchiveSessionVerified=false;window.__kennyArchiveAssetsReady=false;", null)
+            }
+            override fun onPageFinished(view: WebView?, url: String?) {
+                if (view === captureWebView && captureActive && !url.isNullOrBlank()) {
+                    CookieManager.getInstance().flush()
+                    inspectCapturePage(url)
+                }
+            }
+            override fun onReceivedError(view: WebView?, request: WebResourceRequest?, error: WebResourceError?) {
+                if (view !== captureWebView || !captureActive) return
+                if (request?.isForMainFrame == true) {
+                    captureMainFrameLoadError = true
+                    captureHandler.post { inspectCapturePage(view.url ?: request.url.toString()) }
+                } else captureResourceLoadErrorCount++
+            }
+            override fun onReceivedHttpError(view: WebView?, request: WebResourceRequest?, response: WebResourceResponse?) {
+                if (view !== captureWebView || !captureActive || (response?.statusCode ?: 200) < 400) return
+                if (request?.isForMainFrame == true) {
+                    captureHttpStatusCode = response?.statusCode
+                    captureHandler.post { inspectCapturePage(view.url ?: request.url.toString()) }
+                } else captureResourceHttpErrorCount++
+            }
+        }
+        captureWebView = crawler
+        return crawler
+    }
+
+    private fun destroyCaptureWebView() {
+        val crawler = captureWebView ?: return
+        captureWebView = null
+        runCatching { webContainer.removeView(crawler) }
+        runCatching { crawler.stopLoading() }
+        runCatching { crawler.destroy() }
     }
 
     private fun switchToTab(target: WebView) {
@@ -384,9 +437,17 @@ class BrowserActivity : Activity() {
         }
         AlertDialog.Builder(this)
             .setTitle("Collecte Kenny")
-            .setMessage(status)
+            .setMessage(if (captureWaitingForHuman) status + "\n\nRésous le CAPTCHA dans l'onglet visible, puis appuie sur « Réessayer » pour recharger le collecteur avec la session partagée." else status)
             .setPositiveButton("Arrêter et enregistrer le ZIP") { _, _ -> stopCaptureAndSave() }
-            .setNegativeButton("Continuer", null)
+            .setNegativeButton(if (captureWaitingForHuman) "Réessayer" else "Continuer") { _, _ ->
+                if (captureWaitingForHuman) {
+                    CookieManager.getInstance().flush()
+                    captureWaitingForHuman = false
+                    captureDownloadsSuspended = true
+                    captchaInspector.resetStability()
+                    captureWebView?.reload()
+                }
+            }
             .setNeutralButton("Annuler la collecte") { _, _ -> cancelCapture() }
             .show()
     }
@@ -398,7 +459,8 @@ class BrowserActivity : Activity() {
         captureAssetConnection?.disconnect()
         captureToken++
         captureHandler.removeCallbacksAndMessages(null)
-        if (::web.isInitialized) web.stopLoading()
+        captureWebView?.stopLoading()
+        destroyCaptureWebView()
         captureQueue.clear()
         capturePages.clear()
         captureAssets.clear()
@@ -413,6 +475,7 @@ class BrowserActivity : Activity() {
         captureHandler.removeCallbacksAndMessages(null)
         if (::web.isInitialized) web.stopLoading()
         KennyFloatingService.updateProgress(0, 0)
+        destroyCaptureWebView()
         if (capturePages.isEmpty()) {
             Toast.makeText(this, "Aucune page archivée. Termine d'abord la vérification et attends la première page.", Toast.LENGTH_LONG).show()
             return
@@ -476,11 +539,12 @@ class BrowserActivity : Activity() {
         capturePages.clear()
         captureAssets.clear()
         captureQueue.add(normalizeCaptureUrl(startUrl))
-        // Ferme explicitement toute autorisation JS héritée avant le premier contrôle.
-        web.evaluateJavascript("window.__kennyArchiveStartAssets=false;window.__kennyArchiveSessionVerified=false;window.__kennyArchiveAssetsReady=false;window.__kennyArchiveAssetsLoading=false;window.__kennyArchiveAssets=[];", null)
+        destroyCaptureWebView()
+        val crawler = createCaptureWebView()
+        crawler.evaluateJavascript("window.__kennyArchiveStartAssets=false;window.__kennyArchiveSessionVerified=false;window.__kennyArchiveAssetsReady=false;window.__kennyArchiveAssetsLoading=false;window.__kennyArchiveAssets=[];", null)
         KennyFloatingService.updateProgress(0, capturePageLimit)
-        Toast.makeText(this, "Kenny attend la validation du site. Aucun téléchargement ne commence avant confirmation de l'accès réel.", Toast.LENGTH_LONG).show()
-        inspectCapturePage(startUrl)
+        Toast.makeText(this, "Kenny explore dans un WebView invisible. Ta page visible reste intacte.", Toast.LENGTH_LONG).show()
+        crawler.loadUrl(startUrl)
     }
 
     private fun normalizeCaptureUrl(raw: String): String {
@@ -504,6 +568,7 @@ class BrowserActivity : Activity() {
         captureActive = false
         captureToken++
         captureHandler.removeCallbacksAndMessages(null)
+        destroyCaptureWebView()
         captureQueue.clear()
         captureDashboardReady = false
         captureWaitingForHuman = false
@@ -513,10 +578,11 @@ class BrowserActivity : Activity() {
     }
 
     private fun inspectCapturePage(url: String) {
-        if (!captureActive || isFinishing || !::web.isInitialized) return
+        val crawler = captureWebView ?: return
+        if (!captureActive || isFinishing) return
         val token = captureToken
         captchaInspector.inspect(
-            web,
+            crawler,
             captureMainFrameLoadError,
             captureHttpStatusCode,
             captureRedirectCount,
@@ -537,7 +603,7 @@ class BrowserActivity : Activity() {
                 captureDownloadsSuspended = true
                 captureDownloadThread?.interrupt()
                 captureAssetConnection?.disconnect()
-                web.evaluateJavascript("window.__kennyArchiveStartAssets=false;window.__kennyArchiveSessionVerified=false;", null)
+                captureWebView?.evaluateJavascript("window.__kennyArchiveStartAssets=false;window.__kennyArchiveSessionVerified=false;", null)
                 captureDashboardReady = false
                 if (expireCaptureWaitIfNeeded(token)) return@inspect
                 val message = when (state) {
@@ -550,7 +616,7 @@ class BrowserActivity : Activity() {
                     Toast.makeText(this, message, Toast.LENGTH_LONG).show()
                 }
                 captureWaitingForHuman = true
-                captureHandler.postDelayed({ if (captureActive && token == captureToken) inspectCapturePage(web.url ?: observedUrl) }, 2200)
+                captureHandler.postDelayed({ if (captureActive && token == captureToken) inspectCapturePage(captureWebView?.url ?: observedUrl) }, 2200)
                 return@inspect
             }
 
@@ -607,7 +673,7 @@ class BrowserActivity : Activity() {
 
             captureWaitingForHuman = false
             captureDownloadsSuspended = false
-            web.evaluateJavascript("window.__kennyArchiveSessionVerified=true;window.__kennyArchiveStartAssets=true;", null)
+            captureWebView?.evaluateJavascript("window.__kennyArchiveSessionVerified=true;window.__kennyArchiveStartAssets=true;", null)
             captureAndSaveResources(
                 observedUrl, inspection.title.ifBlank { observedUrl },
                 inspection.html, inspection.links, token
@@ -620,7 +686,7 @@ class BrowserActivity : Activity() {
      * and forwards cookies from the WebView session when the resource host accepts them.
      */
     private fun captureAndSaveResources(pageUrl: String, pageTitle: String, html: String, links: JSONArray, token: Int) {
-        val userAgent = web.settings.userAgentString
+        val userAgent = captureWebView?.settings?.userAgentString ?: WebSettings.getDefaultUserAgent(this)
         val alreadyCaptured = captureAssets.keys.toSet()
         captureDownloadsSuspended = false
         captureDownloadThread = Thread {
@@ -734,7 +800,8 @@ class BrowserActivity : Activity() {
     private fun monitorCaptureDuringDownload(token: Int) {
         captureHandler.postDelayed({
             if (!captureActive || token != captureToken || captureDownloadThread?.isAlive != true) return@postDelayed
-            captchaInspector.inspect(web, captureMainFrameLoadError, captureHttpStatusCode, captureRedirectCount, captureNavigationChangeCount, captureResourceLoadErrorCount, captureResourceHttpErrorCount) { inspection ->
+            val crawler = captureWebView ?: return@postDelayed
+            captchaInspector.inspect(crawler, captureMainFrameLoadError, captureHttpStatusCode, captureRedirectCount, captureNavigationChangeCount, captureResourceLoadErrorCount, captureResourceHttpErrorCount) { inspection ->
                 if (!captureActive || token != captureToken) return@inspect
                 val state = inspection.result.state
                 val blocked = state == com.kenny.captcha.PageState.CAPTCHA_ACTIVE ||
@@ -749,7 +816,7 @@ class BrowserActivity : Activity() {
                     captureDashboardReady = false
                     web.evaluateJavascript("window.__kennyArchiveStartAssets=false;window.__kennyArchiveSessionVerified=false;", null)
                     Toast.makeText(this, "Un changement de page ou une vérification a été détecté pendant le téléchargement. Kenny suspend immédiatement les ressources.", Toast.LENGTH_LONG).show()
-                    inspectCapturePage(web.url ?: inspection.url)
+                    inspectCapturePage(captureWebView?.url ?: inspection.url)
                 } else {
                     monitorCaptureDuringDownload(token)
                 }
@@ -846,8 +913,9 @@ class BrowserActivity : Activity() {
         captureToken++
         // Chaque page repart avec un état de ressources vierge ; l'autorisation est réémise
         // après inspection de la page et vérification qu'aucun CAPTCHA n'est actif.
-        web.evaluateJavascript("window.__kennyArchiveStartAssets=false;window.__kennyArchiveAssetsReady=false;window.__kennyArchiveAssetsLoading=false;window.__kennyArchiveAssets=[];", null)
-        web.loadUrl(next)
+        val crawler = captureWebView ?: run { captureActive = false; return }
+        crawler.evaluateJavascript("window.__kennyArchiveStartAssets=false;window.__kennyArchiveAssetsReady=false;window.__kennyArchiveAssetsLoading=false;window.__kennyArchiveAssets=[];", null)
+        crawler.loadUrl(next)
     }
 
     private fun exportCaptureZip(fileName: String) {
@@ -971,6 +1039,7 @@ class BrowserActivity : Activity() {
         captureDownloadThread?.interrupt()
         captureAssetConnection?.disconnect()
         captureHandler.removeCallbacksAndMessages(null)
+        destroyCaptureWebView()
         captchaInspector.close()
         runCatching { unregisterReceiver(captureReceiver) }
         webViews.toList().forEach { it.stopLoading(); it.destroy() }
