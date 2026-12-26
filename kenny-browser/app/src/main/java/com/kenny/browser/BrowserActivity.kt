@@ -347,7 +347,7 @@ class BrowserActivity : Activity() {
                 if (view !== captureWebView || !captureActive || (response?.statusCode ?: 200) < 400) return
                 if (request?.isForMainFrame == true) {
                     captureHttpStatusCode = response?.statusCode
-                    captureHandler.post { inspectCapturePage(view.url ?: request.url.toString()) }
+                    captureHandler.post { inspectCapturePage(view?.url ?: request.url.toString()) }
                 } else captureResourceHttpErrorCount++
             }
         }
