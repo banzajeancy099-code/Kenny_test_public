@@ -328,7 +328,7 @@ class BrowserActivity : Activity() {
                 captureDownloadThread?.interrupt()
                 captureAssetConnection?.disconnect()
                 captchaInspector.resetStability()
-                view.evaluateJavascript("window.__kennyArchiveStartAssets=false;window.__kennyArchiveSessionVerified=false;window.__kennyArchiveAssetsReady=false;", null)
+                view?.evaluateJavascript("window.__kennyArchiveStartAssets=false;window.__kennyArchiveSessionVerified=false;window.__kennyArchiveAssetsReady=false;", null)
             }
             override fun onPageFinished(view: WebView?, url: String?) {
                 if (view === captureWebView && captureActive && !url.isNullOrBlank()) {
@@ -340,7 +340,7 @@ class BrowserActivity : Activity() {
                 if (view !== captureWebView || !captureActive) return
                 if (request?.isForMainFrame == true) {
                     captureMainFrameLoadError = true
-                    captureHandler.post { inspectCapturePage(view.url ?: request.url.toString()) }
+                    captureHandler.post { inspectCapturePage(view?.url ?: request.url.toString()) }
                 } else captureResourceLoadErrorCount++
             }
             override fun onReceivedHttpError(view: WebView?, request: WebResourceRequest?, response: WebResourceResponse?) {
@@ -901,6 +901,9 @@ class BrowserActivity : Activity() {
         if (capturePages.size >= capturePageLimit || captureQueue.isEmpty()) {
             captureActive = false
             captureHandler.removeCallbacksAndMessages(null)
+            captureDownloadsSuspended = true
+            captureWebView?.stopLoading()
+            destroyCaptureWebView()
             KennyFloatingService.updateProgress(0, 0)
             askArchiveName()
             return
