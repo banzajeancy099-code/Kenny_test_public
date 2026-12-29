@@ -57,7 +57,7 @@ class BrowserActivity : Activity() {
     private var captureDashboardReady = false
     private var captureWaitingForHuman = false
     private var captureWaitStartedAt = 0L
-    private val captureWaitTimeoutMs = 10 * 60 * 1000L
+    private val captureWaitTimeoutMs = 24 * 60 * 60 * 1000L
     private var captureToken = 0
     private var capturePageLimit = 500
     private var captureOriginHost = ""
@@ -483,10 +483,10 @@ class BrowserActivity : Activity() {
             KennyFloatingService.updateProgress(0, 0)
             return
         }
-        val status = if (!captureDashboardReady) {
-            "Kenny attend la fin de la vérification et le retour à une page du site réellement accessible."
+        val status = if (captureWaitingForHuman) {
+            "Vérification manuelle nécessaire. Pages déjà enregistrées : ${capturePages.size}."
         } else {
-            "Accès vérifié. Pages enregistrées : ${capturePages.size}. Kenny peut continuer l'archivage."
+            "Pages enregistrées : ${capturePages.size}. Kenny archive les pages accessibles."
         }
         AlertDialog.Builder(this)
             .setTitle("Collecte Kenny")
@@ -527,6 +527,7 @@ class BrowserActivity : Activity() {
         captureActive = false
         captureToken++
         captureHandler.removeCallbacksAndMessages(null)
+        clearManualVerificationNotification()
         if (::web.isInitialized) web.stopLoading()
         KennyFloatingService.updateProgress(0, 0)
         destroyCaptureWebView()
@@ -627,8 +628,9 @@ class BrowserActivity : Activity() {
         captureQueue.clear()
         captureDashboardReady = false
         captureWaitingForHuman = false
+        clearManualVerificationNotification()
         KennyFloatingService.updateProgress(0, 0)
-        Toast.makeText(this, "Délai de vérification dépassé (10 min). Aucun téléchargement ni ZIP n'a été lancé. Relance la collecte après avoir confirmé l'accès au site.", Toast.LENGTH_LONG).show()
+        Toast.makeText(this, "Délai d’attente dépassé. Relance la collecte si nécessaire.", Toast.LENGTH_LONG).show()
         return true
     }
 
@@ -682,10 +684,8 @@ class BrowserActivity : Activity() {
             }
 
             if (!captureDashboardReady) {
-                // Only the API-Football dashboard is account-protected by this product policy.
-                // Public websites must not be forced to prove an account session merely to archive.
-                // CAPTCHA clearance and account authentication are separate decisions.
-                 val safePageState = state == com.kenny.captcha.PageState.NORMAL_PAGE ||
+                // Archive every stable, accessible page; never require a login or dashboard.
+                val safePageState = state == com.kenny.captcha.PageState.NORMAL_PAGE ||
                     state == com.kenny.captcha.PageState.VERIFICATION_PASSED_PAGE_NOT_AUTHENTICATED ||
                     state == com.kenny.captcha.PageState.AUTHENTICATED_DASHBOARD ||
                     state == com.kenny.captcha.PageState.LOGIN_REQUIRED
