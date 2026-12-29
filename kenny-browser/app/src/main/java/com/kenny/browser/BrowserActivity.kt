@@ -491,7 +491,7 @@ class BrowserActivity : Activity() {
         }
         val dialog = AlertDialog.Builder(this)
             .setTitle("Archives Kenny")
-            .setMessage(if (captureWaitingForHuman) status + "\\n\\nRésous le contrôle sur la page visible, puis appuie sur « Réessayer ». Tu peux aussi enregistrer maintenant les pages déjà collectées." else status)
+            .setMessage(if (captureWaitingForHuman) status + "\n\nRésous le contrôle sur la page visible, puis appuie sur « Réessayer ». Tu peux aussi enregistrer maintenant les pages déjà collectées." else status)
             .setPositiveButton("Enregistrer le ZIP") { _, _ -> stopCaptureAndSave() }
             .setNegativeButton(if (captureWaitingForHuman) "Réessayer" else if (captureActive) "Continuer" else "Fermer") { _, _ ->
                 if (captureActive && captureWaitingForHuman) {
