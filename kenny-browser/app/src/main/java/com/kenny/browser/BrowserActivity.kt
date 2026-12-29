@@ -879,7 +879,7 @@ class BrowserActivity : Activity() {
             for (i in 0 until links.length()) {
                 links.optString(i).takeIf { it.isNotBlank() }?.let { candidates.add(it) }
             }
-            Regex("""(?is)<a\b[^>]*?href\s*=\s*(['"])(.*?)\1""").findAll(html).forEach {
+                        Regex("""(?is)<a\b[^>]*?href\s*=\s*(['"])(.*?)\1""").findAll(pair.second).forEach { match ->
                 candidates.add(it.groupValues[2].replace("&amp;", "&").trim())
             }
             for (candidate in candidates) {
@@ -935,9 +935,9 @@ class BrowserActivity : Activity() {
         val results = captureSearchResults.toList()
         val labels = results.map { key ->
             val page = capturePages[key]
-            (page?.first?.takeIf { it.isNotBlank() } ?: "Page sans titre") + "\\n" + key
+            (page?.first?.takeIf { it.isNotBlank() } ?: "Page sans titre") + "\n" + key
         }.toTypedArray()
-        val message = "Recherche : « " + captureSearchQuery + " »\\n" + results.size + " page(s) trouvée(s) sur " + capturePages.size + " page(s) explorée(s). Limite : 2 000 pages."
+        val message = "Recherche : « " + captureSearchQuery + " »\n" + results.size + " page(s) trouvée(s) sur " + capturePages.size + " page(s) explorée(s). Limite : 2 000 pages."
         AlertDialog.Builder(this)
             .setTitle("Résultats de recherche Kenny")
             .setMessage(message)
@@ -981,19 +981,19 @@ class BrowserActivity : Activity() {
                     snapshot.forEach { (pageUrl, pair) ->
                         val page = JSONObject().put("url", pageUrl).put("title", pair.first)
                         val links = JSONArray()
-                        Regex("""(?is)<a\\b[^>]*?href\\s*=\\s*(['\"])(.*?)\\1""").findAll(pair.second).forEach { match ->
+                        Regex("""(?is)<a\b[^>]*?href\s*=\s*(['"])(.*?)\1""").findAll(pair.second).forEach { match ->
                             val href = match.groupValues[2].replace("&amp;", "&").trim()
                             if (href.isNotBlank()) links.put(JSONObject().put("url", runCatching { URL(URL(pageUrl), href).toExternalForm() }.getOrDefault(href)).put("label", match.value.replace(Regex("<[^>]+>"), " ").replace(Regex("\\s+"), " ").trim()))
                         }
                         page.put("links", links)
                         val buttons = JSONArray()
-                        Regex("""(?is)<button\\b([^>]*)>(.*?)</button>""").findAll(pair.second).forEach { match ->
+                        Regex("""(?is)<button\b([^>]*)>(.*?)</button>""").findAll(pair.second).forEach { match ->
                             val label = match.groupValues[2].replace(Regex("<[^>]+>"), " ").replace(Regex("\\s+"), " ").trim()
                             buttons.put(JSONObject().put("label", label).put("attributes", match.groupValues[1]))
                         }
-                        Regex("""(?is)<input\\b([^>]*type\\s*=\\s*['\"]?(?:button|submit|reset)['\"]?[^>]*)>""").findAll(pair.second).forEach { match ->
+                        Regex("""(?is)<input\b([^>]*type\s*=\s*['"]?(?:button|submit|reset)['"]?[^>]*)>""").findAll(pair.second).forEach { match ->
                             val attrs = match.groupValues[1]
-                            val label = Regex("""(?i)value\\s*=\\s*['\"]([^'\"]*)""").find(attrs)?.groupValues?.get(1).orEmpty()
+                            val label = Regex("""(?i)value\s*=\s*['"]([^'"]*)""").find(attrs)?.groupValues?.get(1).orEmpty()
                             buttons.put(JSONObject().put("label", label).put("type", "input").put("attributes", attrs))
                         }
                         page.put("buttons", buttons)
