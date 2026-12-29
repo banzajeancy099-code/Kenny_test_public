@@ -19,6 +19,16 @@ class KennyFloatingService : AccessibilityService() {
         const val ACTION_CAPTURE_CONTROLS = "com.kenny.browser.ACTION_CAPTURE_CONTROLS"
         const val EXTRA_FLOATING_TAP = "com.kenny.browser.EXTRA_FLOATING_TAP"
         @Volatile private var active: KennyFloatingService? = null
+        fun updateArchiveCount(count: Int) {
+            val service = active ?: return
+            service.runOnMain {
+                service.archiveCount = count.coerceAtLeast(0)
+                if (!service.progressActive) {
+                    service.floating?.text = if (service.archiveCount > 0) "K\\n${service.archiveCount}" else "K"
+                    service.floating?.contentDescription = if (service.archiveCount > 0) "Archives prêtes : ${service.archiveCount} page(s). Appuyer pour afficher et enregistrer le ZIP." else "Appuyer pour démarrer Kenny."
+                }
+            }
+        }
         fun updateProgress(done: Int, total: Int) {
             val service = active ?: return
             service.runOnMain {
@@ -32,6 +42,7 @@ class KennyFloatingService : AccessibilityService() {
     private var manager: WindowManager? = null
     private var floating: Button? = null
     @Volatile private var progressActive = false
+    @Volatile private var archiveCount = 0
     @Volatile private var currentUrl = ""
     @Volatile private var foregroundPackage = ""
 
@@ -66,7 +77,7 @@ class KennyFloatingService : AccessibilityService() {
                     }
                     return@setOnClickListener
                 }
-                if (progressActive) {
+                if (progressActive || archiveCount > 0) {
                     sendBroadcast(android.content.Intent(ACTION_CAPTURE_CONTROLS).setPackage(packageName))
                 } else {
                     val url = currentUrl
@@ -112,8 +123,8 @@ class KennyFloatingService : AccessibilityService() {
         if (found.isNotBlank()) {
             currentUrl = found
             if (!progressActive) {
-                floating?.text = "K"
-                floating?.contentDescription = "Page détectée. Appuyer pour archiver."
+                floating?.text = if (archiveCount > 0) "K\\n$archiveCount" else "K"
+                floating?.contentDescription = if (archiveCount > 0) "Archives prêtes : $archiveCount page(s). Appuyer pour afficher et enregistrer le ZIP." else "Page détectée. Appuyer pour archiver."
             }
         }
     }
