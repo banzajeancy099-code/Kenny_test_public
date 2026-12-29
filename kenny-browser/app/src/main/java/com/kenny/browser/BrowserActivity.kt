@@ -65,6 +65,9 @@ class BrowserActivity : Activity() {
     private var captureSearchResults = linkedSetOf<String>()
     private var captureExportSelection: Set<String>? = null
     private val capturePageLinks = linkedMapOf<String, Set<String>>()
+    private var captureFoundCount = 0
+    private val captureSkippedReasons = linkedMapOf<String, Int>()
+    private val captureInaccessiblePages = linkedSetOf<String>()
     private var captureOriginHost = ""
     private var captureStartUrl = ""
     private var captureScopeMode = CaptureScopeIntelligence.TARGETED
@@ -395,6 +398,7 @@ class BrowserActivity : Activity() {
                 if (view !== captureWebView || !captureActive) return
                 if (request?.isForMainFrame == true) {
                     captureMainFrameLoadError = true
+                    captureInaccessiblePages.add(normalizeCaptureUrl(view?.url ?: request.url.toString()))
                     captureHandler.post { inspectCapturePage(view?.url ?: request.url.toString()) }
                 } else captureResourceLoadErrorCount++
             }
@@ -402,6 +406,7 @@ class BrowserActivity : Activity() {
                 if (view !== captureWebView || !captureActive || (response?.statusCode ?: 200) < 400) return
                 if (request?.isForMainFrame == true) {
                     captureHttpStatusCode = response?.statusCode
+                    captureInaccessiblePages.add(normalizeCaptureUrl(view?.url ?: request.url.toString()))
                     captureHandler.post { inspectCapturePage(view?.url ?: request.url.toString()) }
                 } else captureResourceHttpErrorCount++
             }
@@ -616,6 +621,24 @@ class BrowserActivity : Activity() {
         askArchiveName()
     }
 
+    private fun captureCoverageSummary(): String {
+        val modeLabel = when (captureScopeMode) {
+            CaptureScopeIntelligence.COMPLETE -> "Complète"
+            CaptureScopeIntelligence.EXTENDED -> "Étendue"
+            else -> "Ciblée"
+        }
+        val out = StringBuilder()
+        out.append("Périmètre : ").append(modeLabel)
+            .append("\nTrouvées : ").append(captureFoundCount)
+            .append(" • Archivées : ").append(capturePages.size)
+            .append(" • Inaccessibles : ").append(captureInaccessiblePages.size)
+            .append("\nIgnorées : ").append(captureSkippedReasons.values.sum())
+        captureSkippedReasons.entries.sortedByDescending { it.value }.take(4).forEach {
+            out.append("\n").append(it.key).append(" : ").append(it.value)
+        }
+        return out.toString()
+    }
+
     private fun askArchiveName() {
         if (capturePages.isEmpty()) {
             Toast.makeText(this, "Aucune page à enregistrer.", Toast.LENGTH_SHORT).show()
@@ -678,6 +701,9 @@ class BrowserActivity : Activity() {
         captureVisited.clear()
         capturePages.clear()
         captureAssets.clear()
+        captureFoundCount = 1
+        captureSkippedReasons.clear()
+        captureInaccessiblePages.clear()
         KennyFloatingService.updateArchiveCount(0)
         captureQueue.add(normalizeCaptureUrl(startUrl))
         destroyCaptureWebView()
@@ -935,11 +961,19 @@ class BrowserActivity : Activity() {
             val discovered = linkedSetOf<String>()
             for (candidate in candidates) {
                 val absolute = runCatching { URL(URL(normalized), candidate).toExternalForm() }.getOrNull() ?: continue
-                if (!absolute.startsWith("https://", true) || !isWithinCaptureScope(absolute, normalized)) continue
+                val decision = CaptureScopeIntelligence.decide(captureStartUrl, absolute, captureScopeMode)
+                if (!decision.allowed) {
+                    captureSkippedReasons[decision.reason] = (captureSkippedReasons[decision.reason] ?: 0) + 1
+                    continue
+                }
+                if (!absolute.startsWith("https://", true)) {
+                    captureSkippedReasons["Lien non HTTPS"] = (captureSkippedReasons["Lien non HTTPS"] ?: 0) + 1
+                    continue
+                }
                 val clean = normalizeCaptureUrl(absolute)
                 val path = runCatching { URL(clean).path.lowercase() }.getOrDefault("")
                 if (!Regex("(logout|log-out|signout|sign-out|delete|remove|unsubscribe|checkout|payment|purchase|cancel)").containsMatchIn(path)) {
-                    discovered.add(clean)
+                    if (discovered.add(clean)) captureFoundCount++
                     if (clean !in captureVisited && clean !in captureQueue && captureVisited.size + captureQueue.size < capturePageLimit) {
                         captureQueue.add(clean)
                     }
