@@ -838,15 +838,24 @@ class BrowserActivity : Activity() {
         KennyFloatingService.updateArchiveCount(capturePages.size)
         KennyFloatingService.updateProgress(capturePages.size, capturePageLimit)
         if (!capturePageOnly) {
+            // Le résultat du CAPTCHA inspector peut ne pas contenir les liens
+            // (pages dynamiques ou extraction JS incomplète). On complète donc
+            // sa liste avec les href présents dans le HTML réellement archivé.
+            val candidates = linkedSetOf<String>()
             for (i in 0 until links.length()) {
-                val candidate = links.optString(i)
-                if (candidate.startsWith("https://", true) && sameSite(candidate, normalized)) {
-                    val clean = normalizeCaptureUrl(candidate)
-                    val path = runCatching { URL(clean).path.lowercase() }.getOrDefault("")
-                    if (!Regex("(logout|log-out|signout|sign-out|delete|remove|unsubscribe|checkout|payment|purchase|cancel)").containsMatchIn(path) &&
-                        clean !in captureVisited && clean !in captureQueue && captureVisited.size + captureQueue.size < capturePageLimit) {
-                        captureQueue.add(clean)
-                    }
+                links.optString(i).takeIf { it.isNotBlank() }?.let { candidates.add(it) }
+            }
+            Regex("""(?is)<a\\b[^>]*?href\\s*=\\s*(['"])(.*?)\\1""").findAll(html).forEach {
+                candidates.add(it.groupValues[2].replace("&amp;", "&").trim())
+            }
+            for (candidate in candidates) {
+                val absolute = runCatching { URL(URL(normalized), candidate).toExternalForm() }.getOrNull() ?: continue
+                if (!absolute.startsWith("https://", true) || !sameSite(absolute, normalized)) continue
+                val clean = normalizeCaptureUrl(absolute)
+                val path = runCatching { URL(clean).path.lowercase() }.getOrDefault("")
+                if (!Regex("(logout|log-out|signout|sign-out|delete|remove|unsubscribe|checkout|payment|purchase|cancel)").containsMatchIn(path) &&
+                    clean !in captureVisited && clean !in captureQueue && captureVisited.size + captureQueue.size < capturePageLimit) {
+                    captureQueue.add(clean)
                 }
             }
         }
