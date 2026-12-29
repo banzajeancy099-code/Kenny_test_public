@@ -478,22 +478,23 @@ class BrowserActivity : Activity() {
     }
 
     private fun showCaptureControls() {
-        if (!captureActive) {
-            Toast.makeText(this, "Aucune collecte active.", Toast.LENGTH_SHORT).show()
+        if (!captureActive && capturePages.isEmpty()) {
+            Toast.makeText(this, "Aucune page archivée pour le moment.", Toast.LENGTH_SHORT).show()
             KennyFloatingService.updateProgress(0, 0)
             return
         }
-        val status = if (captureWaitingForHuman) {
-            "Vérification manuelle nécessaire. Pages déjà enregistrées : ${capturePages.size}."
-        } else {
-            "Pages enregistrées : ${capturePages.size}. Kenny archive les pages accessibles."
+        val count = capturePages.size
+        val status = when {
+            captureWaitingForHuman -> "Vérification manuelle nécessaire. $count page(s) déjà enregistrée(s)."
+            captureActive -> "$count page(s) enregistrée(s). Kenny poursuit l'exploration."
+            else -> "Collecte terminée ou en pause. $count page(s) prête(s) à être exportée(s)."
         }
-        AlertDialog.Builder(this)
-            .setTitle("Collecte Kenny")
-            .setMessage(if (captureWaitingForHuman) status + "\n\nRésous le CAPTCHA dans l'onglet visible, puis appuie sur « Réessayer » pour recharger le collecteur avec la session partagée." else status)
-            .setPositiveButton("Arrêter et enregistrer le ZIP") { _, _ -> stopCaptureAndSave() }
-            .setNegativeButton(if (captureWaitingForHuman) "Réessayer" else "Continuer") { _, _ ->
-                if (captureWaitingForHuman) {
+        val dialog = AlertDialog.Builder(this)
+            .setTitle("Archives Kenny")
+            .setMessage(if (captureWaitingForHuman) status + "\\n\\nRésous le contrôle sur la page visible, puis appuie sur « Réessayer ». Tu peux aussi enregistrer maintenant les pages déjà collectées." else status)
+            .setPositiveButton("Enregistrer le ZIP") { _, _ -> stopCaptureAndSave() }
+            .setNegativeButton(if (captureWaitingForHuman) "Réessayer" else if (captureActive) "Continuer" else "Fermer") { _, _ ->
+                if (captureActive && captureWaitingForHuman) {
                     CookieManager.getInstance().flush()
                     captureWaitingForHuman = false
                     captureDownloadsSuspended = true
@@ -501,8 +502,8 @@ class BrowserActivity : Activity() {
                     captureWebView?.reload()
                 }
             }
-            .setNeutralButton("Annuler la collecte") { _, _ -> cancelCapture() }
-            .show()
+        if (captureActive) dialog.setNeutralButton("Annuler la collecte") { _, _ -> cancelCapture() }
+        dialog.show()
     }
 
     private fun cancelCapture() {
@@ -518,23 +519,28 @@ class BrowserActivity : Activity() {
         capturePages.clear()
         captureAssets.clear()
         clearManualVerificationNotification()
+        KennyFloatingService.updateArchiveCount(0)
         KennyFloatingService.updateProgress(0, 0)
         Toast.makeText(this, "Collecte annulée. Aucun ZIP créé.", Toast.LENGTH_LONG).show()
     }
 
     private fun stopCaptureAndSave() {
-        if (!captureActive) return
-        captureActive = false
-        captureToken++
-        captureHandler.removeCallbacksAndMessages(null)
-        clearManualVerificationNotification()
-        if (::web.isInitialized) web.stopLoading()
-        KennyFloatingService.updateProgress(0, 0)
-        destroyCaptureWebView()
+        if (captureActive) {
+            captureActive = false
+            captureToken++
+            captureHandler.removeCallbacksAndMessages(null)
+            clearManualVerificationNotification()
+            captureDownloadsSuspended = true
+            captureDownloadThread?.interrupt()
+            captureAssetConnection?.disconnect()
+            KennyFloatingService.updateProgress(0, 0)
+            destroyCaptureWebView()
+        }
         if (capturePages.isEmpty()) {
-            Toast.makeText(this, "Aucune page archivée. Termine d'abord la vérification et attends la première page.", Toast.LENGTH_LONG).show()
+            Toast.makeText(this, "Aucune page archivée. Kenny n'a encore enregistré aucune page.", Toast.LENGTH_LONG).show()
             return
         }
+        KennyFloatingService.updateArchiveCount(capturePages.size)
         askArchiveName()
     }
 
@@ -594,6 +600,7 @@ class BrowserActivity : Activity() {
         captureVisited.clear()
         capturePages.clear()
         captureAssets.clear()
+        KennyFloatingService.updateArchiveCount(0)
         captureQueue.add(normalizeCaptureUrl(startUrl))
         destroyCaptureWebView()
         val crawler = createCaptureWebView()
@@ -834,8 +841,8 @@ class BrowserActivity : Activity() {
                 }
             }
             runOnUiThread {
-                if (!captureActive || token != captureToken || captureDownloadsSuspended) return@runOnUiThread
-                captureAssets.putAll(found)
+                if (!captureActive || token != captureToken) return@runOnUiThread
+                if (!captureDownloadsSuspended) captureAssets.putAll(found)
                 saveCapturedPage(pageUrl, pageTitle, rewriteHtmlResourceReferences(html, pageUrl, captureAssets), links)
             }
         }.also {
@@ -853,7 +860,6 @@ class BrowserActivity : Activity() {
                 val state = inspection.result.state
                 val blocked = state == com.kenny.captcha.PageState.CAPTCHA_ACTIVE ||
                     state == com.kenny.captcha.PageState.VERIFICATION_SUSPECTED ||
-                    state == com.kenny.captcha.PageState.LOGIN_REQUIRED ||
                     state == com.kenny.captcha.PageState.INDETERMINATE ||
                     captureMainFrameLoadError || (captureHttpStatusCode ?: 0) >= 400 || !inspection.stableForRequiredWindow
                 if (blocked) {
@@ -861,7 +867,7 @@ class BrowserActivity : Activity() {
                     captureDownloadThread?.interrupt()
                     captureAssetConnection?.disconnect()
                     captureDashboardReady = false
-                    web.evaluateJavascript("window.__kennyArchiveStartAssets=false;window.__kennyArchiveSessionVerified=false;", null)
+                    captureWebView?.evaluateJavascript("window.__kennyArchiveStartAssets=false;window.__kennyArchiveSessionVerified=false;", null)
                     Toast.makeText(this, "Un changement de page ou une vérification a été détecté pendant le téléchargement. Kenny suspend immédiatement les ressources.", Toast.LENGTH_LONG).show()
                     inspectCapturePage(captureWebView?.url ?: inspection.url)
                 } else {
@@ -921,11 +927,9 @@ class BrowserActivity : Activity() {
 
     private fun saveCapturedPage(url: String, pageTitle: String, html: String, links: JSONArray) {
         val normalized = normalizeCaptureUrl(url)
-        if (!captureVisited.add(normalized)) {
-            continueCapture()
-            return
-        }
+        captureVisited.add(normalized)
         capturePages[normalized] = pageTitle to html
+        KennyFloatingService.updateArchiveCount(capturePages.size)
         KennyFloatingService.updateProgress(capturePages.size, capturePageLimit)
         if (!capturePageOnly) {
             for (i in 0 until links.length()) {
@@ -951,6 +955,7 @@ class BrowserActivity : Activity() {
             captureDownloadsSuspended = true
             captureWebView?.stopLoading()
             destroyCaptureWebView()
+            KennyFloatingService.updateArchiveCount(capturePages.size)
             KennyFloatingService.updateProgress(0, 0)
             askArchiveName()
             return
@@ -1017,8 +1022,11 @@ class BrowserActivity : Activity() {
                     FileOutputStream(out).use { raw -> ZipOutputStream(BufferedOutputStream(raw)).use(writeZip) }
                 }
                 runOnUiThread {
+                    capturePages.clear()
+                    captureAssets.clear()
+                    KennyFloatingService.updateArchiveCount(0)
                     KennyFloatingService.updateProgress(0, 0)
-                    Toast.makeText(this, "Archive créée : $fileName • ${snapshot.size} pages", Toast.LENGTH_LONG).show()
+                    Toast.makeText(this, "Archive créée : Téléchargements/$fileName • ${snapshot.size} pages", Toast.LENGTH_LONG).show()
                 }
             } catch (e: Exception) {
                 runOnUiThread {
