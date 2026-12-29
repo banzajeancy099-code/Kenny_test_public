@@ -1,7 +1,7 @@
 name: Build Android APK
 on:
   push:
-    branches: [web-explorer-android]
+    branches: [web-explorer-android, kenny-captcha-intelligence-lab]
     paths: ['android-web-explorer/**', 'kenny-browser/**', '.github/workflows/web-explorer-android.yml']
   workflow_dispatch:
 permissions:
