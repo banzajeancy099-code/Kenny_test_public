@@ -39,6 +39,7 @@ class MainActivity : Activity() {
         const val EXTRA_START_URL = "com.kenny.webexplorer.START_URL"
         const val EXTRA_USER_APPROVED = "com.kenny.webexplorer.USER_APPROVED"
         const val EXTRA_CAPTURE_MODE = "com.kenny.webexplorer.CAPTURE_MODE"
+        const val EXTRA_MANUAL_CHECK = "com.kenny.webexplorer.MANUAL_CHECK"
         private const val NOTIFICATION_CHANNEL = "kenny_explorer_status"
         private const val NOTIFICATION_ID = 7301
     }
@@ -233,13 +234,22 @@ class MainActivity : Activity() {
     }
 
     private fun handleIncomingIntent(incoming: Intent) {
-        val approved = incoming.getBooleanExtra(EXTRA_USER_APPROVED, false)
+        val manualCheck = incoming.getBooleanExtra(EXTRA_MANUAL_CHECK, false)
         val sharedUrl = incoming.getStringExtra(EXTRA_START_URL)
+        if (manualCheck) {
+            if (!sharedUrl.isNullOrBlank()) {
+                urlInput.setText(sharedUrl)
+                if (::web.isInitialized && web.url != sharedUrl && waitingForHuman) web.loadUrl(sharedUrl)
+            }
+            status.text = "Vérification manuelle requise. Termine le contrôle sur cette page ; Kenny reprendra automatiquement après validation."
+            return
+        }
+        val approved = incoming.getBooleanExtra(EXTRA_USER_APPROVED, false)
         if (approved && !sharedUrl.isNullOrBlank()) {
             captureOnlyCurrentPage = incoming.getStringExtra(EXTRA_CAPTURE_MODE) == "page"
             pageLimit = if (captureOnlyCurrentPage) 1 else 500
             urlInput.setText(sharedUrl)
-            status.text = "URL reçue. Kenny attendra la validation du site et son Dashboard avant toute exploration."
+            status.text = "URL reçue. Kenny archive les pages accessibles et attend uniquement si une vérification humaine est nécessaire."
             mainHandler.postDelayed({ if (!isFinishing) begin() }, 350)
         }
     }
@@ -291,7 +301,15 @@ class MainActivity : Activity() {
             @Suppress("DEPRECATION")
             Notification.Builder(this)
         }
+        val openIntent = Intent(this, MainActivity::class.java).apply {
+            flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
+            putExtra(EXTRA_MANUAL_CHECK, true)
+            putExtra(EXTRA_START_URL, currentUrl)
+        }
+        val pendingFlags = if (Build.VERSION.SDK_INT >= 23) android.app.PendingIntent.FLAG_UPDATE_CURRENT or android.app.PendingIntent.FLAG_IMMUTABLE else android.app.PendingIntent.FLAG_UPDATE_CURRENT
+        val openApp = android.app.PendingIntent.getActivity(this, NOTIFICATION_ID, openIntent, pendingFlags)
         val notification = builder.setSmallIcon(android.R.drawable.stat_sys_download)
+            .setContentIntent(openApp)
             .setContentTitle(title)
             .setContentText(message)
             .setStyle(Notification.BigTextStyle().bigText(message))
@@ -394,13 +412,13 @@ class MainActivity : Activity() {
         clearVerificationChecks = 0
         originHost = parsed.host.lowercase()
         queue.add(normalizePageUrl(parsed.toString())); running = true
-        status.text = "Site ouvert. Kenny attend la validation éventuelle du CAPTCHA et la redirection du site vers son Dashboard."
+        status.text = "Exploration lancée. Kenny archive les pages accessibles ; une vérification humaine ne sera demandée que si le site bloque réellement l’accès."
         loadNext()
     }
 
     private fun loadNext() {
-        if (!running || waitingForHuman || challengeDetected || (!dashboardReady && attempted.isNotEmpty())) {
-            Log.w("KennyNav", "NAVIGATION_BLOCKED running=$running dashboardReady=$dashboardReady waiting=$waitingForHuman challenge=$challengeDetected url=$currentUrl")
+        if (!running || waitingForHuman || challengeDetected) {
+            Log.w("KennyNav", "NAVIGATION_BLOCKED running=$running waiting=$waitingForHuman challenge=$challengeDetected url=$currentUrl")
             return
         }
         if (queue.isEmpty() || capturedCount >= pageLimit) {
@@ -572,8 +590,8 @@ class MainActivity : Activity() {
         }
         runOnUiThread {
             resumeButton.isEnabled = false
-            status.text = "Vérification nécessaire. Résous le CAPTCHA toi-même dans cette page. Kenny attend la confirmation réelle du site puis sa redirection vers le Dashboard. L'exploration reprendra automatiquement après détection du Dashboard. $cookieDiagnostic Aucune page n'est enregistrée pendant cette attente."
-            showStatusNotification("Vérification requise", "Collecte en pause. $cookieDiagnostic", false)
+            status.text = "Intervention nécessaire : ouvre Kenny Browser et résous manuellement le contrôle affiché par le site. Kenny reprendra automatiquement l’archivage après validation. $cookieDiagnostic Les pages déjà enregistrées sont conservées."
+            showStatusNotification("Kenny : intervention nécessaire", "Ouvre Kenny Browser pour résoudre le contrôle manuel. L’archivage reprendra ensuite.", false)
             mainHandler.postDelayed({ if (waitingForHuman && !isFinishing) pollHumanVerification() }, 2500)
         }
         // Aucun clic, reload ou contournement du défi. Le contrôle est résolu par l’utilisateur.
@@ -592,7 +610,7 @@ class MainActivity : Activity() {
                 pauseForHumanVerification(observed)
             } else if (mainFrameHttpStatus != null && mainFrameHttpStatus!! >= 400) {
                 pauseForHumanVerification(observed)
-            } else if (json.optBoolean("ready", false) && json.optInt("length") > 30 && (dashboardReady || json.optBoolean("dashboard", false))) {
+            } else if (json.optBoolean("ready", false) && json.optInt("length") > 30) {
                 dashboardStableChecks++
                 if (dashboardStableChecks >= 2) {
                     dashboardStableChecks = 0
@@ -607,7 +625,8 @@ class MainActivity : Activity() {
                 }
             } else if (json.optBoolean("ready", false) && json.optInt("length") > 30) {
                 dashboardStableChecks = 0
-                status.text = "Page accessible. En attente de la redirection réelle vers le Dashboard…"
+                dashboardReady = true
+                status.text = "Page accessible. Archivage en cours…"
                 mainHandler.postDelayed({ checkPageBeforeCapture(url, token) }, 2500)
             } else {
                 clearVerificationChecks = 0
@@ -630,7 +649,7 @@ class MainActivity : Activity() {
             runOnUiThread {
                 resumeButton.isEnabled = true
                 resumeButton.visibility = View.VISIBLE
-                status.text = "Toujours en attente du Dashboard. Résous le contrôle si nécessaire ; Kenny ne démarrera pas avant la redirection confirmée."
+                status.text = "Toujours en attente de la vérification du site. Termine le contrôle dans Kenny ; l’archivage reprendra automatiquement."
                 showStatusNotification("Vérification non concluante", "La collecte reste en pause.", false)
             }
             Log.w("KennyNav", "VERIFY_LIMIT_REACHED url=$currentUrl")
@@ -649,7 +668,6 @@ class MainActivity : Activity() {
                     !json.optBoolean("blocked", true) &&
                     json.optBoolean("ready", false) &&
                     json.optInt("length") > 30 &&
-                    json.optBoolean("dashboard", false) &&
                     (statusCode == null || statusCode in 200..399)
                 if (!clean) {
                     clearVerificationChecks = 0
@@ -665,7 +683,7 @@ class MainActivity : Activity() {
                         resumeButton.isEnabled = false
                         resumeButton.visibility = View.GONE
                         dashboardReady = true
-                        status.text = "Dashboard confirmé après vérification. Reprise automatique de l'exploration…"
+                        status.text = "Accès confirmé après vérification. Reprise automatique de l’archivage…"
                         Log.i("KennyNav", "ACCESS_CONFIRMED_AFTER_USER_ACTION url=$observedUrl")
                         clearStatusNotification()
                         capture(observedUrl)
