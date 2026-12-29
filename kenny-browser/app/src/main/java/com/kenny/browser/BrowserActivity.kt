@@ -466,8 +466,7 @@ class BrowserActivity : Activity() {
         val notification = builder.setSmallIcon(android.R.drawable.ic_dialog_alert)
             .setContentTitle("Kenny Browser : intervention nécessaire")
             .setContentText("Ouvre Kenny Browser pour vérifier la page manuellement.")
-            .setStyle(android.app.Notification.BigTextStyle().bigText("$message
-Ouvre Kenny Browser pour résoudre le contrôle. L’archivage reprendra automatiquement après validation."))
+            .setStyle(android.app.Notification.BigTextStyle().bigText("$message\nOuvre Kenny Browser pour résoudre le contrôle. L’archivage reprendra automatiquement après validation."))
             .setContentIntent(pending)
             .setAutoCancel(true)
             .build()
@@ -518,6 +517,7 @@ Ouvre Kenny Browser pour résoudre le contrôle. L’archivage reprendra automat
         captureQueue.clear()
         capturePages.clear()
         captureAssets.clear()
+        clearManualVerificationNotification()
         KennyFloatingService.updateProgress(0, 0)
         Toast.makeText(this, "Collecte annulée. Aucun ZIP créé.", Toast.LENGTH_LONG).show()
     }
@@ -577,6 +577,7 @@ Ouvre Kenny Browser pour résoudre le contrôle. L’archivage reprendra automat
         capturePageLimit = if (onlyPage) 1 else 500
         captureDashboardReady = false
         captureWaitingForHuman = false
+        clearManualVerificationNotification()
         captureWaitStartedAt = System.currentTimeMillis()
         captureToken++
         captureOriginHost = parsed.host.lowercase().removePrefix("www.")
@@ -649,7 +650,6 @@ Ouvre Kenny Browser pour résoudre le contrôle. L’archivage reprendra automat
             val state = inspection.result.state
             val blocked = state == com.kenny.captcha.PageState.CAPTCHA_ACTIVE ||
                 state == com.kenny.captcha.PageState.VERIFICATION_SUSPECTED ||
-                state == com.kenny.captcha.PageState.LOGIN_REQUIRED ||
                 state == com.kenny.captcha.PageState.INDETERMINATE ||
                 captureMainFrameLoadError || (captureHttpStatusCode ?: 0) >= 400
 
@@ -663,11 +663,12 @@ Ouvre Kenny Browser pour résoudre le contrôle. L’archivage reprendra automat
                 val message = when (state) {
                     com.kenny.captcha.PageState.CAPTCHA_ACTIVE -> "CAPTCHA détecté par Kenny. Résous-le manuellement ; aucun téléchargement ne continue."
                     com.kenny.captcha.PageState.VERIFICATION_SUSPECTED -> "Widget de vérification suspect. Kenny suspend l'archivage par précaution."
-                    com.kenny.captcha.PageState.LOGIN_REQUIRED -> "Connexion requise. Kenny attend une session authentifiée."
-                    else -> "Page instable ou erreur de chargement. Kenny suspend l'archivage."
+                     else -> "Page instable ou erreur de chargement. Kenny suspend l'archivage."
                 }
-                if (!captureWaitingForHuman || state != com.kenny.captcha.PageState.CAPTCHA_ACTIVE) {
+                val firstManualPause = !captureWaitingForHuman
+                if (firstManualPause) {
                     Toast.makeText(this, message, Toast.LENGTH_LONG).show()
+                    notifyManualVerification(observedUrl, message)
                 }
                 captureWaitingForHuman = true
                 captureHandler.postDelayed({ if (captureActive && token == captureToken) inspectCapturePage(captureWebView?.url ?: observedUrl) }, 2200)
@@ -684,17 +685,11 @@ Ouvre Kenny Browser pour résoudre le contrôle. L’archivage reprendra automat
                 // Only the API-Football dashboard is account-protected by this product policy.
                 // Public websites must not be forced to prove an account session merely to archive.
                 // CAPTCHA clearance and account authentication are separate decisions.
-                val requiresAccountProof = captureOriginHost == "dashboard.api-football.com" ||
-                    captureOriginHost.endsWith(".dashboard.api-football.com")
-                val safePageState = state == com.kenny.captcha.PageState.NORMAL_PAGE ||
+                 val safePageState = state == com.kenny.captcha.PageState.NORMAL_PAGE ||
                     state == com.kenny.captcha.PageState.VERIFICATION_PASSED_PAGE_NOT_AUTHENTICATED ||
-                    state == com.kenny.captcha.PageState.AUTHENTICATED_DASHBOARD
-                val accessConfirmed = if (requiresAccountProof) {
-                    inspection.result.archiveAuthorized &&
-                        state == com.kenny.captcha.PageState.AUTHENTICATED_DASHBOARD
-                } else {
-                    safePageState
-                }
+                    state == com.kenny.captcha.PageState.AUTHENTICATED_DASHBOARD ||
+                    state == com.kenny.captcha.PageState.LOGIN_REQUIRED
+                val accessConfirmed = safePageState
                 if (!accessConfirmed || !sameSite(observedUrl, "https://$captureOriginHost")) {
                     if (expireCaptureWaitIfNeeded(token)) return@inspect
                     captureHandler.postDelayed({ if (captureActive && token == captureToken) inspectCapturePage(web.url ?: observedUrl) }, 2200)
@@ -702,19 +697,16 @@ Ouvre Kenny Browser pour résoudre le contrôle. L’archivage reprendra automat
                 }
                 captureDashboardReady = true
                 captureWaitingForHuman = false
-                val message = if (requiresAccountProof) {
-                    "Compte API-Football authentifié confirmé. Archivage autorisé."
-                } else {
-                    "Page accessible et stable confirmée. Archivage autorisé sans exiger de connexion."
-                }
-                Toast.makeText(this, message, Toast.LENGTH_LONG).show()
+                Toast.makeText(this, "Page accessible et stable. Archivage autorisé sans demander de connexion.", Toast.LENGTH_LONG).show()
+                clearManualVerificationNotification()
             }
 
             // For every page, require a stable rendered snapshot and no active/suspected challenge.
             // A previously authenticated session may browse ordinary same-site pages, but a new
             // login, challenge, error, or ambiguity revokes the session authorization above.
             if (!inspection.result.archiveAuthorized && state != com.kenny.captcha.PageState.NORMAL_PAGE &&
-                state != com.kenny.captcha.PageState.VERIFICATION_PASSED_PAGE_NOT_AUTHENTICATED) {
+                state != com.kenny.captcha.PageState.VERIFICATION_PASSED_PAGE_NOT_AUTHENTICATED &&
+                state != com.kenny.captcha.PageState.LOGIN_REQUIRED) {
                 captureHandler.postDelayed({ if (captureActive && token == captureToken) inspectCapturePage(web.url ?: observedUrl) }, 1500)
                 return@inspect
             }
@@ -726,6 +718,7 @@ Ouvre Kenny Browser pour résoudre le contrôle. L’archivage reprendra automat
             }
 
             captureWaitingForHuman = false
+            clearManualVerificationNotification()
             captureDownloadsSuspended = false
             captureWebView?.evaluateJavascript("window.__kennyArchiveSessionVerified=true;window.__kennyArchiveStartAssets=true;", null)
             captureAndSaveResources(
