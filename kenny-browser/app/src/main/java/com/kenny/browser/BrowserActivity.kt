@@ -188,20 +188,20 @@ class BrowserActivity : Activity() {
     }
 
     private fun buildBrowser() {
-        val root = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setBackgroundColor(Color.WHITE) }
-        val top = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL; setPadding(6,6,6,4) }
+        val root = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setBackgroundResource(com.kenny.browser.R.drawable.kenny_neural_background) }
+        val top = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL; setPadding(8,8,8,6); setBackgroundColor(Color.rgb(13,5,31)) }
         address = EditText(this).apply {
             hint = "Rechercher ou saisir une adresse"; setSingleLine(true)
-            textSize = 15f; setSelectAllOnFocus(true)
+            textSize = 15f; setSelectAllOnFocus(true); setTextColor(Color.WHITE); setHintTextColor(Color.rgb(190,155,235)); setPadding(14,10,14,10)
             imeOptions = EditorInfo.IME_ACTION_GO
-            setBackgroundColor(Color.rgb(245,246,248))
+            setBackgroundResource(com.kenny.browser.R.drawable.kenny_search_field)
             setOnEditorActionListener { _, action, event ->
                 if (action == EditorInfo.IME_ACTION_GO || event?.keyCode == KeyEvent.KEYCODE_ENTER) { navigate(text.toString()); true } else false
             }
         }
         val go = Button(this).apply { text = "OK"; setOnClickListener { navigate(address.text.toString()) } }
         top.addView(address, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)); top.addView(go)
-        val tools = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
+        val tools = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL; setBackgroundColor(Color.rgb(19,7,43)); setPadding(4,2,4,2) }
         back = iconButton("‹") { if (web.canGoBack()) web.goBack() }
         forward = iconButton("›") { if (web.canGoForward()) web.goForward() }
         val refresh = iconButton("↻") { web.reload() }
@@ -211,7 +211,7 @@ class BrowserActivity : Activity() {
         val menu = Button(this).apply { text = "⋮"; setOnClickListener { showMenu(it) } }
         listOf(back,forward,refresh,home,newTab,tabs,menu).forEach { tools.addView(it) }
         progress = ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal).apply { max=100; visibility=View.GONE }
-        title = TextView(this).apply { text="Kenny Browser"; textSize=12f; setPadding(10,3,10,3); setTextColor(Color.DKGRAY) }
+        title = TextView(this).apply { text="Kenny Browser • Violet Neural"; textSize=12f; setPadding(10,5,10,5); setTextColor(Color.rgb(224,194,255)); setBackgroundColor(Color.rgb(13,5,31)) }
         webContainer = FrameLayout(this)
         root.addView(top); root.addView(tools); root.addView(progress,LinearLayout.LayoutParams(-1,4)); root.addView(title); root.addView(webContainer,LinearLayout.LayoutParams(-1,0,1f))
         setContentView(root)
@@ -881,8 +881,8 @@ class BrowserActivity : Activity() {
             for (i in 0 until links.length()) {
                 links.optString(i).takeIf { it.isNotBlank() }?.let { candidates.add(it) }
             }
-                        Regex("""(?is)<a\b[^>]*?href\s*=\s*(['"])(.*?)\1""").findAll(pair.second).forEach { match ->
-                candidates.add(it.groupValues[2].replace("&amp;", "&").trim())
+                        Regex("""(?is)<a\b[^>]*?href\s*=\s*(['"])(.*?)\1""").findAll(html).forEach { match ->
+                candidates.add(match.groupValues[2].replace("&amp;", "&").trim())
             }
             val discovered = linkedSetOf<String>()
             for (candidate in candidates) {
@@ -1063,7 +1063,7 @@ class BrowserActivity : Activity() {
     }
 
     private fun iconButton(label:String, action:()->Unit)=Button(this).apply {
-        text=label; textSize=20f; minWidth=42; minimumHeight=44
+        text=label; textSize=20f; minWidth=42; minimumHeight=44; setTextColor(Color.rgb(225,190,255)); setBackgroundColor(Color.rgb(35,12,69))
         setPadding(4,0,4,0)
         setOnClickListener { action() }
     }
