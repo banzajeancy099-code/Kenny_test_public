@@ -66,6 +66,8 @@ class BrowserActivity : Activity() {
     private var captureExportSelection: Set<String>? = null
     private val capturePageLinks = linkedMapOf<String, Set<String>>()
     private var captureOriginHost = ""
+    // GitHub collections are scoped to owner/repository, not the whole github.com domain.
+    private var captureGitHubRepoPath = ""
     private val captchaInspector = CaptchaPageInspector()
     private var captureMainFrameLoadError = false
     private var captureHttpStatusCode: Int? = null
@@ -654,6 +656,10 @@ class BrowserActivity : Activity() {
         captureWaitStartedAt = System.currentTimeMillis()
         captureToken++
         captureOriginHost = parsed.host.lowercase().removePrefix("www.")
+        val startSegments = parsed.path.orEmpty().split('/').filter { it.isNotBlank() }
+        captureGitHubRepoPath = if (captureOriginHost == "github.com" && startSegments.size >= 2) {
+            "/${startSegments[0]}/${startSegments[1]}"
+        } else ""
         captureMainFrameLoadError = false
         captureHttpStatusCode = null
         captureRedirectCount = 0
@@ -688,6 +694,39 @@ class BrowserActivity : Activity() {
             val host = URL(candidate).host.lowercase().removePrefix("www.")
             val root = URL(base).host.lowercase().removePrefix("www.")
             host == root || host.endsWith(".$root")
+        }.getOrDefault(false)
+    }
+
+    /**
+     * GitHub hosts many unrelated products on github.com. When collection starts
+     * inside a repository, stay strictly within /owner/repository and its useful
+     * read-only sections instead of following global navigation.
+     */
+    private fun isWithinCaptureScope(candidate: String, base: String): Boolean {
+        if (!sameSite(candidate, base)) return false
+        if (captureGitHubRepoPath.isBlank()) return true
+
+        return runCatching {
+            val uri = java.net.URI(candidate)
+            val host = uri.host?.lowercase()?.removePrefix("www.") ?: return@runCatching false
+            if (host != "github.com") return@runCatching false
+
+            val path = (uri.path ?: "/").trimEnd('/').ifBlank { "/" }
+            val root = captureGitHubRepoPath.trimEnd('/')
+            if (!(path.equals(root, ignoreCase = true) ||
+                    path.startsWith("$root/", ignoreCase = true))) return@runCatching false
+
+            val remainder = path.removePrefix(root).trim('/')
+            if (remainder.isBlank()) return@runCatching true
+
+            val section = remainder.substringBefore('/').lowercase()
+            val allowedRepositorySections = setOf(
+                "tree", "blob", "blame", "commits", "commit", "branches", "tags",
+                "releases", "issues", "pull", "actions", "wiki", "projects",
+                "discussions", "compare", "graphs", "network", "stargazers",
+                "watchers", "forks"
+            )
+            section in allowedRepositorySections
         }.getOrDefault(false)
     }
 
@@ -763,7 +802,7 @@ class BrowserActivity : Activity() {
                     state == com.kenny.captcha.PageState.AUTHENTICATED_DASHBOARD ||
                     state == com.kenny.captcha.PageState.LOGIN_REQUIRED
                 val accessConfirmed = safePageState
-                if (!accessConfirmed || !sameSite(observedUrl, "https://$captureOriginHost")) {
+                if (!accessConfirmed || !isWithinCaptureScope(observedUrl, "https://$captureOriginHost")) {
                     if (expireCaptureWaitIfNeeded(token)) return@inspect
                     captureHandler.postDelayed({ if (captureActive && token == captureToken) inspectCapturePage(captureWebView?.url ?: observedUrl) }, 2200)
                     return@inspect
@@ -917,7 +956,7 @@ class BrowserActivity : Activity() {
             val discovered = linkedSetOf<String>()
             for (candidate in candidates) {
                 val absolute = runCatching { URL(URL(normalized), candidate).toExternalForm() }.getOrNull() ?: continue
-                if (!absolute.startsWith("https://", true) || !sameSite(absolute, normalized)) continue
+                if (!absolute.startsWith("https://", true) || !isWithinCaptureScope(absolute, normalized)) continue
                 val clean = normalizeCaptureUrl(absolute)
                 val path = runCatching { URL(clean).path.lowercase() }.getOrDefault("")
                 if (!Regex("(logout|log-out|signout|sign-out|delete|remove|unsubscribe|checkout|payment|purchase|cancel)").containsMatchIn(path)) {
