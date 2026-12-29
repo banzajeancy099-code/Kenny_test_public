@@ -686,7 +686,7 @@ class BrowserActivity : Activity() {
 
             if (!inspection.ready || inspection.html.length < 30 || !inspection.stableForRequiredWindow) {
                 if (expireCaptureWaitIfNeeded(token)) return@inspect
-                captureHandler.postDelayed({ if (captureActive && token == captureToken) inspectCapturePage(web.url ?: observedUrl) }, 1500)
+                captureHandler.postDelayed({ if (captureActive && token == captureToken) inspectCapturePage(captureWebView?.url ?: observedUrl) }, 1500)
                 return@inspect
             }
 
@@ -699,7 +699,7 @@ class BrowserActivity : Activity() {
                 val accessConfirmed = safePageState
                 if (!accessConfirmed || !sameSite(observedUrl, "https://$captureOriginHost")) {
                     if (expireCaptureWaitIfNeeded(token)) return@inspect
-                    captureHandler.postDelayed({ if (captureActive && token == captureToken) inspectCapturePage(web.url ?: observedUrl) }, 2200)
+                    captureHandler.postDelayed({ if (captureActive && token == captureToken) inspectCapturePage(captureWebView?.url ?: observedUrl) }, 2200)
                     return@inspect
                 }
                 captureDashboardReady = true
@@ -714,13 +714,13 @@ class BrowserActivity : Activity() {
             if (!inspection.result.archiveAuthorized && state != com.kenny.captcha.PageState.NORMAL_PAGE &&
                 state != com.kenny.captcha.PageState.VERIFICATION_PASSED_PAGE_NOT_AUTHENTICATED &&
                 state != com.kenny.captcha.PageState.LOGIN_REQUIRED) {
-                captureHandler.postDelayed({ if (captureActive && token == captureToken) inspectCapturePage(web.url ?: observedUrl) }, 1500)
+                captureHandler.postDelayed({ if (captureActive && token == captureToken) inspectCapturePage(captureWebView?.url ?: observedUrl) }, 1500)
                 return@inspect
             }
             if (!sameSite(observedUrl, "https://$captureOriginHost")) {
-                web.evaluateJavascript("window.__kennyArchiveStartAssets=false;window.__kennyArchiveSessionVerified=false;", null)
+                captureWebView?.evaluateJavascript("window.__kennyArchiveStartAssets=false;window.__kennyArchiveSessionVerified=false;", null)
                 captureDashboardReady = false
-                captureHandler.postDelayed({ if (captureActive && token == captureToken) inspectCapturePage(web.url ?: observedUrl) }, 2200)
+                captureHandler.postDelayed({ if (captureActive && token == captureToken) inspectCapturePage(captureWebView?.url ?: observedUrl) }, 2200)
                 return@inspect
             }
 
