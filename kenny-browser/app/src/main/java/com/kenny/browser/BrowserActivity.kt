@@ -652,7 +652,7 @@ class BrowserActivity : Activity() {
         }
         AlertDialog.Builder(this)
             .setTitle("Nommer l'archive ZIP")
-            .setMessage("${captureExportSelection?.size ?: capturePages.size} page(s) seront enregistrées dans Téléchargements.")
+            .setMessage(captureCoverageSummary() + "\n" + (captureExportSelection?.size ?: capturePages.size) + " page(s) seront enregistrées dans Téléchargements.")
             .setView(nameInput)
             .setPositiveButton("Enregistrer") { _, _ ->
                 val safe = nameInput.text.toString().trim()
