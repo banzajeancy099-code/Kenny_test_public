@@ -24,7 +24,7 @@ class KennyFloatingService : AccessibilityService() {
             service.runOnMain {
                 service.archiveCount = count.coerceAtLeast(0)
                 if (!service.progressActive) {
-                    service.floating?.text = if (service.archiveCount > 0) "K\\n${service.archiveCount}" else "K"
+                    service.floating?.text = if (service.archiveCount > 0) "K\n${service.archiveCount}" else "K"
                     service.floating?.contentDescription = if (service.archiveCount > 0) "Archives prêtes : ${service.archiveCount} page(s). Appuyer pour afficher et enregistrer le ZIP." else "Appuyer pour démarrer Kenny."
                 }
             }
@@ -33,8 +33,8 @@ class KennyFloatingService : AccessibilityService() {
             val service = active ?: return
             service.runOnMain {
                 service.progressActive = total > 0
-                service.floating?.text = if (total > 0) "K\n$done/$total" else "K"
-                service.floating?.contentDescription = if (total > 0) "Collecte : $done/$total. Appuyer pour les commandes." else "Appuyer pour démarrer Kenny."
+                service.floating?.text = if (total > 0) "K\n$done/$total" else if (service.archiveCount > 0) "K\n${service.archiveCount}" else "K"
+                service.floating?.contentDescription = if (total > 0) "Collecte : $done/$total. Appuyer pour les commandes." else if (service.archiveCount > 0) "Archives prêtes : ${service.archiveCount} page(s). Appuyer pour afficher et enregistrer le ZIP." else "Appuyer pour démarrer Kenny."
             }
         }
     }
@@ -123,7 +123,7 @@ class KennyFloatingService : AccessibilityService() {
         if (found.isNotBlank()) {
             currentUrl = found
             if (!progressActive) {
-                floating?.text = if (archiveCount > 0) "K\\n$archiveCount" else "K"
+                floating?.text = if (archiveCount > 0) "K\n$archiveCount" else "K"
                 floating?.contentDescription = if (archiveCount > 0) "Archives prêtes : $archiveCount page(s). Appuyer pour afficher et enregistrer le ZIP." else "Page détectée. Appuyer pour archiver."
             }
         }
