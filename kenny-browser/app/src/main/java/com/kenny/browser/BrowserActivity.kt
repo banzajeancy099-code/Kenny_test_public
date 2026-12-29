@@ -63,6 +63,7 @@ class BrowserActivity : Activity() {
     private var captureSearchQuery = ""
     private var captureSearchResults = linkedSetOf<String>()
     private var captureExportSelection: Set<String>? = null
+    private val capturePageLinks = linkedMapOf<String, Set<String>>()
     private var captureOriginHost = ""
     private val captchaInspector = CaptchaPageInspector()
     private var captureMainFrameLoadError = false
@@ -615,6 +616,7 @@ class BrowserActivity : Activity() {
         captureSearchQuery = if (onlyPage) "" else searchQuery.trim()
         captureSearchResults.clear()
         captureExportSelection = null
+        capturePageLinks.clear()
         capturePageLimit = if (onlyPage) 1 else 2000
         captureDashboardReady = false
         captureWaitingForHuman = false
@@ -882,16 +884,20 @@ class BrowserActivity : Activity() {
                         Regex("""(?is)<a\b[^>]*?href\s*=\s*(['"])(.*?)\1""").findAll(pair.second).forEach { match ->
                 candidates.add(it.groupValues[2].replace("&amp;", "&").trim())
             }
+            val discovered = linkedSetOf<String>()
             for (candidate in candidates) {
                 val absolute = runCatching { URL(URL(normalized), candidate).toExternalForm() }.getOrNull() ?: continue
                 if (!absolute.startsWith("https://", true) || !sameSite(absolute, normalized)) continue
                 val clean = normalizeCaptureUrl(absolute)
                 val path = runCatching { URL(clean).path.lowercase() }.getOrDefault("")
-                if (!Regex("(logout|log-out|signout|sign-out|delete|remove|unsubscribe|checkout|payment|purchase|cancel)").containsMatchIn(path) &&
-                    clean !in captureVisited && clean !in captureQueue && captureVisited.size + captureQueue.size < capturePageLimit) {
-                    captureQueue.add(clean)
+                if (!Regex("(logout|log-out|signout|sign-out|delete|remove|unsubscribe|checkout|payment|purchase|cancel)").containsMatchIn(path)) {
+                    discovered.add(clean)
+                    if (clean !in captureVisited && clean !in captureQueue && captureVisited.size + captureQueue.size < capturePageLimit) {
+                        captureQueue.add(clean)
+                    }
                 }
             }
+            capturePageLinks[normalized] = discovered
         }
         continueCapture()
     }
@@ -943,7 +949,16 @@ class BrowserActivity : Activity() {
             .setMessage(message)
             .setItems(labels) { _, index -> if (index in results.indices) web.loadUrl(results[index]) }
             .setPositiveButton("Télécharger les résultats") { _, _ ->
-                captureExportSelection = results.toSet()
+                val selected = linkedSetOf<String>()
+                val pending = ArrayDeque<String>()
+                results.forEach { if (selected.add(it)) pending.add(it) }
+                while (pending.isNotEmpty()) {
+                    val parent = pending.removeFirst()
+                    capturePageLinks[parent].orEmpty().forEach { child ->
+                        if (child in capturePages && selected.add(child)) pending.add(child)
+                    }
+                }
+                captureExportSelection = selected
                 askArchiveName()
             }
             .setNeutralButton("Télécharger tout le site") { _, _ ->
@@ -1033,6 +1048,7 @@ class BrowserActivity : Activity() {
                     captureAssets.clear()
                     captureSearchResults.clear()
                     captureExportSelection = null
+                    capturePageLinks.clear()
                     KennyFloatingService.updateArchiveCount(0)
                     KennyFloatingService.updateProgress(0, 0)
                     Toast.makeText(this, "Archive créée : Téléchargements/$fileName • ${snapshot.size} pages", Toast.LENGTH_LONG).show()
