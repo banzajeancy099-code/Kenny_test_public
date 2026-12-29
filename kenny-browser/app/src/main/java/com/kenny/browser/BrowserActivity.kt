@@ -48,6 +48,7 @@ class BrowserActivity : Activity() {
     private lateinit var forward: Button
     private lateinit var tabs: Button
     private lateinit var webContainer: FrameLayout
+    private lateinit var quickActions: LinearLayout
     private val webViews = mutableListOf<WebView>()
     private val tabTitles = mutableMapOf<WebView, String>()
     private val history = mutableListOf<String>()
@@ -214,6 +215,34 @@ class BrowserActivity : Activity() {
         title = TextView(this).apply { text="Kenny Browser • Violet Neural"; textSize=12f; setPadding(10,5,10,5); setTextColor(Color.rgb(224,194,255)); setBackgroundColor(Color.rgb(13,5,31)) }
         webContainer = FrameLayout(this)
         root.addView(top); root.addView(tools); root.addView(progress,LinearLayout.LayoutParams(-1,4)); root.addView(title); root.addView(webContainer,LinearLayout.LayoutParams(-1,0,1f))
+        quickActions = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER; setPadding(4,4,4,4); setBackgroundColor(Color.rgb(15,4,34)); visibility = View.GONE }
+        val quickItems = listOf("Explorer", "Télécharger", "Recherche", "Archives")
+        quickItems.forEachIndexed { index, label ->
+            val actionButton = Button(this).apply {
+                text = label
+                textSize = 10f
+                isAllCaps = false
+                setTextColor(Color.WHITE)
+                setBackgroundResource(com.kenny.browser.R.drawable.kenny_purple_button)
+                setOnClickListener {
+                    when (index) {
+                        0 -> if (web.url.isNullOrBlank()) Toast.makeText(this@BrowserActivity, "Ouvre un site d'abord.", Toast.LENGTH_SHORT).show() else showCaptureChoice(web.url!!)
+                        1 -> if (web.url.isNullOrBlank()) Toast.makeText(this@BrowserActivity, "Ouvre un site d'abord.", Toast.LENGTH_SHORT).show() else startCapture(false)
+                        2 -> if (web.url.isNullOrBlank()) Toast.makeText(this@BrowserActivity, "Ouvre un site d'abord.", Toast.LENGTH_SHORT).show() else promptQuickSearch()
+                        3 -> startActivity(Intent(android.app.DownloadManager.ACTION_VIEW_DOWNLOADS))
+                    }
+                }
+            }
+            quickActions.addView(actionButton, LinearLayout.LayoutParams(0, 48, 1f).apply { setMargins(2,0,2,0) })
+        }
+        root.addView(quickActions, LinearLayout.LayoutParams(-1, 58))
+        address.setOnFocusChangeListener { _, focused ->
+            if (focused) {
+                quickActions.visibility = View.VISIBLE
+                quickActions.translationY = -72f
+                quickActions.animate().translationY(0f).setDuration(280).start()
+            }
+        }
         setContentView(root)
         CookieManager.getInstance().setAcceptCookie(true)
     }
@@ -271,6 +300,7 @@ class BrowserActivity : Activity() {
             }
             override fun onPageStarted(view: WebView?, url: String?, favicon: Bitmap?) {
                 if (view === web) {
+                    if (::quickActions.isInitialized) quickActions.visibility = View.GONE
                     if (!url.isNullOrBlank()) {
                         address.setText(url)
                     }
@@ -1070,6 +1100,7 @@ class BrowserActivity : Activity() {
 
     private fun navigate(raw:String) {
         val value=raw.trim(); if(value.isEmpty()) return
+        if (::quickActions.isInitialized) quickActions.visibility = View.GONE
         val url=if(value.matches(Regex("(?i)^[a-z][a-z0-9+.-]*://.*"))) value
             else if(value.contains(".") && !value.contains(" ")) "https://$value"
             else "https://www.google.com/search?q="+Uri.encode(value)
