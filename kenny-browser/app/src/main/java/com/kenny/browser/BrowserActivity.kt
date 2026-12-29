@@ -66,8 +66,8 @@ class BrowserActivity : Activity() {
     private var captureExportSelection: Set<String>? = null
     private val capturePageLinks = linkedMapOf<String, Set<String>>()
     private var captureOriginHost = ""
-    // GitHub collections are scoped to owner/repository, not the whole github.com domain.
-    private var captureGitHubRepoPath = ""
+    private var captureStartUrl = ""
+    private var captureScopeMode = CaptureScopeIntelligence.TARGETED
     private val captchaInspector = CaptchaPageInspector()
     private var captureMainFrameLoadError = false
     private var captureHttpStatusCode: Int? = null
@@ -471,12 +471,20 @@ class BrowserActivity : Activity() {
             return
         }
         AlertDialog.Builder(this)
-            .setTitle("Que souhaitez-vous archiver ?")
-            .setItems(arrayOf("Cette page uniquement", "Toutes les pages du site (max. 2 000)", "Recherche rapide dans le site")) { _, which ->
+            .setTitle("Choisir le périmètre d’exploration")
+            .setItems(arrayOf(
+                "Page actuelle uniquement",
+                "Ciblée — ressource et sous-pages pertinentes",
+                "Étendue — section ou projet",
+                "Complète — tout le contenu du même hôte (max. 2 000)",
+                "Recherche rapide dans le périmètre ciblé"
+            )) { _, which ->
                 when (which) {
                     0 -> startCapture(true)
-                    1 -> startCapture(false)
-                    2 -> promptQuickSearch()
+                    1 -> startCapture(false, scopeMode = CaptureScopeIntelligence.TARGETED)
+                    2 -> startCapture(false, scopeMode = CaptureScopeIntelligence.EXTENDED)
+                    3 -> startCapture(false, scopeMode = CaptureScopeIntelligence.COMPLETE)
+                    4 -> promptQuickSearch()
                 }
             }
             .setNegativeButton("Annuler", null)
@@ -637,7 +645,7 @@ class BrowserActivity : Activity() {
             .show()
     }
 
-    private fun startCapture(onlyPage: Boolean, searchQuery: String = "") {
+    private fun startCapture(onlyPage: Boolean, searchQuery: String = "", scopeMode: String = CaptureScopeIntelligence.TARGETED) {
         val startUrl = web.url ?: return
         val parsed = runCatching { URL(startUrl) }.getOrNull() ?: return
         captureActive = true
@@ -656,10 +664,8 @@ class BrowserActivity : Activity() {
         captureWaitStartedAt = System.currentTimeMillis()
         captureToken++
         captureOriginHost = parsed.host.lowercase().removePrefix("www.")
-        val startSegments = parsed.path.orEmpty().split('/').filter { it.isNotBlank() }
-        captureGitHubRepoPath = if (captureOriginHost == "github.com" && startSegments.size >= 2) {
-            "/${startSegments[0]}/${startSegments[1]}"
-        } else ""
+        captureStartUrl = startUrl
+        captureScopeMode = if (onlyPage) CaptureScopeIntelligence.TARGETED else scopeMode
         captureMainFrameLoadError = false
         captureHttpStatusCode = null
         captureRedirectCount = 0
@@ -697,37 +703,10 @@ class BrowserActivity : Activity() {
         }.getOrDefault(false)
     }
 
-    /**
-     * GitHub hosts many unrelated products on github.com. When collection starts
-     * inside a repository, stay strictly within /owner/repository and its useful
-     * read-only sections instead of following global navigation.
-     */
+    /** Universal resource-aware crawl boundary. */
     private fun isWithinCaptureScope(candidate: String, base: String): Boolean {
         if (!sameSite(candidate, base)) return false
-        if (captureGitHubRepoPath.isBlank()) return true
-
-        return runCatching {
-            val uri = java.net.URI(candidate)
-            val host = uri.host?.lowercase()?.removePrefix("www.") ?: return@runCatching false
-            if (host != "github.com") return@runCatching false
-
-            val path = (uri.path ?: "/").trimEnd('/').ifBlank { "/" }
-            val root = captureGitHubRepoPath.trimEnd('/')
-            if (!(path.equals(root, ignoreCase = true) ||
-                    path.startsWith("$root/", ignoreCase = true))) return@runCatching false
-
-            val remainder = path.removePrefix(root).trim('/')
-            if (remainder.isBlank()) return@runCatching true
-
-            val section = remainder.substringBefore('/').lowercase()
-            val allowedRepositorySections = setOf(
-                "tree", "blob", "blame", "commits", "commit", "branches", "tags",
-                "releases", "issues", "pull", "actions", "wiki", "projects",
-                "discussions", "compare", "graphs", "network", "stargazers",
-                "watchers", "forks"
-            )
-            section in allowedRepositorySections
-        }.getOrDefault(false)
+        return CaptureScopeIntelligence.decide(captureStartUrl.ifBlank { base }, candidate, captureScopeMode).allowed
     }
 
     private fun expireCaptureWaitIfNeeded(token: Int): Boolean {
