@@ -740,122 +740,21 @@ class BrowserActivity : Activity() {
      * and forwards cookies from the WebView session when the resource host accepts them.
      */
     private fun captureAndSaveResources(pageUrl: String, pageTitle: String, html: String, links: JSONArray, token: Int) {
-        val userAgent = captureWebView?.settings?.userAgentString ?: WebSettings.getDefaultUserAgent(this)
-        val alreadyCaptured = captureAssets.keys.toSet()
-        // Persister immédiatement le HTML : une interruption des ressources (CAPTCHA,
-        // réseau ou arrêt utilisateur) ne doit jamais faire disparaître la page capturée.
+        // Le passage à la page suivante ne doit jamais dépendre du téléchargement
+        // des images, scripts ou feuilles CSS : un serveur lent pouvait bloquer
+        // toute l'exploration après la première page.
+        if (!captureActive || token != captureToken) return
         val pageKey = normalizeCaptureUrl(pageUrl)
         captureVisited.add(pageKey)
         capturePages[pageKey] = pageTitle to html
         KennyFloatingService.updateArchiveCount(capturePages.size)
         KennyFloatingService.updateProgress(capturePages.size, capturePageLimit)
-        captureDownloadsSuspended = false
-        captureDownloadThread = Thread {
-            val found = linkedMapOf<String, Triple<String, String, ByteArray>>()
-            val queue = ArrayDeque<String>()
-            val queued = linkedSetOf<String>()
-            var total = 0L
-            val maxCount = 250
-            val maxOne = 8L * 1024 * 1024
-            val maxTotal = 60L * 1024 * 1024
-
-            fun resolve(raw: String, base: String): String? {
-                val value = raw.trim().trim('\'', '"').replace("&amp;", "&")
-                if (value.isBlank() || value.startsWith("data:", true) || value.startsWith("blob:", true) ||
-                    value.startsWith("javascript:", true) || value.startsWith("mailto:", true) || value.startsWith("#")) return null
-                return runCatching {
-                    val u = URL(URL(base), value)
-                    if (u.protocol == "http" || u.protocol == "https") normalizeCaptureUrl(u.toExternalForm()) else null
-                }.getOrNull()
-            }
-            fun enqueue(raw: String, base: String) {
-                val u = resolve(raw, base) ?: return
-                if (queued.add(u) && u !in alreadyCaptured) queue.add(u)
-            }
-            fun cssRefs(css: String, base: String) {
-                Regex("""(?is)url\(\s*(['"]?)(.*?)\1\s*\)""").findAll(css).forEach { enqueue(it.groupValues[2], base) }
-                Regex("""(?is)@import\s+(['"])(.*?)\1""").findAll(css).forEach { enqueue(it.groupValues[2], base) }
-            }
-
-            Regex("""(?is)(src|poster|data-src|data-lazy-src)\s*=\s*(['"])(.*?)\2""").findAll(html)
-                .forEach { enqueue(it.groupValues[3], pageUrl) }
-            Regex("""(?is)<link\b([^>]*?)href\s*=\s*(['"])(.*?)\2([^>]*)>""").findAll(html).forEach {
-                if (Regex("""(?i)rel\s*=\s*['"][^'"]*(stylesheet|icon|preload|modulepreload|manifest)[^'"]*['"]""").containsMatchIn(it.value)) {
-                    enqueue(it.groupValues[3], pageUrl)
-                }
-            }
-            Regex("""(?is)(?:srcset|imagesrcset)\s*=\s*(['"])(.*?)\1""").findAll(html).forEach { match ->
-                match.groupValues[2].split(',').forEach { enqueue(it.trim().split(Regex("""\s+""")).firstOrNull().orEmpty(), pageUrl) }
-            }
-            Regex("""(?is)<style\b[^>]*>(.*?)</style>""").findAll(html).forEach { cssRefs(it.groupValues[1], pageUrl) }
-            Regex("""(?is)style\s*=\s*(['"])(.*?)\1""").findAll(html).forEach { cssRefs(it.groupValues[2], pageUrl) }
-
-            while (queue.isNotEmpty() && found.size < maxCount && total < maxTotal) {
-                if (captureDownloadsSuspended || !captureActive || token != captureToken || Thread.currentThread().isInterrupted) return@Thread
-                val assetUrl = queue.removeFirst()
-                if (assetUrl in alreadyCaptured || assetUrl in found) continue
-                var connection: java.net.HttpURLConnection? = null
-                try {
-                    val conn = URL(assetUrl).openConnection() as java.net.HttpURLConnection
-                    connection = conn
-                    captureAssetConnection = conn
-                    conn.instanceFollowRedirects = true
-                    conn.connectTimeout = 15000
-                    conn.readTimeout = 20000
-                    conn.setRequestProperty("User-Agent", userAgent)
-                    conn.setRequestProperty("Accept", "*/*")
-                    conn.setRequestProperty("Referer", pageUrl)
-                    CookieManager.getInstance().getCookie(assetUrl)?.takeIf { it.isNotBlank() }?.let {
-                        conn.setRequestProperty("Cookie", it)
-                    }
-                    if (conn.responseCode !in 200..299) continue
-                    val mime = conn.contentType.orEmpty().substringBefore(";").trim().ifBlank { "application/octet-stream" }
-                    val output = java.io.ByteArrayOutputStream()
-                    conn.inputStream.use { input ->
-                        val buffer = ByteArray(16384)
-                        while (true) {
-                            if (captureDownloadsSuspended || !captureActive || token != captureToken || Thread.currentThread().isInterrupted) break
-                            val n = input.read(buffer)
-                            if (n < 0) break
-                            if (output.size().toLong() + n > maxOne || total + output.size().toLong() + n > maxTotal) break
-                            output.write(buffer, 0, n)
-                        }
-                    }
-                    val bytes = output.toByteArray()
-                    if (bytes.isEmpty() || bytes.size.toLong() > maxOne) continue
-                    val digest = MessageDigest.getInstance("SHA-256").digest(assetUrl.toByteArray())
-                        .take(10).joinToString("") { "%02x".format(it) }
-                    val ext = when (mime.lowercase()) {
-                        "text/css" -> "css"
-                        "application/javascript", "text/javascript", "application/x-javascript" -> "js"
-                        "image/png" -> "png"; "image/jpeg" -> "jpg"; "image/svg+xml" -> "svg"
-                        "image/webp" -> "webp"; "image/gif" -> "gif"
-                        "image/x-icon", "image/vnd.microsoft.icon" -> "ico"
-                        "font/woff2", "application/font-woff2" -> "woff2"
-                        "font/woff", "application/font-woff" -> "woff"
-                        "font/ttf" -> "ttf"; "font/otf" -> "otf"
-                        else -> URL(assetUrl).path.substringAfterLast('.', "")
-                            .takeIf { it.matches(Regex("[A-Za-z0-9]{1,8}")) } ?: "bin"
-                    }
-                    found[assetUrl] = Triple("assets/$digest.$ext", mime, bytes)
-                    total += bytes.size
-                    if (ext == "css" || mime.equals("text/css", true)) cssRefs(String(bytes, Charsets.UTF_8), conn.url.toString())
-                } catch (_: Exception) {
-                    // A denied or unreachable asset does not discard the HTML page.
-                } finally {
-                    connection?.disconnect()
-                    if (captureAssetConnection === connection) captureAssetConnection = null
-                }
-            }
-            runOnUiThread {
-                if (!captureActive || token != captureToken) return@runOnUiThread
-                if (!captureDownloadsSuspended) captureAssets.putAll(found)
-                saveCapturedPage(pageUrl, pageTitle, rewriteHtmlResourceReferences(html, pageUrl, captureAssets), links)
-            }
-        }.also {
-            it.start()
-            monitorCaptureDuringDownload(token)
-        }
+        captureDownloadsSuspended = true
+        captureDownloadThread?.interrupt()
+        captureAssetConnection?.disconnect()
+        captureDownloadThread = null
+        captureAssetConnection = null
+        saveCapturedPage(pageUrl, pageTitle, html, links)
     }
 
     private fun monitorCaptureDuringDownload(token: Int) {
