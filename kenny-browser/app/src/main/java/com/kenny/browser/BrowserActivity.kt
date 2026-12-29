@@ -170,7 +170,7 @@ class BrowserActivity : Activity() {
         intent.removeExtra(KennyFloatingService.EXTRA_FLOATING_TAP)
         window.decorView.postDelayed({
             if (isFinishing || !::web.isInitialized) return@postDelayed
-            if (captureActive) {
+            if (captureActive || capturePages.isNotEmpty()) {
                 showCaptureControls()
             } else {
                 val current = web.url.orEmpty()
@@ -742,6 +742,13 @@ class BrowserActivity : Activity() {
     private fun captureAndSaveResources(pageUrl: String, pageTitle: String, html: String, links: JSONArray, token: Int) {
         val userAgent = captureWebView?.settings?.userAgentString ?: WebSettings.getDefaultUserAgent(this)
         val alreadyCaptured = captureAssets.keys.toSet()
+        // Persister immédiatement le HTML : une interruption des ressources (CAPTCHA,
+        // réseau ou arrêt utilisateur) ne doit jamais faire disparaître la page capturée.
+        val pageKey = normalizeCaptureUrl(pageUrl)
+        captureVisited.add(pageKey)
+        capturePages[pageKey] = pageTitle to html
+        KennyFloatingService.updateArchiveCount(capturePages.size)
+        KennyFloatingService.updateProgress(capturePages.size, capturePageLimit)
         captureDownloadsSuspended = false
         captureDownloadThread = Thread {
             val found = linkedMapOf<String, Triple<String, String, ByteArray>>()
