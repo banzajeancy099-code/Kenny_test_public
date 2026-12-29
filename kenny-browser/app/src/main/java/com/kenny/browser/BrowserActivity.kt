@@ -90,6 +90,10 @@ class BrowserActivity : Activity() {
     private var homeUrl = "https://www.google.com"
     private var desktop = false
     private var accessibilityPrompt: AlertDialog? = null
+    private val manualVerificationChannel = "kenny_manual_verification"
+    private val manualVerificationNotificationId = 7412
+    private val extraManualVerification = "com.kenny.browser.MANUAL_VERIFICATION"
+    private val extraManualVerificationUrl = "com.kenny.browser.MANUAL_VERIFICATION_URL"
 
     override fun onResume() {
         super.onResume()
@@ -123,6 +127,10 @@ class BrowserActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        createManualVerificationChannel()
+        if (android.os.Build.VERSION.SDK_INT >= 33 && checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+            requestPermissions(arrayOf(android.Manifest.permission.POST_NOTIFICATIONS), 7413)
+        }
         buildBrowser()
         val filter = IntentFilter().apply {
             addAction(KennyFloatingService.ACTION_CAPTURE_REQUEST)
@@ -147,6 +155,17 @@ class BrowserActivity : Activity() {
     }
 
     private fun handleFloatingLaunchIntent(intent: Intent?) {
+        if (intent?.getBooleanExtra(extraManualVerification, false) == true) {
+            val requestedUrl = intent.getStringExtra(extraManualVerificationUrl).orEmpty()
+            intent.removeExtra(extraManualVerification)
+            if (requestedUrl.isNotBlank() && ::web.isInitialized) {
+                switchToTab(web)
+                web.loadUrl(requestedUrl)
+                address.setText(requestedUrl)
+            }
+            Toast.makeText(this, "Résous le contrôle directement dans Kenny Browser. L’archivage reprendra après validation.", Toast.LENGTH_LONG).show()
+            return
+        }
         if (intent?.getBooleanExtra(KennyFloatingService.EXTRA_FLOATING_TAP, false) != true) return
         intent.removeExtra(KennyFloatingService.EXTRA_FLOATING_TAP)
         window.decorView.postDelayed({
@@ -422,6 +441,41 @@ class BrowserActivity : Activity() {
             }
             .setNegativeButton("Annuler", null)
             .show()
+    }
+
+    private fun createManualVerificationChannel() {
+        if (android.os.Build.VERSION.SDK_INT >= 26) {
+            val channel = android.app.NotificationChannel(manualVerificationChannel, "Vérification manuelle Kenny", android.app.NotificationManager.IMPORTANCE_HIGH)
+            channel.description = "Alerte lorsqu’une page nécessite une intervention manuelle dans Kenny Browser."
+            getSystemService(android.app.NotificationManager::class.java).createNotificationChannel(channel)
+        }
+    }
+
+    private fun notifyManualVerification(url: String, message: String) {
+        if (android.os.Build.VERSION.SDK_INT >= 33 && checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED) return
+        val launch = Intent(this, BrowserActivity::class.java).apply {
+            flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
+            putExtra(extraManualVerification, true)
+            putExtra(extraManualVerificationUrl, url)
+        }
+        val flags = if (android.os.Build.VERSION.SDK_INT >= 23) android.app.PendingIntent.FLAG_UPDATE_CURRENT or android.app.PendingIntent.FLAG_IMMUTABLE else android.app.PendingIntent.FLAG_UPDATE_CURRENT
+        val pending = android.app.PendingIntent.getActivity(this, manualVerificationNotificationId, launch, flags)
+        val builder = if (android.os.Build.VERSION.SDK_INT >= 26) android.app.Notification.Builder(this, manualVerificationChannel) else {
+            @Suppress("DEPRECATION") android.app.Notification.Builder(this)
+        }
+        val notification = builder.setSmallIcon(android.R.drawable.ic_dialog_alert)
+            .setContentTitle("Kenny Browser : intervention nécessaire")
+            .setContentText("Ouvre Kenny Browser pour vérifier la page manuellement.")
+            .setStyle(android.app.Notification.BigTextStyle().bigText("$message
+Ouvre Kenny Browser pour résoudre le contrôle. L’archivage reprendra automatiquement après validation."))
+            .setContentIntent(pending)
+            .setAutoCancel(true)
+            .build()
+        getSystemService(android.app.NotificationManager::class.java).notify(manualVerificationNotificationId, notification)
+    }
+
+    private fun clearManualVerificationNotification() {
+        getSystemService(android.app.NotificationManager::class.java).cancel(manualVerificationNotificationId)
     }
 
     private fun showCaptureControls() {
