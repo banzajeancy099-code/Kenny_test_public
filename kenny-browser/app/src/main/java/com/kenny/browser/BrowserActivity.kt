@@ -977,6 +977,31 @@ class BrowserActivity : Activity() {
                         }
                         zip.putNextEntry(ZipEntry(local)); zip.write(html.toByteArray(Charsets.UTF_8)); zip.closeEntry()
                     }
+                    val siteMap = JSONArray()
+                    snapshot.forEach { (pageUrl, pair) ->
+                        val page = JSONObject().put("url", pageUrl).put("title", pair.first)
+                        val links = JSONArray()
+                        Regex("""(?is)<a\\b[^>]*?href\\s*=\\s*(['\"])(.*?)\\1""").findAll(pair.second).forEach { match ->
+                            val href = match.groupValues[2].replace("&amp;", "&").trim()
+                            if (href.isNotBlank()) links.put(JSONObject().put("url", runCatching { URL(URL(pageUrl), href).toExternalForm() }.getOrDefault(href)).put("label", match.value.replace(Regex("<[^>]+>"), " ").replace(Regex("\\s+"), " ").trim()))
+                        }
+                        page.put("links", links)
+                        val buttons = JSONArray()
+                        Regex("""(?is)<button\\b([^>]*)>(.*?)</button>""").findAll(pair.second).forEach { match ->
+                            val label = match.groupValues[2].replace(Regex("<[^>]+>"), " ").replace(Regex("\\s+"), " ").trim()
+                            buttons.put(JSONObject().put("label", label).put("attributes", match.groupValues[1]))
+                        }
+                        Regex("""(?is)<input\\b([^>]*type\\s*=\\s*['\"]?(?:button|submit|reset)['\"]?[^>]*)>""").findAll(pair.second).forEach { match ->
+                            val attrs = match.groupValues[1]
+                            val label = Regex("""(?i)value\\s*=\\s*['\"]([^'\"]*)""").find(attrs)?.groupValues?.get(1).orEmpty()
+                            buttons.put(JSONObject().put("label", label).put("type", "input").put("attributes", attrs))
+                        }
+                        page.put("buttons", buttons)
+                        siteMap.put(page)
+                    }
+                    zip.putNextEntry(ZipEntry("site-map.json"))
+                    zip.write(siteMap.toString(2).toByteArray(Charsets.UTF_8))
+                    zip.closeEntry()
                     assetSnapshot.forEach { (remoteUrl, asset) ->
                         val bytes = if (asset.second.equals("text/css", true) || asset.first.endsWith(".css")) {
                             rewriteCssResourceReferences(String(asset.third, Charsets.UTF_8), remoteUrl, assetSnapshot).toByteArray(Charsets.UTF_8)
