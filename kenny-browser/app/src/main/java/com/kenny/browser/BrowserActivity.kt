@@ -59,7 +59,10 @@ class BrowserActivity : Activity() {
     private var captureWaitStartedAt = 0L
     private val captureWaitTimeoutMs = 24 * 60 * 60 * 1000L
     private var captureToken = 0
-    private var capturePageLimit = 500
+    private var capturePageLimit = 2000
+    private var captureSearchQuery = ""
+    private var captureSearchResults = linkedSetOf<String>()
+    private var captureExportSelection: Set<String>? = null
     private var captureOriginHost = ""
     private val captchaInspector = CaptchaPageInspector()
     private var captureMainFrameLoadError = false
@@ -436,8 +439,35 @@ class BrowserActivity : Activity() {
         }
         AlertDialog.Builder(this)
             .setTitle("Que souhaitez-vous archiver ?")
-            .setItems(arrayOf("Cette page uniquement", "Toutes les pages du site")) { _, which ->
-                startCapture(which == 0)
+            .setItems(arrayOf("Cette page uniquement", "Toutes les pages du site (max. 2 000)", "Recherche rapide dans le site")) { _, which ->
+                when (which) {
+                    0 -> startCapture(true)
+                    1 -> startCapture(false)
+                    2 -> promptQuickSearch()
+                }
+            }
+            .setNegativeButton("Annuler", null)
+            .show()
+    }
+
+    private fun promptQuickSearch() {
+        if (captureActive) {
+            Toast.makeText(this, "Termine ou annule d'abord la collecte en cours.", Toast.LENGTH_LONG).show()
+            return
+        }
+        val query = EditText(this).apply {
+            hint = "Mot ou expression à rechercher"
+            setSingleLine(true)
+            imeOptions = EditorInfo.IME_ACTION_SEARCH
+        }
+        AlertDialog.Builder(this)
+            .setTitle("Recherche rapide dans le site")
+            .setMessage("Kenny visitera les pages accessibles du même site, jusqu'à 2 000 pages, puis affichera les pages contenant ta recherche.")
+            .setView(query)
+            .setPositiveButton("Rechercher") { _, _ ->
+                val value = query.text.toString().trim()
+                if (value.isBlank()) Toast.makeText(this, "Entre un mot ou une expression.", Toast.LENGTH_SHORT).show()
+                else startCapture(false, value)
             }
             .setNegativeButton("Annuler", null)
             .show()
@@ -503,6 +533,7 @@ class BrowserActivity : Activity() {
                 }
             }
         if (captureActive) dialog.setNeutralButton("Annuler la collecte") { _, _ -> cancelCapture() }
+        else dialog.setNeutralButton("Recherche rapide") { _, _ -> promptQuickSearch() }
         dialog.show()
     }
 
@@ -573,7 +604,7 @@ class BrowserActivity : Activity() {
             .show()
     }
 
-    private fun startCapture(onlyPage: Boolean) {
+    private fun startCapture(onlyPage: Boolean, searchQuery: String = "") {
         val startUrl = web.url ?: return
         val parsed = runCatching { URL(startUrl) }.getOrNull() ?: return
         captureActive = true
@@ -581,7 +612,10 @@ class BrowserActivity : Activity() {
         captureDownloadThread?.interrupt()
         captureAssetConnection?.disconnect()
         capturePageOnly = onlyPage
-        capturePageLimit = if (onlyPage) 1 else 500
+        captureSearchQuery = if (onlyPage) "" else searchQuery.trim()
+        captureSearchResults.clear()
+        captureExportSelection = null
+        capturePageLimit = if (onlyPage) 1 else 2000
         captureDashboardReady = false
         captureWaitingForHuman = false
         clearManualVerificationNotification()
@@ -872,7 +906,16 @@ class BrowserActivity : Activity() {
             destroyCaptureWebView()
             KennyFloatingService.updateArchiveCount(capturePages.size)
             KennyFloatingService.updateProgress(0, 0)
-            askArchiveName()
+            if (captureSearchQuery.isNotBlank()) {
+                captureSearchResults = capturePages.keys.filterTo(linkedSetOf()) { key ->
+                    val page = capturePages[key]
+                    page != null && (page.first.contains(captureSearchQuery, true) || page.second.contains(captureSearchQuery, true))
+                }
+                showSearchResults()
+            } else {
+                captureExportSelection = null
+                askArchiveName()
+            }
             return
         }
         val next = captureQueue.removeFirst()
@@ -888,10 +931,34 @@ class BrowserActivity : Activity() {
         crawler.loadUrl(next)
     }
 
+    private fun showSearchResults() {
+        val results = captureSearchResults.toList()
+        val labels = results.map { key ->
+            val page = capturePages[key]
+            (page?.first?.takeIf { it.isNotBlank() } ?: "Page sans titre") + "\\n" + key
+        }.toTypedArray()
+        val message = "Recherche : « " + captureSearchQuery + " »\\n" + results.size + " page(s) trouvée(s) sur " + capturePages.size + " page(s) explorée(s). Limite : 2 000 pages."
+        AlertDialog.Builder(this)
+            .setTitle("Résultats de recherche Kenny")
+            .setMessage(message)
+            .setItems(labels) { _, index -> if (index in results.indices) web.loadUrl(results[index]) }
+            .setPositiveButton("Télécharger les résultats") { _, _ ->
+                captureExportSelection = results.toSet()
+                askArchiveName()
+            }
+            .setNeutralButton("Télécharger tout le site") { _, _ ->
+                captureExportSelection = null
+                askArchiveName()
+            }
+            .setNegativeButton("Fermer", null)
+            .show()
+    }
+
     private fun exportCaptureZip(fileName: String) {
         Thread {
             try {
-                val snapshot = capturePages.toMap()
+                val selected = captureExportSelection
+                val snapshot = capturePages.filterKeys { selected == null || it in selected }
                 val assetSnapshot = captureAssets.toMap()
                 val paths = snapshot.keys.withIndex().associate { it.value to "pages/page_%04d.html".format(it.index + 1) }
                 val writeZip: (ZipOutputStream) -> Unit = { zip ->
@@ -939,6 +1006,8 @@ class BrowserActivity : Activity() {
                 runOnUiThread {
                     capturePages.clear()
                     captureAssets.clear()
+                    captureSearchResults.clear()
+                    captureExportSelection = null
                     KennyFloatingService.updateArchiveCount(0)
                     KennyFloatingService.updateProgress(0, 0)
                     Toast.makeText(this, "Archive créée : Téléchargements/$fileName • ${snapshot.size} pages", Toast.LENGTH_LONG).show()
