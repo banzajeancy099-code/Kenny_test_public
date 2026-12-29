@@ -845,7 +845,7 @@ class BrowserActivity : Activity() {
             for (i in 0 until links.length()) {
                 links.optString(i).takeIf { it.isNotBlank() }?.let { candidates.add(it) }
             }
-            Regex("""(?is)<a\\b[^>]*?href\\s*=\\s*(['"])(.*?)\\1""").findAll(html).forEach {
+            Regex("""(?is)<a\b[^>]*?href\s*=\s*(['"])(.*?)\1""").findAll(html).forEach {
                 candidates.add(it.groupValues[2].replace("&amp;", "&").trim())
             }
             for (candidate in candidates) {
