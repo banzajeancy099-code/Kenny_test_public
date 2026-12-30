@@ -1,0 +1,37 @@
+name: Kenny Browser Worker validation
+
+on:
+  push:
+    branches:
+      - feature/mega-session-integration
+    paths:
+      - "workers/kenny-browser/**"
+      - ".github/workflows/kenny-browser-worker-validation.yml"
+  pull_request:
+    paths:
+      - "workers/kenny-browser/**"
+      - ".github/workflows/kenny-browser-worker-validation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-worker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check Worker JavaScript syntax
+        run: node --check workers/kenny-browser/src/index.js
+      - name: Ensure legacy Bzzoiro integration is absent
+        run: |
+          if grep -RniE 'BZZOIRO|bzzoiro\.com|fetchBzzoiro|/scores/|/odds/' workers/kenny-browser; then
+            echo "Legacy Bzzoiro integration found in Kenny Browser Worker."
+            exit 1
+          fi
+          echo "No Bzzoiro integration found."
+      - name: Check D1 migration is present
+        run: test -s workers/kenny-browser/migrations/0001_kenny_browser.sql
