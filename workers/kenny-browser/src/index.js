@@ -35,6 +35,10 @@ export default {
       }
       if (!env.DB) return json({ ok: false, error: "service_not_configured" }, 503, cors);
 
+      if (url.pathname === "/v1/admin/bootstrap-device" && request.method === "POST") {
+        return bootstrapDevice(request, env, cors);
+      }
+
       if (url.pathname === "/v1/runner/reports" && request.method === "POST") {
         return ingestRunnerReport(request, env, cors);
       }
