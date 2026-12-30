@@ -35,8 +35,8 @@ export default {
       }
       if (!env.DB) return json({ ok: false, error: "service_not_configured" }, 503, cors);
 
-      if (url.pathname === "/v1/admin/bootstrap-device" && request.method === "POST") {
-        return bootstrapDevice(request, env, cors);
+      if (url.pathname === "/v1/runner/reports" && request.method === "POST") {
+        return ingestRunnerReport(request, env, cors);
       }
 
       const auth = await authenticate(request, env.DB);
@@ -90,6 +90,16 @@ export default {
         `, auth.device.owner_id, url, cors);
       }
 
+      if (url.pathname === "/v1/mobile/reports" && request.method === "GET") {
+        requireCapability(auth.device, "reports:read");
+        return listRows(env.DB, `
+          SELECT report_id, workflow_name, run_id, run_attempt, status, mega_root,
+                 file_count, report_json, created_at
+          FROM execution_reports WHERE owner_id=?
+          ORDER BY created_at DESC, report_id DESC LIMIT ?
+        `, auth.device.owner_id, url, cors);
+      }
+
       return json({ ok: false, error: "route_not_found" }, 404, cors);
     } catch (error) {
       if (error instanceof ApiError) return json({ ok: false, error: error.code }, error.status, cors);
@@ -97,6 +107,59 @@ export default {
     }
   }
 };
+
+async function ingestRunnerReport(request, env, cors) {
+  if (!env.KENNY_RUNNER_REPORT_SECRET || !env.KENNY_OWNER_ID) {
+    return json({ ok: false, error: "runner_report_not_configured" }, 503, cors);
+  }
+  const header = request.headers.get("Authorization") || "";
+  const match = /^Bearer ([A-Za-z0-9._~-]{32,512})$/.exec(header);
+  if (!match || !constantTimeEqual(
+    await sha256Hex(match[1]),
+    await sha256Hex(env.KENNY_RUNNER_REPORT_SECRET)
+  )) {
+    return json({ ok: false, error: "runner_report_unauthorized" }, 401, cors);
+  }
+
+  const declaredLength = Number(request.headers.get("Content-Length") || 0);
+  if (declaredLength > 65536) return json({ ok: false, error: "report_too_large" }, 413, cors);
+
+  let body;
+  try { body = await request.json(); } catch {
+    return json({ ok: false, error: "invalid_json" }, 400, cors);
+  }
+  const reportId = typeof body?.reportId === "string" ? body.reportId.trim().slice(0, 128) : "";
+  const workflowName = typeof body?.workflowName === "string" ? body.workflowName.trim().slice(0, 128) : "";
+  const runId = Number(body?.runId);
+  const runAttempt = Number(body?.runAttempt || 1);
+  const status = body?.status;
+  const megaRoot = typeof body?.megaRoot === "string" ? body.megaRoot.slice(0, 512) : "";
+  const fileCount = Number(body?.fileCount);
+  if (!reportId || !workflowName || !Number.isSafeInteger(runId) || runId <= 0 ||
+      !Number.isSafeInteger(runAttempt) || runAttempt <= 0 ||
+      !["COMPLETED", "PARTIAL", "FAILED"].includes(status) ||
+      !Number.isSafeInteger(fileCount) || fileCount < 0 || !megaRoot.startsWith("/Kenny-Archives")) {
+    return json({ ok: false, error: "invalid_report_fields" }, 400, cors);
+  }
+
+  const reportJson = JSON.stringify(body);
+  if (new TextEncoder().encode(reportJson).length > 65536) {
+    return json({ ok: false, error: "report_too_large" }, 413, cors);
+  }
+  await env.DB.prepare(`
+    INSERT INTO execution_reports
+      (report_id, owner_id, workflow_name, run_id, run_attempt, status, mega_root, file_count, report_json)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+    ON CONFLICT(report_id) DO UPDATE SET
+      workflow_name=excluded.workflow_name, run_id=excluded.run_id,
+      run_attempt=excluded.run_attempt, status=excluded.status,
+      mega_root=excluded.mega_root, file_count=excluded.file_count,
+      report_json=excluded.report_json, created_at=unixepoch()
+    WHERE execution_reports.owner_id=excluded.owner_id
+  `).bind(reportId, env.KENNY_OWNER_ID, workflowName, runId, runAttempt, status, megaRoot, fileCount, reportJson).run();
+
+  return json({ ok: true, reportId, stored: true }, 201, cors);
+}
 
 async function authenticate(request, db) {
   const header = request.headers.get("Authorization") || "";
@@ -167,7 +230,7 @@ async function bootstrapDevice(request, env, cors) {
   const token = base64Url(raw);
   const tokenHash = await sha256Hex(token);
   const expiresAt = Math.floor(Date.now() / 1000) + 30 * 24 * 60 * 60;
-  const capabilities = ["dashboard:read", "tasks:read", "interventions:read", "archives:read"];
+  const capabilities = ["dashboard:read", "tasks:read", "interventions:read", "archives:read", "reports:read"];
 
   // D1 batch is transactional: only one request can claim the one-time slot and insert a token.
   const results = await env.DB.batch([
