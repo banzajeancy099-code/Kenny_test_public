@@ -22,6 +22,7 @@ jobs:
       CLOUDFLARE_API_KEY: ${{ secrets.CLOUDFLARE_API_KEY }}
       KENNY_OWNER_ID: ${{ vars.KENNY_OWNER_ID }}
       KENNY_RUNNER_REPORT_SECRET: ${{ secrets.KENNY_RUNNER_REPORT_SECRET }}
+      DEVICE_BOOTSTRAP_SECRET: ${{ secrets.KENNY_DEVICE_BOOTSTRAP_SECRET }}
     steps:
       - name: Checkout staging branch
         uses: actions/checkout@v4
@@ -32,6 +33,9 @@ jobs:
           set -euo pipefail
           test -n "$CLOUDFLARE_EMAIL" || { echo "::error::Missing CLOUDFLARE_EMAIL"; exit 1; }
           test -n "$CLOUDFLARE_API_KEY" || { echo "::error::Missing CLOUDFLARE_API_KEY"; exit 1; }
+          test -n "$KENNY_OWNER_ID" || { echo "::error::Missing repository variable KENNY_OWNER_ID"; exit 1; }
+          test -n "$DEVICE_BOOTSTRAP_SECRET" || { echo "::error::Missing Actions secret KENNY_DEVICE_BOOTSTRAP_SECRET"; exit 1; }
+          test "${#DEVICE_BOOTSTRAP_SECRET}" -ge 40 || { echo "::error::Bootstrap secret must contain at least 40 characters"; exit 1; }
           test "$D1_DATABASE_NAME" = "kenny-browser-staging"
           test "$WORKER_NAME" = "kenny-browser-staging-api"
           echo "Target locked to D1=$D1_DATABASE_NAME and Worker=$WORKER_NAME."
@@ -119,6 +123,12 @@ jobs:
         run: |
           set -euo pipefail
           printf '%s' "$KENNY_RUNNER_REPORT_SECRET" | npx --yes wrangler@4 secret put KENNY_RUNNER_REPORT_SECRET --config /tmp/wrangler-staging.toml
+
+      - name: Configure one-time Android bootstrap secret
+        shell: bash
+        run: |
+          set -euo pipefail
+          printf '%s' "$DEVICE_BOOTSTRAP_SECRET" | npx --yes wrangler@4 secret put DEVICE_BOOTSTRAP_SECRET --config /tmp/wrangler-staging.toml
 
       - name: Resolve Cloudflare workers.dev subdomain
         id: subdomain
