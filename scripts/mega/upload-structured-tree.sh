@@ -23,7 +23,6 @@ cleanup() {
 }
 trap cleanup EXIT
 
-# Login is scoped to this ephemeral runner only.
 mega-login "$MEGA_EMAIL" "$MEGA_PASSWORD" >/dev/null
 mega-whoami >/dev/null
 
@@ -36,26 +35,42 @@ while IFS= read -r -d '' local_file; do
   verify_parent="$verify_dir/$(dirname "$rel")"
   mkdir -p "$verify_parent"
 
-  mega-mkdir -p "$remote_parent" >/dev/null
-  mega-put "$local_file" "$remote_file" >/dev/null
-  mega-ls "$remote_file" >/dev/null
+  # MEGAcmd returns exit code 54 when mega-mkdir targets an existing folder.
+  # Check first so repeated runs are safe and folders can grow incrementally.
+  if ! mega-ls "$remote_parent" >/dev/null 2>&1; then
+    mega-mkdir -p "$remote_parent" >/dev/null
+  fi
 
-  mega-get "$remote_file" "$verify_parent/" >/dev/null
   downloaded="$verify_parent/$(basename "$local_file")"
-  [[ -f "$downloaded" ]] || {
-    echo "::error::Missing downloaded verification file: $rel"
-    exit 1
-  }
+  if mega-ls "$remote_file" >/dev/null 2>&1; then
+    # Never overwrite an existing archive entry silently.
+    mega-get "$remote_file" "$verify_parent/" >/dev/null
+    source_hash="$(sha256sum "$local_file" | awk '{print $1}')"
+    remote_hash="$(sha256sum "$downloaded" | awk '{print $1}')"
+    [[ "$source_hash" == "$remote_hash" ]] || {
+      echo "::error::Remote file differs; refusing to overwrite: $rel"
+      exit 1
+    }
+    printf 'MEGA_FILE_ALREADY_VERIFIED=%s\n' "$rel"
+  else
+    mega-put "$local_file" "$remote_file" >/dev/null
+    mega-ls "$remote_file" >/dev/null
+    mega-get "$remote_file" "$verify_parent/" >/dev/null
+    [[ -f "$downloaded" ]] || {
+      echo "::error::Missing downloaded verification file: $rel"
+      exit 1
+    }
 
-  source_hash="$(sha256sum "$local_file" | awk '{print $1}')"
-  remote_hash="$(sha256sum "$downloaded" | awk '{print $1}')"
-  [[ "$source_hash" == "$remote_hash" ]] || {
-    echo "::error::SHA-256 mismatch for $rel"
-    exit 1
-  }
+    source_hash="$(sha256sum "$local_file" | awk '{print $1}')"
+    remote_hash="$(sha256sum "$downloaded" | awk '{print $1}')"
+    [[ "$source_hash" == "$remote_hash" ]] || {
+      echo "::error::SHA-256 mismatch for $rel"
+      exit 1
+    }
+    printf 'MEGA_FILE_VERIFIED=%s\n' "$rel"
+  fi
 
   count=$((count+1))
-  printf 'MEGA_FILE_VERIFIED=%s\n' "$rel"
 done < <(find "$MEGA_ARCHIVE_ROOT" -type f -print0 | LC_ALL=C sort -z)
 
 [[ "$count" -gt 0 ]] || { echo "::error::No files found to upload."; exit 1; }
