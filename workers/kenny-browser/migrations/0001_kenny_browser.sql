@@ -54,3 +54,10 @@ CREATE TABLE IF NOT EXISTS archives (
   created_at INTEGER NOT NULL DEFAULT (unixepoch())
 );
 CREATE INDEX IF NOT EXISTS idx_archives_task_verified ON archives(task_id, verified_at);
+
+-- One-time device enrollment gate. The raw bootstrap secret lives only as a Worker secret.
+CREATE TABLE IF NOT EXISTS bootstrap_state (
+  id INTEGER PRIMARY KEY CHECK (id = 1),
+  used_at INTEGER
+);
+INSERT OR IGNORE INTO bootstrap_state (id, used_at) VALUES (1, NULL);
