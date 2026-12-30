@@ -63,12 +63,23 @@ if [[ -n "${KENNY_REPORT_API_URL:-}" || -n "${KENNY_RUNNER_REPORT_SECRET:-}" ]];
     echo "::error::Both KENNY_REPORT_API_URL and KENNY_RUNNER_REPORT_SECRET must be configured together."
     exit 1
   }
-  curl --fail --silent --show-error \
+  relay_http_code="$(curl --silent --show-error \
     --request POST "$KENNY_REPORT_API_URL/v1/runner/reports" \
     --header "Authorization: Bearer $KENNY_RUNNER_REPORT_SECRET" \
     --header "Content-Type: application/json" \
     --data-binary "@$report_file" \
-    --output "$verify_dir/relay-response.json"
+    --output "$verify_dir/relay-response.json" \
+    --write-out '%{http_code}')"
+  if [[ "$relay_http_code" != "201" ]]; then
+    echo "::error::Cloudflare report relay returned HTTP $relay_http_code."
+    if jq -e 'type == "object" and has("error")' "$verify_dir/relay-response.json" >/dev/null 2>&1; then
+      relay_error="$(jq -r '.error' "$verify_dir/relay-response.json")"
+      echo "::error::Cloudflare relay error code: $relay_error"
+    else
+      echo "::error::Cloudflare relay response was not a recognized JSON error."
+    fi
+    exit 1
+  fi
   jq -e '.ok == true and .stored == true' "$verify_dir/relay-response.json" >/dev/null
   echo "CLOUDFLARE_REPORT_RELAY=verified"
 else
