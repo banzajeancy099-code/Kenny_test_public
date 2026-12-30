@@ -95,7 +95,7 @@ export default {
       }
 
       if (url.pathname === "/v1/mobile/reports" && request.method === "GET") {
-        requireCapability(auth.device, "reports:read");
+        requireCapability(auth.device, "archives:read");
         return listRows(env.DB, `
           SELECT report_id, workflow_name, run_id, run_attempt, status, mega_root,
                  file_count, report_json, created_at
