@@ -101,7 +101,7 @@ jobs:
           database_id = "$D1_DATABASE_ID"
           EOF
           if [[ -n "$KENNY_OWNER_ID" ]]; then
-            printf '\\n[vars]\\nKENNY_OWNER_ID = "%s"\\n' "$KENNY_OWNER_ID" >> /tmp/wrangler-staging.toml
+            printf '\n[vars]\nKENNY_OWNER_ID = "%s"\n' "$KENNY_OWNER_ID" >> /tmp/wrangler-staging.toml
           fi
 
       - name: Deploy staging Worker
