@@ -63,6 +63,28 @@ if [[ -n "${KENNY_REPORT_API_URL:-}" || -n "${KENNY_RUNNER_REPORT_SECRET:-}" ]];
     echo "::error::Both KENNY_REPORT_API_URL and KENNY_RUNNER_REPORT_SECRET must be configured together."
     exit 1
   }
+
+  # Mirror the Worker catalogue validation locally and identify bad rows
+  # without printing credentials or the complete report.
+  invalid_entries="$(jq -r '
+    .archiveFiles | to_entries[] |
+    [
+      (if (.value.leagueKey|type) != "string" or (.value.leagueKey|length) == 0 then "leagueKey" else empty end),
+      (if (.value.season|type) != "string" or (.value.season|length) == 0 then "season" else empty end),
+      (if (.value.category|type) != "string" or (.value.category|length) == 0 then "category" else empty end),
+      (if (.value.fileName|type) != "string" or (.value.fileName|length) == 0 then "fileName" else empty end),
+      (if (.value.megaObjectRef|type) != "string" or ((.value.megaObjectRef|startswith("/Kenny-Archives/"))|not) or (.value.megaObjectRef|contains("..")) then "megaObjectRef" else empty end),
+      (if (.value.sizeBytes|type) != "number" or .value.sizeBytes < 0 or (.value.sizeBytes|floor) != .value.sizeBytes then "sizeBytes" else empty end),
+      (if (.value.sha256|type) != "string" or (.value.sha256|test("^[a-fA-F0-9]{64}$")|not) then "sha256" else empty end)
+    ] as $bad | select($bad|length > 0) |
+    "archiveFiles[\\(.key)] invalid fields: \\($bad|join(","))"
+  ' "$report_file")"
+  if [[ -n "$invalid_entries" ]]; then
+    echo "::error::Local catalogue validation found invalid entries:"
+    while IFS= read -r invalid_line; do echo "::error::$invalid_line"; done <<< "$invalid_entries"
+    exit 1
+  fi
+
   relay_http_code="$(curl --silent --show-error \
     --request POST "$KENNY_REPORT_API_URL/v1/runner/reports" \
     --header "Authorization: Bearer $KENNY_RUNNER_REPORT_SECRET" \
