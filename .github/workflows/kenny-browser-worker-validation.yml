@@ -1,0 +1,49 @@
+name: Kenny Browser Worker validation
+
+on:
+  push:
+    branches:
+      - main
+      - feature/mega-session-integration
+    paths:
+      - "workers/kenny-browser/**"
+      - ".github/workflows/kenny-browser-worker-validation.yml"
+  pull_request:
+    paths:
+      - "workers/kenny-browser/**"
+      - ".github/workflows/kenny-browser-worker-validation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-worker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check Worker JavaScript syntax
+        run: node --check workers/kenny-browser/src/index.js
+      - name: Ensure legacy Bzzoiro integration is absent
+        run: |
+          if grep -niE 'BZZOIRO|bzzoiro\.com|fetchBzzoiro|/scores/|/odds/' workers/kenny-browser/src/index.js; then
+            echo "Legacy Bzzoiro integration found in Kenny Browser Worker."
+            exit 1
+          fi
+          echo "No Bzzoiro integration found."
+      - name: Check D1 migration and one-time bootstrap gate
+        run: |
+          test -s workers/kenny-browser/migrations/0001_kenny_browser.sql
+          grep -q "CREATE TABLE IF NOT EXISTS bootstrap_state" workers/kenny-browser/migrations/0001_kenny_browser.sql
+          grep -q '"/v1/admin/bootstrap-device"' workers/kenny-browser/src/index.js
+          grep -q "bootstrap_already_used" workers/kenny-browser/src/index.js
+      - name: Check D1 workflow never deploys the Worker
+        run: |
+          test -s .github/workflows/kenny-browser-d1-provision.yml
+          if grep -niE 'wrangler.*deploy|workers/scripts/kenny-web' .github/workflows/kenny-browser-d1-provision.yml; then
+            echo "D1 provisioning workflow must not deploy or replace the production Worker."
+            exit 1
+          fi
