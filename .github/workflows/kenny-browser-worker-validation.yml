@@ -8,6 +8,7 @@ on:
     paths:
       - "workers/kenny-browser/**"
       - ".github/workflows/kenny-browser-worker-validation.yml"
+      - ".github/workflows/kenny-browser-staging-deploy.yml"
       - ".github/workflows/kenny-browser-d1-provision.yml"
   pull_request:
     paths:
@@ -41,6 +42,10 @@ jobs:
           grep -q "CREATE TABLE IF NOT EXISTS bootstrap_state" workers/kenny-browser/migrations/0001_kenny_browser.sql
           grep -q '"/v1/admin/bootstrap-device"' workers/kenny-browser/src/index.js
           grep -q "bootstrap_already_used" workers/kenny-browser/src/index.js
+          grep -q 'name = "kenny-browser-api"' workers/kenny-browser/wrangler.toml
+          grep -q 'database_name = "kenny-browser-prod"' workers/kenny-browser/wrangler.toml
+          grep -q 'wrangler@4 deploy --config wrangler.toml' .github/workflows/kenny-browser-staging-deploy.yml
+          if grep -q 'kenny-web' .github/workflows/kenny-browser-staging-deploy.yml; then echo "Staging workflow must not target production Worker."; exit 1; fi
       - name: Check D1 workflow never deploys the Worker
         run: |
           test -s .github/workflows/kenny-browser-d1-provision.yml
