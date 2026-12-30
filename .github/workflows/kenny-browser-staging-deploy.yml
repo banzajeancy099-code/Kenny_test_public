@@ -1,0 +1,56 @@
+name: Deploy Kenny Browser staging Worker
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy-staging:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_ACCOUNT_ID: 8a5d537fa4a300cb8b178532854c84ef
+      CLOUDFLARE_API_KEY: ${{ secrets.CLOUDFLARE_API_KEY }}
+      CLOUDFLARE_EMAIL: ${{ secrets.CLOUDFLARE_EMAIL }}
+      DEVICE_BOOTSTRAP_SECRET: ${{ secrets.KENNY_DEVICE_BOOTSTRAP_SECRET }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check required credentials and configuration
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "$CLOUDFLARE_API_KEY" || { echo "Missing CLOUDFLARE_API_KEY repository secret."; exit 1; }
+          test -n "$CLOUDFLARE_EMAIL" || { echo "Missing CLOUDFLARE_EMAIL repository secret."; exit 1; }
+          test -n "$DEVICE_BOOTSTRAP_SECRET" || { echo "Add KENNY_DEVICE_BOOTSTRAP_SECRET in GitHub Actions secrets before deploying."; exit 1; }
+          test "${#DEVICE_BOOTSTRAP_SECRET}" -ge 40 || { echo "Bootstrap secret must contain at least 40 characters."; exit 1; }
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Deploy isolated staging Worker with D1 binding
+        working-directory: workers/kenny-browser
+        run: |
+          set -euo pipefail
+          npx --yes wrangler@4 deploy --config wrangler.toml
+
+      - name: Configure one-time bootstrap secret
+        working-directory: workers/kenny-browser
+        shell: bash
+        run: |
+          set -euo pipefail
+          printf '%s' "$DEVICE_BOOTSTRAP_SECRET" | npx --yes wrangler@4 secret put DEVICE_BOOTSTRAP_SECRET --config wrangler.toml
+
+      - name: Smoke-test staging endpoints
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="https://kenny-browser-api.${CLOUDFLARE_ACCOUNT_SUBDOMAIN:-workers.dev}"
+          # Resolve the canonical workers.dev URL from the deployment output in a later step if account routing differs.
+          health="$(curl --fail-with-body --silent --show-error "$base/health")"
+          echo "$health" | jq -e '.ok == true and .service == "kenny-browser-api"' >/dev/null
+          status="$(curl --silent --output /tmp/unauthorized.json --write-out '%{http_code}' "$base/v1/mobile/dashboard")"
+          test "$status" = "401"
+          echo "Staging health is OK; protected dashboard correctly rejects anonymous access."
