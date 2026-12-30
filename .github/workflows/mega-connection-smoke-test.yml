@@ -1,0 +1,77 @@
+name: MEGA Connection Smoke Test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mega-connection-smoke-test
+  cancel-in-progress: false
+
+jobs:
+  mega-smoke-test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      MEGA_EMAIL: ${{ secrets.MEGA_EMAIL }}
+      MEGA_PASSWORD: ${{ secrets.MEGA_PASSWORD }}
+      MEGA_TEST_DIR: /Kenny-Archives/Connection-Test
+    steps:
+      - name: Validate required secrets without displaying them
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -z "${MEGA_EMAIL:-}" || -z "${MEGA_PASSWORD:-}" ]]; then
+            echo "::error::MEGA_EMAIL or MEGA_PASSWORD is missing."
+            exit 1
+          fi
+
+      - name: Install official MEGAcmd package
+        shell: bash
+        run: |
+          set -euo pipefail
+          package="megacmd-xUbuntu_24.04_amd64.deb"
+          url="https://mega.nz/linux/repo/xUbuntu_24.04/amd64/$package"
+          curl --fail --silent --show-error --location "$url" --output "/tmp/$package"
+          sudo apt-get update
+          sudo apt-get install --yes "/tmp/$package"
+          command -v mega-login
+          command -v mega-put
+          command -v mega-ls
+
+      - name: Authenticate and verify account access
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Do not enable shell tracing: credentials must never enter the log.
+          mega-login "$MEGA_EMAIL" "$MEGA_PASSWORD" >/dev/null
+          mega-whoami >/dev/null
+          echo "MEGA authentication succeeded."
+
+      - name: Upload and verify a harmless test file
+        shell: bash
+        run: |
+          set -euo pipefail
+          test_file="$(mktemp)"
+          trap 'rm -f "$test_file"; mega-logout >/dev/null 2>&1 || true' EXIT
+          printf 'Kenny Browser MEGA connectivity test.\n' > "$test_file"
+
+          if ! mega-ls "$MEGA_TEST_DIR" >/dev/null 2>&1; then
+            if ! mega-ls "/Kenny-Archives" >/dev/null 2>&1; then
+              mega-mkdir "/Kenny-Archives" >/dev/null
+            fi
+            mega-mkdir "$MEGA_TEST_DIR" >/dev/null
+          fi
+
+          mega-put "$test_file" "$MEGA_TEST_DIR/" >/dev/null
+          mega-ls "$MEGA_TEST_DIR"
+          echo "MEGA upload completed. The small test file is retained in the test folder."
+
+      - name: Report test boundary
+        if: always()
+        run: |
+          echo "This was a one-time GitHub-hosted runner test."
+          echo "No MEGA session or credentials were uploaded as artifacts."
+          echo "No production Worker, D1 database, or Android app was modified."
