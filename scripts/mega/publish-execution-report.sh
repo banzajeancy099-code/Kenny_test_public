@@ -21,7 +21,7 @@ index_file="${catalogue}/001_INDEX_ET_SHA256.txt"
 [[ -d "$catalogue" ]] || { echo "::error::Archive catalogue folder missing."; exit 1; }
 [[ -f "$index_file" ]] || { echo "::error::Archive checksum index missing."; exit 1; }
 
-file_count="$(find "$MEGA_ARCHIVE_ROOT" -type f | wc -l | tr -d ' ')"
+file_count="$(wc -l < "$MEGA_UPLOAD_MANIFEST" | tr -d ' ')"
 index_sha="$(sha256sum "$index_file" | awk '{print $1}')"
 created_utc="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
 
@@ -37,7 +37,8 @@ jq -n \
   --argjson runId "$run_id" \
   --argjson runAttempt "$run_attempt" \
   --argjson fileCount "$file_count" \
-  '{reportId:$reportId,workflowName:$workflowName,profile:$profile,commit:$commit,status:$status,megaRoot:$megaRoot,runId:$runId,runAttempt:$runAttempt,fileCount:$fileCount,createdUtc:$createdUtc,indexSha256:$indexSha256,verification:"MEGA_FILES_SHA256_VERIFIED"}' \
+  --slurpfile archiveFiles "$MEGA_UPLOAD_MANIFEST" \
+  '{reportId:$reportId,workflowName:$workflowName,profile:$profile,commit:$commit,status:$status,megaRoot:$megaRoot,runId:$runId,runAttempt:$runAttempt,fileCount:$fileCount,createdUtc:$createdUtc,indexSha256:$indexSha256,verification:"MEGA_FILES_SHA256_VERIFIED",archiveFiles:$archiveFiles}' \
   > "$report_file"
 
 report_hash="$(sha256sum "$report_file" | awk '{print $1}')"
