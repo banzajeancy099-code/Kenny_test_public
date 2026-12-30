@@ -208,9 +208,25 @@ class DashboardActivity : Activity() {
         remoteError?.let { notice("Erreur de synchronisation", it) }
         val visible = remoteRows.filter { states == null || it.state in states }
         if (remoteError == null && !remoteLoading && visible.isEmpty()) notice("Aucun élément", emptyMessage)
-        visible.forEach { item ->
-            val detail = listOf(item.state, item.detail).filter { it.isNotBlank() }.joinToString(" • ")
-            notice(item.title, detail.ifBlank { "Aucun détail supplémentaire." })
+        if (route == "/v1/mobile/archives") {
+            visible.groupBy { it.leagueKey.ifBlank { "AUTRES" } }.toSortedMap().forEach { (league, leagueRows) ->
+                addSectionTitle(league.replace('_', ' '), "Championnat • ${leagueRows.size} fichier(s)")
+                leagueRows.groupBy { it.season.ifBlank { "SAISON NON PRÉCISÉE" } }.toSortedMap().forEach { (season, seasonRows) ->
+                    notice("Saison $season", "${seasonRows.size} fichier(s) archivés")
+                    seasonRows.groupBy { it.category.ifBlank { "AUTRES" } }.toSortedMap().forEach { (category, categoryRows) ->
+                        notice(category.replace('_', ' '), "${categoryRows.size} fichier(s)")
+                        categoryRows.forEach { item ->
+                            val detail = listOf(item.title, item.detail).filter { it.isNotBlank() }.joinToString(" • ")
+                            notice(item.title, detail.ifBlank { "Fichier vérifié sur MEGA." })
+                        }
+                    }
+                }
+            }
+        } else {
+            visible.forEach { item ->
+                val detail = listOf(item.state, item.detail).filter { it.isNotBlank() }.joinToString(" • ")
+                notice(item.title, detail.ifBlank { "Aucun détail supplémentaire." })
+            }
         }
         actionCard("Actualiser", "Recharger les données depuis Cloudflare", "↻", enabled = !remoteLoading) {
             remoteLoadedSection = null
