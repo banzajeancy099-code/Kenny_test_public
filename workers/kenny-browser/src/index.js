@@ -1,0 +1,147 @@
+/**
+ * Kenny Browser control-plane API.
+ * Replaces the legacy Bzzoiro sports proxy. No Bzzoiro endpoints or credentials.
+ *
+ * Required Cloudflare binding:
+ *   DB: D1 database containing migrations/0001_kenny_browser.sql
+ * Optional variable:
+ *   ALLOWED_ORIGINS: comma-separated exact HTTPS origins for the Android/Web clients.
+ *
+ * Device tokens are opaque, short-lived bearer tokens. Store only SHA-256 hashes in D1.
+ * MEGA transfers run from the trusted task runner; this Worker stores metadata only.
+ */
+
+const JSON_HEADERS = { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" };
+const MAX_PAGE_SIZE = 100;
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    const origin = request.headers.get("Origin") || "";
+    const cors = corsHeaders(origin, env.ALLOWED_ORIGINS || "");
+
+    if (request.method === "OPTIONS") {
+      if (!cors["Access-Control-Allow-Origin"]) return new Response(null, { status: 403 });
+      return new Response(null, { status: 204, headers: cors });
+    }
+
+    try {
+      if (url.pathname === "/health" && request.method === "GET") {
+        return json({ ok: true, service: "kenny-browser-api", version: 1 }, 200, cors);
+      }
+
+      if (!url.pathname.startsWith("/v1/")) {
+        return json({ ok: false, error: "route_not_found" }, 404, cors);
+      }
+      if (!env.DB) return json({ ok: false, error: "service_not_configured" }, 503, cors);
+
+      const auth = await authenticate(request, env.DB);
+      if (!auth.ok) return json({ ok: false, error: auth.error }, auth.status, cors);
+
+      if (url.pathname === "/v1/mobile/dashboard" && request.method === "GET") {
+        requireCapability(auth.device, "dashboard:read");
+        const row = await env.DB.prepare(`
+          SELECT
+            (SELECT COUNT(*) FROM archives a JOIN tasks t ON t.id=a.task_id WHERE t.owner_id=? AND a.verified_at IS NOT NULL) AS archiveCount,
+            (SELECT COUNT(*) FROM tasks WHERE owner_id=? AND state IN ('RUNNER_STARTING','RESTORING_PROFILE','RUNNING','WAITING_NETWORK','PAUSED_FOR_CAPTCHA','WAITING_FOR_USER','RESUMING','UPLOADING_TO_MEGA','VERIFYING_MEGA')) AS runningCount,
+            (SELECT COUNT(*) FROM tasks WHERE owner_id=? AND state IN ('QUEUED','DISPATCHING','RETRY_WAIT')) AS queuedCount,
+            (SELECT COUNT(*) FROM tasks WHERE owner_id=? AND state='FAILED') AS failedCount,
+            (SELECT COUNT(*) FROM interventions i JOIN tasks t ON t.id=i.task_id WHERE t.owner_id=? AND i.state='PENDING' AND i.expires_at > unixepoch()) AS pendingCaptchaCount
+        `).bind(auth.device.owner_id, auth.device.owner_id, auth.device.owner_id, auth.device.owner_id, auth.device.owner_id).first();
+
+        const data = {
+          archiveCount: Number(row?.archiveCount ?? 0),
+          runningCount: Number(row?.runningCount ?? 0),
+          queuedCount: Number(row?.queuedCount ?? 0),
+          failedCount: Number(row?.failedCount ?? 0),
+          pendingCaptchaCount: Number(row?.pendingCaptchaCount ?? 0)
+        };
+        return json({ ok: true, data }, 200, cors);
+      }
+
+      if (url.pathname === "/v1/mobile/tasks" && request.method === "GET") {
+        requireCapability(auth.device, "tasks:read");
+        return listRows(env.DB, `
+          SELECT id, state, site_origin, created_at, updated_at, safe_error_code
+          FROM tasks WHERE owner_id=? ORDER BY created_at DESC, id DESC LIMIT ?
+        `, auth.device.owner_id, url, cors);
+      }
+
+      if (url.pathname === "/v1/mobile/interventions" && request.method === "GET") {
+        requireCapability(auth.device, "interventions:read");
+        return listRows(env.DB, `
+          SELECT i.id, i.task_id, i.state, i.created_at, i.expires_at, i.site_origin,
+                 i.safe_page_title, i.browser_live
+          FROM interventions i JOIN tasks t ON t.id=i.task_id
+          WHERE t.owner_id=? ORDER BY i.created_at DESC, i.id DESC LIMIT ?
+        `, auth.device.owner_id, url, cors);
+      }
+
+      if (url.pathname === "/v1/mobile/archives" && request.method === "GET") {
+        requireCapability(auth.device, "archives:read");
+        return listRows(env.DB, `
+          SELECT a.id, a.task_id, a.file_name, a.size_bytes, a.sha256, a.verified_at, a.created_at
+          FROM archives a JOIN tasks t ON t.id=a.task_id
+          WHERE t.owner_id=? ORDER BY a.created_at DESC, a.id DESC LIMIT ?
+        `, auth.device.owner_id, url, cors);
+      }
+
+      return json({ ok: false, error: "route_not_found" }, 404, cors);
+    } catch (error) {
+      if (error instanceof ApiError) return json({ ok: false, error: error.code }, error.status, cors);
+      return json({ ok: false, error: "internal_error" }, 500, cors);
+    }
+  }
+};
+
+async function authenticate(request, db) {
+  const header = request.headers.get("Authorization") || "";
+  const match = /^Bearer ([A-Za-z0-9._~-]{24,512})$/.exec(header);
+  if (!match) return { ok: false, status: 401, error: "device_authorization_required" };
+
+  const tokenHash = await sha256Hex(match[1]);
+  const device = await db.prepare(`
+    SELECT device_id, owner_id, expires_at, revoked_at, capabilities_json
+    FROM device_tokens WHERE token_hash=?
+  `).bind(tokenHash).first();
+
+  if (!device || device.revoked_at || Number(device.expires_at) <= Math.floor(Date.now() / 1000)) {
+    return { ok: false, status: 401, error: "device_token_invalid_or_expired" };
+  }
+  return { ok: true, device };
+}
+
+function requireCapability(device, capability) {
+  let capabilities = [];
+  try { capabilities = JSON.parse(device.capabilities_json || "[]"); } catch {}
+  if (!Array.isArray(capabilities) || !capabilities.includes(capability)) {
+    throw new ApiError(403, "device_capability_required");
+  }
+}
+
+async function listRows(db, sql, ownerId, url, cors) {
+  const rawLimit = Number(url.searchParams.get("limit") || 50);
+  const limit = Number.isInteger(rawLimit) ? Math.max(1, Math.min(MAX_PAGE_SIZE, rawLimit)) : 50;
+  const result = await db.prepare(sql).bind(ownerId, limit).all();
+  return json({ ok: true, data: result.results || [] }, 200, cors);
+}
+
+function corsHeaders(origin, configured) {
+  const allowed = configured.split(",").map(v => v.trim()).filter(Boolean);
+  const headers = { "Vary": "Origin", "Access-Control-Allow-Methods": "GET, OPTIONS", "Access-Control-Allow-Headers": "Authorization, Content-Type", "Access-Control-Max-Age": "600" };
+  if (origin && allowed.includes(origin)) headers["Access-Control-Allow-Origin"] = origin;
+  return headers;
+}
+
+function json(body, status = 200, extraHeaders = {}) {
+  return new Response(JSON.stringify(body), { status, headers: { ...JSON_HEADERS, ...extraHeaders } });
+}
+
+async function sha256Hex(value) {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value));
+  return [...new Uint8Array(digest)].map(b => b.toString(16).padStart(2, "0")).join("");
+}
+
+class ApiError extends Error {
+  constructor(status, code) { super(code); this.status = status; this.code = code; }
+}
