@@ -5,7 +5,6 @@ on:
 
 permissions:
   contents: read
-  actions: write
 
 jobs:
   provision-d1:
@@ -34,21 +33,22 @@ jobs:
           fi
           test -n "$db_id"
           echo "D1_DATABASE_ID=$db_id" >> "$GITHUB_ENV"
+          echo "database_id=$db_id" >> "$GITHUB_OUTPUT"
           echo "D1 database is ready (ID: $db_id)."
 
-      - name: Save D1 database ID as a GitHub Actions variable
+      - name: Publish database reference in workflow summary
         env:
-          GH_TOKEN: ${{ github.token }}
-        shell: bash
+          D1_DATABASE_ID: ${{ env.D1_DATABASE_ID }}
         run: |
-          set -euo pipefail
-          endpoint="/repos/$GITHUB_REPOSITORY/actions/variables/KENNY_BROWSER_D1_DATABASE_ID"
-          if gh api "$endpoint" >/dev/null 2>&1; then
-            gh api --method PATCH "$endpoint" -f value="$D1_DATABASE_ID" >/dev/null
-          else
-            gh api --method POST "/repos/$GITHUB_REPOSITORY/actions/variables" -f name="KENNY_BROWSER_D1_DATABASE_ID" -f value="$D1_DATABASE_ID" >/dev/null
-          fi
-          echo "Repository variable saved."
+          {
+            echo "## Kenny Browser D1 database"
+            echo ""
+            echo "- Name: `kenny-browser-prod`"
+            echo "- Database ID: `$D1_DATABASE_ID`"
+            echo ""
+            echo "This identifier is not a secret. It is shown here for the later Worker binding configuration."
+            echo "No GitHub repository variable is written by this workflow."
+          } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Apply idempotent D1 schema migration through Cloudflare API
         env:
