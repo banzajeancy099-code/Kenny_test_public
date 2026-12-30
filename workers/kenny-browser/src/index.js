@@ -27,7 +27,7 @@ export default {
 
     try {
       if (url.pathname === "/health" && request.method === "GET") {
-        return json({ ok: true, service: "kenny-browser-api", version: 1 }, 200, cors);
+        return json({ ok: true, service: env.KENNY_SERVICE_NAME || "kenny-browser-api", version: 1 }, 200, cors);
       }
 
       if (!url.pathname.startsWith("/v1/")) {
