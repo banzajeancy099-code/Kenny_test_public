@@ -57,12 +57,17 @@ internal object DashboardApi {
                     }
                     val root = JSONObject(body)
                     val data = if (root.has("data")) root.getJSONObject("data") else root
+                    val required = listOf("archiveCount", "runningCount", "queuedCount", "failedCount", "pendingCaptchaCount")
+                    required.forEach { key ->
+                        require(data.has(key) && !data.isNull(key)) { "Réponse API incomplète : champ $key absent." }
+                        require(data.getInt(key) >= 0) { "Valeur API invalide : $key." }
+                    }
                     Snapshot(
-                        archiveCount = data.optInt("archiveCount", 0),
-                        runningCount = data.optInt("runningCount", 0),
-                        queuedCount = data.optInt("queuedCount", 0),
-                        failedCount = data.optInt("failedCount", 0),
-                        pendingCaptchaCount = data.optInt("pendingCaptchaCount", 0)
+                        archiveCount = data.getInt("archiveCount"),
+                        runningCount = data.getInt("runningCount"),
+                        queuedCount = data.getInt("queuedCount"),
+                        failedCount = data.getInt("failedCount"),
+                        pendingCaptchaCount = data.getInt("pendingCaptchaCount")
                     )
                 } finally {
                     connection.disconnect()
