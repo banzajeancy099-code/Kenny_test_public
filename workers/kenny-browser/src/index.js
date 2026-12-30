@@ -169,16 +169,20 @@ async function bootstrapDevice(request, env, cors) {
   const expiresAt = Math.floor(Date.now() / 1000) + 30 * 24 * 60 * 60;
   const capabilities = ["dashboard:read", "tasks:read", "interventions:read", "archives:read"];
 
-  // Claim the one-time bootstrap slot before issuing any credential.
-  const claim = await env.DB.prepare(
-    "UPDATE bootstrap_state SET used_at=unixepoch() WHERE id=1 AND used_at IS NULL RETURNING id"
-  ).first();
-  if (!claim) return json({ ok: false, error: "bootstrap_already_used" }, 409, cors);
-
-  await env.DB.prepare(`
-    INSERT INTO device_tokens (device_id, owner_id, token_hash, expires_at, capabilities_json)
-    VALUES (?, ?, ?, ?, ?)
-  `).bind(deviceId, env.KENNY_OWNER_ID, tokenHash, expiresAt, JSON.stringify(capabilities)).run();
+  // D1 batch is transactional: only one request can claim the one-time slot and insert a token.
+  const results = await env.DB.batch([
+    env.DB.prepare(`
+      INSERT INTO device_tokens (device_id, owner_id, token_hash, expires_at, capabilities_json)
+      SELECT ?, ?, ?, ?, ?
+      WHERE EXISTS (SELECT 1 FROM bootstrap_state WHERE id=1 AND used_at IS NULL)
+    `).bind(deviceId, env.KENNY_OWNER_ID, tokenHash, expiresAt, JSON.stringify(capabilities)),
+    env.DB.prepare(
+      "UPDATE bootstrap_state SET used_at=unixepoch() WHERE id=1 AND used_at IS NULL"
+    )
+  ]);
+  if (Number(results?.[0]?.meta?.changes || 0) !== 1 || Number(results?.[1]?.meta?.changes || 0) !== 1) {
+    return json({ ok: false, error: "bootstrap_already_used" }, 409, cors);
+  }
 
   // The raw token is returned once and is never written to storage or logs.
   return json({
