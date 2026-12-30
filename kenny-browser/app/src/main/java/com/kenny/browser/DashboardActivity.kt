@@ -10,6 +10,7 @@ import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
+import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
@@ -32,6 +33,12 @@ class DashboardActivity : Activity() {
     private lateinit var content: LinearLayout
     private lateinit var sectionLabel: TextView
     private var currentSection = Section.HOME
+    private var apiBaseUrl = ""
+    private var apiToken = "" // Short-lived token: memory only.
+    private var apiStatus = "API non configurée"
+    private var apiBusy = false
+    private var apiError: String? = null
+    private var apiSnapshot: DashboardApi.Snapshot? = null
 
     private enum class Section(val label: String) {
         HOME("Accueil"), ARCHIVES("Archives MEGA"), RUNNING("En cours"),
@@ -43,6 +50,8 @@ class DashboardActivity : Activity() {
         currentSection = savedInstanceState?.getString("section")?.let {
             runCatching { Section.valueOf(it) }.getOrNull()
         } ?: Section.HOME
+        apiBaseUrl = getSharedPreferences("kenny_control", MODE_PRIVATE).getString("cloudflare_base_url", "").orEmpty()
+        apiStatus = if (apiBaseUrl.isBlank()) "API non configurée" else "Autorisation requise"
         render()
     }
 
@@ -71,7 +80,7 @@ class DashboardActivity : Activity() {
         brandStack.addView(brand)
         brandStack.addView(subtitle)
         brandRow.addView(brandStack, LinearLayout.LayoutParams(0, -2, 1f))
-        val connection = text("●  Hors ligne API", 11f, Color.rgb(255, 194, 112), true).apply {
+        val connection = text("●  $apiStatus", 11f, if (apiStatus == "Connecté") Color.rgb(130, 230, 170) else Color.rgb(255, 194, 112), true).apply {
             setPadding(dp(10), dp(7), dp(10), dp(7))
             background = rounded(panelAlt, 18)
         }
@@ -145,14 +154,19 @@ class DashboardActivity : Activity() {
         val grid = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         val first = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
         val second = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
-        first.addView(statCard("Archives MEGA", "—", "Stockage", "▣"), weighted())
-        first.addView(statCard("En cours", "—", "Tâches actives", "◷"), weighted())
-        second.addView(statCard("En attente", "—", "File de tâches", "Ⅱ"), weighted())
-        second.addView(statCard("Échecs", "—", "À examiner", "!"), weighted())
+        val counts = apiSnapshot
+        first.addView(statCard("Archives MEGA", counts?.archiveCount?.toString() ?: "—", "Stockage", "▣"), weighted())
+        first.addView(statCard("En cours", counts?.runningCount?.toString() ?: "—", "Tâches actives", "◷"), weighted())
+        second.addView(statCard("En attente", counts?.queuedCount?.toString() ?: "—", "File de tâches", "Ⅱ"), weighted())
+        second.addView(statCard("Échecs", counts?.failedCount?.toString() ?: "—", "À examiner", "!"), weighted())
         grid.addView(first)
         grid.addView(second)
         content.addView(grid)
 
+        addSectionTitle("Connexion Cloudflare", "Les compteurs viennent du Worker sécurisé.")
+        actionCard("Configurer Cloudflare", "Adresse HTTPS et jeton temporaire", "⚙") { configureCloudflare() }
+        actionCard("Actualiser les données", "Lire les compteurs réels", "↻", enabled = !apiBusy && apiBaseUrl.isNotBlank() && apiToken.isNotBlank()) { refreshCloudflare() }
+        apiError?.let { notice("Erreur de connexion", it) }
         addSectionTitle("Accès rapide", "Ouvre directement une rubrique.")
         actionCard("Archives MEGA", "Parcourir les fichiers et les pages archivées", "›") { go(Section.ARCHIVES) }
         actionCard("Tâches en cours", "Suivre les navigations et téléchargements actifs", "›") { go(Section.RUNNING) }
@@ -191,7 +205,10 @@ class DashboardActivity : Activity() {
 
     private fun settings() {
         addSectionTitle("Connexions et préférences", "Les secrets ne sont jamais stockés dans l'application.")
-        settingRow("Cloudflare", "API non configurée")
+        settingRow("Cloudflare", apiStatus)
+        actionCard("Configurer Cloudflare", "Adresse HTTPS du Worker et jeton temporaire", "›") { configureCloudflare() }
+        actionCard("Actualiser", "Lire /v1/mobile/dashboard", "↻", enabled = !apiBusy && apiBaseUrl.isNotBlank() && apiToken.isNotBlank()) { refreshCloudflare() }
+        apiError?.let { notice("Dernière erreur", it) }
         settingRow("MEGA", "Connexion serveur non configurée")
         settingRow("GitHub Actions", "Runner non connecté")
         settingRow("Notifications", if (android.os.Build.VERSION.SDK_INT < 33 ||
