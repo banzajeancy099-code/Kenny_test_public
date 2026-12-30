@@ -1,6 +1,6 @@
 /**
  * Kenny Browser control-plane API.
- * Replaces the legacy Bzzoiro sports proxy. No Bzzoiro endpoints or credentials.
+ * Dedicated Kenny Browser control plane; no third-party sports proxy dependency.
  *
  * Required Cloudflare binding:
  *   DB: D1 database containing migrations/0001_kenny_browser.sql
