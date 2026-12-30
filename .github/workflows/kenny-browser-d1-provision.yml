@@ -1,0 +1,73 @@
+name: Provision Kenny Browser D1 (no Worker deployment)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  provision-d1:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_ACCOUNT_ID: 8a5d537fa4a300cb8b178532854c84ef
+      D1_DATABASE_NAME: kenny-browser-prod
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Resolve or create D1 database
+        id: d1
+        env:
+          CLOUDFLARE_API_KEY: ${{ secrets.CLOUDFLARE_API_KEY }}
+          CLOUDFLARE_EMAIL: ${{ secrets.CLOUDFLARE_EMAIL }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          auth=(-H "X-Auth-Email: $CLOUDFLARE_EMAIL" -H "X-Auth-Key: $CLOUDFLARE_API_KEY" -H "Content-Type: application/json")
+          list="$(curl --fail-with-body --silent --show-error "${auth[@]}" "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/d1/database")"
+          db_id="$(jq -r --arg name "$D1_DATABASE_NAME" '.result[]? | select(.name == $name) | .uuid' <<<"$list" | head -n1)"
+          if [[ -z "$db_id" || "$db_id" == "null" ]]; then
+            created="$(curl --fail-with-body --silent --show-error -X POST "${auth[@]}" "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/d1/database" --data "$(jq -nc --arg name "$D1_DATABASE_NAME" '{name:$name}')")"
+            jq -e '.success == true' <<<"$created" >/dev/null
+            db_id="$(jq -r '.result.uuid' <<<"$created")"
+          fi
+          test -n "$db_id"
+          echo "D1_DATABASE_ID=$db_id" >> "$GITHUB_ENV"
+          echo "D1 database is ready (ID: $db_id)."
+
+      - name: Save D1 database ID as a GitHub Actions variable
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          endpoint="/repos/$GITHUB_REPOSITORY/actions/variables/KENNY_BROWSER_D1_DATABASE_ID"
+          if gh api "$endpoint" >/dev/null 2>&1; then
+            gh api --method PATCH "$endpoint" -f value="$D1_DATABASE_ID" >/dev/null
+          else
+            gh api --method POST "/repos/$GITHUB_REPOSITORY/actions/variables" -f name="KENNY_BROWSER_D1_DATABASE_ID" -f value="$D1_DATABASE_ID" >/dev/null
+          fi
+          echo "Repository variable saved."
+
+      - name: Apply idempotent D1 schema migration
+        env:
+          CLOUDFLARE_API_KEY: ${{ secrets.CLOUDFLARE_API_KEY }}
+          CLOUDFLARE_EMAIL: ${{ secrets.CLOUDFLARE_EMAIL }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat > /tmp/kenny-browser-wrangler.toml <<EOF
+          name = "kenny-browser-d1-migration"
+          main = "$GITHUB_WORKSPACE/workers/kenny-browser/src/index.js"
+          compatibility_date = "2026-12-30"
+
+          [[d1_databases]]
+          binding = "DB"
+          database_name = "$D1_DATABASE_NAME"
+          database_id = "$D1_DATABASE_ID"
+          EOF
+          npx --yes wrangler@4 d1 execute "$D1_DATABASE_NAME" --remote --file workers/kenny-browser/migrations/0001_kenny_browser.sql --config /tmp/kenny-browser-wrangler.toml
+
+      - name: Confirm production Worker was not deployed
+        run: echo "D1 provisioning only. No Worker upload, route change, or production deployment was performed."
