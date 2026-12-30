@@ -48,8 +48,17 @@ jobs:
         run: |
           set -euo pipefail
           base="https://kenny-browser-api.banzajeancy099.workers.dev"
-          health="$(curl --fail-with-body --silent --show-error "$base/health")"
-          echo "$health" | jq -e '.ok == true and .service == "kenny-browser-api"' >/dev/null
-          status="$(curl --silent --output /tmp/unauthorized.json --write-out '%{http_code}' "$base/v1/mobile/dashboard")"
+          health_status="$(curl --silent --show-error --output /tmp/health.json --write-out '%{http_code}' "$base/health")"
+          echo "Health HTTP status: $health_status"
+          echo "Health response:"
+          cat /tmp/health.json
+          if [[ "$health_status" != "200" ]]; then
+            echo "Health endpoint did not return HTTP 200. Check the workers.dev hostname and Worker availability."
+            exit 1
+          fi
+          jq -e '.ok == true and .service == "kenny-browser-api"' /tmp/health.json >/dev/null
+          status="$(curl --silent --show-error --output /tmp/unauthorized.json --write-out '%{http_code}' "$base/v1/mobile/dashboard")"
+          echo "Anonymous dashboard HTTP status: $status"
+          cat /tmp/unauthorized.json
           test "$status" = "401"
           echo "Staging health is OK; protected dashboard correctly rejects anonymous access."
