@@ -216,6 +216,81 @@ class DashboardActivity : Activity() {
         notice("Sécurité", "Les identifiants MEGA, cookies et profils de navigateur resteront côté serveur ou dans des sauvegardes chiffrées. Aucun secret ne sera embarqué dans l'application.")
     }
 
+
+    private fun configureCloudflare() {
+        val form = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(20), dp(12), dp(20), 0)
+        }
+        val endpoint = EditText(this).apply {
+            hint = "https://ton-worker.workers.dev"
+            setSingleLine(true)
+            setText(apiBaseUrl)
+        }
+        val token = EditText(this).apply {
+            hint = "Jeton temporaire de cet appareil"
+            inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD
+            setSingleLine(true)
+        }
+        form.addView(text("Adresse HTTPS du Worker Cloudflare", 12f, muted, true))
+        form.addView(endpoint)
+        form.addView(text("Jeton temporaire (non enregistré sur le téléphone)", 12f, muted, true).apply {
+            setPadding(0, dp(12), 0, 0)
+        })
+        form.addView(token)
+        AlertDialog.Builder(this)
+            .setTitle("Connexion au service Kenny")
+            .setView(form)
+            .setPositiveButton("Enregistrer et tester") { _, _ ->
+                val url = endpoint.text.toString().trim().trimEnd('/')
+                val accessToken = token.text.toString()
+                if (!url.startsWith("https://", true) || accessToken.isBlank()) {
+                    unavailable("Une adresse HTTPS et un jeton temporaire sont nécessaires.")
+                    return@setPositiveButton
+                }
+                apiBaseUrl = url
+                apiToken = accessToken
+                getSharedPreferences("kenny_control", MODE_PRIVATE).edit()
+                    .putString("cloudflare_base_url", apiBaseUrl).apply()
+                apiStatus = "Connexion en cours"
+                apiError = null
+                render()
+                refreshCloudflare()
+            }
+            .setNegativeButton("Annuler", null)
+            .show()
+    }
+
+    private fun refreshCloudflare() {
+        if (apiBusy) return
+        if (apiBaseUrl.isBlank() || apiToken.isBlank()) {
+            apiStatus = "Autorisation requise"
+            apiError = "Configure l'adresse HTTPS du Worker et fournis un jeton temporaire."
+            render()
+            return
+        }
+        apiBusy = true
+        apiStatus = "Synchronisation…"
+        apiError = null
+        render()
+        DashboardApi.load(apiBaseUrl, apiToken) { result ->
+            apiBusy = false
+            if (result.snapshot != null) {
+                apiSnapshot = result.snapshot
+                apiStatus = "Connecté"
+                apiError = null
+            } else {
+                apiStatus = "Hors ligne / refusé"
+                apiError = result.error ?: "Réponse Cloudflare invalide."
+                if (apiError?.contains("autorisation", true) == true ||
+                    apiError?.contains("accès refusé", true) == true) {
+                    apiToken = ""
+                }
+            }
+            render()
+        }
+    }
+
     private fun statCard(title: String, value: String, caption: String, symbol: String): View {
         val card = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
