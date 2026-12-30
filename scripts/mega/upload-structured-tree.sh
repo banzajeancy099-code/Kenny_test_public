@@ -34,6 +34,7 @@ while IFS= read -r -d '' local_file; do
   remote_parent="${remote_file%/*}"
   verify_parent="$verify_dir/$(dirname "$rel")"
   mkdir -p "$verify_parent"
+  source_hash="$(sha256sum "$local_file" | awk '{print $1}')"
 
   # MEGAcmd returns exit code 54 when mega-mkdir targets an existing folder.
   # Check first so repeated runs are safe and folders can grow incrementally.
@@ -43,15 +44,44 @@ while IFS= read -r -d '' local_file; do
 
   downloaded="$verify_parent/$(basename "$local_file")"
   if mega-ls "$remote_file" >/dev/null 2>&1; then
-    # Never overwrite an existing archive entry silently.
+    # Keep immutable history: if the canonical path contains different bytes,
+    # publish this revision under a deterministic SHA-256-suffixed filename.
     mega-get "$remote_file" "$verify_parent/" >/dev/null
-    source_hash="$(sha256sum "$local_file" | awk '{print $1}')"
     remote_hash="$(sha256sum "$downloaded" | awk '{print $1}')"
-    [[ "$source_hash" == "$remote_hash" ]] || {
-      echo "::error::Remote file differs; refusing to overwrite: $rel"
-      exit 1
-    }
-    printf 'MEGA_FILE_ALREADY_VERIFIED=%s\n' "$rel"
+    if [[ "$source_hash" != "$remote_hash" ]]; then
+      filename="$(basename "$local_file")"
+      if [[ "$filename" == *.* ]]; then
+        stem="${filename%.*}"
+        extension=". ${filename##*.}"
+        extension="${extension# }"
+      else
+        stem="$filename"
+        extension=""
+      fi
+      versioned_name="${stem}__sha256_${source_hash:0:12}${extension}"
+      remote_file="$remote_parent/$versioned_name"
+      downloaded="$verify_parent/$versioned_name"
+      if mega-ls "$remote_file" >/dev/null 2>&1; then
+        mega-get "$remote_file" "$verify_parent/" >/dev/null
+        versioned_hash="$(sha256sum "$downloaded" | awk '{print $1}')"
+        [[ "$source_hash" == "$versioned_hash" ]] || {
+          echo "::error::Versioned remote file has unexpected content: $rel"
+          exit 1
+        }
+        printf 'MEGA_FILE_ALREADY_VERIFIED=%s (versioned)\n' "$rel"
+      else
+        mega-put "$local_file" "$remote_file" >/dev/null
+        mega-get "$remote_file" "$verify_parent/" >/dev/null
+        versioned_hash="$(sha256sum "$downloaded" | awk '{print $1}')"
+        [[ "$source_hash" == "$versioned_hash" ]] || {
+          echo "::error::SHA-256 mismatch for versioned file: $rel"
+          exit 1
+        }
+        printf 'MEGA_FILE_VERSIONED=%s -> %s\n' "$rel" "$versioned_name"
+      fi
+    else
+      printf 'MEGA_FILE_ALREADY_VERIFIED=%s\n' "$rel"
+    fi
   else
     mega-put "$local_file" "$remote_file" >/dev/null
     mega-ls "$remote_file" >/dev/null
