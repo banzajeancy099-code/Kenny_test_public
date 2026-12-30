@@ -1,0 +1,150 @@
+name: Provision and deploy Kenny Browser STAGING
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kenny-browser-staging-deploy
+  cancel-in-progress: false
+
+jobs:
+  staging-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CLOUDFLARE_ACCOUNT_ID: 8a5d537fa4a300cb8b178532854c84ef
+      D1_DATABASE_NAME: kenny-browser-staging
+      WORKER_NAME: kenny-browser-api
+      CLOUDFLARE_EMAIL: ${{ secrets.CLOUDFLARE_EMAIL }}
+      CLOUDFLARE_API_KEY: ${{ secrets.CLOUDFLARE_API_KEY }}
+      KENNY_OWNER_ID: ${{ vars.KENNY_OWNER_ID }}
+      KENNY_RUNNER_REPORT_SECRET: ${{ secrets.KENNY_RUNNER_REPORT_SECRET }}
+    steps:
+      - name: Checkout staging branch
+        uses: actions/checkout@v4
+
+      - name: Validate credentials and staging-only settings
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "$CLOUDFLARE_EMAIL" || { echo "::error::Missing CLOUDFLARE_EMAIL"; exit 1; }
+          test -n "$CLOUDFLARE_API_KEY" || { echo "::error::Missing CLOUDFLARE_API_KEY"; exit 1; }
+          test "$D1_DATABASE_NAME" = "kenny-browser-staging"
+          test "$WORKER_NAME" = "kenny-browser-api"
+          echo "Target locked to D1=$D1_DATABASE_NAME and Worker=$WORKER_NAME."
+          echo "Production database and Worker names are not referenced by this workflow."
+
+      - name: Resolve or create staging D1 database
+        id: d1
+        shell: bash
+        run: |
+          set -euo pipefail
+          auth=(-H "X-Auth-Email: $CLOUDFLARE_EMAIL" -H "X-Auth-Key: $CLOUDFLARE_API_KEY" -H "Content-Type: application/json")
+          list="$(curl --fail-with-body --silent --show-error "${auth[@]}" "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/d1/database")"
+          jq -e '.success == true' <<<"$list" >/dev/null
+          db_id="$(jq -r --arg name "$D1_DATABASE_NAME" '.result[]? | select(.name == $name) | .uuid' <<<"$list" | head -n1)"
+          if [[ -z "$db_id" || "$db_id" == "null" ]]; then
+            created="$(curl --fail-with-body --silent --show-error -X POST "${auth[@]}" "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/d1/database" --data "$(jq -nc --arg name "$D1_DATABASE_NAME" '{name:$name}')")"
+            jq -e '.success == true' <<<"$created" >/dev/null
+            db_id="$(jq -r '.result.uuid' <<<"$created")"
+          fi
+          test -n "$db_id" && test "$db_id" != "null"
+          echo "database_id=$db_id" >> "$GITHUB_OUTPUT"
+          echo "Staging D1 resolved: $D1_DATABASE_NAME ($db_id)"
+
+      - name: Apply both schema migrations to staging D1 only
+        env:
+          D1_DATABASE_ID: ${{ steps.d1.outputs.database_id }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          endpoint="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/d1/database/$D1_DATABASE_ID/query"
+          for migration in workers/kenny-browser/migrations/0001_kenny_browser.sql workers/kenny-browser/migrations/0002_execution_reports.sql; do
+            python3 - "$migration" > /tmp/kenny-d1-statements.json <<'PY'
+          import json, pathlib, re, sys
+          sql = pathlib.Path(sys.argv[1]).read_text()
+          sql = re.sub(r"(?m)^\\s*--.*$", "", sql)
+          statements = [part.strip() for part in sql.split(";") if part.strip()]
+          print(json.dumps(statements))
+          PY
+            count="$(jq 'length' /tmp/kenny-d1-statements.json)"
+            for ((i=0; i<count; i++)); do
+              statement="$(jq -r ".[$i]" /tmp/kenny-d1-statements.json)"
+              payload="$(jq -nc --arg sql "$statement" '{sql:$sql,params:[]}')"
+              response="$(curl --fail-with-body --silent --show-error -X POST \
+                -H "X-Auth-Email: $CLOUDFLARE_EMAIL" -H "X-Auth-Key: $CLOUDFLARE_API_KEY" \
+                -H "Content-Type: application/json" "$endpoint" --data "$payload")"
+              jq -e '.success == true' <<<"$response" >/dev/null
+            done
+            echo "Applied $migration ($count SQL statements)."
+          done
+
+      - name: Create temporary Wrangler config for staging
+        env:
+          D1_DATABASE_ID: ${{ steps.d1.outputs.database_id }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat > /tmp/wrangler-staging.toml <<EOF
+          name = "kenny-browser-api"
+          main = "$GITHUB_WORKSPACE/workers/kenny-browser/src/index.js"
+          compatibility_date = "2026-12-30"
+          account_id = "$CLOUDFLARE_ACCOUNT_ID"
+          workers_dev = true
+
+          [[d1_databases]]
+          binding = "DB"
+          database_name = "kenny-browser-staging"
+          database_id = "$D1_DATABASE_ID"
+          EOF
+
+      - name: Deploy staging Worker
+        shell: bash
+        run: |
+          set -euo pipefail
+          npx --yes wrangler@4 deploy --config /tmp/wrangler-staging.toml
+
+      - name: Configure optional runner report secret
+        if: env.KENNY_RUNNER_REPORT_SECRET != ''
+        shell: bash
+        run: |
+          set -euo pipefail
+          printf '%s' "$KENNY_RUNNER_REPORT_SECRET" | npx --yes wrangler@4 secret put KENNY_RUNNER_REPORT_SECRET --config /tmp/wrangler-staging.toml
+
+      - name: Verify staging Worker health
+        shell: bash
+        run: |
+          set -euo pipefail
+          url="https://$WORKER_NAME.$(echo "$GITHUB_REPOSITORY_OWNER" | tr '[:upper:]' '[:lower:]').workers.dev/health"
+          for attempt in $(seq 1 12); do
+            if body="$(curl --fail-with-body --silent --show-error "$url")"; then
+              jq -e '.ok == true and .service == "kenny-browser-api"' <<<"$body" >/dev/null
+              echo "STAGING_HEALTH_OK=$url"
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "::error::Staging Worker health check failed at $url"
+          exit 1
+
+      - name: Publish staging-only result
+        if: always()
+        env:
+          D1_DATABASE_ID: ${{ steps.d1.outputs.database_id }}
+        run: |
+          {
+            echo "## Kenny staging deployment"
+            echo "- D1 database: `kenny-browser-staging`"
+            echo "- D1 ID: `$D1_DATABASE_ID`"
+            echo "- Worker: `kenny-browser-api`"
+            echo "- URL: https://kenny-browser-api.$(echo "$GITHUB_REPOSITORY_OWNER" | tr '[:upper:]' '[:lower:]').workers.dev"
+            echo "- Production Worker/database were not targeted."
+            if [[ -n "$KENNY_RUNNER_REPORT_SECRET" ]]; then
+              echo "- Runner report relay secret: configured."
+            else
+              echo "- Runner report relay secret: not configured; add GitHub Actions secret KENNY_RUNNER_REPORT_SECRET and rerun to enable report ingestion."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
