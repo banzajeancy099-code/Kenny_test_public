@@ -83,7 +83,10 @@ internal object DashboardApi {
         val title: String,
         val detail: String,
         val state: String,
-        val timestamp: Long
+        val timestamp: Long,
+        val leagueKey: String = "",
+        val season: String = "",
+        val category: String = ""
     )
     data class RowsResult(val rows: List<RemoteRow> = emptyList(), val error: String? = null)
 
@@ -141,7 +144,8 @@ internal object DashboardApi {
                                 else -> item.optString("safe_page_title", "")
                             }
                             val timestamp = item.optLong("created_at", 0L)
-                            add(RemoteRow(title, detail, state, timestamp))
+                            add(RemoteRow(title, detail, state, timestamp,
+                                item.optString("league_key"), item.optString("season"), item.optString("category")))
                         }
                     }
                 } finally {
