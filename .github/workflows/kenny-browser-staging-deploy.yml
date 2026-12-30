@@ -47,8 +47,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          base="https://kenny-browser-api.${CLOUDFLARE_ACCOUNT_SUBDOMAIN:-workers.dev}"
-          # Resolve the canonical workers.dev URL from the deployment output in a later step if account routing differs.
+          base="https://kenny-browser-api.banzajeancy099.workers.dev"
           health="$(curl --fail-with-body --silent --show-error "$base/health")"
           echo "$health" | jq -e '.ok == true and .service == "kenny-browser-api"' >/dev/null
           status="$(curl --silent --output /tmp/unauthorized.json --write-out '%{http_code}' "$base/v1/mobile/dashboard")"
