@@ -35,6 +35,10 @@ export default {
       }
       if (!env.DB) return json({ ok: false, error: "service_not_configured" }, 503, cors);
 
+      if (url.pathname === "/v1/admin/bootstrap-device" && request.method === "POST") {
+        return bootstrapDevice(request, env, cors);
+      }
+
       const auth = await authenticate(request, env.DB);
       if (!auth.ok) return json({ ok: false, error: auth.error }, auth.status, cors);
 
@@ -140,6 +144,63 @@ function json(body, status = 200, extraHeaders = {}) {
 async function sha256Hex(value) {
   const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value));
   return [...new Uint8Array(digest)].map(b => b.toString(16).padStart(2, "0")).join("");
+}
+
+
+async function bootstrapDevice(request, env, cors) {
+  if (!env.DEVICE_BOOTSTRAP_SECRET || !env.KENNY_OWNER_ID) {
+    return json({ ok: false, error: "bootstrap_not_configured" }, 503, cors);
+  }
+  const supplied = request.headers.get("X-Kenny-Bootstrap") || "";
+  if (!constantTimeEqual(await sha256Hex(supplied), await sha256Hex(env.DEVICE_BOOTSTRAP_SECRET))) {
+    return json({ ok: false, error: "bootstrap_authorization_failed" }, 401, cors);
+  }
+
+  let body;
+  try { body = await request.json(); } catch {
+    return json({ ok: false, error: "invalid_json" }, 400, cors);
+  }
+  const deviceName = typeof body?.deviceName === "string" ? body.deviceName.trim().slice(0, 64) : "";
+  const deviceId = crypto.randomUUID();
+  const raw = new Uint8Array(32);
+  crypto.getRandomValues(raw);
+  const token = base64Url(raw);
+  const tokenHash = await sha256Hex(token);
+  const expiresAt = Math.floor(Date.now() / 1000) + 30 * 24 * 60 * 60;
+  const capabilities = ["dashboard:read", "tasks:read", "interventions:read", "archives:read"];
+
+  // Claim the one-time bootstrap slot before issuing any credential.
+  const claim = await env.DB.prepare(
+    "UPDATE bootstrap_state SET used_at=unixepoch() WHERE id=1 AND used_at IS NULL RETURNING id"
+  ).first();
+  if (!claim) return json({ ok: false, error: "bootstrap_already_used" }, 409, cors);
+
+  await env.DB.prepare(`
+    INSERT INTO device_tokens (device_id, owner_id, token_hash, expires_at, capabilities_json)
+    VALUES (?, ?, ?, ?, ?)
+  `).bind(deviceId, env.KENNY_OWNER_ID, tokenHash, expiresAt, JSON.stringify(capabilities)).run();
+
+  // The raw token is returned once and is never written to storage or logs.
+  return json({
+    ok: true,
+    device: { id: deviceId, name: deviceName || "Kenny Android", expiresAt },
+    token,
+    tokenType: "Bearer",
+    capabilities
+  }, 201, cors);
+}
+
+function constantTimeEqual(a, b) {
+  if (a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return diff === 0;
+}
+
+function base64Url(bytes) {
+  let binary = "";
+  for (const byte of bytes) binary += String.fromCharCode(byte);
+  return btoa(binary).replace(/\\+/g, "-").replace(/\\//g, "_").replace(/=+$/g, "");
 }
 
 class ApiError extends Error {
