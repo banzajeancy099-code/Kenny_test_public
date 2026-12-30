@@ -50,7 +50,7 @@ export default {
         requireCapability(auth.device, "dashboard:read");
         const row = await env.DB.prepare(`
           SELECT
-            (SELECT COUNT(*) FROM archives a JOIN tasks t ON t.id=a.task_id WHERE t.owner_id=? AND a.verified_at IS NOT NULL) AS archiveCount,
+            (SELECT COUNT(*) FROM archive_catalogue WHERE owner_id=?) AS archiveCount,
             (SELECT COUNT(*) FROM tasks WHERE owner_id=? AND state IN ('RUNNER_STARTING','RESTORING_PROFILE','RUNNING','WAITING_NETWORK','PAUSED_FOR_CAPTCHA','WAITING_FOR_USER','RESUMING','UPLOADING_TO_MEGA','VERIFYING_MEGA')) AS runningCount,
             (SELECT COUNT(*) FROM tasks WHERE owner_id=? AND state IN ('QUEUED','DISPATCHING','RETRY_WAIT')) AS queuedCount,
             (SELECT COUNT(*) FROM tasks WHERE owner_id=? AND state='FAILED') AS failedCount,
@@ -88,9 +88,10 @@ export default {
       if (url.pathname === "/v1/mobile/archives" && request.method === "GET") {
         requireCapability(auth.device, "archives:read");
         return listRows(env.DB, `
-          SELECT a.id, a.task_id, a.file_name, a.size_bytes, a.sha256, a.verified_at, a.created_at
-          FROM archives a JOIN tasks t ON t.id=a.task_id
-          WHERE t.owner_id=? ORDER BY a.created_at DESC, a.id DESC LIMIT ?
+          SELECT archive_id AS id, report_id, league_key, season, category, file_name,
+                 mega_object_ref, size_bytes, sha256, verified_at, created_at
+          FROM archive_catalogue
+          WHERE owner_id=? ORDER BY league_key ASC, season ASC, category ASC, file_name ASC LIMIT ?
         `, auth.device.owner_id, url, cors);
       }
 
@@ -146,11 +147,32 @@ async function ingestRunnerReport(request, env, cors) {
     return json({ ok: false, error: "invalid_report_fields" }, 400, cors);
   }
 
+  const archiveFiles = Array.isArray(body?.archiveFiles) ? body.archiveFiles : [];
+  if (archiveFiles.length > 500) return json({ ok: false, error: "too_many_archive_files" }, 413, cors);
+  const seenArchiveKeys = new Set();
+  for (const item of archiveFiles) {
+    const leagueKey = typeof item?.leagueKey === "string" ? item.leagueKey : "";
+    const season = typeof item?.season === "string" ? item.season : "";
+    const category = typeof item?.category === "string" ? item.category : "";
+    const fileName = typeof item?.fileName === "string" ? item.fileName : "";
+    const objectRef = typeof item?.megaObjectRef === "string" ? item.megaObjectRef : "";
+    const sizeBytes = Number(item?.sizeBytes);
+    const sha256 = typeof item?.sha256 === "string" ? item.sha256 : "";
+    if (!leagueKey || !season || !category || !fileName ||
+        !objectRef.startsWith("/Kenny-Archives/") || objectRef.includes("..") ||
+        !Number.isSafeInteger(sizeBytes) || sizeBytes < 0 || !/^[a-f0-9]{64}$/i.test(sha256)) {
+      return json({ ok: false, error: "invalid_archive_catalogue_entry" }, 400, cors);
+    }
+    const key = objectRef + "|" + sha256.toLowerCase();
+    if (seenArchiveKeys.has(key)) return json({ ok: false, error: "duplicate_archive_catalogue_entry" }, 400, cors);
+    seenArchiveKeys.add(key);
+  }
+
   const reportJson = JSON.stringify(body);
   if (new TextEncoder().encode(reportJson).length > 65536) {
     return json({ ok: false, error: "report_too_large" }, 413, cors);
   }
-  await env.DB.prepare(`
+  const statements = [env.DB.prepare(`
     INSERT INTO execution_reports
       (report_id, owner_id, workflow_name, run_id, run_attempt, status, mega_root, file_count, report_json)
     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
@@ -160,9 +182,25 @@ async function ingestRunnerReport(request, env, cors) {
       mega_root=excluded.mega_root, file_count=excluded.file_count,
       report_json=excluded.report_json, created_at=unixepoch()
     WHERE execution_reports.owner_id=excluded.owner_id
-  `).bind(reportId, env.KENNY_OWNER_ID, workflowName, runId, runAttempt, status, megaRoot, fileCount, reportJson).run();
+  `).bind(reportId, env.KENNY_OWNER_ID, workflowName, runId, runAttempt, status, megaRoot, fileCount, reportJson)];
+  for (let index = 0; index < archiveFiles.length; index++) {
+    const item = archiveFiles[index];
+    const archiveId = `${reportId}-${index + 1}`;
+    statements.push(env.DB.prepare(`
+      INSERT INTO archive_catalogue
+        (archive_id, owner_id, report_id, league_key, season, category, file_name,
+         mega_object_ref, size_bytes, sha256, verified_at)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, unixepoch())
+      ON CONFLICT(owner_id, mega_object_ref, sha256) DO UPDATE SET
+        report_id=excluded.report_id, league_key=excluded.league_key, season=excluded.season,
+        category=excluded.category, file_name=excluded.file_name, size_bytes=excluded.size_bytes,
+        verified_at=unixepoch()
+    `).bind(archiveId, env.KENNY_OWNER_ID, reportId, item.leagueKey, item.season,
+      item.category, item.fileName, item.megaObjectRef, Number(item.sizeBytes), item.sha256.toLowerCase()));
+  }
+  await env.DB.batch(statements);
 
-  return json({ ok: true, reportId, stored: true }, 201, cors);
+  return json({ ok: true, reportId, stored: true, archiveFilesStored: archiveFiles.length }, 201, cors);
 }
 
 async function authenticate(request, db) {
