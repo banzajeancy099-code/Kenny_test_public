@@ -38,6 +38,8 @@ jobs:
     env:
       MEGA_EMAIL: ${{ secrets.MEGA_EMAIL }}
       MEGA_PASSWORD: ${{ secrets.MEGA_PASSWORD }}
+      KENNY_REPORT_API_URL: ${{ vars.KENNY_REPORT_API_URL }}
+      KENNY_RUNNER_REPORT_SECRET: ${{ secrets.KENNY_RUNNER_REPORT_SECRET }}
       ARCHIVE_PROFILE: ${{ inputs.archive_profile || 'all-curated' }}
     steps:
       - name: Checkout Kenny data and MEGA adapter
@@ -74,6 +76,10 @@ jobs:
       - name: Upload every ordered file to its MEGA folder and verify SHA-256
         shell: bash
         run: bash scripts/mega/upload-structured-tree.sh
+
+      - name: Publish verified execution report to MEGA and Cloudflare
+        shell: bash
+        run: bash scripts/mega/publish-execution-report.sh
 
       - name: Confirm secure ephemeral handling
         if: always()
