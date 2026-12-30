@@ -1201,7 +1201,7 @@ class BrowserActivity : Activity() {
 
     private fun showActivePageLinks() {
         web.evaluateJavascript("(function(){return JSON.stringify(Array.from(document.querySelectorAll('a[href]')).map(a=>({label:(a.innerText||a.getAttribute('aria-label')||a.href).trim().slice(0,180),href:a.href})).filter(x=>x.href.startsWith('http')).slice(0,100));})()") { raw ->
-            val encoded = runCatching { JSONTokener(raw ?: "\"\\\"\\\"").nextValue() as? String }.getOrNull().orEmpty()
+            val encoded = runCatching { JSONTokener(raw ?: "\"\\\"").nextValue() as? String }.getOrNull().orEmpty()
             val links = runCatching { JSONArray(encoded) }.getOrNull()
             if (links == null || links.length() == 0) {
                 AlertDialog.Builder(this).setMessage("Aucun lien HTTP(S) détecté dans la page.").setPositiveButton("OK", null).show()
