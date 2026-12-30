@@ -132,6 +132,7 @@ internal object DashboardApi {
                             }
                             val state = item.optString("state").ifBlank { item.optString("status") }
                             val detail = when {
+                                item.has("league_key") -> "${item.optString("league_key")} • ${item.optString("season")} • ${item.optString("category")} • ${item.optLong("size_bytes")} octets • SHA-256 : ${item.optString("sha256", "non fourni")}"
                                 item.has("size_bytes") -> "${item.optLong("size_bytes")} octets • SHA-256 : ${item.optString("sha256", "non fourni")}"
                                 item.has("mega_root") -> "${item.optString("mega_root")} • ${item.optInt("file_count")} fichier(s)"
                                 item.has("safe_error_code") && item.optString("safe_error_code").isNotBlank() -> item.optString("safe_error_code")
