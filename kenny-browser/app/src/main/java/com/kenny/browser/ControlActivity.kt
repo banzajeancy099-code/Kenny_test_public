@@ -225,6 +225,20 @@ class ControlActivity : Activity() {
             true
         ) { if (token.isNullOrBlank()) enroll() else refreshAll() }
         setupCard.addView(connect, LinearLayout.LayoutParams(-1, dp(48)).apply { topMargin = dp(12) })
+        val disconnect = actionButton("Déconnecter cet appareil", false) {
+            TokenVault.clear(this@ControlActivity)
+            token = null
+            counts.text = "Archives  —\nEn cours  —\nEn attente  —\nÉchecs  —\nCAPTCHA  —"
+            output.text = "Session locale effacée."
+            output.tag = output.text.toString()
+            status.text = "Appareil déconnecté"
+            connect.text = "Connecter cet appareil"
+            deviceName.visibility = View.VISIBLE
+            bootstrap.visibility = View.VISIBLE
+            it@actionButton
+        }
+        setupCard.addView(disconnect, LinearLayout.LayoutParams(-1, dp(44)).apply { topMargin = dp(7) })
+        disconnect.visibility = if (token.isNullOrBlank()) View.GONE else View.VISIBLE
         if (!token.isNullOrBlank()) {
             deviceName.visibility = View.GONE
             bootstrap.visibility = View.GONE
@@ -278,7 +292,9 @@ class ControlActivity : Activity() {
                         TokenVault.write(this, newToken)
                         token = newToken
                         bootstrap.text.clear()
-                        connect.text = "Actualiser le tableau de bord"
+                        connect.text = "Synchroniser Kenny"
+                        deviceName.visibility = View.GONE
+                        bootstrap.visibility = View.GONE
                         status.text = "Appareil enregistré • Jeton chiffré sur cet appareil (expiration 30 jours)."
                         refreshAll()
                     } else status.text = "Enregistrement refusé : ${response.optString("error", "réponse invalide")}"
