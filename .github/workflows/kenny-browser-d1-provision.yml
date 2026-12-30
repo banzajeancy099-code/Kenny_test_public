@@ -50,24 +50,39 @@ jobs:
           fi
           echo "Repository variable saved."
 
-      - name: Apply idempotent D1 schema migration
+      - name: Apply idempotent D1 schema migration through Cloudflare API
         env:
           CLOUDFLARE_API_KEY: ${{ secrets.CLOUDFLARE_API_KEY }}
           CLOUDFLARE_EMAIL: ${{ secrets.CLOUDFLARE_EMAIL }}
         shell: bash
         run: |
           set -euo pipefail
-          cat > /tmp/kenny-browser-wrangler.toml <<EOF
-          name = "kenny-browser-d1-migration"
-          main = "$GITHUB_WORKSPACE/workers/kenny-browser/src/index.js"
-          compatibility_date = "2026-12-30"
-
-          [[d1_databases]]
-          binding = "DB"
-          database_name = "$D1_DATABASE_NAME"
-          database_id = "$D1_DATABASE_ID"
-          EOF
-          npx --yes wrangler@4 d1 execute "$D1_DATABASE_NAME" --remote --file workers/kenny-browser/migrations/0001_kenny_browser.sql --config /tmp/kenny-browser-wrangler.toml
+          endpoint="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/d1/database/$D1_DATABASE_ID/query"
+          # Split this migration at statement terminators and submit each SQL statement
+          # with Cloudflare's authenticated D1 query API (supports the configured Global API Key).
+          python3 - <<'PY' > /tmp/kenny-d1-statements.json
+          import json, pathlib
+          sql = pathlib.Path("workers/kenny-browser/migrations/0001_kenny_browser.sql").read_text()
+          statements = []
+          for part in sql.split(";"):
+              lines = [line for line in part.splitlines() if not line.lstrip().startswith("--")]
+              statement = "\n".join(lines).strip()
+              if statement:
+                  statements.append(statement)
+          print(json.dumps(statements))
+          PY
+          count="$(jq 'length' /tmp/kenny-d1-statements.json)"
+          for ((i=0; i<count; i++)); do
+            statement="$(jq -r ".[$i]" /tmp/kenny-d1-statements.json)"
+            payload="$(jq -nc --arg sql "$statement" '{sql:$sql,params:[]}')"
+            response="$(curl --fail-with-body --silent --show-error -X POST \
+              -H "X-Auth-Email: $CLOUDFLARE_EMAIL" \
+              -H "X-Auth-Key: $CLOUDFLARE_API_KEY" \
+              -H "Content-Type: application/json" \
+              "$endpoint" --data "$payload")"
+            jq -e '.success == true' <<<"$response" >/dev/null
+            echo "Applied D1 statement $((i+1))/$count."
+          done
 
       - name: Confirm production Worker was not deployed
         run: echo "D1 provisioning only. No Worker upload, route change, or production deployment was performed."
