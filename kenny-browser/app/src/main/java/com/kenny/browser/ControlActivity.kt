@@ -3,6 +3,11 @@ package com.kenny.browser
 import android.app.Activity
 import android.os.Bundle
 import android.graphics.Color
+import android.graphics.Typeface
+import android.graphics.drawable.GradientDrawable
+import android.view.Gravity
+import android.text.TextWatcher
+import android.text.Editable
 import android.view.View
 import android.widget.*
 import android.content.Intent
@@ -37,33 +42,224 @@ class ControlActivity : Activity() {
         if (!token.isNullOrBlank()) refreshAll() else status.text = "Non connecté • Enregistre cet appareil avec le secret de bootstrap."
     }
 
+    private fun dp(value: Int): Int = (value * resources.displayMetrics.density).toInt()
+
+    private fun rounded(color: Int, radius: Int, stroke: Int = 0): GradientDrawable =
+        GradientDrawable().apply {
+            setColor(color)
+            cornerRadius = dp(radius).toFloat()
+            if (stroke != 0) setStroke(dp(1), stroke)
+        }
+
+    private fun label(value: String, size: Float, color: Int, bold: Boolean = false): TextView =
+        TextView(this).apply {
+            text = value
+            textSize = size
+            setTextColor(color)
+            if (bold) typeface = Typeface.create("sans-serif", Typeface.BOLD)
+            setPadding(0, dp(3), 0, dp(3))
+        }
+
+    private fun actionButton(value: String, primary: Boolean = false, action: () -> Unit): Button =
+        Button(this).apply {
+            text = value
+            textSize = 12f
+            isAllCaps = false
+            setTextColor(if (primary) Color.WHITE else Color.rgb(220, 211, 255))
+            background = rounded(
+                if (primary) Color.rgb(117, 73, 224) else Color.rgb(43, 35, 70),
+                16,
+                if (primary) Color.rgb(158, 124, 255) else Color.rgb(83, 67, 119)
+            )
+            setPadding(dp(14), dp(8), dp(14), dp(8))
+            setOnClickListener { action() }
+        }
+
     private fun buildUi() {
+        val night = Color.rgb(12, 10, 27)
+        val panel = Color.rgb(27, 22, 49)
+        val muted = Color.rgb(177, 169, 205)
+        val violet = Color.rgb(174, 139, 255)
+
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(20, 22, 20, 20)
-            setBackgroundColor(Color.rgb(15, 18, 32))
+            background = GradientDrawable(
+                GradientDrawable.Orientation.TOP_BOTTOM,
+                intArrayOf(Color.rgb(34, 21, 70), night, Color.rgb(10, 9, 23))
+            )
         }
-        fun text(value: String, size: Float, color: Int = Color.WHITE) =
-            TextView(this).apply { text = value; textSize = size; setTextColor(color); setPadding(0, 7, 0, 7) }
-        root.addView(text("KENNY", 27f))
-        root.addView(text("Centre de contrôle • MEGA / tâches distantes", 14f, Color.LTGRAY))
-        status = text("Connexion…", 13f, Color.rgb(160, 210, 255))
-        root.addView(status)
-        counts = text("Archives  —     En cours  —     En attente  —\nÉchecs  —     CAPTCHA  —", 16f)
-        root.addView(counts)
-        deviceName = EditText(this).apply { hint = "Nom de cet appareil"; setSingleLine(true); setText("Kenny Android"); setTextColor(Color.WHITE); setHintTextColor(Color.GRAY) }
-        bootstrap = EditText(this).apply { hint = "Secret de bootstrap (première connexion uniquement)"; setSingleLine(true); setTextColor(Color.WHITE); setHintTextColor(Color.GRAY); inputType = 129 }
-        root.addView(deviceName)
-        root.addView(bootstrap)
-        connect = Button(this).apply { text = if (token.isNullOrBlank()) "Enregistrer cet appareil" else "Actualiser le tableau de bord"; setOnClickListener { if (token.isNullOrBlank()) enroll() else refreshAll() } }
-        root.addView(connect)
-        root.addView(Button(this).apply { text = "Actualiser les tâches / CAPTCHA / archives"; setOnClickListener { refreshAll() } })
-        root.addView(text("ACTIVITÉ", 16f))
-        output = text("Aucune donnée chargée.", 13f, Color.LTGRAY)
-        root.addView(ScrollView(this).apply { addView(output) }, LinearLayout.LayoutParams(-1, 0, 1f))
-        root.addView(Button(this).apply { text = "Ouvrir le navigateur Kenny"; setOnClickListener { startActivity(Intent(this@ControlActivity, BrowserActivity::class.java)) } })
-        root.addView(Button(this).apply { text = "Déconnecter cet appareil"; setOnClickListener { TokenVault.clear(this@ControlActivity); token = null; counts.text = "Archives — • En cours — • En attente —"; output.text = "Session locale effacée."; status.text = "Déconnecté"; connect.text = "Enregistrer cet appareil" } })
+        val scroll = ScrollView(this).apply { clipToPadding = false; setPadding(dp(18), dp(18), dp(18), dp(12)) }
+        val content = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        scroll.addView(content)
+
+        val header = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(0, dp(4), 0, dp(16))
+        }
+        val mark = TextView(this).apply {
+            text = "✳"
+            textSize = 27f
+            gravity = Gravity.CENTER
+            setTextColor(Color.WHITE)
+            background = rounded(Color.rgb(111, 70, 210), 18, Color.rgb(180, 147, 255))
+            layoutParams = LinearLayout.LayoutParams(dp(52), dp(52))
+        }
+        val brand = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(12), 0, 0, 0) }
+        brand.addView(label("KENNY", 23f, Color.WHITE, true))
+        brand.addView(label("BROWSER  •  CLOUD CONTROL", 10f, violet, true))
+        header.addView(mark)
+        header.addView(brand, LinearLayout.LayoutParams(0, -2, 1f))
+        header.addView(actionButton("↻", false) { refreshAll() })
+        content.addView(header)
+
+        val hero = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(18), dp(18), dp(18), dp(18))
+            background = rounded(Color.rgb(48, 33, 83), 22, Color.rgb(103, 78, 154))
+        }
+        hero.addView(label("TON ESPACE DE CONTRÔLE", 10f, violet, true))
+        hero.addView(label("Tout Kenny, au même endroit.", 21f, Color.WHITE, true))
+        hero.addView(label("Surveille les archives MEGA et les opérations distantes.", 12f, muted))
+        status = label("Connexion au serveur…", 11f, Color.rgb(171, 224, 195))
+        status.setPadding(0, dp(12), 0, 0)
+        hero.addView(status)
+        content.addView(hero)
+
+        val statsTitle = label("VUE D’ENSEMBLE", 11f, violet, true).apply {
+            setPadding(0, dp(20), 0, dp(9))
+        }
+        content.addView(statsTitle)
+        val statsCard = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(15), dp(13), dp(15), dp(13))
+            background = rounded(panel, 20, Color.rgb(67, 54, 99))
+        }
+        counts = label(
+            "▣  Archives       —\n▶  En cours       —\n◷  En attente     —\n!  Échecs          —\n◇  CAPTCHA        —",
+            14f, Color.WHITE
+        )
+        counts.setLineSpacing(dp(5).toFloat(), 1f)
+        statsCard.addView(counts)
+        content.addView(statsCard)
+
+        val searchTitle = label("RECHERCHE RAPIDE", 11f, violet, true).apply {
+            setPadding(0, dp(20), 0, dp(8))
+        }
+        content.addView(searchTitle)
+        val search = EditText(this).apply {
+            hint = "Filtrer les éléments affichés…"
+            setSingleLine(true)
+            textSize = 13f
+            setTextColor(Color.WHITE)
+            setHintTextColor(Color.rgb(133, 124, 160))
+            setPadding(dp(15), dp(11), dp(15), dp(11))
+            background = rounded(Color.rgb(31, 26, 52), 16, Color.rgb(76, 62, 109))
+        }
+        content.addView(search)
+        search.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+                val query = s?.toString()?.trim().orEmpty()
+                val full = output.tag as? String ?: output.text.toString()
+                output.text = if (query.isBlank()) full else full.lines()
+                    .filter { it.contains(query, ignoreCase = true) }.joinToString("\n")
+                        .ifBlank { "Aucun résultat pour cette recherche locale." }
+            }
+            override fun afterTextChanged(s: Editable?) {}
+        })
+
+        val activityHeader = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(0, dp(20), 0, dp(8))
+        }
+        activityHeader.addView(label("ACTIVITÉ RÉCENTE", 11f, violet, true), LinearLayout.LayoutParams(0, -2, 1f))
+        activityHeader.addView(actionButton("Actualiser", false) { refreshAll() })
+        content.addView(activityHeader)
+
+        val activityCard = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(15), dp(14), dp(15), dp(14))
+            background = rounded(panel, 20, Color.rgb(67, 54, 99))
+        }
+        output = label("Les tâches, interventions et archives apparaîtront ici après synchronisation.", 12f, muted)
+        output.setLineSpacing(dp(4).toFloat(), 1f)
+        output.tag = output.text.toString()
+        activityCard.addView(output)
+        content.addView(activityCard)
+
+        val setupTitle = label("CONNEXION DE L’APPAREIL", 11f, violet, true).apply {
+            setPadding(0, dp(20), 0, dp(8))
+        }
+        content.addView(setupTitle)
+        val setupCard = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(15), dp(12), dp(15), dp(15))
+            background = rounded(panel, 20, Color.rgb(67, 54, 99))
+        }
+        deviceName = EditText(this).apply {
+            hint = "Nom de cet appareil"
+            setSingleLine(true)
+            setText("Kenny Android")
+            setTextColor(Color.WHITE)
+            setHintTextColor(muted)
+            textSize = 13f
+            background = rounded(Color.rgb(37, 31, 59), 12)
+            setPadding(dp(12), dp(8), dp(12), dp(8))
+        }
+        bootstrap = EditText(this).apply {
+            hint = "Secret de bootstrap (première connexion)"
+            setSingleLine(true)
+            setTextColor(Color.WHITE)
+            setHintTextColor(muted)
+            inputType = 129
+            textSize = 13f
+            background = rounded(Color.rgb(37, 31, 59), 12)
+            setPadding(dp(12), dp(8), dp(12), dp(8))
+        }
+        setupCard.addView(deviceName)
+        setupCard.addView(bootstrap, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(9) })
+        connect = actionButton(
+            if (token.isNullOrBlank()) "Connecter cet appareil" else "Synchroniser Kenny",
+            true
+        ) { if (token.isNullOrBlank()) enroll() else refreshAll() }
+        setupCard.addView(connect, LinearLayout.LayoutParams(-1, dp(48)).apply { topMargin = dp(12) })
+        if (!token.isNullOrBlank()) {
+            deviceName.visibility = View.GONE
+            bootstrap.visibility = View.GONE
+        }
+        content.addView(setupCard)
+
+        val bottom = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER
+            setPadding(dp(8), dp(8), dp(8), dp(8))
+            background = rounded(Color.rgb(24, 19, 43), 20, Color.rgb(66, 53, 96))
+        }
+        bottom.addView(actionButton("⌂  Accueil", true) { refreshAll() }, LinearLayout.LayoutParams(0, dp(48), 1f).apply { setMargins(dp(3), 0, dp(3), 0) })
+        bottom.addView(actionButton("▤  Archives") { showSection("ARCHIVES MEGA", "archives") }, LinearLayout.LayoutParams(0, dp(48), 1f).apply { setMargins(dp(3), 0, dp(3), 0) })
+        bottom.addView(actionButton("☷  Tâches") { showSection("TÂCHES & CAPTCHA", "tasks") }, LinearLayout.LayoutParams(0, dp(48), 1f).apply { setMargins(dp(3), 0, dp(3), 0) })
+        bottom.addView(actionButton("⌕  Explorer") {
+            startActivity(Intent(this@ControlActivity, BrowserActivity::class.java))
+        }, LinearLayout.LayoutParams(0, dp(48), 1f).apply { setMargins(dp(3), 0, dp(3), 0) })
+
+        root.addView(scroll, LinearLayout.LayoutParams(-1, 0, 1f))
+        root.addView(bottom, LinearLayout.LayoutParams(-1, -2).apply {
+            setMargins(dp(12), dp(4), dp(12), dp(12))
+        })
         setContentView(root)
+    }
+
+    private fun showSection(title: String, section: String) {
+        val data = output.tag as? String ?: output.text.toString()
+        val heading = when (section) {
+            "archives" -> "ARCHIVES MEGA"
+            else -> "TÂCHES\nINTERVENTIONS / CAPTCHA"
+        }
+        val start = data.indexOf(heading, ignoreCase = true)
+        output.text = if (start >= 0) data.substring(start) else data
+        status.text = title + " • données synchronisées"
     }
 
     private fun enroll() {
