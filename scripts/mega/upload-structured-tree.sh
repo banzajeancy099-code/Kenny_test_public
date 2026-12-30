@@ -119,6 +119,9 @@ while IFS= read -r -d '' local_file; do
   count=$((count+1))
 done < <(find "$MEGA_ARCHIVE_ROOT" -type f -print0 | LC_ALL=C sort -z)
 printf 'MEGA_UPLOAD_MANIFEST=%s\n' "$manifest_file"
+if [[ -n "${GITHUB_ENV:-}" ]]; then
+  printf 'MEGA_UPLOAD_MANIFEST=%s\n' "$manifest_file" >> "$GITHUB_ENV"
+fi
 
 [[ "$count" -gt 0 ]] || { echo "::error::No files found to upload."; exit 1; }
 printf 'MEGA_TREE_UPLOAD=verified\n'
