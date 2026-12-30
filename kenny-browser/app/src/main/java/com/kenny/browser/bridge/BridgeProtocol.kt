@@ -11,7 +11,15 @@ enum class BridgeCommand(val capability: String, val requiresUserApproval: Boole
     LIST_FOLDER("files.read"),
     SEARCH_FILES("files.read"),
     GET_FILE_METADATA("files.read"),
-    REQUEST_DOWNLOAD("files.export", requiresUserApproval = true)
+    REQUEST_DOWNLOAD("files.export", requiresUserApproval = true),
+    NAVIGATE("browser.navigate"),
+    OPEN_TAB("browser.tabs"),
+    LIST_TABS("browser.tabs"),
+    GET_PAGE_INFO("browser.read"),
+    READ_PAGE("browser.read"),
+    CLICK_LINK("browser.interact", requiresUserApproval = true),
+    START_CAPTURE("browser.capture", requiresUserApproval = true),
+    STOP_CAPTURE("browser.capture")
 }
 
 data class BridgeRequest(
