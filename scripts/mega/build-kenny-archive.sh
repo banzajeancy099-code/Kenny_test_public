@@ -103,7 +103,7 @@ fi
   while IFS= read -r -d '' file; do
     rel="${file#"$stage/"}"
     (cd "$stage" && sha256sum "$rel")
-  done < <(find "$stage" -type f -print0 | LC_ALL=C sort -z)
+  done < <(find "$stage" -type f ! -path "$stage/00_CATALOGUE/001_INDEX_ET_SHA256.txt" -print0 | LC_ALL=C sort -z)
 } > "$stage/00_CATALOGUE/001_INDEX_ET_SHA256.txt"
 
 printf 'KENNY_ARCHIVE_BUILD=verified\n'
