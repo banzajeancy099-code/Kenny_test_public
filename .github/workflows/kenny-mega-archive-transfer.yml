@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       archive_profile:
-        description: "Jeu de données Kenny à archiver dans MEGA"
+        description: "Structure de championnats à enregistrer dans MEGA"
         required: true
         type: choice
         default: all-curated
@@ -18,7 +18,7 @@ on:
     paths:
       - '.github/workflows/kenny-mega-archive-transfer.yml'
       - 'scripts/mega/build-kenny-archive.sh'
-      - 'scripts/mega/upload-archive.sh'
+      - 'scripts/mega/upload-structured-tree.sh'
       - 'data/training/2023-24/**'
       - 'data/player_evaluation/audits/genoa_2023_24/**'
       - 'data/player_evaluation/chronology/genoa_2023_24/**'
@@ -34,7 +34,7 @@ concurrency:
 jobs:
   archive-transfer:
     runs-on: ubuntu-22.04
-    timeout-minutes: 20
+    timeout-minutes: 30
     env:
       MEGA_EMAIL: ${{ secrets.MEGA_EMAIL }}
       MEGA_PASSWORD: ${{ secrets.MEGA_PASSWORD }}
@@ -67,13 +67,13 @@ jobs:
           sudo apt-get update
           sudo apt-get install --yes "/tmp/$package" zip unzip
 
-      - name: Build selected Kenny archive from allowlisted repository data
+      - name: Build ordered championship and season tree
         shell: bash
         run: bash scripts/mega/build-kenny-archive.sh
 
-      - name: Upload archive to MEGA and verify SHA-256 round trip
+      - name: Upload every ordered file to its MEGA folder and verify SHA-256
         shell: bash
-        run: bash scripts/mega/upload-archive.sh
+        run: bash scripts/mega/upload-structured-tree.sh
 
       - name: Confirm secure ephemeral handling
         if: always()
