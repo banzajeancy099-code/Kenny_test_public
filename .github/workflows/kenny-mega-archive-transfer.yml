@@ -24,8 +24,10 @@ jobs:
       MEGA_EMAIL: ${{ secrets.MEGA_EMAIL }}
       MEGA_PASSWORD: ${{ secrets.MEGA_PASSWORD }}
     steps:
-      - name: Checkout repository
+      - name: Checkout repository with the MEGA adapter branch
         uses: actions/checkout@v4
+        with:
+          ref: feature/mega-session-integration
 
       - name: Validate secrets
         shell: bash
