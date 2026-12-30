@@ -51,6 +51,7 @@ data class BridgeValidation(
 object BridgeRequestValidator {
     const val MAX_REQUEST_ID_LENGTH = 96
     const val MAX_QUERY_LENGTH = 256
+    const val MAX_COMMAND_ARGUMENT_LENGTH = 2048
     const val MAX_PATH_LENGTH = 1024
     const val MAX_TTL_MS = 60_000L
     private const val CLOCK_SKEW_MS = 30_000L
@@ -76,7 +77,8 @@ object BridgeRequestValidator {
             request.expiresAtEpochMs - request.createdAtEpochMs > MAX_TTL_MS
         ) return reject("Invalid request lifetime")
 
-        if (request.query.length > MAX_QUERY_LENGTH) return reject("Query too long")
+        if (request.query.length > MAX_COMMAND_ARGUMENT_LENGTH) return reject("Command argument too long")
+        if (command == BridgeCommand.SEARCH_FILES && request.query.length > MAX_QUERY_LENGTH) return reject("Search query too long")
         if (request.folderPath.length > MAX_PATH_LENGTH) return reject("Path too long")
         if (command.capability !in grant.capabilities) return reject("Capability not granted")
 
@@ -84,12 +86,15 @@ object BridgeRequestValidator {
         val normalizedRoot = normalizePath(grant.allowedRoot) ?: return reject("Invalid granted root")
         if (!isWithinRoot(normalizedPath, normalizedRoot)) return reject("Path outside granted root")
 
-        if (command == BridgeCommand.SEARCH_FILES && request.query.isBlank()) {
-            return reject("Search query is required")
-        }
-        if (command != BridgeCommand.SEARCH_FILES && request.query.isNotEmpty()) {
-            return reject("Unexpected query for command")
-        }
+        val requiresArgument = command in setOf(
+            BridgeCommand.SEARCH_FILES,
+            BridgeCommand.NAVIGATE,
+            BridgeCommand.OPEN_TAB,
+            BridgeCommand.CLICK_LINK,
+            BridgeCommand.START_CAPTURE
+        )
+        if (requiresArgument && request.query.isBlank()) return reject("Command argument is required")
+        if (!requiresArgument && request.query.isNotEmpty()) return reject("Unexpected command argument")
 
         return BridgeValidation(
             accepted = true,
