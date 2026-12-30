@@ -39,6 +39,10 @@ class DashboardActivity : Activity() {
     private var apiBusy = false
     private var apiError: String? = null
     private var apiSnapshot: DashboardApi.Snapshot? = null
+    private var remoteRows: List<DashboardApi.RemoteRow> = emptyList()
+    private var remoteError: String? = null
+    private var remoteLoading = false
+    private var remoteLoadedSection: Section? = null
 
     private enum class Section(val label: String) {
         HOME("Accueil"), ARCHIVES("Archives MEGA"), RUNNING("En cours"),
@@ -140,11 +144,11 @@ class DashboardActivity : Activity() {
         content.removeAllViews()
         when (currentSection) {
             Section.HOME -> home()
-            Section.ARCHIVES -> archives()
-            Section.RUNNING -> taskList("Aucune tâche en cours", "Les tâches actives apparaîtront ici dès que Cloudflare sera connecté.")
-            Section.QUEUED -> taskList("Aucune tâche en attente", "Les tâches acceptées et en attente de lancement apparaîtront ici.")
-            Section.FAILED -> taskList("Aucun échec enregistré", "Les tâches échouées et leurs diagnostics seront affichés ici, avec une option de relance.")
-            Section.CAPTCHA -> captcha()
+            Section.ARCHIVES -> remoteList("/v1/mobile/archives", "Archives MEGA", "Aucun fichier archivé pour le moment.")
+            Section.RUNNING -> remoteList("/v1/mobile/tasks", "Tâches en cours", "Aucune tâche en cours.", setOf("RUNNER_STARTING", "RESTORING_PROFILE", "RUNNING", "WAITING_NETWORK", "PAUSED_FOR_CAPTCHA", "WAITING_FOR_USER", "RESUMING", "UPLOADING_TO_MEGA", "VERIFYING_MEGA"))
+            Section.QUEUED -> remoteList("/v1/mobile/tasks", "Tâches en attente", "Aucune tâche en attente.", setOf("QUEUED", "DISPATCHING", "RETRY_WAIT"))
+            Section.FAILED -> remoteList("/v1/mobile/tasks", "Tâches en échec", "Aucun échec enregistré.", setOf("FAILED"))
+            Section.CAPTCHA -> remoteList("/v1/mobile/interventions", "Interventions humaines", "Aucune intervention en attente.", setOf("PENDING", "ACTIVE"))
             Section.SETTINGS -> settings()
         }
     }
@@ -181,30 +185,37 @@ class DashboardActivity : Activity() {
         }
     }
 
-    private fun archives() {
-        addSectionTitle("Stockage MEGA", "Les archives seront consultables sans les conserver durablement sur le téléphone.")
-        notice("MEGA n'est pas encore connecté", "La connexion sera réalisée côté serveur via Cloudflare et le worker. L'application recevra uniquement des références autorisées et temporaires.")
-        actionCard("Actualiser les archives", "Récupérer la liste depuis le service Kenny", "↻", enabled = false) {
-            unavailable("Le connecteur MEGA / Cloudflare n'est pas encore configuré.")
+    private fun remoteList(route: String, heading: String, emptyMessage: String, states: Set<String>? = null) {
+        addSectionTitle(heading, "Données récupérées depuis le Worker Cloudflare sécurisé.")
+        if (apiBaseUrl.isBlank() || apiToken.isBlank()) {
+            notice("Connexion requise", "Configure l'adresse du Worker et le jeton temporaire de cet appareil.")
+            actionCard("Configurer Cloudflare", "Adresse HTTPS et jeton d'accès", "⚙") { configureCloudflare() }
+            return
         }
-        actionCard("Rechercher dans les archives", "Rechercher une page, un fichier ou un domaine", "⌕", enabled = false) {
-            unavailable("La recherche sera activée après connexion du service.")
+        if (remoteLoadedSection != currentSection && !remoteLoading) {
+            remoteLoading = true
+            remoteError = null
+            DashboardApi.loadRows(apiBaseUrl, apiToken, route) { result ->
+                remoteLoading = false
+                remoteLoadedSection = currentSection
+                remoteRows = result.rows
+                remoteError = result.error
+                if (remoteError?.contains("accès refusé", true) == true) apiToken = ""
+                renderSection()
+            }
         }
-    }
-
-    private fun taskList(title: String, description: String) {
-        addSectionTitle("Suivi des tâches", "Les états proviendront de la base de tâches Cloudflare.")
-        notice(title, description)
-        actionCard("Actualiser", "Synchroniser l'état des tâches", "↻", enabled = false) {
-            unavailable("L'API des tâches n'est pas encore connectée.")
+        if (remoteLoading) notice("Synchronisation…", "Lecture des données Cloudflare en cours.")
+        remoteError?.let { notice("Erreur de synchronisation", it) }
+        val visible = remoteRows.filter { states == null || it.state in states }
+        if (remoteError == null && !remoteLoading && visible.isEmpty()) notice("Aucun élément", emptyMessage)
+        visible.forEach { item ->
+            val detail = listOf(item.state, item.detail).filter { it.isNotBlank() }.joinToString(" • ")
+            notice(item.title, detail.ifBlank { "Aucun détail supplémentaire." })
         }
-    }
-
-    private fun captcha() {
-        addSectionTitle("Interventions humaines", "Tous les CAPTCHA en attente, regroupés par tâche.")
-        notice("Aucun flux CAPTCHA connecté", "Lorsqu'un runner GitHub mettra une tâche en pause, elle apparaîtra ici. Tu pourras ouvrir sa vue distante, résoudre le défi manuellement et demander la reprise.")
-        actionCard("Actualiser les interventions", "Rechercher les CAPTCHA en attente", "↻", enabled = false) {
-            unavailable("Le relais d'intervention Cloudflare n'est pas encore déployé.")
+        actionCard("Actualiser", "Recharger les données depuis Cloudflare", "↻", enabled = !remoteLoading) {
+            remoteLoadedSection = null
+            remoteRows = emptyList()
+            renderSection()
         }
     }
 
