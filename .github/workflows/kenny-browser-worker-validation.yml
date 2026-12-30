@@ -33,5 +33,16 @@ jobs:
             exit 1
           fi
           echo "No Bzzoiro integration found."
-      - name: Check D1 migration is present
-        run: test -s workers/kenny-browser/migrations/0001_kenny_browser.sql
+      - name: Check D1 migration and one-time bootstrap gate
+        run: |
+          test -s workers/kenny-browser/migrations/0001_kenny_browser.sql
+          grep -q "CREATE TABLE IF NOT EXISTS bootstrap_state" workers/kenny-browser/migrations/0001_kenny_browser.sql
+          grep -q '"/v1/admin/bootstrap-device"' workers/kenny-browser/src/index.js
+          grep -q "bootstrap_already_used" workers/kenny-browser/src/index.js
+      - name: Check D1 workflow never deploys the Worker
+        run: |
+          test -s .github/workflows/kenny-browser-d1-provision.yml
+          if grep -niE 'wrangler.*deploy|workers/scripts/kenny-web' .github/workflows/kenny-browser-d1-provision.yml; then
+            echo "D1 provisioning workflow must not deploy or replace the production Worker."
+            exit 1
+          fi
