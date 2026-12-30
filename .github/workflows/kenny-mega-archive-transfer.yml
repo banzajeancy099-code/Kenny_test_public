@@ -2,12 +2,27 @@ name: Kenny MEGA Archive Transfer
 
 on:
   workflow_dispatch:
+    inputs:
+      archive_profile:
+        description: "Jeu de données Kenny à archiver dans MEGA"
+        required: true
+        type: choice
+        default: all-curated
+        options:
+          - all-curated
+          - kte-2023-24
+          - kpe-genoa-2023-24
   push:
     branches:
       - feature/mega-session-integration
     paths:
       - '.github/workflows/kenny-mega-archive-transfer.yml'
+      - 'scripts/mega/build-kenny-archive.sh'
       - 'scripts/mega/upload-archive.sh'
+      - 'data/training/2023-24/**'
+      - 'data/player_evaluation/audits/genoa_2023_24/**'
+      - 'data/player_evaluation/chronology/genoa_2023_24/**'
+      - 'data/research/genoa_2023_24_*'
 
 permissions:
   contents: read
@@ -23,20 +38,25 @@ jobs:
     env:
       MEGA_EMAIL: ${{ secrets.MEGA_EMAIL }}
       MEGA_PASSWORD: ${{ secrets.MEGA_PASSWORD }}
+      ARCHIVE_PROFILE: ${{ inputs.archive_profile || 'all-curated' }}
     steps:
-      - name: Checkout repository with the MEGA adapter branch
+      - name: Checkout Kenny data and MEGA adapter
         uses: actions/checkout@v4
         with:
           ref: feature/mega-session-integration
 
-      - name: Validate secrets
+      - name: Validate secrets and archive profile
         shell: bash
         run: |
           set -euo pipefail
           [[ -n "${MEGA_EMAIL:-}" ]] || { echo "::error::MEGA_EMAIL is missing."; exit 1; }
           [[ -n "${MEGA_PASSWORD:-}" ]] || { echo "::error::MEGA_PASSWORD is missing."; exit 1; }
+          case "$ARCHIVE_PROFILE" in
+            all-curated|kte-2023-24|kpe-genoa-2023-24) ;;
+            *) echo "::error::Unsupported archive profile."; exit 2 ;;
+          esac
 
-      - name: Install MEGAcmd
+      - name: Install MEGAcmd and archive utilities
         shell: bash
         run: |
           set -euo pipefail
@@ -45,27 +65,19 @@ jobs:
             "https://mega.nz/linux/repo/xUbuntu_22.04/amd64/$package" \
             --output "/tmp/$package"
           sudo apt-get update
-          sudo apt-get install --yes "/tmp/$package" zip
+          sudo apt-get install --yes "/tmp/$package" zip unzip
 
-      - name: Build a harmless ZIP archive for end-to-end verification
+      - name: Build selected Kenny archive from allowlisted repository data
         shell: bash
-        run: |
-          set -euo pipefail
-          mkdir -p "$RUNNER_TEMP/kenny-mega-payload"
-          printf 'Kenny Browser archive transfer verification.\n' \
-            > "$RUNNER_TEMP/kenny-mega-payload/README.txt"
-          printf 'run_id=%s\n' "$GITHUB_RUN_ID" \
-            > "$RUNNER_TEMP/kenny-mega-payload/manifest.txt"
-          (cd "$RUNNER_TEMP/kenny-mega-payload" && zip -q -r "$RUNNER_TEMP/kenny-mega-test.zip" .)
-          echo "MEGA_ARCHIVE=$RUNNER_TEMP/kenny-mega-test.zip" >> "$GITHUB_ENV"
+        run: bash scripts/mega/build-kenny-archive.sh
 
       - name: Upload archive to MEGA and verify SHA-256 round trip
         shell: bash
         run: bash scripts/mega/upload-archive.sh
 
-      - name: Confirm no session or archive artifact is retained on GitHub
+      - name: Confirm secure ephemeral handling
         if: always()
         shell: bash
         run: |
-          echo "The runner is ephemeral; MEGA is the durable archive destination."
-          echo "No MEGA session, password, or uploaded archive is published as a GitHub artifact."
+          echo "MEGA credentials and session remain only in the ephemeral runner."
+          echo "No archive, session, or credentials are published as GitHub artifacts."
