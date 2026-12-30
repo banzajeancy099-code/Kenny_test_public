@@ -17,7 +17,7 @@ jobs:
     env:
       CLOUDFLARE_ACCOUNT_ID: 8a5d537fa4a300cb8b178532854c84ef
       D1_DATABASE_NAME: kenny-browser-staging
-      WORKER_NAME: kenny-browser-api
+      WORKER_NAME: kenny-browser-staging-api
       CLOUDFLARE_EMAIL: ${{ secrets.CLOUDFLARE_EMAIL }}
       CLOUDFLARE_API_KEY: ${{ secrets.CLOUDFLARE_API_KEY }}
       KENNY_OWNER_ID: ${{ vars.KENNY_OWNER_ID }}
@@ -33,8 +33,10 @@ jobs:
           test -n "$CLOUDFLARE_EMAIL" || { echo "::error::Missing CLOUDFLARE_EMAIL"; exit 1; }
           test -n "$CLOUDFLARE_API_KEY" || { echo "::error::Missing CLOUDFLARE_API_KEY"; exit 1; }
           test "$D1_DATABASE_NAME" = "kenny-browser-staging"
-          test "$WORKER_NAME" = "kenny-browser-api"
+          test "$WORKER_NAME" = "kenny-browser-staging-api"
           echo "Target locked to D1=$D1_DATABASE_NAME and Worker=$WORKER_NAME."
+          test "$WORKER_NAME" != "kenny-browser-api"
+          test "$D1_DATABASE_NAME" != "kenny-browser-prod"
           echo "Production database and Worker names are not referenced by this workflow."
 
       - name: Resolve or create staging D1 database
@@ -52,6 +54,7 @@ jobs:
             db_id="$(jq -r '.result.uuid' <<<"$created")"
           fi
           test -n "$db_id" && test "$db_id" != "null"
+          test "$db_id" != "344f3364-82ab-4aec-9e07-55582ada09e2" || { echo "::error::Refusing to use production D1 database ID."; exit 1; }
           echo "database_id=$db_id" >> "$GITHUB_OUTPUT"
           echo "Staging D1 resolved: $D1_DATABASE_NAME ($db_id)"
 
@@ -66,7 +69,7 @@ jobs:
             python3 - "$migration" > /tmp/kenny-d1-statements.json <<'PY'
           import json, pathlib, re, sys
           sql = pathlib.Path(sys.argv[1]).read_text()
-          sql = re.sub(r"(?m)^\\s*--.*$", "", sql)
+          sql = re.sub(r"(?m)^\s*--.*$", "", sql)
           statements = [part.strip() for part in sql.split(";") if part.strip()]
           print(json.dumps(statements))
           PY
@@ -89,7 +92,7 @@ jobs:
         run: |
           set -euo pipefail
           cat > /tmp/wrangler-staging.toml <<EOF
-          name = "kenny-browser-api"
+          name = "kenny-browser-staging-api"
           main = "$GITHUB_WORKSPACE/workers/kenny-browser/src/index.js"
           compatibility_date = "2026-12-30"
           account_id = "$CLOUDFLARE_ACCOUNT_ID"
@@ -157,8 +160,8 @@ jobs:
             echo "## Kenny staging deployment"
             echo "- D1 database: `kenny-browser-staging`"
             echo "- D1 ID: `$D1_DATABASE_ID`"
-            echo "- Worker: `kenny-browser-api`"
-            echo "- Worker URL: https://kenny-browser-api.<Cloudflare workers.dev subdomain>.workers.dev"
+            echo "- Worker: `kenny-browser-staging-api`"
+            echo "- Worker URL: https://kenny-browser-staging-api.<Cloudflare workers.dev subdomain>.workers.dev"
             echo "- Production Worker/database were not targeted."
             if [[ -n "$KENNY_RUNNER_REPORT_SECRET" ]]; then
               echo "- Runner report relay secret: configured."
