@@ -1,0 +1,52 @@
+name: Retrieve Kenny Worker source from Cloudflare
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  export-worker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Retrieve kenny-web source (read-only)
+        env:
+          CLOUDFLARE_API_KEY: ${{ secrets.CLOUDFLARE_API_KEY }}
+          CLOUDFLARE_EMAIL: ${{ secrets.CLOUDFLARE_EMAIL }}
+          CLOUDFLARE_ACCOUNT_ID: 8a5d537fa4a300cb8b178532854c84ef
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -z "${CLOUDFLARE_API_KEY}" || -z "${CLOUDFLARE_EMAIL}" ]]; then
+            echo "::error::Missing Cloudflare credentials in repository secrets."
+            exit 1
+          fi
+
+          mkdir -p cloudflare-export
+          status="$(curl --silent --show-error \
+            --output cloudflare-export/kenny-web.multipart \
+            --write-out '%{http_code}' \
+            --header "X-Auth-Email: ${CLOUDFLARE_EMAIL}" \
+            --header "X-Auth-Key: ${CLOUDFLARE_API_KEY}" \
+            --header "Content-Type: application/json" \
+            "https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/workers/scripts/kenny-web")"
+
+          if [[ "${status}" != "200" ]]; then
+            rm -f cloudflare-export/kenny-web.multipart
+            echo "::error::Cloudflare source export failed (HTTP ${status}). Check read permissions for Workers Scripts."
+            exit 1
+          fi
+
+          test -s cloudflare-export/kenny-web.multipart
+          echo "Worker source response retrieved. Size: $(wc -c < cloudflare-export/kenny-web.multipart) bytes"
+          printf '%s\n' "This is the raw Cloudflare multipart response for Worker kenny-web." > cloudflare-export/README.txt
+
+      - name: Upload source export as temporary artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: kenny-web-cloudflare-source
+          path: cloudflare-export/
+          retention-days: 7
+          if-no-files-found: error
