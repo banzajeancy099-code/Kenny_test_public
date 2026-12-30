@@ -1,0 +1,51 @@
+name: Cloudflare Kenny Worker connection test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-cloudflare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify Cloudflare credentials and locate kenny-web (read-only)
+        env:
+          CLOUDFLARE_API_KEY: ${{ secrets.CLOUDFLARE_API_KEY }}
+          CLOUDFLARE_EMAIL: ${{ secrets.CLOUDFLARE_EMAIL }}
+          CLOUDFLARE_ACCOUNT_ID: 8a5d537fa4a300cb8b178532854c84ef
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -z "${CLOUDFLARE_API_KEY}" || -z "${CLOUDFLARE_EMAIL}" ]]; then
+            echo "::error::Missing CLOUDFLARE_API_KEY or CLOUDFLARE_EMAIL repository secret."
+            exit 1
+          fi
+
+          auth_args=(-H "X-Auth-Email: ${CLOUDFLARE_EMAIL}" -H "X-Auth-Key: ${CLOUDFLARE_API_KEY}" -H "Content-Type: application/json")
+
+          user_response="$(curl --fail-with-body --silent --show-error "${auth_args[@]}" https://api.cloudflare.com/client/v4/user)"
+          user_ok="$(jq -r '.success // false' <<< "$user_response")"
+          if [[ "$user_ok" != "true" ]]; then
+            echo "::error::Cloudflare authentication failed. Check the email and Global API Key secrets."
+            exit 1
+          fi
+          echo "Cloudflare authentication: OK"
+
+          scripts_response="$(curl --fail-with-body --silent --show-error "${auth_args[@]}" "https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/workers/scripts")"
+          scripts_ok="$(jq -r '.success // false' <<< "$scripts_response")"
+          if [[ "$scripts_ok" != "true" ]]; then
+            echo "::error::Cloudflare authentication succeeded, but listing Workers failed. Check account access."
+            exit 1
+          fi
+
+          worker_found="$(jq -r '[.result[]?.id] | any(. == "kenny-web")' <<< "$scripts_response")"
+          if [[ "$worker_found" != "true" ]]; then
+            echo "::error::Cloudflare account authenticated, but Worker kenny-web was not found in this account."
+            exit 1
+          fi
+
+          echo "Worker kenny-web: found"
+          echo "Read-only connection test: PASSED"
