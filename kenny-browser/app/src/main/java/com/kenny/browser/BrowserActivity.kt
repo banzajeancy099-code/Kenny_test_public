@@ -1191,7 +1191,7 @@ class BrowserActivity : Activity() {
 
     private fun readActivePage() {
         web.evaluateJavascript("(function(){return document.body ? document.body.innerText : '';})()") { raw ->
-            val content = runCatching { JSONTokener(raw ?: "\"\\\"\\\"").nextValue() as? String }.getOrNull().orEmpty()
+            val content = runCatching { JSONTokener(raw ?: "\"\"").nextValue() as? String }.getOrNull().orEmpty()
             val clipped = content.take(12000)
             AlertDialog.Builder(this).setTitle(web.title?.take(100) ?: "Texte de la page")
                 .setMessage(if (clipped.isBlank()) "Aucun texte lisible sur cette page." else clipped + if (content.length > clipped.length) "\n\n[Texte tronqué à 12 000 caractères]" else "")
