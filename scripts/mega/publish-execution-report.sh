@@ -4,6 +4,8 @@ set -euo pipefail
 : "${MEGA_EMAIL:?MEGA_EMAIL is required}"
 : "${MEGA_PASSWORD:?MEGA_PASSWORD is required}"
 : "${MEGA_ARCHIVE_ROOT:?MEGA_ARCHIVE_ROOT is required}"
+: "${MEGA_UPLOAD_MANIFEST:?MEGA_UPLOAD_MANIFEST is required}"
+[[ -f "$MEGA_UPLOAD_MANIFEST" ]] || { echo "::error::Verified MEGA upload manifest is missing."; exit 1; }
 
 run_id="${GITHUB_RUN_ID:-0}"
 run_attempt="${GITHUB_RUN_ATTEMPT:-1}"
