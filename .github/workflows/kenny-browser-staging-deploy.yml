@@ -114,11 +114,26 @@ jobs:
           set -euo pipefail
           printf '%s' "$KENNY_RUNNER_REPORT_SECRET" | npx --yes wrangler@4 secret put KENNY_RUNNER_REPORT_SECRET --config /tmp/wrangler-staging.toml
 
-      - name: Verify staging Worker health
+      - name: Resolve Cloudflare workers.dev subdomain
+        id: subdomain
         shell: bash
         run: |
           set -euo pipefail
-          url="https://$WORKER_NAME.$(echo "$GITHUB_REPOSITORY_OWNER" | tr '[:upper:]' '[:lower:]').workers.dev/health"
+          response="$(curl --fail-with-body --silent --show-error \
+            -H "X-Auth-Email: $CLOUDFLARE_EMAIL" -H "X-Auth-Key: $CLOUDFLARE_API_KEY" \
+            "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/workers/subdomain")"
+          jq -e '.success == true' <<<"$response" >/dev/null
+          subdomain="$(jq -r '.result.subdomain // empty' <<<"$response")"
+          test -n "$subdomain" || { echo "::error::No workers.dev subdomain is configured for this Cloudflare account."; exit 1; }
+          echo "value=$subdomain" >> "$GITHUB_OUTPUT"
+
+      - name: Verify staging Worker health
+        env:
+          WORKERS_SUBDOMAIN: ${{ steps.subdomain.outputs.value }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          url="https://$WORKER_NAME.$WORKERS_SUBDOMAIN.workers.dev/health"
           for attempt in $(seq 1 12); do
             if body="$(curl --fail-with-body --silent --show-error "$url")"; then
               jq -e '.ok == true and .service == "kenny-browser-api"' <<<"$body" >/dev/null
@@ -140,7 +155,7 @@ jobs:
             echo "- D1 database: `kenny-browser-staging`"
             echo "- D1 ID: `$D1_DATABASE_ID`"
             echo "- Worker: `kenny-browser-api`"
-            echo "- URL: https://kenny-browser-api.$(echo "$GITHUB_REPOSITORY_OWNER" | tr '[:upper:]' '[:lower:]').workers.dev"
+            echo "- Worker URL: https://kenny-browser-api.<Cloudflare workers.dev subdomain>.workers.dev"
             echo "- Production Worker/database were not targeted."
             if [[ -n "$KENNY_RUNNER_REPORT_SECRET" ]]; then
               echo "- Runner report relay secret: configured."
