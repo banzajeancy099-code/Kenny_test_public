@@ -33,6 +33,7 @@ class ControlActivity : Activity() {
     private lateinit var bootstrap: EditText
     private lateinit var deviceName: EditText
     private lateinit var connect: Button
+    private lateinit var disconnectButton: Button
     private var token: String? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -225,7 +226,7 @@ class ControlActivity : Activity() {
             true
         ) { if (token.isNullOrBlank()) enroll() else refreshAll() }
         setupCard.addView(connect, LinearLayout.LayoutParams(-1, dp(48)).apply { topMargin = dp(12) })
-        val disconnect = actionButton("Déconnecter cet appareil", false) {
+        disconnectButton = actionButton("Déconnecter cet appareil", false) {
             TokenVault.clear(this@ControlActivity)
             token = null
             counts.text = "Archives  —\nEn cours  —\nEn attente  —\nÉchecs  —\nCAPTCHA  —"
@@ -235,10 +236,10 @@ class ControlActivity : Activity() {
             connect.text = "Connecter cet appareil"
             deviceName.visibility = View.VISIBLE
             bootstrap.visibility = View.VISIBLE
-            it@actionButton
+            disconnectButton.visibility = View.GONE
         }
-        setupCard.addView(disconnect, LinearLayout.LayoutParams(-1, dp(44)).apply { topMargin = dp(7) })
-        disconnect.visibility = if (token.isNullOrBlank()) View.GONE else View.VISIBLE
+        setupCard.addView(disconnectButton, LinearLayout.LayoutParams(-1, dp(44)).apply { topMargin = dp(7) })
+        disconnectButton.visibility = if (token.isNullOrBlank()) View.GONE else View.VISIBLE
         if (!token.isNullOrBlank()) {
             deviceName.visibility = View.GONE
             bootstrap.visibility = View.GONE
@@ -295,6 +296,7 @@ class ControlActivity : Activity() {
                         connect.text = "Synchroniser Kenny"
                         deviceName.visibility = View.GONE
                         bootstrap.visibility = View.GONE
+                        disconnectButton.visibility = View.VISIBLE
                         status.text = "Appareil enregistré • Jeton chiffré sur cet appareil (expiration 30 jours)."
                         refreshAll()
                     } else status.text = "Enregistrement refusé : ${response.optString("error", "réponse invalide")}"
