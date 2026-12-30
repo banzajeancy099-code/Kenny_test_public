@@ -79,4 +79,79 @@ internal object DashboardApi {
             main.post { callback(result) }
         }
     }
+    data class RemoteRow(
+        val title: String,
+        val detail: String,
+        val state: String,
+        val timestamp: Long
+    )
+    data class RowsResult(val rows: List<RemoteRow> = emptyList(), val error: String? = null)
+
+    fun loadRows(baseUrl: String, bearerToken: String, route: String, callback: (RowsResult) -> Unit) {
+        val allowedRoutes = setOf(
+            "/v1/mobile/archives", "/v1/mobile/tasks",
+            "/v1/mobile/interventions", "/v1/mobile/reports"
+        )
+        require(route in allowedRoutes) { "Route API Kenny non autorisée." }
+        executor.execute {
+            val result = runCatching {
+                val normalized = baseUrl.trim().trimEnd('/')
+                require(normalized.startsWith("https://", ignoreCase = true)) {
+                    "L'adresse Cloudflare doit utiliser HTTPS."
+                }
+                require(bearerToken.isNotBlank()) { "Jeton d'accès manquant." }
+                val connection = URL("$normalized$route?limit=100").openConnection() as HttpURLConnection
+                try {
+                    connection.requestMethod = "GET"
+                    connection.connectTimeout = 10_000
+                    connection.readTimeout = 15_000
+                    connection.instanceFollowRedirects = false
+                    connection.setRequestProperty("Accept", "application/json")
+                    connection.setRequestProperty("Authorization", "Bearer $bearerToken")
+                    val code = connection.responseCode
+                    val stream = if (code in 200..299) connection.inputStream else connection.errorStream
+                    val body = stream?.bufferedReader(Charsets.UTF_8)?.use { it.readText() }.orEmpty()
+                    if (code !in 200..299) {
+                        val error = runCatching { JSONObject(body).optString("error") }.getOrNull()
+                        throw IllegalStateException(
+                            if (code == 401 || code == 403) "Accès refusé. Renouvelle l'autorisation de cet appareil."
+                            else error?.takeIf { it.isNotBlank() } ?: "Erreur API HTTP $code."
+                        )
+                    }
+                    val data = JSONObject(body).optJSONArray("data")
+                        ?: throw IllegalStateException("Réponse API incomplète : liste data absente.")
+                    buildList {
+                        for (index in 0 until data.length()) {
+                            val item = data.optJSONObject(index) ?: continue
+                            val title = when {
+                                item.has("file_name") -> item.optString("file_name")
+                                item.has("workflow_name") -> item.optString("workflow_name")
+                                item.has("site_origin") -> item.optString("site_origin")
+                                item.has("id") -> item.optString("id")
+                                else -> item.optString("report_id", "Élément Kenny")
+                            }
+                            val state = item.optString("state").ifBlank { item.optString("status") }
+                            val detail = when {
+                                item.has("size_bytes") -> "${item.optLong("size_bytes")} octets • SHA-256 : ${item.optString("sha256", "non fourni")}"
+                                item.has("mega_root") -> "${item.optString("mega_root")} • ${item.optInt("file_count")} fichier(s)"
+                                item.has("safe_error_code") && item.optString("safe_error_code").isNotBlank() -> item.optString("safe_error_code")
+                                item.has("site_origin") -> item.optString("site_origin")
+                                item.has("task_id") -> "Tâche : ${item.optString("task_id")}"
+                                else -> item.optString("safe_page_title", "")
+                            }
+                            val timestamp = item.optLong("created_at", 0L)
+                            add(RemoteRow(title, detail, state, timestamp))
+                        }
+                    }
+                } finally {
+                    connection.disconnect()
+                }
+            }.fold(
+                onSuccess = { RowsResult(rows = it) },
+                onFailure = { RowsResult(error = it.message ?: "Lecture Cloudflare impossible.") }
+            )
+            main.post { callback(result) }
+        }
+    }
+
 }
