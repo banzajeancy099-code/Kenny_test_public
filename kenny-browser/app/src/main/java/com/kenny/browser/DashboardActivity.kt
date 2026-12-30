@@ -173,7 +173,12 @@ class DashboardActivity : Activity() {
         actionCard("Tâches en attente", "Consulter les tâches qui attendent leur exécution", "›") { go(Section.QUEUED) }
         actionCard("Échecs", "Consulter les erreurs et relancer après diagnostic", "›") { go(Section.FAILED) }
         actionCard("CAPTCHA à résoudre", "Retrouver toutes les interventions humaines", "›") { go(Section.CAPTCHA) }
-        notice("Connexion non configurée", "Cette interface est la première étape Android. Les compteurs restent « — » tant que l'API Cloudflare n'est pas branchée. Aucun chiffre fictif n'est affiché.")
+        if (apiSnapshot == null) {
+            notice("Données non disponibles", apiError ?: "Connecte le Worker Cloudflare pour afficher les compteurs réels. Aucun chiffre fictif n'est affiché.")
+        } else {
+            notice("Synchronisation réussie", "Les compteurs ci-dessus proviennent du dernier relevé Cloudflare.")
+            notice("CAPTCHA en attente", "${apiSnapshot!!.pendingCaptchaCount} intervention(s) humaine(s) en attente.")
+        }
     }
 
     private fun archives() {
