@@ -16,10 +16,10 @@ This Worker replaces the former Bzzoiro live-scores proxy. The Bzzoiro routes (/
 - GET /v1/mobile/tasks?limit=50
 - GET /v1/mobile/interventions?limit=50
 - GET /v1/mobile/archives?limit=50
-- GET /v1/mobile/reports?limit=50 (requires `reports:read`)
+- GET /v1/mobile/reports?limit=50 (requires `archives:read`)
 - POST /v1/runner/reports (runner secret required; metadata-only JSON, maximum 64 KiB)
 
 All /v1 routes require a valid unexpired Bearer device token and the route-specific capability. Responses are no-store. Unknown routes return 404. Missing D1 binding returns 503.
 
 ## Deliberately not enabled yet
-Task creation/dispatch, retry/cancel, CAPTCHA input/streaming, device-token renewal/revocation, and direct MEGA file transfer through this Worker are not implemented. The runner uploads archives and its JSON execution report directly to MEGA, then sends only report metadata to the authenticated report relay. The Android report-list route requires a device token with the `reports:read` capability; newly enrolled devices receive it. MEGA credentials and file bodies belong only in the trusted ephemeral runner; this Worker stores metadata only. Do not deploy until D1 is provisioned, the two Worker-side bootstrap settings are configured securely, and validation plus a staging smoke test pass. The D1 workflow intentionally does not deploy the Worker.
+Task creation/dispatch, retry/cancel, CAPTCHA input/streaming, device-token renewal/revocation, and direct MEGA file transfer through this Worker are not implemented. The runner uploads archives and its JSON execution report directly to MEGA, then sends only report metadata to the authenticated report relay. The Android report-list route reuses the existing `archives:read` capability, so an already enrolled device does not need a new token. MEGA credentials and file bodies belong only in the trusted ephemeral runner; this Worker stores metadata only. Do not deploy until D1 is provisioned, the two Worker-side bootstrap settings are configured securely, and validation plus a staging smoke test pass. The D1 workflow intentionally does not deploy the Worker.
