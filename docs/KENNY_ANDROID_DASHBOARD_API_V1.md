@@ -1,6 +1,6 @@
 # Kenny Android dashboard API contract (v1)
 
-Status: client contract implemented; Cloudflare Worker endpoint is not yet implemented or deployed.
+Status: Android client contract implemented. A first read-only Kenny Browser Worker API slice now exists under `workers/kenny-browser/`; it is not deployed. D1 provisioning and secure device-token issuance remain prerequisites.
 
 ## Authentication
 
