@@ -62,14 +62,14 @@ jobs:
           echo "database_id=$db_id" >> "$GITHUB_OUTPUT"
           echo "Staging D1 resolved: $D1_DATABASE_NAME ($db_id)"
 
-      - name: Apply both schema migrations to staging D1 only
+      - name: Apply all schema migrations to staging D1 only
         env:
           D1_DATABASE_ID: ${{ steps.d1.outputs.database_id }}
         shell: bash
         run: |
           set -euo pipefail
           endpoint="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/d1/database/$D1_DATABASE_ID/query"
-          for migration in workers/kenny-browser/migrations/0001_kenny_browser.sql workers/kenny-browser/migrations/0002_execution_reports.sql; do
+          for migration in workers/kenny-browser/migrations/0001_kenny_browser.sql workers/kenny-browser/migrations/0002_execution_reports.sql workers/kenny-browser/migrations/0003_archive_catalogue.sql; do
             python3 - "$migration" > /tmp/kenny-d1-statements.json <<'PY'
           import json, pathlib, re, sys
           sql = pathlib.Path(sys.argv[1]).read_text()
