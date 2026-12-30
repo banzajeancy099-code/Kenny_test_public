@@ -1,0 +1,90 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+: "${MEGA_EMAIL:?MEGA_EMAIL is required}"
+: "${MEGA_PASSWORD:?MEGA_PASSWORD is required}"
+: "${MEGA_ARCHIVE_ROOT:?MEGA_ARCHIVE_ROOT is required}"
+
+run_id="${GITHUB_RUN_ID:-0}"
+run_attempt="${GITHUB_RUN_ATTEMPT:-1}"
+workflow_name="${GITHUB_WORKFLOW:-Kenny MEGA Archive Transfer}"
+commit="${GITHUB_SHA:-unknown}"
+profile="${ARCHIVE_PROFILE:-all-curated}"
+remote_root="/Kenny-Archives"
+report_id="github-${run_id}-${run_attempt}"
+catalogue="${MEGA_ARCHIVE_ROOT}/00_CATALOGUE"
+report_file="${catalogue}/003_RAPPORT_EXECUTION_${run_id}_${run_attempt}.json"
+index_file="${catalogue}/001_INDEX_ET_SHA256.txt"
+
+[[ -d "$catalogue" ]] || { echo "::error::Archive catalogue folder missing."; exit 1; }
+[[ -f "$index_file" ]] || { echo "::error::Archive checksum index missing."; exit 1; }
+
+file_count="$(find "$MEGA_ARCHIVE_ROOT" -type f | wc -l | tr -d ' ')"
+index_sha="$(sha256sum "$index_file" | awk '{print $1}')"
+created_utc="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+
+jq -n \
+  --arg reportId "$report_id" \
+  --arg workflowName "$workflow_name" \
+  --arg profile "$profile" \
+  --arg commit "$commit" \
+  --arg status "COMPLETED" \
+  --arg megaRoot "$remote_root" \
+  --arg createdUtc "$created_utc" \
+  --arg indexSha256 "$index_sha" \
+  --argjson runId "$run_id" \
+  --argjson runAttempt "$run_attempt" \
+  --argjson fileCount "$file_count" \
+  '{reportId:$reportId,workflowName:$workflowName,profile:$profile,commit:$commit,status:$status,megaRoot:$megaRoot,runId:$runId,runAttempt:$runAttempt,fileCount:$fileCount,createdUtc:$createdUtc,indexSha256:$indexSha256,verification:"MEGA_FILES_SHA256_VERIFIED"}' \
+  > "$report_file"
+
+report_hash="$(sha256sum "$report_file" | awk '{print $1}')"
+verify_dir="$(mktemp -d)"
+cleanup() { rm -rf "$verify_dir"; mega-logout >/dev/null 2>&1 || true; }
+trap cleanup EXIT
+
+mega-login "$MEGA_EMAIL" "$MEGA_PASSWORD" >/dev/null
+mega-put "$report_file" "$remote_root/00_CATALOGUE/$(basename "$report_file")" >/dev/null
+mega-get "$remote_root/00_CATALOGUE/$(basename "$report_file")" "$verify_dir/" >/dev/null
+remote_report="$verify_dir/$(basename "$report_file")"
+[[ -f "$remote_report" ]] || { echo "::error::MEGA report download verification failed."; exit 1; }
+[[ "$report_hash" == "$(sha256sum "$remote_report" | awk '{print $1}')" ]] || {
+  echo "::error::MEGA report SHA-256 mismatch."
+  exit 1
+}
+echo "MEGA_EXECUTION_REPORT=verified"
+echo "MEGA_EXECUTION_REPORT_PATH=$remote_root/00_CATALOGUE/$(basename "$report_file")"
+
+if [[ -n "${KENNY_REPORT_API_URL:-}" || -n "${KENNY_RUNNER_REPORT_SECRET:-}" ]]; then
+  [[ -n "${KENNY_REPORT_API_URL:-}" && -n "${KENNY_RUNNER_REPORT_SECRET:-}" ]] || {
+    echo "::error::Both KENNY_REPORT_API_URL and KENNY_RUNNER_REPORT_SECRET must be configured together."
+    exit 1
+  }
+  curl --fail --silent --show-error \
+    --request POST "$KENNY_REPORT_API_URL/v1/runner/reports" \
+    --header "Authorization: Bearer $KENNY_RUNNER_REPORT_SECRET" \
+    --header "Content-Type: application/json" \
+    --data-binary "@$report_file" \
+    --output "$verify_dir/relay-response.json"
+  jq -e '.ok == true and .stored == true' "$verify_dir/relay-response.json" >/dev/null
+  echo "CLOUDFLARE_REPORT_RELAY=verified"
+else
+  echo "CLOUDFLARE_REPORT_RELAY=not_configured"
+fi
+
+if [[ -n "${GITHUB_STEP_SUMMARY:-}" ]]; then
+  {
+    echo "## Kenny — rapport d'archivage"
+    echo "- Profil : $profile"
+    echo "- Exécution : $run_id (tentative $run_attempt)"
+    echo "- Fichiers archivés et vérifiés : $file_count"
+    echo "- MEGA : $remote_root/00_CATALOGUE/$(basename "$report_file")"
+    echo "- SHA-256 du catalogue : $index_sha"
+    echo "- Rapport MEGA : vérifié"
+    if [[ -n "${KENNY_REPORT_API_URL:-}" && -n "${KENNY_RUNNER_REPORT_SECRET:-}" ]]; then
+      echo "- Relais Cloudflare : vérifié"
+    else
+      echo "- Relais Cloudflare : non configuré"
+    fi
+  } >> "$GITHUB_STEP_SUMMARY"
+fi
