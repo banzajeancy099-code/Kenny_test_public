@@ -17,6 +17,8 @@ command -v mega-ls >/dev/null
 command -v mega-mkdir >/dev/null
 
 verify_dir="$(mktemp -d)"
+manifest_file="${RUNNER_TEMP:-/tmp}/kenny-mega-upload-manifest.jsonl"
+: > "$manifest_file"
 cleanup() {
   rm -rf "$verify_dir"
   mega-logout >/dev/null 2>&1 || true
@@ -99,8 +101,24 @@ while IFS= read -r -d '' local_file; do
     printf 'MEGA_FILE_VERIFIED=%s\n' "$rel"
   fi
 
+  if [[ "$rel" == CHAMPIONNATS/* ]]; then
+    IFS='/' read -r _ league_key season category file_name <<< "$rel"
+  else
+    league_key="CATALOGUE"
+    season="GLOBAL"
+    category="CATALOGUE"
+    file_name="$(basename "$rel")"
+  fi
+  size_bytes="$(stat -c '%s' "$local_file")"
+  jq -cn --arg leagueKey "$league_key" --arg season "$season" --arg category "$category" \
+    --arg fileName "$file_name" --arg megaObjectRef "$remote_file" \
+    --arg sha256 "$source_hash" --argjson sizeBytes "$size_bytes" \
+    '{leagueKey:$leagueKey,season:$season,category:$category,fileName:$fileName,megaObjectRef:$megaObjectRef,sizeBytes:$sizeBytes,sha256:$sha256}' \
+    >> "$manifest_file"
+
   count=$((count+1))
 done < <(find "$MEGA_ARCHIVE_ROOT" -type f -print0 | LC_ALL=C sort -z)
+printf 'MEGA_UPLOAD_MANIFEST=%s\n' "$manifest_file"
 
 [[ "$count" -gt 0 ]] || { echo "::error::No files found to upload."; exit 1; }
 printf 'MEGA_TREE_UPLOAD=verified\n'
