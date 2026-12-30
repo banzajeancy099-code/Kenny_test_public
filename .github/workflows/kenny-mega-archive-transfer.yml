@@ -2,6 +2,12 @@ name: Kenny MEGA Archive Transfer
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - feature/mega-session-integration
+    paths:
+      - '.github/workflows/kenny-mega-archive-transfer.yml'
+      - 'scripts/mega/upload-archive.sh'
 
 permissions:
   contents: read
@@ -37,7 +43,7 @@ jobs:
             "https://mega.nz/linux/repo/xUbuntu_22.04/amd64/$package" \
             --output "/tmp/$package"
           sudo apt-get update
-          sudo apt-get install --yes "/tmp/$package"
+          sudo apt-get install --yes "/tmp/$package" zip
 
       - name: Build a harmless ZIP archive for end-to-end verification
         shell: bash
