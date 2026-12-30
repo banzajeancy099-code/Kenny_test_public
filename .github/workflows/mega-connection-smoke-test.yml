@@ -12,7 +12,7 @@ concurrency:
 
 jobs:
   mega-smoke-test:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-22.04
     timeout-minutes: 15
     env:
       MEGA_EMAIL: ${{ secrets.MEGA_EMAIL }}
@@ -32,8 +32,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          package="megacmd-xUbuntu_24.04_amd64.deb"
-          url="https://mega.nz/linux/repo/xUbuntu_24.04/amd64/$package"
+          package="megacmd-xUbuntu_22.04_amd64.deb"
+          url="https://mega.nz/linux/repo/xUbuntu_22.04/amd64/$package"
           curl --fail --silent --show-error --location "$url" --output "/tmp/$package"
           sudo apt-get update
           sudo apt-get install --yes "/tmp/$package"
