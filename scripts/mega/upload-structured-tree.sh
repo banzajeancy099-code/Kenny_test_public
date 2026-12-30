@@ -52,8 +52,7 @@ while IFS= read -r -d '' local_file; do
       filename="$(basename "$local_file")"
       if [[ "$filename" == *.* ]]; then
         stem="${filename%.*}"
-        extension=". ${filename##*.}"
-        extension="${extension# }"
+        extension=".${filename##*.}"
       else
         stem="$filename"
         extension=""
