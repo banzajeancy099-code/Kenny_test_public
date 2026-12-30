@@ -77,7 +77,7 @@ if [[ -n "${KENNY_REPORT_API_URL:-}" || -n "${KENNY_RUNNER_REPORT_SECRET:-}" ]];
       (if (.value.sizeBytes|type) != "number" or .value.sizeBytes < 0 or (.value.sizeBytes|floor) != .value.sizeBytes then "sizeBytes" else empty end),
       (if (.value.sha256|type) != "string" or (.value.sha256|test("^[a-fA-F0-9]{64}$")|not) then "sha256" else empty end)
     ] as $bad | select($bad|length > 0) |
-    "archiveFiles[\\(.key)] invalid fields: \\($bad|join(","))"
+    "archiveFiles[\(.key)] invalid fields: \($bad|join(","))"
   ' "$report_file")"
   if [[ -n "$invalid_entries" ]]; then
     echo "::error::Local catalogue validation found invalid entries:"
