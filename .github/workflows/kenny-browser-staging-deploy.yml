@@ -107,9 +107,10 @@ jobs:
           database_name = "kenny-browser-staging"
           database_id = "$D1_DATABASE_ID"
           EOF
-          if [[ -n "$KENNY_OWNER_ID" ]]; then
-            printf '\n[vars]\nKENNY_OWNER_ID = "%s"\n' "$KENNY_OWNER_ID" >> /tmp/wrangler-staging.toml
-          fi
+          {
+            printf '\n[vars]\nKENNY_OWNER_ID = "%s"\n' "$KENNY_OWNER_ID"
+            printf 'KENNY_SERVICE_NAME = "%s"\n' "$WORKER_NAME"
+          } >> /tmp/wrangler-staging.toml
 
       - name: Deploy staging Worker
         shell: bash
@@ -152,7 +153,7 @@ jobs:
           url="https://$WORKER_NAME.$WORKERS_SUBDOMAIN.workers.dev/health"
           for attempt in $(seq 1 12); do
             if body="$(curl --fail-with-body --silent --show-error "$url")"; then
-              jq -e '.ok == true and .service == "kenny-browser-api"' <<<"$body" >/dev/null
+              jq -e '.ok == true and .service == "kenny-browser-staging-api"' <<<"$body" >/dev/null
               echo "STAGING_HEALTH_OK=$url"
               exit 0
             fi
@@ -168,9 +169,9 @@ jobs:
         run: |
           {
             echo "## Kenny staging deployment"
-            echo "- D1 database: `kenny-browser-staging`"
-            echo "- D1 ID: `$D1_DATABASE_ID`"
-            echo "- Worker: `kenny-browser-staging-api`"
+            echo "- D1 database: kenny-browser-staging"
+            echo "- D1 ID: $D1_DATABASE_ID"
+            echo "- Worker: kenny-browser-staging-api"
             echo "- Worker URL: https://kenny-browser-staging-api.<Cloudflare workers.dev subdomain>.workers.dev"
             echo "- Production Worker/database were not targeted."
             if [[ -n "$KENNY_RUNNER_REPORT_SECRET" ]]; then
