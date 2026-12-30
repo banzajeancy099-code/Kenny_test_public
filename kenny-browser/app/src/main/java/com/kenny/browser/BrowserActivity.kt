@@ -1159,11 +1159,73 @@ class BrowserActivity : Activity() {
         address.setText(url); web.loadUrl(url)
     }
 
+
+    /** Local-only command console. It does not establish a ChatGPT connection. */
+    private fun showBridgePanel() {
+        val actions = arrayOf("Rechercher / naviguer", "Ouvrir un nouvel onglet", "Voir les onglets ouverts", "Lire le texte de la page", "Afficher les liens de la page", "Lancer l'exploration / archivage", "État de l'exploration")
+        AlertDialog.Builder(this)
+            .setTitle("Pont Kenny • commandes locales")
+            .setMessage("État : mode local uniquement\nChatGPT distant : non connecté\nRelais sécurisé : à déployer\n\nLes commandes ci-dessous sont exécutées sur ce téléphone.")
+            .setItems(actions) { _, index ->
+                when (index) {
+                    0 -> {
+                        val query = EditText(this).apply { hint = "Adresse web ou recherche"; setSingleLine(true); setText(address.text) }
+                        AlertDialog.Builder(this).setTitle("Rechercher avec Kenny").setView(query)
+                            .setPositiveButton("Exécuter") { _, _ -> navigate(query.text.toString()) }
+                            .setNegativeButton("Annuler", null).show()
+                    }
+                    1 -> createTab(homeUrl)
+                    2 -> showTabs()
+                    3 -> readActivePage()
+                    4 -> showActivePageLinks()
+                    5 -> {
+                        val current = web.url.orEmpty()
+                        if (current.isBlank()) Toast.makeText(this, "Ouvre d'abord un site.", Toast.LENGTH_SHORT).show()
+                        else showCaptureChoice(current)
+                    }
+                    6 -> showCaptureControls()
+                }
+            }
+            .setNegativeButton("Fermer", null).show()
+    }
+
+    private fun readActivePage() {
+        web.evaluateJavascript("(function(){return document.body ? document.body.innerText : '';})()") { raw ->
+            val content = runCatching { JSONTokener(raw ?: "\"\\\"\\\"").nextValue() as? String }.getOrNull().orEmpty()
+            val clipped = content.take(12000)
+            AlertDialog.Builder(this).setTitle(web.title?.take(100) ?: "Texte de la page")
+                .setMessage(if (clipped.isBlank()) "Aucun texte lisible sur cette page." else clipped + if (content.length > clipped.length) "\n\n[Texte tronqué à 12 000 caractères]" else "")
+                .setPositiveButton("OK", null).show()
+        }
+    }
+
+    private fun showActivePageLinks() {
+        web.evaluateJavascript("(function(){return JSON.stringify(Array.from(document.querySelectorAll('a[href]')).map(a=>({label:(a.innerText||a.getAttribute('aria-label')||a.href).trim().slice(0,180),href:a.href})).filter(x=>x.href.startsWith('http')).slice(0,100));})()") { raw ->
+            val encoded = runCatching { JSONTokener(raw ?: "\"\\\"\\\"").nextValue() as? String }.getOrNull().orEmpty()
+            val links = runCatching { JSONArray(encoded) }.getOrNull()
+            if (links == null || links.length() == 0) {
+                AlertDialog.Builder(this).setMessage("Aucun lien HTTP(S) détecté dans la page.").setPositiveButton("OK", null).show()
+                return@evaluateJavascript
+            }
+            val urls = (0 until links.length()).map { i -> links.optJSONObject(i) ?: JSONObject() }
+            val labels = urls.mapIndexed { i, item ->
+                (i + 1).toString() + ". " + item.optString("label", "Lien").ifBlank { "Lien sans titre" } + "\n" + item.optString("href")
+            }.toTypedArray()
+            AlertDialog.Builder(this).setTitle("Liens détectés (" + urls.size + ")").setItems(labels) { _, selected ->
+                val target = urls[selected].optString("href")
+                AlertDialog.Builder(this).setTitle("Ouvrir ce lien ?").setMessage(target)
+                    .setPositiveButton("Ouvrir") { _, _ -> navigate(target) }
+                    .setNegativeButton("Annuler", null).show()
+            }.setNegativeButton("Fermer", null).show()
+        }
+    }
+
     private fun showMenu(anchor:View) {
         val popup=PopupMenu(this,anchor)
-        listOf("Nouvel onglet","Onglets ouverts","Partager la page","Copier l'adresse","Téléchargements","Favoris","Historique","Version ordinateur","Bouton flottant Kenny","Paramètres","À propos").forEach { popup.menu.add(it) }
+        listOf("Pont ChatGPT / commandes locales","Nouvel onglet","Onglets ouverts","Partager la page","Copier l'adresse","Téléchargements","Favoris","Historique","Version ordinateur","Bouton flottant Kenny","Paramètres","À propos").forEach { popup.menu.add(it) }
         popup.setOnMenuItemClickListener {
             when(it.title.toString()) {
+                "Pont ChatGPT / commandes locales" -> showBridgePanel()
                 "Nouvel onglet" -> createTab(homeUrl)
                 "Onglets ouverts" -> showTabs()
                 "Partager la page" -> { startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT,web.url ?: ""), "Partager")); }
