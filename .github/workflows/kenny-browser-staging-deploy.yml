@@ -151,15 +151,48 @@ jobs:
         run: |
           set -euo pipefail
           url="https://$WORKER_NAME.$WORKERS_SUBDOMAIN.workers.dev/health"
+          body_file="$(mktemp)"
+          trap 'rm -f "$body_file"' EXIT
+
           for attempt in $(seq 1 12); do
-            if body="$(curl --fail-with-body --silent --show-error "$url")"; then
-              jq -e '.ok == true and .service == "kenny-browser-staging-api"' <<<"$body" >/dev/null
-              echo "STAGING_HEALTH_OK=$url"
-              exit 0
+            if http_code="$(curl --silent --show-error --connect-timeout 10 --max-time 20 \
+              --output "$body_file" --write-out '%{http_code}' "$url")"; then
+              echo "STAGING_HEALTH_HTTP=$http_code (attempt $attempt/12)"
+              echo "STAGING_HEALTH_BODY:"
+              cat "$body_file"
+              echo
+
+              if [[ "$http_code" != 2* ]]; then
+                echo "::warning::Staging health endpoint returned HTTP $http_code; retrying."
+                sleep 5
+                continue
+              fi
+
+              if ! jq -e 'type == "object"' "$body_file" >/dev/null 2>&1; then
+                echo "::error::Health endpoint returned HTTP $http_code but its body is not valid JSON."
+                exit 1
+              fi
+
+              health_ok="$(jq -r '.ok // false' "$body_file")"
+              health_service="$(jq -r '.service // "<missing>"' "$body_file")"
+              echo "STAGING_HEALTH_OK_FIELD=$health_ok"
+              echo "STAGING_HEALTH_SERVICE_FIELD=$health_service"
+
+              if [[ "$health_ok" == "true" && "$health_service" == "kenny-browser-staging-api" ]]; then
+                echo "STAGING_HEALTH_VERIFIED=$url"
+                exit 0
+              fi
+
+              echo "::error::Health response mismatch: expected ok=true and service=kenny-browser-staging-api; received ok=$health_ok service=$health_service."
+              exit 1
+            else
+              curl_status=$?
+              echo "::warning::Could not reach staging health endpoint (curl exit $curl_status; attempt $attempt/12)."
+              sleep 5
             fi
-            sleep 5
           done
-          echo "::error::Staging Worker health check failed at $url"
+
+          echo "::error::Staging Worker health endpoint remained unreachable after 12 attempts: $url"
           exit 1
 
       - name: Publish staging-only result
