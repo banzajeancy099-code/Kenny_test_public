@@ -125,7 +125,7 @@ class DashboardActivity : Activity() {
         navScroll.addView(nav)
         root.addView(navScroll)
 
-        val scroll = ScrollView(this).apply { fillViewport = true }
+        val scroll = ScrollView(this).apply { isFillViewport = true }
         content = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(16), dp(16), dp(16), dp(26))
