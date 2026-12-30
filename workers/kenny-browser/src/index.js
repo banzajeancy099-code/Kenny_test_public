@@ -148,7 +148,7 @@ async function ingestRunnerReport(request, env, cors) {
   }
 
   const archiveFiles = Array.isArray(body?.archiveFiles) ? body.archiveFiles : [];
-  if (archiveFiles.length > 500) return json({ ok: false, error: "too_many_archive_files" }, 413, cors);
+  if (archiveFiles.length > 90) return json({ ok: false, error: "too_many_archive_files" }, 413, cors);
   const seenArchiveKeys = new Set();
   for (const item of archiveFiles) {
     const leagueKey = typeof item?.leagueKey === "string" ? item.leagueKey : "";
