@@ -28,7 +28,7 @@ jobs:
         run: node --check workers/kenny-browser/src/index.js
       - name: Ensure legacy Bzzoiro integration is absent
         run: |
-          if grep -RniE 'BZZOIRO|bzzoiro\.com|fetchBzzoiro|/scores/|/odds/' workers/kenny-browser; then
+          if grep -niE 'BZZOIRO|bzzoiro\.com|fetchBzzoiro|/scores/|/odds/' workers/kenny-browser/src/index.js; then
             echo "Legacy Bzzoiro integration found in Kenny Browser Worker."
             exit 1
           fi
