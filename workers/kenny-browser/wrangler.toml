@@ -1,0 +1,12 @@
+name = "kenny-browser-api"
+main = "src/index.js"
+compatibility_date = "2026-12-30"
+workers_dev = true
+
+[vars]
+KENNY_OWNER_ID = "kenny-owner-primary"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "kenny-browser-prod"
+database_id = "344f3364-82ab-4aec-9e07-55582ada09e2"
