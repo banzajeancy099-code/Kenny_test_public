@@ -233,8 +233,10 @@ function requireCapability(device, capability) {
 
 async function listRows(db, sql, ownerId, url, cors) {
   const rawLimit = Number(url.searchParams.get("limit") || 50);
+  const rawOffset = Number(url.searchParams.get("offset") || 0);
   const limit = Number.isInteger(rawLimit) ? Math.max(1, Math.min(MAX_PAGE_SIZE, rawLimit)) : 50;
-  const result = await db.prepare(sql).bind(ownerId, limit).all();
+  const offset = Number.isInteger(rawOffset) ? Math.max(0, Math.min(1_000_000, rawOffset)) : 0;
+  const result = await db.prepare(sql + " OFFSET ?").bind(ownerId, limit, offset).all();
   return json({ ok: true, data: result.results || [] }, 200, cors);
 }
 
