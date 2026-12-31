@@ -1,4 +1,4 @@
-name: Deploy Kenny Browser staging Worker
+name: Kenny Browser — deploy STAGING only
 
 on:
   workflow_dispatch:
@@ -6,59 +6,116 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: kenny-browser-staging-deploy
+  cancel-in-progress: false
+
 jobs:
   deploy-staging:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     env:
       CLOUDFLARE_ACCOUNT_ID: 8a5d537fa4a300cb8b178532854c84ef
       CLOUDFLARE_API_KEY: ${{ secrets.CLOUDFLARE_API_KEY }}
       CLOUDFLARE_EMAIL: ${{ secrets.CLOUDFLARE_EMAIL }}
       DEVICE_BOOTSTRAP_SECRET: ${{ secrets.KENNY_DEVICE_BOOTSTRAP_SECRET }}
-    steps:
-      - uses: actions/checkout@v4
+      DEVICE_REAUTHORIZATION_SECRET: ${{ secrets.KENNY_DEVICE_REAUTHORIZATION_SECRET }}
+      KENNY_RUNNER_REPORT_SECRET: ${{ secrets.KENNY_RUNNER_REPORT_SECRET }}
+      KENNY_OWNER_ID: ${{ vars.KENNY_OWNER_ID }}
+      WORKER_NAME: kenny-browser-staging-api
+      D1_DATABASE_NAME: kenny-browser-staging
+      D1_DATABASE_ID: 4354f0d9-1a66-459b-a07a-34cada448d5b
 
-      - name: Check required credentials and configuration
+    steps:
+      - name: Checkout Worker source from reviewed integration branch
+        uses: actions/checkout@v4
+        with:
+          ref: feature/mega-session-integration
+
+      - name: Validate staging target and credentials (never print secrets)
         shell: bash
         run: |
           set -euo pipefail
-          test -n "$CLOUDFLARE_API_KEY" || { echo "Missing CLOUDFLARE_API_KEY repository secret."; exit 1; }
-          test -n "$CLOUDFLARE_EMAIL" || { echo "Missing CLOUDFLARE_EMAIL repository secret."; exit 1; }
-          test -n "$DEVICE_BOOTSTRAP_SECRET" || { echo "Add KENNY_DEVICE_BOOTSTRAP_SECRET in GitHub Actions secrets before deploying."; exit 1; }
-          test "${#DEVICE_BOOTSTRAP_SECRET}" -ge 40 || { echo "Bootstrap secret must contain at least 40 characters."; exit 1; }
+          test "$WORKER_NAME" = "kenny-browser-staging-api"
+          test "$D1_DATABASE_NAME" = "kenny-browser-staging"
+          test "$D1_DATABASE_ID" = "4354f0d9-1a66-459b-a07a-34cada448d5b"
+          test "$WORKER_NAME" != "kenny-browser-api"
+          test "$D1_DATABASE_NAME" != "kenny-browser-prod"
+          test "$D1_DATABASE_ID" != "344f3364-82ab-4aec-9e07-55582ada09e2"
+          test -n "$CLOUDFLARE_API_KEY" || { echo "::error::Missing CLOUDFLARE_API_KEY"; exit 1; }
+          test -n "$CLOUDFLARE_EMAIL" || { echo "::error::Missing CLOUDFLARE_EMAIL"; exit 1; }
+          test -n "$KENNY_OWNER_ID" || { echo "::error::Missing repository variable KENNY_OWNER_ID"; exit 1; }
+          test -n "$DEVICE_BOOTSTRAP_SECRET" || { echo "::error::Missing KENNY_DEVICE_BOOTSTRAP_SECRET"; exit 1; }
+          test "${#DEVICE_BOOTSTRAP_SECRET}" -ge 40 || { echo "::error::Bootstrap secret must be at least 40 characters"; exit 1; }
+          test -n "$DEVICE_REAUTHORIZATION_SECRET" || { echo "::error::Missing KENNY_DEVICE_REAUTHORIZATION_SECRET"; exit 1; }
+          test "${#DEVICE_REAUTHORIZATION_SECRET}" -ge 40 || { echo "::error::Reauthorization secret must be at least 40 characters"; exit 1; }
+          echo "Target locked: Worker=$WORKER_NAME; D1=$D1_DATABASE_NAME ($D1_DATABASE_ID)."
+          echo "Both production Worker and production D1 identifiers are explicitly rejected."
+
+      - name: Verify staging D1 identity before deployment
+        shell: bash
+        run: |
+          set -euo pipefail
+          auth=(-H "X-Auth-Email: $CLOUDFLARE_EMAIL" -H "X-Auth-Key: $CLOUDFLARE_API_KEY")
+          response="$(curl --fail-with-body --silent --show-error "${auth[@]}" "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/d1/database")"
+          jq -e --arg name "$D1_DATABASE_NAME" --arg id "$D1_DATABASE_ID"             '.success == true and any(.result[]?; .name == $name and .uuid == $id)' <<<"$response" >/dev/null             || { echo "::error::The exact staging D1 name/ID pair was not found. Deployment stopped."; exit 1; }
+          echo "Exact staging D1 identity verified."
 
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
 
-      - name: Deploy isolated staging Worker with D1 binding
-        working-directory: workers/kenny-browser
-        run: |
-          set -euo pipefail
-          npx --yes wrangler@4 deploy --config wrangler.toml
-
-      - name: Configure one-time bootstrap secret
-        working-directory: workers/kenny-browser
+      - name: Create isolated staging Wrangler configuration
         shell: bash
         run: |
           set -euo pipefail
-          printf '%s' "$DEVICE_BOOTSTRAP_SECRET" | npx --yes wrangler@4 secret put DEVICE_BOOTSTRAP_SECRET --config wrangler.toml
+          cat > /tmp/wrangler-staging.toml <<EOF
+          name = "kenny-browser-staging-api"
+          main = "$GITHUB_WORKSPACE/workers/kenny-browser/src/index.js"
+          compatibility_date = "2026-12-30"
+          account_id = "$CLOUDFLARE_ACCOUNT_ID"
+          workers_dev = true
 
-      - name: Smoke-test staging endpoints
+          [vars]
+          KENNY_OWNER_ID = "$KENNY_OWNER_ID"
+          KENNY_SERVICE_NAME = "kenny-browser-staging-api"
+
+          [[d1_databases]]
+          binding = "DB"
+          database_name = "kenny-browser-staging"
+          database_id = "4354f0d9-1a66-459b-a07a-34cada448d5b"
+          EOF
+          grep -q 'name = "kenny-browser-staging-api"' /tmp/wrangler-staging.toml
+          grep -q 'database_name = "kenny-browser-staging"' /tmp/wrangler-staging.toml
+
+      - name: Deploy staging Worker only
         shell: bash
         run: |
           set -euo pipefail
-          base="https://kenny-browser-api.banzajeancy099.workers.dev"
-          health_status="$(curl --silent --show-error --output /tmp/health.json --write-out '%{http_code}' "$base/health")"
-          echo "Health HTTP status: $health_status"
-          echo "Health response:"
-          cat /tmp/health.json
-          if [[ "$health_status" != "200" ]]; then
-            echo "Health endpoint did not return HTTP 200. Check the workers.dev hostname and Worker availability."
-            exit 1
+          npx --yes wrangler@4 deploy --config /tmp/wrangler-staging.toml
+
+      - name: Configure required staging secrets
+        shell: bash
+        run: |
+          set -euo pipefail
+          printf '%s' "$DEVICE_BOOTSTRAP_SECRET" | npx --yes wrangler@4 secret put DEVICE_BOOTSTRAP_SECRET --config /tmp/wrangler-staging.toml
+          printf '%s' "$DEVICE_REAUTHORIZATION_SECRET" | npx --yes wrangler@4 secret put DEVICE_REAUTHORIZATION_SECRET --config /tmp/wrangler-staging.toml
+          if [[ -n "$KENNY_RUNNER_REPORT_SECRET" ]]; then
+            printf '%s' "$KENNY_RUNNER_REPORT_SECRET" | npx --yes wrangler@4 secret put KENNY_RUNNER_REPORT_SECRET --config /tmp/wrangler-staging.toml
+            echo "Runner report relay secret: configured."
+          else
+            echo "Runner report relay secret: not configured."
           fi
-          jq -e '.ok == true and .service == "kenny-browser-api"' /tmp/health.json >/dev/null
-          status="$(curl --silent --show-error --output /tmp/unauthorized.json --write-out '%{http_code}' "$base/v1/mobile/dashboard")"
-          echo "Anonymous dashboard HTTP status: $status"
-          cat /tmp/unauthorized.json
-          test "$status" = "401"
-          echo "Staging health is OK; protected dashboard correctly rejects anonymous access."
+
+      - name: Verify staging Worker and reauthorization gate
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="https://kenny-browser-staging-api.banzajeancy099.workers.dev"
+          health_code="$(curl --silent --show-error --output /tmp/health.json --write-out '%{http_code}' "$base/health")"
+          test "$health_code" = "200" || { echo "::error::Staging health returned HTTP $health_code"; cat /tmp/health.json; exit 1; }
+          jq -e '.ok == true and .service == "kenny-browser-staging-api"' /tmp/health.json >/dev/null
+          reauth_code="$(curl --silent --show-error --output /tmp/reauth.json --write-out '%{http_code}'             -X POST -H 'Content-Type: application/json' --data '{"deviceName":"staging-secret-presence-check"}'             "$base/v1/admin/reauthorize-device")"
+          test "$reauth_code" = "401" || { echo "::error::Reauthorization gate expected HTTP 401 without header; got $reauth_code"; cat /tmp/reauth.json; exit 1; }
+          echo "Staging health verified; reauthorization endpoint is active and rejects requests without its secret."
+          echo "No token was issued and no production endpoint was contacted."
