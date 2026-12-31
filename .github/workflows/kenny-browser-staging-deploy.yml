@@ -23,6 +23,7 @@ jobs:
       KENNY_OWNER_ID: ${{ vars.KENNY_OWNER_ID }}
       KENNY_RUNNER_REPORT_SECRET: ${{ secrets.KENNY_RUNNER_REPORT_SECRET }}
       DEVICE_BOOTSTRAP_SECRET: ${{ secrets.KENNY_DEVICE_BOOTSTRAP_SECRET }}
+      DEVICE_REAUTHORIZATION_SECRET: ${{ secrets.KENNY_DEVICE_REAUTHORIZATION_SECRET }}
     steps:
       - name: Checkout staging branch
         uses: actions/checkout@v4
@@ -130,6 +131,14 @@ jobs:
         run: |
           set -euo pipefail
           printf '%s' "$DEVICE_BOOTSTRAP_SECRET" | npx --yes wrangler@4 secret put DEVICE_BOOTSTRAP_SECRET --config /tmp/wrangler-staging.toml
+
+      - name: Configure optional device reauthorization secret
+        if: env.DEVICE_REAUTHORIZATION_SECRET != ''
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "${#DEVICE_REAUTHORIZATION_SECRET}" -ge 40 || { echo "::error::Device reauthorization secret must contain at least 40 characters"; exit 1; }
+          printf '%s' "$DEVICE_REAUTHORIZATION_SECRET" | npx --yes wrangler@4 secret put DEVICE_REAUTHORIZATION_SECRET --config /tmp/wrangler-staging.toml
 
       - name: Resolve Cloudflare workers.dev subdomain
         id: subdomain
