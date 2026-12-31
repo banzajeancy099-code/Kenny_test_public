@@ -79,6 +79,48 @@ internal object DashboardApi {
             main.post { callback(result) }
         }
     }
+    data class AuthorizationResult(val token: String? = null, val error: String? = null)
+
+    fun authorizeDevice(baseUrl: String, reauthorizationSecret: String, deviceName: String, callback: (AuthorizationResult) -> Unit) {
+        executor.execute {
+            val result = runCatching {
+                val normalized = baseUrl.trim().trimEnd('/')
+                require(normalized.startsWith("https://", ignoreCase = true)) { "L'adresse Cloudflare doit utiliser HTTPS." }
+                require(reauthorizationSecret.isNotBlank()) { "Clé de réautorisation manquante." }
+                val connection = URL("$normalized/v1/admin/reauthorize-device").openConnection() as HttpURLConnection
+                try {
+                    connection.requestMethod = "POST"
+                    connection.connectTimeout = 10_000
+                    connection.readTimeout = 15_000
+                    connection.doOutput = true
+                    connection.setRequestProperty("Accept", "application/json")
+                    connection.setRequestProperty("Content-Type", "application/json; charset=utf-8")
+                    connection.setRequestProperty("X-Kenny-Reauthorization", reauthorizationSecret)
+                    val payload = JSONObject().put("deviceName", deviceName).toString()
+                    connection.outputStream.use { it.write(payload.toByteArray(Charsets.UTF_8)) }
+                    val code = connection.responseCode
+                    val stream = if (code in 200..299) connection.inputStream else connection.errorStream
+                    val body = stream?.bufferedReader(Charsets.UTF_8)?.use { it.readText() }.orEmpty()
+                    if (code !in 200..299) {
+                        val error = runCatching { JSONObject(body).optString("error") }.getOrNull()
+                        throw IllegalStateException(when (code) {
+                            401 -> "Clé de réautorisation incorrecte."
+                            503 -> "La réautorisation n'est pas encore activée sur le Worker staging."
+                            else -> error?.takeIf { it.isNotBlank() } ?: "Erreur API HTTP $code."
+                        })
+                    }
+                    val token = JSONObject(body).optString("token")
+                    require(token.isNotBlank()) { "Le Worker n'a pas retourné de jeton." }
+                    token
+                } finally { connection.disconnect() }
+            }.fold(
+                onSuccess = { AuthorizationResult(token = it) },
+                onFailure = { AuthorizationResult(error = it.message ?: "Autorisation impossible.") }
+            )
+            main.post { callback(result) }
+        }
+    }
+
     data class RemoteRow(
         val title: String,
         val detail: String,
