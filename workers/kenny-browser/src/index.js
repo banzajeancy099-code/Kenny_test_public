@@ -38,6 +38,9 @@ export default {
       if (url.pathname === "/v1/admin/bootstrap-device" && request.method === "POST") {
         return bootstrapDevice(request, env, cors);
       }
+      if (url.pathname === "/v1/admin/reauthorize-device" && request.method === "POST") {
+        return reauthorizeDevice(request, env, cors);
+      }
 
       if (url.pathname === "/v1/runner/reports" && request.method === "POST") {
         return ingestRunnerReport(request, env, cors);
@@ -297,6 +300,32 @@ async function bootstrapDevice(request, env, cors) {
     tokenType: "Bearer",
     capabilities
   }, 201, cors);
+}
+
+async function reauthorizeDevice(request, env, cors) {
+  if (!env.DEVICE_REAUTHORIZATION_SECRET || !env.KENNY_OWNER_ID) {
+    return json({ ok: false, error: "reauthorization_not_configured" }, 503, cors);
+  }
+  const supplied = request.headers.get("X-Kenny-Reauthorization") || "";
+  if (!constantTimeEqual(await sha256Hex(supplied), await sha256Hex(env.DEVICE_REAUTHORIZATION_SECRET))) {
+    return json({ ok: false, error: "reauthorization_failed" }, 401, cors);
+  }
+  let body;
+  try { body = await request.json(); } catch {
+    return json({ ok: false, error: "invalid_json" }, 400, cors);
+  }
+  const deviceName = typeof body?.deviceName === "string" ? body.deviceName.trim().slice(0, 64) : "";
+  if (!deviceName) return json({ ok: false, error: "device_name_required" }, 400, cors);
+  const deviceId = crypto.randomUUID();
+  const raw = new Uint8Array(32);
+  crypto.getRandomValues(raw);
+  const token = base64Url(raw);
+  const tokenHash = await sha256Hex(token);
+  const expiresAt = Math.floor(Date.now() / 1000) + 30 * 24 * 60 * 60;
+  const capabilities = ["dashboard:read", "tasks:read", "interventions:read", "archives:read", "reports:read"];
+  await env.DB.prepare("INSERT INTO device_tokens (device_id, owner_id, token_hash, expires_at, capabilities_json) VALUES (?, ?, ?, ?, ?)")
+    .bind(deviceId, env.KENNY_OWNER_ID, tokenHash, expiresAt, JSON.stringify(capabilities)).run();
+  return json({ ok: true, device: { id: deviceId, name: deviceName, expiresAt }, token, tokenType: "Bearer", capabilities }, 201, cors);
 }
 
 function constantTimeEqual(a, b) {
