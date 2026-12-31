@@ -13,6 +13,7 @@ import android.widget.Button
 import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.ScrollView
+import android.widget.Switch
 import android.widget.TextView
 import android.widget.Toast
 
@@ -46,6 +47,7 @@ class DashboardActivity : Activity() {
     private var remoteRows: List<DashboardApi.RemoteRow> = emptyList()
     private var remoteError: String? = null
     private var remoteLoading = false
+    private var listSearch = ""
     private var remoteLoadedSection: Section? = null
 
     private enum class Section(val label: String, val icon: String) {
@@ -199,7 +201,30 @@ class DashboardActivity : Activity() {
         }
         if (remoteLoading) notice("Synchronisation…", "Lecture des données Cloudflare en cours.")
         remoteError?.let { notice("Erreur de synchronisation", it) }
-        val visible = remoteRows.filter { states == null || it.state in states }
+        val search = EditText(this).apply {
+            hint = "Rechercher dans cette liste…"
+            singleLine = true
+            textSize = 14f
+            setTextColor(white)
+            setHintTextColor(muted)
+            setPadding(dp(14), dp(10), dp(14), dp(10))
+            background = rounded(panelAlt, 14)
+            setText(listSearch)
+            addTextChangedListener(object : android.text.TextWatcher {
+                override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+                override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+                    listSearch = s?.toString().orEmpty()
+                    renderSection()
+                }
+                override fun afterTextChanged(s: android.text.Editable?) {}
+            })
+        }
+        content.addView(search, LinearLayout.LayoutParams(-1, dp(48)).apply { bottomMargin = dp(10) })
+        val visible = remoteRows.filter { row ->
+            (states == null || row.state in states) &&
+                (listSearch.isBlank() || listOf(row.title, row.detail, row.state, row.leagueKey, row.season, row.category)
+                    .any { it.contains(listSearch, ignoreCase = true) })
+        }
         if (remoteError == null && !remoteLoading && visible.isEmpty()) notice("Aucun élément", emptyMessage)
         if (route == "/v1/mobile/archives") {
             visible.groupBy { it.leagueKey.ifBlank { "AUTRES" } }.toSortedMap().forEach { (league, leagueRows) ->
@@ -252,6 +277,9 @@ class DashboardActivity : Activity() {
         notice("Commandes distantes", "Cette version consulte les archives et l'état des tâches. Le lancement, l'annulation et la reprise des tâches depuis le téléphone ne sont pas encore disponibles.")
         settingRow("Notifications", if (android.os.Build.VERSION.SDK_INT < 33 ||
             checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) == android.content.pm.PackageManager.PERMISSION_GRANTED) "Autorisation accordée" else "Autorisation à demander")
+        preferenceSwitch("Notifications Kenny", "Préférence locale d'affichage des alertes", "pref_notifications", true)
+        preferenceSwitch("Synchronisation automatique", "Mémorise ton choix ; le déclenchement automatique sera activé avec le Worker", "pref_auto_sync", false)
+        preferenceSwitch("Wi-Fi uniquement", "Préférence locale pour les futurs transferts", "pref_wifi_only", true)
         notice("Sécurité", "Les identifiants MEGA, cookies et profils de navigateur resteront côté serveur ou dans des sauvegardes chiffrées. Aucun secret ne sera embarqué dans l'application.")
     }
 
@@ -452,6 +480,26 @@ class DashboardActivity : Activity() {
 
     private fun settingRow(title: String, state: String) {
         actionCard(title, state, "•") { }
+    }
+
+    private fun preferenceSwitch(title: String, description: String, key: String, defaultValue: Boolean) {
+        val prefs = getSharedPreferences("kenny_control", MODE_PRIVATE)
+        val row = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(dp(14), dp(11), dp(14), dp(11))
+            background = rounded(panel, 15)
+        }
+        val labels = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        labels.addView(text(title, 13f, white, true))
+        labels.addView(text(description, 10f, muted).apply { setPadding(0, dp(4), 0, 0) })
+        row.addView(labels, LinearLayout.LayoutParams(0, -2, 1f))
+        val toggle = Switch(this).apply {
+            isChecked = prefs.getBoolean(key, defaultValue)
+            setOnCheckedChangeListener { _, checked -> prefs.edit().putBoolean(key, checked).apply() }
+        }
+        row.addView(toggle)
+        content.addView(row, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(8) })
     }
 
     private fun go(section: Section) {
