@@ -243,8 +243,9 @@ class DashboardActivity : Activity() {
         actionCard("Autoriser cet appareil", "Créer un jeton Bearer pour ce téléphone", "🔐") { authorizeThisDevice() }
         actionCard("Actualiser", "Lire /v1/mobile/dashboard", "↻", enabled = !apiBusy && apiBaseUrl.isNotBlank() && apiToken.isNotBlank()) { refreshCloudflare() }
         apiError?.let { notice("Dernière erreur", it) }
-        settingRow("MEGA", "Connexion serveur non configurée")
-        settingRow("GitHub Actions", "Runner non connecté")
+        settingRow("MEGA", "Transfert distant via le runner ; identifiants conservés côté serveur")
+        settingRow("GitHub Actions", "Runner éphémère à la demande ; suivi des rapports via Cloudflare")
+        notice("Commandes distantes", "Cette version consulte les archives et l'état des tâches. Le lancement, l'annulation et la reprise des tâches depuis le téléphone ne sont pas encore disponibles.")
         settingRow("Notifications", if (android.os.Build.VERSION.SDK_INT < 33 ||
             checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) == android.content.pm.PackageManager.PERMISSION_GRANTED) "Autorisation accordée" else "Autorisation à demander")
         notice("Sécurité", "Les identifiants MEGA, cookies et profils de navigateur resteront côté serveur ou dans des sauvegardes chiffrées. Aucun secret ne sera embarqué dans l'application.")
