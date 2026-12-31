@@ -169,6 +169,7 @@ class DashboardActivity : Activity() {
 
         addSectionTitle("Connexion Cloudflare", "Les compteurs viennent du Worker sécurisé.")
         actionCard("Configurer Cloudflare", "Adresse HTTPS et jeton temporaire", "⚙") { configureCloudflare() }
+        actionCard("Autoriser cet appareil", "Obtenir un nouveau jeton sécurisé", "🔐") { authorizeThisDevice() }
         actionCard("Actualiser les données", "Lire les compteurs réels", "↻", enabled = !apiBusy && apiBaseUrl.isNotBlank() && apiToken.isNotBlank()) { refreshCloudflare() }
         apiError?.let { notice("Erreur de connexion", it) }
         addSectionTitle("Accès rapide", "Ouvre directement une rubrique.")
@@ -239,6 +240,7 @@ class DashboardActivity : Activity() {
         addSectionTitle("Connexions et préférences", "Les secrets ne sont jamais stockés dans l'application.")
         settingRow("Cloudflare", apiStatus)
         actionCard("Configurer Cloudflare", "Adresse HTTPS du Worker et jeton temporaire", "›") { configureCloudflare() }
+        actionCard("Autoriser cet appareil", "Créer un jeton Bearer pour ce téléphone", "🔐") { authorizeThisDevice() }
         actionCard("Actualiser", "Lire /v1/mobile/dashboard", "↻", enabled = !apiBusy && apiBaseUrl.isNotBlank() && apiToken.isNotBlank()) { refreshCloudflare() }
         apiError?.let { notice("Dernière erreur", it) }
         settingRow("MEGA", "Connexion serveur non configurée")
@@ -248,6 +250,67 @@ class DashboardActivity : Activity() {
         notice("Sécurité", "Les identifiants MEGA, cookies et profils de navigateur resteront côté serveur ou dans des sauvegardes chiffrées. Aucun secret ne sera embarqué dans l'application.")
     }
 
+
+    private fun authorizeThisDevice() {
+        val form = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(20), dp(12), dp(20), 0)
+        }
+        val endpoint = EditText(this).apply {
+            hint = "https://kenny-browser-staging-api.banzajeancy099.workers.dev"
+            setSingleLine(true)
+            setText(apiBaseUrl.ifBlank { "https://kenny-browser-staging-api.banzajeancy099.workers.dev" })
+        }
+        val deviceName = EditText(this).apply {
+            hint = "Nom de l'appareil"
+            setSingleLine(true)
+            setText("Kenny Android")
+        }
+        val secret = EditText(this).apply {
+            hint = "Clé de réautorisation staging"
+            inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD
+            setSingleLine(true)
+        }
+        form.addView(text("Worker Cloudflare staging", 12f, muted, true))
+        form.addView(endpoint)
+        form.addView(text("Nom de cet appareil", 12f, muted, true).apply { setPadding(0, dp(10), 0, 0) })
+        form.addView(deviceName)
+        form.addView(text("Clé de réautorisation (non enregistrée)", 12f, muted, true).apply { setPadding(0, dp(10), 0, 0) })
+        form.addView(secret)
+        AlertDialog.Builder(this)
+            .setTitle("Autoriser Kenny sur ce téléphone")
+            .setMessage("La clé est vérifiée par le Worker. Le nouveau jeton sera remis une seule fois et gardé uniquement en mémoire.")
+            .setView(form)
+            .setPositiveButton("Autoriser") { _, _ ->
+                val url = endpoint.text.toString().trim().trimEnd('/')
+                val key = secret.text.toString()
+                val name = deviceName.text.toString().trim().ifBlank { "Kenny Android" }
+                if (!url.startsWith("https://", true) || key.isBlank()) {
+                    unavailable("Une adresse HTTPS et la clé de réautorisation sont nécessaires.")
+                    return@setPositiveButton
+                }
+                apiBaseUrl = url
+                apiStatus = "Autorisation en cours"
+                apiError = null
+                getSharedPreferences("kenny_control", MODE_PRIVATE).edit()
+                    .putString("cloudflare_base_url", apiBaseUrl).apply()
+                render()
+                DashboardApi.authorizeDevice(apiBaseUrl, key, name) { result ->
+                    if (result.token != null) {
+                        apiToken = result.token
+                        apiStatus = "Jeton obtenu — test…"
+                        apiError = null
+                        refreshCloudflare()
+                    } else {
+                        apiStatus = "Autorisation impossible"
+                        apiError = result.error ?: "Le Worker n'a pas autorisé cet appareil."
+                        render()
+                    }
+                }
+            }
+            .setNegativeButton("Annuler", null)
+            .show()
+    }
 
     private fun configureCloudflare() {
         val form = LinearLayout(this).apply {
