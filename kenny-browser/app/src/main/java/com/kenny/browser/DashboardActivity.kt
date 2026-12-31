@@ -24,12 +24,16 @@ import android.widget.Toast
  * fabricate task counts, archive entries, CAPTCHA challenges or successful actions.
  */
 class DashboardActivity : Activity() {
-    private val bg = Color.rgb( 10, 8, 22)
-    private val panel = Color.rgb(25, 20, 43)
-    private val panelAlt = Color.rgb(34, 27, 56)
-    private val purple = Color.rgb(174, 119, 255)
-    private val muted = Color.rgb(177, 169, 197)
-    private val white = Color.rgb(247, 243, 255)
+    // Kenny neural-violet design system.
+    private val bg = Color.rgb(8, 5, 20)
+    private val panel = Color.rgb(25, 15, 48)
+    private val panelAlt = Color.rgb(39, 22, 73)
+    private val purple = Color.rgb(181, 92, 255)
+    private val purpleBright = Color.rgb(207, 143, 255)
+    private val muted = Color.rgb(183, 169, 208)
+    private val white = Color.rgb(250, 246, 255)
+    private val success = Color.rgb(75, 220, 145)
+    private val warning = Color.rgb(255, 183, 77)
     private lateinit var content: LinearLayout
     private lateinit var sectionLabel: TextView
     private var currentSection = Section.HOME
@@ -44,9 +48,9 @@ class DashboardActivity : Activity() {
     private var remoteLoading = false
     private var remoteLoadedSection: Section? = null
 
-    private enum class Section(val label: String) {
-        HOME("Accueil"), ARCHIVES("Archives MEGA"), RUNNING("En cours"),
-        QUEUED("En attente"), FAILED("Échecs"), CAPTCHA("CAPTCHA"), SETTINGS("Paramètres")
+    private enum class Section(val label: String, val icon: String) {
+        HOME("Accueil", "⌂"), ARCHIVES("Archives", "▣"), TASKS("Tâches", "▶"),
+        CAPTCHA("Interventions", "◇"), SETTINGS("Paramètres", "⚙")
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -78,8 +82,8 @@ class DashboardActivity : Activity() {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
         }
-        val brand = text("KENNY", 22f, white, true)
-        val subtitle = text("BROWSER CONTROL CENTER", 10f, muted, true)
+        val brand = text("♛  KENNY", 25f, purpleBright, true)
+        val subtitle = text("BROWSER  •  ARCHIVES  •  INTELLIGENCE", 10f, muted, true)
         val brandStack = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         brandStack.addView(brand)
         brandStack.addView(subtitle)
@@ -94,40 +98,8 @@ class DashboardActivity : Activity() {
             setPadding(0, dp(20), 0, dp(2))
         }
         header.addView(sectionLabel)
-        header.addView(text("Tes archives et tes tâches, au même endroit.", 13f, muted))
+        header.addView(text("Navigue • Archive • Gère • Automatise", 13f, muted))
         root.addView(header)
-
-        val navScroll = ScrollView(this).apply {
-            isHorizontalScrollBarEnabled = false
-            layoutParams = LinearLayout.LayoutParams(-1, dp(54))
-            setBackgroundColor(Color.rgb(18, 12, 34))
-        }
-        val nav = LinearLayout(this).apply {
-            orientation = LinearLayout.HORIZONTAL
-            gravity = Gravity.CENTER_VERTICAL
-            setPadding(dp(12), dp(5), dp(12), dp(8))
-        }
-        listOf(Section.HOME, Section.ARCHIVES, Section.RUNNING, Section.QUEUED,
-            Section.FAILED, Section.CAPTCHA, Section.SETTINGS).forEach { section ->
-            val selected = section == currentSection
-            val button = Button(this).apply {
-                text = section.label
-                textSize = 11f
-                isAllCaps = false
-                setTextColor(if (selected) white else muted)
-                setPadding(dp(10), 0, dp(10), 0)
-                background = rounded(if (selected) Color.rgb(89, 53, 139) else panel, 18)
-                minHeight = dp(38)
-                minimumHeight = dp(38)
-                minWidth = 0
-                setOnClickListener { currentSection = section; render() }
-            }
-            val lp = LinearLayout.LayoutParams(-2, dp(38))
-            lp.marginEnd = dp(7)
-            nav.addView(button, lp)
-        }
-        navScroll.addView(nav)
-        root.addView(navScroll)
 
         val scroll = ScrollView(this).apply { isFillViewport = true }
         content = LinearLayout(this).apply {
@@ -136,6 +108,30 @@ class DashboardActivity : Activity() {
         }
         scroll.addView(content)
         root.addView(scroll, LinearLayout.LayoutParams(-1, 0, 1f))
+
+        // Five persistent destinations, fixed at the bottom of the screen.
+        val nav = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER
+            setPadding(dp(5), dp(7), dp(5), dp(8))
+            setBackgroundColor(Color.rgb(17, 9, 34))
+        }
+        Section.values().forEach { section ->
+            val selected = section == currentSection
+            val item = LinearLayout(this).apply {
+                orientation = LinearLayout.VERTICAL
+                gravity = Gravity.CENTER
+                setPadding(dp(3), dp(5), dp(3), dp(4))
+                background = rounded(if (selected) Color.rgb(65, 28, 112) else Color.TRANSPARENT, 13)
+                isClickable = true
+                isFocusable = true
+                setOnClickListener { currentSection = section; remoteLoadedSection = null; render() }
+            }
+            item.addView(text(section.icon, 20f, if (selected) purpleBright else muted, true))
+            item.addView(text(section.label, 9f, if (selected) white else muted, selected))
+            nav.addView(item, LinearLayout.LayoutParams(0, dp(48), 1f))
+        }
+        root.addView(nav)
         setContentView(root)
         renderSection()
     }
@@ -145,16 +141,14 @@ class DashboardActivity : Activity() {
         when (currentSection) {
             Section.HOME -> home()
             Section.ARCHIVES -> remoteList("/v1/mobile/archives", "Archives MEGA", "Aucun fichier archivé pour le moment.")
-            Section.RUNNING -> remoteList("/v1/mobile/tasks", "Tâches en cours", "Aucune tâche en cours.", setOf("RUNNER_STARTING", "RESTORING_PROFILE", "RUNNING", "WAITING_NETWORK", "PAUSED_FOR_CAPTCHA", "WAITING_FOR_USER", "RESUMING", "UPLOADING_TO_MEGA", "VERIFYING_MEGA"))
-            Section.QUEUED -> remoteList("/v1/mobile/tasks", "Tâches en attente", "Aucune tâche en attente.", setOf("QUEUED", "DISPATCHING", "RETRY_WAIT"))
-            Section.FAILED -> remoteList("/v1/mobile/tasks", "Tâches en échec", "Aucun échec enregistré.", setOf("FAILED"))
-            Section.CAPTCHA -> remoteList("/v1/mobile/interventions", "Interventions humaines", "Aucune intervention en attente.", setOf("PENDING", "ACTIVE"))
+            Section.TASKS -> tasks()
+            Section.CAPTCHA -> remoteList("/v1/mobile/interventions", "Interventions CAPTCHA", "Aucune intervention en attente.", setOf("PENDING", "ACTIVE"))
             Section.SETTINGS -> settings()
         }
     }
 
     private fun home() {
-        addSectionTitle("Vue d'ensemble", "Les compteurs seront alimentés par le service Kenny.")
+        addSectionTitle("KENNY • FOOTBALL • ARCHIVES • INTELLIGENCE", "Ton centre de contrôle distant, propulsé par le réseau neuronal violet.")
         val grid = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         val first = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
         val second = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
@@ -174,10 +168,8 @@ class DashboardActivity : Activity() {
         apiError?.let { notice("Erreur de connexion", it) }
         addSectionTitle("Accès rapide", "Ouvre directement une rubrique.")
         actionCard("Archives MEGA", "Parcourir les fichiers et les pages archivées", "›") { go(Section.ARCHIVES) }
-        actionCard("Tâches en cours", "Suivre les navigations et téléchargements actifs", "›") { go(Section.RUNNING) }
-        actionCard("Tâches en attente", "Consulter les tâches qui attendent leur exécution", "›") { go(Section.QUEUED) }
-        actionCard("Échecs", "Consulter les erreurs et relancer après diagnostic", "›") { go(Section.FAILED) }
-        actionCard("CAPTCHA à résoudre", "Retrouver toutes les interventions humaines", "›") { go(Section.CAPTCHA) }
+        actionCard("Tâches & exécutions", "Suivre les tâches et leurs états", "›") { go(Section.TASKS) }
+        actionCard("Interventions CAPTCHA", "Retrouver les vérifications nécessitant une action humaine", "›") { go(Section.CAPTCHA) }
         if (apiSnapshot == null) {
             notice("Données non disponibles", apiError ?: "Connecte le Worker Cloudflare pour afficher les compteurs réels. Aucun chiffre fictif n'est affiché.")
         } else {
@@ -234,6 +226,14 @@ class DashboardActivity : Activity() {
             remoteRows = emptyList()
             renderSection()
         }
+    }
+
+    private fun tasks() {
+        remoteList("/v1/mobile/tasks", "Tâches & exécutions", "Aucune tâche enregistrée.")
+        actionCard("Rapports d'exécution", "Consulter les rapports transmis par le runner", "▤") {
+            remoteList("/v1/mobile/reports", "Rapports d'exécution", "Aucun rapport disponible.")
+        }
+        notice("Commandes de tâches", "Le suivi est disponible via le Worker. Le démarrage, la pause, l'annulation et la reprise à distance seront activés uniquement lorsque les routes correspondantes seront déployées et testées.")
     }
 
     private fun settings() {
