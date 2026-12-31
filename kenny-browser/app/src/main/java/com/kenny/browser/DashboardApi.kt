@@ -145,27 +145,32 @@ internal object DashboardApi {
                     "L'adresse Cloudflare doit utiliser HTTPS."
                 }
                 require(bearerToken.isNotBlank()) { "Jeton d'accès manquant." }
-                val connection = URL("$normalized$route?limit=100").openConnection() as HttpURLConnection
-                try {
-                    connection.requestMethod = "GET"
-                    connection.connectTimeout = 10_000
-                    connection.readTimeout = 15_000
-                    connection.instanceFollowRedirects = false
-                    connection.setRequestProperty("Accept", "application/json")
-                    connection.setRequestProperty("Authorization", "Bearer $bearerToken")
-                    val code = connection.responseCode
-                    val stream = if (code in 200..299) connection.inputStream else connection.errorStream
-                    val body = stream?.bufferedReader(Charsets.UTF_8)?.use { it.readText() }.orEmpty()
-                    if (code !in 200..299) {
-                        val error = runCatching { JSONObject(body).optString("error") }.getOrNull()
-                        throw IllegalStateException(
-                            if (code == 401 || code == 403) "Accès refusé. Renouvelle l'autorisation de cet appareil."
-                            else error?.takeIf { it.isNotBlank() } ?: "Erreur API HTTP $code."
-                        )
-                    }
-                    val data = JSONObject(body).optJSONArray("data")
-                        ?: throw IllegalStateException("Réponse API incomplète : liste data absente.")
-                    buildList {
+                buildList {
+                    var offset = 0
+                    while (true) {
+                        val connection = URL("$normalized$route?limit=100&offset=$offset").openConnection() as HttpURLConnection
+                        val data = try {
+                            connection.requestMethod = "GET"
+                            connection.connectTimeout = 10_000
+                            connection.readTimeout = 15_000
+                            connection.instanceFollowRedirects = false
+                            connection.setRequestProperty("Accept", "application/json")
+                            connection.setRequestProperty("Authorization", "Bearer $bearerToken")
+                            val code = connection.responseCode
+                            val stream = if (code in 200..299) connection.inputStream else connection.errorStream
+                            val body = stream?.bufferedReader(Charsets.UTF_8)?.use { it.readText() }.orEmpty()
+                            if (code !in 200..299) {
+                                val error = runCatching { JSONObject(body).optString("error") }.getOrNull()
+                                throw IllegalStateException(
+                                    if (code == 401 || code == 403) "Accès refusé. Renouvelle l'autorisation de cet appareil."
+                                    else error?.takeIf { it.isNotBlank() } ?: "Erreur API HTTP $code."
+                                )
+                            }
+                            JSONObject(body).optJSONArray("data")
+                                ?: throw IllegalStateException("Réponse API incomplète : liste data absente.")
+                        } finally {
+                            connection.disconnect()
+                        }
                         for (index in 0 until data.length()) {
                             val item = data.optJSONObject(index) ?: continue
                             val title = when {
@@ -189,9 +194,10 @@ internal object DashboardApi {
                             add(RemoteRow(title, detail, state, timestamp,
                                 item.optString("league_key"), item.optString("season"), item.optString("category")))
                         }
+                        if (data.length() < 100) break
+                        offset += data.length()
+                        if (offset >= 10_000) throw IllegalStateException("Catalogue trop volumineux : pagination limitée à 10 000 éléments par actualisation.")
                     }
-                } finally {
-                    connection.disconnect()
                 }
             }.fold(
                 onSuccess = { RowsResult(rows = it) },
