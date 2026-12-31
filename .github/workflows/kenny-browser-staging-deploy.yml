@@ -89,12 +89,6 @@ jobs:
           grep -q 'name = "kenny-browser-staging-api"' /tmp/wrangler-staging.toml
           grep -q 'database_name = "kenny-browser-staging"' /tmp/wrangler-staging.toml
 
-      - name: Deploy staging Worker only
-        shell: bash
-        run: |
-          set -euo pipefail
-          npx --yes wrangler@4 deploy --config /tmp/wrangler-staging.toml
-
       - name: Apply all pending Kenny Browser D1 migrations to staging
         shell: bash
         run: |
@@ -103,6 +97,12 @@ jobs:
           test "$D1_DATABASE_ID" = "4354f0d9-1a66-459b-a07a-34cada448d5b"
           npx --yes wrangler@4 d1 migrations apply "$D1_DATABASE_NAME" --remote --config /tmp/wrangler-staging.toml
           npx --yes wrangler@4 d1 migrations list "$D1_DATABASE_NAME" --remote --config /tmp/wrangler-staging.toml
+
+      - name: Deploy staging Worker only
+        shell: bash
+        run: |
+          set -euo pipefail
+          npx --yes wrangler@4 deploy --config /tmp/wrangler-staging.toml
 
       - name: Configure required staging secrets
         shell: bash
