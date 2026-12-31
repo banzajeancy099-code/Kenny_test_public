@@ -102,7 +102,17 @@ while IFS= read -r -d '' local_file; do
   fi
 
   if [[ "$rel" == CHAMPIONNATS/* ]]; then
-    IFS='/' read -r _ league_key season category file_name <<< "$rel"
+    # Season-level README files have no category directory. Classify them
+    # explicitly instead of treating the filename as a category.
+    IFS='/' read -r _ league_key season category <<< "$(dirname "$rel")"
+    file_name="$(basename "$rel")"
+    if [[ -z "$category" ]]; then
+      category="00_PRESENTATION"
+    fi
+    [[ -n "$league_key" && -n "$season" && -n "$file_name" ]] || {
+      echo "::error::Invalid championship archive path: $rel"
+      exit 1
+    }
   else
     league_key="CATALOGUE"
     season="GLOBAL"
