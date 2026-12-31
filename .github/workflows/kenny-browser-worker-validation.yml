@@ -37,37 +37,47 @@ jobs:
           fi
           echo "No Bzzoiro integration found."
       - name: Check D1 migration and one-time bootstrap gate
+        shell: bash
         run: |
           set -euo pipefail
+          check_file() {
+            local needle="$1"
+            local file="$2"
+            if ! grep -Fq "$needle" "$file"; then
+              echo "::error::Missing expected text in $file: $needle"
+              exit 1
+            fi
+            echo "PASS: $needle"
+          }
           test -s workers/kenny-browser/migrations/0001_kenny_browser.sql
           test -s workers/kenny-browser/migrations/0002_execution_reports.sql
           test -s workers/kenny-browser/migrations/0003_archive_catalogue.sql
-          grep -q "CREATE TABLE IF NOT EXISTS bootstrap_state" workers/kenny-browser/migrations/0001_kenny_browser.sql
-          grep -q "CREATE TABLE IF NOT EXISTS execution_reports" workers/kenny-browser/migrations/0002_execution_reports.sql
-          grep -q "CREATE TABLE IF NOT EXISTS archive_catalogue" workers/kenny-browser/migrations/0003_archive_catalogue.sql
-          grep -q '"/v1/admin/bootstrap-device"' workers/kenny-browser/src/index.js
-          grep -q "bootstrap_already_used" workers/kenny-browser/src/index.js
+          check_file "CREATE TABLE IF NOT EXISTS bootstrap_state" workers/kenny-browser/migrations/0001_kenny_browser.sql
+          check_file "CREATE TABLE IF NOT EXISTS execution_reports" workers/kenny-browser/migrations/0002_execution_reports.sql
+          check_file "CREATE TABLE IF NOT EXISTS archive_catalogue" workers/kenny-browser/migrations/0003_archive_catalogue.sql
+          check_file '"/v1/admin/bootstrap-device"' workers/kenny-browser/src/index.js
+          check_file "bootstrap_already_used" workers/kenny-browser/src/index.js
           if [[ "$GITHUB_REF_NAME" == "feature/mega-session-integration" ]]; then
-            grep -q 'const rawOffset = Number(url.searchParams.get("offset") || 0)' workers/kenny-browser/src/index.js
-            grep -q 'sql + " OFFSET ?"' workers/kenny-browser/src/index.js
+            check_file 'const rawOffset = Number(url.searchParams.get("offset") || 0)' workers/kenny-browser/src/index.js
+            check_file 'sql + " OFFSET ?"' workers/kenny-browser/src/index.js
           fi
-          # The production config remains explicitly identified, but staging must
-          # deploy from its isolated temporary config and must reject prod targets.
-          grep -q 'name = "kenny-browser-api"' workers/kenny-browser/wrangler.toml
-          grep -q 'database_name = "kenny-browser-prod"' workers/kenny-browser/wrangler.toml
-          grep -q 'WORKER_NAME: kenny-browser-staging-api' .github/workflows/kenny-browser-staging-deploy.yml
-          grep -q 'D1_DATABASE_NAME: kenny-browser-staging' .github/workflows/kenny-browser-staging-deploy.yml
-          grep -q 'D1_DATABASE_ID: 4354f0d9-1a66-459b-a07a-34cada448d5b' .github/workflows/kenny-browser-staging-deploy.yml
-          grep -q 'wrangler-staging.toml' .github/workflows/kenny-browser-staging-deploy.yml
-          grep -q 'migrations_dir = ' .github/workflows/kenny-browser-staging-deploy.yml
-          grep -q 'd1 migrations apply' .github/workflows/kenny-browser-staging-deploy.yml
-          grep -q 'd1 migrations list' .github/workflows/kenny-browser-staging-deploy.yml
-          grep -q 'test "$WORKER_NAME" != "kenny-browser-api"' .github/workflows/kenny-browser-staging-deploy.yml
-          grep -q 'test "$D1_DATABASE_NAME" != "kenny-browser-prod"' .github/workflows/kenny-browser-staging-deploy.yml
-          if grep -Fq 'wrangler@4 deploy --config wrangler.toml' .github/workflows/kenny-browser-staging-deploy.yml; then
-            echo "Staging workflow must not deploy using the production Wrangler config."
+          # Production config stays explicitly identified; staging uses its own isolated config.
+          check_file 'name = "kenny-browser-api"' workers/kenny-browser/wrangler.toml
+          check_file 'database_name = "kenny-browser-prod"' workers/kenny-browser/wrangler.toml
+          check_file 'WORKER_NAME: kenny-browser-staging-api' .github/workflows/kenny-browser-staging-deploy.yml
+          check_file 'D1_DATABASE_NAME: kenny-browser-staging' .github/workflows/kenny-browser-staging-deploy.yml
+          check_file 'D1_DATABASE_ID: 4354f0d9-1a66-459b-a07a-34cada448d5b' .github/workflows/kenny-browser-staging-deploy.yml
+          check_file 'wrangler-staging.toml' .github/workflows/kenny-browser-staging-deploy.yml
+          check_file 'migrations_dir = ' .github/workflows/kenny-browser-staging-deploy.yml
+          check_file 'd1 migrations apply' .github/workflows/kenny-browser-staging-deploy.yml
+          check_file 'd1 migrations list' .github/workflows/kenny-browser-staging-deploy.yml
+          check_file 'test "$WORKER_NAME" != "kenny-browser-api"' .github/workflows/kenny-browser-staging-deploy.yml
+          check_file 'test "$D1_DATABASE_NAME" != "kenny-browser-prod"' .github/workflows/kenny-browser-staging-deploy.yml
+          if grep -Fq -- '--config wrangler.toml' .github/workflows/kenny-browser-staging-deploy.yml; then
+            echo "::error::Staging workflow must not use the production Wrangler config."
             exit 1
           fi
+          check_file 'wrangler@4 deploy --config /tmp/wrangler-staging.toml' .github/workflows/kenny-browser-staging-deploy.yml
           echo "Migration/bootstrap checks passed; staging deployment is isolated from production."
       - name: Check D1 workflow never deploys the Worker
         run: |
