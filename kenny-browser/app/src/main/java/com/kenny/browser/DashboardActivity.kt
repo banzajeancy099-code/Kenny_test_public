@@ -231,6 +231,10 @@ class DashboardActivity : Activity() {
     private fun tasks() {
         remoteList("/v1/mobile/tasks", "Tâches & exécutions", "Aucune tâche enregistrée.")
         actionCard("Rapports d'exécution", "Consulter les rapports transmis par le runner", "▤") {
+            remoteLoadedSection = null
+            remoteRows = emptyList()
+            remoteError = null
+            content.removeAllViews()
             remoteList("/v1/mobile/reports", "Rapports d'exécution", "Aucun rapport disponible.")
         }
         notice("Commandes de tâches", "Le suivi est disponible via le Worker. Le démarrage, la pause, l'annulation et la reprise à distance seront activés uniquement lorsque les routes correspondantes seront déployées et testées.")
