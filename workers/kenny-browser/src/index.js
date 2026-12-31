@@ -240,7 +240,7 @@ async function listRows(db, sql, ownerId, url, cors) {
 
 function corsHeaders(origin, configured) {
   const allowed = configured.split(",").map(v => v.trim()).filter(Boolean);
-  const headers = { "Vary": "Origin", "Access-Control-Allow-Methods": "GET, POST, OPTIONS", "Access-Control-Allow-Headers": "Authorization, Content-Type, X-Kenny-Bootstrap", "Access-Control-Max-Age": "600" };
+  const headers = { "Vary": "Origin", "Access-Control-Allow-Methods": "GET, POST, OPTIONS", "Access-Control-Allow-Headers": "Authorization, Content-Type, X-Kenny-Bootstrap, X-Kenny-Reauthorization", "Access-Control-Max-Age": "600" };
   if (origin && allowed.includes(origin)) headers["Access-Control-Allow-Origin"] = origin;
   return headers;
 }
