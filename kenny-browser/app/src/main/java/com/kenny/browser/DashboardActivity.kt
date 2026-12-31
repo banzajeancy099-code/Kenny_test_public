@@ -26,11 +26,11 @@ import android.widget.Toast
  */
 class DashboardActivity : Activity() {
     // Kenny neural-violet design system.
-    private val bg = Color.rgb(8, 5, 20)
-    private val panel = Color.rgb(25, 15, 48)
-    private val panelAlt = Color.rgb(39, 22, 73)
-    private val purple = Color.rgb(181, 92, 255)
-    private val purpleBright = Color.rgb(207, 143, 255)
+    private val bg = Color.rgb(5, 10, 28)
+    private val panel = Color.rgb(0, 25, 48)
+    private val panelAlt = Color.rgb(5, 39, 70)
+    private val purple = Color.rgb(55, 125, 255)
+    private val purpleBright = Color.rgb(95, 160, 255)
     private val muted = Color.rgb(183, 169, 208)
     private val white = Color.rgb(250, 246, 255)
     private val success = Color.rgb(75, 220, 145)
@@ -73,12 +73,15 @@ class DashboardActivity : Activity() {
     private fun render() {
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setBackgroundColor(bg)
+            background = GradientDrawable(
+                GradientDrawable.Orientation.TL_BR,
+                intArrayOf(Color.rgb(7, 5, 48), Color.rgb(19, 36, 145), Color.rgb(67, 24, 142), Color.rgb(5, 10, 28))
+            )
         }
         val header = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(20), dp(18), dp(20), dp(14))
-            setBackgroundColor(Color.rgb(18, 12, 34))
+            setBackgroundColor(panel)
         }
         val brandRow = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
@@ -107,6 +110,7 @@ class DashboardActivity : Activity() {
         content = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(16), dp(16), dp(16), dp(26))
+            setBackgroundColor(panel)
         }
         scroll.addView(content)
         root.addView(scroll, LinearLayout.LayoutParams(-1, 0, 1f))
@@ -116,7 +120,7 @@ class DashboardActivity : Activity() {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER
             setPadding(dp(5), dp(7), dp(5), dp(8))
-            setBackgroundColor(Color.rgb(17, 9, 34))
+            setBackgroundColor(panel)
         }
         Section.values().forEach { section ->
             val selected = section == currentSection
