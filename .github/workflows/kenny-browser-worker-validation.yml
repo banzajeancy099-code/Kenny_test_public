@@ -64,7 +64,7 @@ jobs:
           grep -q 'd1 migrations list' .github/workflows/kenny-browser-staging-deploy.yml
           grep -q 'test "$WORKER_NAME" != "kenny-browser-api"' .github/workflows/kenny-browser-staging-deploy.yml
           grep -q 'test "$D1_DATABASE_NAME" != "kenny-browser-prod"' .github/workflows/kenny-browser-staging-deploy.yml
-          if grep -q 'wrangler@4 deploy --config wrangler.toml' .github/workflows/kenny-browser-staging-deploy.yml; then
+          if grep -Fq 'wrangler@4 deploy --config wrangler.toml' .github/workflows/kenny-browser-staging-deploy.yml; then
             echo "Staging workflow must not deploy using the production Wrangler config."
             exit 1
           fi
