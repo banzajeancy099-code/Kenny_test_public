@@ -40,7 +40,11 @@ jobs:
         run: |
           set -euo pipefail
           test -s workers/kenny-browser/migrations/0001_kenny_browser.sql
+          test -s workers/kenny-browser/migrations/0002_execution_reports.sql
+          test -s workers/kenny-browser/migrations/0003_archive_catalogue.sql
           grep -q "CREATE TABLE IF NOT EXISTS bootstrap_state" workers/kenny-browser/migrations/0001_kenny_browser.sql
+          grep -q "CREATE TABLE IF NOT EXISTS execution_reports" workers/kenny-browser/migrations/0002_execution_reports.sql
+          grep -q "CREATE TABLE IF NOT EXISTS archive_catalogue" workers/kenny-browser/migrations/0003_archive_catalogue.sql
           grep -q '"/v1/admin/bootstrap-device"' workers/kenny-browser/src/index.js
           grep -q "bootstrap_already_used" workers/kenny-browser/src/index.js
           # The production config remains explicitly identified, but staging must
@@ -51,6 +55,9 @@ jobs:
           grep -q 'D1_DATABASE_NAME: kenny-browser-staging' .github/workflows/kenny-browser-staging-deploy.yml
           grep -q 'D1_DATABASE_ID: 4354f0d9-1a66-459b-a07a-34cada448d5b' .github/workflows/kenny-browser-staging-deploy.yml
           grep -q 'wrangler-staging.toml' .github/workflows/kenny-browser-staging-deploy.yml
+          grep -q 'migrations_dir = ' .github/workflows/kenny-browser-staging-deploy.yml
+          grep -q 'd1 migrations apply' .github/workflows/kenny-browser-staging-deploy.yml
+          grep -q 'd1 migrations list' .github/workflows/kenny-browser-staging-deploy.yml
           grep -q 'test "$WORKER_NAME" != "kenny-browser-api"' .github/workflows/kenny-browser-staging-deploy.yml
           grep -q 'test "$D1_DATABASE_NAME" != "kenny-browser-prod"' .github/workflows/kenny-browser-staging-deploy.yml
           if grep -q 'wrangler@4 deploy --config wrangler.toml' .github/workflows/kenny-browser-staging-deploy.yml; then
