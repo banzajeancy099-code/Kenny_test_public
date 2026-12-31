@@ -266,21 +266,37 @@ class DashboardActivity : Activity() {
     }
 
     private fun settings() {
-        addSectionTitle("Connexions et préférences", "Les secrets ne sont jamais stockés dans l'application.")
-        settingRow("Cloudflare", apiStatus)
-        actionCard("Configurer Cloudflare", "Adresse HTTPS du Worker et jeton temporaire", "›") { configureCloudflare() }
-        actionCard("Autoriser cet appareil", "Créer un jeton Bearer pour ce téléphone", "🔐") { authorizeThisDevice() }
-        actionCard("Actualiser", "Lire /v1/mobile/dashboard", "↻", enabled = !apiBusy && apiBaseUrl.isNotBlank() && apiToken.isNotBlank()) { refreshCloudflare() }
-        apiError?.let { notice("Dernière erreur", it) }
-        settingRow("MEGA", "Transfert distant via le runner ; identifiants conservés côté serveur")
-        settingRow("GitHub Actions", "Runner éphémère à la demande ; suivi des rapports via Cloudflare")
-        notice("Commandes distantes", "Cette version consulte les archives et l'état des tâches. Le lancement, l'annulation et la reprise des tâches depuis le téléphone ne sont pas encore disponibles.")
-        settingRow("Notifications", if (android.os.Build.VERSION.SDK_INT < 33 ||
-            checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) == android.content.pm.PackageManager.PERMISSION_GRANTED) "Autorisation accordée" else "Autorisation à demander")
-        preferenceSwitch("Notifications Kenny", "Préférence locale d'affichage des alertes", "pref_notifications", true)
-        preferenceSwitch("Synchronisation automatique", "Mémorise ton choix ; le déclenchement automatique sera activé avec le Worker", "pref_auto_sync", false)
-        preferenceSwitch("Wi-Fi uniquement", "Préférence locale pour les futurs transferts", "pref_wifi_only", true)
-        notice("Sécurité", "Les identifiants MEGA, cookies et profils de navigateur resteront côté serveur ou dans des sauvegardes chiffrées. Aucun secret ne sera embarqué dans l'application.")
+        // Settings follows the supplied reference: midnight-navy sheet, compact rows,
+        // muted group captions, white chevrons and electric-blue switches.
+        addSettingsGroup("GÉNÉRAL")
+        settingsLink("Mon profil", "Kenny Android") { authorizeThisDevice() }
+        settingsLink("Langue", "Français  ›") { unavailable("La sélection de langue sera ajoutée dans une prochaine version.") }
+
+        addSettingsGroup("CONNEXION")
+        settingsLink("Connexion Cloudflare", apiStatus) { configureCloudflare() }
+        settingsLink("Autoriser cet appareil", "Jeton sécurisé  ›") { authorizeThisDevice() }
+        settingsLink("Actualiser les données", if (apiBusy) "Synchronisation…" else "Maintenant  ›",
+            enabled = !apiBusy && apiBaseUrl.isNotBlank() && apiToken.isNotBlank()) { refreshCloudflare() }
+        settingsLink("Archives MEGA", "Runner distant  ›") { go(Section.ARCHIVES) }
+
+        addSettingsGroup("SÉCURITÉ")
+        preferenceSwitch("Transfert sécurisé", "MEGA reste connecté côté serveur", "pref_secure_transfer", true, compact = true)
+        preferenceSwitch("Interventions CAPTCHA", "Demander une action humaine si nécessaire", "pref_captcha_alerts", true, compact = true)
+        preferenceSwitch("Masquer les informations sensibles", "Ne pas afficher les jetons dans les écrans", "pref_hide_secrets", true, compact = true)
+
+        addSettingsGroup("NOTIFICATIONS")
+        preferenceSwitch("Recevoir les notifications", "Alertes de tâches et interventions", "pref_notifications", true, compact = true)
+        preferenceSwitch("Synchronisation automatique", "Préférence enregistrée sur ce téléphone", "pref_auto_sync", false, compact = true)
+        preferenceSwitch("Wi-Fi uniquement", "Préférence pour les futurs transferts", "pref_wifi_only", true, compact = true)
+
+        addSettingsGroup("À PROPOS")
+        settingsLink("Conditions d'utilisation", "›") { unavailable("Les conditions seront disponibles prochainement.") }
+        settingsLink("Version de l'application", "Kenny Browser • Android")
+        apiError?.let { settingsLink("Dernière erreur", it) }
+        content.addView(text("KENNY  •  BROWSER  •  ARCHIVES", 10f, muted, true).apply {
+            gravity = Gravity.CENTER
+            setPadding(0, dp(20), 0, dp(10))
+        })
     }
 
 
@@ -478,28 +494,63 @@ class DashboardActivity : Activity() {
         content.addView(box, lp)
     }
 
-    private fun settingRow(title: String, state: String) {
-        actionCard(title, state, "•") { }
+    private fun addSettingsGroup(title: String) {
+        content.addView(text(title, 10f, Color.rgb(91, 112, 145), true).apply {
+            letterSpacing = .12f
+            setPadding(dp(3), dp(19), 0, dp(7))
+        })
     }
 
-    private fun preferenceSwitch(title: String, description: String, key: String, defaultValue: Boolean) {
+    private fun settingsLink(title: String, trailing: String = "›", enabled: Boolean = true, action: (() -> Unit)? = null) {
+        val row = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            minimumHeight = dp(48)
+            setPadding(dp(3), dp(7), dp(3), dp(7))
+            isClickable = action != null && enabled
+            isFocusable = isClickable
+            alpha = if (enabled) 1f else .5f
+            setOnClickListener { if (enabled) action?.invoke() }
+        }
+        row.addView(text(title, 14f, white), LinearLayout.LayoutParams(0, -2, 1f))
+        row.addView(text(trailing, if (trailing == "›" || trailing.endsWith("›")) 22f else 11f,
+            if (trailing == "›" || trailing.endsWith("›")) Color.rgb(190, 205, 230) else muted))
+        content.addView(row)
+        val line = View(this).apply { setBackgroundColor(Color.rgb(22, 45, 72)) }
+        content.addView(line, LinearLayout.LayoutParams(-1, dp(1)))
+    }
+
+    private fun preferenceSwitch(
+        title: String, description: String, key: String, defaultValue: Boolean, compact: Boolean = false
+    ) {
         val prefs = getSharedPreferences("kenny_control", MODE_PRIVATE)
         val row = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
-            setPadding(dp(14), dp(11), dp(14), dp(11))
-            background = rounded(panel, 15)
+            minimumHeight = dp(if (compact) 49 else 60)
+            setPadding(dp(3), dp(5), dp(3), dp(5))
         }
         val labels = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
-        labels.addView(text(title, 13f, white, true))
-        labels.addView(text(description, 10f, muted).apply { setPadding(0, dp(4), 0, 0) })
+        labels.addView(text(title, 14f, white))
+        if (!compact) labels.addView(text(description, 10f, muted).apply { setPadding(0, dp(3), 0, 0) })
         row.addView(labels, LinearLayout.LayoutParams(0, -2, 1f))
         val toggle = Switch(this).apply {
             isChecked = prefs.getBoolean(key, defaultValue)
-            setOnCheckedChangeListener { _, checked -> prefs.edit().putBoolean(key, checked).apply() }
+            thumbTintList = android.content.res.ColorStateList.valueOf(Color.WHITE)
+            trackTintList = android.content.res.ColorStateList.valueOf(
+                if (prefs.getBoolean(key, defaultValue)) Color.rgb(36, 116, 255) else Color.rgb(90, 100, 116)
+            )
+            setOnCheckedChangeListener { _, checked ->
+                prefs.edit().putBoolean(key, checked).apply()
+                trackTintList = android.content.res.ColorStateList.valueOf(
+                    if (checked) Color.rgb(36, 116, 255) else Color.rgb(90, 100, 116)
+                )
+            }
         }
         row.addView(toggle)
-        content.addView(row, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(8) })
+        content.addView(row)
+        content.addView(View(this).apply { setBackgroundColor(Color.rgb(22, 45, 72)) },
+            LinearLayout.LayoutParams(-1, dp(1)))
     }
 
     private fun go(section: Section) {
