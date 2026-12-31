@@ -75,6 +75,7 @@ jobs:
           compatibility_date = "2026-12-30"
           account_id = "$CLOUDFLARE_ACCOUNT_ID"
           workers_dev = true
+          migrations_dir = "$GITHUB_WORKSPACE/workers/kenny-browser/migrations"
 
           [vars]
           KENNY_OWNER_ID = "$KENNY_OWNER_ID"
@@ -93,6 +94,15 @@ jobs:
         run: |
           set -euo pipefail
           npx --yes wrangler@4 deploy --config /tmp/wrangler-staging.toml
+
+      - name: Apply all pending Kenny Browser D1 migrations to staging
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$D1_DATABASE_NAME" = "kenny-browser-staging"
+          test "$D1_DATABASE_ID" = "4354f0d9-1a66-459b-a07a-34cada448d5b"
+          npx --yes wrangler@4 d1 migrations apply "$D1_DATABASE_NAME" --remote --config /tmp/wrangler-staging.toml
+          npx --yes wrangler@4 d1 migrations list "$D1_DATABASE_NAME" --remote --config /tmp/wrangler-staging.toml
 
       - name: Configure required staging secrets
         shell: bash
