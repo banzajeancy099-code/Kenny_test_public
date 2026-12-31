@@ -47,6 +47,8 @@ jobs:
           grep -q "CREATE TABLE IF NOT EXISTS archive_catalogue" workers/kenny-browser/migrations/0003_archive_catalogue.sql
           grep -q '"/v1/admin/bootstrap-device"' workers/kenny-browser/src/index.js
           grep -q "bootstrap_already_used" workers/kenny-browser/src/index.js
+          grep -q 'const rawOffset = Number(url.searchParams.get("offset") || 0)' workers/kenny-browser/src/index.js
+          grep -q 'sql + " OFFSET ?"' workers/kenny-browser/src/index.js
           # The production config remains explicitly identified, but staging must
           # deploy from its isolated temporary config and must reject prod targets.
           grep -q 'name = "kenny-browser-api"' workers/kenny-browser/wrangler.toml
