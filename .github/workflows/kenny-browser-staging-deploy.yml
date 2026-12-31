@@ -75,8 +75,6 @@ jobs:
           compatibility_date = "2026-12-30"
           account_id = "$CLOUDFLARE_ACCOUNT_ID"
           workers_dev = true
-          migrations_dir = "$GITHUB_WORKSPACE/workers/kenny-browser/migrations"
-
           [vars]
           KENNY_OWNER_ID = "$KENNY_OWNER_ID"
           KENNY_SERVICE_NAME = "kenny-browser-staging-api"
@@ -85,6 +83,7 @@ jobs:
           binding = "DB"
           database_name = "kenny-browser-staging"
           database_id = "4354f0d9-1a66-459b-a07a-34cada448d5b"
+          migrations_dir = "$GITHUB_WORKSPACE/workers/kenny-browser/migrations"
           EOF
           grep -q 'name = "kenny-browser-staging-api"' /tmp/wrangler-staging.toml
           grep -q 'database_name = "kenny-browser-staging"' /tmp/wrangler-staging.toml
